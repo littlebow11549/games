@@ -1,0 +1,149 @@
+{
+  "status": "DRAFT only. Do not apply without review and latest-HEAD recheck. Keep all unselected and HOLD slots unchanged.",
+  "reviewEligibleUniqueTracks": 8,
+  "reviewEligibleSlots": 9,
+  "holdTracks": 3,
+  "reviewCandidates": [
+    {
+      "slot": "bgm_title",
+      "old": "assets/runtime/audio/music/brave_guy_bgm38_title.ogg",
+      "candidate": "assets/runtime/audio/music/brave_guy_bgm38_title_ar093_loop_v01.ogg",
+      "ogg": "brave_guy_bgm38_title_ar093_loop_v01.ogg",
+      "mp3": "brave_guy_bgm38_title_ar093_loop_v01.mp3",
+      "wavDraft": "brave_guy_bgm38_title_ar093_loop_v01.wav",
+      "seamReview": "brave_guy_bgm38_title_ar093_loop_v01_3joins.wav",
+      "duration": 82.82,
+      "score": 0.9112,
+      "status": "READY_FOR_3_JOIN_REVIEW"
+    },
+    {
+      "slot": "bgm_stage_1_1",
+      "old": "assets/runtime/audio/music/brave_guy_bgm22_stage_1_1_school_corridor.ogg",
+      "candidate": "assets/runtime/audio/music/brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.ogg",
+      "ogg": "brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.ogg",
+      "mp3": "brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.mp3",
+      "wavDraft": "brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.wav",
+      "seamReview": "brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01_3joins.wav",
+      "duration": 85.32,
+      "score": 0.9063,
+      "status": "READY_FOR_3_JOIN_REVIEW"
+    },
+    {
+      "slot": "bgm_battle",
+      "old": "assets/runtime/audio/music/brave_guy_bgm01_battle.ogg",
+      "candidate": "assets/runtime/audio/music/brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.ogg",
+      "aliasOf": "bgm_stage_1_1",
+      "status": "READY_FOR_3_JOIN_REVIEW"
+    },
+    {
+      "slot": "bgm_brave",
+      "old": "assets/runtime/audio/music/brave_guy_bgm15_brave.ogg",
+      "candidate": "assets/runtime/audio/music/brave_guy_bgm15_brave_ar093_loop_v01.ogg",
+      "ogg": "brave_guy_bgm15_brave_ar093_loop_v01.ogg",
+      "mp3": "brave_guy_bgm15_brave_ar093_loop_v01.mp3",
+      "wavDraft": "brave_guy_bgm15_brave_ar093_loop_v01.wav",
+      "seamReview": "brave_guy_bgm15_brave_ar093_loop_v01_3joins.wav",
+      "duration": 71.06,
+      "score": 0.8672,
+      "status": "READY_FOR_3_JOIN_REVIEW"
+    },
+    {
+      "slot": "bgm_stage_2_1",
+      "old": "assets/runtime/audio/music/brave_guy_bgm26_stage_2_1_dark_forest.ogg",
+      "candidate": "assets/runtime/audio/music/brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v01.ogg",
+      "ogg": "brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v01.ogg",
+      "mp3": "brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v01.mp3",
+      "wavDraft": "brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v01.wav",
+      "seamReview": "brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v01_3joins.wav",
+      "duration": 60.46,
+      "score": 0.9284,
+      "status": "READY_FOR_3_JOIN_REVIEW"
+    },
+    {
+      "slot": "bgm_boss_folaidiKing",
+      "old": "assets/runtime/audio/music/brave_guy_bgm04_boss_folaidiKing.ogg",
+      "candidate": "assets/runtime/audio/music/brave_guy_bgm04_boss_folaidiKing_ar093_loop_v01.ogg",
+      "ogg": "brave_guy_bgm04_boss_folaidiKing_ar093_loop_v01.ogg",
+      "mp3": "brave_guy_bgm04_boss_folaidiKing_ar093_loop_v01.mp3",
+      "wavDraft": "brave_guy_bgm04_boss_folaidiKing_ar093_loop_v01.wav",
+      "seamReview": "brave_guy_bgm04_boss_folaidiKing_ar093_loop_v01_3joins.wav",
+      "duration": 71.88,
+      "score": 0.8784,
+      "status": "READY_FOR_3_JOIN_REVIEW"
+    },
+    {
+      "slot": "bgm_boss_qian",
+      "old": "assets/runtime/audio/music/brave_guy_bgm12_boss_qian.ogg",
+      "candidate": "assets/runtime/audio/music/brave_guy_bgm12_boss_qian_ar093_loop_v01.ogg",
+      "ogg": "brave_guy_bgm12_boss_qian_ar093_loop_v01.ogg",
+      "mp3": "brave_guy_bgm12_boss_qian_ar093_loop_v01.mp3",
+      "wavDraft": "brave_guy_bgm12_boss_qian_ar093_loop_v01.wav",
+      "seamReview": "brave_guy_bgm12_boss_qian_ar093_loop_v01_3joins.wav",
+      "duration": 61.84,
+      "score": 0.9001,
+      "status": "READY_FOR_3_JOIN_REVIEW"
+    },
+    {
+      "slot": "bgm_boss_lan",
+      "old": "assets/runtime/audio/music/brave_guy_bgm09_boss_lan.ogg",
+      "candidate": "assets/runtime/audio/music/brave_guy_bgm09_boss_lan_ar093_loop_v01.ogg",
+      "ogg": "brave_guy_bgm09_boss_lan_ar093_loop_v01.ogg",
+      "mp3": "brave_guy_bgm09_boss_lan_ar093_loop_v01.mp3",
+      "wavDraft": "brave_guy_bgm09_boss_lan_ar093_loop_v01.wav",
+      "seamReview": "brave_guy_bgm09_boss_lan_ar093_loop_v01_3joins.wav",
+      "duration": 67.26,
+      "score": 0.9459,
+      "status": "READY_FOR_3_JOIN_REVIEW"
+    },
+    {
+      "slot": "bgm_boss_midKing",
+      "old": "assets/runtime/audio/music/brave_guy_bgm11_boss_midKing.ogg",
+      "candidate": "assets/runtime/audio/music/brave_guy_bgm11_boss_midKing_ar093_loop_v01.ogg",
+      "ogg": "brave_guy_bgm11_boss_midKing_ar093_loop_v01.ogg",
+      "mp3": "brave_guy_bgm11_boss_midKing_ar093_loop_v01.mp3",
+      "wavDraft": "brave_guy_bgm11_boss_midKing_ar093_loop_v01.wav",
+      "seamReview": "brave_guy_bgm11_boss_midKing_ar093_loop_v01_3joins.wav",
+      "duration": 76.46,
+      "score": 0.9063,
+      "status": "READY_FOR_3_JOIN_REVIEW"
+    }
+  ],
+  "holdUnchanged": [
+    {
+      "slot": "bgm_stage_1_0",
+      "old": "assets/runtime/audio/music/brave_guy_bgm21_stage_1_0_dorm.ogg",
+      "candidate": "assets/runtime/audio/music/brave_guy_bgm21_stage_1_0_dorm_ar093_loop_v01.ogg",
+      "ogg": "brave_guy_bgm21_stage_1_0_dorm_ar093_loop_v01.ogg",
+      "mp3": "brave_guy_bgm21_stage_1_0_dorm_ar093_loop_v01.mp3",
+      "wavDraft": "brave_guy_bgm21_stage_1_0_dorm_ar093_loop_v01.wav",
+      "seamReview": "brave_guy_bgm21_stage_1_0_dorm_ar093_loop_v01_3joins.wav",
+      "duration": 62.44,
+      "score": 0.8081,
+      "status": "HOLD_MUSICAL_SEAM_UNCERTAIN"
+    },
+    {
+      "slot": "bgm_boss_guan",
+      "old": "assets/runtime/audio/music/brave_guy_bgm06_boss_guan.ogg",
+      "candidate": "assets/runtime/audio/music/brave_guy_bgm06_boss_guan_ar093_loop_v01.ogg",
+      "ogg": "brave_guy_bgm06_boss_guan_ar093_loop_v01.ogg",
+      "mp3": "brave_guy_bgm06_boss_guan_ar093_loop_v01.mp3",
+      "wavDraft": "brave_guy_bgm06_boss_guan_ar093_loop_v01.wav",
+      "seamReview": "brave_guy_bgm06_boss_guan_ar093_loop_v01_3joins.wav",
+      "duration": 90.94,
+      "score": 0.8938,
+      "status": "HOLD_MUSICAL_SEAM_UNCERTAIN"
+    },
+    {
+      "slot": "bgm_talk",
+      "old": "assets/runtime/audio/music/brave_guy_bgm37_talk.ogg",
+      "candidate": "assets/runtime/audio/music/brave_guy_bgm37_talk_ar093_loop_v01.ogg",
+      "ogg": "brave_guy_bgm37_talk_ar093_loop_v01.ogg",
+      "mp3": "brave_guy_bgm37_talk_ar093_loop_v01.mp3",
+      "wavDraft": "brave_guy_bgm37_talk_ar093_loop_v01.wav",
+      "seamReview": "brave_guy_bgm37_talk_ar093_loop_v01_3joins.wav",
+      "duration": 75.52,
+      "score": 0.8917,
+      "status": "HOLD_MUSICAL_SEAM_UNCERTAIN"
+    }
+  ]
+}

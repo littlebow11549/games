@@ -1,0 +1,602 @@
+{
+  "_說明": "素材插槽表。值為 null 時遊戲使用程式拼的佔位版；素材到位後把路徑填進來即可替換，不需改程式。模型格式見 assets/README.md，音樂見 assets/records/brave_guy_record04_music.md。 音訊填 .ogg 路徑；裝置不支援 OGG 時程式會自動改讀同名的 .mp3。",
+  "models": {
+    "kaban": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor16_kaban_crowd_motion.glb",
+      "height": 1.9,
+      "rotationY": 0,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "attack": "Attack",
+        "hit": "Hit",
+        "die": "Fall"
+      },
+      "cacheBounds": true
+    },
+    "kabanKing": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor16_kaban_king_motion.glb",
+      "height": 4.6,
+      "rotationY": 0,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "attack": "Attack",
+        "hit": "Hit",
+        "die": "Fall",
+        "spawn": "Spawn",
+        "kabanSlam": "Slam",
+        "chargeRush": "Charge",
+        "kabanSummon": "Summon"
+      },
+      "cacheBounds": true
+    },
+    "hell": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor14_hell_motion.glb",
+      "height": 2.3,
+      "rotationY": 0,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "spawn": "Spawn",
+        "die": "Fall",
+        "hellRush": "Rush",
+        "hellQuake": "Quake",
+        "hellFire": "Fire",
+        "hellTaunt": "Taunt",
+        "hellKi": "Ki",
+        "attackWindup": "Idle",
+        "attack1": "Idle",
+        "attack2": "Idle",
+        "attack3": "Idle",
+        "skill1": "Rush",
+        "skill2": "Ki",
+        "skill3": "Quake",
+        "ult": "Fire"
+      },
+      "cacheBounds": true
+    },
+    "guan": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor25_boss_guan_motion.glb",
+      "height": 3.4,
+      "rotationY": 0,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "spawn": "Spawn",
+        "die": "Fall",
+        "guanDive": "Dive",
+        "guanPies": "Pies",
+        "spreadCast": "Spread"
+      },
+      "cacheBounds": true
+    },
+    "qian_manager": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor09_qian_manager_motion.glb",
+      "height": 2.1,
+      "rotationY": 0,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "spawn": "Spawn",
+        "die": "Fall",
+        "officeFan": "Fan",
+        "chargeRush": "Charge",
+        "officeSummon": "Summon"
+      },
+      "cacheBounds": true
+    },
+    "lan_manager": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor10_lan_manager_motion.glb",
+      "height": 2.7,
+      "rotationY": 0,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "spawn": "Spawn",
+        "die": "Fall",
+        "officeWhistle": "Whistle",
+        "spreadCast": "Spread",
+        "officeHeal": "Heal",
+        "officeMeeting": "Meeting"
+      },
+      "cacheBounds": true
+    },
+    "xinji": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor19_xinji_motion.glb",
+      "height": 1.4,
+      "rotationY": 0,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "spawn": "Spawn",
+        "hit": "Hit",
+        "die": "Fall",
+        "copyCast": "Snapshot",
+        "chargeRush": "Charge"
+      },
+      "cacheBounds": true
+    },
+    "baguashe": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor20_baguashe_motion.glb",
+      "height": 1.5,
+      "rotationY": 0,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "spawn": "Spawn",
+        "hit": "Hit",
+        "die": "Fall",
+        "gossipCast": "Whisper",
+        "spreadCast": "Spread"
+      },
+      "cacheBounds": true
+    },
+    "worker": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor15_worker_motion.glb",
+      "height": 1.9,
+      "rotationY": 0,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "attack1": "Punch_L",
+        "attack2": "Punch_R",
+        "dodge": "Dodge",
+        "hit": "Hit_Recoil",
+        "stun": "Stun",
+        "die": "Die",
+        "transform": "Transform"
+      },
+      "cacheBounds": true
+    },
+    "student": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor01_student_motion.glb",
+      "height": 1.88,
+      "rotationY": 0,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "attack1": "Punch_L",
+        "attack2": "Punch_R",
+        "dodge": "Dodge",
+        "hit": "Hit_Recoil",
+        "stun": "Stun",
+        "die": "Die",
+        "transform": "Transform"
+      }
+    },
+    "brave": {
+      "url": "assets/runtime/stage-art/BraveGuy_Toon_Actions_Runtime.glb",
+      "height": 2.05,
+      "rotationY": 0,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "attack1": "Punch_L",
+        "attack2": "Punch_R",
+        "attack3": "Spin_Kick",
+        "dodge": "Evade_Slip",
+        "skill1": "Courage_Dash_Punch",
+        "skill2": "Ki_Ball",
+        "skill3": "Ki_Ground_Quake",
+        "ult": "Super_Courage_Beam",
+        "hit": "Hit_Recoil",
+        "stun": "Stun_Guard",
+        "transformArrival": "Transform_Arrive",
+        "burst": "Guilt_Burst"
+      }
+    },
+    "angel_playable": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor02_angel_motion.glb",
+      "height": 1.68,
+      "rotationY": 1.5707963267948966,
+      "clips": {
+        "idle": "Angel_Idle",
+        "run": "Angel_Run",
+        "attack": "Angel_CastForward",
+        "dodge": "Angel_Dodge",
+        "hit": "Angel_Hit",
+        "die": "Angel_Hit",
+        "stun": "Angel_Stun",
+        "skill1": "Angel_CastForward",
+        "skill2": "Angel_CastArea",
+        "skill3": "Angel_CastArea",
+        "ult": "Angel_CastUltimate",
+        "burst": "Angel_Burst"
+      }
+    },
+    "angel": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor02_angel_companion.glb",
+      "height": 1.09,
+      "rotationY": 1.5707963267948966,
+      "clips": {
+        "idle": "Angel_Idle"
+      }
+    },
+    "student_spirit": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor01_student_spirit.glb",
+      "height": 1.03,
+      "rotationY": 0,
+      "cacheBounds": true,
+      "clips": {
+        "idle": "Spirit_Hover"
+      }
+    },
+    "brave_spirit": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor04_brave_spirit.glb",
+      "height": 1.05,
+      "rotationY": 0,
+      "cacheBounds": true,
+      "clips": {
+        "idle": "Spirit_Hover"
+      }
+    },
+    "ganqiao": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor03_ganqiao_initial_motion.glb",
+      "height": 1,
+      "rotationY": 0,
+      "cacheBounds": true,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "hit": "Flinch",
+        "stun": "Dazed",
+        "die": "Fall",
+        "attack": "Swipe"
+      }
+    },
+    "jiasen": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor08_jiasen_motion.glb",
+      "height": 1.4,
+      "rotationY": 0,
+      "cacheBounds": true,
+      "clips": {
+        "idle": "Idle",
+        "run": "Stride",
+        "attack": "Strike",
+        "hit": "Flinch",
+        "stun": "Stagger",
+        "die": "Fall"
+      }
+    },
+    "folaidi": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor05_folaidi_motion.glb",
+      "height": 1.9,
+      "rotationY": 0,
+      "cacheBounds": true,
+      "clips": {
+        "idle": "Idle",
+        "run": "Stride",
+        "backstep": "Backstep",
+        "attack": "Throw",
+        "hit": "Flinch",
+        "stun": "Stagger",
+        "die": "Fall",
+        "spawn": "Emerge",
+        "skill1": "Stomp",
+        "skill2": "Rush",
+        "skill3": "Call"
+      }
+    },
+    "boss": null,
+    "nightmare": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor03_nightmare_motion.glb",
+      "height": 2.1,
+      "rotationY": 0,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "attackWindup": "Idle",
+        "attack1": "Punch_L",
+        "attack2": "Punch_R",
+        "dodge": "Dodge",
+        "hit": "Hit_Recoil",
+        "stun": "Stun",
+        "die": "Die",
+        "attack3": "Spin_Kick",
+        "skill1": "Dash",
+        "skill2": "Drones",
+        "skill3": "Shout",
+        "ult": "Arsenal"
+      }
+    },
+    "qian_school": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor09_qian_school_motion.glb",
+      "height": 2.1,
+      "rotationY": 0,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "hit": "Flinch",
+        "stun": "Dazed",
+        "die": "Fall",
+        "attack": "Strike",
+        "skill1": "Fan",
+        "skill2": "Charge",
+        "skill3": "Summon"
+      }
+    },
+    "lan_school": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor10_lan_school_motion.glb",
+      "height": 2.7,
+      "rotationY": 0,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "hit": "Flinch",
+        "stun": "Dazed",
+        "die": "Fall",
+        "attack": "Strike",
+        "skill1": "Whistle",
+        "skill2": "Spread",
+        "skill3": "Slam"
+      }
+    },
+    "ganqiao_mid": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor03_ganqiao_mid_motion.glb",
+      "height": 1.7,
+      "rotationY": 0,
+      "cacheBounds": true,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "hit": "Flinch",
+        "stun": "Dazed",
+        "die": "Fall",
+        "attack": "Swipe",
+        "skill1": "Roar",
+        "skill2": "Charge",
+        "skill3": "Slam"
+      }
+    },
+    "ganqiaoFull": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor03_ganqiao_final_motion.glb",
+      "height": 2.65,
+      "rotationY": 0,
+      "cacheBounds": true,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "hit": "Flinch",
+        "stun": "Dazed",
+        "die": "Fall",
+        "attack": "Swipe",
+        "skill1": "Breath",
+        "skill2": "Charge",
+        "skill3": "Slam"
+      }
+    },
+    "jiamang": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor17_jiamang_motion.glb",
+      "height": 1.4,
+      "rotationY": 0,
+      "cacheBounds": true,
+      "clips": {
+        "idle": "Idle",
+        "run": "Stride",
+        "attack": "Strike",
+        "hit": "Flinch",
+        "stun": "Stagger",
+        "die": "Fall",
+        "backstep": "Backstep",
+        "skill1": "Stomp",
+        "skill2": "Rush",
+        "skill3": "Call"
+      }
+    },
+    "junxiong": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor06_junxiong_motion.glb",
+      "height": 1,
+      "rotationY": 0,
+      "cacheBounds": true,
+      "clips": {
+        "idle": "Peek",
+        "attack": "Startle",
+        "hit": "Caught"
+      }
+    },
+    "junxiong_office": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor06_junxiong_office_motion.glb",
+      "height": 1,
+      "rotationY": 0,
+      "cacheBounds": true,
+      "clips": {
+        "idle": "Peek",
+        "attack": "Startle",
+        "hit": "Caught"
+      }
+    },
+    "incubus": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor26_incubus_motion.glb",
+      "height": 2.2,
+      "rotationY": 0,
+      "cacheBounds": true,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "talk": "Talk",
+        "attackWindup": "Windup",
+        "attack1": "Punch",
+        "attack2": "Hook",
+        "attack3": "Sweep",
+        "skill1": "Dash",
+        "skill2": "Drones",
+        "skill3": "Shout",
+        "ult": "King",
+        "wave": "Wave",
+        "finalDash": "FinalDash",
+        "finalQuake": "Quake",
+        "spawn": "Awaken",
+        "hit": "Hit",
+        "die": "Fall"
+      }
+    },
+    "incubus_final": {
+      "url": "assets/runtime/stage-art/brave_guy_charactor26_incubus_final_motion.glb",
+      "height": 2.2,
+      "rotationY": 0,
+      "cacheBounds": true,
+      "clips": {
+        "idle": "Idle",
+        "run": "Run",
+        "talk": "Talk",
+        "attackWindup": "Windup",
+        "attack1": "Punch",
+        "attack2": "Hook",
+        "attack3": "Sweep",
+        "skill1": "Dash",
+        "skill2": "Drones",
+        "skill3": "Shout",
+        "ult": "King",
+        "wave": "Wave",
+        "finalDash": "FinalDash",
+        "finalQuake": "Quake",
+        "spawn": "Awaken",
+        "hit": "Hit",
+        "die": "Fall"
+      }
+    }
+  },
+  "audio": {
+    "bgm_battle": "assets/runtime/audio/music/brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.ogg",
+    "bgm_boss": "assets/runtime/audio/music/brave_guy_bgm02_boss.ogg",
+    "bgm_boss_rage": "assets/runtime/audio/music/brave_guy_bgm14_boss_rage.ogg",
+    "bgm_boss_folaidiKing": "assets/runtime/audio/music/brave_guy_bgm04_boss_folaidiKing_ar093_loop_v01.ogg",
+    "bgm_boss_qian": "assets/runtime/audio/music/brave_guy_bgm12_boss_qian_ar093_loop_v01.ogg",
+    "bgm_boss_qianBiz": "assets/runtime/audio/music/brave_guy_bgm13_boss_qianBiz.ogg",
+    "bgm_boss_lan": "assets/runtime/audio/music/brave_guy_bgm09_boss_lan_ar093_loop_v01.ogg",
+    "bgm_boss_midKing": "assets/runtime/audio/music/brave_guy_bgm11_boss_midKing_ar093_loop_v01.ogg",
+    "bgm_boss_kabanKing": "assets/runtime/audio/music/brave_guy_bgm08_boss_kabanKing.ogg",
+    "bgm_boss_duo": "assets/runtime/audio/music/brave_guy_bgm03_boss_duo.ogg",
+    "bgm_boss_lanMgr": "assets/runtime/audio/music/brave_guy_bgm10_boss_lanMgr.ogg",
+    "bgm_boss_ganqiaoFull": "assets/runtime/audio/music/brave_guy_bgm05_boss_ganqiaoFull.ogg",
+    "bgm_boss_guan": "assets/runtime/audio/music/brave_guy_bgm06_boss_guan.ogg",
+    "bgm_stage_3_6": "assets/runtime/audio/music/brave_guy_bgm34_stage_3_6_finance.ogg",
+    "bgm_stage_3_7": "assets/runtime/audio/music/brave_guy_bgm35_stage_3_7_blame_meeting.ogg",
+    "bgm_boss_jiamangKing": "assets/runtime/audio/music/brave_guy_bgm07_boss_jiamangKing.ogg",
+    "bgm_victory": "assets/runtime/audio/music/brave_guy_bgm40_victory.ogg",
+    "bgm_stage_1_0": "assets/runtime/audio/music/brave_guy_bgm21_stage_1_0_dorm.ogg",
+    "bgm_stage_1_1": "assets/runtime/audio/music/brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.ogg",
+    "bgm_stage_1_2": "assets/runtime/audio/music/brave_guy_bgm23_stage_1_2_basketball_court.ogg",
+    "bgm_stage_1_3": "assets/runtime/audio/music/brave_guy_bgm24_stage_1_3_instructor_office.ogg",
+    "bgm_stage_1_4": "assets/runtime/audio/music/brave_guy_bgm25_stage_1_4_nightmare_gate.ogg",
+    "bgm_stage_2_1": "assets/runtime/audio/music/brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v01.ogg",
+    "bgm_stage_2_2": "assets/runtime/audio/music/brave_guy_bgm27_stage_2_2_hell_village.ogg",
+    "bgm_stage_3_0": "assets/runtime/audio/music/brave_guy_bgm28_stage_3_0_overtime_desk.ogg",
+    "bgm_stage_3_1": "assets/runtime/audio/music/brave_guy_bgm29_stage_3_1_clockin_lobby.ogg",
+    "bgm_stage_3_2": "assets/runtime/audio/music/brave_guy_bgm30_stage_3_2_office_pantry.ogg",
+    "bgm_stage_3_3": "assets/runtime/audio/music/brave_guy_bgm31_stage_3_3_meeting_room.ogg",
+    "bgm_stage_3_4": "assets/runtime/audio/music/brave_guy_bgm32_stage_3_4_customer_service.ogg",
+    "bgm_stage_3_5": "assets/runtime/audio/music/brave_guy_bgm33_stage_3_5_rooftop_office_guan_entrance.ogg",
+    "bgm_stage_4_1": "assets/runtime/audio/music/brave_guy_bgm36_stage_4_1_chairman_incubus.ogg",
+    "bgm_title": "assets/runtime/audio/music/brave_guy_bgm38_title_ar093_loop_v01.ogg",
+    "bgm_transform": "assets/runtime/audio/music/brave_guy_bgm39_transform.ogg",
+    "bgm_defeat": "assets/runtime/audio/music/brave_guy_bgm19_defeat.ogg",
+    "bgm_talk": "assets/runtime/audio/music/brave_guy_bgm37_talk.ogg",
+    "bgm_ending": "assets/runtime/audio/music/brave_guy_bgm20_ending.ogg",
+    "bgm_credits": "assets/runtime/audio/music/brave_guy_bgm18_credits.ogg",
+    "bgm_brave": "assets/runtime/audio/music/brave_guy_bgm15_brave_ar093_loop_v01.ogg"
+  },
+  "sfx": {
+    "punch_1": "assets/runtime/audio/sfx/brave/brave_guy_sfx17_brave_swing_whoosh.wav",
+    "hit_1": "assets/runtime/audio/sfx/brave/brave_guy_sfx14_brave_hit_light.wav",
+    "enemy_down_1": "assets/runtime/audio/sfx/seal/brave_guy_sfx123_seal_enemy_down_1.wav",
+    "punch_2": "assets/runtime/audio/sfx/brave/brave_guy_sfx17_brave_swing_whoosh.wav",
+    "hit_2": "assets/runtime/audio/sfx/brave/brave_guy_sfx16_brave_hit_snap.wav",
+    "enemy_down_2": "assets/runtime/audio/sfx/seal/brave_guy_sfx124_seal_enemy_down_2.wav",
+    "punch_3": "assets/runtime/audio/sfx/brave/brave_guy_sfx17_brave_swing_whoosh.wav",
+    "hit_3": "assets/runtime/audio/sfx/brave/brave_guy_sfx15_brave_hit_sharp.wav",
+    "enemy_down_3": "assets/runtime/audio/sfx/seal/brave_guy_sfx125_seal_enemy_down_3.wav",
+    "hit_heavy": "assets/runtime/audio/sfx/brave/brave_guy_sfx13_brave_hit_heavy.wav",
+    "kick_spin": "assets/runtime/audio/sfx/brave/brave_guy_sfx13_brave_hit_heavy.wav",
+    "dodge": "assets/runtime/audio/sfx/clean/brave_guy_sfx36_dodge_clean.wav",
+    "dodge_perfect": "assets/runtime/audio/sfx/clean/brave_guy_sfx38_dodge_perfect_clean.wav",
+    "hurt": "assets/runtime/audio/sfx/brave_guy_sfx69_hurt.mp3",
+    "student_punch": "assets/runtime/audio/sfx/brave/brave_guy_sfx14_brave_hit_light.wav",
+    "dash": "assets/runtime/audio/sfx/seal/brave_guy_sfx122_seal_dash.wav",
+    "ki_shot": "assets/runtime/audio/sfx/seal/brave_guy_sfx134_seal_ki_shot.wav",
+    "ki_blast": "assets/runtime/audio/sfx/seal/brave_guy_sfx133_seal_ki_blast.wav",
+    "quake": "assets/runtime/audio/sfx/brave_guy_sfx110_quake.mp3",
+    "beam_start": "assets/runtime/audio/sfx/seal/brave_guy_sfx115_seal_beam_start.wav",
+    "beam_loop": "assets/runtime/audio/sfx/clean/brave_guy_sfx07_beam_loop_clean.wav",
+    "beam_end": "assets/runtime/audio/sfx/seal/brave_guy_sfx114_seal_beam_end.wav",
+    "beam_hit": "assets/runtime/audio/sfx/brave_guy_sfx05_beam_hit.wav",
+    "courage_full": "assets/runtime/audio/sfx/seal/brave_guy_sfx121_seal_courage_full.wav",
+    "qi_full": "assets/runtime/audio/sfx/seal/brave_guy_sfx142_seal_qi_full.wav",
+    "revive": "assets/runtime/audio/sfx/seal/brave_guy_sfx143_seal_revive.wav",
+    "wave": "assets/runtime/audio/sfx/brave_guy_sfx176_wave.mp3",
+    "combo_10": "assets/runtime/audio/sfx/brave_guy_sfx23_combo_10.mp3",
+    "combo_50": "assets/runtime/audio/sfx/brave_guy_sfx26_combo_50.mp3",
+    "combo_100": "assets/runtime/audio/sfx/seal/brave_guy_sfx120_seal_combo_100.wav",
+    "win": "assets/runtime/audio/sfx/seal/brave_guy_sfx150_seal_win.wav",
+    "lose": "assets/runtime/audio/sfx/seal/brave_guy_sfx137_seal_lose.wav",
+    "transform_charge": "assets/runtime/audio/sfx/brave_guy_sfx164_transform_charge.mp3",
+    "transform_done": "assets/runtime/audio/sfx/brave_guy_sfx165_transform_done.mp3",
+    "revert": "assets/runtime/audio/sfx/brave_guy_sfx111_revert.mp3",
+    "guilt_tick": "assets/runtime/audio/sfx/clean/brave_guy_sfx60_guilt_tick_clean.wav",
+    "guilt_crack": "assets/runtime/audio/sfx/brave/brave_guy_sfx15_brave_hit_sharp.wav",
+    "guilt_burst": "assets/runtime/audio/sfx/clean/brave_guy_sfx56_guilt_burst_clean.wav",
+    "spawn": "assets/runtime/audio/sfx/brave_guy_sfx151_spawn.mp3",
+    "enemy_fly": "assets/runtime/audio/sfx/brave_guy_sfx45_enemy_fly.mp3",
+    "guard": "assets/runtime/audio/sfx/seal/brave_guy_sfx128_seal_guard.wav",
+    "mask_off": "assets/runtime/audio/sfx/brave_guy_sfx93_mask_off.mp3",
+    "enemy_shot": "assets/runtime/audio/sfx/brave_guy_sfx46_enemy_shot.mp3",
+    "boss_warn": "assets/runtime/audio/sfx/seal/brave_guy_sfx119_seal_boss_warn.wav",
+    "boss_slam": "assets/runtime/audio/sfx/seal/brave_guy_sfx118_seal_boss_slam.wav",
+    "junxiong_pop": "assets/runtime/audio/sfx/clean/brave_guy_sfx83_junxiong_pop_clean.wav",
+    "stage_select": "assets/runtime/audio/sfx/seal/brave_guy_sfx144_seal_stage_select.wav",
+    "dialog_next": "assets/runtime/audio/sfx/brave_guy_sfx33_dialog_next.wav",
+    "ui_tap": "assets/runtime/audio/sfx/seal/brave_guy_sfx149_seal_ui_tap.wav",
+    "ui_confirm": "assets/runtime/audio/sfx/seal/brave_guy_sfx148_seal_ui_confirm.wav",
+    "ui_back": "assets/runtime/audio/sfx/seal/brave_guy_sfx147_seal_ui_back.wav",
+    "notify": "assets/runtime/audio/sfx/seal/brave_guy_sfx138_seal_notify.wav",
+    "punch_clock": "assets/runtime/audio/sfx/clean/brave_guy_sfx107_punch_clock_clean.wav",
+    "lock_switch": "assets/runtime/audio/sfx/seal/brave_guy_sfx136_seal_lock_switch.wav",
+    "bubble": "assets/runtime/audio/sfx/clean/brave_guy_sfx19_bubble_clean.wav",
+    "pan_fly": "assets/runtime/audio/sfx/clean/brave_guy_sfx97_pan_fly_clean.wav",
+    "pan_hit": "assets/runtime/audio/sfx/brave_guy_sfx98_pan_hit.mp3",
+    "applause": "assets/runtime/audio/sfx/brave_guy_sfx02_applause_crowd.mp3",
+    "chips": "assets/runtime/audio/sfx/clean/brave_guy_sfx21_chips_clean.wav",
+    "whistle": "assets/runtime/audio/sfx/brave_guy_sfx177_whistle.mp3",
+    "fan": "assets/runtime/audio/sfx/brave_guy_sfx47_fan.mp3",
+    "pie": "assets/runtime/audio/sfx/brave_guy_sfx99_pie.mp3",
+    "folaidi_tick": "assets/runtime/audio/sfx/clean/brave_guy_sfx53_folaidi_tick_clean.wav",
+    "folaidi_flicker": "assets/runtime/audio/sfx/brave_guy_sfx48_folaidi_flicker.mp3",
+    "folaidi_rise": "assets/runtime/audio/sfx/brave_guy_sfx51_folaidi_rise.mp3",
+    "folaidi_reveal": "assets/runtime/audio/sfx/clean/brave_guy_sfx50_folaidi_reveal_clean.wav",
+    "swing": [
+      "assets/runtime/audio/sfx/brave/brave_guy_sfx17_brave_swing_whoosh.wav"
+    ],
+    "hit": [
+      "assets/runtime/audio/sfx/brave/brave_guy_sfx14_brave_hit_light.wav",
+      "assets/runtime/audio/sfx/brave/brave_guy_sfx16_brave_hit_snap.wav",
+      "assets/runtime/audio/sfx/brave/brave_guy_sfx15_brave_hit_sharp.wav"
+    ],
+    "enemy_down": [
+      "assets/runtime/audio/sfx/seal/brave_guy_sfx123_seal_enemy_down_1.wav",
+      "assets/runtime/audio/sfx/seal/brave_guy_sfx124_seal_enemy_down_2.wav",
+      "assets/runtime/audio/sfx/seal/brave_guy_sfx125_seal_enemy_down_3.wav",
+      "assets/runtime/audio/sfx/seal/brave_guy_sfx126_seal_enemy_down_4.wav",
+      "assets/runtime/audio/sfx/seal/brave_guy_sfx127_seal_enemy_down_5.wav"
+    ],
+    "crit": "assets/runtime/audio/sfx/brave/brave_guy_sfx13_brave_hit_heavy.wav",
+    "boom": "assets/runtime/audio/sfx/seal/brave_guy_sfx116_seal_boom.wav",
+    "skill": "assets/runtime/audio/sfx/brave_guy_sfx165_transform_done.mp3",
+    "shoot": "assets/runtime/audio/sfx/brave_guy_sfx46_enemy_shot.mp3",
+    "ui": "assets/runtime/audio/sfx/seal/brave_guy_sfx146_seal_ui.wav",
+    "tf_stars": "assets/runtime/audio/sfx/brave_guy_sfx163_tf_stars.mp3",
+    "tf_silhouette": "assets/runtime/audio/sfx/clean/brave_guy_sfx162_tf_silhouette_clean.wav",
+    "tf_glove": "assets/runtime/audio/sfx/brave_guy_sfx154_tf_glove.mp3",
+    "tf_knee": "assets/runtime/audio/sfx/brave_guy_sfx158_tf_knee.mp3",
+    "tf_jacket": "assets/runtime/audio/sfx/brave_guy_sfx157_tf_jacket.mp3",
+    "tf_hair": "assets/runtime/audio/sfx/clean/brave_guy_sfx156_tf_hair_clean.wav",
+    "tf_scarf": "assets/runtime/audio/sfx/brave_guy_sfx160_tf_scarf.mp3",
+    "tf_pose": "assets/runtime/audio/sfx/brave_guy_sfx159_tf_pose.mp3",
+    "crowd_cheer": "assets/runtime/audio/sfx/clean/brave_guy_sfx30_crowd_cheer_clean.wav",
+    "victory_human_cheer": "assets/runtime/audio/sfx/brave_guy_sfx175_victory_human_cheer_user.wav",
+    "enemy_down_4": "assets/runtime/audio/sfx/seal/brave_guy_sfx126_seal_enemy_down_4.wav",
+    "enemy_down_5": "assets/runtime/audio/sfx/seal/brave_guy_sfx127_seal_enemy_down_5.wav",
+    "boss_appear": "assets/runtime/audio/sfx/seal/brave_guy_sfx117_seal_boss_appear.wav",
+    "boss_ko": "assets/runtime/audio/sfx/brave_guy_sfx10_boss_defeat_ko_user.wav"
+  }
+}

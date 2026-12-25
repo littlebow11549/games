@@ -1,0 +1,2494 @@
+{
+  "status": "DRAFT_ONLY; NO SOURCE OR RUNTIME GIT CHANGE; NO DEPLOY",
+  "baselineHead": "6094551e06d40f0ec7eb4c41cee7cdcdc601c27a",
+  "tracks": [
+    {
+      "slot": "bgm_title",
+      "sourceFile": "AR093_bgm_title_A.flac",
+      "sourceSha256": "8e2144199d677628f0d6fe392db1fa577dd391ed6c7c12732607cfa10a2a083e",
+      "originalManifestPath": "assets/runtime/audio/music/brave_guy_bgm38_title.ogg",
+      "draftManifestPath": "assets/runtime/audio/music/brave_guy_bgm38_title_ar093_loop_v01.ogg",
+      "masterDuration": 93.48,
+      "sourceBpm": 139.1,
+      "selectionFlags": [],
+      "edit": {
+        "grid": {
+          "bpm": 139.1,
+          "beat_s": 0.4313,
+          "phase_s": 0.1
+        },
+        "start": 6.547,
+        "end": 89.367,
+        "duration": 82.82,
+        "estimatedBars": 48,
+        "similarity": {
+          "score": 0.9112,
+          "key": 0.8982,
+          "spec": 0.9626,
+          "pre": 0.8523,
+          "energy": 1.8066,
+          "onset": 0.8153,
+          "beatError": 0.0044
+        },
+        "alternatives": [
+          {
+            "start": 10.427,
+            "end": 86.367,
+            "bars": 44,
+            "score": 0.9029
+          },
+          {
+            "start": 10.427,
+            "end": 86.367,
+            "bars": 44,
+            "score": 0.9029
+          },
+          {
+            "start": 3.087,
+            "end": 85.927,
+            "bars": 48,
+            "score": 0.9027
+          },
+          {
+            "start": 3.087,
+            "end": 85.927,
+            "bars": 48,
+            "score": 0.9027
+          }
+        ],
+        "status": "INFERRED_BAR_GRID; NOT_EAR_VERIFIED"
+      },
+      "preGainLoudness": {
+        "i": -15.57,
+        "tp": -4.08,
+        "lra": 2.2,
+        "threshold": -25.57
+      },
+      "gainDb": 2.28,
+      "technicalPass": true,
+      "strongSimilarity": true,
+      "status": "HIGH_SIMILARITY_DRAFT_REVIEW_REQUIRED",
+      "listenStatus": "Pending direct three-pass reviewer audition; automatic bar phase and source no-human-voice tags do not establish musical seam/voice acceptance",
+      "files": {
+        "wav": {
+          "name": "brave_guy_bgm38_title_ar093_loop_v01.wav",
+          "bytes": 15901518,
+          "sha256": "6fef61b39cc5ae486c670bb341a75e6a211d88df7d47538d900e4c2a0cfa3145",
+          "loudness": {
+            "i": -13.29,
+            "tp": -1.8,
+            "lra": 2.2,
+            "threshold": -23.29
+          },
+          "qa": {
+            "decodedSamples": 3975360,
+            "decodedDuration": 82.82,
+            "durationErrorMs": 0,
+            "peakSampleDb": -1.8045,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -80.7666,
+            "firstSamples": [
+              0,
+              0
+            ],
+            "lastSamples": [
+              0,
+              3
+            ]
+          }
+        },
+        "ogg": {
+          "name": "brave_guy_bgm38_title_ar093_loop_v01.ogg",
+          "bytes": 1936100,
+          "sha256": "f7b2dd631e0d72a93b47a0be1a5bec4cd7cd809822ba10b17284cff5f4a35c9e",
+          "loudness": {
+            "i": -13.45,
+            "tp": -2.28,
+            "lra": 2.2,
+            "threshold": -23.45
+          },
+          "qa": {
+            "decodedSamples": 3975360,
+            "decodedDuration": 82.82,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.2806,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -55.5017,
+            "firstSamples": [
+              3,
+              0
+            ],
+            "lastSamples": [
+              58,
+              2
+            ]
+          }
+        },
+        "mp3": {
+          "name": "brave_guy_bgm38_title_ar093_loop_v01.mp3",
+          "bytes": 1952205,
+          "sha256": "519a6f1f21d05741bfeaed1f2bd81b082bf93a7850d60105895e547bf032094f",
+          "loudness": {
+            "i": -13.29,
+            "tp": -1.68,
+            "lra": 2.2,
+            "threshold": -23.29
+          },
+          "qa": {
+            "decodedSamples": 3975360,
+            "decodedDuration": 82.82,
+            "durationErrorMs": 0,
+            "peakSampleDb": -1.6914,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -53.6588,
+            "firstSamples": [
+              -6,
+              60
+            ],
+            "lastSamples": [
+              14,
+              -8
+            ]
+          }
+        },
+        "seamReview": {
+          "name": "brave_guy_bgm38_title_ar093_loop_v01_3joins.wav",
+          "bytes": 2426924,
+          "sha256": "3df79faf25e5ca46c362aa3ccbed5f5b8b9f56d89d77203f3c2d7c6e82888daf"
+        }
+      },
+      "finalTechnicalPass": true,
+      "sourceUnchanged": true,
+      "formatAndLeadingSilence": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      },
+      "runtimeHashesVerified": true,
+      "voiceScreen": "Suno listening check: voice-like synth not human; 23–46s candidate passage; no verified seam.",
+      "reviewerStatus": "READY_FOR_3_JOIN_REVIEW"
+    },
+    {
+      "slot": "bgm_stage_1_1",
+      "sourceFile": "AR093_bgm_stage_1_1_重試A.flac",
+      "sourceSha256": "0842963b07cb100b2fa84bd37248335e81f658ed394a5ddba56828d83b505288",
+      "originalManifestPath": "assets/runtime/audio/music/brave_guy_bgm22_stage_1_1_school_corridor.ogg",
+      "draftManifestPath": "assets/runtime/audio/music/brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.ogg",
+      "masterDuration": 94.64,
+      "sourceBpm": 147.6,
+      "selectionFlags": [],
+      "edit": {
+        "grid": {
+          "bpm": 146.3,
+          "beat_s": 0.4101,
+          "phase_s": 0.19
+        },
+        "start": 6.327,
+        "end": 91.647,
+        "duration": 85.32,
+        "estimatedBars": 52,
+        "similarity": {
+          "score": 0.9063,
+          "key": 0.9227,
+          "spec": 0.992,
+          "pre": 0.8672,
+          "energy": 2.0425,
+          "onset": 0.667,
+          "beatError": 0.0386
+        },
+        "alternatives": [
+          {
+            "start": 12.907,
+            "end": 91.647,
+            "bars": 48,
+            "score": 0.892
+          },
+          {
+            "start": 12.907,
+            "end": 91.647,
+            "bars": 48,
+            "score": 0.892
+          },
+          {
+            "start": 13.307,
+            "end": 92.047,
+            "bars": 48,
+            "score": 0.8908
+          },
+          {
+            "start": 6.327,
+            "end": 85.047,
+            "bars": 48,
+            "score": 0.8858
+          }
+        ],
+        "status": "INFERRED_BAR_GRID; NOT_EAR_VERIFIED"
+      },
+      "preGainLoudness": {
+        "i": -15.02,
+        "tp": -4.27,
+        "lra": 2.2,
+        "threshold": -25.02
+      },
+      "gainDb": 2.02,
+      "technicalPass": true,
+      "strongSimilarity": true,
+      "status": "HIGH_SIMILARITY_DRAFT_REVIEW_REQUIRED",
+      "listenStatus": "Pending direct three-pass reviewer audition; automatic bar phase and source no-human-voice tags do not establish musical seam/voice acceptance",
+      "files": {
+        "wav": {
+          "name": "brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.wav",
+          "bytes": 16381518,
+          "sha256": "fc003dc88b120f3c1a2aadb6d7e27c7b54a8f947dc7c2b3cba5b2e4f95d86e1f",
+          "loudness": {
+            "i": -13,
+            "tp": -2.25,
+            "lra": 2.2,
+            "threshold": -23
+          },
+          "qa": {
+            "decodedSamples": 4095360,
+            "decodedDuration": 85.32,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.2555,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -57.2447,
+            "firstSamples": [
+              0,
+              0
+            ],
+            "lastSamples": [
+              45,
+              40
+            ]
+          }
+        },
+        "ogg": {
+          "name": "brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.ogg",
+          "bytes": 1876916,
+          "sha256": "134c5c107fa2a00d711baffee2c56d0d9969b767a51dea7774f5a877187ab922",
+          "loudness": {
+            "i": -13.12,
+            "tp": -2.19,
+            "lra": 2.2,
+            "threshold": -23.12
+          },
+          "qa": {
+            "decodedSamples": 4095360,
+            "decodedDuration": 85.32,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.1877,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -53.9181,
+            "firstSamples": [
+              14,
+              -2
+            ],
+            "lastSamples": [
+              80,
+              14
+            ]
+          }
+        },
+        "mp3": {
+          "name": "brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.mp3",
+          "bytes": 2023725,
+          "sha256": "de8321ec5e2783895f94af3477825225fee9fad5b4e49f28f7b17131dff20d24",
+          "loudness": {
+            "i": -13,
+            "tp": -2.18,
+            "lra": 2.2,
+            "threshold": -23
+          },
+          "qa": {
+            "decodedSamples": 4095360,
+            "decodedDuration": 85.32,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.1935,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -52.0327,
+            "firstSamples": [
+              -15,
+              26
+            ],
+            "lastSamples": [
+              67,
+              38
+            ]
+          }
+        },
+        "seamReview": {
+          "name": "brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01_3joins.wav",
+          "bytes": 2426924,
+          "sha256": "53112e90e80a36fe1bc2cbb2cec66fa6ae034a24cea6b2f7bdb5b1f1aafe96b4"
+        }
+      },
+      "alias": {
+        "slot": "bgm_battle",
+        "old": "assets/runtime/audio/music/brave_guy_bgm01_battle.ogg",
+        "draft": "assets/runtime/audio/music/brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.ogg"
+      },
+      "finalTechnicalPass": true,
+      "sourceUnchanged": true,
+      "formatAndLeadingSilence": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      },
+      "runtimeHashesVerified": true,
+      "voiceScreen": {
+        "status": "automatic_tag_screen_only",
+        "human_voice": null
+      },
+      "reviewerStatus": "READY_FOR_3_JOIN_REVIEW"
+    },
+    {
+      "slot": "bgm_brave",
+      "sourceFile": "AR093_bgm_brave_B.flac",
+      "sourceSha256": "5b53e1d403acbbb83e5f856be3b36a7634e75dd218eea90035037f50bceeaa4a",
+      "originalManifestPath": "assets/runtime/audio/music/brave_guy_bgm15_brave.ogg",
+      "draftManifestPath": "assets/runtime/audio/music/brave_guy_bgm15_brave_ar093_loop_v01.ogg",
+      "masterDuration": 97.2,
+      "sourceBpm": 162,
+      "selectionFlags": [
+        "自動標記女聲，Suno聆聽判作合成器，仍需實聽"
+      ],
+      "edit": {
+        "grid": {
+          "bpm": 162.2,
+          "beat_s": 0.3699,
+          "phase_s": 0.21
+        },
+        "start": 14.947,
+        "end": 86.007,
+        "duration": 71.06,
+        "estimatedBars": 48,
+        "similarity": {
+          "score": 0.8672,
+          "key": 0.8687,
+          "spec": 0.9893,
+          "pre": 0.9106,
+          "energy": 2.2239,
+          "onset": 0.6655,
+          "beatError": 0.0989
+        },
+        "alternatives": [
+          {
+            "start": 15.327,
+            "end": 86.387,
+            "bars": 48,
+            "score": 0.8638
+          },
+          {
+            "start": 15.327,
+            "end": 86.387,
+            "bars": 48,
+            "score": 0.8638
+          },
+          {
+            "start": 15.327,
+            "end": 80.467,
+            "bars": 44,
+            "score": 0.8521
+          },
+          {
+            "start": 15.327,
+            "end": 80.467,
+            "bars": 44,
+            "score": 0.8521
+          }
+        ],
+        "status": "INFERRED_BAR_GRID; NOT_EAR_VERIFIED"
+      },
+      "preGainLoudness": {
+        "i": -15.05,
+        "tp": -4.7,
+        "lra": 2,
+        "threshold": -25.05
+      },
+      "gainDb": 2.05,
+      "technicalPass": true,
+      "strongSimilarity": true,
+      "status": "HIGH_SIMILARITY_DRAFT_REVIEW_REQUIRED",
+      "listenStatus": "Pending direct three-pass reviewer audition; automatic bar phase and source no-human-voice tags do not establish musical seam/voice acceptance",
+      "files": {
+        "wav": {
+          "name": "brave_guy_bgm15_brave_ar093_loop_v01.wav",
+          "bytes": 13643598,
+          "sha256": "7ecf83fca10197af0d33680d73e97630a324be8ce426e44b25ff5a391940612f",
+          "loudness": {
+            "i": -12.99,
+            "tp": -2.65,
+            "lra": 2,
+            "threshold": -22.99
+          },
+          "qa": {
+            "decodedSamples": 3410880,
+            "decodedDuration": 71.06,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.6474,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -59.4276,
+            "firstSamples": [
+              0,
+              0
+            ],
+            "lastSamples": [
+              -15,
+              35
+            ]
+          }
+        },
+        "ogg": {
+          "name": "brave_guy_bgm15_brave_ar093_loop_v01.ogg",
+          "bytes": 1641697,
+          "sha256": "0d7871ac5f327a04062e84919eaccc9d8c60acc6db798a8c1cdd59af93298e08",
+          "loudness": {
+            "i": -13.15,
+            "tp": -2.89,
+            "lra": 2,
+            "threshold": -23.15
+          },
+          "qa": {
+            "decodedSamples": 3410880,
+            "decodedDuration": 71.06,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.8947,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -50.7545,
+            "firstSamples": [
+              -14,
+              -17
+            ],
+            "lastSamples": [
+              -76,
+              78
+            ]
+          }
+        },
+        "mp3": {
+          "name": "brave_guy_bgm15_brave_ar093_loop_v01.mp3",
+          "bytes": 1684941,
+          "sha256": "db43cddb3be938ddd9e6bdb2e8b327fad6fe144209c8dab98081206f26f81b7e",
+          "loudness": {
+            "i": -12.98,
+            "tp": -2.23,
+            "lra": 1.9,
+            "threshold": -22.98
+          },
+          "qa": {
+            "decodedSamples": 3410880,
+            "decodedDuration": 71.06,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.2346,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -48.4406,
+            "firstSamples": [
+              92,
+              -85
+            ],
+            "lastSamples": [
+              -2,
+              39
+            ]
+          }
+        },
+        "seamReview": {
+          "name": "brave_guy_bgm15_brave_ar093_loop_v01_3joins.wav",
+          "bytes": 2426924,
+          "sha256": "a6a5e57336985d080e308f3589477b702a2383105a8d1d5572a48e679ce69391"
+        }
+      },
+      "finalTechnicalPass": true,
+      "sourceUnchanged": true,
+      "formatAndLeadingSilence": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      },
+      "runtimeHashesVerified": true,
+      "voiceScreen": "Dedicated Suno full 97.2 sec listen 674e32c7-7ab9-4813-ad61-614d4d82ab17 no human voice detected (medium confidence); automated female-vocal tag conflict, retain note. User selected B.",
+      "reviewerStatus": "READY_FOR_3_JOIN_REVIEW"
+    },
+    {
+      "slot": "bgm_stage_1_0",
+      "sourceFile": "AR093_bgm_stage_1_0_B.flac",
+      "sourceSha256": "0c3c4dea028fe97237ad8b734ae649376ced35cd1b5a9462545a6a324c19fa56",
+      "originalManifestPath": "assets/runtime/audio/music/brave_guy_bgm21_stage_1_0_dorm.ogg",
+      "draftManifestPath": "assets/runtime/audio/music/brave_guy_bgm21_stage_1_0_dorm_ar093_loop_v01.ogg",
+      "masterDuration": 79.2,
+      "sourceBpm": 123,
+      "selectionFlags": [],
+      "edit": {
+        "grid": {
+          "bpm": 123,
+          "beat_s": 0.4878,
+          "phase_s": 0.15
+        },
+        "start": 6.487,
+        "end": 68.927,
+        "duration": 62.44,
+        "estimatedBars": 32,
+        "similarity": {
+          "score": 0.8081,
+          "key": 0.8238,
+          "spec": 0.9692,
+          "pre": 0.7772,
+          "energy": 3.7433,
+          "onset": 0.5702,
+          "beatError": 0.002
+        },
+        "alternatives": [
+          {
+            "start": 5.507,
+            "end": 67.947,
+            "bars": 32,
+            "score": 0.7852
+          },
+          {
+            "start": 5.507,
+            "end": 67.947,
+            "bars": 32,
+            "score": 0.7852
+          },
+          {
+            "start": 7.967,
+            "end": 70.387,
+            "bars": 32,
+            "score": 0.7849
+          },
+          {
+            "start": 4.527,
+            "end": 66.967,
+            "bars": 32,
+            "score": 0.7826
+          }
+        ],
+        "status": "INFERRED_BAR_GRID; NOT_EAR_VERIFIED"
+      },
+      "preGainLoudness": {
+        "i": -15.5,
+        "tp": -4.42,
+        "lra": 4,
+        "threshold": -25.5
+      },
+      "gainDb": 2.5,
+      "technicalPass": true,
+      "strongSimilarity": false,
+      "status": "MUSICAL_SEAM_UNCERTAIN_HOLD",
+      "listenStatus": "Pending direct three-pass reviewer audition; automatic bar phase and source no-human-voice tags do not establish musical seam/voice acceptance",
+      "files": {
+        "wav": {
+          "name": "brave_guy_bgm21_stage_1_0_dorm_ar093_loop_v01.wav",
+          "bytes": 11988558,
+          "sha256": "f9dccd0990f1a709acf0bf1d983d057fe1abfb180dc91a9a081e78954633d3af",
+          "loudness": {
+            "i": -13,
+            "tp": -1.92,
+            "lra": 4,
+            "threshold": -23
+          },
+          "qa": {
+            "decodedSamples": 2997120,
+            "decodedDuration": 62.44,
+            "durationErrorMs": 0,
+            "peakSampleDb": -1.9244,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -66.2266,
+            "firstSamples": [
+              0,
+              0
+            ],
+            "lastSamples": [
+              0,
+              16
+            ]
+          }
+        },
+        "ogg": {
+          "name": "brave_guy_bgm21_stage_1_0_dorm_ar093_loop_v01.ogg",
+          "bytes": 1370143,
+          "sha256": "a3dc27a17c01d7234bda7766d33e5f33eae6f4d8432fa90016414883bc108b6e",
+          "loudness": {
+            "i": -13.07,
+            "tp": -1.53,
+            "lra": 4.1,
+            "threshold": -23.07
+          },
+          "qa": {
+            "decodedSamples": 2997120,
+            "decodedDuration": 62.44,
+            "durationErrorMs": 0,
+            "peakSampleDb": -1.5296,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -53.6588,
+            "firstSamples": [
+              33,
+              4
+            ],
+            "lastSamples": [
+              -35,
+              17
+            ]
+          }
+        },
+        "mp3": {
+          "name": "brave_guy_bgm21_stage_1_0_dorm_ar093_loop_v01.mp3",
+          "bytes": 1520205,
+          "sha256": "3b19a45af34eb2b753bdc51d115f758e6f9200119269d3ed750681a4e4e89518",
+          "loudness": {
+            "i": -12.99,
+            "tp": -1.82,
+            "lra": 4.1,
+            "threshold": -22.99
+          },
+          "qa": {
+            "decodedSamples": 2997120,
+            "decodedDuration": 62.44,
+            "durationErrorMs": 0,
+            "peakSampleDb": -1.815,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -57.0538,
+            "firstSamples": [
+              -16,
+              20
+            ],
+            "lastSamples": [
+              -19,
+              66
+            ]
+          }
+        },
+        "seamReview": {
+          "name": "brave_guy_bgm21_stage_1_0_dorm_ar093_loop_v01_3joins.wav",
+          "bytes": 2426924,
+          "sha256": "59275d9464578bd9c3dc66efe4289a38d1f9910d12b4ec968e0498337acc90b4"
+        }
+      },
+      "finalTechnicalPass": true,
+      "sourceUnchanged": true,
+      "formatAndLeadingSilence": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      },
+      "runtimeHashesVerified": true,
+      "voiceScreen": {
+        "status": "automatic_tag_screen_only",
+        "human_voice": null
+      },
+      "reviewerStatus": "HOLD_MUSICAL_SEAM_UNCERTAIN"
+    },
+    {
+      "slot": "bgm_stage_2_1",
+      "sourceFile": "AR093_bgm_stage_2_1_A.flac",
+      "sourceSha256": "4a77a66cd87b6bbb44af75fc15644399aa9a645277ae5bbce454b8087de2d15f",
+      "originalManifestPath": "assets/runtime/audio/music/brave_guy_bgm26_stage_2_1_dark_forest.ogg",
+      "draftManifestPath": "assets/runtime/audio/music/brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v01.ogg",
+      "masterDuration": 98,
+      "sourceBpm": 127,
+      "selectionFlags": [],
+      "edit": {
+        "grid": {
+          "bpm": 127.1,
+          "beat_s": 0.4721,
+          "phase_s": 0.09
+        },
+        "start": 15.167,
+        "end": 75.627,
+        "duration": 60.46,
+        "estimatedBars": 32,
+        "similarity": {
+          "score": 0.9284,
+          "key": 0.9753,
+          "spec": 0.9917,
+          "pre": 0.8967,
+          "energy": 1.2237,
+          "onset": 0.7783,
+          "beatError": 0.0744
+        },
+        "alternatives": [
+          {
+            "start": 7.167,
+            "end": 90.267,
+            "bars": 44,
+            "score": 0.911
+          },
+          {
+            "start": 14.707,
+            "end": 75.147,
+            "bars": 32,
+            "score": 0.9087
+          },
+          {
+            "start": 14.707,
+            "end": 75.147,
+            "bars": 32,
+            "score": 0.9087
+          },
+          {
+            "start": 14.227,
+            "end": 74.687,
+            "bars": 32,
+            "score": 0.9079
+          }
+        ],
+        "status": "INFERRED_BAR_GRID; NOT_EAR_VERIFIED"
+      },
+      "preGainLoudness": {
+        "i": -14.84,
+        "tp": -4.14,
+        "lra": 2.2,
+        "threshold": -24.84
+      },
+      "gainDb": 1.84,
+      "technicalPass": true,
+      "strongSimilarity": true,
+      "status": "HIGH_SIMILARITY_DRAFT_REVIEW_REQUIRED",
+      "listenStatus": "Pending direct three-pass reviewer audition; automatic bar phase and source no-human-voice tags do not establish musical seam/voice acceptance",
+      "files": {
+        "wav": {
+          "name": "brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v01.wav",
+          "bytes": 11608398,
+          "sha256": "2a02f846550cd20624e7a02c679f7b81ebd0b8bed7d70422d31f21c7c04b149f",
+          "loudness": {
+            "i": -13,
+            "tp": -2.3,
+            "lra": 2.3,
+            "threshold": -23
+          },
+          "qa": {
+            "decodedSamples": 2902080,
+            "decodedDuration": 60.46,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.2955,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -64.2884,
+            "firstSamples": [
+              0,
+              0
+            ],
+            "lastSamples": [
+              19,
+              20
+            ]
+          }
+        },
+        "ogg": {
+          "name": "brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v01.ogg",
+          "bytes": 1386423,
+          "sha256": "a16cc35262c3a440864f142763080919736fb2aea402e49545addbf78ed03f84",
+          "loudness": {
+            "i": -13.09,
+            "tp": -1.68,
+            "lra": 2.3,
+            "threshold": -23.09
+          },
+          "qa": {
+            "decodedSamples": 2902080,
+            "decodedDuration": 60.46,
+            "durationErrorMs": 0,
+            "peakSampleDb": -1.7541,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -61.6817,
+            "firstSamples": [
+              -13,
+              26
+            ],
+            "lastSamples": [
+              -7,
+              -1
+            ]
+          }
+        },
+        "mp3": {
+          "name": "brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v01.mp3",
+          "bytes": 1471533,
+          "sha256": "a9592886775bc5788a165e03acc1108ae4e8f837b43f8dde014e4f7b4145db1e",
+          "loudness": {
+            "i": -13,
+            "tp": -1.99,
+            "lra": 2.3,
+            "threshold": -23
+          },
+          "qa": {
+            "decodedSamples": 2902080,
+            "decodedDuration": 60.46,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.0366,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -46.1187,
+            "firstSamples": [
+              -111,
+              34
+            ],
+            "lastSamples": [
+              51,
+              -62
+            ]
+          }
+        },
+        "seamReview": {
+          "name": "brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v01_3joins.wav",
+          "bytes": 2426924,
+          "sha256": "7b4fc1ce0744cb6a113f1dd9325c6d0a391bdad9875b079910b23a35f141c8b0"
+        }
+      },
+      "finalTechnicalPass": true,
+      "sourceUnchanged": true,
+      "formatAndLeadingSilence": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      },
+      "runtimeHashesVerified": true,
+      "voiceScreen": {
+        "status": "Suno listening agent",
+        "human_voice": false,
+        "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible human singing, wordless vocalizing, chant, speech, or shout; the audio is instrumental.\"}"
+      },
+      "reviewerStatus": "READY_FOR_3_JOIN_REVIEW"
+    },
+    {
+      "slot": "bgm_boss_folaidiKing",
+      "sourceFile": "AR093_bgm_boss_folaidiKing_A.flac",
+      "sourceSha256": "0325306be90cde943c0b901d38e9c3a6755e9f22bee3ecd1a028158ee7e3b2bd",
+      "originalManifestPath": "assets/runtime/audio/music/brave_guy_bgm04_boss_folaidiKing.ogg",
+      "draftManifestPath": "assets/runtime/audio/music/brave_guy_bgm04_boss_folaidiKing_ar093_loop_v01.ogg",
+      "masterDuration": 94.68,
+      "sourceBpm": 148.7,
+      "selectionFlags": [],
+      "edit": {
+        "grid": {
+          "bpm": 147,
+          "beat_s": 0.4082,
+          "phase_s": 0.17
+        },
+        "start": 5.887,
+        "end": 77.767,
+        "duration": 71.88,
+        "estimatedBars": 44,
+        "similarity": {
+          "score": 0.8784,
+          "key": 0.9235,
+          "spec": 0.9889,
+          "pre": 0.9574,
+          "energy": 1.9256,
+          "onset": 0.4999,
+          "beatError": 0.106
+        },
+        "alternatives": [
+          {
+            "start": 4.647,
+            "end": 89.547,
+            "bars": 52,
+            "score": 0.8752
+          },
+          {
+            "start": 4.647,
+            "end": 89.547,
+            "bars": 52,
+            "score": 0.8752
+          },
+          {
+            "start": 14.467,
+            "end": 79.767,
+            "bars": 40,
+            "score": 0.8744
+          },
+          {
+            "start": 13.647,
+            "end": 78.967,
+            "bars": 40,
+            "score": 0.8743
+          }
+        ],
+        "status": "INFERRED_BAR_GRID; NOT_EAR_VERIFIED"
+      },
+      "preGainLoudness": {
+        "i": -15.22,
+        "tp": -4.25,
+        "lra": 2.9,
+        "threshold": -25.27
+      },
+      "gainDb": 2.22,
+      "technicalPass": true,
+      "strongSimilarity": true,
+      "status": "HIGH_SIMILARITY_DRAFT_REVIEW_REQUIRED",
+      "listenStatus": "Pending direct three-pass reviewer audition; automatic bar phase and source no-human-voice tags do not establish musical seam/voice acceptance",
+      "files": {
+        "wav": {
+          "name": "brave_guy_bgm04_boss_folaidiKing_ar093_loop_v01.wav",
+          "bytes": 13801038,
+          "sha256": "d2981628f208186e694439e9b0d63ac43803201c2dab1327abf34434476e4039",
+          "loudness": {
+            "i": -13,
+            "tp": -2.03,
+            "lra": 2.9,
+            "threshold": -23.05
+          },
+          "qa": {
+            "decodedSamples": 3450240,
+            "decodedDuration": 71.88,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.0329,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -72.2472,
+            "firstSamples": [
+              0,
+              0
+            ],
+            "lastSamples": [
+              6,
+              8
+            ]
+          }
+        },
+        "ogg": {
+          "name": "brave_guy_bgm04_boss_folaidiKing_ar093_loop_v01.ogg",
+          "bytes": 1629681,
+          "sha256": "5cec3bdce78cec04cea89fe496fe0c0a5f0071305163d90a6d5a08aea5d98cbc",
+          "loudness": {
+            "i": -13.16,
+            "tp": -2.02,
+            "lra": 3,
+            "threshold": -23.21
+          },
+          "qa": {
+            "decodedSamples": 3450240,
+            "decodedDuration": 71.88,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.1016,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -61.3658,
+            "firstSamples": [
+              -9,
+              -3
+            ],
+            "lastSamples": [
+              6,
+              -31
+            ]
+          }
+        },
+        "mp3": {
+          "name": "brave_guy_bgm04_boss_folaidiKing_ar093_loop_v01.mp3",
+          "bytes": 1725549,
+          "sha256": "96a7428aa49da2f25ac1ba0ba402f4d98b6ef06b98b69987ee7dabc03aae52c5",
+          "loudness": {
+            "i": -12.99,
+            "tp": -2.11,
+            "lra": 2.9,
+            "threshold": -23.04
+          },
+          "qa": {
+            "decodedSamples": 3450240,
+            "decodedDuration": 71.88,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.1418,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -52.4671,
+            "firstSamples": [
+              25,
+              -49
+            ],
+            "lastSamples": [
+              -53,
+              -29
+            ]
+          }
+        },
+        "seamReview": {
+          "name": "brave_guy_bgm04_boss_folaidiKing_ar093_loop_v01_3joins.wav",
+          "bytes": 2426924,
+          "sha256": "a2ba0063e0f0140e8df610506614d75a071f0baf877d3d89d694f470acde946b"
+        }
+      },
+      "finalTechnicalPass": true,
+      "sourceUnchanged": true,
+      "formatAndLeadingSilence": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      },
+      "runtimeHashesVerified": true,
+      "voiceScreen": {
+        "status": "automatic_tag_screen_only",
+        "human_voice": null
+      },
+      "reviewerStatus": "READY_FOR_3_JOIN_REVIEW"
+    },
+    {
+      "slot": "bgm_boss_qian",
+      "sourceFile": "AR093_bgm_boss_qian_B.flac",
+      "sourceSha256": "4a7eda0de4bff69ed9962ad94c2e729a189aa4455e075ccfcb30d2a5bcabaedb",
+      "originalManifestPath": "assets/runtime/audio/music/brave_guy_bgm12_boss_qian.ogg",
+      "draftManifestPath": "assets/runtime/audio/music/brave_guy_bgm12_boss_qian_ar093_loop_v01.ogg",
+      "masterDuration": 85.2,
+      "sourceBpm": 139.7,
+      "selectionFlags": [],
+      "edit": {
+        "grid": {
+          "bpm": 139.7,
+          "beat_s": 0.4295,
+          "phase_s": 0
+        },
+        "start": 13.727,
+        "end": 75.567,
+        "duration": 61.84,
+        "estimatedBars": 36,
+        "similarity": {
+          "score": 0.9001,
+          "key": 0.8701,
+          "spec": 0.9929,
+          "pre": 0.9227,
+          "energy": 1.7508,
+          "onset": 0.8566,
+          "beatError": 0.0159
+        },
+        "alternatives": [
+          {
+            "start": 14.167,
+            "end": 76.007,
+            "bars": 36,
+            "score": 0.8877
+          },
+          {
+            "start": 14.167,
+            "end": 76.007,
+            "bars": 36,
+            "score": 0.8877
+          },
+          {
+            "start": 7.287,
+            "end": 69.147,
+            "bars": 36,
+            "score": 0.8858
+          },
+          {
+            "start": 7.287,
+            "end": 69.147,
+            "bars": 36,
+            "score": 0.8858
+          }
+        ],
+        "status": "INFERRED_BAR_GRID; NOT_EAR_VERIFIED"
+      },
+      "preGainLoudness": {
+        "i": -15.53,
+        "tp": -4.76,
+        "lra": 2.7,
+        "threshold": -25.53
+      },
+      "gainDb": 2.53,
+      "technicalPass": true,
+      "strongSimilarity": true,
+      "status": "HIGH_SIMILARITY_DRAFT_REVIEW_REQUIRED",
+      "listenStatus": "Pending direct three-pass reviewer audition; automatic bar phase and source no-human-voice tags do not establish musical seam/voice acceptance",
+      "files": {
+        "wav": {
+          "name": "brave_guy_bgm12_boss_qian_ar093_loop_v01.wav",
+          "bytes": 11873358,
+          "sha256": "df10777ec847381f9ef9a935090472af65706abd8a59822a6df04833e07eef0c",
+          "loudness": {
+            "i": -13,
+            "tp": -2.23,
+            "lra": 2.7,
+            "threshold": -23
+          },
+          "qa": {
+            "decodedSamples": 2968320,
+            "decodedDuration": 61.84,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.2329,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -61.061,
+            "firstSamples": [
+              0,
+              0
+            ],
+            "lastSamples": [
+              23,
+              29
+            ]
+          }
+        },
+        "ogg": {
+          "name": "brave_guy_bgm12_boss_qian_ar093_loop_v01.ogg",
+          "bytes": 1435411,
+          "sha256": "165dc15526189eccc702bdd9cd45b9fa2a061d8ad18bd09dea185eef7ba7a622",
+          "loudness": {
+            "i": -13.15,
+            "tp": -1.82,
+            "lra": 2.7,
+            "threshold": -23.15
+          },
+          "qa": {
+            "decodedSamples": 2968320,
+            "decodedDuration": 61.84,
+            "durationErrorMs": 0,
+            "peakSampleDb": -1.8891,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -56.3296,
+            "firstSamples": [
+              -32,
+              0
+            ],
+            "lastSamples": [
+              18,
+              48
+            ]
+          }
+        },
+        "mp3": {
+          "name": "brave_guy_bgm12_boss_qian_ar093_loop_v01.mp3",
+          "bytes": 1483245,
+          "sha256": "25a6b7a5562caea7bf733e47bd11d5b121c8284ec75ccf5ad9a9d535f990f0fe",
+          "loudness": {
+            "i": -13,
+            "tp": -2.11,
+            "lra": 2.7,
+            "threshold": -23
+          },
+          "qa": {
+            "decodedSamples": 2968320,
+            "decodedDuration": 61.84,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.153,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -52.1393,
+            "firstSamples": [
+              52,
+              -42
+            ],
+            "lastSamples": [
+              22,
+              39
+            ]
+          }
+        },
+        "seamReview": {
+          "name": "brave_guy_bgm12_boss_qian_ar093_loop_v01_3joins.wav",
+          "bytes": 2426924,
+          "sha256": "f2d1ec820992331cd60dbcc07dc8fa94c6aa2c60c319486fd915a4673f0b2fd7"
+        }
+      },
+      "finalTechnicalPass": true,
+      "sourceUnchanged": true,
+      "formatAndLeadingSilence": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      },
+      "runtimeHashesVerified": true,
+      "voiceScreen": {
+        "status": "Suno listening agent",
+        "human_voice": false,
+        "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible singing, wordless voice, chant, speech, shout, or other human vocalization is heard; the track sounds instrumental and electronic.\"}"
+      },
+      "reviewerStatus": "READY_FOR_3_JOIN_REVIEW"
+    },
+    {
+      "slot": "bgm_boss_lan",
+      "sourceFile": "AR093_bgm_boss_lan_A.flac",
+      "sourceSha256": "985af066fd8436fa0602225d88fc47c3be5f94d464a35f400005783568ee1e40",
+      "originalManifestPath": "assets/runtime/audio/music/brave_guy_bgm09_boss_lan.ogg",
+      "draftManifestPath": "assets/runtime/audio/music/brave_guy_bgm09_boss_lan_ar093_loop_v01.ogg",
+      "masterDuration": 94.4,
+      "sourceBpm": 157,
+      "selectionFlags": [],
+      "edit": {
+        "grid": {
+          "bpm": 157,
+          "beat_s": 0.3822,
+          "phase_s": 0.35
+        },
+        "start": 15.607,
+        "end": 82.867,
+        "duration": 67.26,
+        "estimatedBars": 44,
+        "similarity": {
+          "score": 0.9459,
+          "key": 0.959,
+          "spec": 0.9946,
+          "pre": 0.9512,
+          "energy": 1.4075,
+          "onset": 0.8064,
+          "beatError": 0.003
+        },
+        "alternatives": [
+          {
+            "start": 14.087,
+            "end": 87.467,
+            "bars": 48,
+            "score": 0.9441
+          },
+          {
+            "start": 14.087,
+            "end": 87.467,
+            "bars": 48,
+            "score": 0.9441
+          },
+          {
+            "start": 13.327,
+            "end": 86.707,
+            "bars": 48,
+            "score": 0.9424
+          },
+          {
+            "start": 13.327,
+            "end": 86.707,
+            "bars": 48,
+            "score": 0.9424
+          }
+        ],
+        "status": "INFERRED_BAR_GRID; NOT_EAR_VERIFIED"
+      },
+      "preGainLoudness": {
+        "i": -15.35,
+        "tp": -5.24,
+        "lra": 1.4,
+        "threshold": -25.35
+      },
+      "gainDb": 2.35,
+      "technicalPass": true,
+      "strongSimilarity": true,
+      "status": "HIGH_SIMILARITY_DRAFT_REVIEW_REQUIRED",
+      "listenStatus": "Pending direct three-pass reviewer audition; automatic bar phase and source no-human-voice tags do not establish musical seam/voice acceptance",
+      "files": {
+        "wav": {
+          "name": "brave_guy_bgm09_boss_lan_ar093_loop_v01.wav",
+          "bytes": 12913998,
+          "sha256": "4ddfb4b20eacf68636006120369e7c6104bc8110caf2aa6a72e86f19b4d02dc4",
+          "loudness": {
+            "i": -13,
+            "tp": -2.89,
+            "lra": 1.3,
+            "threshold": -23
+          },
+          "qa": {
+            "decodedSamples": 3228480,
+            "decodedDuration": 67.26,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.8869,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -56.6842,
+            "firstSamples": [
+              0,
+              0
+            ],
+            "lastSamples": [
+              24,
+              48
+            ]
+          }
+        },
+        "ogg": {
+          "name": "brave_guy_bgm09_boss_lan_ar093_loop_v01.ogg",
+          "bytes": 1559285,
+          "sha256": "873c60dbd00ad03fbcbf5af7171df86342f7b7d164322c097658cb9287a227a4",
+          "loudness": {
+            "i": -13.18,
+            "tp": -2.84,
+            "lra": 1.5,
+            "threshold": -23.18
+          },
+          "qa": {
+            "decodedSamples": 3228480,
+            "decodedDuration": 67.26,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.8718,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -60.206,
+            "firstSamples": [
+              23,
+              -10
+            ],
+            "lastSamples": [
+              -9,
+              -13
+            ]
+          }
+        },
+        "mp3": {
+          "name": "brave_guy_bgm09_boss_lan_ar093_loop_v01.mp3",
+          "bytes": 1574109,
+          "sha256": "e05ee252ba9ebe0902354972720e7f8036dee092545be33b6cdfa7f5bbc051a3",
+          "loudness": {
+            "i": -13,
+            "tp": -2.63,
+            "lra": 1.3,
+            "threshold": -23
+          },
+          "qa": {
+            "decodedSamples": 3228480,
+            "decodedDuration": 67.26,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.6273,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -45.9593,
+            "firstSamples": [
+              129,
+              7
+            ],
+            "lastSamples": [
+              -36,
+              25
+            ]
+          }
+        },
+        "seamReview": {
+          "name": "brave_guy_bgm09_boss_lan_ar093_loop_v01_3joins.wav",
+          "bytes": 2426924,
+          "sha256": "146ab8968bbfc6f49b58c150b2262f55d5b288285a329b1052437bb25fdf7a7d"
+        }
+      },
+      "finalTechnicalPass": true,
+      "sourceUnchanged": true,
+      "formatAndLeadingSilence": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      },
+      "runtimeHashesVerified": true,
+      "voiceScreen": {
+        "status": "automatic_tag_screen_only",
+        "human_voice": null
+      },
+      "reviewerStatus": "READY_FOR_3_JOIN_REVIEW"
+    },
+    {
+      "slot": "bgm_boss_midKing",
+      "sourceFile": "AR093_bgm_boss_midKing_B.flac",
+      "sourceSha256": "a53fd58cf24a58dc4adf0e63236b4689a462eec9329ff60ee46986711b99d904",
+      "originalManifestPath": "assets/runtime/audio/music/brave_guy_bgm11_boss_midKing.ogg",
+      "draftManifestPath": "assets/runtime/audio/music/brave_guy_bgm11_boss_midKing_ar093_loop_v01.ogg",
+      "masterDuration": 95,
+      "sourceBpm": 113,
+      "selectionFlags": [],
+      "edit": {
+        "grid": {
+          "bpm": 113,
+          "beat_s": 0.531,
+          "phase_s": 0.19
+        },
+        "start": 9.167,
+        "end": 85.627,
+        "duration": 76.46,
+        "estimatedBars": 36,
+        "similarity": {
+          "score": 0.9063,
+          "key": 0.896,
+          "spec": 0.975,
+          "pre": 0.9142,
+          "energy": 3.766,
+          "onset": 0.8308,
+          "beatError": 0.0003
+        },
+        "alternatives": [
+          {
+            "start": 8.627,
+            "end": 85.107,
+            "bars": 36,
+            "score": 0.9056
+          },
+          {
+            "start": 8.627,
+            "end": 85.107,
+            "bars": 36,
+            "score": 0.9056
+          },
+          {
+            "start": 8.107,
+            "end": 84.587,
+            "bars": 36,
+            "score": 0.9021
+          },
+          {
+            "start": 8.107,
+            "end": 84.587,
+            "bars": 36,
+            "score": 0.9021
+          }
+        ],
+        "status": "INFERRED_BAR_GRID; NOT_EAR_VERIFIED"
+      },
+      "preGainLoudness": {
+        "i": -15.43,
+        "tp": -4.94,
+        "lra": 1.9,
+        "threshold": -25.43
+      },
+      "gainDb": 2.43,
+      "technicalPass": true,
+      "strongSimilarity": true,
+      "status": "HIGH_SIMILARITY_DRAFT_REVIEW_REQUIRED",
+      "listenStatus": "Pending direct three-pass reviewer audition; automatic bar phase and source no-human-voice tags do not establish musical seam/voice acceptance",
+      "files": {
+        "wav": {
+          "name": "brave_guy_bgm11_boss_midKing_ar093_loop_v01.wav",
+          "bytes": 14680398,
+          "sha256": "b122582b5acd8e1c498a58d5072e8d8add599d20787637e6532dae781ed52717",
+          "loudness": {
+            "i": -13,
+            "tp": -2.51,
+            "lra": 1.8,
+            "threshold": -23
+          },
+          "qa": {
+            "decodedSamples": 3670080,
+            "decodedDuration": 76.46,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.5172,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -58.7133,
+            "firstSamples": [
+              0,
+              0
+            ],
+            "lastSamples": [
+              -3,
+              -38
+            ]
+          }
+        },
+        "ogg": {
+          "name": "brave_guy_bgm11_boss_midKing_ar093_loop_v01.ogg",
+          "bytes": 1733257,
+          "sha256": "ca0d4dab628f87b7493941b1c6298a95c4463535b933b5b9c85d5d75afa6b6f8",
+          "loudness": {
+            "i": -13.17,
+            "tp": -2.63,
+            "lra": 1.8,
+            "threshold": -23.17
+          },
+          "qa": {
+            "decodedSamples": 3670080,
+            "decodedDuration": 76.46,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.7651,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -46.9038,
+            "firstSamples": [
+              15,
+              26
+            ],
+            "lastSamples": [
+              157,
+              -122
+            ]
+          }
+        },
+        "mp3": {
+          "name": "brave_guy_bgm11_boss_midKing_ar093_loop_v01.mp3",
+          "bytes": 1813965,
+          "sha256": "6b0d053209b70ed3c4c77f0d52f215c744f2cbb9059a6cfd4b631dd6c2ace4c9",
+          "loudness": {
+            "i": -13,
+            "tp": -2.57,
+            "lra": 1.8,
+            "threshold": -23
+          },
+          "qa": {
+            "decodedSamples": 3670080,
+            "decodedDuration": 76.46,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.5662,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -47.4487,
+            "firstSamples": [
+              -19,
+              98
+            ],
+            "lastSamples": [
+              6,
+              -41
+            ]
+          }
+        },
+        "seamReview": {
+          "name": "brave_guy_bgm11_boss_midKing_ar093_loop_v01_3joins.wav",
+          "bytes": 2426924,
+          "sha256": "12ce8a0cd6bbe9b219ec77e534a62b443261cd9677afba46ac3f9155ee167ddd"
+        }
+      },
+      "finalTechnicalPass": true,
+      "sourceUnchanged": true,
+      "formatAndLeadingSilence": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      },
+      "runtimeHashesVerified": true,
+      "voiceScreen": {
+        "status": "automatic_tag_screen_only",
+        "human_voice": null
+      },
+      "reviewerStatus": "READY_FOR_3_JOIN_REVIEW"
+    },
+    {
+      "slot": "bgm_boss_guan",
+      "sourceFile": "AR093_bgm_boss_guan_B.flac",
+      "sourceSha256": "e6e121cd445e0a49dd843df3af59b31e48a829736d133c82f92d551e5fde8f60",
+      "originalManifestPath": "assets/runtime/audio/music/brave_guy_bgm06_boss_guan.ogg",
+      "draftManifestPath": "assets/runtime/audio/music/brave_guy_bgm06_boss_guan_ar093_loop_v01.ogg",
+      "masterDuration": 99.6,
+      "sourceBpm": 149.3,
+      "selectionFlags": [],
+      "edit": {
+        "grid": {
+          "bpm": 147.8,
+          "beat_s": 0.406,
+          "phase_s": 0.4
+        },
+        "start": 2.807,
+        "end": 93.747,
+        "duration": 90.94,
+        "estimatedBars": 56,
+        "similarity": {
+          "score": 0.8938,
+          "key": 0.9028,
+          "spec": 0.9741,
+          "pre": 0.7973,
+          "energy": 3.6853,
+          "onset": 0.7615,
+          "beatError": 0.0155
+        },
+        "alternatives": [
+          {
+            "start": 13.787,
+            "end": 91.727,
+            "bars": 48,
+            "score": 0.8798
+          },
+          {
+            "start": 13.787,
+            "end": 91.727,
+            "bars": 48,
+            "score": 0.8798
+          },
+          {
+            "start": 15.407,
+            "end": 86.967,
+            "bars": 44,
+            "score": 0.8781
+          },
+          {
+            "start": 12.587,
+            "end": 84.007,
+            "bars": 44,
+            "score": 0.8779
+          }
+        ],
+        "status": "INFERRED_BAR_GRID; NOT_EAR_VERIFIED"
+      },
+      "preGainLoudness": {
+        "i": -14.89,
+        "tp": -4.55,
+        "lra": 3.2,
+        "threshold": -24.89
+      },
+      "gainDb": 1.89,
+      "technicalPass": true,
+      "strongSimilarity": false,
+      "status": "MUSICAL_SEAM_UNCERTAIN_HOLD",
+      "listenStatus": "Pending direct three-pass reviewer audition; automatic bar phase and source no-human-voice tags do not establish musical seam/voice acceptance",
+      "files": {
+        "wav": {
+          "name": "brave_guy_bgm06_boss_guan_ar093_loop_v01.wav",
+          "bytes": 17460558,
+          "sha256": "8054d8b4cb47b94dae3d0c5102372d96380cf66aebb74a0fd7ac71c6d8d0f820",
+          "loudness": {
+            "i": -13,
+            "tp": -2.66,
+            "lra": 3.2,
+            "threshold": -23
+          },
+          "qa": {
+            "decodedSamples": 4365120,
+            "decodedDuration": 90.94,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.6643,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -67.3864,
+            "firstSamples": [
+              0,
+              0
+            ],
+            "lastSamples": [
+              1,
+              14
+            ]
+          }
+        },
+        "ogg": {
+          "name": "brave_guy_bgm06_boss_guan_ar093_loop_v01.ogg",
+          "bytes": 2074914,
+          "sha256": "53c6fced6eb2cd91e008c6b9ee45823722930f6ad9ec4c5ee4bd60dc6e90ba54",
+          "loudness": {
+            "i": -13.16,
+            "tp": -2.72,
+            "lra": 3.2,
+            "threshold": -23.16
+          },
+          "qa": {
+            "decodedSamples": 4365120,
+            "decodedDuration": 90.94,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.757,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -58.2678,
+            "firstSamples": [
+              4,
+              -7
+            ],
+            "lastSamples": [
+              -36,
+              3
+            ]
+          }
+        },
+        "mp3": {
+          "name": "brave_guy_bgm06_boss_guan_ar093_loop_v01.mp3",
+          "bytes": 2149677,
+          "sha256": "511d870d0d38dac402ab78587d05f1ac9b1b674427774b4e0679246370d6b179",
+          "loudness": {
+            "i": -13,
+            "tp": -2.7,
+            "lra": 3.2,
+            "threshold": -23
+          },
+          "qa": {
+            "decodedSamples": 4365120,
+            "decodedDuration": 90.94,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.7403,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -51.8234,
+            "firstSamples": [
+              -13,
+              -3
+            ],
+            "lastSamples": [
+              -86,
+              -87
+            ]
+          }
+        },
+        "seamReview": {
+          "name": "brave_guy_bgm06_boss_guan_ar093_loop_v01_3joins.wav",
+          "bytes": 2426924,
+          "sha256": "a611d04dc1f17da1f6452ee4b76f1c8532e8bf456ea14de7e0d494a9c07a8f9e"
+        }
+      },
+      "finalTechnicalPass": true,
+      "sourceUnchanged": true,
+      "formatAndLeadingSilence": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      },
+      "runtimeHashesVerified": true,
+      "voiceScreen": {
+        "status": "automatic_tag_screen_only",
+        "human_voice": null
+      },
+      "reviewerStatus": "HOLD_MUSICAL_SEAM_UNCERTAIN"
+    },
+    {
+      "slot": "bgm_talk",
+      "sourceFile": "AR093_bgm_talk_A.flac",
+      "sourceSha256": "705c4c145991429b4f4a6477bbc3998f1983717493f39898d74f46b140c02c3f",
+      "originalManifestPath": "assets/runtime/audio/music/brave_guy_bgm37_talk.ogg",
+      "draftManifestPath": "assets/runtime/audio/music/brave_guy_bgm37_talk_ar093_loop_v01.ogg",
+      "masterDuration": 99.2,
+      "sourceBpm": 101.6,
+      "selectionFlags": [],
+      "edit": {
+        "grid": {
+          "bpm": 101.6,
+          "beat_s": 0.5906,
+          "phase_s": 0.27
+        },
+        "start": 12.027,
+        "end": 87.547,
+        "duration": 75.52,
+        "estimatedBars": 32,
+        "similarity": {
+          "score": 0.8917,
+          "key": 0.92,
+          "spec": 0.9885,
+          "pre": 0.8275,
+          "energy": 4.0529,
+          "onset": 0.8415,
+          "beatError": 0.1195
+        },
+        "alternatives": [
+          {
+            "start": 13.207,
+            "end": 88.707,
+            "bars": 32,
+            "score": 0.8912
+          },
+          {
+            "start": 12.627,
+            "end": 88.147,
+            "bars": 32,
+            "score": 0.8909
+          },
+          {
+            "start": 13.207,
+            "end": 88.727,
+            "bars": 32,
+            "score": 0.8808
+          },
+          {
+            "start": 10.247,
+            "end": 76.407,
+            "bars": 28,
+            "score": 0.8742
+          }
+        ],
+        "status": "INFERRED_BAR_GRID; NOT_EAR_VERIFIED"
+      },
+      "preGainLoudness": {
+        "i": -14.67,
+        "tp": -4.82,
+        "lra": 2.3,
+        "threshold": -24.67
+      },
+      "gainDb": 1.67,
+      "technicalPass": true,
+      "strongSimilarity": false,
+      "status": "MUSICAL_SEAM_UNCERTAIN_HOLD",
+      "listenStatus": "Pending direct three-pass reviewer audition; automatic bar phase and source no-human-voice tags do not establish musical seam/voice acceptance",
+      "files": {
+        "wav": {
+          "name": "brave_guy_bgm37_talk_ar093_loop_v01.wav",
+          "bytes": 14499918,
+          "sha256": "d76b461cf2336deb58e1d24a3cb643c4c79512f160657eebf21a0922f64eddfd",
+          "loudness": {
+            "i": -13,
+            "tp": -3.15,
+            "lra": 2.3,
+            "threshold": -23
+          },
+          "qa": {
+            "decodedSamples": 3624960,
+            "decodedDuration": 75.52,
+            "durationErrorMs": 0,
+            "peakSampleDb": -3.1488,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -56.867,
+            "firstSamples": [
+              0,
+              0
+            ],
+            "lastSamples": [
+              47,
+              6
+            ]
+          }
+        },
+        "ogg": {
+          "name": "brave_guy_bgm37_talk_ar093_loop_v01.ogg",
+          "bytes": 1796651,
+          "sha256": "e44b6357de7c1833fb13d709e666aa9f81ed6c77d7c0fcace164bf079153560c",
+          "loudness": {
+            "i": -13.09,
+            "tp": -3.13,
+            "lra": 2.3,
+            "threshold": -23.09
+          },
+          "qa": {
+            "decodedSamples": 3624960,
+            "decodedDuration": 75.52,
+            "durationErrorMs": 0,
+            "peakSampleDb": -3.1279,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -56.3296,
+            "firstSamples": [
+              -4,
+              10
+            ],
+            "lastSamples": [
+              46,
+              42
+            ]
+          }
+        },
+        "mp3": {
+          "name": "brave_guy_bgm37_talk_ar093_loop_v01.mp3",
+          "bytes": 1880493,
+          "sha256": "693c67720a4976a4ab10e324289b68f7383809160800d8127462ac6b68be6782",
+          "loudness": {
+            "i": -12.99,
+            "tp": -2.83,
+            "lra": 2.3,
+            "threshold": -22.99
+          },
+          "qa": {
+            "decodedSamples": 3624960,
+            "decodedDuration": 75.52,
+            "durationErrorMs": 0,
+            "peakSampleDb": -2.9649,
+            "clipSamples": 0,
+            "loopBoundaryStepDb": -55.5017,
+            "firstSamples": [
+              5,
+              11
+            ],
+            "lastSamples": [
+              52,
+              -44
+            ]
+          }
+        },
+        "seamReview": {
+          "name": "brave_guy_bgm37_talk_ar093_loop_v01_3joins.wav",
+          "bytes": 2426924,
+          "sha256": "ab40f9ddbf64955efebbdb7d9f585f56db159b8c40ee40b17ebd728e9a413f06"
+        }
+      },
+      "finalTechnicalPass": true,
+      "sourceUnchanged": true,
+      "formatAndLeadingSilence": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      },
+      "runtimeHashesVerified": true,
+      "voiceScreen": {
+        "status": "Suno listening agent",
+        "human_voice": false,
+        "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible singing, wordless vocalizing, chant, speech, or shout; the track consists of electronic instrumentation and percussion.\"}"
+      },
+      "reviewerStatus": "HOLD_MUSICAL_SEAM_UNCERTAIN"
+    }
+  ],
+  "reviewStatus": "DRAFT; automated musical similarity is not audition",
+  "summary": {
+    "status": "DRAFT only. Do not apply without review and latest-HEAD recheck. Keep all unselected and HOLD slots unchanged.",
+    "reviewEligibleUniqueTracks": 8,
+    "reviewEligibleSlots": 9,
+    "holdTracks": 3,
+    "reviewCandidates": [
+      {
+        "slot": "bgm_title",
+        "old": "assets/runtime/audio/music/brave_guy_bgm38_title.ogg",
+        "candidate": "assets/runtime/audio/music/brave_guy_bgm38_title_ar093_loop_v01.ogg",
+        "ogg": "brave_guy_bgm38_title_ar093_loop_v01.ogg",
+        "mp3": "brave_guy_bgm38_title_ar093_loop_v01.mp3",
+        "wavDraft": "brave_guy_bgm38_title_ar093_loop_v01.wav",
+        "seamReview": "brave_guy_bgm38_title_ar093_loop_v01_3joins.wav",
+        "duration": 82.82,
+        "score": 0.9112,
+        "status": "READY_FOR_3_JOIN_REVIEW"
+      },
+      {
+        "slot": "bgm_stage_1_1",
+        "old": "assets/runtime/audio/music/brave_guy_bgm22_stage_1_1_school_corridor.ogg",
+        "candidate": "assets/runtime/audio/music/brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.ogg",
+        "ogg": "brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.ogg",
+        "mp3": "brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.mp3",
+        "wavDraft": "brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.wav",
+        "seamReview": "brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01_3joins.wav",
+        "duration": 85.32,
+        "score": 0.9063,
+        "status": "READY_FOR_3_JOIN_REVIEW"
+      },
+      {
+        "slot": "bgm_battle",
+        "old": "assets/runtime/audio/music/brave_guy_bgm01_battle.ogg",
+        "candidate": "assets/runtime/audio/music/brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v01.ogg",
+        "aliasOf": "bgm_stage_1_1",
+        "status": "READY_FOR_3_JOIN_REVIEW"
+      },
+      {
+        "slot": "bgm_brave",
+        "old": "assets/runtime/audio/music/brave_guy_bgm15_brave.ogg",
+        "candidate": "assets/runtime/audio/music/brave_guy_bgm15_brave_ar093_loop_v01.ogg",
+        "ogg": "brave_guy_bgm15_brave_ar093_loop_v01.ogg",
+        "mp3": "brave_guy_bgm15_brave_ar093_loop_v01.mp3",
+        "wavDraft": "brave_guy_bgm15_brave_ar093_loop_v01.wav",
+        "seamReview": "brave_guy_bgm15_brave_ar093_loop_v01_3joins.wav",
+        "duration": 71.06,
+        "score": 0.8672,
+        "status": "READY_FOR_3_JOIN_REVIEW"
+      },
+      {
+        "slot": "bgm_stage_2_1",
+        "old": "assets/runtime/audio/music/brave_guy_bgm26_stage_2_1_dark_forest.ogg",
+        "candidate": "assets/runtime/audio/music/brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v01.ogg",
+        "ogg": "brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v01.ogg",
+        "mp3": "brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v01.mp3",
+        "wavDraft": "brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v01.wav",
+        "seamReview": "brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v01_3joins.wav",
+        "duration": 60.46,
+        "score": 0.9284,
+        "status": "READY_FOR_3_JOIN_REVIEW"
+      },
+      {
+        "slot": "bgm_boss_folaidiKing",
+        "old": "assets/runtime/audio/music/brave_guy_bgm04_boss_folaidiKing.ogg",
+        "candidate": "assets/runtime/audio/music/brave_guy_bgm04_boss_folaidiKing_ar093_loop_v01.ogg",
+        "ogg": "brave_guy_bgm04_boss_folaidiKing_ar093_loop_v01.ogg",
+        "mp3": "brave_guy_bgm04_boss_folaidiKing_ar093_loop_v01.mp3",
+        "wavDraft": "brave_guy_bgm04_boss_folaidiKing_ar093_loop_v01.wav",
+        "seamReview": "brave_guy_bgm04_boss_folaidiKing_ar093_loop_v01_3joins.wav",
+        "duration": 71.88,
+        "score": 0.8784,
+        "status": "READY_FOR_3_JOIN_REVIEW"
+      },
+      {
+        "slot": "bgm_boss_qian",
+        "old": "assets/runtime/audio/music/brave_guy_bgm12_boss_qian.ogg",
+        "candidate": "assets/runtime/audio/music/brave_guy_bgm12_boss_qian_ar093_loop_v01.ogg",
+        "ogg": "brave_guy_bgm12_boss_qian_ar093_loop_v01.ogg",
+        "mp3": "brave_guy_bgm12_boss_qian_ar093_loop_v01.mp3",
+        "wavDraft": "brave_guy_bgm12_boss_qian_ar093_loop_v01.wav",
+        "seamReview": "brave_guy_bgm12_boss_qian_ar093_loop_v01_3joins.wav",
+        "duration": 61.84,
+        "score": 0.9001,
+        "status": "READY_FOR_3_JOIN_REVIEW"
+      },
+      {
+        "slot": "bgm_boss_lan",
+        "old": "assets/runtime/audio/music/brave_guy_bgm09_boss_lan.ogg",
+        "candidate": "assets/runtime/audio/music/brave_guy_bgm09_boss_lan_ar093_loop_v01.ogg",
+        "ogg": "brave_guy_bgm09_boss_lan_ar093_loop_v01.ogg",
+        "mp3": "brave_guy_bgm09_boss_lan_ar093_loop_v01.mp3",
+        "wavDraft": "brave_guy_bgm09_boss_lan_ar093_loop_v01.wav",
+        "seamReview": "brave_guy_bgm09_boss_lan_ar093_loop_v01_3joins.wav",
+        "duration": 67.26,
+        "score": 0.9459,
+        "status": "READY_FOR_3_JOIN_REVIEW"
+      },
+      {
+        "slot": "bgm_boss_midKing",
+        "old": "assets/runtime/audio/music/brave_guy_bgm11_boss_midKing.ogg",
+        "candidate": "assets/runtime/audio/music/brave_guy_bgm11_boss_midKing_ar093_loop_v01.ogg",
+        "ogg": "brave_guy_bgm11_boss_midKing_ar093_loop_v01.ogg",
+        "mp3": "brave_guy_bgm11_boss_midKing_ar093_loop_v01.mp3",
+        "wavDraft": "brave_guy_bgm11_boss_midKing_ar093_loop_v01.wav",
+        "seamReview": "brave_guy_bgm11_boss_midKing_ar093_loop_v01_3joins.wav",
+        "duration": 76.46,
+        "score": 0.9063,
+        "status": "READY_FOR_3_JOIN_REVIEW"
+      }
+    ],
+    "holdUnchanged": [
+      {
+        "slot": "bgm_stage_1_0",
+        "old": "assets/runtime/audio/music/brave_guy_bgm21_stage_1_0_dorm.ogg",
+        "candidate": "assets/runtime/audio/music/brave_guy_bgm21_stage_1_0_dorm_ar093_loop_v01.ogg",
+        "ogg": "brave_guy_bgm21_stage_1_0_dorm_ar093_loop_v01.ogg",
+        "mp3": "brave_guy_bgm21_stage_1_0_dorm_ar093_loop_v01.mp3",
+        "wavDraft": "brave_guy_bgm21_stage_1_0_dorm_ar093_loop_v01.wav",
+        "seamReview": "brave_guy_bgm21_stage_1_0_dorm_ar093_loop_v01_3joins.wav",
+        "duration": 62.44,
+        "score": 0.8081,
+        "status": "HOLD_MUSICAL_SEAM_UNCERTAIN"
+      },
+      {
+        "slot": "bgm_boss_guan",
+        "old": "assets/runtime/audio/music/brave_guy_bgm06_boss_guan.ogg",
+        "candidate": "assets/runtime/audio/music/brave_guy_bgm06_boss_guan_ar093_loop_v01.ogg",
+        "ogg": "brave_guy_bgm06_boss_guan_ar093_loop_v01.ogg",
+        "mp3": "brave_guy_bgm06_boss_guan_ar093_loop_v01.mp3",
+        "wavDraft": "brave_guy_bgm06_boss_guan_ar093_loop_v01.wav",
+        "seamReview": "brave_guy_bgm06_boss_guan_ar093_loop_v01_3joins.wav",
+        "duration": 90.94,
+        "score": 0.8938,
+        "status": "HOLD_MUSICAL_SEAM_UNCERTAIN"
+      },
+      {
+        "slot": "bgm_talk",
+        "old": "assets/runtime/audio/music/brave_guy_bgm37_talk.ogg",
+        "candidate": "assets/runtime/audio/music/brave_guy_bgm37_talk_ar093_loop_v01.ogg",
+        "ogg": "brave_guy_bgm37_talk_ar093_loop_v01.ogg",
+        "mp3": "brave_guy_bgm37_talk_ar093_loop_v01.mp3",
+        "wavDraft": "brave_guy_bgm37_talk_ar093_loop_v01.wav",
+        "seamReview": "brave_guy_bgm37_talk_ar093_loop_v01_3joins.wav",
+        "duration": 75.52,
+        "score": 0.8917,
+        "status": "HOLD_MUSICAL_SEAM_UNCERTAIN"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "slot": "bgm_title",
+      "reviewerStatus": "READY_FOR_3_JOIN_REVIEW",
+      "technical": true,
+      "sourceUnchanged": true,
+      "formatGood": true,
+      "leadGood": true,
+      "types": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      }
+    },
+    {
+      "slot": "bgm_stage_1_1",
+      "reviewerStatus": "READY_FOR_3_JOIN_REVIEW",
+      "technical": true,
+      "sourceUnchanged": true,
+      "formatGood": true,
+      "leadGood": true,
+      "types": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      }
+    },
+    {
+      "slot": "bgm_brave",
+      "reviewerStatus": "READY_FOR_3_JOIN_REVIEW",
+      "technical": true,
+      "sourceUnchanged": true,
+      "formatGood": true,
+      "leadGood": true,
+      "types": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      }
+    },
+    {
+      "slot": "bgm_stage_1_0",
+      "reviewerStatus": "HOLD_MUSICAL_SEAM_UNCERTAIN",
+      "technical": true,
+      "sourceUnchanged": true,
+      "formatGood": true,
+      "leadGood": true,
+      "types": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      }
+    },
+    {
+      "slot": "bgm_stage_2_1",
+      "reviewerStatus": "READY_FOR_3_JOIN_REVIEW",
+      "technical": true,
+      "sourceUnchanged": true,
+      "formatGood": true,
+      "leadGood": true,
+      "types": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      }
+    },
+    {
+      "slot": "bgm_boss_folaidiKing",
+      "reviewerStatus": "READY_FOR_3_JOIN_REVIEW",
+      "technical": true,
+      "sourceUnchanged": true,
+      "formatGood": true,
+      "leadGood": true,
+      "types": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      }
+    },
+    {
+      "slot": "bgm_boss_qian",
+      "reviewerStatus": "READY_FOR_3_JOIN_REVIEW",
+      "technical": true,
+      "sourceUnchanged": true,
+      "formatGood": true,
+      "leadGood": true,
+      "types": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      }
+    },
+    {
+      "slot": "bgm_boss_lan",
+      "reviewerStatus": "READY_FOR_3_JOIN_REVIEW",
+      "technical": true,
+      "sourceUnchanged": true,
+      "formatGood": true,
+      "leadGood": true,
+      "types": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      }
+    },
+    {
+      "slot": "bgm_boss_midKing",
+      "reviewerStatus": "READY_FOR_3_JOIN_REVIEW",
+      "technical": true,
+      "sourceUnchanged": true,
+      "formatGood": true,
+      "leadGood": true,
+      "types": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      }
+    },
+    {
+      "slot": "bgm_boss_guan",
+      "reviewerStatus": "HOLD_MUSICAL_SEAM_UNCERTAIN",
+      "technical": true,
+      "sourceUnchanged": true,
+      "formatGood": true,
+      "leadGood": true,
+      "types": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      }
+    },
+    {
+      "slot": "bgm_talk",
+      "reviewerStatus": "HOLD_MUSICAL_SEAM_UNCERTAIN",
+      "technical": true,
+      "sourceUnchanged": true,
+      "formatGood": true,
+      "leadGood": true,
+      "types": {
+        "ogg": {
+          "codec_name": "vorbis",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "mp3": {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        },
+        "wav": {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2,
+          "leadingBelowMinus45dBFS_ms": 0
+        }
+      }
+    }
+  ]
+}
