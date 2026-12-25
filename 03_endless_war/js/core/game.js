@@ -193,7 +193,7 @@ export class Game {
     };
     try {
       const { startKaiju } = await import('../kaiju/index.js');
-      const duel = { '2-2': 2, '3-2': 3, '4-2': 4 }[stage.id] ?? 1;
+      const duel = { '2-2': 2, '3-2': 3, '4-2': 4, '5-2': 5 }[stage.id] ?? 1;
       if (current()) await startKaiju(this, duel, {
         intro: duel === 1 && !stage.resumed, kept: !!this.save.duel(stage.id).ready, skippable, difficulty: this.save.settings.difficulty,
         canStart: current, onExit: exit,
@@ -218,7 +218,10 @@ export class Game {
       this.cleanup();
       this.phase = 'result';
     };
-    if (this.flags.director || stage.id === '2-2' || stage.id === '4-2') stage.beat('after_duel', finish);
+    // The lanterns are the last thing the main story shows, after supper and before the result.
+    const last = stage.id !== '5-2' ? finish : () => void import('../ui/ending.js').then(({ showLanternEnding }) => this.stage === stage && showLanternEnding(this))
+      .catch(err => console.warn('Ending playback failed', err)).finally(finish);
+    if (this.flags.director || stage.id === '2-2' || stage.id === '4-2' || stage.id === '5-2') stage.beat('after_duel', last);
     else if (stage.id === '3-2') stage.beat(['boss_fight', 'boss_end', 'after_boss'], finish);
     else finish();
   }

@@ -15,6 +15,8 @@ function think(g){const P=g.party,h=P.active,I={mv:{x:0,y:0},ed:new Set(),hd:new
  if(st.awakenFoe){const b=st.awakenFoe;const d=Math.hypot(b.x-h.x,b.z-h.z);if(d>b.radius+1.8)I.mv={x:(b.x-h.x)/d,y:-(b.z-h.z)/d};else I.hd.add('interact');return I}
  const T=st.tides,rm=st.activeRoom,c=T&&T.data.controls[rm?.id];
  // storm hazards
+ // 5-2: step behind a pillar or roll through the gaze.
+ if(T?.beam?.state==='move'&&rm?.id==='midW'&&Math.abs(h.z-T.beam.z)<2.2)I.ed.add('dodge');
  if(T&&T.strikes){const k=T.strikes.find(k=>k.t<.95&&Math.hypot(h.x-k.p.x,h.z-k.p.z)<k.cfg.r+.5);if(k){let dx=h.x-k.p.x,dz=h.z-k.p.z,d=Math.hypot(dx,dz);if(d<.1){dx=1;d=1}I.mv={x:dx/d,y:-dz/d};if(k.t<.25)I.ed.add('dodge');I.hd.add('attack');return I}
   if(rm?.id==='track'&&(T.train.warn>0||T.train.t<2.5)&&Math.abs(h.x-105)<3){I.mv={x:h.x<105?-1:1,y:0};I.hd.add('attack');return I}
   if(rm?.id==='bridge'&&st.sealed&&(T.gust.warn||T.gust.blow)&&Math.abs(h.x-20)>2){I.mv={x:h.x>20?-1:1,y:0};I.hd.add('attack');return I}

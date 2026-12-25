@@ -209,7 +209,7 @@ export class Foe {
   pick(dist) {
     let list = this.def.attacks;
     if (this.def.isBoss) { const ids = this.def.phases[this.phase].moves; list = list.filter((a) => ids.includes(a.id)); }
-    const ok = list.filter((a) => (this.cds[a.id] ?? 0) <= 0 && dist <= this.reachOf(a) && (!a.projectile || dist > 2));
+    const ok = list.filter((a) => (this.cds[a.id] ?? 0) <= 0 && dist <= this.reachOf(a) && (!a.projectile || dist > 2) && !(a.nightOnly && this.g.stage?.tides?.day));
     if (!ok.length) return null;
     const ult = ok.find((a) => a.isUlt); if (ult && Math.random() < 0.5) return ult;
     const pool = ok.filter((a) => !a.isUlt);

@@ -9,7 +9,7 @@ import { deckMaterial, hullMaterials, noiseMap, stream } from './storm-surfaces.
 import { Kit } from './storm-props.js';
 import { eyeDecks } from './eye-surfaces.js';
 
-const MARBLE = 0xe4e2ee, SHADE = 0x9aa2c4, STONE = 0x6f789f, GOLD = 0xffd58a, DARK = 0x3b4470, CYAN = 0x7fe9ff, LEAF = 0x86d8a0, RED = 0xff3b4e, ROCK = 0x8088b0;
+export const MARBLE = 0xe4e2ee, SHADE = 0x9aa2c4, STONE = 0x6f789f, GOLD = 0xffd58a, DARK = 0x3b4470, CYAN = 0x7fe9ff, LEAF = 0x86d8a0, RED = 0xff3b4e, ROCK = 0x8088b0;
 // Two skies: [fog, sun, sun strength, sky, ground, fill].
 const DAY = [0x8b8fae, 0xffe6bd, 2.5, 0xe9e6ff, 0x9c8166, 1.5], NIGHT = [0x0d1330, 0x9fb8ff, .95, 0x7186d8, 0x1c2350, 1.15];
 const WORLDSPACE = `
@@ -21,12 +21,12 @@ const WORLDSPACE = `
     #endif
     w=modelMatrix*w; at=w.xyz; gl_Position=projectionMatrix*viewMatrix*w;
   }`;
-const CLOUDS = `
+const clouds = ([d0, d1, n0, n1]) => `
   varying vec3 at; uniform sampler2D noise; uniform float time,night,lid; uniform vec2 hero;
   void main(){
     float a=texture2D(noise,at.xz*.012+vec2(time*.004,time*.002)).r, b=texture2D(noise,at.xz*.037-vec2(time*.007,0.)).g;
     float puff=smoothstep(.40,.66,a*.62+b*.45);
-    vec3 day=mix(vec3(.36,.40,.62),vec3(1.,.86,.70),puff), dusk=mix(vec3(.025,.04,.13),vec3(.17,.23,.46),puff);
+    vec3 day=mix(vec3(${d0}),vec3(${d1}),puff), dusk=mix(vec3(${n0}),vec3(${n1}),puff);
     vec3 col=mix(day,dusk,night);
     // The eye: lids close over it as night comes, so the sky itself is the clock.
     vec2 p=(at.xz-hero)/vec2(15.,8.2); float open=max(.02,lid), arch=(1.-p.x*p.x)*open;
@@ -55,12 +55,17 @@ const SHIFT = `
     gl_FragColor=vec4(mix(light,pit,smoothstep(.15,.85,night)),mix(.80,.985,night));
   }`;
 
-export function installEyeArt(sys) {
+const KUNLUN = { name: 'KunlunCore', seed: 9051, day: DAY, night: NIGHT, clouds: ['.36,.40,.62', '1.,.86,.70', '.025,.04,.13', '.17,.23,.46'], sea: [46, 84, 260, 300], decks: eyeDecks, decor, prop, eye: true, dark: 'shadowpath', lamp: 'observatory' };
+export const installEyeArt = sys => installSkyArt(sys, KUNLUN);
+
+/** Shared by 5-1 and 5-2. `look` carries the palette, decks and props; `look.extras` adds a stage's own moving parts. */
+export function installSkyArt(sys, look) {
+  const { day: DAY, night: NIGHT } = look, spikes = () => sys.spikes ?? [], beams = sys.beams ?? [], terminals = sys.terminals ?? [];
   const stage = sys.s, { g, map } = stage, root = new THREE.Group(), owned = new Set(), data = sys.data;
   const keep = o => { owned.add(o); return o; };
-  root.name = 'KunlunCore'; g.scene.add(root);
+  root.name = look.name; g.scene.add(root);
   const clock = { time: { value: 0 }, flash: { value: 0 }, gust: { value: new THREE.Vector2() } }, sky = { night: { value: 0 }, soon: { value: 0 }, lid: { value: 1 }, hero: { value: new THREE.Vector2() } };
-  const noise = keep(noiseMap()), mats = hullMaterials(keep, clock), rand = stream(9051);
+  const noise = keep(noiseMap()), mats = hullMaterials(keep, clock), rand = stream(look.seed);
   mats.gilt = keep(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .34, metalness: .12, emissive: 0x4a2e08, emissiveIntensity: .8 }));
   const hemi = g.scene.children.find(o => o.isHemisphereLight);
   const before = { fog: g.scene.fog?.color.getHex(), bg: g.scene.background?.getHex?.(), sun: [g.sun?.color.getHex(), g.sun?.intensity], hemi: hemi && [hemi.color.getHex(), hemi.groundColor.getHex(), hemi.intensity] };
@@ -79,7 +84,7 @@ export function installEyeArt(sys) {
   // ---------- terraces and the sea of cloud ----------
   const kits = new Map(map.rooms.map(r => [r.id, new Kit()]));
   for (const r of map.rooms) {
-    const deck = new THREE.Mesh(flat, deckMaterial(keep, r, clock, noise, eyeDecks[r.id], { wet: '0.', warm: '#5a4a68' }));
+    const deck = new THREE.Mesh(flat, deckMaterial(keep, r, clock, noise, look.decks[r.id], { wet: '0.', warm: '#5a4a68' }));
     deck.position.set(r.cx, 0, r.cz); deck.scale.set(r.w, 1, r.h); deck.receiveShadow = true; deck.name = 'Deck_' + r.id; root.add(deck);
     const kit = kits.get(r.id);
     kit.box('ceramic', MARBLE, r.cx, -.55, r.cz, r.w + .5, 1.0, r.h + .5);
@@ -91,8 +96,8 @@ export function installEyeArt(sys) {
       kit.box('glow', 0xf0c47a, r.cx + s * (r.w / 2 + .27), -.1, r.cz, .07, .07, r.h);
     }
   }
-  const seaMat = keep(new THREE.ShaderMaterial({ uniforms: { noise: { value: noise }, time: clock.time, night: sky.night, lid: sky.lid, hero: sky.hero }, vertexShader: WORLDSPACE, fragmentShader: CLOUDS }));
-  const sea = new THREE.Mesh(flat, seaMat); sea.position.set(46, -7, 84); sea.scale.set(260, 1, 300); sea.renderOrder = -3; root.add(sea);
+  const seaMat = keep(new THREE.ShaderMaterial({ uniforms: { noise: { value: noise }, time: clock.time, night: sky.night, lid: sky.lid, hero: { value: eyeAt } }, vertexShader: WORLDSPACE, fragmentShader: clouds(look.clouds) }));
+  const sea = new THREE.Mesh(flat, seaMat); sea.position.set(look.sea[0], -7, look.sea[1]); sea.scale.set(look.sea[2], 1, look.sea[3]); sea.renderOrder = -3; root.add(sea);
 
   const spans = map.links.flatMap(l => l.path.slice(1).map((q, i) => [l.path[i], q, l.i])).filter(([p, q]) => Math.hypot(q.x - p.x, q.z - p.z) > .1);
   const skyOf = i => sys.gates.find(k => k.link === i)?.sky, lit = spans.filter(s => skyOf(s[2]) === 'day'), solid = spans.filter(s => skyOf(s[2]) !== 'day');
@@ -118,9 +123,9 @@ export function installEyeArt(sys) {
 
   // ---------- cover and set pieces ----------
   const kitAt = (x, z) => kits.get((map.rooms.find(r => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1) ?? map.rooms[0]).id);
-  for (const [x, z, q, kind] of sys.solids) prop(kitAt(x, z), x, z, q, kind);
-  decor(kits, map, rand);
-  for (const [id, kit] of kits) root.add(kit.build(mats, keep, 'Kunlun_' + id, false));
+  for (const [x, z, q, kind] of sys.solids) look.prop(kitAt(x, z), x, z, q, kind);
+  look.decor(kits, map, rand);
+  for (const [id, kit] of kits) root.add(kit.build(mats, keep, look.name + '_' + id, false));
 
   // ---------- floors of light ----------
   const shiftMat = keep(new THREE.ShaderMaterial({ uniforms: { noise: { value: noise }, time: clock.time, night: sky.night, soon: sky.soon }, vertexShader: WORLDSPACE, fragmentShader: SHIFT, transparent: true, depthWrite: false }));
@@ -144,16 +149,16 @@ export function installEyeArt(sys) {
   const curtains = sys.gates.map(k => { const m = new THREE.Mesh(box, k.sky === 'night' ? curtainMat.day : curtainMat.night); m.position.set(k.at.x, .8, k.at.z); m.scale.set(k.out[0] ? .12 : 3, 1.6, k.out[0] ? 3 : .12); root.add(m); return { m, k }; });
 
   // ---------- beams, terminals, altar, crystal ----------
-  const rays = instances(box, glow(0xffe9a6, .95), sys.beams.length, 'Beams');
-  const screens = sys.terminals.map((q, i) => { const [x, z] = data.solids.filter(s => s[3] === 'terminal')[i], m = new THREE.Mesh(box, basic(CYAN)); m.position.set(x, 1.45, z + (z < q.z ? .3 : -.3)); m.scale.set(1.1, .7, .05); m.rotation.x = -.35; root.add(m); return m; });
+  const rays = instances(box, glow(0xffe9a6, .95), beams.length, 'Beams');
+  const screens = terminals.map((q, i) => { const [x, z] = data.solids.filter(s => s[3] === 'terminal')[i], m = new THREE.Mesh(box, basic(CYAN)); m.position.set(x, 1.45, z + (z < q.z ? .3 : -.3)); m.scale.set(1.1, .7, .05); m.rotation.x = -.35; root.add(m); return m; });
   const dial = new THREE.Mesh(keep(new THREE.RingGeometry(.86, 1, 40).rotateX(-Math.PI / 2)), basic(0xffd579)); root.add(dial);
   const spots = instances(keep(new THREE.RingGeometry(.9, 1, 32).rotateX(-Math.PI / 2)), basic(CYAN, .8), 3, 'ReadSpots');
   const mirror = new THREE.Group(), hoopGeo = keep(new THREE.TorusGeometry(.62, .08, 8, 28)), face = new THREE.Mesh(keep(new THREE.CircleGeometry(.58, 28)), basic(0xffe9a8, 1, { side: THREE.DoubleSide })), slit = new THREE.Mesh(box, basic(0x4a1c10));
-  slit.scale.set(.1, .8, .04); slit.position.z = .02; mirror.add(new THREE.Mesh(hoopGeo, rail), face, slit); mirror.position.set(61, 2.3, 60.4); mirror.rotation.x = -.5; root.add(mirror);
+  slit.scale.set(.1, .8, .04); slit.position.z = .02; mirror.add(new THREE.Mesh(hoopGeo, rail), face, slit); mirror.position.set(61, 2.3, 60.4); mirror.rotation.x = -.5; if (data.altar) root.add(mirror);
   const gemGeo = keep(new THREE.OctahedronGeometry(1, 0)), gemMat = keep(new THREE.MeshStandardMaterial({ color: 0xbdf3ff, emissive: 0x3fb4d8, emissiveIntensity: .75, roughness: .12, metalness: .1, flatShading: true }));
   const gem = new THREE.Mesh(gemGeo, gemMat); gem.position.set(cx, 4, cz); gem.scale.set(1.35, 2.6, 1.35); root.add(gem);
   const halos = [2.1, 2.7, 3.3].map((r, i) => { const m = new THREE.Mesh(keep(new THREE.TorusGeometry(r, .07, 6, 48)), rail); m.position.set(cx, 3.6 + i * .3, cz); root.add(m); return m; });
-  const orrery = [1.1, 1.5].map(r => { const m = new THREE.Mesh(keep(new THREE.TorusGeometry(r, .06, 6, 36)), rail); m.position.set(59, 2, 140); root.add(m); return m; });
+  const orrery = [1.1, 1.5].map(r => { const m = new THREE.Mesh(keep(new THREE.TorusGeometry(r, .06, 6, 36)), rail); m.position.set(59, 2, 140); if (data.altar) root.add(m); return m; });
 
   // ---------- the dark corridor ----------
   const veilMat = keep(new THREE.ShaderMaterial({
@@ -176,15 +181,17 @@ export function installEyeArt(sys) {
   spikeKit.hoop('glow', RED, 0, .08, 0, .42, .045, 0, Math.PI / 2, 18);
   const thorn = spikeKit.build(mats, keep, 'SpikeMarker', false), guards = [];
   let wave = 0;
+  const more = look.extras?.({ sys, stage, map, root, keep, mats, basic, glow, instances, set, box, flat, clock, rail, noise, gem, gemMat, WORLDSPACE });
 
   return {
     actor(f) {
       if (f.id === 'enemy08') f.mesh.add(mech());
       if (f.id === 'prop_spike') { f.mesh.add(thorn.clone()); f.bar.visible = false; }
+      more?.actor?.(f);
       if (f.id === 'enemy10') { const body = guard(); f.mesh.add(body.root); guards.push({ f, ...body }); }
     },
     turned() { wave = 1; },
-    strike() {},
+    strike(x, z) { more?.strike?.(x, z); },
     update(dt) {
       const still = g.reduceMotion, h = g.party.active, k = sys.night, e = k * k * (3 - 2 * k);
       clock.time.value += still ? 0 : dt; const time = clock.time.value;
@@ -192,7 +199,7 @@ export function installEyeArt(sys) {
       sky.night.value = e; sky.soon.value = sys.soon && !still ? 1 : 0;
       const want = sys.day ? (sys.soon ? .25 + .75 * sys.left / sys.warning() : 1) : (sys.soon ? .28 * (1 - sys.left / sys.warning()) : 0);
       sky.lid.value += (want - sky.lid.value) * Math.min(1, dt * 5);
-      sky.hero.value.set(h.x, h.z); seaMat.uniforms.hero.value = eyeAt.set(h.x * .9 + 5, h.z - 15);
+      sky.hero.value.set(h.x, h.z); look.eye ? eyeAt.set(h.x * .9 + 5, h.z - 15) : eyeAt.set(1e6, 1e6);
       const mix = pair => shade.copy(pair[0]).lerp(pair[1], e);
       g.scene.fog?.color.copy(mix(fogs)); g.scene.background?.copy?.(shade);
       if (g.sun) { g.sun.color.copy(mix(suns)); g.sun.intensity = DAY[2] + (NIGHT[2] - DAY[2]) * e + wave * .8; }
@@ -205,19 +212,19 @@ export function installEyeArt(sys) {
       for (const { m, k: q } of curtains) { const l = map.links[q.link]; m.visible = sys.shut(q) && (!l.lock || stage.openLocks.has(l.i)) && Math.abs(q.at.x - h.x) < 24 && Math.abs(q.at.z - h.z) < 30; }
       curtainMat.day.opacity = .42 + .12 * Math.sin(time * 3); curtainMat.night.opacity = .38 + .1 * Math.sin(time * 3);
       let n = 0;
-      for (const b of sys.beams) if (b.state === 'flash') { const len = Math.hypot(b.b.x - b.a.x, b.b.z - b.a.z), w = data.beams.w * (1 + b.t / data.beams.burn * .8); set(rays, n++, (b.a.x + b.b.x) / 2, .7, (b.a.z + b.b.z) / 2, len, .5, Math.max(.05, w), Math.atan2(-(b.b.z - b.a.z), b.b.x - b.a.x)); }
+      for (const b of beams) if (b.state === 'flash') { const len = Math.hypot(b.b.x - b.a.x, b.b.z - b.a.z), w = data.beams.w * (1 + b.t / data.beams.burn * .8); set(rays, n++, (b.a.x + b.b.x) / 2, .7, (b.a.z + b.b.z) / 2, len, .5, Math.max(.05, w), Math.atan2(-(b.b.z - b.a.z), b.b.x - b.a.x)); }
       rays.count = n; rays.visible = n > 0; rays.instanceMatrix.needsUpdate = true;
       let s = 0; const reading = stage.sealed === 'office';
-      sys.terminals.forEach((q, i) => { screens[i].material.color.setHex(q.read ? 0xffd579 : CYAN); if (reading && !q.read) { const z = data.office.reach * (.92 + .05 * Math.sin(time * 4)); set(spots, s++, q.x, .07, q.z, z); } });
+      terminals.forEach((q, i) => { screens[i].material.color.setHex(q.read ? 0xffd579 : CYAN); if (reading && !q.read) { const z = data.office.reach * (.92 + .05 * Math.sin(time * 4)); set(spots, s++, q.x, .07, q.z, z); } });
       spots.count = s; spots.visible = s > 0; spots.instanceMatrix.needsUpdate = true;
       const work = sys.prompt; dial.visible = !!work; if (work) { const r = 1.1 + .1 * Math.cos(time * 4); dial.position.set(work.x, .1, work.z); dial.scale.set(r, 1, r); }
       mirror.rotation.y = Math.sin(time * .8) * .25; mirror.position.y = 2.3 + Math.sin(time * 1.4) * .08; slit.scale.x = sys.locked === 'night' || (!sys.locked && !sys.day) ? .5 : .1;
       face.material.color.setHex(sys.locked === 'night' ? 0x6d8cff : 0xffe9a8);
       gem.rotation.y = time * .35; gem.position.y = 4 + Math.sin(time * .9) * .14; gemMat.emissiveIntensity = .6 + .35 * Math.sin(time * 2) + wave * .8;
       halos.forEach((m, i) => { m.rotation.set(Math.PI / 2 + Math.sin(time * .5 + i) * .22, 0, time * .3 * (i % 2 ? 1 : -1)); }); orrery.forEach((m, i) => m.rotation.set(time * .5 + i, time * .3 * (i ? 1 : -1), 0));
-      const room = stage.activeRoom, dark = room?.id === 'shadowpath' ? e : 0;
+      const room = stage.activeRoom, dark = room?.id === look.dark ? e : 0;
       veilMat.uniforms.dark.value += (dark - veilMat.uniforms.dark.value) * Math.min(1, dt * 4); veil.visible = veilMat.uniforms.dark.value > .02; veil.position.set(h.x, .05, h.z - 5);
-      let d = 0; if (veil.visible) for (const f of g.foes) if (!f.dead && !f.def.isProp && f.room === 'shadowpath' && d < 24) set(embers, d++, f.x, f.def.height * .62, f.z, .8 + f.radius * .6);
+      let d = 0; if (veil.visible) for (const f of g.foes) if (!f.dead && !f.def.isProp && f.room === look.dark && d < 24) f.def.isBoss ? set(embers, d++, f.x + f.face.x * 1.6, 4.1, f.z + f.face.z * 1.6, 3.2 + .4 * Math.sin(time * 5)) : set(embers, d++, f.x, f.def.height * .62, f.z, .8 + f.radius * .6);
       embers.count = d; embers.visible = d > 0; embers.instanceMatrix.needsUpdate = true;
       for (let i = guards.length; i--;) {
         const q = guards[i], open = q.f.open();
@@ -227,9 +234,9 @@ export function installEyeArt(sys) {
         q.shield.position.set(-.95 * q.swing, .02, .66 - .5 * q.swing - q.f.clang * .8); q.shield.rotation.y = -1.25 * q.swing; q.core.scale.setScalar(.6 + q.swing * .8);
         const push = q.f.state === 'windup' ? .12 : 0; q.shield.position.z -= push; q.root.position.y = .05 + Math.abs(Math.sin(time * 4 + i)) * .04 * (q.f.state === 'chase' ? 1 : 0);
       }
-      for (const q of sys.spikes) { const m = q.f.mesh.children.at(-1); m.scale.setScalar(q.tel ? 1.7 : 1 + .05 * Math.sin(time * 6 + q.x)); }
-      fill.position.set(h.x, 3.1, h.z + .5); fill.intensity = 5 + 6 * e; const at = room ?? map.byId.observatory; lamp.position.set(at.cx, 3.4, at.cz - 2); lamp.color.setHex(sys.day ? 0xffd79a : 0x86a8ff); lamp.intensity = 22;
-      shutters(); shadows.update();
+      for (const q of spikes()) { const m = q.f.mesh.children.at(-1); m.scale.setScalar(q.tel ? 1.7 : 1 + .05 * Math.sin(time * 6 + q.x)); }
+      fill.position.set(h.x, 3.1, h.z + .5); fill.intensity = 5 + 6 * e; const at = room ?? map.byId[look.lamp]; lamp.position.set(at.cx, 3.4, at.cz - 2); lamp.color.setHex(sys.day ? 0xffd79a : 0x86a8ff); lamp.intensity = 22;
+      more?.update(dt, time, e, h, still); shutters(); shadows.update();
     },
     dispose() {
       root.removeFromParent(); for (const o of owned) o.dispose();
@@ -266,7 +273,7 @@ function coreGuard(mats, keep) {
   };
 }
 
-function prop(kit, x, z, r, kind) {
+export function prop(kit, x, z, r, kind) {
   if (kind === 'pillar') {
     kit.drum('ceramic', MARBLE, x, .16, z, r * 1.05, r * 1.2, .32, 10); kit.drum('ceramic', MARBLE, x, 1.5, z, r * .62, r * .74, 2.4, 10);
     for (const y of [.46, 2.6]) kit.hoop('gilt', GOLD, x, y, z, r * .8, .07, 0, Math.PI / 2, 18); kit.drum('glow', 0xffe9b0, x, 2.86, z, .04, r * .5, .5, 6);
@@ -300,7 +307,7 @@ function prop(kit, x, z, r, kind) {
   }
 }
 
-function decor(kits, map, rand) {
+export function colonnade(kits, map, rand) {
   // Colonnade along every north side, with a broken arch and vines; it never covers a door.
   for (const r of map.rooms) {
     const kit = kits.get(r.id), doors = map.doors.filter(d => d.room === r.id && d.side === 'N').map(d => d.x), z = r.z0 - .9, n = Math.max(2, Math.round(r.w / 4));
@@ -314,6 +321,9 @@ function decor(kits, map, rand) {
       last = { x, h };
     }
   }
+}
+function decor(kits, map, rand) {
+  colonnade(kits, map, rand);
   const at = id => [kits.get(id), map.byId[id]];
   { // The great ring that holds the core, seen past the last wall.
     const [kit, r] = at('core');

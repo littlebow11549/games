@@ -3,14 +3,14 @@ import { line, ring, inlay, charge, crack, slabs, scroll } from './storm-surface
 
 const TAU = Math.PI * 2;
 const marble = [186, 186, 200], worn = [164, 166, 184], lab = [158, 172, 188], cave = [74, 80, 110];
-const floor = (c, w, h, r, base = marble, tw = 2.4) => slabs(c, w, h, r, { tw, th: tw * .75, base, groove: '#59608a', edge: '#fff3d588', vary: 16 });
-const orbit = (c, x, z, list) => { for (const rad of list) inlay((k, col) => ring(c, x, z, rad, .065 * k, col)); };
-function frame(c, w, h, d = .55) { inlay((k, col) => line(c, [[d, d], [w - d, d], [w - d, h - d], [d, h - d], [d, d]], .055 * k, col)); }
-function ticks(c, x, z, rad, n, len = .3) {
+export const floor = (c, w, h, r, base = marble, tw = 2.4) => slabs(c, w, h, r, { tw, th: tw * .75, base, groove: '#59608a', edge: '#fff3d588', vary: 16 });
+export const orbit = (c, x, z, list) => { for (const rad of list) inlay((k, col) => ring(c, x, z, rad, .065 * k, col)); };
+export function frame(c, w, h, d = .55) { inlay((k, col) => line(c, [[d, d], [w - d, d], [w - d, h - d], [d, h - d], [d, d]], .055 * k, col)); }
+export function ticks(c, x, z, rad, n, len = .3) {
   for (let i = 0; i < n; i++) { const a = i / n * TAU; line(c, [[x + Math.cos(a) * rad, z + Math.sin(a) * rad], [x + Math.cos(a) * (rad + len), z + Math.sin(a) * (rad + len)]], .05, '#e6bb6c'); }
 }
 // The dragon's eye: two lids and a slit, the mark of every room the eye commands.
-function eye(c, x, z, s) {
+export function eye(c, x, z, s) {
   inlay((k, col) => {
     c.lineWidth = .07 * k; c.strokeStyle = col; c.beginPath();
     c.moveTo(x - s * 1.7, z); c.quadraticCurveTo(x, z - s * 1.5, x + s * 1.7, z); c.quadraticCurveTo(x, z + s * 1.5, x - s * 1.7, z); c.stroke();

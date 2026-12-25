@@ -2,37 +2,27 @@
 // core guards that must be flanked, research terminals, the mirror altar, Menghuai's spikes and the reactor.
 // Shares the stage hook set with Tides, Storm, Tower, Mine and Forge.
 import { t } from '../core/i18n.js';
-import { Weather, distance, bearing, firstStep, flies } from './storm-hazards.js';
+import { Weather, distance, bearing, firstStep } from './storm-hazards.js';
+import { Sky } from './sky.js';
 import { installEyeArt } from './eye-art.js';
 import { SkyGauge } from '../ui/storm-gauge.js';
 
-const inRect = ([x0, z0, x1, z1], x, z, pad = 0) => x > x0 - pad && x < x1 + pad && z > z0 - pad && z < z1 + pad;
 const segment = (p, a, b) => {
   const dx = b.x - a.x, dz = b.z - a.z, k = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.z - a.z) * dz) / (dx * dx + dz * dz)));
   return Math.hypot(p.x - a.x - dx * k, p.z - a.z - dz * k);
 };
-const OUT = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] };
+// Rooms where the sky or the furniture can bar a straight line.
+const SHIFTING = ['observatory', 'lightbridge', 'eyealtar', 'core', 'crystal', 'office'];
 
-export class Eye extends Weather {
+export class Eye extends Sky {
   constructor(stage, data) {
-    super();
-    this.s = stage; this.data = data; this.map = stage.map; this.solids = data.solids;
-    this.day = true; this.left = data.sky.first; this.night = 0; this.locked = null; this.done = {}; this.turns = 0;
+    super(stage, data);
     this.beams = Object.entries(data.beams.rooms).flatMap(([room, list]) => list.map(([x0, z0, x1, z1], i) => ({ room, i, a: { x: x0, z: z0 }, b: { x: x1, z: z1 } })));
-    // Passages that only open under one sky. They stop the way in, never the way out.
-    this.gates = data.gates.map(([from, to, sky]) => {
-      const l = this.map.links.find(k => (k.a === from && k.b === to) || (k.b === from && k.a === to)), first = l.a === from;
-      const p = first ? l.pa : l.pb, out = OUT[first ? l.sideA : l.sideB];
-      return { link: l.i, from, to, sky, out, at: { x: p.x + out[0] * 1.5, z: p.z + out[1] * 1.5 } };
-    });
-    const shard = stage.pickups?.find(p => p.kind === 'shard');
-    if (shard) { shard.x = data.shardAt[0]; shard.z = data.shardAt[1]; shard.m.position.set(shard.x, .9, shard.z); }
     this.retry();
     if (typeof document !== 'undefined') { this.art = installEyeArt(this); this.gauge = new SkyGauge(stage.g.root); }
   }
 
   // ---------- stage hooks ----------
-  hide() { if (this.prompt) this.s.g.hud.holdPrompt(false, 0); this.prompt = null; }
   stopHazards() {
     for (const b of this.beams) { b.tel?.remove(); b.tel = null; b.state = 'idle'; }
     for (const k of this.spikes ?? []) this.pull(k);
@@ -74,7 +64,7 @@ export class Eye extends Weather {
     this.hide(); this.flow = null;
     const { s } = this, hud = s.g.hud, st = s.rooms[r.id];
     for (const b of this.beams) { b.tel?.remove(); b.tel = null; b.state = 'idle'; }
-    const once = (key, text) => { if (!this.done[key]) { this.done[key] = true; hud.toast(t(text)); } };
+    const once = (key, text) => this.once(key, text);
     if (r.id !== 'secret') { this.guards = false; this.burnT = 0; }
     if (r.id === 'start') once('start', 'eye.tip.start');
     else if (r.id === 'vault') once('vault', 'eye.photo');
@@ -91,88 +81,13 @@ export class Eye extends Weather {
     else if (r.id === 'core') { hud.toast(t('eye.tip.core')); this.left = Math.min(this.left, this.data.sky.core); }
   }
 
-  // ---------- day and night ----------
-  period() { return this.data.sky[{ eyealtar: 'altar', core: 'core' }[this.s.sealed]] ?? this.data.sky.every; }
-  warning() { return Math.min(this.data.sky.warn, this.period() * .3); }
+  period() { return this.data.sky[{ eyealtar: 'altar', core: 'core' }[this.s.sealed]] ?? super.period(); }
   /** The mirror holds the sky everywhere but at the core, where the eye answers to someone else. */
   held() { return !!this.locked && this.s.sealed !== 'core'; }
-  get soon() { return !this.held() && this.left <= this.warning(); }
-  sky(dt) {
-    if (this.held()) {
-      if (this.day !== (this.locked === 'day')) this.turn();
-      this.left = this.data.sky.every;
-    } else if ((this.left -= dt) <= 0) { this.turn(); this.left = this.period(); }
-    this.night = Math.max(0, Math.min(1, this.night + (this.day ? -dt : dt) / .7));
-  }
-  turn() {
-    this.day = !this.day; this.turns++; this.flow = null;
-    const { g } = this.s;
-    g.audio?.play(this.day ? 'sfx_nestcore_hatch' : 'sfx_env_vent_burst', { vol: .5, pitch: this.day ? 3 : -5 });
-    this.art?.turned();
-    if (this.turns < 3) g.hud.toast(t(this.day ? 'eye.dawn' : 'eye.dusk'));
-    this.settle();
-  }
-  /** Floors in `shift` are light: they carry a body by day and are gone at night. */
-  inShift(x, z, pad = 0) {
-    for (const list of Object.values(this.data.shift)) for (const r of list) if (inRect(r, x, z, pad)) return true;
-    const { center: [cx, cz], r0, r1, cross } = this.data.ring, dx = Math.abs(x - cx), dz = Math.abs(z - cz), d = Math.hypot(dx, dz);
-    return d > r0 - pad && d < r1 + pad && Math.min(dx, dz) > cross - pad;
-  }
-  inPane(x, z, pad = 0) { return this.data.panes.some(r => inRect(r, x, z, pad)); }
-  free(x, z, r) { return super.free(x, z, r) && !this.inShift(x, z, r) && !this.inPane(x, z, r); }
-  solid(x, z, r, who) {
-    const hero = who === this.s.g.party.active, rr = hero ? r * .8 : r * .5;
-    if (!super.free(x, z, rr)) return true;
-    // Glass stands by day and stops shots as well as bodies.
-    if (this.day && !(who && flies(who)) && this.inPane(x, z, rr)) return true;
-    if (!who) return false;
-    if (!this.day && !flies(who) && this.inShift(x, z, rr)) return true;
-    return hero && this.gates.some(k => this.shut(k) && this.crossing(k, who, x, z));
-  }
-  shut(k) { return (this.day ? 'day' : 'night') !== k.sky; }
-  crossing(k, who, x, z) {
-    if (Math.abs(x - k.at.x) > 1.9 || Math.abs(z - k.at.z) > 1.9) return false;
-    const along = (px, pz) => (px - k.at.x) * k.out[0] + (pz - k.at.z) * k.out[1];
-    return along(x, z) > -.4 && along(x, z) < .8 && along(x, z) > along(who.x, who.z);
-  }
-  /** Whoever stood on the light when it went out falls; whoever stood beside it is nudged clear. */
-  settle() {
-    const { g } = this.s, h = g.party.active, cfg = this.data.fall;
-    if (h?.alive && this.inShift(h.x, h.z) && !this.day) {
-      const back = cfg.back[this.s.activeRoom?.id], p = back ? { x: back[0], z: back[1] } : this.clearSpot(h);
-      g.party.place(p.x, p.z); g.fx.ring(p.x, p.z, 1.6, 0x8fd8ff, .5); g.hud.toast(t('eye.fell'));
-      g.party.hurt(cfg.dmg, { name: t('eye.fall') });
-    } else if (h?.alive && this.solid(h.x, h.z, h.radius, h)) { const p = this.clearSpot(h); g.party.place(p.x, p.z); }
-    for (const f of g.foes) {
-      if (f.dead || f.def.isProp || flies(f) || !this.solid(f.x, f.z, f.radius, f)) continue;
-      const fell = !this.day && this.inShift(f.x, f.z), p = this.clearSpot(f);
-      f.x = p.x; f.z = p.z;
-      if (fell) { f.cancel?.(); f.stun = Math.max(f.stun ?? 0, 1.2); f.hurt(f.maxHp * cfg.foe, { quiet: false }); }
-    }
-  }
-  clearSpot(who) {
-    const { s } = this, room = s.activeRoom;
-    for (let d = .4; d < 9; d += .4) for (let i = 0; i < 16; i++) {
-      const a = i / 16 * Math.PI * 2, x = who.x + Math.cos(a) * d, z = who.z + Math.sin(a) * d;
-      if (room && !inRect([room.x0 + .6, room.z0 + .6, room.x1 - .6, room.z1 - .6], x, z)) continue;
-      if (!this.solid(x, z, who.radius, who) && s.canWalk(x, z, who.radius, who)) return { x, z };
-    }
-    return { x: who.x, z: who.z };
-  }
 
   // ---------- foes ----------
-  /** Called for every spawn. A core guard's shield covers its front until it swings. */
   arrive(f) {
-    if (f.id === 'enemy10') {
-      const cos = Math.cos(this.data.guard.arc / 360 * Math.PI);
-      f.turnRate = this.data.guard.turn * Math.PI / 180;
-      f.open = () => f.state === 'recover' || f.stun > 0 || f.bound > 0;
-      f.parry = o => {
-        if (!o.dir || o.ult || f.open()) return false;
-        const l = Math.hypot(o.dir.x, o.dir.z);
-        return l > 0 && -(o.dir.x * f.face.x + o.dir.z * f.face.z) / l > cos;
-      };
-    }
+    super.arrive(f);
     // Spikes are planted by the rules below, where each one can be seen and broken.
     if (f.id === 'elite05') f.def.attacks = f.def.attacks.filter(a => a.id !== 'elite05_spikes');
   }
@@ -183,42 +98,6 @@ export class Eye extends Weather {
       const [x0, z0, x1, z1] = this.data.shift.observatory[this.pit]; return { x: (x0 + x1) / 2, z: (z0 + z1) / 2 };
     }
   }
-  /** Walk round whatever the sky put in the way: one flood from the hero serves the whole room. */
-  steer(dt, h) {
-    const room = this.map.byId[this.s.sealed];
-    if (!room || !['observatory', 'lightbridge', 'eyealtar', 'core', 'crystal', 'office'].includes(room.id)) return;
-    const w = Math.floor(room.w), n = Math.floor(room.h), at = (x, z) => Math.max(0, Math.min(w - 1, Math.floor(x - room.x0))) + w * Math.max(0, Math.min(n - 1, Math.floor(z - room.z0)));
-    if (!this.flow || (this.flow.t -= dt) <= 0) {
-      const steps = new Int16Array(w * n).fill(-1), start = at(h.x, h.z), queue = [start], probe = { id: 'probe', x: 0, z: 0 };
-      steps[start] = 0;
-      for (let q = 0; q < queue.length; q++) {
-        const c = queue[q], i = c % w, j = (c - i) / w;
-        for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-          const x = i + a, z = j + b, k = x + w * z;
-          if (x < 0 || z < 0 || x >= w || z >= n || steps[k] >= 0 || this.solid(room.x0 + x + .5, room.z0 + z + .5, .8, probe)) continue;
-          steps[k] = steps[c] + 1; queue.push(k);
-        }
-      }
-      this.flow = { t: .35, steps };
-    }
-    const { steps } = this.flow;
-    for (const f of this.s.g.foes) {
-      if (f.dead || f.def.isProp || flies(f) || f.state !== 'chase' || f.stun > 0 || f.room !== room.id) continue;
-      const d = distance(f, h); let barred = false;
-      for (let k = 1; k < d && !barred; k++) barred = this.solid(f.x + (h.x - f.x) * k / d, f.z + (h.z - f.z) * k / d, f.radius, f);
-      if (!barred) continue;
-      const c = at(f.x, f.z), i = c % w, j = (c - i) / w; let best = steps[c] < 0 ? 1e6 : steps[c], to = null;
-      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
-        const x = i + a, z = j + b; if (x < 0 || z < 0 || x >= w || z >= n) continue;
-        const v = steps[x + w * z];
-        if (v >= 0 && v < best && !(a && b && (steps[i + a + w * j] < 0 || steps[i + w * (j + b)] < 0))) { best = v; to = { x: room.x0 + x + .5, z: room.z0 + z + .5 }; }
-      }
-      if (!to) continue;
-      const l = distance(f, to) || 1, step = f.def.speed * 1.5 * dt;
-      f.moveBy?.((to.x - f.x) / l * step, (to.z - f.z) / l * step);
-    }
-  }
-
   // ---------- light ----------
   /** By day the crystals throw a beam to their neighbour: a marked line, then the flash. */
   shine(dt, r, h) {
@@ -242,7 +121,6 @@ export class Eye extends Weather {
   }
 
   // ---------- terminals, altar and the old reactor ----------
-  hasShard() { return this.s.pickups?.some(p => p.kind === 'shard' && p.got) ?? false; }
   read(dt, h) {
     if (this.s.sealed !== 'office') return false;
     const cfg = this.data.office, k = this.terminals.find(q => !q.read && distance(q, h) <= cfg.reach);
@@ -299,7 +177,7 @@ export class Eye extends Weather {
     if (this.spikeT <= 0 && owner.state === 'chase' && this.spikes.length < cfg.max) {
       this.spikeT = cfg.every;
       const x = owner.x - owner.face.x * 1.3, z = owner.z - owner.face.z * 1.3;
-      if (super.free(x, z, .5) && this.s.canWalk(x, z, .5, owner)) this.plant(x, z);
+      if (Weather.prototype.free.call(this, x, z, .5) && this.s.canWalk(x, z, .5, owner)) this.plant(x, z);
     }
     this.spikes = this.spikes.filter(k => {
       k.life -= dt;
@@ -349,7 +227,7 @@ export class Eye extends Weather {
     if (s.current) this.lastRoom = s.current.id;
     this.clock += dt;
     this.sky(dt); this.shine(dt, r, h); this.thorns(dt, h); this.radiate(dt, r, h);
-    if (s.sealed) { this.takeTurns(s.sealed); this.steer(dt, h); this.slide(dt, h); }
+    if (s.sealed) { this.takeTurns(s.sealed); this.steer(dt, h, SHIFTING); this.slide(dt, h); }
     if (!this.read(dt, h) && !this.altar(dt, h)) { this.hide(); this.hold = Math.min(0, this.hold + dt); }
     this.gauge?.sky(this.day, this.held() ? null : this.left, this.period(), this.soon);
     this.art?.update(dt);
