@@ -1,0 +1,92 @@
+{
+  "clips": [
+    {
+      "name": "idle",
+      "duration": 4,
+      "tracks": 28
+    },
+    {
+      "name": "idle_look",
+      "duration": 3,
+      "tracks": 15
+    },
+    {
+      "name": "anticipate",
+      "duration": 2,
+      "tracks": 28
+    },
+    {
+      "name": "joy_small",
+      "duration": 1.5,
+      "tracks": 22
+    },
+    {
+      "name": "joy_big",
+      "duration": 3,
+      "tracks": 30
+    },
+    {
+      "name": "sad",
+      "duration": 2,
+      "tracks": 30
+    },
+    {
+      "name": "wave",
+      "duration": 2,
+      "tracks": 15
+    },
+    {
+      "name": "point",
+      "duration": 1,
+      "tracks": 19
+    },
+    {
+      "name": "think",
+      "duration": 3,
+      "tracks": 15
+    },
+    {
+      "name": "tap",
+      "duration": 0.6000000238418579,
+      "tracks": 27
+    },
+    {
+      "name": "slash",
+      "duration": 1,
+      "tracks": 22
+    },
+    {
+      "name": "panic",
+      "duration": 1.5,
+      "tracks": 27
+    },
+    {
+      "name": "hit",
+      "duration": 0.800000011920929,
+      "tracks": 28
+    }
+  ],
+  "meshes": [
+    "Pug_Captain_Body_Skinned",
+    "Pug_Eyelids_Fold",
+    "Pug_Eyelids_Skin",
+    "Helmet_Glass_Detachable",
+    "Helmet_Mating_Rim",
+    "Helmet_Seal",
+    "Backpack_Detachable_Brushed_Captain_Gold",
+    "Backpack_Detachable_Dark_mount_gasket",
+    "Backpack_Detachable_Navy_Textile_Shell",
+    "Pack_Indicator_Cyan",
+    "CrystalBlade",
+    "Grip",
+    "Guard",
+    "LuminousCore",
+    "Pommel"
+  ],
+  "transmission": [
+    [
+      "Helmet_Glass_Detachable",
+      0.9900000095367432
+    ]
+  ]
+}

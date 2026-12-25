@@ -32,7 +32,7 @@ const BREATH_ORIGIN = [
   [.083,.513],[.120,.488],[.329,.607],[.329,.607],[.329,.607],
 ];
 // The beak is at (1195,294) in the untrimmed 1254² painted Bifang art.
-function bifangBeak(actor,world,anchor) {
+export function bifangBeak(actor,world,anchor) {
   const art=actor.querySelector(':scope > canvas:not(.kaiju-model)');
   if (art && art.width && art.height) {
     const bounds=art.getBoundingClientRect();

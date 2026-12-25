@@ -1,4 +1,4 @@
-# AR-073 全角色動作與技能特效重製（總單）
+# AR-074 全角色動作與技能特效重製（總單）
 
 - 狀態：**待製作。先做第 3 節四個代表樣，每個通過後才批次**
 - 範圍：四款正式遊戲與小巴隊長新篇的所有角色。造型、模型、數值、玩法都不變，只換動作與特效
@@ -37,7 +37,7 @@
 ## 3. 代表樣（依序做，每個通過後才做下一批）
 | 順序 | 角色 | GPT 交付 | Claude 交付 |
 |---|---|---|---|
-| 1 | 小巴隊長 | 依 [AR-066 第 12 節](2026-12-24_3d-characters.md)修正表情，重做 `idle`、`joy_big`、`slash` | 新特效樣本已完成，待使用者看：[新舊對照](refs/motion-fx/pug-fx-compare.webp)，網址加 `?fx=new` |
+| 1 | 小巴隊長 | 依 [AR-066 第 14 節](2026-12-24_3d-characters.md)修正表情，重做 `idle`、`joy_big`、`slash` | 新特效樣本已完成，待使用者看：[新舊對照](refs/motion-fx/pug-fx-compare.webp)，網址加 `?fx=new` |
 | 2 | 勇氣超人 | `Idle`、`Run`、`Punch_L`、`Punch_R`、`Courage_Dash_Punch`、`Super_Courage_Beam` | 勇氣衝拳、超勇氣波 |
 | 3 | 衛焰（無盡之戰） | 待機、跑步、火拳連擊三段、爆炎衝刺、畢方焚天 | 同左兩招的火羽特效 |
 | 4 | 霓嵐・赫絲（星之旅途） | 走路、普攻、三招，照 AR-070 選定的方向 | 三招特效 |
@@ -130,7 +130,7 @@
 | `fx_angel_shout` | 粉白聲波與羽毛 | 小天使 |
 | `fx_nightmare_feather` | 紫黑破碎翅膀 | 惡夢超人 |
 
-無盡之戰的特效貼圖沿用 [AR-041](2026-12-10_endless-war_vfx-textures.md)，不重開。星之旅途等方向選定再列。
+無盡之戰的守護獸魔法陣另見 [AR-073](2026-12-25_war-magic-circles.md)，其餘特效貼圖沿用 [AR-041](2026-12-10_endless-war_vfx-textures.md)，不重開。星之旅途等方向選定再列。
 
 ## 7. 交付與驗收
 - 位置：各遊戲 `assets/source/3d/motion-v2/<角色>/`；星之旅途 `04_idle_party/assets/source/pic/motion-v2/<角色>/`；特效貼圖放各遊戲 `assets/source/pic/fx/`。不覆蓋現有檔案，推到工作分支後回報。

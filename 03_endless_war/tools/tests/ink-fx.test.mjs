@@ -57,3 +57,12 @@ test('跟隨型特效在本體消失後立即移除', () => {
     p.gone = true; run(fx, 1.5); assert.equal(fx.items.length + fx.fields.length, 0);
   }
 });
+test('巨獸戰每一招都有疊加編排，會結束且不超量', async () => {
+  const { KaijuInk, MOVES } = await import('../../js/kaiju/ink-stage.js'), { ATTACK_LAYOUT } = await import('../../js/kaiju/attack-fx.js');
+  for (const key of Object.keys(ATTACK_LAYOUT)) assert.ok(MOVES[key], key);
+  for (const key of Object.keys(MOVES)) for (const side of [1, -1]) {
+    const fx = new KaijuInk(new THREE.Scene());
+    assert.equal(fx.strikeMove(key, { x: -4 * side, y: 3 }, { x: 4 * side, y: 2.6 }, side), true);
+    const peak = run(fx, 4); assert.ok(peak > 5 && peak <= 360, key + peak); assert.equal(fx.items.length + fx.fields.length, 0, key);
+  }
+});

@@ -17,6 +17,7 @@ const PALETTES = {
   jade: ['#032c28', '#0a8a68', '#2ee6a2', '#d0ffdc'],
   light: ['#472208', '#cb8214', '#ffca48', '#fff2b4'],
   earth: ['#23140b', '#7c4a20', '#dc9c3a', '#ffe3a4'],
+  rose: ['#2c0318', '#d8125e', '#ff4c94', '#ffc2dc'],
   night: ['#160433', '#6a16d8', '#a04cff', '#e0a8ff'],
   foe: ['#22051a', '#8e0e3e', '#ff2f5c', '#ffb49c'],
 };
@@ -253,7 +254,7 @@ const FRAGMENT = /* glsl */`
       float x = abs(q.x)/thin, st = texture2D(tex, vec2(q.x*.8+sd, u*.22 - p*.9)).g, W = .3;
       float l = (1.-smoothstep(W*.12, W*.34, x)), b = 1.-smoothstep(W*.5, W*1.5, x), g = exp(-x*4.2);
       o = vec4((c1*.55*g + c2*.4*b*(.4+st) + (c3*.5+.4)*l + c3*.45*smoothstep(.62, .8, st)*g)*ends*(1.-p*p), 0.);
-    } else if (type == 12) { // 聖印：misc.y 0 為玫瑰窗，1 為狐火渦紋，2 為夜月
+    } else if (type == 12) { // 聖印：misc.y 0 玫瑰窗、1 狐火渦紋、2 夜月、3 火羽、4 雷鼓、5 浪環、6 龜甲
       float t = max(1., misc.x), open = ease(p*3.*t), R = r/max(.05, open), A = a + p*1.1*t, px = fwidth(r)*1.1, l = 0.;
       #define LN(d, w) (1.-smoothstep((w)*.35, max(w, px), abs(d)))
       l = max(LN(R-.92, .013), LN(R-.86, .006)*.6);
@@ -265,6 +266,22 @@ const FRAGMENT = /* glsl */`
       } else if (misc.y < 1.5) {
         for (int i = 0; i < 2; i++) { float sg = float(i)*2.-1., k = mod(A*sg + R*2.7 + float(i)*.3, PI*2./9.)-PI/9.; l = max(l, LN(k*R, .012*(1.-R)+.007)*smoothstep(.26, .34, R)*step(R, .86)*(i == 0 ? 1. : .5)); }
         float f = mod(A+.2, PI*2./9.)-PI/9.; l = max(l, 1.-smoothstep(0., .035, abs(f)*R*(1.+max(0., R-.74)*9.)+abs(R-.75)*.4-.03)); l = max(l, LN(R-.28, .009));
+      } else if (misc.y > 5.5) { // 旋龜：甲片與六角環
+        float k = mod(A, PI/3.)-PI/6., k2 = mod(A+PI/6., PI/3.)-PI/6., hx = R*cos(k), hx2 = R*cos(k2);
+        l = max(l, LN(hx-.26, .012)*step(R, .31)); l = max(l, LN(hx2-.58, .01)*step(R, .68)); l = max(l, LN(R*sin(k2), .009)*step(.29, R)*step(R, .6));
+        float t12 = mod(A, PI/6.)-PI/12.; l = max(l, LN(max(abs(R-.76)-.055, abs(t12)*R-.15), .008)); l = max(l, LN(max(abs(R-.76)-.03, abs(t12)*R-.11), .005)*.6);
+      } else if (misc.y > 4.5) { // 文鰩：浪頭環與鰭骨
+        float u = fract(A/(PI/6.)), w1 = .7+.1*pow(u, 1.6), w2 = .6+.07*pow(fract(u+.5), 1.6);
+        l = max(l, LN(R-w1, .01)); l = max(l, LN(R-w2, .007)*.75); l = max(l, LN(length(vec2((u-.93)*.42*R, R-.8))-.022, .007));
+        float k = abs(mod(A, PI*2./3.)-PI/3.); for (int i = 0; i < 4; i++) l = max(l, LN(sin(k-.12-float(i)*.17-R*.35)*R, .007)*step(.2, R)*step(R, .5-float(i)*.05)*(1.-float(i)*.15)); l = max(l, LN(R-.2, .009));
+      } else if (misc.y > 3.5) { // 夔：雷鼓鼓邊與回折雷紋
+        float t8 = fract(A/(PI/4.)), z8 = abs(fract(A/(PI/8.))-.5)*2.; l = max(l, LN(R-.6-.12*step(.5, fract(A/(PI/8.)))*z8-.05*z8, .01)); l = max(l, LN(R-.46-.1*z8, .008)*.8);
+        l = max(l, 1.-smoothstep(.018, .026, length(vec2((t8-.5)*PI/4.*R, R-.8)))); l = max(l, LN(length(vec2((t8-.5)*PI/4.*R, R-.8))-.04, .006)); l = max(l, LN(R-.74, .008)); l = max(l, LN(R-.3, .01));
+        float k = mod(A, PI/2.)-PI/4.; l = max(l, LN(k*R-.05*sign(fract(R*7.)-.5)*step(.06, abs(fract(R*7.)-.5)), .008)*step(.3, R)*step(R, .46));
+      } else if (misc.y > 2.5) { // 畢方：火羽環與雙層翎羽
+        for (int i = 0; i < 2; i++) { float n_ = PI/6., k = mod(A + float(i)*n_*.5 + (R-.6)*(i == 0 ? 1.1 : -1.1), n_)-n_*.5, s_ = clamp((R-(i == 0 ? .5 : .28))/(i == 0 ? .33 : .27), 0., 1.), w_ = .085*sin(PI*pow(s_, .7))*(i == 0 ? 1. : .62), on_ = step(.001, s_)*step(s_, .999);
+          l = max(l, LN(abs(k*R)-w_, .008)*on_*(i == 0 ? 1. : .8)); l = max(l, LN(k*R, .006)*on_*.9); l = max(l, LN(abs(k*R)-(fract(s_*6.)*.05), .005)*on_*step(abs(k*R), w_)*.55); }
+        l = max(l, LN(R-.24, .01));
       } else {
         float k = mod(A, PI/3.)-PI/6.; vec2 m = vec2(R*cos(k)-.62, R*sin(k));
         float M = max(length(m)-.15, .125-length(m-vec2(.055, 0.))); l = max(l, max(LN(M, .008), step(M, 0.)*.16)); l = max(l, LN(R-.4-.035*cos(A*12.), .008)); l = max(l, LN(R-.7-.05*cos(A*6.), .006)*.7);
