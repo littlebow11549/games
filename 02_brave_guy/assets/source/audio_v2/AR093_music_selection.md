@@ -52,3 +52,60 @@
 2. 音樂未下載。核對 Suno 下載額度、使用者批准費用後，逐首下載 WAV（若方案可用）；正式音檔先保持原樣。
 3. 確認疑似人聲、七個節奏問題與六個主題依賴。長版保留母檔，輸出循環剪輯、短曲照秒數、整體響度與真鼓／電子律動適配，不需要重新生成就不扣點。
 4. 音效 41 槽位（86 候選）尚未收到使用者選版授權，仍獨立等待；不得把本次音樂確認當作音效確認。使用者原聲及 Suno 既有保留項不可重壓。
+
+## 下載授權與順序（給 Kevin）
+
+使用者看過第一批 11 首清單後指示：「你抓吧。不夠我在除直」（除直＝儲值）。即同意使用現有下載額度，不夠時由使用者自己儲值。Claude 的工作環境沒有 Suno 登入，因此由有登入的 Kevin 下載。
+
+**第一批 11 首（用現有額度，照順序）**
+
+1. `bgm_title` [A](https://suno.com/song/8fc0b16e-fddb-4581-b847-8fe148a45e6c)
+2. `bgm_talk` [A](https://suno.com/song/2a7c9aba-ba66-4a48-a78a-59ec2068718b)
+3. `bgm_stage_1_0` [B](https://suno.com/song/6169907a-0f05-46fc-afae-5ff86bb2b396)
+4. `bgm_stage_1_1` [重試A](https://suno.com/song/9f7eb800-9e62-4ae2-a44a-1aceb01dcad8)
+5. `bgm_boss_folaidiKing` [A](https://suno.com/song/848bd65d-53e8-4901-b9df-a13e0fced2de)
+6. `bgm_brave` [B](https://suno.com/song/6671090c-2046-4e48-85f2-9e5e1999fc7a)
+7. `bgm_boss_qian` [B](https://suno.com/song/94912110-00c5-405c-b8f9-45b1b5d95823)
+8. `bgm_boss_lan` [A](https://suno.com/song/b5e11316-1d23-4d9d-b03c-4383940bcb84)
+9. `bgm_stage_2_1` [A](https://suno.com/song/ea7bb5ad-c468-417d-ad2b-de689f149c40)
+10. `bgm_boss_midKing` [B](https://suno.com/song/0661711c-19c4-41fc-8b07-499c19858d8b)
+11. `bgm_boss_guan` [B](https://suno.com/song/a2264fb9-d4c6-4cc5-9f2a-21ad90691141)
+
+**第二批 24 首（等使用者儲值後）**
+
+1. `bgm_stage_1_3` [A](https://suno.com/song/d79e9a82-3627-4425-9311-c279b5b5e015)
+2. `bgm_stage_1_4` [B](https://suno.com/song/072ab29c-5e48-4df2-b562-b079308b5ae0)
+3. `bgm_stage_2_2` [A](https://suno.com/song/d9f33729-fe82-42e0-ac3c-efdae7d29230)
+4. `bgm_stage_3_0` [A](https://suno.com/song/47dbbdd5-43e6-41f5-b5f3-b5862d215761)
+5. `bgm_stage_3_1` [A](https://suno.com/song/0a59d68a-ddf3-4fcc-8f63-7c7e04f77988)
+6. `bgm_stage_3_2` [B](https://suno.com/song/4e4b7ea0-0232-43e5-88c9-a8645a78b9a0)
+7. `bgm_stage_3_3` [A](https://suno.com/song/c09b71f4-c3f4-4643-b2af-0ca9018b5eb9)
+8. `bgm_stage_3_4` [A](https://suno.com/song/bd616849-5f09-4a5f-a80f-83c1bb7d3d94)
+9. `bgm_stage_3_5` [B](https://suno.com/song/0fc7c534-ce79-4bdb-b041-c304fc37ec3f)
+10. `bgm_stage_3_6` [A](https://suno.com/song/4da6eb37-79fa-4ee0-9a23-f5e7fb5a1bf9)
+11. `bgm_stage_3_7` [B](https://suno.com/song/8094c534-5064-463d-a29d-ec727f2a051d)
+12. `bgm_stage_4_1` [B](https://suno.com/song/c0867be9-fef8-43c1-8194-20939606c66c)
+13. `bgm_boss_qianBiz` [B](https://suno.com/song/564abe0a-94bb-4f08-a445-92085e423528)
+14. `bgm_boss_lanMgr` [B](https://suno.com/song/71e4d544-8f2b-4468-9939-9a7af1172cc5)
+15. `bgm_boss_kabanKing` [A](https://suno.com/song/1528a0ee-6a13-4ed6-bda2-6215eb51cc8e)
+16. `bgm_boss_duo` [A](https://suno.com/song/b0c81ab0-13d8-4b4e-bdcd-2cbddf15cd02)
+17. `bgm_boss_ganqiaoFull` [B](https://suno.com/song/f460d4b7-2fa1-4c9c-8402-aab1c1c35e44)
+18. `bgm_boss_jiamangKing` [A](https://suno.com/song/09e50f67-00e9-43e5-ac40-d23a1138800d)
+19. `bgm_boss_rage` [A](https://suno.com/song/a2ef5a8a-fd37-43c6-97e4-cbbc729b60df)
+20. `bgm_transform` [B](https://suno.com/song/2c42a4d8-8c75-4fea-b5fc-35564dffe1e0)
+21. `bgm_victory` [B](https://suno.com/song/3ed583f1-355a-4ffe-9296-2ed494b94193)
+22. `bgm_defeat` [B](https://suno.com/song/ededc302-8d89-4814-ac60-b8e3a7a485d5)
+23. `bgm_ending` [B](https://suno.com/song/64c0c996-c2ba-464b-ab8e-841a8e270138)
+24. `bgm_credits` [B](https://suno.com/song/8d4b97cf-cbc0-49ce-ba90-ee7e79c05229)
+
+**先不下載**
+
+- `bgm_stage_1_2`：先在 Suno 上實聽兩版，確認沒有真人聲再下載。
+- `bgm_boss`：每個魔王都有自己的曲子或關卡曲，這首在遊戲裡幾乎不會播到。
+
+**規則**
+
+- 每首只下載一次 WAV，無損轉成 FLAC，不剪輯、不調音量。檔名 `AR093_<槽位>_<版本>.flac`，放在 `02_brave_guy/assets/source/audio_v2/music/`。
+- `bgm_brave` 下載前先實聽；有真人聲就跳過並回報，名額給第二批第一首。
+- 不重新生成、不代為購買額度、不覆蓋正式檔、不 force push。完成後回報提交編號與剩餘額度。
+- 之後的循環剪輯、對時、音量統一與接入由 Claude 處理，先做預覽版給使用者試聽。
