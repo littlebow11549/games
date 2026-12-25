@@ -28,6 +28,9 @@ import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile
 import { angelText } from './angel-language.js?v=20261225gc';
 import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261225gc';
 import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261225gc';
+import { createFieldItems } from './field-items.js?v=20261225gc';
+import { prepareItems } from './item-models.js?v=20261225gc';
+import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261225gc';
 import { createGuestCombat } from './guest-combat.js?v=20261225gc';
 import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261225gc';
 import { makeBurstAura } from './burst-aura.js?v=20261225gc';
@@ -496,9 +499,59 @@ function clearTauntsUnder(box) {
   }
 }
 const guestCombat = createGuestCombat({scene,hero,enemies:()=>enemies,fx,audio:{sfx:name=>audio.sfx(name)},arena:ARENA_RADIUS,
-  hit:(e,m,o)=>{const result=damageEnemy(e,m,o);tally([result],false,true);return result;},
+  hit:(e,m,o)=>{const result=damageEnemy(e,m,o);asSource(guest()?null:'assist',()=>tally([result],false,true));return result;},
   line:lineStrike,move:moveHeroBy,constrain:clampArena,
   arts:glow&&new GuestArts(glow,level=>{jolt(level);if(HOLD[level])game.hitstop=Math.max(game.hitstop,HOLD[level]);})});
+// ---------- 隨機道具與夥伴助陣（試玩樣本：?items=new，只在 1-2）----------
+let hitSource = null; // 'item'：道具打中；'assist'：夥伴打中。用來決定默契怎麼加
+function asSource(source, run) { const was = hitSource; hitSource = source; try { return run(); } finally { hitSource = was; } }
+const ITEMS_ON = new URLSearchParams(location.search).get('items') === 'new';
+const ITEM_SOUND = { pickup_drop: 'combo_10', pickup: 'ui_confirm', item_throw: 'swing', bomb_tick: 'guilt_tick', ball_bounce: 'guard' };
+const bond = createBond();
+let itemIcons = null; // 模型與按鍵圖準備好之後才開始掉道具
+if (ITEMS_ON) prepareItems(renderer).then(icons => { itemIcons = icons; }).catch(err => console.warn('items', err));
+const fieldItems = ITEMS_ON ? createFieldItems({ scene, hero, fx, sfx: name => audio.sfx(ITEM_SOUND[name] || name),
+  targets: () => enemies.filter(e => alive(e) && !e.fly), constrain: clampArena, aim: aimYaw,
+  open: (a, b) => !maze || maze.lineClear(a, b, .2),
+  strike: (list, mult, o) => asSource('item', () => tally(list.map(e => damageEnemy(e, mult * plainForm(), { ...o, src: 'item', power: 'skill' })), o.heavy, o.quiet)),
+  ready: () => Boolean(itemIcons), notice: name => popup(hero.pos, 3, tf('撿到：{0}', t(name)), 'good') }) : null;
+const plainForm = () => hero.form === 'brave' ? 1 : 1.9; // 平常型態的拳頭很弱，道具與助陣不能跟著變弱
+const itemsActive = () => Boolean(fieldItems?.active) && !guest();
+function startItems(id) {
+  if (!fieldItems) return;
+  bond.reset(); fieldItems.start(guest() ? null : id);
+  if (itemsActive()) runs.invalidate('items');
+  boolIfChanged($('bond'), 'hidden', !itemsActive()); $('hud').classList.toggle('with-bond', itemsActive());
+}
+function useItem() {
+  if (!itemsActive() || hero.state === 'dead' || hero.state === 'transforming' || game.phase !== 'playing') return;
+  if (!fieldItems.held) { popup(hero.pos, 2.6, t('（沒有道具）'), 'guard'); return; }
+  fieldItems.use();
+}
+// 默契滿了，小天使看情況出一招；威力是親自操作時的一半
+function updateItems(dt) {
+  if (!itemsActive()) return;
+  fieldItems.update(dt, game.bossSpawned && enemies.some(e => e.def.boss && alive(e)));
+  bond.tick(dt);
+  if (!bond.ready || hero.state === 'dead' || game.phase !== 'playing') return;
+  const foes = enemies.filter(e => alive(e) && !e.fly && !e.untouchable && !e.castInvuln), at = r => foes.filter(e => dist2d(e.pos, hero.pos) <= r + e.def.radius);
+  const seen = at(BOND.reach), move = chooseAssist({ near: at(BOND.crowdReach).length, seen: seen.length, hp: hero.hp / hero.maxHp, combo: game.combo, ultUsed: bond.ultUsed });
+  if (!move) return;
+  bond.spend(move);
+  asSource('assist', () => guestCombat.begin('angel', move, { assist: BOND.power * plainForm(), yaw: bestHeading(hero.pos, seen.map(e => e.pos)) ?? hero.yaw }));
+  angel.rescueT = 1.1; if (angel.visual?.actions?.rescue) angel.visual.play('rescue');
+  const name = ROSTER.angel.skills[['skill1', 'skill2', 'skill3', 'ult'].indexOf(move)];
+  popup(hero.pos, 5.4, tf('小天使助陣：{0}', angelText(t(name))), 'good');
+  supportSpeech({ skill1: '看不下去了，閃邊。', skill2: '圍這麼近，當我是空氣嗎？', skill3: '站我後面。只有這一次。', ult: '打得還行。剩下的我收。' }[move]);
+}
+function updateItemHud() {
+  const on = itemsActive(), btn = $('btn-item'), kind = on ? fieldItems.held : null;
+  boolIfChanged(btn, 'hidden', !on); if (!on) return;
+  $('bond').style.setProperty('--charge', (bond.value / BOND.full).toFixed(2)); $('bond').classList.toggle('full', bond.value >= BOND.full);
+  if (btn.dataset.item === (kind || '')) return;
+  btn.dataset.item = kind || ''; btn.firstElementChild.innerHTML = kind && itemIcons ? `<img src="${itemIcons[kind]}" alt="">` : ''; btn.classList.toggle('ready', !!kind);
+  btn.setAttribute('aria-label', kind ? tf('使用道具：{0}', t(fieldItems.name)) : t('沒有道具'));
+}
 function supportSpeech(text, reply=null) {
   renderSupportLine(t(text));
   angel.sayT=2.5;angel.quiet=5;angel.rescueT=1.2;
@@ -603,7 +656,7 @@ function resetHero() {
 }
 
 function clearField() {
-  guestCombat.clear();nightmareBossSkills.clear();
+  guestCombat.clear();fieldItems?.clear();nightmareBossSkills.clear();
   lockTargetEnemy = null;
   manualLockTarget = null;
   for (const e of enemies) { scene.remove(e.visual.root); e.visual.dispose(); if (e.bar) e.bar.remove();if(e.controlBadge)e.controlBadge.remove(); }
@@ -727,6 +780,7 @@ function startStage(index, character=null) {
   if (game.rules.tutorial) for (const ability of ['transform','skill1']) game.abilities.add(ability);
   clearField();
   resetHero();
+  startItems(st.id);
   Object.assign(game, { phase: 'playing', time: 0, kills: 0, wave: -1, waveTimer: 0.8, hitstop: 0, shake: 0, paused: false, combo: 0, comboT: 0,
     bossFightTime:0, bossSpawned: false, bossKinds: null, bossActors: null, midDone: false, suanle: 0, ambushT: ambushGap(), ambushes: 0, caught: 0, comboRescues: 0, ultUsed: false, dodges: 0, perfects: 0, final: false, awakened: false, victoryShown: false, bossKoPlayed: false, counterT: 0, pressure: false, rescues: D().rescues, pulse: null, pulseT: rand(5, 8), queue: [], queueT: 0, bossFodderT: 3 });
   Object.assign(taunt, { t: 2.5, recent: [], last: null, begT: 0, backT: 3 });
@@ -917,6 +971,7 @@ function setHealthCharge(meter, value, reset=false) {
   meter.style.setProperty('--charge',current);
 }
 function updateHud() {
+  updateItemHud();
   const brave = hero.form === 'brave';
   ACTION_PANEL.classList.toggle('base-form', !brave);
   const transformStatus = $('transform-status');
@@ -1109,6 +1164,7 @@ function addRescues(count = 1) {
 
 function onHit(count, killed) {
   if (!count) return;
+  if (hitSource !== 'assist') bond.add(hitSource === 'item' ? 'item' : 'hit', count);
   const oldCombo=game.combo;
   game.combo += count;
   for(const milestone of [100,50,10])if(oldCombo<milestone&&game.combo>=milestone){audio.sfx('combo_'+milestone);break;}
@@ -1483,7 +1539,7 @@ function endTransformIfDead() {
 function hurtHero(amount, opts = {}) {
   if (hero.invuln > 0 || hero.state === 'dead' || hero.state === 'transforming' || game.phase !== 'playing') return;
   const dmg = Math.round(amount * rand(0.9, 1.1) * stats().hurtMult * D().hurt * (game.bossSpawned ? D().bossHurt : 1));
-  hero.hp -= dmg;
+  hero.hp -= dmg;bond.add('hurt');
   hero.invuln = 0.4;
   hero.visual.flash();
   const direction = opts.direction || (opts.from && hero.pos.clone().sub(opts.from));
@@ -1642,7 +1698,7 @@ function damageEnemy(e, mult, o = {}) {
     e.t = 0;
     e.visual.play('die', 0.8);
     if (e.bar) e.bar.remove();if(e.controlBadge)e.controlBadge.remove();
-    game.kills++;
+    game.kills++;fieldItems?.onKill(e);
     if (!e.def.boss && TAUNTS_BEG[e.kind] && taunt.begT <= 0 && Math.random() < 0.3) { taunt.begT = 1.4; popup(e.pos, e.def.height + 0.6 + e.y, pickLine(TAUNTS_BEG[e.kind]), 'beg'); }
     if (!e.def.boss) { e.vel.addScaledVector(tmp, 6); e.vy = Math.max(e.vy, 6 + (o.launch || 0) * 0.5); // 被打倒的怪飛出去
       if (game.desperate) { hero.hp = Math.min(hero.maxHp, hero.hp + hero.maxHp * 0.045); fx.ring(e.pos, 0.3, 2.2, 0x7dff9a, 0.4); } } // 危機時割草回血
@@ -2182,7 +2238,8 @@ function updateEnemy(e, dt, attackers) {
   if (e.stun > 0 && !e.cast) { e.stun -= dt; e.visual.play('stun'); if (!def.boss) { e.state = 'stagger'; e.t = 0; } return; }
   if (e.haste > 0) e.haste -= dt;
 
-  const dx = hero.pos.x - e.pos.x, dz = hero.pos.z - e.pos.z;
+  const lure = fieldItems?.lure(e) || null, goal = lure || hero.pos; // 誘餌在場時，小怪改追誘餌
+  const dx = goal.x - e.pos.x, dz = goal.z - e.pos.z;
   const d = Math.hypot(dx, dz) || 0.001;
   const heroAlive = hero.state !== 'dead';
   let speed = def.speed * (e.haste > 0 ? 1.5 : 1);
@@ -2226,7 +2283,7 @@ function updateEnemy(e, dt, attackers) {
     e.cool -= dt*(game.pressure?1.7:1)*(e.def.incubus&&game.awakened?1.2:1)*(e.def.boss?roundRush():1);
     e.yaw = Math.atan2(dx, dz);
     const canAttack = def.ranged ? attackers.ranged < 2 : attackers.melee < MAX_ATTACKERS;
-    const clearSight=!maze||!needsChaseSight(def.ranged,d,def.reach)||maze.lineClear(e.pos,hero.pos,0.2);
+    const clearSight=!!lure||!maze||!needsChaseSight(def.ranged,d,def.reach)||maze.lineClear(e.pos,hero.pos,0.2);
     if (heroAlive && clearSight && d <= def.reach && e.cool <= 0 && canAttack) {
       e.state = 'windup'; e.t = 0; e.struck = false;
       turnEnemyFacing(e,e.yaw,20*dt);
@@ -2241,7 +2298,7 @@ function updateEnemy(e, dt, attackers) {
       else e.strideMode = 'idle';
     } else {
       // 近戰：還沒輪到出手的也一直往主角擠（被 separate() 推開 → 整團不停湧動，不會定在原地）
-      const go = (maze && (!clearSight || d > def.reach)) ? steerEnemy(e) : navTmp.set(dx / d, 0, dz / d);
+      const go = (maze && !lure && (!clearSight || d > def.reach)) ? steerEnemy(e) : navTmp.set(dx / d, 0, dz / d);
       const press = d > def.reach * 0.8 ? 1 : 0.55; // 已經貼到就慢慢頂
       moveEnemyStride(e,go,speed*press*dt);
     }
@@ -2258,7 +2315,7 @@ function updateEnemy(e, dt, attackers) {
         fx.slash(e.pos,e.yaw,def.reach+.6,1.8,0xff6f56,1,.76);
         const f = forward(e.yaw);
         const ang = Math.acos(THREE.MathUtils.clamp((dx * f.x + dz * f.z) / d, -1, 1));
-        if (d < def.reach + 0.6 && ang < 0.9) hurtHero(def.dmg);
+        if (!lure && d < def.reach + 0.6 && ang < 0.9) hurtHero(def.dmg);
       }
     }
     if (e.t >= def.windup + 0.25) { e.state = 'recover'; e.t = 0; e.visual.play('idle'); }
@@ -2556,7 +2613,7 @@ function startDodge(mv) {
   hero.cds.dodge = f.dodgeCd;
   if (mv.len > 0) hero.yaw = Math.atan2(mv.x, mv.y);
   const perfect = threatNear();
-  game.dodges++; if (perfect) game.perfects++;
+  game.dodges++; if (perfect) {game.perfects++;bond.add('perfect');}
   hero.state = 'dodge'; hero.t = 0;
   hero.invuln = Math.max(hero.invuln, f.dodgeInvuln);
   hero.visual.play('dodge', 0.28);
@@ -2666,7 +2723,7 @@ function updateHero(dt) {
   }
 
   const mv = moveInput();
-  const actions = input.takeActions();
+  const actions = input.takeActions().filter(a => { if (a !== 'item') return true; useItem(); return false; });
   if (input.held.has('attack') && !actions.includes('attack')) actions.push('attack'); // 按住連打
   const baseSpeed=stats().speed;
   const speed = baseSpeed * (hero.slowT > 0 ? 0.55 : 1) * (hasDebuff('sleepy') ? 0.6 : 1); // 揹鍋、想睡時變慢
@@ -3086,7 +3143,8 @@ function update(dt) {
   if (game.comboT > 0) { game.comboT -= dt; if (game.comboT <= 0) game.combo = 0; }
   updateHero(dt);
   burstAura.update(hero,game);
-  if(guest()&&hero.state!=='dead')guestCombat.update(dt);
+  if((guest()||guestCombat.busy)&&hero.state!=='dead')guestCombat.update(dt);
+  updateItems(dt);
   nightmareBossSkills.update(dt);
   if(game.phase!=='playing'&&game.phase!=='ending')return;
   if (maze) maze.updateFlow(hero.pos);
@@ -3822,7 +3880,7 @@ addEventListener('keydown', (e) => {
 document.addEventListener('visibilitychange', () => { if (document.hidden && game.phase === 'playing') setPaused(true); });
 
 // 供自動化測試與除錯讀取狀態
-window.__game = { camera, renderer, scene, fx, get follow() { return follow; }, updateHud, nightmareBossSkills, COMBO, guestCombat, rosterPicker, get support(){return {name:supportName(),visual:angel.visual}}, game, hero, save, STAGES, setDiff, get maze() { return maze; }, hurt: (n) => hurtHero(n), get diff() { return diff; }, get quality() { return quality; }, get lockOn() { return lockOn; }, get lockTarget() { return lockTargetEnemy; }, setLock, cycleLockTarget, get audio() { return audio; }, get enemies() { return enemies; }, get dialog() { return dialog; }, get hazards() { return hazards; },
+window.__game = { get foes() { return enemies.filter(alive); }, routeTarget, camera, renderer, scene, fx, get follow() { return follow; }, updateHud, nightmareBossSkills, COMBO, guestCombat, fieldItems, bond, rosterPicker, get support(){return {name:supportName(),visual:angel.visual}}, game, hero, save, STAGES, setDiff, get maze() { return maze; }, hurt: (n) => hurtHero(n), get diff() { return diff; }, get quality() { return quality; }, get lockOn() { return lockOn; }, get lockTarget() { return lockTargetEnemy; }, setLock, cycleLockTarget, get audio() { return audio; }, get enemies() { return enemies; }, get dialog() { return dialog; }, get hazards() { return hazards; },
   onHit, addRescues, get lockMarker() { return lockMarker; }, runs, prepareGameplay, startAwakening, endGame, startSkill, startGame, startStage, spawnEnemy, spawnBoss, clearStage, guiltBurst, cinematics, hurtHero, advanceDialog, showMenu, damageEnemy, MOVES, HERO, GAUGE, SKILLS,
   // 測試用：不經過畫面更新直接推進模擬
   step(n = 1, dt = 1 / 30) { for (let i = 0; i < n; i++) { if (game.phase === 'playing' || game.phase === 'ending') { update(dt); updateAngel(dt); } } } };

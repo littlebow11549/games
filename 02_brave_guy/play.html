@@ -43,6 +43,7 @@
 <link rel="stylesheet" href="css/dialogue-paper.css?v=20261225gc">
 <link rel="stylesheet" href="css/impact-dialogue.css?v=20261225gc">
 <link rel="stylesheet" href="css/orientation-gate.css?v=20261225gc">
+<link rel="stylesheet" href="css/field-items.css?v=20261225gc">
 <link rel="stylesheet" href="css/short-landscape.css?v=20261225gc">
 </head>
 <body class="game-art">
@@ -66,6 +67,7 @@
       <div class="bar hp"><i class="meter-lag" aria-hidden="true"></i><i id="hp-fill"></i><b id="hp-text"></b></div>
       <div class="bar courage" id="courage"><i id="courage-fill"></i><b data-i18n="勇氣">勇氣</b></div>
       <div class="bar guilt" id="guilt"><i id="guilt-fill"></i><b data-i18n="罪惡感">罪惡感</b></div>
+      <div class="bar bond" id="bond" hidden><i></i><b data-i18n="默契">默契</b></div>
     </div>
   </div>
 
@@ -121,6 +123,7 @@
     <button class="act lock" id="btn-lock" data-key="T" aria-label="自動鎖定" data-i18n-aria="自動鎖定" aria-pressed="false"><span data-i18n="鎖">鎖</span><svg class="lock-reticle" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="lock-base" cx="24" cy="24" r="19.6"/><circle class="lock-rim" cx="24" cy="24" r="18.1"/><circle class="lock-rail" cx="24" cy="24" r="15"/><path class="lock-fins" d="M20.2 4h7.6L26 9h-4zM44 20.2v7.6L39 26v-4zM20.2 44h7.6L26 39h-4zM4 20.2v7.6L9 26v-4z"/><circle class="lock-cross" cx="24" cy="24" r="10"/><path class="lock-cross" d="M24 10v8m0 12v8M10 24h8m12 0h8"/><circle class="lock-dot" cx="24" cy="24" r="3.25"/></svg><i class="lock-focus-ring" aria-hidden="true"></i></button>
     <button class="act cycle-lock" id="btn-cycle-lock" data-key="Y" aria-label="切換鎖定目標"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 12a12 12 0 0 1 20 1M30 6v8h-8M30 28a12 12 0 0 1-20-1M10 34v-8h8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button hidden class="act transform" data-action="transform" data-key="空白鍵" data-i18n-key="空白鍵" aria-keyshortcuts="Space" aria-label="變身"><span data-i18n="變身">變身</span></button>
+    <button hidden class="act item" id="btn-item" data-action="item" data-key="G" aria-label="沒有道具"><span></span></button>
     <button class="act dodge" data-action="dodge" data-key="右鍵" data-i18n-key="右鍵" aria-label="閃避" data-i18n-aria="閃避"><span data-i18n="閃">閃</span><em></em></button>
     <button class="act attack" data-action="attack" data-key="左鍵" data-i18n-key="左鍵" aria-label="攻擊" data-i18n-aria="攻擊"><span data-i18n="拳">拳</span></button>
   </div>

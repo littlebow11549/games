@@ -2,7 +2,7 @@
 // 電腦主要按鍵：滑鼠左鍵普攻、右鍵或 Shift 閃避、Q／E／R 三個小招、F 大招、空白鍵變身。
 // J／K／L／I／O 是不用滑鼠時的備用鍵。
 const KEY_ACTIONS = {
-  KeyQ: 'skill1', KeyE: 'skill2', KeyR: 'skill3', KeyF: 'ult', Space: 'transform', ShiftLeft: 'dodge', ShiftRight: 'dodge',
+  KeyQ: 'skill1', KeyE: 'skill2', KeyR: 'skill3', KeyF: 'ult', Space: 'transform', KeyG: 'item', ShiftLeft: 'dodge', ShiftRight: 'dodge',
   KeyJ: 'attack', KeyK: 'skill1', KeyL: 'skill2', KeyI: 'skill3', KeyO: 'ult',
 };
 const KEY_MOVE = { KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] };

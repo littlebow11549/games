@@ -11,6 +11,7 @@ export function createGuestCombat({scene,hero,enemies,fx,hit,line,move,audio,are
  const bolts=[], casts=[], angelIce=[];
  const ice=(pos,phase,follow,life)=>{if(arts&&['cast','finish','barrier-pop'].includes(phase))return;const art=createAngelIceFx(scene,pos,phase,follow,life,!!arts);angelIce.push({art,left:art.life});};
  let attackStep=0,attackGap=0,barrierCast=null;
+ let power=1,caster=null; // a companion's assist borrows these casts at reduced strength
  const valid=e=>e.hp>0&&!e.gone&&!e.fly&&e.state!=='dead'&&e.state!=='spawn'&&e.shown;
  const targets=()=>enemies().filter(valid);
  const direction=yaw=>new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw));
@@ -33,11 +34,11 @@ export function createGuestCombat({scene,hero,enemies,fx,hit,line,move,audio,are
   if(text)fx.projectileWake?.(mesh,vel,.48*scale,0xffa6e4);
  }
  function damage(e,mult,src,control=0,color=0xb891ff,from=hero.pos){
-  const result=hit(e,mult,{src,from,kb:0});
+  const result=hit(e,mult*power,{src,from,kb:0});
   if(result?.damaged&&control&&!e.castInvuln&&!e.untouchable){
    if(!e.def.boss||!(e.guestControlCooldown>0)){
     const hold=e.def.boss?Math.min(.4,control):control;
-    if(hold>=(e.guestHold||0))e.guestStatus=hero.character==='angel'?(src==='skill2'?'freeze':'paralyze'):'stun';
+    if(hold>=(e.guestHold||0))e.guestStatus=(caster||hero.character)==='angel'?(src==='skill2'?'freeze':'paralyze'):'stun';
     e.guestHold=Math.max(e.guestHold||0,hold);
     if(e.def.boss)e.guestControlCooldown=2.5;
     fx.ring(e.pos,.3,e.def.radius+1,color,.35);
@@ -45,12 +46,13 @@ export function createGuestCombat({scene,hero,enemies,fx,hit,line,move,audio,are
   }
  }
  function area(pos,radius,mult,src,control=0,color=0xb891ff){for(const e of targets())if(e.pos.distanceTo(pos)<=radius+e.def.radius)damage(e,mult,src,control,color,pos);}
- function begin(kind,name){
-  const from=hero.pos.clone(),dir=direction(hero.yaw),color=kind==='angel'?0xa2eeff:0xad61ff;
+ function begin(kind,name,{assist=0,yaw=hero.yaw}={}){
+  power=assist||1;caster=assist?kind:null;
+  const from=hero.pos.clone(),dir=direction(yaw),color=kind==='angel'?0xa2eeff:0xad61ff;
   if(kind==='angel'){
    if(name==='skill1'){
     const width=8,end=from.clone().addScaledVector(dir,28);
-    line(from,end,width,4.8,{src:name,kb:22,launch:9,heavy:true,forwardOnly:true});
+    line(from,end,width,4.8*power,{src:name,kb:22,launch:9,heavy:true,forwardOnly:true});
     if(arts)arts.scream(from,dir,width,28);else fx.trail(from,end,width,0xffa5df,.55,.68,{alignToPath:true,style:'frost'});
     ice(from,'cast');
     bolt(from,dir,{text:'不要過來！',mult:0,src:name,life:1,speed:28,scale:1.6,piercing:true});audio.sfx('dash');
@@ -66,7 +68,7 @@ export function createGuestCombat({scene,hero,enemies,fx,hit,line,move,audio,are
     for(const e of enemies())repelEnemy(e);audio.sfx('ki_shot');
    }else{
     ice(from,'vortex');arts?.storm(from,4);
-    casts.push({kind:'vortex',pos:from,life:4,tick:0,ult:true});audio.sfx('beam_start');
+    casts.push({kind:'vortex',pos:from,life:assist?3:4,tick:0,ult:!assist,reach:assist?13:arena*2});audio.sfx('beam_start');
    }
   }else{
    if(name==='skill1'){casts.push({kind:'dash',life:.35,dir,from,inkFrom:from.clone(),hit:[new Set(),new Set(),new Set()]});if(arts)arts.dash(hero,dir,.35,3.4);else fx.releaseWave?.(from,2.8,0xa269ec,.32);audio.sfx('dash');}
@@ -115,9 +117,9 @@ export function createGuestCombat({scene,hero,enemies,fx,hit,line,move,audio,are
     c.barrier.position.copy(hero.pos);c.barrier.rotation.y+=elapsed*.6;
     c.age+=elapsed;while(c.next<c.points.length&&c.age>=.3+c.next*.15){const p=c.points[c.next++];area(p,3.2,1.9,'skill3',1.8,0xffe88a);ice(p,'barrier-pop');arts?.star(p,3.2,c.next===c.points.length);audio.sfx('boom');}
    }else if(c.kind==='vortex'){
-    for(const e of targets()){if(e.untouchable||e.castInvuln)continue;e.guestPullT=.3;const pull=c.pos.clone().sub(e.pos);pull.y=0;const d=pull.length();if(d>.8){pull.multiplyScalar(Math.min(d-.8,elapsed*(e.def.boss?9:22))/d);const before=e.pos.clone();e.pos.add(pull);constrain(e.pos,e.def.radius,before);}}
-    if(c.tick<=0){c.tick=.22;area(c.pos,arena*2,.65,'ult');}
-    if(c.life<=0){area(c.pos,arena*2,6,'ult');ice(c.pos,'finish');arts?.stormEnd(c.pos);audio.sfx('boom');}
+    for(const e of targets()){if(e.untouchable||e.castInvuln||e.pos.distanceTo(c.pos)>c.reach)continue;e.guestPullT=.3;const pull=c.pos.clone().sub(e.pos);pull.y=0;const d=pull.length();if(d>.8){pull.multiplyScalar(Math.min(d-.8,elapsed*(e.def.boss?9:22))/d);const before=e.pos.clone();e.pos.add(pull);constrain(e.pos,e.def.radius,before);}}
+    if(c.tick<=0){c.tick=.22;area(c.pos,c.reach,.65,'ult');}
+    if(c.life<=0){area(c.pos,c.reach,6,'ult');ice(c.pos,'finish');arts?.stormEnd(c.pos);audio.sfx('boom');}
    }else if(c.kind==='arsenal'){c.arsenal.update(elapsed);
     if(c.life<=0){const pool=targets();for(const e of pool)hit(e,4.5,{src:'ult',from:hero.pos,kb:18,launch:8,heavy:true});if(arts)arts.courtEnd(hero.pos);else{for(const e of pool.slice(0,12)){fx.burst(e.pos,0xc4ff78,9,9,.6,.25);}fx.releaseWave?.(hero.pos,arena*2,0xb86cfc,.8);fx.releaseWave?.(hero.pos,arena*1.7,0xc4ff78,1);fx.releaseWave?.(hero.pos,8,0xf0c2ff,.42);}audio.sfx('boom');}
    }else if(c.kind==='drones'){
@@ -163,5 +165,5 @@ export function createGuestCombat({scene,hero,enemies,fx,hit,line,move,audio,are
    if(b.life<=0){dispose(b.mesh);bolts.splice(i,1);}
   }
  }
- return {begin,update,repelEnemy,attack(){const step=attackStep;arts?.shout(hero.pos,direction(hero.yaw),step);bolt(hero.pos,direction(hero.yaw),{text:['笨蛋！','走開啦！','給我閉嘴！'][step],mult:[1.45,1.95,2.75][step],scale:[1,1.3,1.65][step],piercing:true});attackStep=(step+1)%3;attackGap=1.2;audio.sfx('ki_shot');},get ultActive(){return casts.some(c=>c.ult)},get state(){return {attackStep,attackGap,projectiles:bolts.map(b=>({mult:b.mult,width:b.mesh.scale.x,text:b.mesh.userData.text})),bolts:bolts.length,casts:casts.map(c=>({kind:c.kind,life:c.life,arsenal:c.arsenal?.state,nodes:c.nodes?.length||0,dronePositions:c.nodes?.map(m=>({x:m.position.x,z:m.position.z,targetX:m.userData.target?.pos.x,targetZ:m.userData.target?.pos.z}))||[],points:c.points?.map(p=>({x:p.x,z:p.z})),barrier:!!c.barrier,exploded:c.next}))}},clear(){arts?.clear();angelIce.forEach(a=>a.art.clear());angelIce.length=0;barrierCast=null;attackStep=attackGap=0;bolts.forEach(b=>dispose(b.mesh));casts.forEach(c=>{if(c.arsenal)c.arsenal.clear();else c.nodes?.forEach(dispose);if(c.barrier)dispose(c.barrier)});bolts.length=casts.length=0;}};
+ return {get busy(){return casts.length+bolts.length+angelIce.length>0;},begin,update,repelEnemy,attack(){const step=attackStep;arts?.shout(hero.pos,direction(hero.yaw),step);bolt(hero.pos,direction(hero.yaw),{text:['笨蛋！','走開啦！','給我閉嘴！'][step],mult:[1.45,1.95,2.75][step],scale:[1,1.3,1.65][step],piercing:true});attackStep=(step+1)%3;attackGap=1.2;audio.sfx('ki_shot');},get ultActive(){return casts.some(c=>c.ult)},get state(){return {attackStep,attackGap,projectiles:bolts.map(b=>({mult:b.mult,width:b.mesh.scale.x,text:b.mesh.userData.text})),bolts:bolts.length,casts:casts.map(c=>({kind:c.kind,life:c.life,arsenal:c.arsenal?.state,nodes:c.nodes?.length||0,dronePositions:c.nodes?.map(m=>({x:m.position.x,z:m.position.z,targetX:m.userData.target?.pos.x,targetZ:m.userData.target?.pos.z}))||[],points:c.points?.map(p=>({x:p.x,z:p.z})),barrier:!!c.barrier,exploded:c.next}))}},clear(){arts?.clear();angelIce.forEach(a=>a.art.clear());angelIce.length=0;barrierCast=null;attackStep=attackGap=0;bolts.forEach(b=>dispose(b.mesh));casts.forEach(c=>{if(c.arsenal)c.arsenal.clear();else c.nodes?.forEach(dispose);if(c.barrier)dispose(c.barrier)});bolts.length=casts.length=0;}};
 }
