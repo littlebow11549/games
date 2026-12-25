@@ -1,0 +1,458 @@
+﻿遊戲,類型,槽位,用途,現役檔案,秒數,來源,處理
+勇氣超人,音樂,bgm_battle,一般戰鬥備用配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm01_battle.ogg,23.03,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_boss,一般Boss戰與出場備用配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm02_boss.ogg,25.26,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_boss_rage,Boss久戰加壓配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm14_boss_rage.ogg,69.10,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_boss_folaidiKing,佛賴弟王：Boss戰／過場配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm04_boss_folaidiKing.ogg,74.30,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_boss_qian,錢大姐：Boss戰／過場配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm12_boss_qian.ogg,75.79,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_boss_qianBiz,錢經理：Boss戰／過場配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm13_boss_qianBiz.ogg,80.25,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_boss_lan,藍教頭：Boss戰／過場配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm09_boss_lan.ogg,75.79,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_boss_midKing,特大隻的悶幹譙：Boss戰／過場配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm11_boss_midKing.ogg,71.33,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_boss_kabanKing,加班鬼王：Boss戰／過場配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm08_boss_kabanKing.ogg,82.48,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_boss_duo,新雞與八卦蛇：雙Boss戰／過場配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm03_boss_duo.ogg,71.33,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_boss_lanMgr,藍經理：Boss戰／過場配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm10_boss_lanMgr.ogg,82.48,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_boss_ganqiaoFull,幹譙龍：Boss戰／過場配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm05_boss_ganqiaoFull.ogg,91.95,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_boss_guan,冠老闆：未變身Boss戰／勝利過場配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm06_boss_guan.ogg,82.48,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_stage_3_6,關卡 3-6 財務部與年終帳,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm34_stage_3_6_finance.ogg,82.48,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_stage_3_7,關卡 3-7 跨部門與甩鍋會議,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm35_stage_3_7_blame_meeting.ogg,68.73,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_boss_jiamangKing,假忙森主管：Boss戰／過場配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm07_boss_jiamangKing.ogg,82.48,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_victory,勝利配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm40_victory.ogg,6.00,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_stage_1_0,關卡 1-0 宿舍房間,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm21_stage_1_0_dorm.ogg,26.75,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_stage_1_1,關卡 1-1 教學大樓長廊,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm22_stage_1_1_school_corridor.ogg,75.79,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_stage_1_2,關卡 1-2 籃球場,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm23_stage_1_2_basketball_court.ogg,34.37,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_stage_1_3,關卡 1-3 教官室與司令台,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm24_stage_1_3_instructor_office.ogg,14.12,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_stage_1_4,關卡 1-4 校門口,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm25_stage_1_4_nightmare_gate.ogg,23.03,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_stage_2_1,關卡 2-1 黑森林,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm26_stage_2_1_dark_forest.ogg,26.75,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_stage_2_2,關卡 2-2 夜晚的村落,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm27_stage_2_2_hell_village.ogg,17.83,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_stage_3_0,關卡 3-0 加班的辦公桌,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm28_stage_3_0_overtime_desk.ogg,20.06,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_stage_3_1,關卡 3-1 一樓大廳與打卡機,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm29_stage_3_1_clockin_lobby.ogg,35.29,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_stage_3_2,關卡 3-2 開放式辦公室與茶水間,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm30_stage_3_2_office_pantry.ogg,37.89,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_stage_3_3,關卡 3-3 會議室,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm31_stage_3_3_meeting_room.ogg,17.28,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_stage_3_4,關卡 3-4 客服部與匿名留言板,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm32_stage_3_4_customer_service.ogg,34.55,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_stage_3_5,關卡 3-5 頂樓老闆辦公室／慣老闆出場曲（已指定）,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm33_stage_3_5_rooftop_office_guan_entrance.ogg,34.37,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_stage_4_1,關卡 4-1 董事長室,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm36_stage_4_1_chairman_incubus.ogg,47.00,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_title,標題選單配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm38_title.ogg,24.52,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_transform,首次變身劇情配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm39_transform.ogg,15.00,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_defeat,戰敗過場配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm19_defeat.ogg,3.20,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_talk,劇情對話配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm37_talk.ogg,26.75,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_ending,結局過場配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm20_ending.ogg,40.03,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_credits,製作名單配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm18_credits.ogg,47.00,使用者交付的搖滾版,重做
+勇氣超人,音樂,bgm_brave,勇氣超人變身後戰鬥配樂,02_brave_guy/assets/runtime/audio/music/brave_guy_bgm15_brave.ogg,32.32,使用者交付的搖滾版,重做
+勇氣超人,音效,punch_1,揮拳變化1,02_brave_guy/assets/runtime/audio/sfx/brave/brave_guy_sfx17_brave_swing_whoosh.wav,0.18,使用者提供,重做
+勇氣超人,音效,hit_1,打擊變化1,02_brave_guy/assets/runtime/audio/sfx/brave/brave_guy_sfx14_brave_hit_light.wav,0.29,使用者提供,重做
+勇氣超人,音效,enemy_down_1,小怪倒下變化1,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx123_seal_enemy_down_1.wav,2.44,取自現有遊戲（優先換）,重做
+勇氣超人,音效,punch_2,揮拳變化2,02_brave_guy/assets/runtime/audio/sfx/brave/brave_guy_sfx17_brave_swing_whoosh.wav,0.18,使用者提供,重做
+勇氣超人,音效,hit_2,打擊變化2,02_brave_guy/assets/runtime/audio/sfx/brave/brave_guy_sfx16_brave_hit_snap.wav,0.22,使用者提供,重做
+勇氣超人,音效,enemy_down_2,小怪倒下變化2,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx124_seal_enemy_down_2.wav,2.14,取自現有遊戲（優先換）,重做
+勇氣超人,音效,punch_3,揮拳變化3,02_brave_guy/assets/runtime/audio/sfx/brave/brave_guy_sfx17_brave_swing_whoosh.wav,0.18,使用者提供,重做
+勇氣超人,音效,hit_3,打擊變化3,02_brave_guy/assets/runtime/audio/sfx/brave/brave_guy_sfx15_brave_hit_sharp.wav,0.28,使用者提供,重做
+勇氣超人,音效,enemy_down_3,小怪倒下變化3,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx125_seal_enemy_down_3.wav,0.63,取自現有遊戲（優先換）,重做
+勇氣超人,音效,hit_heavy,重擊命中,02_brave_guy/assets/runtime/audio/sfx/brave/brave_guy_sfx13_brave_hit_heavy.wav,0.31,使用者提供,重做
+勇氣超人,音效,kick_spin,踢擊命中備用槽位（brave s05）,02_brave_guy/assets/runtime/audio/sfx/brave/brave_guy_sfx13_brave_hit_heavy.wav,0.31,使用者提供,重做
+勇氣超人,音效,dodge,閃避,02_brave_guy/assets/runtime/audio/sfx/clean/brave_guy_sfx36_dodge_clean.wav,0.40,程式合成,重做
+勇氣超人,音效,dodge_perfect,完美閃避,02_brave_guy/assets/runtime/audio/sfx/clean/brave_guy_sfx38_dodge_perfect_clean.wav,0.60,程式合成,重做
+勇氣超人,音效,hurt,主角受傷,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx69_hurt.mp3,0.55,程式合成,重做
+勇氣超人,音效,student_punch,學生出拳,02_brave_guy/assets/runtime/audio/sfx/brave/brave_guy_sfx14_brave_hit_light.wav,0.29,使用者提供,重做
+勇氣超人,音效,dash,衝刺,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx122_seal_dash.wav,1.10,取自現有遊戲（優先換）,重做
+勇氣超人,音效,ki_shot,氣彈發射,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx134_seal_ki_shot.wav,1.40,取自現有遊戲（優先換）,重做
+勇氣超人,音效,ki_blast,氣功爆發,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx133_seal_ki_blast.wav,1.31,取自現有遊戲（優先換）,重做
+勇氣超人,音效,quake,氣功震地,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx110_quake.mp3,1.04,程式合成,重做
+勇氣超人,音效,beam_start,光束起手,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx115_seal_beam_start.wav,1.33,取自現有遊戲（優先換）,重做
+勇氣超人,音效,beam_loop,光束持續發射,02_brave_guy/assets/runtime/audio/sfx/clean/brave_guy_sfx07_beam_loop_clean.wav,2.60,程式合成,重做
+勇氣超人,音效,beam_end,光束收尾,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx114_seal_beam_end.wav,2.03,取自現有遊戲（優先換）,重做
+勇氣超人,音效,beam_hit,光束命中,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx05_beam_hit.wav,0.14,程式合成,重做
+勇氣超人,音效,courage_full,勇氣滿格,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx121_seal_courage_full.wav,0.40,取自現有遊戲（優先換）,重做
+勇氣超人,音效,qi_full,氣量滿格,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx142_seal_qi_full.wav,3.64,取自現有遊戲（優先換）,重做
+勇氣超人,音效,revive,小天使救援復活,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx143_seal_revive.wav,1.96,取自現有遊戲（優先換）,重做
+勇氣超人,音效,wave,新敵人波次,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx176_wave.mp3,1.04,程式合成,重做
+勇氣超人,音效,combo_10,10連擊提示,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx23_combo_10.mp3,0.63,程式合成,重做
+勇氣超人,音效,combo_50,50連擊提示,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx26_combo_50.mp3,0.84,程式合成,重做
+勇氣超人,音效,combo_100,100連擊提示,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx120_seal_combo_100.wav,1.24,取自現有遊戲（優先換）,重做
+勇氣超人,音效,win,分數結算提示,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx150_seal_win.wav,3.50,取自現有遊戲（優先換）,重做
+勇氣超人,音效,lose,戰敗提示,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx137_seal_lose.wav,2.69,取自現有遊戲（優先換）,重做
+勇氣超人,音效,transform_charge,變身蓄力,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx164_transform_charge.mp3,2.64,程式合成,重做
+勇氣超人,音效,transform_done,變身完成,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx165_transform_done.mp3,1.44,程式合成,重做
+勇氣超人,音效,revert,解除變身,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx111_revert.mp3,1.04,程式合成,重做
+勇氣超人,音效,guilt_tick,罪惡感累積,02_brave_guy/assets/runtime/audio/sfx/clean/brave_guy_sfx60_guilt_tick_clean.wav,0.40,程式合成,重做
+勇氣超人,音效,guilt_crack,罪惡感裂開,02_brave_guy/assets/_alternate/audio-unused/clean/brave_guy_sfx58_guilt_crack_clean.wav,0.60,程式合成,重做
+勇氣超人,音效,guilt_burst,罪惡感爆發,02_brave_guy/assets/runtime/audio/sfx/clean/brave_guy_sfx56_guilt_burst_clean.wav,1.20,程式合成,重做
+勇氣超人,音效,spawn,敵人登場,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx151_spawn.mp3,0.55,程式合成,重做
+勇氣超人,音效,enemy_fly,敵人被打飛,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx45_enemy_fly.mp3,0.63,程式合成,重做
+勇氣超人,音效,guard,防禦擋擊,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx128_seal_guard.wav,2.00,取自現有遊戲（優先換）,重做
+勇氣超人,音效,mask_off,面具脫落,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx93_mask_off.mp3,0.44,程式合成,重做
+勇氣超人,音效,enemy_shot,敵人射擊,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx46_enemy_shot.mp3,0.44,程式合成,重做
+勇氣超人,音效,boss_warn,Boss警示,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx119_seal_boss_warn.wav,1.03,取自現有遊戲（優先換）,重做
+勇氣超人,音效,boss_slam,Boss重砸,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx118_seal_boss_slam.wav,2.32,取自現有遊戲（優先換）,重做
+勇氣超人,音效,junxiong_pop,俊雄冒出,02_brave_guy/assets/runtime/audio/sfx/clean/brave_guy_sfx83_junxiong_pop_clean.wav,1.00,程式合成,重做
+勇氣超人,音效,stage_select,點選關卡,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx144_seal_stage_select.wav,0.84,取自現有遊戲（優先換）,重做
+勇氣超人,音效,dialog_next,點選下一句對話,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx33_dialog_next.wav,0.09,程式合成,重做
+勇氣超人,音效,ui_tap,介面點擊,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx149_seal_ui_tap.wav,0.32,取自現有遊戲（優先換）,重做
+勇氣超人,音效,ui_confirm,介面確認,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx148_seal_ui_confirm.wav,0.95,取自現有遊戲（優先換）,重做
+勇氣超人,音效,ui_back,介面返回,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx147_seal_ui_back.wav,0.25,取自現有遊戲（優先換）,重做
+勇氣超人,音效,notify,通知提示,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx138_seal_notify.wav,1.02,取自現有遊戲（優先換）,重做
+勇氣超人,音效,punch_clock,打卡機,02_brave_guy/assets/runtime/audio/sfx/clean/brave_guy_sfx107_punch_clock_clean.wav,0.40,程式合成,重做
+勇氣超人,音效,lock_switch,切換鎖定目標,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx136_seal_lock_switch.wav,0.48,取自現有遊戲（優先換）,重做
+勇氣超人,音效,bubble,對話氣泡,02_brave_guy/assets/runtime/audio/sfx/clean/brave_guy_sfx19_bubble_clean.wav,0.40,程式合成,重做
+勇氣超人,音效,pan_fly,甩鍋飛行,02_brave_guy/assets/runtime/audio/sfx/clean/brave_guy_sfx97_pan_fly_clean.wav,0.50,程式合成,重做
+勇氣超人,音效,pan_hit,甩鍋命中,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx98_pan_hit.mp3,0.55,程式合成,重做
+勇氣超人,音效,chips,籌碼,02_brave_guy/assets/runtime/audio/sfx/clean/brave_guy_sfx21_chips_clean.wav,0.80,程式合成,重做
+勇氣超人,音效,whistle,哨聲,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx177_whistle.mp3,0.63,程式合成,重做
+勇氣超人,音效,fan,扇動,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx47_fan.mp3,0.73,程式合成,重做
+勇氣超人,音效,pie,畫大餅,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx99_pie.mp3,1.23,程式合成,重做
+勇氣超人,音效,folaidi_tick,佛賴弟出場滴答,02_brave_guy/assets/runtime/audio/sfx/clean/brave_guy_sfx53_folaidi_tick_clean.wav,0.50,程式合成,重做
+勇氣超人,音效,folaidi_flicker,佛賴弟出場閃爍,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx48_folaidi_flicker.mp3,0.55,程式合成,重做
+勇氣超人,音效,folaidi_rise,佛賴弟出場升起,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx51_folaidi_rise.mp3,1.23,程式合成,重做
+勇氣超人,音效,folaidi_reveal,佛賴弟現身,02_brave_guy/assets/runtime/audio/sfx/clean/brave_guy_sfx50_folaidi_reveal_clean.wav,1.00,程式合成,重做
+勇氣超人,音效,swing,每次出拳的揮空破風聲（brave s13）,02_brave_guy/assets/runtime/audio/sfx/brave/brave_guy_sfx17_brave_swing_whoosh.wav,0.18,使用者提供,重做
+勇氣超人,音效,hit,一般命中三種變化（brave s04／s08／s10）,02_brave_guy/assets/runtime/audio/sfx/brave/brave_guy_sfx14_brave_hit_light.wav,0.29,使用者提供,重做
+勇氣超人,音效,hit,一般命中三種變化（brave s04／s08／s10）,02_brave_guy/assets/runtime/audio/sfx/brave/brave_guy_sfx16_brave_hit_snap.wav,0.22,使用者提供,重做
+勇氣超人,音效,hit,一般命中三種變化（brave s04／s08／s10）,02_brave_guy/assets/runtime/audio/sfx/brave/brave_guy_sfx15_brave_hit_sharp.wav,0.28,使用者提供,重做
+勇氣超人,音效,enemy_down,小怪倒下隨機音組,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx123_seal_enemy_down_1.wav,2.44,取自現有遊戲（優先換）,重做
+勇氣超人,音效,enemy_down,小怪倒下隨機音組,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx124_seal_enemy_down_2.wav,2.14,取自現有遊戲（優先換）,重做
+勇氣超人,音效,enemy_down,小怪倒下隨機音組,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx125_seal_enemy_down_3.wav,0.63,取自現有遊戲（優先換）,重做
+勇氣超人,音效,enemy_down,小怪倒下隨機音組,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx126_seal_enemy_down_4.wav,0.99,取自現有遊戲（優先換）,重做
+勇氣超人,音效,enemy_down,小怪倒下隨機音組,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx127_seal_enemy_down_5.wav,2.77,取自現有遊戲（優先換）,重做
+勇氣超人,音效,crit,重擊／暴擊命中（brave s05）,02_brave_guy/assets/runtime/audio/sfx/brave/brave_guy_sfx13_brave_hit_heavy.wav,0.31,使用者提供,重做
+勇氣超人,音效,boom,爆炸（共用震地音）,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx116_seal_boom.wav,4.07,取自現有遊戲（優先換）,重做
+勇氣超人,音效,skill,技能提示（共用變身完成音）,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx165_transform_done.mp3,1.44,程式合成,重做
+勇氣超人,音效,shoot,射擊（共用敵人射擊音）,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx46_enemy_shot.mp3,0.44,程式合成,重做
+勇氣超人,音效,ui,介面操作（共用點擊音）,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx146_seal_ui.wav,0.52,取自現有遊戲（優先換）,重做
+勇氣超人,音效,tf_stars,變身分鏡星光,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx163_tf_stars.mp3,1.65,程式合成,重做
+勇氣超人,音效,tf_silhouette,變身分鏡剪影,02_brave_guy/assets/runtime/audio/sfx/clean/brave_guy_sfx162_tf_silhouette_clean.wav,1.60,程式合成,重做
+勇氣超人,音效,tf_glove,變身分鏡手套,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx154_tf_glove.mp3,0.94,程式合成,重做
+勇氣超人,音效,tf_knee,變身分鏡護膝,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx158_tf_knee.mp3,0.94,程式合成,重做
+勇氣超人,音效,tf_jacket,變身分鏡外套,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx157_tf_jacket.mp3,0.94,程式合成,重做
+勇氣超人,音效,tf_hair,變身分鏡頭髮,02_brave_guy/assets/runtime/audio/sfx/clean/brave_guy_sfx156_tf_hair_clean.wav,0.90,程式合成,重做
+勇氣超人,音效,tf_scarf,變身分鏡圍巾,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx160_tf_scarf.mp3,0.94,程式合成,重做
+勇氣超人,音效,tf_pose,變身分鏡定格,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx159_tf_pose.mp3,1.65,程式合成,重做
+勇氣超人,音效,victory_human_cheer,勝利真人歡呼（使用者提供）,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx175_victory_human_cheer_user.wav,20.41,使用者提供,重做
+勇氣超人,音效,boss_ko,擊敗每個Boss的KO（使用者提供）,02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx10_boss_defeat_ko_user.wav,1.44,使用者提供,重做
+勇氣超人,音效,enemy_down_4,小怪倒下變化4,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx126_seal_enemy_down_4.wav,0.99,取自現有遊戲（優先換）,重做
+勇氣超人,音效,enemy_down_5,小怪倒下變化5,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx127_seal_enemy_down_5.wav,2.77,取自現有遊戲（優先換）,重做
+勇氣超人,音效,boss_appear,守關者登場,02_brave_guy/assets/runtime/audio/sfx/seal/brave_guy_sfx117_seal_boss_appear.wav,1.17,取自現有遊戲（優先換）,重做
+無盡之戰,音效,sfx_ui_start,開始遊戲／開始行動,03_endless_war/assets/runtime/audio/sfx/cinema/sfx_start_action_user.mp3,1.90,使用者提供,重做
+無盡之戰,音效,sfx_ui_tap,按鈕點選、選單移動,03_endless_war/assets/runtime/audio/sfx/sfx_ui_tap_v01.mp3,0.18,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_ui_tap,按鈕點選、選單移動,03_endless_war/assets/runtime/audio/sfx/sfx_ui_tap_v02.mp3,0.18,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_ui_confirm,確認、出擊、選角,03_endless_war/assets/runtime/audio/sfx/sfx_ui_confirm_v01.mp3,0.55,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_ui_clear,通關結算,03_endless_war/assets/runtime/audio/sfx/sfx_ui_clear_v01.mp3,3.03,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_wy_atk,火拳連擊第 1、2 拳,03_endless_war/assets/runtime/audio/sfx/sfx_wy_atk_v01.mp3,0.55,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_wy_atk,火拳連擊第 1、2 拳,03_endless_war/assets/runtime/audio/sfx/sfx_wy_atk_v02.mp3,0.55,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_wy_atk,火拳連擊第 1、2 拳,03_endless_war/assets/runtime/audio/sfx/sfx_wy_atk_v03.mp3,0.55,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_wy_flamedash,爆炎衝刺,03_endless_war/assets/runtime/audio/sfx/sfx_wy_flamedash_v01.mp3,0.94,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_wy_flamedash,爆炎衝刺,03_endless_war/assets/runtime/audio/sfx/sfx_wy_flamedash_v02.mp3,0.94,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_wy_featherkick,焰羽迴踢,03_endless_war/assets/runtime/audio/sfx/sfx_wy_featherkick_v01.mp3,0.94,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_wy_featherkick,焰羽迴踢,03_endless_war/assets/runtime/audio/sfx/sfx_wy_featherkick_v02.mp3,0.94,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_wy_ult,畢方焚天（大招）,03_endless_war/assets/runtime/audio/sfx/sfx_wy_ult_v01.mp3,2.53,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_wy_ult,畢方焚天（大招）,03_endless_war/assets/runtime/audio/sfx/sfx_wy_ult_v02.mp3,2.53,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_st_atk,雷槍突刺,03_endless_war/assets/runtime/audio/sfx/sfx_st_atk_v01.mp3,0.55,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_st_atk,雷槍突刺,03_endless_war/assets/runtime/audio/sfx/sfx_st_atk_v02.mp3,0.55,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_st_atk,雷槍突刺,03_endless_war/assets/runtime/audio/sfx/sfx_st_atk_v03.mp3,0.55,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_st_chain,連鎖閃電,03_endless_war/assets/runtime/audio/sfx/sfx_st_chain_v01.mp3,1.04,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_st_chain,連鎖閃電,03_endless_war/assets/runtime/audio/sfx/sfx_st_chain_v02.mp3,1.04,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_st_stomp,夔足雷踏,03_endless_war/assets/runtime/audio/sfx/sfx_st_stomp_v01.mp3,1.04,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_st_stomp,夔足雷踏,03_endless_war/assets/runtime/audio/sfx/sfx_st_stomp_v02.mp3,1.04,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_st_ult,雷霆萬鈞（大招）,03_endless_war/assets/runtime/audio/sfx/sfx_st_ult_v01.mp3,2.53,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_st_ult,雷霆萬鈞（大招）,03_endless_war/assets/runtime/audio/sfx/sfx_st_ult_v02.mp3,2.53,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_bz_atk,遠程狐火,03_endless_war/assets/runtime/audio/sfx/sfx_bz_atk.mp3,-,缺檔,新做
+無盡之戰,音效,sfx_bz_healzone,治療區・淨化,03_endless_war/assets/runtime/audio/sfx/sfx_bz_healzone_v01.mp3,1.54,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_bz_healzone,治療區・淨化,03_endless_war/assets/runtime/audio/sfx/sfx_bz_healzone_v02.mp3,1.54,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_bz_foxorbs,狐火散華,03_endless_war/assets/runtime/audio/sfx/sfx_bz_foxorbs_v01.mp3,1.04,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_bz_foxorbs,狐火散華,03_endless_war/assets/runtime/audio/sfx/sfx_bz_foxorbs_v02.mp3,1.04,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_bz_ult,九尾天狐（大招）,03_endless_war/assets/runtime/audio/sfx/sfx_bz_ult_v01.mp3,2.53,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_bz_ult,九尾天狐（大招）,03_endless_war/assets/runtime/audio/sfx/sfx_bz_ult_v02.mp3,2.53,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_hero_atk_heavy,第三擊重拳與一般重擊（共用）,03_endless_war/assets/runtime/audio/sfx/sfx_hero_atk_heavy_v04.mp3,0.63,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_hero_atk_heavy,第三擊重拳與一般重擊（共用）,03_endless_war/assets/runtime/audio/sfx/sfx_hero_atk_heavy_v05.mp3,0.63,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_hero_atk_heavy,第三擊重拳與一般重擊（共用）,03_endless_war/assets/runtime/audio/sfx/sfx_hero_atk_heavy_v06.mp3,0.63,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_hero_dodge,閃避／焰步／雷閃／狐影（共用，程式依角色調音高）,03_endless_war/assets/runtime/audio/sfx/sfx_hero_dodge_v01.mp3,0.39,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_hero_hurt,隊員受傷,03_endless_war/assets/runtime/audio/sfx/hero_breath_v01.mp3,0.47,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_hero_hurt,隊員受傷,03_endless_war/assets/runtime/audio/sfx/hero_breath_v02.mp3,0.44,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_hero_hurt,隊員受傷,03_endless_war/assets/runtime/audio/sfx/hero_breath_v03.mp3,0.52,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_hero_hurt,隊員受傷,03_endless_war/assets/runtime/audio/sfx/hero_breath_v04.mp3,0.44,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_hero_hurt,隊員受傷,03_endless_war/assets/runtime/audio/sfx/hero_breath_v05.mp3,0.63,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_hero_hurt,隊員受傷,03_endless_war/assets/runtime/audio/sfx/hero_breath_v06.mp3,0.52,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pres_cutin_in,喊招字卡進場,03_endless_war/assets/runtime/audio/sfx/sfx_pres_cutin_in_v01.mp3,0.73,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pres_cutin_in,喊招字卡進場,03_endless_war/assets/runtime/audio/sfx/sfx_pres_cutin_in_v02.mp3,0.73,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pres_impact_heavy,衝擊格重擊 accent,03_endless_war/assets/runtime/audio/sfx/sfx_pres_impact_heavy_v04.mp3,0.55,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pres_impact_heavy,衝擊格重擊 accent,03_endless_war/assets/runtime/audio/sfx/sfx_pres_impact_heavy_v05.mp3,0.55,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pres_impact_heavy,衝擊格重擊 accent,03_endless_war/assets/runtime/audio/sfx/sfx_pres_impact_heavy_v06.mp3,0.55,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pres_impact_invert,黑白反轉格／破防／首領階段轉換,03_endless_war/assets/runtime/audio/sfx/sfx_pres_impact_invert_v01.mp3,0.84,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pres_impact_invert,黑白反轉格／破防／首領階段轉換,03_endless_war/assets/runtime/audio/sfx/sfx_pres_impact_invert_v02.mp3,0.84,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pres_crit,暴擊,03_endless_war/assets/runtime/audio/sfx/sfx_pres_crit_v03.mp3,0.34,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pres_crit,暴擊,03_endless_war/assets/runtime/audio/sfx/sfx_pres_crit_v04.mp3,0.34,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pres_ono_accent,擬聲字出現的強調音（程式依擬聲字調音高，不配人聲）,03_endless_war/assets/runtime/audio/sfx/sfx_pres_ono_accent_v05.mp3,0.29,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pres_ono_accent,擬聲字出現的強調音（程式依擬聲字調音高，不配人聲）,03_endless_war/assets/runtime/audio/sfx/sfx_pres_ono_accent_v06.mp3,0.29,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pres_ono_accent,擬聲字出現的強調音（程式依擬聲字調音高，不配人聲）,03_endless_war/assets/runtime/audio/sfx/sfx_pres_ono_accent_v07.mp3,0.29,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pres_ono_accent,擬聲字出現的強調音（程式依擬聲字調音高，不配人聲）,03_endless_war/assets/runtime/audio/sfx/sfx_pres_ono_accent_v08.mp3,0.29,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_foe_hit,敵人受擊（共用，含 enemy03 噬群幼獸咬擊）,03_endless_war/assets/runtime/audio/sfx/sfx_foe_hit_v05.mp3,0.34,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_foe_hit,敵人受擊（共用，含 enemy03 噬群幼獸咬擊）,03_endless_war/assets/runtime/audio/sfx/sfx_foe_hit_v06.mp3,0.34,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_foe_hit,敵人受擊（共用，含 enemy03 噬群幼獸咬擊）,03_endless_war/assets/runtime/audio/sfx/sfx_foe_hit_v07.mp3,0.34,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_foe_hit,敵人受擊（共用，含 enemy03 噬群幼獸咬擊）,03_endless_war/assets/runtime/audio/sfx/sfx_foe_hit_v08.mp3,0.34,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_foe_die,小怪倒下,03_endless_war/assets/runtime/audio/sfx/sfx_foe_die_v04.mp3,0.84,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_foe_die,小怪倒下,03_endless_war/assets/runtime/audio/sfx/sfx_foe_die_v05.mp3,0.84,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_foe_die,小怪倒下,03_endless_war/assets/runtime/audio/sfx/sfx_foe_die_v06.mp3,0.84,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_tell_warn,敵人預警（攻擊前搖提示，所有 telegraph 共用）,03_endless_war/assets/runtime/audio/sfx/sfx_tell_warn.mp3,-,缺檔,新做
+無盡之戰,音效,sfx_foe_e01_charge,enemy01 異化衝撞獸：衝撞,03_endless_war/assets/runtime/audio/sfx/sfx_foe_e01_charge.mp3,-,缺檔,新做
+無盡之戰,音效,sfx_foe_e02_spit,enemy02 腐蝕吐息獸：吐息,03_endless_war/assets/runtime/audio/sfx/sfx_foe_e02_spit.mp3,-,缺檔,新做
+無盡之戰,音效,sfx_foe_e04_fuse,enemy04 爆核獸：引信,03_endless_war/assets/runtime/audio/sfx/sfx_foe_e04_fuse_v01.mp3,1.04,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_foe_e04_fuse,enemy04 爆核獸：引信,03_endless_war/assets/runtime/audio/sfx/sfx_foe_e04_fuse_v02.mp3,1.04,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_foe_e04_pop,enemy04 爆核獸：爆炸,03_endless_war/assets/runtime/audio/sfx/sfx_foe_e04_pop_v01.mp3,0.94,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_foe_e04_pop,enemy04 爆核獸：爆炸,03_endless_war/assets/runtime/audio/sfx/sfx_foe_e04_pop_v02.mp3,0.94,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_foe_e05_screech,enemy05 異化翼獸：俯衝,03_endless_war/assets/runtime/audio/sfx/sfx_foe_e05_screech.mp3,-,缺檔,新做
+無盡之戰,音效,sfx_foe_e06_roar,enemy06 鎧殼巨獸：低吼重砸、橫掃,03_endless_war/assets/runtime/audio/sfx/sfx_foe_e06_roar.mp3,-,缺檔,新做
+無盡之戰,音效,sfx_foe_e07_rifle,enemy07 獵獸部隊士兵：槍擊與手榴彈拔插銷,03_endless_war/assets/runtime/audio/sfx/sfx_foe_e07_rifle.mp3,-,缺檔,新做
+無盡之戰,音效,sfx_foe_e08_elite,elite08 天狗：逆行留痕,03_endless_war/assets/runtime/audio/sfx/sfx_foe_e08_elite_v01.mp3,1.44,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_foe_e08_elite,elite08 天狗：逆行留痕,03_endless_war/assets/runtime/audio/sfx/sfx_foe_e08_elite_v02.mp3,1.44,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_boss_roar_low,小型巨獸：低吼（重砸、衝撞、獸核共鳴的前搖；首領階段轉換）,03_endless_war/assets/runtime/audio/sfx/sfx_boss_roar_low.mp3,-,缺檔,新做
+無盡之戰,音效,sfx_boss_grunt,首領吼聲：喘息低哼（小型巨獸橫掃、朱厭重砸與三連砸前搖）,03_endless_war/assets/runtime/audio/sfx/sfx_boss_grunt.mp3,-,缺檔,新做
+無盡之戰,音效,sfx_boss_zy_roar,朱厭：短吼（衝撞前搖）；橫掃喘息用 boss_grunt 升調,03_endless_war/assets/runtime/audio/sfx/sfx_boss_zy_roar.mp3,-,缺檔,新做
+無盡之戰,音效,sfx_boss_zy_drum,朱厭：戰鼓「見則大兵」,03_endless_war/assets/runtime/audio/sfx/sfx_boss_zy_drum_v01.mp3,3.03,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_boss_zy_drum,朱厭：戰鼓「見則大兵」,03_endless_war/assets/runtime/audio/sfx/sfx_boss_zy_drum_v02.mp3,3.03,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_boss_slam_hit,首領重砸落地（小型巨獸／朱厭共用）,03_endless_war/assets/runtime/audio/sfx/sfx_boss_slam_hit_v01.mp3,1.23,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_boss_slam_hit,首領重砸落地（小型巨獸／朱厭共用）,03_endless_war/assets/runtime/audio/sfx/sfx_boss_slam_hit_v02.mp3,1.23,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_boss_slam_hit,首領重砸落地（小型巨獸／朱厭共用）,03_endless_war/assets/runtime/audio/sfx/sfx_boss_slam_hit_v03.mp3,1.23,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_boss_sweep,首領橫掃（共用）,03_endless_war/assets/runtime/audio/sfx/sfx_boss_sweep_v01.mp3,0.84,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_boss_sweep,首領橫掃（共用）,03_endless_war/assets/runtime/audio/sfx/sfx_boss_sweep_v02.mp3,0.84,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_boss_charge,首領衝撞（共用）,03_endless_war/assets/runtime/audio/sfx/sfx_boss_charge_v01.mp3,1.54,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_boss_charge,首領衝撞（共用）,03_endless_war/assets/runtime/audio/sfx/sfx_boss_charge_v02.mp3,1.54,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_boss_brood,小型巨獸：獸核共鳴（大技）,03_endless_war/assets/runtime/audio/sfx/sfx_boss_brood_v01.mp3,2.04,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_boss_brood,小型巨獸：獸核共鳴（大技）,03_endless_war/assets/runtime/audio/sfx/sfx_boss_brood_v02.mp3,2.04,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_boss_hurt,首領受傷／僵直（共用，程式依首領調音高）,03_endless_war/assets/runtime/audio/sfx/sfx_boss_hurt.mp3,-,缺檔,新做
+無盡之戰,音效,sfx_boss_die,首領倒下（共用）,03_endless_war/assets/runtime/audio/sfx/sfx_boss_die_v03.mp3,3.53,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_boss_die,首領倒下（共用）,03_endless_war/assets/runtime/audio/sfx/sfx_boss_die_v04.mp3,3.53,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_nestcore_hatch,巢核孵化（每 5 秒）,03_endless_war/assets/runtime/audio/sfx/sfx_nestcore_hatch.mp3,-,缺檔,新做
+無盡之戰,音效,sfx_nestcore_break,巢核被破壞,03_endless_war/assets/runtime/audio/sfx/sfx_nestcore_break_v01.mp3,2.04,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_nestcore_break,巢核被破壞,03_endless_war/assets/runtime/audio/sfx/sfx_nestcore_break_v02.mp3,2.04,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_amb_neon_hum,1-1 霓虹電流嗡鳴（循環）,03_endless_war/assets/runtime/audio/sfx/sfx_amb_neon_hum.mp3,-,缺檔,新做
+無盡之戰,音效,sfx_amb_rain,1-1 能量雨（循環）,03_endless_war/assets/runtime/audio/sfx/sfx_amb_rain.mp3,-,缺檔,新做
+無盡之戰,音效,sfx_amb_steam,1-2 蒸汽與反應爐低鳴（循環）,03_endless_war/assets/runtime/audio/sfx/sfx_amb_steam.mp3,-,缺檔,新做
+無盡之戰,音效,sfx_env_vent_burst,1-2 洩壓閥噴發,03_endless_war/assets/runtime/audio/sfx/sfx_env_vent_burst.mp3,-,缺檔,新做
+無盡之戰,音效,sfx_pickup_shard,拾取碎片,03_endless_war/assets/runtime/audio/sfx/sfx_pickup_shard_v01.mp3,0.55,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pickup_shard,拾取碎片,03_endless_war/assets/runtime/audio/sfx/sfx_pickup_shard_v02.mp3,0.55,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pickup_blessing,獲得祝福,03_endless_war/assets/runtime/audio/sfx/sfx_pickup_blessing_v01.mp3,1.54,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pickup_blessing,獲得祝福,03_endless_war/assets/runtime/audio/sfx/sfx_pickup_blessing_v02.mp3,1.54,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_pickup_key,拾取鑰匙,03_endless_war/assets/runtime/audio/sfx/sfx_pickup_key_v01.mp3,0.73,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_door_open,鑰匙開門,03_endless_war/assets/runtime/audio/sfx/sfx_door_open.mp3,-,缺檔,新做
+無盡之戰,音效,step_1,step_1,03_endless_war/assets/runtime/audio/sfx/step_1.mp3,0.19,評測試音,重做
+無盡之戰,音效,step_2,step_2,03_endless_war/assets/runtime/audio/sfx/step_2.mp3,0.19,評測試音,重做
+無盡之戰,音效,step_3,step_3,03_endless_war/assets/runtime/audio/sfx/step_3.mp3,0.19,評測試音,重做
+無盡之戰,音效,sfx_brave_hit,sfx_brave_hit,03_endless_war/assets/runtime/audio/sfx/brave_guy_sfx14_brave_hit_light.wav,0.29,使用者提供,重做
+無盡之戰,音效,sfx_brave_hit,sfx_brave_hit,03_endless_war/assets/runtime/audio/sfx/brave_guy_sfx16_brave_hit_snap.wav,0.22,使用者提供,重做
+無盡之戰,音效,sfx_brave_hit,sfx_brave_hit,03_endless_war/assets/runtime/audio/sfx/brave_guy_sfx15_brave_hit_sharp.wav,0.28,使用者提供,重做
+無盡之戰,音效,sfx_brave_heavy,sfx_brave_heavy,03_endless_war/assets/runtime/audio/sfx/brave_guy_sfx13_brave_hit_heavy.wav,0.31,使用者提供,重做
+無盡之戰,音效,sfx_brave_swing,sfx_brave_swing,03_endless_war/assets/runtime/audio/sfx/brave_guy_sfx17_brave_swing_whoosh.wav,0.18,使用者提供,重做
+無盡之戰,音效,sfx_duel_red_orb,鬥氣比拼：玩家點中紅寶玉,03_endless_war/assets/runtime/audio/sfx/duel-red-jade-a.mp3,0.34,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_duel_green_orb,鬥氣比拼：玩家點中綠寶玉,03_endless_war/assets/runtime/audio/sfx/sfx_foe_hit_v08.mp3,0.34,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_duel_bifang_big,獨立巨獸招式影片原音,03_endless_war/assets/runtime/audio/sfx/bifang-big.m4a,6.08,影片原音,重做
+無盡之戰,音效,sfx_duel_bifang_small,獨立巨獸招式影片原音,03_endless_war/assets/runtime/audio/sfx/bifang-small.m4a,4.06,影片原音,重做
+無盡之戰,音效,sfx_duel_bifang_wait,畢方蓄勢影片原音,03_endless_war/assets/runtime/audio/sfx/bifang-wait.m4a,6.05,影片原音,重做
+無盡之戰,音效,sfx_duel_xiangliu_big,獨立巨獸招式影片原音,03_endless_war/assets/runtime/audio/sfx/xiangliu-big.m4a,6.08,影片原音,重做
+無盡之戰,音效,sfx_duel_xiangliu_small,獨立巨獸招式影片原音,03_endless_war/assets/runtime/audio/sfx/xiangliu-small.m4a,6.08,影片原音,重做
+無盡之戰,音效,sfx_duel_harbour_dock,沉沒港區・Suno,03_endless_war/assets/runtime/audio/sfx/cinema/dock.mp3,6.07,Suno,保留
+無盡之戰,音效,sfx_duel_harbour_beacon,沉沒港區・Suno,03_endless_war/assets/runtime/audio/sfx/cinema/beacon.mp3,6.07,Suno,保留
+無盡之戰,音效,sfx_duel_harbour_rescue,沉沒港區・Suno,03_endless_war/assets/runtime/audio/sfx/cinema/rescue.mp3,8.16,Suno,保留
+無盡之戰,音效,sfx_duel_harbour_net,沉沒港區・Suno,03_endless_war/assets/runtime/audio/sfx/cinema/net.mp3,7.13,Suno,保留
+無盡之戰,音效,sfx_duel_harbour_rise,沉沒港區・Suno,03_endless_war/assets/runtime/audio/sfx/cinema/rise.mp3,8.09,Suno,保留
+無盡之戰,音效,sfx_duel_harbour_boat,沉沒港區・Suno,03_endless_war/assets/runtime/audio/sfx/cinema/boat.mp3,8.11,Suno,保留
+無盡之戰,音效,sfx_duel_harbour_coat,沉沒港區・Suno,03_endless_war/assets/runtime/audio/sfx/cinema/coat.mp3,8.09,Suno,保留
+無盡之戰,音效,sfx_duel_zhuyan_big,獨立巨獸招式影片原音,03_endless_war/assets/runtime/audio/sfx/zhuyan-big.m4a,6.05,影片原音,重做
+無盡之戰,音效,sfx_duel_zhuyan_small,獨立巨獸招式影片原音,03_endless_war/assets/runtime/audio/sfx/zhuyan-small.m4a,4.06,影片原音,重做
+無盡之戰,音樂,bgm_title,bgm_title,03_endless_war/assets/runtime/audio/music/bgm_title.mp3,194.43,Suno,保留
+無盡之戰,音樂,bgm_base,bgm_base,03_endless_war/assets/runtime/audio/music/bgm_base.mp3,178.00,Suno,保留
+無盡之戰,音樂,bgm_map,bgm_map,03_endless_war/assets/runtime/audio/music/bgm_map.mp3,119.48,Suno,保留
+無盡之戰,音樂,bgm_briefing,bgm_briefing,03_endless_war/assets/runtime/audio/music/bgm_briefing.mp3,89.99,Suno,保留
+無盡之戰,音樂,bgm_rest,bgm_rest,03_endless_war/assets/runtime/audio/music/bgm_rest.mp3,184.84,Suno,保留
+無盡之戰,音樂,bgm_result,bgm_result,03_endless_war/assets/runtime/audio/music/bgm_result.mp3,74.84,Suno,保留
+無盡之戰,音樂,bgm_win,bgm_win,03_endless_war/assets/runtime/audio/music/bgm_win_dawn.mp3,6.98,Suno,保留
+無盡之戰,音樂,bgm_lose,bgm_lose,03_endless_war/assets/runtime/audio/music/bgm_lose.mp3,8.28,Suno,保留
+無盡之戰,音樂,bgm_z1-explore,bgm_z1-explore,03_endless_war/assets/runtime/audio/music/bgm_z1-explore.mp3,180.04,Suno,保留
+無盡之戰,音樂,bgm_z1-combat,bgm_z1-combat,03_endless_war/assets/runtime/audio/music/bgm_z1-combat.mp3,170.00,Suno,保留
+無盡之戰,音樂,bgm_z2-explore,bgm_z2-explore,03_endless_war/assets/runtime/audio/music/bgm_z2-explore.mp3,179.64,Suno,保留
+無盡之戰,音樂,bgm_z2-combat,bgm_z2-combat,03_endless_war/assets/runtime/audio/music/bgm_z2-combat.mp3,132.05,Suno,保留
+無盡之戰,音樂,bgm_z3-explore,bgm_z3-explore,03_endless_war/assets/runtime/audio/music/bgm_z3-explore.mp3,99.24,Suno,保留
+無盡之戰,音樂,bgm_z3-combat,bgm_z3-combat,03_endless_war/assets/runtime/audio/music/bgm_z3-combat.mp3,159.95,Suno,保留
+無盡之戰,音樂,bgm_z4-explore,bgm_z4-explore,03_endless_war/assets/runtime/audio/music/bgm_z4-explore.mp3,114.96,Suno,保留
+無盡之戰,音樂,bgm_z4-combat,bgm_z4-combat,03_endless_war/assets/runtime/audio/music/bgm_z4-combat.mp3,92.45,Suno,保留
+無盡之戰,音樂,bgm_z5-explore,bgm_z5-explore,03_endless_war/assets/runtime/audio/music/bgm_z5-explore.mp3,212.19,Suno,保留
+無盡之戰,音樂,bgm_z5-combat,bgm_z5-combat,03_endless_war/assets/runtime/audio/music/bgm_z5-combat.mp3,155.61,Suno,保留
+無盡之戰,音樂,bgm_z6-explore,bgm_z6-explore,03_endless_war/assets/runtime/audio/music/bgm_z6-explore.mp3,254.80,Suno,保留
+無盡之戰,音樂,bgm_z6-combat,bgm_z6-combat,03_endless_war/assets/runtime/audio/music/bgm_z6-combat.mp3,157.68,Suno,保留
+無盡之戰,音樂,bgm_elite,bgm_elite,03_endless_war/assets/runtime/audio/music/bgm_elite.mp3,73.56,Suno,保留
+無盡之戰,音樂,bgm_b0-miniboss,bgm_b0-miniboss,03_endless_war/assets/runtime/audio/music/bgm_b0-miniboss.mp3,61.23,Suno,保留
+無盡之戰,音樂,bgm_b1-zhuyan,bgm_b1-zhuyan,03_endless_war/assets/runtime/audio/music/bgm_b1-zhuyan.mp3,82.05,Suno,保留
+無盡之戰,音樂,bgm_b2-xiangliu,bgm_b2-xiangliu,03_endless_war/assets/runtime/audio/music/bgm_b2-xiangliu.mp3,118.83,Suno,保留
+無盡之戰,音樂,bgm_b3-kui,bgm_b3-kui,03_endless_war/assets/runtime/audio/music/bgm_b3-kui.mp3,162.04,Suno,保留
+無盡之戰,音樂,bgm_b4-paoxiao,bgm_b4-paoxiao,03_endless_war/assets/runtime/audio/music/bgm_b4-paoxiao.mp3,88.01,Suno,保留
+無盡之戰,音樂,bgm_b5-zhulong,bgm_b5-zhulong,03_endless_war/assets/runtime/audio/music/bgm_b5-zhulong.mp3,177.16,Suno,保留
+無盡之戰,音樂,bgm_b6-dijiang,bgm_b6-dijiang,03_endless_war/assets/runtime/audio/music/bgm_b6-dijiang.mp3,223.19,Suno,保留
+無盡之戰,音樂,bgm_boss-intro,bgm_boss-intro,03_endless_war/assets/runtime/audio/music/bgm_boss-intro.mp3,5.46,Suno,保留
+無盡之戰,音樂,bgm_s-humanity,bgm_s-humanity,03_endless_war/assets/runtime/audio/music/bgm_s-humanity.mp3,196.52,Suno,保留
+無盡之戰,音樂,bgm_s-reveal,bgm_s-reveal,03_endless_war/assets/runtime/audio/music/bgm_s-reveal.mp3,202.71,Suno,保留
+無盡之戰,音樂,bgm_sky,bgm_sky,03_endless_war/assets/runtime/audio/music/bgm_sky.mp3,92.78,Suno,保留
+無盡之戰,音樂,bgm_bifang_dawn,bgm_bifang_dawn,03_endless_war/assets/runtime/audio/music/bgm_bifang_dawn.mp3,201.87,Suno,保留
+無盡之戰,音樂,bgm_bifang_hymn,bgm_bifang_hymn,03_endless_war/assets/runtime/audio/music/bgm_bifang_hymn.mp3,220.00,Suno,保留
+無盡之戰,音樂,bgm_s-bond,bgm_s-bond,03_endless_war/assets/runtime/audio/music/bgm_s-bond.mp3,147.67,Suno,保留
+無盡之戰,音樂,bgm_s-sacrifice,bgm_s-sacrifice,03_endless_war/assets/runtime/audio/music/bgm_s-sacrifice.mp3,192.81,Suno,保留
+無盡之戰,音樂,bgm_op,bgm_op,03_endless_war/assets/runtime/audio/music/bgm_op.mp3,233.17,Suno,保留
+無盡之戰,音樂,bgm_ed,bgm_ed,03_endless_war/assets/runtime/audio/music/bgm_ed.mp3,150.05,Suno,保留
+無盡之戰,音效,bell_long,過場,03_endless_war/assets/runtime/audio/sfx/cinema/bell_long.mp3,1.34,Suno,保留
+無盡之戰,音效,bell_short,過場,03_endless_war/assets/runtime/audio/sfx/cinema/bell_short.mp3,0.58,Suno,保留
+無盡之戰,音效,bifang-awaken-eagle,過場,03_endless_war/assets/runtime/audio/sfx/cinema/bifang-awaken-eagle.wav,2.03,勇氣超人舊音重混,重做
+無盡之戰,音效,breath_f,隊員呼吸,03_endless_war/assets/runtime/audio/sfx/cinema/breath_f.mp3,0.79,Suno,保留
+無盡之戰,音效,breath_m,隊員呼吸,03_endless_war/assets/runtime/audio/sfx/cinema/breath_m.mp3,1.15,Suno,保留
+無盡之戰,音效,clock_reverse,過場,03_endless_war/assets/runtime/audio/sfx/cinema/clock_reverse.mp3,1.51,Suno,保留
+無盡之戰,音效,descent,過場,03_endless_war/assets/runtime/audio/sfx/cinema/descent.mp3,3.34,Suno,保留
+無盡之戰,音效,first,過場,03_endless_war/assets/runtime/audio/sfx/cinema/first.mp3,16.03,Suno,保留
+無盡之戰,音效,fracture,過場,03_endless_war/assets/runtime/audio/sfx/cinema/fracture.mp3,2.38,Suno,保留
+無盡之戰,音效,growl,過場,03_endless_war/assets/runtime/audio/sfx/cinema/growl.mp3,2.09,Suno,保留
+無盡之戰,音效,jade,過場,03_endless_war/assets/runtime/audio/sfx/cinema/jade.mp3,0.24,Suno,保留
+無盡之戰,音效,jade2,過場,03_endless_war/assets/runtime/audio/sfx/cinema/jade2.mp3,0.24,Suno,保留
+無盡之戰,音效,jade3,過場,03_endless_war/assets/runtime/audio/sfx/cinema/jade3.mp3,0.24,Suno,保留
+無盡之戰,音效,mirror_shards,過場,03_endless_war/assets/runtime/audio/sfx/cinema/mirror_shards.mp3,0.38,Suno,保留
+無盡之戰,音效,page,過場,03_endless_war/assets/runtime/audio/sfx/cinema/page.mp3,0.10,Suno,保留
+無盡之戰,音效,roar,過場,03_endless_war/assets/runtime/audio/sfx/cinema/roar.mp3,2.30,Suno,保留
+無盡之戰,音效,sfx_ui_start,過場,03_endless_war/assets/runtime/audio/sfx/cinema/sfx_ui_start.mp3,0.82,Suno,保留
+無盡之戰,音效,wing_pass,過場,03_endless_war/assets/runtime/audio/sfx/cinema/wing_pass.mp3,0.48,Suno,保留
+無盡之戰,音效,wings,過場,03_endless_war/assets/runtime/audio/sfx/cinema/wings.mp3,1.42,Suno,保留
+無盡之戰,音效,first-encounter,過場,03_endless_war/assets/runtime/audio/sfx/first-encounter.m4a,16.00,Suno,保留
+無盡之戰,音效,harbour-beacon,過場,03_endless_war/assets/runtime/audio/sfx/harbour-beacon.m4a,5.97,Suno,保留
+無盡之戰,音效,harbour-boat,過場,03_endless_war/assets/runtime/audio/sfx/harbour-boat.m4a,8.02,Suno,保留
+無盡之戰,音效,harbour-coat,過場,03_endless_war/assets/runtime/audio/sfx/harbour-coat.m4a,8.02,Suno,保留
+無盡之戰,音效,harbour-dock,過場,03_endless_war/assets/runtime/audio/sfx/harbour-dock.m4a,5.97,Suno,保留
+無盡之戰,音效,harbour-net,過場,03_endless_war/assets/runtime/audio/sfx/harbour-net.m4a,7.01,Suno,保留
+無盡之戰,音效,harbour-rescue,過場,03_endless_war/assets/runtime/audio/sfx/harbour-rescue.m4a,8.05,Suno,保留
+無盡之戰,音效,harbour-rise,過場,03_endless_war/assets/runtime/audio/sfx/harbour-rise.m4a,7.97,Suno,保留
+無盡之戰,音效,sfx_hero_hurt_v04,過場,03_endless_war/assets/runtime/audio/sfx/sfx_hero_hurt_v04.mp3,0.44,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_hero_hurt_v05,過場,03_endless_war/assets/runtime/audio/sfx/sfx_hero_hurt_v05.mp3,0.44,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_hero_hurt_v06,過場,03_endless_war/assets/runtime/audio/sfx/sfx_hero_hurt_v06.mp3,0.44,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_hero_hurt_v07,過場,03_endless_war/assets/runtime/audio/sfx/sfx_hero_hurt_v07.mp3,0.44,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_hero_hurt_v08,過場,03_endless_war/assets/runtime/audio/sfx/sfx_hero_hurt_v08.mp3,0.44,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_hero_hurt_v09,過場,03_endless_war/assets/runtime/audio/sfx/sfx_hero_hurt_v09.mp3,0.44,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_kaiju_orb_shatter_v02,過場,03_endless_war/assets/runtime/audio/sfx/sfx_kaiju_orb_shatter_v02.mp3,0.34,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_kaiju_orb_shatter_v03,過場,03_endless_war/assets/runtime/audio/sfx/sfx_kaiju_orb_shatter_v03.mp3,0.34,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_kaiju_orb_shatter_v04,過場,03_endless_war/assets/runtime/audio/sfx/sfx_kaiju_orb_shatter_v04.mp3,0.34,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_ui_start_v01,過場,03_endless_war/assets/runtime/audio/sfx/sfx_ui_start_v01.mp3,0.73,勇氣超人舊音重混,重做
+無盡之戰,音效,sfx_ui_start_v02,過場,03_endless_war/assets/runtime/audio/sfx/sfx_ui_start_v02.mp3,0.81,勇氣超人舊音重混,重做
+無盡之戰,音效,story_back,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_back.mp3,1.67,評測人聲,重做
+無盡之戰,音效,story_breath_f,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_breath_f.mp3,0.65,評測人聲,重做
+無盡之戰,音效,story_breath_m,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_breath_m.mp3,0.50,評測人聲,重做
+無盡之戰,音效,story_brother,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_brother.mp3,1.75,評測人聲,重做
+無盡之戰,音效,story_child,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_child.mp3,1.88,評測人聲,重做
+無盡之戰,音效,story_dean,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_dean.mp3,1.83,評測人聲,重做
+無盡之戰,音效,story_father,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_father.mp3,2.25,評測人聲,重做
+無盡之戰,音效,story_god,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_god.mp3,1.59,評測人聲,重做
+無盡之戰,音效,story_growl,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_growl.mp3,2.17,評測人聲,重做
+無盡之戰,音效,story_hailan,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_hailan.mp3,1.46,評測人聲,重做
+無盡之戰,音效,story_order,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_order.mp3,2.64,評測人聲,重做
+無盡之戰,音效,story_panic,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_panic.mp3,3.68,評測人聲,重做
+無盡之戰,音效,story_return,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_return.mp3,1.18,評測人聲,重做
+無盡之戰,音效,story_reunion,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_reunion.mp3,3.68,評測人聲,重做
+無盡之戰,音效,story_roar,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_roar.mp3,1.72,評測人聲,重做
+無盡之戰,音效,story_shout,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_shout.mp3,1.46,評測人聲,重做
+無盡之戰,音效,story_sister,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_sister.mp3,1.07,評測人聲,重做
+無盡之戰,音效,story_woman,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_woman.mp3,1.02,評測人聲,重做
+無盡之戰,音效,story_yueli,劇情人聲與獸聲,03_endless_war/assets/runtime/audio/sfx/story_yueli.mp3,1.28,評測人聲,重做
+星之旅途,音樂,lantern-station-v2,驛站,04_idle_party/assets/runtime/audio/star-gate-score/lantern-station-v2.mp3,48.04,樂譜程式演奏,重做
+星之旅途,音效,paper-star,揭曉：一般,04_idle_party/assets/runtime/audio/star-gate-score/paper-star.mp3,0.37,樂譜程式演奏,重做
+星之旅途,音效,prism-crown,揭曉：最高稀有,04_idle_party/assets/runtime/audio/star-gate-score/prism-crown.mp3,1.83,樂譜程式演奏,重做
+星之旅途,音效,silver-seal,揭曉：SR,04_idle_party/assets/runtime/audio/star-gate-score/silver-seal.mp3,1.15,樂譜程式演奏,重做
+星之旅途,音樂,star-gate-codex-v2,人物誌,04_idle_party/assets/runtime/audio/star-gate-score/star-gate-codex-v2.mp3,50.05,樂譜程式演奏,重做
+星之旅途,音效,star-palace,揭曉：高稀有,04_idle_party/assets/runtime/audio/star-gate-score/star-palace.mp3,1.59,樂譜程式演奏,重做
+星之旅途,音樂,starchart-summon-loop-a,招募,04_idle_party/assets/runtime/audio/star-gate-score/starchart-summon-loop-a.mp3,30.34,Suno,保留
+星之旅途,音效,tempered-steel,揭曉：武器,04_idle_party/assets/runtime/audio/star-gate-score/tempered-steel.mp3,1.15,樂譜程式演奏,重做
+星之旅途,音樂,star-journey-battle,一般戰鬥,04_idle_party/assets/runtime/audio/star-journey-battle.mp3,37.62,來源沒有紀錄,重做
+星之旅途,音樂,star-journey-boss,首領戰,04_idle_party/assets/runtime/audio/star-journey-boss.mp3,53.89,來源沒有紀錄,重做
+星之旅途,音樂,star-journey-march,野外行軍,04_idle_party/assets/runtime/audio/star-journey-march.mp3,52.53,來源沒有紀錄,重做
+星之旅途,音樂,star-journey-title-piano,標題,04_idle_party/assets/runtime/audio/star-journey-title-piano.mp3,71.76,Suno,保留
+記憶水晶,音樂,memory_crash_bgm01_一般關卡,一般關卡,01_memory_crash/assets/runtime/audio/music/memory_crash_bgm01_一般關卡.mp3,25.68,程式合成,重做
+記憶水晶,音樂,memory_crash_bgm02_主選單,主選單,01_memory_crash/assets/runtime/audio/music/memory_crash_bgm02_主選單.mp3,25.68,程式合成,重做
+記憶水晶,音樂,memory_crash_bgm03_高階關卡,高階關卡,01_memory_crash/assets/runtime/audio/music/memory_crash_bgm03_高階關卡.mp3,73.87,程式合成,重做
+記憶水晶,音效,memory_crash_sfx01_失敗,失敗,01_memory_crash/assets/runtime/audio/sfx/memory_crash_sfx01_失敗.mp3,1.65,程式合成,重做
+記憶水晶,音效,memory_crash_sfx02_答對,答對,01_memory_crash/assets/runtime/audio/sfx/memory_crash_sfx02_答對.mp3,0.55,程式合成,重做
+記憶水晶,音效,memory_crash_sfx03_答錯,答錯,01_memory_crash/assets/runtime/audio/sfx/memory_crash_sfx03_答錯.mp3,0.50,程式合成,重做
+記憶水晶,音效,memory_crash_sfx04_過關,過關,01_memory_crash/assets/runtime/audio/sfx/memory_crash_sfx04_過關.mp3,1.54,程式合成,重做
+記憶水晶,音效,memory_crash_sfx05_點擊,點擊,01_memory_crash/assets/runtime/audio/sfx/memory_crash_sfx05_點擊.mp3,0.37,程式合成,重做
+幸運轉盤,音效,SFX001,得獎音效,cms_system/event/20261111_lucky_wheel/assets/sounds/lucky_wheel_SFX001_reward.mp3,5.22,沒有 Suno 紀錄,重做
+生存轉盤,音效,SFX001,點擊音效,cms_system/event/20261111_survival_spin/assets/sounds/survival_spin_SFX001_click.mp3,1.20,沒有 Suno 紀錄,重做
+生存轉盤,音效,SFX002,滑過音效,cms_system/event/20261111_survival_spin/assets/sounds/survival_spin_SFX002_hover.mp3,1.04,沒有 Suno 紀錄,重做
+生存轉盤,音效,SFX003,未中獎提示音,cms_system/event/20261111_survival_spin/assets/sounds/survival_spin_SFX003_reward-lose.mp3,0.55,沒有 Suno 紀錄,重做
+生存轉盤,音效,SFX004,得獎音效,cms_system/event/20261111_survival_spin/assets/sounds/survival_spin_SFX004_reward.mp3,1.07,沒有 Suno 紀錄,重做
+沙漠寶箱,音樂,BGM001,活動背景音樂,cms_system/event/20261118_blind_box/assets/music/blind_box_BGM001_bgm.mp3,150.62,取自現有遊戲（優先換）,重做
+沙漠寶箱,音效,SFX001,未中獎提示音,cms_system/event/20261118_blind_box/assets/sounds/blind_box_SFX001_empty.mp3,1.44,沒有 Suno 紀錄,重做
+沙漠寶箱,音效,SFX002,無法操作提示音,cms_system/event/20261118_blind_box/assets/sounds/blind_box_SFX002_error.mp3,0.31,沒有 Suno 紀錄,重做
+沙漠寶箱,音效,SFX003,輪播移動音效,cms_system/event/20261118_blind_box/assets/sounds/blind_box_SFX003_move.mp3,0.26,沒有 Suno 紀錄,重做
+沙漠寶箱,音效,SFX004,寶箱掀蓋音效,cms_system/event/20261118_blind_box/assets/sounds/blind_box_SFX004_open.wav,3.14,沒有 Suno 紀錄,重做
+沙漠寶箱,音效,SFX005,普通／稀有獎項揭曉音效,cms_system/event/20261118_blind_box/assets/sounds/blind_box_SFX005_reveal-basic.wav,0.59,沒有 Suno 紀錄,重做
+沙漠寶箱,音效,SFX006,史詩獎項揭曉音效,cms_system/event/20261118_blind_box/assets/sounds/blind_box_SFX006_reveal-epic.mp3,1.28,沒有 Suno 紀錄,重做
+沙漠寶箱,音效,SFX007,傳說獎項揭曉音效,cms_system/event/20261118_blind_box/assets/sounds/blind_box_SFX007_reveal-legendary.mp3,1.99,沒有 Suno 紀錄,重做
+沙漠寶箱,音效,SFX008,選定物件音效,cms_system/event/20261118_blind_box/assets/sounds/blind_box_SFX008_select.mp3,0.42,沒有 Suno 紀錄,重做
+魔幻卡包,音樂,BGM001,活動背景音樂,cms_system/event/20261118_card_pack/assets/music/card_pack_BGM001_bgm.wav,30.00,使用者提供,重做
+魔幻卡包,音效,SFX001,點擊音效,cms_system/event/20261118_card_pack/assets/sounds/card_pack_SFX001_click.mp3,0.21,沒有 Suno 紀錄,重做
+魔幻卡包,音效,SFX002,領取獎品音效,cms_system/event/20261118_card_pack/assets/sounds/card_pack_SFX002_collect.mp3,0.63,沒有 Suno 紀錄,重做
+魔幻卡包,音效,SFX003,未中獎提示音,cms_system/event/20261118_card_pack/assets/sounds/card_pack_SFX003_empty.mp3,1.44,沒有 Suno 紀錄,重做
+魔幻卡包,音效,SFX004,無法操作提示音,cms_system/event/20261118_card_pack/assets/sounds/card_pack_SFX004_error.mp3,0.31,沒有 Suno 紀錄,重做
+魔幻卡包,音效,SFX005,翻卡音效,cms_system/event/20261118_card_pack/assets/sounds/card_pack_SFX005_flip.mp3,0.26,沒有 Suno 紀錄,重做
+魔幻卡包,音效,SFX006,輪播移動音效,cms_system/event/20261118_card_pack/assets/sounds/card_pack_SFX006_move.mp3,0.26,沒有 Suno 紀錄,重做
+魔幻卡包,音效,SFX007,獎項揭曉音效,cms_system/event/20261118_card_pack/assets/sounds/card_pack_SFX007_reveal-3026.wav,2.19,取自現有遊戲（優先換）,重做
+魔幻卡包,音效,SFX008,普通／稀有獎項揭曉音效,cms_system/event/20261118_card_pack/assets/sounds/card_pack_SFX008_reveal-basic.wav,0.59,沒有 Suno 紀錄,重做
+魔幻卡包,音效,SFX009,得獎音效,cms_system/event/20261118_card_pack/assets/sounds/card_pack_SFX009_reward.mp3,1.04,沒有 Suno 紀錄,重做
+魔幻卡包,音效,SFX010,隱藏卡揭曉音效,cms_system/event/20261118_card_pack/assets/sounds/card_pack_SFX010_secret.mp3,2.04,沒有 Suno 紀錄,重做
+魔幻卡包,音效,SFX011,選定物件音效,cms_system/event/20261118_card_pack/assets/sounds/card_pack_SFX011_select.mp3,0.42,沒有 Suno 紀錄,重做
+魔幻卡包,音效,SFX012,卡包撕封音效,cms_system/event/20261118_card_pack/assets/sounds/card_pack_SFX012_tear.wav,0.38,沒有 Suno 紀錄,重做
+甜點王國,音樂,BGM001,User audio: bgm,cms_system/event/20261202_sweet_kingdom/assets/music/sweet_kingdom_BGM001_bgm.mp3,33.52,使用者提供,重做
+甜點王國,音效,SFX001,"User audio: click, count",cms_system/event/20261202_sweet_kingdom/assets/sounds/sweet_kingdom_SFX001_click.mp3,0.55,使用者提供,重做
+甜點王國,音效,SFX002,"User audio: move, hover",cms_system/event/20261202_sweet_kingdom/assets/sounds/sweet_kingdom_SFX002_move.mp3,0.86,使用者提供,重做
+甜點王國,音效,SFX003,User audio: select,cms_system/event/20261202_sweet_kingdom/assets/sounds/sweet_kingdom_SFX003_select.mp3,1.59,使用者提供,重做
+甜點王國,音效,SFX005,User audio: flip,cms_system/event/20261202_sweet_kingdom/assets/sounds/sweet_kingdom_SFX005_flip.mp3,1.02,使用者提供,重做
+甜點王國,音效,SFX006,"User audio: reveal-common, reveal-rare",cms_system/event/20261202_sweet_kingdom/assets/sounds/sweet_kingdom_SFX006_reveal-common.mp3,1.02,使用者提供,重做
+甜點王國,音效,SFX007,"User audio: reveal-epic, reveal-legendary, secret",cms_system/event/20261202_sweet_kingdom/assets/sounds/sweet_kingdom_SFX007_reveal-epic.mp3,2.09,使用者提供,重做
+甜點王國,音效,SFX008,User audio: reward,cms_system/event/20261202_sweet_kingdom/assets/sounds/sweet_kingdom_SFX008_reward.mp3,8.05,使用者提供,重做
+甜點王國,音效,SFX009,User audio: collect,cms_system/event/20261202_sweet_kingdom/assets/sounds/sweet_kingdom_SFX009_collect.mp3,0.86,使用者提供,重做
+聖誕星願,音樂,BGM001,Seal Online 34.mp3 · Sound TeMP《Christmas Story》活動背景曲,cms_system/event/20261204_christmas_star/assets/music/christmas_star_BGM001_christmas-story.mp3,126.04,取自現有遊戲（優先換）,重做
+狗狗波特,音樂,BGM001,庭園背景配樂 Pawprints in Starlight（Suno B 版）,cms_system/event/20261222_porters_surprise/assets/music/porters_surprise_BGM001_pawprints.mp3,95.23,Suno,保留
+狗狗波特,音效,SFX001,摸波特後的雙聲回應（使用者提供 xm4081.wav）,cms_system/event/20261222_porters_surprise/assets/sounds/porters_surprise_SFX001_bark.wav,1.70,使用者提供,重做
+狗狗波特,音效,SFX010,按鍵與滑入（內嵌原音試聽）,cms_system/event/20261222_porters_surprise/assets/sounds/porters_surprise_SFX010_tap.wav,0.15,沒有 Suno 紀錄,重做
+狗狗波特,音效,SFX011,選中泡泡（內嵌原音試聽）,cms_system/event/20261222_porters_surprise/assets/sounds/porters_surprise_SFX011_pick.wav,0.27,沒有 Suno 紀錄,重做
+狗狗波特,音效,SFX012,開獎起拍（內嵌原音試聽）,cms_system/event/20261222_porters_surprise/assets/sounds/porters_surprise_SFX012_begin.wav,0.48,沒有 Suno 紀錄,重做
+狗狗波特,音效,SFX013,泡泡上升（內嵌原音試聽）,cms_system/event/20261222_porters_surprise/assets/sounds/porters_surprise_SFX013_lift.wav,1.36,沒有 Suno 紀錄,重做
+狗狗波特,音效,SFX014,七顆環繞（內嵌原音試聽）,cms_system/event/20261222_porters_surprise/assets/sounds/porters_surprise_SFX014_orbit.wav,1.87,沒有 Suno 紀錄,重做
+狗狗波特,音效,SFX015,排列定位（內嵌原音試聽）,cms_system/event/20261222_porters_surprise/assets/sounds/porters_surprise_SFX015_settle.wav,1.37,沒有 Suno 紀錄,重做
+狗狗波特,音效,SFX016,爆開前蓄力（內嵌原音試聽）,cms_system/event/20261222_porters_surprise/assets/sounds/porters_surprise_SFX016_wind.wav,0.31,沒有 Suno 紀錄,重做
+狗狗波特,音效,SFX017,泡泡爆開（內嵌原音試聽）,cms_system/event/20261222_porters_surprise/assets/sounds/porters_surprise_SFX017_pop.wav,0.36,沒有 Suno 紀錄,重做
+狗狗波特,音效,SFX018,全開獲獎（內嵌原音試聽）,cms_system/event/20261222_porters_surprise/assets/sounds/porters_surprise_SFX018_win.wav,3.13,沒有 Suno 紀錄,重做
+狗狗波特,音效,SFX019,單開與挖寶獲獎（內嵌原音試聽）,cms_system/event/20261222_porters_surprise/assets/sounds/porters_surprise_SFX019_solo.wav,1.44,沒有 Suno 紀錄,重做
+狗狗波特,音效,SFX020,返回庭院（內嵌原音試聽）,cms_system/event/20261222_porters_surprise/assets/sounds/porters_surprise_SFX020_back.wav,0.33,沒有 Suno 紀錄,重做
+狗狗波特,音效,SFX021,庭園點地與行走腳步（使用者提供 滑鼠點擊位置.wav）,cms_system/event/20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav,0.27,使用者提供,重做
+狗狗波特,音效,SFX022,作弊面板試開與測試挖寶（找到寶.wav）,cms_system/event/20261222_porters_surprise/assets/sounds/porters_surprise_SFX022_found.wav,3.00,沒有 Suno 紀錄,重做
+狗狗波特,音效,SFX023,一般庭園挖寶（button3026）,cms_system/event/20261222_porters_surprise/assets/sounds/porters_surprise_SFX023_button3026.wav,2.19,取自現有遊戲（優先換）,重做
+喵來神掌,音樂,BGM001,選單配樂（SRC026，去封面並裁去循環後的尾段）,cms_system/event/20261223_meow_palm/assets/music/meow_palm_BGM001_menu.mp3,47.83,Suno,保留
+喵來神掌,音樂,BGM002,街頭配樂（SRC026，去封面並裁去循環後的尾段）,cms_system/event/20261223_meow_palm/assets/music/meow_palm_BGM002_street.mp3,39.62,Suno,保留
+喵來神掌,音樂,BGM003,練武場配樂（SRC026，去封面並裁去循環後的尾段）,cms_system/event/20261223_meow_palm/assets/music/meow_palm_BGM003_gym.mp3,63.84,Suno,保留
+喵來神掌,音樂,BGM004,森林配樂（SRC026，去封面並裁去循環後的尾段）,cms_system/event/20261223_meow_palm/assets/music/meow_palm_BGM004_forest.mp3,62.23,Suno,保留
+喵來神掌,音樂,BGM005,電音派對配樂（SRC064，第 24～84 小節，135.04 BPM）,cms_system/event/20261223_meow_palm/assets/music/meow_palm_BGM005_party.mp3,106.92,Suno,保留
+喵來神掌,音樂,BGM006,結算短曲，播一次（SRC067）,cms_system/event/20261223_meow_palm/assets/music/meow_palm_BGM006_result.mp3,7.49,Suno,保留
+喵來神掌,音效,SFX001,按鈕（候選，待試聽）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX001_ui-tap.mp3,0.18,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX002,投幣成功、買到遊戲幣、紋章換 CREDIT：硬幣落下（SRC045，CC0）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX002_coin-in.mp3,0.73,CC0 音效庫,重做
+喵來神掌,音效,SFX004,每次出掌（候選，待試聽）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX004_palm-whoosh.mp3,0.39,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX005,木箱破（使用者提供，第 一 下）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX005_crate-break-1.mp3,0.76,使用者提供,重做
+喵來神掌,音效,SFX006,木箱破（使用者提供，第 二 下）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX006_crate-break-2.mp3,0.55,使用者提供,重做
+喵來神掌,音效,SFX008,金箱加成（候選，待試聽）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX008_gold-chime.mp3,0.55,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX009,使用者提供老鼠尖叫，誤擊老鼠（SRC053）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX009_mouse-squeak.mp3,2.19,使用者提供,重做
+喵來神掌,音效,SFX010,喵掌波（候選，待試聽）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX010_palm-wave.mp3,0.55,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX011,喵光波（候選，待試聽）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX011_meow-beam.mp3,1.33,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX012,喵亂打起手（候選，待試聽）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX012_flurry-open.mp3,0.73,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX013,最後 10 秒倒數（候選，待試聽）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX013_last-ten.mp3,0.29,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX014,時間到（候選，待試聽）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX014_round-end.mp3,3.03,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX015,抽到紋章（候選，待試聽）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX015_badge.mp3,1.54,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX016,抽到空箱（候選，待試聽）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX016_empty-box.mp3,0.73,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX017,喵掌命中悶響 1（SRC025）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX017_impact-1.wav,0.50,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX018,喵掌命中悶響 2（SRC025）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX018_impact-2.wav,0.50,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX019,木箱斷裂（SRC025）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX019_wood-crack.wav,0.30,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX020,金箱敲擊 1（SRC025）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX020_gold-chisel-1.wav,1.20,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX021,金箱敲擊 2（SRC025）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX021_gold-chisel-2.wav,2.00,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX024,命中音・巨靈鬥氣綠寶玉命中原音（普攻、光波、亂打共用）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX024_duel-green-orb.mp3,0.34,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX025,開局倒數 3、2、1（SRC041）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX025_count-tick.wav,0.31,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX026,戰鬥開始（SRC041）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX026_round-go.wav,1.05,沒有 Suno 紀錄,重做
+喵來神掌,音效,SFX027,使用者提供女人尖叫，誤擊美女貓（SRC053）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX027_lady-scream.wav,1.33,使用者提供,重做
+喵來神掌,音效,SFX028,使用者提供喵掌波配音（SRC054）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX028_wave-voice.mp3,0.96,使用者提供,重做
+喵來神掌,音效,SFX029,使用者提供喵亂打配音（SRC054）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX029_flurry-voice.mp3,7.24,使用者提供,重做
+喵來神掌,音效,SFX030,電音派對：打中節奏圓點的鼓點（SRC065，使用者提供）,cms_system/event/20261223_meow_palm/assets/sounds/meow_palm_SFX030_beat-hit.mp3,0.96,使用者提供,重做
+活動共用,音效,count,抽獎計數,cms_system/event/shared/assets/sounds/shared_SFX005_click01.wav,0.21,沒有 Suno 紀錄,重做

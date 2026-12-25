@@ -2,7 +2,7 @@
 
 > 2026-12-25 補充：太空巴哥定名「小巴隊長」，是系列主角，之後會出現在不同題材。身體與基本隊長裝要和太空頭罩、背包分開成可拆部件，方便換裝；頭、臉、體型和隊長星徽各篇固定不變。
 
-- 狀態：**小巴隊長造型與骨架已認可；13 段動作全部退回重做，依 [AR-074](2026-12-25_motion-and-skill-fx.md) 的標準，修改內容見第 14 節**。兔比、聖誕女孩直接照新標準做
+- 狀態：**小巴隊長三段全身重製代表樣已交影片待認可；兔比、聖誕女孩兩段骨架候選已交影片待檢查。2026-12-25 21:02 使用者指定後續 Tripo 綁骨、嘴巴必須能動；新扣點待核准。**
 - 主責：④ 美術收檔。協作：⑥ 角色動作。承辦：GPT 製圖、整理模型與動作；Tripo 生成由使用者決定是否扣點
 - 用途：巴哥是重製後記憶水晶的主角。兔比、聖誕女孩用在抽獎活動的舞台與大獎演出，取代逐張播放的圖片
 - 品質對照：喵來神掌的喵喵（同樣是手機網頁即時 3D）。毛髮、布料、眼睛要達到同級
@@ -252,3 +252,11 @@ APHASEN 推送 `63dd2f2c7de552bbd62e3f9740518e0de394e9c9`，59 個新增素材�
 - [聖誕女孩原稿＋360°](https://github.com/mootech-asia/cms_system/tree/art/ar066-rabbit-christmas/event/shared/hosts/source/christmas)
 
 使用原模 4K 材質及約 6% 三角面的審查代理（兔比 299,788、女孩 295,464 三角面），Blender Cycles 16 samples 實際繞模 48 個角度、每 7.5°、12 個不同影格/秒、4 秒、編成 24 fps MP4；沒有重生圖，不代表正式 runtime LOD。兔比保留白毛、漸層鏡片、耳機麥克風、背心、掌墊、短尾及微張嘴；女孩左側髮飾及刺繡、裙和髮輪廓、腳完整，背髮有小暗點待分件時查修。兩份 raw 各一 mesh、一材質、無 skin/animation，約 1m 高（兔比含耳），後續需分材質／配件、口腔真正張合、身高正規化、減面與骨架動畫。先交造型給使用者認可。本次未認可骨架／動作、不部署、不改正式頁面。小巴仍以第14節／[動作 AR-074](2026-12-25_motion-and-skill-fx.md) 的 idle / joy_big / slash 三支代表樣門檻為準，slash 新接觸點 0.20s；[守護獸 AR-074](2026-12-25_war-guardian-beasts.md) 為另一單，點數不得挪用。
+
+
+## 17. 三位角色代表樣暨 Tripo 後續指定（2026-12-25 晚間）
+
+- 兔比、聖誕女孩：使用者 20:42 要求繼續。已交兩位各 `idle` 4秒、`joy_big` 3秒的正側原速實際 GLB 影片與嘴部張合、遊戲大小截圖。CMS 工作分支 `art/ar066-rabbit-christmas` 提交 `d716c7869acfcd4a6b4f0767bb793413212e1755`，遠端58個新增檔：兔比32檔 [`rig-sample-v5`](https://github.com/mootech-asia/cms_system/tree/art/ar066-rabbit-christmas/event/shared/hosts/source/rabbit/rig-sample-v5)，聖誕女孩26檔 [`rig-sample-v1`](https://github.com/mootech-asia/cms_system/tree/art/ar066-rabbit-christmas/event/shared/hosts/source/christmas/rig-sample-v1)。原模無重生、零額外點數，未改正式、未交全套或遠看 runtime。
+- 兔比 24,597三角面／23骨／每頂點最多4影響，雙耳各2骨、獨立鏡片，實際腳底跳高30.61cm。聖誕女孩22,936三角面／32變形骨（33關節）／每頂點最多4影響，跳高36.1cm，嘴部與下頜真實幾何張合，保留金星、頭髮及裙襬。兩者有近看面部、衣襬拉伸瑕疵，非完整碰撞證明，待使用者審。
+- 小巴 AR-074 三段新全身動作候選 `755f5ce9d9f26bde03086a2c1bef9e93e79290b9`，`01_memory_crash/assets/source/3d/motion-v2/pug/`，眼皮仍需局部拓撲精修。
+- 使用者 21:02：「綁好骨架 在tripo做 記得要做嘴巴」。已查 Tripo 既有原模自動綁骨費每隻20點、目前餘額3670，預設人形 Mixamo/ActorCore/UE5/VRM/Unity；畫面未有嘴部控制，匯出後必須檢查並補真實嘴部變形。尚未確認數量與新扣點，**未按自動綁骨、未扣點**，不重生原模。前列 Blender 候選保留比較，不是正式版。
