@@ -1,0 +1,26 @@
+[
+  {
+    "stage": "2-2",
+    "sample_mismatches_in_original_area": 0,
+    "native_sha256": "e825867f552f512ef7d3851e859c46001827797824ff3f92eef3f9bf47655bfe",
+    "native": "940x1672",
+    "final": "941x1672",
+    "sha256": "99343adc90cb73c902ee937a432f6f47ccd07ec89107d3e45289594c145fdadc"
+  },
+  {
+    "stage": "3-6",
+    "sample_mismatches_in_original_area": 0,
+    "native_sha256": "95b7007e9aa61d9a1adbf488554cafffcaa0d7d5abe4bc6e81070efe726fe987",
+    "native": "940x1672",
+    "final": "941x1672",
+    "sha256": "29469b8d0a5177dbc3b765f5eec2b820d30f758be465d8dd54a281a8f073a8e4"
+  },
+  {
+    "stage": "1-2",
+    "sample_mismatches_in_original_area": 0,
+    "native_sha256": "276c15d631777520db1192ebf28b80a464b1200f5317dc62672fef5b25074af6",
+    "native": "940x1672",
+    "final": "941x1672",
+    "sha256": "08cac9c9a99ac728d160e8e518864397ee8b4a8518fc29aa6f9ef8baa6f60398"
+  }
+]

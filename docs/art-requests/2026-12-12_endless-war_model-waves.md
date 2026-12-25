@@ -54,3 +54,8 @@
 2026-12-12 只建立排程，17 項沿用原單、1 組增補候選。尚未收到本批製作回報。認領人在 CSV 同行更新，避免平行對話互相覆蓋。
 
 2026-12-26：石破成年 V4 原模已直接同步 Claude 現用主分支 `b9acb0d`（8分片／6原圖／3份文件），[交接與還原](../handoffs/2026-12-23-endless-war-shipo-v4.md)，[manifest](../../03_endless_war/assets/records/shipo-v4/manifest.json)。現由 Claude 接續減面、骨架與動作；原模無骨架，不重做點數，未實裝。
+
+
+## 2026-12-26｜第二批模型前置圖（不扣點）
+
+嚴烈 model10、狍鴞 beast04、礦工 npc_miner01 已完成三張 1536×1024 原生四視造型檢查圖，前三視正側背＋斜俯視。檔位見 [製作與驗收紀錄](../../03_endless_war/assets/source/model/characters/ar052-turnarounds/README.md)。夔既有代表樣仍待認可，石破已由 Claude 完成候選減面及14段動作、待使用者確認，均不重生。三張新圖供造型驗收，未送 Tripo、未生成 GLB、未修改程式或正式檔。
