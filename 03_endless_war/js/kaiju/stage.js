@@ -824,7 +824,9 @@ export class KaijuBattle {
         attackAnchor = actor?.screenAnchor?.(a.kind);
         usedDijiangChime = !!this.attackFx?.play(caster,a.kind,a.who,attackAnchor);
       }
-      if (!isBifangBreath && !usedDijiangChime) this.liveImpact(a.who, a.kind);
+      // 出手就播，被擋下的攻擊才不會只剩護盾。
+      if (!isBifangBreath && !usedDijiangChime && this.attackFx?.ink) inkCast = !!this.attackFx.play(caster,a.kind,a.who,attackAnchor);
+      if (!isBifangBreath && !usedDijiangChime && !inkCast) this.liveImpact(a.who, a.kind);
     }
     if (!this.alive) return;
     if (!v.el.classList.contains('still')) this.fx(v.world,'duel-hit-'+a.kind,360);
