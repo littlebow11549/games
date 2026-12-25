@@ -21,7 +21,8 @@ export class GameAudio {
     this.monsterDeathVoices = new Set();
     this.sfxVariants = new Map(); this.sfxLast = new Map(); this.voices = new Set(); this.priorityVoices = new Set(); this.crowdVoices=new Set(); this.celebrationEpoch=0;
     this.loops = new Map(); this.loopRequests = new Map(); this.duck = 1;
-    this.muted = localStorage.getItem(MUTE_KEY) === '1';
+    this.muted = false;
+    try { this.muted = localStorage.getItem(MUTE_KEY) === '1'; } catch { /* storage blocked: start with sound on */ }
     this.ctx = null;
     this.bgm = null;
     this.bgmSrc = null;
@@ -98,7 +99,7 @@ export class GameAudio {
   setMuted(m) {
     this.muted = m;
     if(m)this.stopLoops();
-    localStorage.setItem(MUTE_KEY, m ? '1' : '0');
+    try { localStorage.setItem(MUTE_KEY, m ? '1' : '0'); } catch { /* applies to this visit only */ }
     if (this.master) this.master.gain.value = m ? 0 : 0.5;
     if (this.bgmGain) this.bgmGain.gain.value = m ? 0 : 0.55 * this.duck;
     if (this.bgm) this.bgm.muted = m;

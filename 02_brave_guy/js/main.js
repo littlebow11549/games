@@ -1,12 +1,12 @@
-import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261224assets';
-import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261224assets';
-import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261224assets';
-import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261224assets';
-import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261224assets';
-import {makeEnemySeparation} from './crowd-separation.js?v=20261224assets';
-import {bossHealthRows} from './boss-health.js?v=20261224assets';
-import {showSupportBubble} from './support-bubble.js?v=20261224assets';
-import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261224assets';
+import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261225qa';
+import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261225qa';
+import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261225qa';
+import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261225qa';
+import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261225qa';
+import {makeEnemySeparation} from './crowd-separation.js?v=20261225qa';
+import {bossHealthRows} from './boss-health.js?v=20261225qa';
+import {showSupportBubble} from './support-bubble.js?v=20261225qa';
+import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261225qa';
 let stageArt=null;
 const useBraveQuake=new URLSearchParams(location.search).get('vfx')!=='legacy';
 // The approved update is the default. Keep an explicit no-storage comparison switch.
@@ -21,80 +21,82 @@ let campusSlice=null;
 let campaignScenes=null;
 async function prepareCampaignScene(id){
   if(SCENE_VARIANT==='cinematic-v1'&&id!=='2-1'){
-    const {prepareCinematicScene}=await import('./stage-art/cinematic-scene-pack.js?v=20261224assets');
+    const {prepareCinematicScene}=await import('./stage-art/cinematic-scene-pack.js?v=20261225qa');
     const pack=await prepareCinematicScene(id);
     if(id==='1-1')campusSlice=pack;
     else illustration={id,pack};
     return pack;
   }
   if(id==='2-1' && SCENE_VARIANT==='cinematic-v1'){
-    const {prepareForestVolume}=await import('./stage-art/forest-volume.js?v=20261224assets');
+    const {prepareForestVolume}=await import('./stage-art/forest-volume.js?v=20261225qa');
     illustration={id,pack:await prepareForestVolume(true)};
     return illustration.pack;
   }
   if (id==='1-1' && illustrated) {
-    const {prepareCampusSlice}=await import('./stage-art/campus-route-scene.js?v=20261224assets');
+    const {prepareCampusSlice}=await import('./stage-art/campus-route-scene.js?v=20261225qa');
     campusSlice=await prepareCampusSlice();
     return campusSlice;
   }
   if(illustrated){
-    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261224assets');
+    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261225qa');
     illustration={id,pack:await prepareIllustration(id,{polish:motionRoutePreview})};
     return illustration.pack;
   }
-  campaignScenes ??= await import('./stage-art/mesh-batch.js?v=20261224assets');
+  campaignScenes ??= await import('./stage-art/mesh-batch.js?v=20261225qa');
   return campaignScenes.prepareBatch(id);
 }
 let dreamDorm=null,conceptStages=null,paintedMaps=null;
-if(SCENE_VARIANT==='painted')import('./stage-art/painted-map.js?v=20261224assets').then(m=>paintedMaps=m).catch(e=>console.warn('Painted map unavailable',e));
-if(SCENE_VARIANT==='claude'){import('./stage-art/dream-dorm.js?v=20261224assets').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));import('./stage-art/concept-stages.js?v=20261224assets').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));}
-const stageArtReady=import('./stage-art/catalog.js?v=20261224assets').then(m=>stageArt=m).catch(e=>{if(useCampaignScenes)throw e;console.warn('Stage art unavailable; keeping the original scene',e);});
-import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261224assets';
-import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261224assets';
-import { angelText } from './angel-language.js?v=20261224assets';
-import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261224assets';
-import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261224assets';
-import { createGuestCombat } from './guest-combat.js?v=20261224assets';
-import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261224assets';
-import { makeBurstAura } from './burst-aura.js?v=20261224assets';
-import { findDeadEnds } from './dead-ends.js?v=20261224assets';
-import { placeSpeech } from './speech-layout.js?v=20261224assets';
-import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261224assets';
-import { createSecretToggle } from './secret-toggle.js?v=20261224assets';
-import { createProgressReset } from './progress-reset.js?v=20261224assets';
-import { preloadImages, prepareGameplay, gameplayIsReady, waitForArtwork, preloadLanguage, warmCharacterTitles } from './loading.js?v=20261224assets';
+if(SCENE_VARIANT==='painted')import('./stage-art/painted-map.js?v=20261225qa').then(m=>paintedMaps=m).catch(e=>console.warn('Painted map unavailable',e));
+if(SCENE_VARIANT==='claude'){import('./stage-art/dream-dorm.js?v=20261225qa').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));import('./stage-art/concept-stages.js?v=20261225qa').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));}
+const stageArtReady=import('./stage-art/catalog.js?v=20261225qa').then(m=>stageArt=m).catch(e=>{if(useCampaignScenes)throw e;console.warn('Stage art unavailable; keeping the original scene',e);});
+import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261225qa';
+import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261225qa';
+import { angelText } from './angel-language.js?v=20261225qa';
+import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261225qa';
+import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261225qa';
+import { createGuestCombat } from './guest-combat.js?v=20261225qa';
+import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261225qa';
+import { makeBurstAura } from './burst-aura.js?v=20261225qa';
+import { findDeadEnds } from './dead-ends.js?v=20261225qa';
+import { placeSpeech } from './speech-layout.js?v=20261225qa';
+import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261225qa';
+import { createSecretToggle } from './secret-toggle.js?v=20261225qa';
+import { createJourneyRestart } from './journey-restart.js?v=20261225qa';
+import { createCoach } from './coach.js?v=20261225qa';
+import { createProgressReset } from './progress-reset.js?v=20261225qa';
+import { preloadImages, prepareGameplay, gameplayIsReady, waitForArtwork, preloadLanguage, warmCharacterTitles } from './loading.js?v=20261225qa';
 // 勇氣超人 遊戲底層：關卡流程（14 關）、兩種型態、四條計量、拳頭與氣功、變身、守關者招式庫、三層死亡保險。
 // 規格見 DESIGN.md；關卡與對白在 story.js，正式介面/過場素材由美術層接入。
-import { RunRecords, formatTime, words } from './run-records.js?v=20261224assets';
-import { disposeOwned } from './dispose-owned.js?v=20261224assets';
+import { RunRecords, formatTime, words } from './run-records.js?v=20261225qa';
+import { disposeOwned } from './dispose-owned.js?v=20261225qa';
 import * as THREE from '../vendor/three/three.module.min.js';
-import { buildWorld, ARENA_RADIUS } from './world.js?v=20261224assets';
-import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261224assets';
-import { punchTiming } from './protagonist-punch.js?v=20261224assets';
-import { createVisual, loadModel } from './visuals.js?v=20261224assets';
-import { createActorShadows } from './actor-shadows.js?v=20261224assets';
-import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261224assets';
-import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261224assets';
-import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261224assets';
-import {beamInk,kiOrb} from './attack-art.js?v=20261224assets';
-import {breathShot,advanceBreath,disposeBreath} from './energy-art.js?v=20261224assets';
-import { Fx } from './fx.js?v=20261224assets';
-import { revealMobHealth } from './battle-readability.js?v=20261224assets';
-import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261224assets';
-import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261224assets';
-import { createCinematics } from './cinematics.js?v=20261224assets';
-import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261224assets';
-import { createOpening } from './opening.js?v=20261224assets';
-import { createMenuMotion } from './menu-motion.js?v=20261224assets';
-import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261224assets';
-import { Input, lockViewport } from './input.js?v=20261224assets';
-import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261224assets';
-import { GameAudio } from './audio.js?v=20261224assets';
-import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261224assets';
-import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261224assets';
-import { makeMaze } from './maze.js?v=20261224assets';
-import { moveEnemyStride, finishEnemyStride, turnEnemyFacing } from './enemy-stride.js?v=20261224assets';
-import { drawMinimapSprite, minimapArtReady } from './minimap-art.js?v=20261224assets';
+import { buildWorld, ARENA_RADIUS } from './world.js?v=20261225qa';
+import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261225qa';
+import { punchTiming } from './protagonist-punch.js?v=20261225qa';
+import { createVisual, loadModel } from './visuals.js?v=20261225qa';
+import { createActorShadows } from './actor-shadows.js?v=20261225qa';
+import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261225qa';
+import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261225qa';
+import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261225qa';
+import {beamInk,kiOrb} from './attack-art.js?v=20261225qa';
+import {breathShot,advanceBreath,disposeBreath} from './energy-art.js?v=20261225qa';
+import { Fx } from './fx.js?v=20261225qa';
+import { revealMobHealth } from './battle-readability.js?v=20261225qa';
+import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261225qa';
+import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261225qa';
+import { createCinematics } from './cinematics.js?v=20261225qa';
+import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261225qa';
+import { createOpening } from './opening.js?v=20261225qa';
+import { createMenuMotion } from './menu-motion.js?v=20261225qa';
+import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261225qa';
+import { Input, lockViewport } from './input.js?v=20261225qa';
+import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261225qa';
+import { GameAudio } from './audio.js?v=20261225qa';
+import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261225qa';
+import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261225qa';
+import { makeMaze } from './maze.js?v=20261225qa';
+import { moveEnemyStride, finishEnemyStride, turnEnemyFacing } from './enemy-stride.js?v=20261225qa';
+import { drawMinimapSprite, minimapArtReady } from './minimap-art.js?v=20261225qa';
 
 // ---------- 數值表（調手感改這裡；基準值出自 DESIGN.md 4.8） ----------
 
@@ -112,7 +114,7 @@ const GAUGE = {
   courageFarDelay: 4, courageFarDrain: 3, courageFarDist: 11,
   courageDrain: 5,            // 變身中每秒消耗 → 基本 20 秒
   lowHp: 0.3,                 // 血量低於三成，勇氣獲得加倍
-  qiMax: 100, qiHit: 4, qiPerfect: 10, qiKill: 2,
+  qiMax: 100, qiHit: 1.6, qiPerfect: 10, qiKill: 0.8, qiCombo: 10,
   guiltBase: 100, guiltStep: 25, guiltCap: 200, guiltPerHpPct: 1.8,
   guiltHesitate: 0.6,         // 六成以上勇氣獲得減半
   burstTime: 12, burstHeal: 0.15, burstInvuln: 1.5, burstExtend: 6,
@@ -177,17 +179,20 @@ for (const b of Object.values(BOSSES)) Object.assign(b, { boss: true, reach: 4.2
 for(const id of ['nightmare','hell','incubus']){const b=BOSSES[id];b.hp*=1.15;b.speed*=1.12;b.recover=.75;b.skillRate=.75;b.moves=['nPunch','nDash','nDrones','nShout','nKing',...(id==='hell'?['firePools']:[]),'guiltTalk'];}
 const BOSS_GROUPS = { duo: ['xinji', 'baguashe'] }; // 一關有兩隻守關者時
 // 難度：怪的數量、同場上限、嘲諷頻率、俊熊出現的次數都跟著變。
-// crowd／cap 是乘在畫質表上的倍率；地獄難度的怪會直接生在整張地圖上，幾乎鋪滿。
+// crowd／cap 是乘在 CROWD 上的倍率；bossHp／bossHurt 只作用在守關者；comboRescues 是每關靠連擊補救援的次數。
+// 地獄難度的怪會直接生在整張地圖上，幾乎鋪滿。
 const DIFFS = [
-  { id: 'easy', name: '輕鬆', crowd: 0.6, cap: 0.6, tauntGap: 1.4, bubbles: 2, hurt: 0.75, bearMax: 3, bearGap: [9, 14], spread: false, rescues: 2, rescueCap: 5, pulse: [12, 16] },
-  { id: 'normal', name: '普通', crowd: 1, cap: 1, tauntGap: 1, bubbles: 3, hurt: 1, bearMax: 5, bearGap: [6, 10], spread: true, rescues: 2, rescueCap: 4, pulse: [9, 12] },
-  { id: 'hell', name: '地獄', crowd: 2, cap: 2, tauntGap: 0.5, bubbles: 6, hurt: 1, bearMax: 9, bearGap: [3, 6], spread: true, rescues: 1, rescueCap: 3, pulse: [6, 8] },
+  { id: 'easy', name: '輕鬆', crowd: 0.6, cap: 0.6, tauntGap: 1.4, bubbles: 2, hurt: 0.75, bearMax: 3, bearGap: [9, 14], spread: false, rescues: 2, rescueCap: 5, comboRescues: 3, bossHp: 1, bossHurt: 1, pressure: false, pulse: [12, 16] },
+  { id: 'normal', name: '普通', crowd: 1, cap: 1, tauntGap: 1, bubbles: 3, hurt: 1, bearMax: 5, bearGap: [6, 10], spread: true, rescues: 2, rescueCap: 4, comboRescues: 2, bossHp: 1, bossHurt: 1, pressure: true, pulse: [9, 12] },
+  { id: 'hell', name: '地獄', crowd: 1.7, cap: 1.7, tauntGap: 0.5, bubbles: 6, hurt: 1, bearMax: 9, bearGap: [3, 6], spread: true, rescues: 1, rescueCap: 3, comboRescues: 2, bossHp: 1.5, bossHurt: 1.3, pressure: true, pulse: [6, 8] },
 ];
 const DIFF_KEY = 'braveguy.diff';
 let diff = 1;
 try { const d = localStorage.getItem(DIFF_KEY); if (d !== null && DIFFS[+d]) diff = +d; } catch { /* 讀不到就用普通 */ }
 const D = () => DIFFS[diff];
-function setDiff(i) { if(i!==diff)runs.invalidate();diff = i; game.rescues = Math.min(game.rescues || 0, D().rescueCap); try { localStorage.setItem(DIFF_KEY, String(i)); } catch { /* 存不了也沒關係 */ } }
+function setDiff(i) { if(i!==diff)runs.invalidate('difficulty');diff = i; game.rescues = Math.min(game.rescues || 0, D().rescueCap); try { localStorage.setItem(DIFF_KEY, String(i)); } catch { /* 存不了也沒關係 */ } }
+
+const PRESSURE_DAMAGE = 0.75; // 魔王戰拖過 45 秒後，對魔王的傷害倍率
 
 // 負面狀態：每個守關者有自己的招牌狀態，每隔一陣子在主角腳下畫圈，圈爆開時還站在裡面就中。
 // 變身中持續時間減半。效果寫在 updateDebuffs 與各處的 hasDebuff() 判斷。
@@ -208,6 +213,7 @@ const BOSS_DEBUFF = { folaidiKing: ['sleepy'], qian: ['extort'], qianBiz: ['exto
 const MAX_ATTACKERS = 6;      // 同時出手的小怪上限，避免被圍毆到無法反應
 // Evaluation mode (?dev=all): every stage, ability and playable character open, a
 // separate save so real progress is untouched, and window.__dev for QA scripts.
+const DEV_PARAM = new URLSearchParams(location.search).has('dev');
 const DEV_ALL = new URLSearchParams(location.search).get('dev') === 'all';
 const SAVE_KEY = DEV_ALL ? 'braveguy.save.dev' : 'braveguy.save.v1';
 
@@ -217,7 +223,7 @@ const ANGEL = {
   ready: '勇氣滿了。按變身，還是你要再想三年？',
   transform: '衣服換好了？上工。',
   // 變身結束時隨機挑一句，越嗆越好
-  revert: ['魔法時間結束，灰姑娘。', '沒力了嗎，小娘炮。', '就這樣？我阿嬤變身都比你久。', '時間到。廢物模式，啟動。', '帥三十秒，遜一輩子。',
+  revert: ['魔法時間結束，灰姑娘。', '沒電了嗎，三十秒英雄。', '就這樣？我阿嬤變身都比你久。', '時間到。普通人模式，啟動。', '帥三十秒，遜一輩子。',
     '圍巾還我。你不配戴那麼久。', '喔，變回那個只會說「沒關係」的了。', '電池這麼小顆也敢叫超人。', '剛剛那個很帥的人去哪了？喔，是你。', '喘成這樣。你是變身還是跑馬拉松。'],
   burst: '喔，終於會生氣了。',
   clutch: '……這樣都沒倒。還行。',
@@ -255,15 +261,29 @@ if (!$('dialog') || !$('ov-stages') || !$('loadbar') || !$('btn-lock') || !$('pa
 // 手機預設中等；執行中若持續掉幀會自動往下調，並記住下次直接用較低的等級。
 const QUALITY_KEY = 'braveguy.quality';
 const QUALITY = [
-  // crowd：每波總數的倍率；cap：同時在場的小怪上限（超過的排隊，有怪倒下就補上）
-  { name: '低', ratio: 1, shadows: false, shadowSize: 512, crowd: 5, cap: 36, paintedCap: 16 },
-  { name: '中', ratio: 1.5, shadows: true, shadowSize: 1024, crowd: 9, cap: 64, paintedCap: 24 },
-  { name: '高', ratio: 2, shadows: true, shadowSize: 2048, crowd: 11, cap: 80, paintedCap: 32 },
+  { name: '低', ratio: 1, shadows: false, shadowSize: 512 },
+  { name: '中', ratio: 1.5, shadows: true, shadowSize: 1024 },
+  { name: '高', ratio: 2, shadows: true, shadowSize: 2048 },
 ];
+// 怪量與畫質無關，不同裝置的計時成績才能比較。
+// count：每波總數的倍率；cap／paintedCap：同時在場的小怪上限（超過的排隊，有怪倒下就補上）
+const CROWD = { count: 9, cap: 64, paintedCap: 24 };
 const coarse = matchMedia('(pointer: coarse)').matches;
+// On-screen stick and touch hints follow the device in use; hybrid laptops switch when touched.
+let touchUi = false;
+function setTouchUi(on) { if (on === touchUi) return; touchUi = on; document.body.classList.toggle('touch-ui', on); }
+setTouchUi(coarse);
+addEventListener('pointerdown', e => setTouchUi(e.pointerType === 'mouse' ? coarse : true), true);
 const forced = new URLSearchParams(location.search).get('q');
-let quality = forced !== null ? +forced : coarse ? 1 : 2;
-try { const q = localStorage.getItem(QUALITY_KEY); if (forced === null && q !== null) quality = Math.min(quality, +q); } catch { /* 無法讀取就用預設 */ }
+const defaultQuality = coarse ? 1 : 2;
+const QUALITY_PICK_KEY = 'braveguy.quality.pick'; // 玩家在暫停選單選的畫質；沒有這個值就是自動
+let quality = forced !== null ? +forced : defaultQuality;
+let qualityPicked = false;
+try {
+  const pick = localStorage.getItem(QUALITY_PICK_KEY), q = localStorage.getItem(QUALITY_KEY);
+  if (forced === null && pick !== null && QUALITY[+pick]) { quality = +pick; qualityPicked = true; }
+  else if (forced === null && q !== null) quality = Math.min(quality, +q);
+} catch { /* 無法讀取就用預設 */ }
 quality = Math.max(0, Math.min(2, quality | 0));
 const Q = () => QUALITY[quality];
 
@@ -278,12 +298,13 @@ canvas.addEventListener('webglcontextcreationerror', (e) => { glReason = e.statu
 function explainNoWebGL() {
   const probe = (type) => { try { return !!document.createElement('canvas').getContext(type); } catch { return false; } };
   const has2 = probe('webgl2'), has1 = probe('webgl');
-  const why = has2 ? '這個分頁暫時拿不到 3D 繪圖資源（可能同時開了太多 3D 網頁，或顯示卡驅動剛出狀況）。'
-    : has1 ? '這個瀏覽器只支援舊版的 3D 繪圖（WebGL 1），這款遊戲需要 WebGL 2。請更新瀏覽器或系統。'
-      : '這個瀏覽器目前<b>沒有開啟 3D 繪圖（WebGL）</b>，所以遊戲畫面出不來。這不是網路問題。';
-  const fix = has2 ? '請關掉其他分頁後按下面的「重新載入」，或把瀏覽器整個關掉再開。'
-    : '<b>解法</b>：<br>・Chrome／Edge：設定 → 系統 → 開啟「使用硬體加速」→ 重新啟動瀏覽器<br>・Safari：設定 → 進階 → 確認沒有關閉 WebGL；或更新 macOS／iOS<br>・如果是在 App 內建的瀏覽器或遠端桌面裡開的，請改用一般的 Chrome 或 Safari<br>・也可以改用手機開';
-  if (window.__fail) window.__fail(`<b>3D 繪圖啟動失敗</b><br>${why}<br>${fix}${glReason ? `<br><span style="opacity:.6">瀏覽器回報：${glReason}</span>` : ''}`);
+  const say3 = (...s) => words(lang, ...s); // tr() is not initialised yet when this runs
+  const why = has2 ? say3('這個分頁暫時拿不到 3D 繪圖資源（可能同時開了太多 3D 網頁，或顯示卡驅動剛出狀況）。', 'This tab cannot get 3D graphics right now (too many 3D pages open, or the graphics driver just had a problem).', 'このタブで 3D 描画を使えません（3D ページの開きすぎ、またはグラフィックドライバーの不調が考えられます）。')
+    : has1 ? say3('這個瀏覽器只支援舊版的 3D 繪圖（WebGL 1），這款遊戲需要 WebGL 2。請更新瀏覽器或系統。', 'This browser only supports WebGL 1. The game needs WebGL 2, so please update your browser or system.', 'このブラウザは WebGL 1 のみ対応です。WebGL 2 が必要なため、ブラウザか OS を更新してください。')
+      : say3('這個瀏覽器沒有開啟 3D 繪圖（WebGL），所以遊戲畫面出不來。這不是網路問題。', 'This browser has 3D graphics (WebGL) turned off, so the game cannot be shown. Your connection is fine.', 'このブラウザでは 3D 描画（WebGL）がオフのため、ゲームを表示できません。通信の問題ではありません。');
+  const fix = has2 ? say3('請關掉其他分頁後重試，或把瀏覽器整個關掉再開。', 'Close other tabs and retry, or restart the browser.', '他のタブを閉じて再試行するか、ブラウザを再起動してください。')
+    : say3('Chrome／Edge：設定 → 系統 → 開啟「使用硬體加速」，再重新啟動瀏覽器。\nSafari：更新 macOS／iOS。\n在 App 內建的瀏覽器裡打開的話，請改用 Chrome 或 Safari。', 'Chrome / Edge: Settings → System → turn on graphics acceleration, then restart the browser.\nSafari: update macOS or iOS.\nInside another app? Open the page in Chrome or Safari instead.', 'Chrome／Edge：設定 → システム → グラフィック アクセラレーションをオンにして再起動。\nSafari：macOS／iOS を更新。\nアプリ内ブラウザの場合は Chrome か Safari で開いてください。');
+  window.__fail?.(`${say3('3D 繪圖啟動失敗', '3D graphics could not start', '3D 描画を開始できません')}\n${why}\n${fix}${glReason ? `\n(${glReason})` : ''}`);
 }
 
 // 依序用越來越保守的設定嘗試建立，全部失敗才放棄
@@ -325,8 +346,8 @@ const orientationGate = createOrientationGate({
   input: window, getLang: () => lang,
   getState: () => ({
     handheld: handheldViewport(window, navigator), landscape: landscapeViewport.matches,
-    phase: game.phase, paused: game.paused, opening: opening.active,
-    cinematic: cinematics.active, menu: !$('overlay').hidden || !$('pause-menu').hidden || rosterPicker.open || unlockNotice.open,
+    phase: game.phase, opening: opening.active,
+    cinematic: cinematics.active, menu: !$('overlay').hidden || rosterPicker.open || unlockNotice.open,
   }),
   onBlock: () => { walkVelocity.set(0,0,0); input.resetMovement(); input.takeActions(); input.keys.clear(); input.held.clear(); audio.stopLoops(); },
 });
@@ -356,7 +377,8 @@ resize();
 
 const game = { phase: 'loading', time: 0, kills: 0, wave: -1, waveTimer: 0, hitstop: 0, shake: 0, paused: false, combo: 0, comboT: 0, fails: 0, easy: false,
   stage: 0, rules: {}, abilities: new Set(), bossSpawned: false, midDone: false, suanle: 0, ambushT: 8, caught: 0, queue: [], queueT: 0, bossFodderT: 0 };
-let save = { cleared: [], seenTransform: false, seenOpening: false, rounds: 0, freshRun: false };
+// unlocked：重玩前通過的關卡。重玩時 cleared 從零開始，選關仍看得到這些關
+let save = { cleared: [], unlocked: [], tips: null, seenTransform: false, seenOpening: false, rounds: 0, freshRun: false };
 if (DEV_ALL) Object.assign(save, { seenOpening: true, seenTransform: true, secretCharacters: ['angel', 'nightmare'] });
 try { save = { ...save, ...JSON.parse(localStorage.getItem(SAVE_KEY) || '{}') }; } catch { /* 存檔壞掉就從頭 */ }
 // 正式逐關解鎖；?unlock=all 僅供選關預覽，不贈送招式。
@@ -364,6 +386,9 @@ const DEV_UNLOCK = false;
 const unlockParam = new URLSearchParams(location.search).get('unlock');
 const unlockAll = DEV_ALL || unlockParam === 'all' || (DEV_UNLOCK && unlockParam !== 'off');
 save.cleared=Array.isArray(save.cleared)?save.cleared.filter(id=>STAGES.some(s=>s.id===id)):[];
+save.unlocked=Array.isArray(save.unlocked)?save.unlocked.filter(id=>STAGES.some(s=>s.id===id)):[];
+// Saves from before the lessons existed: anyone past the first stage already knows the basics.
+save.tips=Array.isArray(save.tips)?save.tips:save.cleared.length>1||save.rounds>0?['hit','dodge','courage','transform','brave']:[];
 restoreEnding(save,STAGES.at(-1).id);
 save.secretCharacters=Array.isArray(save.secretCharacters)?[...new Set(save.secretCharacters.filter(id=>['angel','nightmare'].includes(id)))]:[];
 const runs = new RunRecords({getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)});
@@ -465,7 +490,10 @@ function buildMaze(st) {
 // 開發期間（關卡全開）每一關都能用全部招式；正式流程才照劇情逐關取得
 const ALL_ABILITIES=['transform','skill1','skill2','skill3','ult','hp','qi'];
 // 天下無敵（godMode）即使從序章重玩也維持全招式開掛
-const stageAbilities=index=>(DEV_ALL||godMode()||save.cleared.includes(STAGES.at(-1).id))?new Set(ALL_ABILITIES):abilitiesFor(index,save.cleared);
+// Replaying the journey while a later stage is picked from the list: that pick is a free visit.
+const jumpedAhead=index=>save.unlocked.length>0&&!save.cleared.includes(STAGES.at(-1).id)&&index>firstOpenStage();
+const finishedOnce=()=>(save.rounds||0)>0||[...save.cleared,...save.unlocked].includes(STAGES.at(-1).id);
+const stageAbilities=index=>(DEV_ALL||godMode()||save.cleared.includes(STAGES.at(-1).id)||(jumpedAhead(index)&&save.unlocked.includes(STAGES.at(-1).id)))?new Set(ALL_ABILITIES):abilitiesFor(index,jumpedAhead(index)?save.unlocked:save.cleared);
 // 輪迴（New Game+）：每破關一輪強度升一階，最多 +3 階；超過三次＝天下無敵（開掛模式）
 const roundTier = () => Math.min(save.rounds || 0, 3);          // 0,1,2,3
 const roundCrowd = () => 1 + roundTier() * 0.5;                 // 怪量倍率 1 / 1.5 / 2 / 2.5
@@ -699,7 +727,7 @@ function startStage(index, character=null) {
   }
   audio.stopCelebration();input.takeActions();
   runs.start(index,diff);
-  if(unlockAll||guest())runs.invalidate();
+  if(unlockAll||guest())runs.invalidate(guest()?'guest':'shortcut');
   pendingVictory = null;
   opening.cancel();
   audio.stopLoops();
@@ -753,10 +781,11 @@ function startStage(index, character=null) {
   clearField();
   resetHero();
   Object.assign(game, { phase: 'playing', time: 0, kills: 0, wave: -1, waveTimer: 0.8, hitstop: 0, shake: 0, paused: false, combo: 0, comboT: 0,
-    bossFightTime:0, bossSpawned: false, bossKinds: null, bossActors: null, midDone: false, suanle: 0, ambushT: ambushGap(), ambushes: 0, caught: 0, final: false, awakened: false, victoryShown: false, bossKoPlayed: false, counterT: 0, pressure: false, rescues: D().rescues, pulse: null, pulseT: rand(5, 8), queue: [], queueT: 0, bossFodderT: 3 });
+    bossFightTime:0, bossSpawned: false, bossKinds: null, bossActors: null, midDone: false, suanle: 0, ambushT: ambushGap(), ambushes: 0, caught: 0, comboRescues: 0, ultUsed: false, dodges: 0, perfects: 0, final: false, awakened: false, victoryShown: false, bossKoPlayed: false, counterT: 0, pressure: false, rescues: D().rescues, pulse: null, pulseT: rand(5, 8), queue: [], queueT: 0, bossFodderT: 3 });
   Object.assign(taunt, { t: 2.5, recent: [], last: null, begT: 0, backT: 3 });
   if (hero.sayEl) { hero.sayEl.remove(); hero.sayEl = null; }
   hero.sayNext = null;
+  coach.reset(); coachAt = 0; $('coach').hidden = true; announceRunNotice();
   updateAngel(0);
   snapStageCamera();
   $('overlay').hidden = true;
@@ -776,6 +805,13 @@ function startStage(index, character=null) {
 const startGame = () => startStage(game.stage);
 
 // ---------- 對話 ----------
+
+// 台詞提到搖桿時，用滑鼠鍵盤的玩家改看鍵盤版
+const KEYBOARD_LINES = {
+  '左邊那根是搖桿。不是裝飾。': '移動用 WASD。那幾顆鍵不是裝飾。',
+  '左邊是搖桿。紅圈是叫你閃開，不是叫你站進去拍照。貼著牠們閃，勇氣漲得最快。': '移動用 WASD。紅圈是叫你閃開，不是叫你站進去拍照。貼著牠們閃，勇氣漲得最快。',
+};
+const deviceLine = text => (!touchUi && KEYBOARD_LINES[text]) || text;
 
 // 播放一段對話，播完呼叫 done。對話期間遊戲暫停。
 const transformArt = createTransformArt($('tf-art'), (id, stillCurrent) => {
@@ -800,7 +836,7 @@ function showLine() {
   $('dialog').classList.toggle('has-transform-art', transformation && Boolean(art));
   $('dlg-name').textContent = t(who);
   $('dlg-name').hidden = !who;
-  $('dlg-text').textContent = t(text);
+  $('dlg-text').textContent = t(deviceLine(text));
   $('dlg-bingo').hidden = !text.includes('賓果');
   $('dialog').classList.toggle('narration', !who);
   $('dialog').dataset.who = who === '小天使' ? 'angel' : who === '主角' ? 'hero' : who ? 'other' : '';
@@ -917,7 +953,7 @@ function say(key, force = false) {
   angel.sayT = 2.8;
   angel.quiet = 5;
   const line = ANGEL[key];
-  renderSupportLine(guest()?t(key==='perfect'?'閃得漂亮，換你反擊！':key==='hurt3'?'別硬撐，我在這裡。':key==='guilt'?'不必把一切都怪在自己身上。':['shield','walk','locked'].includes(key)?t(Array.isArray(line)?line[0]:line||'一起突破這裡。'):key==='wave'?'下一批來了，我會替你留意後方。':key==='ult'?'把你的力量釋放出來吧！':'我在這裡。照自己的步調前進。'):t(Array.isArray(line) ? line[Math.floor(Math.random() * line.length)] : line));
+  renderSupportLine(guest()?t(key==='perfect'?'閃得漂亮，換你反擊！':key==='hurt3'?'別硬撐，我在這裡。':key==='guilt'?'不必把一切都怪在自己身上。':['shield','walk','locked'].includes(key)?t(Array.isArray(line)?line[0]:line||'一起突破這裡。'):key==='wave'?'下一批來了，我會替你留意後方。':key==='ult'?'把你的力量釋放出來吧！':'我在這裡。照自己的步調前進。'):t(Array.isArray(line) ? line[Math.floor(Math.random() * line.length)] : deviceLine(line)));
 }
 
 const ACTION_PANEL = document.querySelector('.actions');
@@ -1065,6 +1101,38 @@ function updateHud() {
   }
 }
 
+// ---------- 新手提示 ----------
+
+const coach = createCoach({
+  known: id => save.tips.includes(id),
+  learn: id => { if (!save.tips.includes(id)) { save.tips.push(id); writeSave(); } },
+});
+let coachAt = 0;
+function updateCoach() {
+  if (game.time < coachAt && game.time > coachAt - 1) return; // four times a second is enough
+  const dt = .25; coachAt = game.time + dt;
+  const line = guest() || game.final ? coach.tick({ stage: 99 }, dt) : coach.tick({
+    stage: game.stage, touch: touchUi, form: hero.form, kills: game.kills, combo: game.combo, perfects: game.perfects, dodges: game.dodges,
+    canTransform: canTransform(), courageFull: hero.courage >= GAUGE.courageMax, guilt: hero.guilt / hero.guiltMax,
+    rescued: game.rescues < D().rescues, ultReady: hero.form === 'brave' && game.abilities.has('ult') && hero.qi >= GAUGE.qiMax,
+    ultUsed: game.ultUsed, enemyNear: Boolean(nearestEnemy(6)),
+  }, dt);
+  const el = $('coach');
+  boolIfChanged(el, 'hidden', !line);
+  if (!line) return;
+  textIfChanged('coach', tr(...line));
+  const q = document.querySelector('.quest').getBoundingClientRect();
+  el.style.top = `${Math.round(q.bottom + 8)}px`; el.style.left = `${Math.round(q.left)}px`;
+}
+// 計時挑戰失效時當場說明原因
+const RUN_NOTICES = {
+  difficulty: ['換了難度，這輪總時間不列入排行。', 'Difficulty changed: this run no longer counts for the total board.', '難易度を変えたため、この通し記録はランキング対象外です。'],
+  skip: ['跳過了關卡，這輪總時間不列入排行。', 'You skipped a stage: this run no longer counts for the total board.', 'ステージを飛ばしたため、この通し記録はランキング対象外です。'],
+  guest: ['換了角色，這輪總時間不列入排行。', 'Character changed: this run no longer counts for the total board.', 'キャラクターを変えたため、この通し記録はランキング対象外です。'],
+  shortcut: ['用了跳關，這輪總時間不列入排行。', 'Shortcut used: this run no longer counts for the total board.', 'ショートカットを使ったため、この通し記録はランキング対象外です。'],
+};
+function announceRunNotice() { const reason = runs.takeNotice(); if (reason) coach.notice(RUN_NOTICES[reason], 7); }
+
 // ---------- 計量 ----------
 
 function addCourage(x) {
@@ -1103,14 +1171,15 @@ function onHit(count, killed) {
     popup(hero.pos, 3.2, tr('20 連擊：血量 +5%', '20 COMBO: HP +5%', '20 コンボ：HP +5%'), 'good');
   }
   if (oldCombo < 40 && game.combo >= 40) {
-    hero.qi = Math.min(GAUGE.qiMax, hero.qi + 20);
-    popup(hero.pos, 3.8, tr('40 連擊：氣量 +20', '40 COMBO: Qi +20', '40 コンボ：気 +20'), 'good');
+    hero.qi = Math.min(GAUGE.qiMax, hero.qi + GAUGE.qiCombo);
+    popup(hero.pos, 3.8, tr(`40 連擊：氣量 +${GAUGE.qiCombo}`, `40 COMBO: Qi +${GAUGE.qiCombo}`, `40 コンボ：気 +${GAUGE.qiCombo}`), 'good');
   }
-  const rescueAwards = Math.floor(game.combo / 50) - Math.floor(oldCombo / 50);
+  const rescueAwards = Math.min(D().comboRescues - game.comboRescues, Math.floor(game.combo / 50) - Math.floor(oldCombo / 50));
   if (rescueAwards > 0) {
     const gained = addRescues(rescueAwards);
+    game.comboRescues += gained;
     if(gained>0&&guest())supportSpeech(hero.character==='angel'?'勇氣回來了，我還能再接妳一次！':'看，你也能把勇氣找回來。',hero.character==='angel'?'還行。這句是說你，別得意。':'別說得好像我剛剛很丟臉。');
-    if (gained > 0) popup(hero.pos, 4.4, tr(`連擊獎勵：${supportName()}救援 +${gained}`, `COMBO: Angel rescue +${gained}`, `コンボ：天使の救援 +${gained}`), 'good');
+    if (gained > 0) popup(hero.pos, 4.4, tr(`連擊獎勵：${supportName()}救援 +${gained}`, `COMBO: Angel rescue +${gained}`, `コンボ：小天使の救援 +${gained}`), 'good');
   }
   if(guest()&&!game.final&&!(hero.guestBurstT>0))hero.guilt=Math.min(hero.guiltMax,hero.guilt+count*1.5+killed*2);
   game.comboT = 2.2;
@@ -1285,7 +1354,7 @@ function spawnEnemy(kind, at, delay = 0, waveEntry = false) {
   }
   let hpMult = game.rules.enemyHpMult || 1;
   if (game.rules.enemyHpMultWave0 && game.wave <= 0) hpMult = game.rules.enemyHpMultWave0;
-  const maxHp = def.boss ? def.hp : Math.round(def.hp * hpMult);
+  const maxHp = def.boss ? Math.round(def.hp * D().bossHp) : Math.round(def.hp * hpMult);
   const e = { kind, def, visual, pos, floorAnchor: pos.clone(), y: 0, vy: 0, yaw: 0, hp: maxHp, maxHp, state: 'spawn', t: -delay, vel: new THREE.Vector3(), bar,
     cool: rand(0.6, 2.5), stun: 0, struck: false, shown: false, cds: {}, cast: null, haste: 0, fear: 0, fly: false, lineT: 0,
     shield: !!def.incubus, broken: new Set(), phase: 0, size,
@@ -1306,7 +1375,7 @@ function nextWave() {
   const list = [];
   const surge = musouPreview && paintedWave();
   for (const [kind, n] of Object.entries(wave)) {
-    const standard = Math.max(1,Math.round(n*Q().crowd*D().crowd*roundCrowd()*(game.rules.tutorial ? .5 : 1)));
+    const standard = Math.max(1,Math.round(n*CROWD.count*D().crowd*roundCrowd()*(game.rules.tutorial ? .5 : 1)));
     for(let k=0, count=musouWaveCount(standard,surge); k<count; k++)list.push(kind);
   }
   for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
@@ -1348,11 +1417,11 @@ function feedQueue(dt) {
   const waveEntry=paintedWave(), surge=musouPreview && waveEntry;
   const onField=enemies.filter(e=>e.state!=='dead'&&!e.def.boss).length;
   const capacity=waveEntry ? hallArt.waveCapacity(game.wave,maze) : 0;
-  const supply=waveEntry ? (surge ? musouWaveSupply(capacity,Q().paintedCap,D().cap,waveLoad.limited,onField) :
-    waveSupply(capacity,Q().paintedCap,D().cap,waveLoad.limited)) : null;
+  const supply=waveEntry ? (surge ? musouWaveSupply(capacity,CROWD.paintedCap,D().cap,waveLoad.limited,onField) :
+    waveSupply(capacity,CROWD.paintedCap,D().cap,waveLoad.limited)) : null;
   const roomCap=supply?.cap ?? hallArt?.capacity?.(game.wave);
   game.queueT=supply?.interval ?? (hallArt?.capacity ? .38 : .04);
-  const cap=Math.min(roomCap??Infinity,Math.round(Q().cap*D().cap*roundCrowd()));
+  const cap=Math.min(roomCap??Infinity,Math.round(CROWD.cap*D().cap*roundCrowd()));
   const squad=supply?.batch ?? (hallArt?.capacity ? 2 : 6);
   let budget=Math.min(squad,cap-onField,game.queue.length), anchor=null;
   while(budget-->0){
@@ -1466,7 +1535,7 @@ function endTransformIfDead() {
 
 function hurtHero(amount, opts = {}) {
   if (hero.invuln > 0 || hero.state === 'dead' || hero.state === 'transforming' || game.phase !== 'playing') return;
-  const dmg = Math.round(amount * rand(0.9, 1.1) * stats().hurtMult * D().hurt);
+  const dmg = Math.round(amount * rand(0.9, 1.1) * stats().hurtMult * D().hurt * (game.bossSpawned ? D().bossHurt : 1));
   hero.hp -= dmg;
   hero.invuln = 0.4;
   hero.visual.flash();
@@ -1578,7 +1647,7 @@ function damageEnemy(e, mult, o = {}) {
   dmg*=musouDamageScale(musouPreview&&!game.rules.tutorial&&!game.final,e.def,o,hero.form);
   if (hero.character === 'angel' && e.def.boss) dmg *= 1.35; // Angel boss-only balance; keep all boss phase rules below.
   if(godMode())dmg/=2; // 天下無敵：承傷由1/3提高至1/2，相較上一版增加50%。
-  if (e.def.boss && game.pressure) dmg *= 0.5; // 魔王二型態防禦力提升，更硬更難打
+  if (e.def.boss && game.pressure) dmg *= PRESSURE_DAMAGE;
   const guarded = e.def.armored && e.y === 0 && e.stun <= 0 && (e.state === 'chase' || e.state === 'spawn');
   if (guarded) {dmg *= 0.35;audio.sfx('guard');} // 假森：平常打不動，出手後或被打飛時才打得痛
   dmg *= game.counterT>0?1.5:game.combo>=20?1.25:1;
@@ -1939,7 +2008,7 @@ const MOVES = {
     update(e) {
       if (e.cast.hp0 - e.hp > e.maxHp * 0.03) { popup(e.pos, e.def.height + 0.5, '（被打斷了）', 'good'); e.stun = 1.2; return true; }
       if (e.cast.t < 2.2) return false;
-      e.hp = Math.min(e.maxHp, e.hp + e.maxHp * 0.12);
+      e.hp = Math.min(e.maxHp, e.hp + e.maxHp * 0.06);
       popup(e.pos, e.def.height + 0.5, '回血', 'good');fx.releaseWave(e.pos,3,0x83ffa0,.42);
       return true;
     } },
@@ -2085,6 +2154,27 @@ function updateControlBadge(e,bottom){
  return bottom;
 }
 
+// The hero fits through gaps that stop a wider enemy. When an enemy has no route at its own size it
+// squeezes through at a slimmer one, and returns to its real size once it has room and a route again.
+const SQUEEZE_RADIUS = 0.36;
+const bodyRadius = e => e.squeezed ? SQUEEZE_RADIUS : e.def.radius;
+function steerEnemy(e) {
+  if (!maze) return navTmp.set(hero.pos.x - e.pos.x, 0, hero.pos.z - e.pos.z).normalize();
+  if (e.squeezed && game.time >= e.squeezeCheckAt) {
+    e.squeezeCheckAt = game.time + .5;
+    if (!maze.blocked(e.pos, e.def.radius + .02)) {
+      maze.steer(e.pos, hero.pos, navTmp, e.def.radius);
+      if (maze.steerReached !== false) e.squeezed = false;
+    }
+  }
+  maze.steer(e.pos, hero.pos, navTmp, bodyRadius(e));
+  if (maze.steerReached === false && !e.squeezed && !e.def.boss && e.def.radius > SQUEEZE_RADIUS) {
+    e.squeezed = true; e.squeezeCheckAt = game.time + .5;
+    maze.steer(e.pos, hero.pos, navTmp, SQUEEZE_RADIUS);
+  }
+  return navTmp;
+}
+
 function updateEnemy(e, dt, attackers) {
   e.strideMode = null;
   e.freezePose = false;
@@ -2127,7 +2217,7 @@ function updateEnemy(e, dt, attackers) {
     e.y = Math.max(0, e.y + e.vy * dt);
     if (e.y === 0) { e.vy = 0; if (alive(e)&&!e.crowdDrawOmit) fx.ring(e.pos, 0.2, 1.4, 0xffffff, 0.2); }
   }
-  clampArena(e.pos, def.radius, e.floorAnchor);guestCombat.repelEnemy(e);
+  clampArena(e.pos, bodyRadius(e), e.floorAnchor);guestCombat.repelEnemy(e);
   e.floorAnchor.copy(e.pos);
   e.visual.root.position.set(e.pos.x, e.y, e.pos.z);
   const tumble=e.y>0 && !e.fly ? e.t*9 : 0;
@@ -2175,7 +2265,7 @@ function updateEnemy(e, dt, attackers) {
     const clearSight = !maze || maze.lineClear(e.pos, hero.pos, 0.2);
     if (heroAlive && clearSight && bossThink(e, d, dx, dz)) { turnEnemyFacing(e,e.yaw,20*dt); return; }
     if (!clearSight || d > Math.max(2.2, def.radius + 1.6)) {
-      const go = maze ? maze.steer(e.pos, hero.pos, navTmp, def.radius) : navTmp.set(dx / d, 0, dz / d); // 迷宮裡繞路走
+      const go = steerEnemy(e); // 迷宮裡繞路走
       moveEnemyStride(e,go,speed*dt);
     } else e.strideMode = 'idle';
     return;
@@ -2198,12 +2288,12 @@ function updateEnemy(e, dt, attackers) {
     } else if (def.ranged) {
       // 遠程：保持距離
       const want = !clearSight || d > 7 ? 1 : d < 4 ? -1 : 0;
-      const go = want > 0 && maze ? maze.steer(e.pos, hero.pos, navTmp, def.radius) : navTmp.set(dx / d, 0, dz / d);
+      const go = want > 0 && maze ? steerEnemy(e) : navTmp.set(dx / d, 0, dz / d);
       if (want) moveEnemyStride(e,go,speed*want*dt);
       else e.strideMode = 'idle';
     } else {
       // 近戰：還沒輪到出手的也一直往主角擠（被 separate() 推開 → 整團不停湧動，不會定在原地）
-      const go = (maze && (!clearSight || d > def.reach)) ? maze.steer(e.pos, hero.pos, navTmp, def.radius) : navTmp.set(dx / d, 0, dz / d);
+      const go = (maze && (!clearSight || d > def.reach)) ? steerEnemy(e) : navTmp.set(dx / d, 0, dz / d);
       const press = d > def.reach * 0.8 ? 1 : 0.55; // 已經貼到就慢慢頂
       moveEnemyStride(e,go,speed*press*dt);
     }
@@ -2519,6 +2609,7 @@ function startDodge(mv) {
   hero.cds.dodge = f.dodgeCd;
   if (mv.len > 0) hero.yaw = Math.atan2(mv.x, mv.y);
   const perfect = threatNear();
+  game.dodges++; if (perfect) game.perfects++;
   hero.state = 'dodge'; hero.t = 0;
   hero.invuln = Math.max(hero.invuln, f.dodgeInvuln);
   hero.visual.play('dodge', 0.28);
@@ -2557,7 +2648,7 @@ function startSkill(name, mv) {
   if (hero.silenceT > 0) { popup(hero.pos, 2.6, '（被噴到說不出話）', 'guard'); return; }
   if(guest()){
     const idx=['skill1','skill2','skill3','ult'].indexOf(name);if(idx<0)return;
-    if(name==='ult'){if(hero.qi<GAUGE.qiMax||guestCombat.ultActive)return;hero.qi=0;}
+    if(name==='ult'){if(hero.qi<GAUGE.qiMax||guestCombat.ultActive)return;hero.qi=0;game.ultUsed=true;}
     else {if((hero.cds[name]||0)>0)return;hero.cds[name]=ROSTER[hero.character].cd[idx];}
     // Q uses the direction she already faces, never the cursor or a newly acquired lock.
     if(isAngelStraightCast(name))hero.actionLockTarget=null;
@@ -2569,7 +2660,7 @@ function startSkill(name, mv) {
     return;
   }
   const def = SKILLS[name];
-  if (name === 'ult') { if (hero.qi < GAUGE.qiMax) return; hero.qi = 0; }
+  if (name === 'ult') { if (hero.qi < GAUGE.qiMax) return; hero.qi = 0; game.ultUsed = true; }
   else { if ((hero.cds[name] || 0) > 0) return; hero.cds[name] = def.cd; }
   faceForAction(mv, 12);
   hero.state = name; hero.t = 0; hero.data = { step: 0, hitSet: new Set(), from: hero.pos.clone(), tick: 0 };
@@ -2934,6 +3025,7 @@ function showOverlay(config) {
   $('ov-btn').textContent = typeof btn==='function'?btn():t(btn);
   $('ov-btn').disabled = false;
   $('ov-next').hidden = !next;
+  $('ov-btn').classList.toggle('ghost', Boolean(next)); // one primary action per result
   $('ov-next').textContent = t(nextLabel);
   $('ov-easy').hidden = !easy;
   $('ov-menu').hidden = false;
@@ -2948,12 +3040,12 @@ function renderRunResult(outcome){
   document.getElementById('run-result')?.remove();if(!['ending','clear'].includes(outcome))return;
   const total=outcome==='ending',result=total?runs.result:runs.stageResult,box=document.createElement('section');box.id='run-result';
   const title=document.createElement('h3');title.textContent=total?tr('全關通關時間總和','TOTAL OF ALL STAGES','全ステージ合計タイム'):tr('本關最快 3 次','STAGE BEST 3','このステージのベスト3');box.append(title);
-  const time=document.createElement('strong');time.textContent=result?formatTime(result.seconds):tr('選關體驗・不列榜','Stage preview · unranked','ステージ体験・ランキング対象外');if(total)box.append(time);
+  const time=document.createElement('strong');time.textContent=result?formatTime(result.seconds):tr('選關體驗・不列榜','Unranked preview','体験・記録対象外');if(total)box.append(time);
   const heading=document.createElement('p');heading.textContent=tr('本機・同難度 TOP 3','LOCAL · SAME DIFFICULTY · TOP 3','この端末・同難易度 TOP 3');box.append(heading);
   const list=document.createElement('ol');for(const row of result?.rows||[]){const li=document.createElement('li');li.textContent=`${formatTime(row.seconds)}  ·  ${row.date||''}`;list.append(li);}box.append(list);
   const note=document.createElement('p');note.textContent=guest()?t('夢境換角：通關進度照常保存，不列入一般計時排行。'):!result?.ranked?(total?tr('完整從序章挑戰，不使用跳關，才能列入總榜。','Complete all stages without shortcuts to rank.','全ステージをスキップなしでクリアすると合計記録対象になります。'):tr('跳關預覽不列入紀錄。','Preview shortcuts are unranked.','スキップ体験は記録対象外です。')):result.rank?tr(`第 ${result.rank} 名！再快一點，突破自己。`,`Rank ${result.rank}! Beat your best.`,`${result.rank} 位！自分の記録を超えよう。`):tr('這記錄太爛，我還需要更多勇氣！','This record sucks. I need more courage!','この記録はひどい。もっと勇気が必要だ！');box.append(note);
   if(result&&!result.saved){const warning=document.createElement('p');warning.textContent=tr('無法保存紀錄，本次仍可查看。','Record could not be saved.','記録を保存できませんでした。');box.append(warning);}
-  $('ov-text').after(box);if(total)$('ov-btn').textContent=tr('從序章開始重玩（進度歸零）','RESTART FROM PROLOGUE (reset)','序章からやり直す（進捗リセット）');
+  $('ov-text').after(box);if(total)$('ov-btn').textContent=tr('從序章開始重玩','Restart from the prologue','序章からやり直す');
 }
 function endGame(win) {
   if(win)return clearStage();
@@ -2961,8 +3053,8 @@ function endGame(win) {
   guestCombat.clear();nightmareBossSkills.clear();
   audio.stopCelebration();game.fails++;game.phase='cinematic';game.paused=false;audio.stopLoops();input.takeActions();$('hud').hidden=true;
   cinematics.defeat(()=>{game.phase='over';game.bgm=null;audio.playBgm(audio.tracks.bgm_defeat?'bgm_defeat':null);
-    showOverlay({outcome:'defeat',title:'倒 下',text:()=>`${stage().id}　${t(stage().name)}`,note:()=>tr('只要還願意站起來，這就不是結局。','If you stand up again, this is not the end.','もう一度立ち上がれば、これで終わりじゃない。'),btn:()=>tr('我不甘心，我還要再試一次','I WILL NOT GIVE UP. LET ME TRY AGAIN.','諦めたくない。もう一度挑戦する！'),easy:game.fails>=3&&diff>0});
-  });
+    showOverlay({outcome:'defeat',title:'倒 下',text:()=>`${stage().id}　${t(stage().name)}`,note:()=>tr('只要還願意站起來，這就不是結局。','If you stand up again, this is not the end.','もう一度立ち上がれば、これで終わりじゃない。'),btn:()=>tr('我不甘心，我還要再試一次','I WILL NOT GIVE UP. LET ME TRY AGAIN.','諦めたくない。もう一度挑戦する！'),easy:game.fails>=2&&diff>0});
+  },{short:game.fails>=2});
 }
 
 function playBossKO() {
@@ -2980,9 +3072,10 @@ function clearStage() {
   const stats = { id: st.id, name: st.name, time: (runs.stageResult?.seconds??game.time).toFixed(0), kills: game.kills };
   game.phase = 'over'; game.fails = 0; game.paused = false;
   audio.stopLoops(); input.takeActions();
-  const newlyCleared=!save.cleared.includes(st.id);
+  const jumped=jumpedAhead(index);
+  const newlyCleared=!jumped&&!save.cleared.includes(st.id);
   if(newlyCleared)save.cleared.push(st.id);
-  if(last)queueEnding(save,stats,guest());
+  if(last){queueEnding(save,stats,guest());if(jumped)save.pendingEnding.credited=true;} // a free visit plays the ending but is not a new round
   if(newlyCleared||last)writeSave();
   if(st.grant)st.grant.split('+').forEach(ability=>game.abilities.add(ability));
   game.bgm = null; audio.stopBgm(); audio.stopCelebration();
@@ -2990,7 +3083,7 @@ function clearStage() {
   audio.playBgm('bgm_victory'); audio.sfx('win'); audio.sfx('victory_human_cheer');
   pendingVictory = { index, st, last, stats };
   showOverlay({outcome:'clear', title:'突 破', stats,
-    note:()=>guest()?`${t(ROSTER[hero.character].name)}：「${t(ROSTER[hero.character].win)}」`:st.grantName ? tf('得到：{0}',st.grantName.split('、').map(t).join(lang==='en'?', ':'、')) : t('小天使：「還行。」'),
+    note:()=>guest()?quoted(t(ROSTER[hero.character].name),t(ROSTER[hero.character].win)):st.grantName ? tf('得到：{0}',st.grantName.split('、').map(t).join(lang==='en'?', ':'、')) : t('小天使：「還行。」'),
     btn:'再打一次', next:true, nextLabel:last?'繼續':'下一關'});
   $('overlay').classList.remove('victory-arrive');void $('overlay').offsetWidth;
   $('overlay').classList.add('victory-arrive');
@@ -3037,7 +3130,7 @@ function update(dt) {
   // 危機模式：血快見底又沒救援次數時，補更多小兵給玩家割草回血的機會
   game.desperate = game.phase === 'playing' && hero.state !== 'dead' && hero.hp > 0 && hero.hp < hero.maxHp * 0.25 && game.rescues <= 0;
   game.counterT=Math.max(0,game.counterT-dt);
-  if(game.bossSpawned&&!game.pressure&&(game.bossFightTime=(game.bossFightTime||0)+dt)>=45){game.pressure=true;banner(tr('久戰加壓：魔王加速','PRESSURE: Boss accelerates','長期戦：ボス加速'));if(audio.tracks['bgm_boss_rage'])setBgm('bgm_boss_rage');}
+  if(game.bossSpawned&&!game.pressure&&(game.bossFightTime=(game.bossFightTime||0)+dt)>=45&&D().pressure){game.pressure=true;banner(tr('久戰加壓！','PRESSURE!','長期戦！'));if(audio.tracks['bgm_boss_rage'])setBgm('bgm_boss_rage');}
   if (game.comboT > 0) { game.comboT -= dt; if (game.comboT <= 0) game.combo = 0; }
   updateHero(dt);
   burstAura.update(hero,game);
@@ -3052,7 +3145,7 @@ function update(dt) {
     e.floorAnchor.copy(e.pos);
     updateEnemy(e, dt, attackers);
     if(game.phase!=='playing'&&game.phase!=='ending')return;
-    clampArena(e.pos,e.def.radius,e.floorAnchor);
+    clampArena(e.pos,bodyRadius(e),e.floorAnchor);
     e.floorAnchor.copy(e.pos);
   }
   enemies = enemies.filter((e) => !e.gone);
@@ -3061,7 +3154,7 @@ function update(dt) {
   clampArena(hero.pos,HERO.radius,heroFloorAnchor);
   // Movement and separation must finish before rendering either enemy or lock marker.
   for (const e of enemies) {
-    clampArena(e.pos,e.def.radius,e.floorAnchor);
+    clampArena(e.pos,bodyRadius(e),e.floorAnchor);
     guestCombat.repelEnemy(e);
     const groundSpeed = e.strideMode && e.state==='chase' ? finishEnemyStride(e,dt) : 0;
     e.visual.root.position.set(e.pos.x,e.y,e.pos.z);
@@ -3126,7 +3219,7 @@ function update(dt) {
           hero.farT = 0;
           addCourage(0);
         }
-        popup(hero.pos, 2.8, guest()?'前路開啟':'可以變身了', 'good');
+        popup(hero.pos, 2.8, guest()?tr('前路開啟','The way is open','道が開いた'):'可以變身了', 'good');
       });
     } else if (game.wave < game.waves.length - 1) {
       if (prog && !prog.ready(game.wave + 1, hero.pos)) { seekEncounter('wave'); return; } // walk into the next room first
@@ -3270,6 +3363,7 @@ function updateDebuffs(dt) {
     hero.debuff[k] -= dt;
     html += `<span style="--c:#${DEBUFFS[k].color.toString(16).padStart(6, '0')}"><b>${t(DEBUFFS[k].name)}</b> ${t(DEBUFFS[k].tip)} ${Math.max(0, hero.debuff[k]).toFixed(0)}</span>`;
   }
+  if (game.pressure && game.phase === 'playing') html += `<span style="--c:#ff9a5a"><b>${tr('久戰加壓', 'Pressure', '長期戦')}</b> ${tr('魔王加速、你的傷害 −25%', 'faster boss, your damage −25%', 'ボス加速・与ダメージ −25%')}</span>`;
   if (box.dataset.h !== html) { box.dataset.h = html; box.innerHTML = html; }
   if (hasDebuff('extort')) hero.courage = Math.max(0, hero.courage - 7 * dt);
   if (hasDebuff('guilty') && hero.form !== 'brave') hero.guilt = Math.min(hero.guiltMax * 0.98, hero.guilt + hero.guiltMax * 0.06 * dt);
@@ -3310,6 +3404,8 @@ function snapStageCamera() {
   camera.updateMatrixWorld(); // First-frame projection/aiming, before rendering.
 }
 
+// Height kept clear at the bottom of the screen (px): stacked buttons in portrait, one row otherwise.
+const controlZone = () => (camera.aspect < 1 && touchUi ? 230 : 110);
 function battleFov(portrait) {
   const fov=portrait?58:42;
   if(hallArt?.framing){
@@ -3336,7 +3432,9 @@ function updateCamera(dt) {
     const half=CAM_OFFSET.length()*4*Math.tan(camera.fov*Math.PI/360)/camera.zoom;
     const bound=(v,r)=>Math.max(-Math.max(0,r),Math.min(Math.max(0,r),v));
     camTarget.x=bound(camTarget.x,frame.width/2-half*camera.aspect*1.1);
-    camTarget.z=bound(camTarget.z,frame.depth/2-half/.72*1.15);
+    // Map edges may not push the hero down into the control area: keep the feet above it.
+    const lowest=Math.max(.1,1-2*controlZone()/innerHeight);
+    camTarget.z=Math.max(bound(camTarget.z,frame.depth/2-half/.72*1.15),hero.pos.z-lowest*half/.72);
   }
   camera.position.copy(camTarget).addScaledVector(CAM_OFFSET,frame?4:1);
   if(!frame&&stage().id==='1-2')camera.position.addScaledVector(CAM_OFFSET,.17);
@@ -3353,6 +3451,22 @@ function updateCamera(dt) {
   sun.target.position.copy(camTarget);
 }
 
+function applyQuality() {
+  if (sun) sun.castShadow = Q().shadows;
+  resize();
+}
+// level：0～2 固定用該畫質；null 回到自動（從裝置預設開始，掉幀才往下調）
+function pickQuality(level) {
+  qualityPicked = level !== null;
+  quality = level ?? defaultQuality;
+  perf.acc = perf.n = perf.slow = 0;
+  try {
+    localStorage.removeItem(QUALITY_KEY);
+    if (qualityPicked) localStorage.setItem(QUALITY_PICK_KEY, String(level)); else localStorage.removeItem(QUALITY_PICK_KEY);
+  } catch { /* 存不了也沒關係 */ }
+  applyQuality();
+  staticFrame = null; // 暫停中的畫面要重畫一次才看得到差別
+}
 // 持續掉幀就自動降一級畫質（只降不升，避免來回跳）
 const perf = { acc: 0, n: 0, slow: 0 };
 function watchPerformance(rawDt) {
@@ -3363,7 +3477,7 @@ function watchPerformance(rawDt) {
   }
   // Don't drop the old quality tier during a crowd: that tier also controls wave size.
   if(enemies.length>=36||crowdResolution.scale<1){perf.acc=perf.n=perf.slow=0;return;}
-  if(quality===0||forced!==null)return;
+  if(quality===0||forced!==null||qualityPicked)return;
   perf.acc += rawDt; perf.n++;
   if (perf.n < 90) return;
   const avg = perf.acc / perf.n;
@@ -3373,8 +3487,7 @@ function watchPerformance(rawDt) {
   perf.slow = 0;
   quality--;
   try { localStorage.setItem(QUALITY_KEY, String(quality)); } catch { /* 存不了也沒關係 */ }
-  sun.castShadow = Q().shadows;
-  resize();
+  applyQuality();
   console.info(`[效能] 畫質自動降為「${Q().name}」`);
 }
 
@@ -3401,7 +3514,7 @@ function frame(now) {
   staticFrame=frameKey;
   watchPerformance(rawDt);
   if(game.phase==='playing'&&!game.paused)runs.tick(rawDt);
-  if (!game.paused && (game.phase === 'playing' || game.phase === 'ending')) { update(dt); updateAngel(dt); }
+  if (!game.paused && (game.phase === 'playing' || game.phase === 'ending')) { update(dt); updateAngel(dt); updateCoach(); }
   else if (game.phase === 'dialog' && hero.visual) { hero.visual.update(dt); updateAngel(dt); fx.update(dt); }
   else if (hero.visual) { hero.visual.update(dt); updateAngel(dt); }
   updateCamera(dt);
@@ -3471,22 +3584,25 @@ async function boot() {
 
 // ---------- 選關 ----------
 
-const isOpen = (i) => godMode() || save.cleared.includes(STAGES.at(-1).id) || unlockAll || i === 0 || save.cleared.includes(STAGES[i - 1].id);
-// 從序章開始重玩：進度歸零、標記這一輪的破關要計入「第幾次尋找勇氣」
-async function restartJourney() { if(unlockNotice.open)return;await announceUnlocks();save.cleared = []; save.freshRun = true; writeSave(); runs.reset(); menuView = 'title'; startStage(0); }
+const isOpen = (i) => godMode() || save.cleared.includes(STAGES.at(-1).id) || unlockAll || i === 0 || [save.cleared, save.unlocked].some(ids => ids.includes(STAGES[i - 1].id) || ids.includes(STAGES[i].id));
+// 從序章開始重玩：劇情進度歸零、已通過的關卡保留在選關，標記這一輪的破關要計入「第幾次尋找勇氣」
+async function restartJourney() { if(unlockNotice.open)return;await announceUnlocks();save.unlocked = [...new Set([...save.unlocked, ...save.cleared])]; save.cleared = []; save.freshRun = true; writeSave(); runs.reset(); menuView = 'title'; startStage(0); }
 function firstOpenStage() {
   for (let i = 0; i < STAGES.length; i++) if (!save.cleared.includes(STAGES[i].id)) return isOpen(i) ? i : Math.max(0, i - 1);
   return STAGES.length - 1;
 }
 
+// Speaker and line with the punctuation of the current language
+const quoted = (name, line) => lang === 'en' ? `${name}: “${line}”` : lang === 'ja' ? `${name}「${line}」` : `${name}：「${line}」`;
 let menuView = 'title'; // 主選單有兩個畫面：標題（title）與選關（stages）
 function showMenu() {
   guestCombat.clear();nightmareBossSkills.clear();
   progressReset.refresh();
   audio.stopCelebration();
   document.getElementById('run-result')?.remove();
-  $('ov-run').hidden=menuView!=='title'||Boolean(save.pendingEnding);
-  $('ov-run').textContent=tr('完整通關計時挑戰','FULL RUN · TIME ATTACK','全ステージ・タイムアタック');
+  $('ov-run').hidden=menuView!=='title'||Boolean(save.pendingEnding)||!finishedOnce();
+  $('ov-run').textContent=tr('計時挑戰','Time attack','タイムアタック');
+  const runNote=document.createElement('small');runNote.textContent=tr('全關一次打完','All stages in a row','全ステージ通し');$('ov-run').append(runNote);
   pendingVictory = null;
   opening.cancel();
   audio.stopLoops();
@@ -3495,7 +3611,7 @@ function showMenu() {
   $('overlay').classList.remove('victory-arrive');
   transformArt.hide();
   dialog = null;
-  $('ov-replay').hidden = menuView !== 'title';
+  $('ov-replay').hidden = menuView !== 'title' || !save.seenTransform;
   $('ov-opening').hidden = menuView !== 'title';
   $('ov-opening').textContent = lang === 'en' ? 'Replay prologue' : lang === 'ja' ? 'プロローグ再生' : '重播開場';
   game.phase = 'ready';
@@ -3520,13 +3636,14 @@ function showMenu() {
   const quips = ['又來了？', '今天也要被我笑嗎。', '按開始啊，還要我幫你按？', '還行。', '你的內心在等你。很亂，但在等你。', '選地獄難度的人通常活不久。', '怕成這樣還敢做夢？'];
   $('menu-bubble').textContent = t(quips[Math.floor(Math.random() * quips.length)]);
   // 輪迴標示：第幾次尋找勇氣 / 天下無敵
+  $('ov-btn').classList.remove('ghost');
   const startButton = $('ov-btn'), rounds = save.rounds || 0;
   startButton.classList.toggle('god', rounds > 3);
   if (rounds >= 1) startButton.dataset.roundLabel = rounds > 3 ? t('你已經天下無敵了') : tf('你已經第 {0} 次去尋找勇氣', rounds);
   else delete startButton.dataset.roundLabel;
   const tickerQuips = quips.slice();
-  if (rounds >= 1 && rounds <= 3) tickerQuips.push('多找幾次勇氣，說不定你就會天下無敵唷，你這個小嫩逼。'); // 輪迴提示
-  $('menu-ticker').firstElementChild.textContent = tickerQuips.map((q) => `${t('小天使')}：「${t(q)}」`).join('　　★　　');
+  if (rounds >= 1 && rounds <= 3) tickerQuips.push('多找幾次勇氣，說不定你就會天下無敵唷，你這個小菜鳥。'); // 輪迴提示
+  $('menu-ticker').firstElementChild.textContent = tickerQuips.map((q) => quoted(t('小天使'), t(q))).join('　　★　　');
   $('ov-text').innerHTML = t(coarse
     ? '左下搖桿移動　右下按鍵出拳、閃避、放招<br>勇氣滿了按「變身」（可按住拖延）　變身鍵旁的「鎖」開關自動鎖定'
     : 'WASD 移動　滑鼠左鍵出拳（朝游標方向）　右鍵或 Shift 閃避<br>Q・E・R 小招　F 大招　空白鍵變身（可按住拖延）　T 自動鎖定　Esc 暫停');
@@ -3534,7 +3651,10 @@ function showMenu() {
   const next = firstOpenStage();
   game.stage = next;
   const fullyCleared = save.cleared.includes(STAGES.at(-1).id);
-  $('ov-btn').textContent = save.pendingEnding ? tr('續看結局','Continue ending','エンディングの続き') : fullyCleared ? t('從序章開始重玩') : save.cleared.length ? tf('繼續　{0} {1}', STAGES[next].id, t(STAGES[next].name)) : t('開始');
+  $('ov-btn').textContent = save.pendingEnding ? tr('續看結局','Continue ending','エンディングの続き') : fullyCleared ? t('從序章開始重玩') : save.cleared.length || save.unlocked.length ? tf('繼續　{0}', STAGES[next].id) : t('開始');
+  if (!save.pendingEnding && !fullyCleared && (save.cleared.length || save.unlocked.length)) {
+    const name = document.createElement('small'); name.textContent = t(STAGES[next].name); $('ov-btn').append(name);
+  }
   $('ov-btn').disabled = false;
   const dbox = $('ov-diff');
   dbox.replaceChildren();
@@ -3568,7 +3688,7 @@ function showMenu() {
     b.querySelector('small').textContent = t(st.sub);
     if (bossName) b.querySelector('em').textContent = `BOSS　${bossName}`;
     b.disabled = !isOpen(i);
-    b.classList.toggle('done', save.cleared.includes(st.id));
+    b.classList.toggle('done', save.cleared.includes(st.id) || save.unlocked.includes(st.id));
     b.classList.toggle('current', i === next);
     b.addEventListener('click', () => { audio.unlock(); audio.sfx('stage_select'); startStage(i); });
     group.append(b);
@@ -3586,10 +3706,11 @@ function playOpening() {
 $('ov-run').addEventListener('click',()=>{audio.unlock();runs.reset();startStage(0);});
 $('ov-opening').addEventListener('click', playOpening);
 const progressReset=createProgressReset(()=>audio);
+const journeyRestart=createJourneyRestart({getAudio:()=>audio,onConfirm:restartJourney});
 $('ov-btn').addEventListener('click', () => { audio.unlock(); audio.sfx('ui_confirm');
-  if (lastOverlay?.outcome === 'ending' && game.phase === 'over') restartJourney(); // 破關結算：從序章重玩（進度歸零、計一刷）
+  if (lastOverlay?.outcome === 'ending' && game.phase === 'over') journeyRestart.open(); // 破關結算：從序章重玩（計一刷）
   else if (game.phase === 'ready' && save.pendingEnding) finishJourney();
-  else if (game.phase === 'ready' && save.cleared.includes(STAGES.at(-1).id)) restartJourney(); // 全破後主選單主按鈕＝從序章重玩
+  else if (game.phase === 'ready' && save.cleared.includes(STAGES.at(-1).id)) journeyRestart.open(); // 全破後主選單主按鈕＝從序章重玩
   else startStage(game.stage);
 });
 $('ov-replay').addEventListener('click', () => {
@@ -3605,8 +3726,8 @@ $('ov-replay').addEventListener('click', () => {
 $('ov-next').addEventListener('click', () => { audio.unlock(); audio.sfx('ui_confirm'); if(pendingVictory)continueVictory(); });
 $('ov-menu').addEventListener('click', () => {
   audio.sfx('ui');
-  // 在主選單裡是「選關／返回」的切換；破關結算的「直接選關」直接進選關；其餘回主選單
-  if (game.phase === 'over' && lastOverlay?.outcome === 'ending') menuView = 'stages';
+  // 在主選單裡是「選關／返回」的切換；結算畫面的「選關」直接進選關
+  if (game.phase === 'over') menuView = 'stages';
   else menuView = game.phase === 'ready' && menuView === 'title' ? 'stages' : 'title';
   showMenu();
 });
@@ -3634,16 +3755,16 @@ function setPaused(on) {
   if (!on) focusBattle();
 }
 const secretToggle = createSecretToggle({
-  canUseMenu:()=>game.phase==='ready'&&menuView==='title'&&!$('overlay').hidden&&!rosterPicker.open&&!unlockNotice.open&&!document.querySelector('dialog[open]')&&!opening.active&&!cinematics.active&&save.secretCharacters.length<2,
+  canUseMenu:()=>DEV_PARAM&&game.phase==='ready'&&menuView==='title'&&!$('overlay').hidden&&!rosterPicker.open&&!unlockNotice.open&&!document.querySelector('dialog[open]')&&!opening.active&&!cinematics.active&&save.secretCharacters.length<2,
   onMenuHold:()=>{
     const id=save.secretCharacters.includes('angel')?'nightmare':'angel';
     save.secretCharacters.push(id);writeSave();input.takeActions();
     const message=id==='angel'
-      ?tr('小娘炮你又想作弊！\n可以使用小天使了！','You little wimp, cheating again!\nLittle Angel is now playable!','またズルする気、この弱虫！\n小天使が使用可能になった！')
-      :tr('你這廢物，我阿媽都比你強。滾開！\n可以使用惡夢超人了！','You loser. My grandma is stronger than you. Move aside!\nNightmare Superman is now playable!','この役立たず。うちのばあちゃんの方が強いぞ。どけ！\n悪夢超人が使用可能になった！');
+      ?tr('膽小鬼，你又想作弊！\n可以使用小天使了！','Cheating again, scaredy-cat?\nLittle Angel is now playable!','またズルする気、この弱虫！\n小天使が使用可能になった！')
+      :tr('就憑你？我阿嬤都比你強。讓開！\n可以使用惡夢超人了！','You? My grandma hits harder. Move aside!\nNightmare Guy is now playable!','お前が？うちのばあちゃんの方が強いぞ。どけ！\nナイトメアガイが使用可能になった！');
     unlockNotice.show(id,message);
   },
-  canUse:()=>game.phase==='playing'&&!game.paused&&!dialog&&!cinematics.active&&!$('hud').hidden,
+  canUse:()=>DEV_PARAM&&game.phase==='playing'&&!game.paused&&!dialog&&!cinematics.active&&!$('hud').hidden,
   pause:()=>{game.paused=true;audio.stopLoops();input.takeActions();},
   resume:()=>{input.takeActions();game.paused=false;},
   onChange:()=>{$('btn-quick-clear').hidden=!secretToggle.enabled;},
@@ -3681,9 +3802,11 @@ $('btn-quick-clear').addEventListener('click', () => {
 $('btn-pause').addEventListener('click', () => { audio.sfx('ui'); setPaused(!game.paused); });
 // 語系切換：標題畫面與暫停選單各有一顆。切換後立刻重畫目前看得到的文字
 function updatePauseGuide(){
+  renderQuality();
   textIfChanged('pm-guide-label',tr('操作與戰鬥提示','Controls and combat tips','操作と戦闘のヒント'));
   textIfChanged('pm-guide-touch',tr('手機：左手拖搖桿移動；右手點攻擊、閃避與技能。','Touch: Drag the left stick to move; tap attack, evade and skills on the right.','タッチ：左スティックで移動、右のボタンで攻撃・回避・スキル。'));
   textIfChanged('pm-guide-pc',tr('電腦：WASD 移動、左鍵攻擊、Q 第一招、右鍵或 Shift 閃避；T 鎖定、Y 切換目標。','Keyboard: WASD to move. Left click attacks, Q casts skill 1, and right click or Shift dodges. T locks on; Y switches target.','PC：WASDで移動、左クリックで攻撃、Qで第1スキル、右クリックかShiftで回避。Tでロック、Yで対象切替。'));
+  $('pm-guide-touch').hidden=!touchUi;$('pm-guide-pc').hidden=touchUi;
   textIfChanged('pm-guide-counter',tr('看到攻擊預警，先閃離範圍。完美閃避後的 3 秒是反擊時機。','Dodge out of marked attacks. A perfect dodge opens a three-second window to counter.','攻撃予告を見たら範囲外へ。ジャスト回避の後、3秒間が反撃のチャンス。'));
 }
 function refreshLang() {
@@ -3731,6 +3854,18 @@ const QUEST_KEY = 'braveguy.quest';
     const now = q.classList.toggle('mini');
     try { localStorage.setItem(QUEST_KEY, now ? 'mini' : 'full'); } catch { /* 存不了也沒關係 */ }
   });
+}
+function renderQuality() {
+  const box = $('pm-quality'); box.replaceChildren();
+  const label = document.createElement('span'); label.textContent = tr('畫質', 'Graphics', '画質'); box.append(label);
+  const current = qualityPicked ? quality : null;
+  for (const [level, text] of [[null, tr('自動', 'Auto', '自動')], [0, tr('低', 'Low', '低')], [1, tr('中', 'Mid', '中')], [2, tr('高', 'High', '高')]]) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = text;
+    b.setAttribute('aria-pressed', String(level === current));
+    b.addEventListener('click', () => { audio.sfx('ui'); pickQuality(level); renderQuality(); $('pm-quality').querySelector('[aria-pressed="true"]').focus(); });
+    box.append(b);
+  }
+  box.setAttribute('aria-label', label.textContent);
 }
 $('pm-resume').addEventListener('click', () => { audio.sfx('ui_confirm'); setPaused(false); });
 $('pm-restart').addEventListener('click', () => { audio.sfx('ui_confirm'); setPaused(false); startStage(game.stage); });

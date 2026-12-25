@@ -12,7 +12,7 @@ export const BOSS_BANTER = {
  xinji:[['前輩好兇喔，我都截圖了～','So scary, senior. I took screenshots!','先輩こわーい。スクショしました～'],['記得截完整，別只截你想看的。','Get the whole thing. No selective cropping.','切り取るなよ。全部載せて。'],['哼，等大家看到，你就完了！','Wait till they see. You’re finished!','みんなが見たら、先輩は終わり！']],
  baguashe:[['私私～大家都說你不行呢。','Psst… everyone says you can’t do it.','ねえ、みんな無理だって言ってるよ。'],['「大家」在哪？叫他自己來說。','Who is “everyone”? Let them say it.','「みんな」って誰？本人を呼んで。'],['嘴硬沒用，傳言跑得比你快！','Rumors run faster than your comeback!','強がっても、噂のほうが速いよ！']],
  lanMgr:[['功勞是團隊的，錯都是你的！','Credit goes to the team. Blame goes to you!','手柄はチームのもの。ミスはお前だ！'],['甩鍋可以，先把手伸出來。','Passing the blame? Show me your hands.','責任を投げるなら、まず手を出して。'],['敢嗆主管？看我怎麼考核你！','Talking back? Wait for your review!','上司に口答え？査定を楽しみにしろ！']],
- ganqiaoFull:[['廢物！你做什麼都不會成功！','Useless! You’ll never succeed!','役立たず！何をしても失敗だ！'],['你吼你的，我走我的。','You keep shouting. I’ll keep going.','勝手に吠えてろ。俺は進む。'],['我倒要看你能撐幾句！','Let’s see how much you can take!','どこまで耐えられるか見てやる！']],
+ ganqiaoFull:[['廢物！你做什麼都不會成功！','Useless! You’ll never succeed!','役立たず！何をしても失敗だ！'],['你吼你的，我走我的。','You keep shouting. I’ll keep going.','勝手に吠えてろ。僕は進む。'],['我倒要看你能撐幾句！','Let’s see how much you can take!','どこまで耐えられるか見てやる！']],
  guan:[['公司是你家，犧牲一下怎麼了？','We’re family. What’s a little sacrifice?','会社は家族だ。少し犠牲になれ！'],['家人不會只叫我付出。','Family doesn’t only ask me to give.','家族は、奪うだけじゃない。'],['在這裡，我說了算！','Here, my word is law!','ここでは、私がルールだ！']],
  incubus:[['別期待了。你根本不會改變。','Stop hoping. You’ll never change.','期待するな。お前は変われない。'],['你可以繼續說，我自己選路。','Keep talking. I choose my path.','言い続けていい。道は自分で選ぶ。'],['那就讓我看看，你走得多遠。','Then show me how far you can go.','なら見せてみろ。どこまで歩けるか。']],
 };

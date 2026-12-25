@@ -1,4 +1,4 @@
-import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261224assets';
+import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261225qa';
 import * as THREE from '../vendor/three/three.module.min.js';
 // Purple/gold portals launch independently targeted PUA dialogue; all time is simulation time.
 const UP=new THREE.Vector3(0,0,1);
@@ -54,6 +54,7 @@ export function createRoyalArsenal({scene,owner,targets,impact,fx,audio,hostile=
     if(p.target){const aim=p.target.pos.clone();aim.y+=1;const desired=aim.sub(a).normalize().multiplyScalar(p.speed);p.velocity.lerp(desired,Math.min(1,dt*6)).normalize().multiplyScalar(p.speed);p.mesh.quaternion.setFromUnitVectors(UP,p.velocity.clone().normalize());}}
    p.mesh.position.addScaledVector(p.velocity,dt);const b=p.mesh.position,d=b.clone().sub(a),l=d.lengthSq();
    for(const e of pool){const x=e.pos.x-a.x,y=e.pos.y+1-a.y,z=e.pos.z-a.z,t=l?THREE.MathUtils.clamp((x*d.x+y*d.y+z*d.z)/l,0,1):0;const dx=x-d.x*t,dy=y-d.y*t,dz=z-d.z*t,r=(e.def?.radius||.6)+.55;if(dx*dx+dy*dy+dz*dz<r*r){impact(e,a);fx.releaseWave?.(b,1.8,0xb4ef71,.24);fx.burst(e.pos,hostile?0xe0abff:0xffd080,7,4.2,Math.max(.25,e.pos.y+.9),.12);p.life=0;break;}}
+   if(closed)return; // the hit ended the fight and cleared this arsenal
    lastPositions[p.index]=p.mesh.position.clone();
    if(p.life<=0){dispose(p.mesh);projectiles.splice(i,1);}
   }

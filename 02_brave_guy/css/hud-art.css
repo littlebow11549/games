@@ -1,7 +1,7 @@
 /* Native atlas windows only. Source images stay unchanged. Coordinates: brave_guy_record13_hud_runtime_regions.json. */
 .game-art .bars .bar{border:0;overflow:hidden;border-radius:9px;height:18px;padding:3px;background-color:#081c0e}
 .game-art .bars .bar i{inset:3px 7px;border-radius:6px}
-.game-art .bars .bar b{z-index:1;font-size:10px;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000}
+.game-art .bars .bar b{z-index:1;font-size:11px;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000}
 .game-art .bars .bar.guilt,.game-art .bars .bar.courage{height:17px}
 .game-art .portrait{position:relative;border:0;outline:0;box-shadow:none}
 .game-art .portrait::after{content:'';position:absolute;inset:-5px;pointer-events:none;border-radius:50%}

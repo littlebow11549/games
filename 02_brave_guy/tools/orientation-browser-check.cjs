@@ -58,7 +58,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  await set(844,390,90);await wait(gate);await press('Escape');assert.equal(await F('!!__game.dialog'),true);
  await set(390,844);await wait('!'+gate);await tap('#dlg-skip');await wait('__game.game.phase==="playing"');
  for(const angle of [90,270]){await set(844,390,angle);await wait('!'+gate);assert.deepEqual(await F('[innerWidth,innerHeight]'),[844,390]);const t0=await F('__game.game.time');await sleep(270);assert((await F('__game.game.time'))>t0);}
- await capture('battle');await tap('#btn-pause');await wait(gate);assert.equal(await F('__game.game.paused'),true);await set(390,844);await wait('!'+gate);await F("document.querySelector('#pm-resume').scrollIntoView({block:'center'});true");await tap('#pm-resume');await wait('!__game.game.paused');
+ await capture('battle');await tap('#btn-pause');await wait('__game.game.paused');assert.equal(await F('__game.game.paused'),true);await wait('!'+gate);await set(390,844);await F("document.querySelector('#pm-resume').scrollIntoView({block:'center'});true");await tap('#pm-resume');await wait('!__game.game.paused');
  await set(844,390,90);await wait('!'+gate);await F('__game.endGame(false);true');await wait(gate);await sleep(750);
  assert.equal(await F('__game.cinematics.state'),null);assert.equal(await F('document.querySelector("#cinema").hidden'),true);
  await capture('defeat-wait');await set(390,844);await wait('__game.cinematics.state?.mode==="defeat"');

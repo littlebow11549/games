@@ -69,6 +69,13 @@
 @media(max-height:480px) and (orientation:landscape){
  .game-art #pause-menu .card,.game-art #overlay.result .card{width:min(100%,620px);max-width:620px;padding:10px 18px 14px;gap:9px;border-width:14px;max-height:calc(100dvh - 16px)}
  .game-art #pause-menu .card h1,.game-art #overlay.result .card h1{min-height:52px;padding:10px;font-size:24px;margin:0}
+ .game-art #pause-menu .card{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+ .game-art #pause-menu .card>:not(#pm-restart,#pm-menu){grid-column:1/-1}
+ .game-art #pause-menu .card>button{width:100%;min-width:0;max-width:none;margin:0}
+ .game-art #pause-menu .card h1.has-word-art{height:64px;min-height:0}
+ .game-art #pause-menu .card h1 .word-art{width:200px}
+ .game-art #pause-menu .card>.pause-guide{margin:0;width:auto;max-width:none}
+ .game-art #pause-menu .card>:is(#pm-restart,#pm-menu):not(.lang-btn){padding-left:50px;padding-right:10px}
  .game-art #pause-menu .card>button,.game-art #overlay.result .card>button{min-height:44px;padding-top:8px;padding-bottom:8px;font-size:14px}
  .game-art #overlay.result #ov-text{padding:6px;margin:0;font-size:14px}
 }
@@ -109,3 +116,33 @@
 @keyframes victory-card-in{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes victory-title-in{from{filter:brightness(1.8);transform:scale(1.12)}to{filter:brightness(1);transform:none}}
 @media(prefers-reduced-motion:reduce){.game-art #overlay.result.victory-arrive .card,.game-art #overlay.result.victory-arrive #ov-title{animation:none}}
+
+/* Result card order: the one primary action first, then two secondary actions side by side. */
+.game-art #overlay.result #ov-replay{position:relative;top:auto;left:auto}
+.game-art #overlay.result .card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+.game-art #overlay.result .card>*{grid-column:1/-1;min-width:0}
+.game-art #overlay.result .card>.back{justify-self:center}
+.game-art #overlay.result .card:has(#ov-next:not([hidden]))>#ov-next{order:1}
+.game-art #overlay.result .card:has(#ov-next:not([hidden]))>#ov-btn{order:2;grid-column:1}
+.game-art #overlay.result .card:has(#ov-next:not([hidden]))>#ov-menu{order:2;grid-column:2}
+.game-art #overlay.result .card:has(#ov-next:not([hidden]))>:is(.lang-btn,.back){order:3}
+.game-art #overlay.result .card:has(#ov-next:not([hidden]))>:is(#ov-btn,#ov-menu){padding-left:8px;padding-right:8px;font-size:15px}
+.game-art #overlay.result #run-result{width:100%;box-sizing:border-box;margin:0}
+/* Short portrait phones: everything down to the hub link fits without scrolling. */
+@media(orientation:portrait) and (max-height:700px){
+ .game-art #overlay.result .card>#ov-replay:not([hidden]){grid-column:1}
+ .game-art #overlay.result .card>#ov-replay:not([hidden])~#ov-menu{grid-column:2}
+ .game-art #overlay.result{padding:6px}
+ .game-art #overlay.result .card{max-height:calc(100dvh - 12px);padding:4px 10px 6px;gap:6px 8px}
+ .game-art #overlay.result .card h1{min-height:0;margin:0;padding-top:6px;padding-bottom:6px}
+ .game-art #overlay.result .card h1 .word-art{max-height:84px}
+ .game-art #overlay.result .card>button{min-height:44px;padding-top:6px;padding-bottom:6px}
+ .game-art #overlay.result #ov-text{margin:0;font-size:14px;line-height:1.5}
+ .result-stage{padding:0;font-size:14px}
+ .result-metric{padding:4px 6px;flex-direction:row;align-items:baseline;justify-content:center;gap:8px}
+ .result-metric b{font-size:22px}
+ .game-art #overlay.result #run-result{padding:6px 8px;font-size:12px}
+ .game-art #overlay.result #run-result :is(p,h3){margin:0}
+ .game-art #overlay.result #run-result ol{margin:2px auto}
+ .game-art #overlay.result #ov-load{margin:0;font-size:12px!important}
+}

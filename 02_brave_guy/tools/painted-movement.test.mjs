@@ -140,3 +140,28 @@ test('optional gym half-court clearance follows the painted entrance without adm
     assert.ok(original.blocked(point(x,y),.5)&&polished.blocked(point(x,y),.5),[x,y].join(','));
   }
 });
+
+test('no spot the hero can stand on leaves an enemy without a direction, and a squeezed body gets free',()=>{
+  const dir=new URL('../assets/runtime/stage-art/routes/3-3/',import.meta.url);
+  const data=JSON.parse(readFileSync(new URL('scene.json',dir)));
+  const {rows,cell,boundary}=navigation(data,readFileSync(new URL('walk.bin',dir)));
+  const maze=makeStoryMaze(T,rows,cell,boundary);
+  const out=new T.Vector3();
+  for(const p of maze.walkCells){
+    if(maze.blocked(p,.5))continue;
+    const hero=new T.Vector3(p.x,0,p.z);
+    for(const radius of [.39,.5,.7,.84]){
+      const from=maze.nearestWalkable(new T.Vector3(maze.boss.x,0,maze.boss.z),radius);
+      if(from.distanceTo(hero)<2)continue;
+      maze.steer(from,hero,out,radius);
+      assert.ok(out.length()>.9,`radius ${radius} has no direction towards ${p.x},${p.z}`);
+    }
+  }
+  const goal=new T.Vector3(.3,0,-6.6667);
+  for(const [x,z] of [[7.83,-1.15],[8.16,-2.32],[5.6,7.43]]){
+    const pos=new T.Vector3(x,0,z),prev=new T.Vector3();
+    for(let i=0;i<300&&pos.distanceTo(goal)>1;i++){prev.copy(pos);maze.steer(pos,goal,out,.5);pos.addScaledVector(out,.2);maze.constrainMove(pos,prev,.5);}
+    assert.ok(pos.distanceTo(goal)<=1,`stuck at ${pos.x},${pos.z}`);
+  }
+  maze.dispose();
+});
