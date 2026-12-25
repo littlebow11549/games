@@ -1068,3 +1068,5 @@
 - 2026-12-25：小天使、惡夢超人的專屬招式也換成發光特效（普攻到大招逐級加強），`?fx=old` 可切回，見[交接](handoffs/2026-12-25-brave-guy-glow-fx.md)最後一節。
 - 2026-12-25：生存轉盤守衛改做 3D，開單 [AR-100](art-requests/2026-12-25_survival-guard-3d.md)，由 Kevin 製作；AR-069 第 4 項 2D 連續圖停做。
 - 2026-12-25：星之旅途戰鬥方向由使用者選定 B（暮色低視角），首發四人 3D 開單 [AR-101](art-requests/2026-12-25_star-journey-heroes-3d.md)。
+
+- 2026-12-26 AR-093 勇氣超人配樂先上可用曲：11原FLAC，8首9槽循環候選預覽 `19ac052`，[試玩](https://littlebow11549.github.io/games/02_brave_guy/play.html?manifest=assets%2Fmanifest_ar093_batch1_preview.json&dev=all)；[接手 QA 與後續](../02_brave_guy/assets/source/audio_v2/AR093_music_selection.md)。正式manifest、SFX與尚未下載曲目不改，等真實三次接點試聽及正式使用者認可。石破模型已直接交Claude。
