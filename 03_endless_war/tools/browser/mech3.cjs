@@ -1,0 +1,17 @@
+const {L,open,enter,go}=require('./g.cjs');const O=__dirname+'/../shots/';const [lang='zh-Hant',w='390',h='844']=process.argv.slice(2);
+(async()=>{const b=await L.launch();
+{const s=L.SAVE(0);s.seen.cutscenes=[];const p=await open(b,{lang,save:s,w:+w,h:+h});const F=p.F;await F.evaluate(()=>document.querySelector('#title-start').click());await p.waitForTimeout(700);
+ const a=await F.evaluate(()=>!document.querySelector('#opening').hidden);await F.evaluate(()=>document.querySelector('#op-skip').click());await p.waitForTimeout(600);
+ console.log('first run plays opening',a,'seen after skip',await F.evaluate(()=>JSON.parse(localStorage['endless_war.save.v1']).seen.cutscenes.join()));
+ await F.evaluate(()=>document.querySelector('.wm-back, #wm-back, #worldmap button').click());await p.waitForTimeout(500);await F.evaluate(()=>document.querySelector('#title-start').click());await p.waitForTimeout(500);
+ console.log('second run opening shown',await F.evaluate(()=>!document.querySelector('#opening').hidden),'shard line hidden (new player)',await F.evaluate(()=>document.querySelector('.wm-shards').hidden));await p.context().close()}
+const s=L.SAVE(4);s.team=['hailan','weiyan','baizhi'];const p=await open(b,{lang,save:s,w:+w,h:+h});const F=p.F;await enter(p,2,'2-2');await go(p);await p.waitForTimeout(500);
+await F.evaluate(()=>{__G.paused=false});
+console.log('hide→pause',await F.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));delete document.hidden;return [__G.paused,document.querySelector('#overlay').hidden]}));
+await p.waitForTimeout(300);await p.screenshot({path:O+`mz_${lang}_pause.png`});await F.evaluate(()=>{document.querySelector('#overlay .ov-actions button')?.click();__G.hud.closeOverlay()});
+console.log('hailan combo', await F.evaluate(()=>{const g=__G,h=g.party.heroes.find(x=>x.id==='hailan');g.party.idx=g.party.heroes.indexOf(h);const out=[];const sp=g.projectiles.spawn.bind(g.projectiles);let n=0;const dirs=[];g.projectiles.spawn=o=>{if(o.team==='hero'){n++;dirs.push(+(Math.atan2(o.dir.x,o.dir.z)*180/Math.PI).toFixed(0))}return sp(o)};for(const hit of h.def.attack.hits){n=0;dirs.length=0;g.party.doHit?.(hit,h);out.push([hit.count??1,n,dirs.join('/')].join(':'))}g.projectiles.spawn=sp;return [out,Object.getOwnPropertyNames(Object.getPrototypeOf(g.party)).join()]}));
+console.log('texts',await F.evaluate(()=>{const g=__G,T=g.stage.tides,save=g.party.heroes;const r=[];for(const ids of [['yueli','weiyan'],['baizhi','weiyan'],['yueli','baizhi'],['weiyan','hailan']]){g.party.heroes=ids.map(id=>({id}));r.push(T.purifyHint())}g.party.heroes=save;return r}));
+console.log('shard',await F.evaluate(()=>{__G.stage.map.rooms;const st=__G.stage;const f=[...st.pickups??[]].find(x=>x.kind==='shard');return f?[f.tag]:Object.keys(st).join()}));
+console.log('mobs',await F.evaluate(()=>{const g=__G;g.stage.teleport('atrium');for(let i=0;i<200;i++)g.step(1/60);return g.foes.map(f=>f.id+':'+Math.round(f.maxHp)+'/'+f.dmgMul).slice(0,4)}));
+await F.evaluate(()=>{const g=__G;for(const h of g.party.heroes)h.hp=1;for(let i=0;i<9;i++)g.party.applyHurt?.(999,{unavoidable:true});for(let i=0;i<120;i++)g.step(1/60)});await p.waitForTimeout(1500);await p.screenshot({path:O+`mz_${lang}_lose.png`});console.log((await F.evaluate(()=>document.querySelector('#overlay').innerText)).replace(/\n+/g,' / '));
+console.log('err',p.er.join('|'));await b.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,500));process.exit(1)})

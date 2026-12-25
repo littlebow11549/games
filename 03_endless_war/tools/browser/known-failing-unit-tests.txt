@@ -1,0 +1,23 @@
+?v= 只出現在 version.js，版本字串全專案唯一
+Confirmed hits burst individually. Misses, decoys, expired and duplicate taps give no impact
+Same board: first claimant breaks an orb; CPU never scores twice or takes a decoy
+effects run on confirmed pickup and confirmed blessing, not offer or duplicate
+js/ 底下不得再有中文字面字串
+normal play and preview both reserve the stained-glass seal for Moon and the healing storm for Fox
+t()：代入變數、缺 key 回傳 key、字典沒有空字串
+title uses independent sky and full-width AVIF plus WebP fallback
+一般圖片限 2 MiB，戰鬥專用的五張無損大招圖不得超過原交付大小
+六戰反攻種子約 30%，普通回合與連續贏家無關
+六關逐步加速，難度和突發搶珠縮短反應時間，跳過假珠
+單檔不超過 800 行
+巨靈反攻：預先擲骰，實際點擊紀錄不灌分，仍有下一輪正常對拼
+帝江真身首回合剛好三顆真寶珠即可按神焰爆發，反攻與普通場不補能量
+決戰保留鏡身兩句、逆神五組開場對話，戰況插話不吃掉下一輪
+玩家 50/75/85% 精準進級，80% 完美標籤，且不受反攻、紅玉、暴走影響
+神焰只在真身戰取得淨三分後取得先攻與三倍大招
+與 AR-048 需求單一致：每個 ID、LUFS、變體數都對得上
+過場一律使用已下載的 Suno 聲軌。結算音樂單獨播放，舊鼓聲不上線
+過場語音與震動對應現有台詞，五位同伴各有行動，雷鼓與失控不混用
+音效欄位齊全且數值合理
+音效：已交付者檔案存在、變體齊全、量測合格；其餘維持等待外部交付
+首屏只載入介面音效；戰鬥音效等 preloadStage；音樂不預載

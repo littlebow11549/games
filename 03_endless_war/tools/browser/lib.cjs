@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');
+exports.open=async(b,{w=390,h=844,lang='zh-Hant',q={},save,dpr=1}={})=>{const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:dpr,isMobile:w<800,hasTouch:w<800}),p=await c.newPage();p.er=[];p.on('pageerror',e=>p.er.push(e.message));p.on('response',r=>r.status()>=400&&p.er.push(r.status()+' '+r.url().slice(-60)));
+if(save)await c.addInitScript(s=>{if(!localStorage['endless_war.save.v1'])localStorage['endless_war.save.v1']=s},JSON.stringify(save));
+const u=new URL((process.env.EW||'http://127.0.0.1:8955/03_endless_war/')+'index.html');u.search=new URLSearchParams({lang,...(w<800?{handheld:'1'}:{}),...q});await p.goto(u.href,{waitUntil:'domcontentloaded'});const F=await (await p.waitForSelector('#ew-h5')).contentFrame();await F.waitForFunction(()=>document.documentElement.dataset.ready&&!document.querySelector('#boot'),null,{timeout:50000});p.F=F;return p};
+exports.launch=()=>chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+exports.SAVE=(n)=>({version:1,seen:{cutscenes:['opening-verse1']},cleared:['1-1','1-2','2-1','2-2','3-1','3-2','4-1'].slice(0,n),shards:[],summons:{unlocked:[],equipped:[]},bonds:{unlocked:['bond_weiyan_shenting']},settings:{difficulty:'normal',reduceMotion:false,muted:true,lang:'zh-Hant'}});

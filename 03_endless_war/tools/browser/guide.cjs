@@ -1,0 +1,5 @@
+const {L,open}=require('./g.cjs');const O=__dirname+'/../shots/';(async()=>{const b=await L.launch();for(const [w,h,lang] of [[360,640,'en'],[390,844,'ja'],[390,844,'zh-Hant']]){const p=await open(b,{lang,save:L.SAVE(4),w,h});const F=p.F;
+await F.evaluate(()=>document.querySelector('#title-start').click());await p.waitForTimeout(600);await F.evaluate(()=>document.querySelector('[data-zone="1"]').click());await p.waitForTimeout(500);await F.evaluate(()=>document.querySelector('#menu-gear').click());await p.waitForTimeout(400);
+await F.evaluate(()=>[...document.querySelectorAll('button')].filter(x=>x.offsetHeight&&/Controls|操作説明|操作說明/.test(x.textContent)).pop().click());await p.waitForTimeout(900);
+for(let i=0;i<4;i++){await p.screenshot({path:O+`g_${lang}_${i}.png`});const n=await F.evaluate(i=>{const t=[...document.querySelectorAll('[id^=guide-]')].filter(x=>x.tagName==='BUTTON');t[i+1]?.click();return t.map(x=>x.id).join()},i);if(!i)console.log(n);await p.waitForTimeout(600)}
+console.log('err',p.er.join('|'));await p.context().close()}await b.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,400));process.exit(1)})
