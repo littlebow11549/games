@@ -141,7 +141,7 @@
 | AR-085 | 幸運轉盤 | GUI 全局升級，3 頁 | **第1步其餘方向已認可，Fast 橘色 V3 已補正（CMS art/gui-2026）** | [需求單](gui-2026/AR-085_lucky-wheel.md) | `cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/` |
 | AR-086 | 生存轉盤 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-086_survival-spin.md) | `cms_system：event/20261111_survival_spin/assets/source/gui_v2/` |
 | AR-087 | 狗狗波特的驚喜 | GUI 全局升級，4 頁 | **第1步四頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-087_porters-surprise.md) | `cms_system：event/20261222_porters_surprise/assets/source/gui_v2/` |
-| AR-088 | 喵來神掌 | GUI 全局升級，5 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-088_meow-palm.md) | `cms_system：event/20261223_meow_palm/source/images/meow_palm_SRC_gui_v2/` |
+| AR-088 | 喵來神掌 | GUI 全局升級，5 頁 | **第1步五頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-088_meow-palm.md) | `cms_system：event/20261223_meow_palm/source/images/meow_palm_SRC069_gui_v2/` |
 | AR-089 | 沙漠寶箱 | GUI 全局升級，3 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-089_desert-genie.md) | `cms_system：event/20261118_blind_box/assets/source/gui_v2/` |
 | AR-090 | 甜點王國 | GUI 全局升級，3 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-090_sweet-kingdom.md) | `cms_system：event/20261202_sweet_kingdom/assets/source/gui_v2/` |
 | AR-075 | 勇氣超人 | 16 關場景貼圖增強與氛圍升級：32 張目標畫面、36 張氛圍素材，參考波特與喵來神掌 | **第一批已通過；2A三張魔王場地目標圖已交待認可，2B 18張氛圍素材待認可** | [需求單](2026-12-25_brave-guy-atmosphere.md) | `02_brave_guy/assets/source/pic/atmosphere/` |
