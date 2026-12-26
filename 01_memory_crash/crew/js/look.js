@@ -14,6 +14,7 @@ export function dress() {
   document.querySelector('#title').innerHTML = `<img src="${A('logo')}" alt="${t('title')} ${t('part')}">`;
   for (const n of ['start', 'clear', 'close', 'frenzy', 'right']) new Image().src = A('word_' + n);
   // ?pug=toon：卡通渲染預覽，認可後改成預設。
-  const toon = new URLSearchParams(location.search).get('pug') === 'toon';
+  const q = new URLSearchParams(location.search), toon = q.get('pug') === 'toon';
+  if (q.get('bg') === 'new') document.documentElement.dataset.bg = 'new'; // AR-080 V2 水晶星背景預覽
   import('./pug3d.js?v=s9').then(m => m.loadPug(toon)).then(usePug).catch(e => { console.warn('3D pug unavailable, using the still', e); useStill(); });
 }
