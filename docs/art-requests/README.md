@@ -139,7 +139,7 @@
 | AR-083 | 聖誕星願 | GUI 全局升級，3 頁 | **V1 已認可，48 張獨立元件已交待檢查（CMS 60958a5）** | [需求單](gui-2026/AR-083_christmas-star.md) | `cms_system：event/20261204_christmas_star/assets/source/gui_v2/` |
 | AR-084 | 魔幻卡包 | GUI 全局升級，3 頁 | **V1 已認可，48 張獨立元件已交待檢查（CMS 9483563）** | [需求單](gui-2026/AR-084_card-pack.md) | `cms_system：event/20261118_card_pack/assets/source/gui_v2/` |
 | AR-085 | 幸運轉盤 | GUI 全局升級，3 頁 | **25元件＋七圖示V5已交，公網預覽已驗待認可（CMS c0e23ee）** | [需求單](gui-2026/AR-085_lucky-wheel.md) | `cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/` |
-| AR-086 | 生存轉盤 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-086_survival-spin.md) | `cms_system：event/20261111_survival_spin/assets/source/gui_v2/` |
+| AR-086 | 生存轉盤 | GUI 全局升級，3 頁 | **V1 已認可，54 張獨立元件已交待檢查（CMS 74b9385）** | [需求單](gui-2026/AR-086_survival-spin.md) | `cms_system：event/20261111_survival_spin/assets/source/gui_v2/` |
 | AR-087 | 狗狗波特的驚喜 | GUI 全局升級，4 頁 | **第1步四頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-087_porters-surprise.md) | `cms_system：event/20261222_porters_surprise/assets/source/gui_v2/` |
 | AR-088 | 喵來神掌 | GUI 全局升級，5 頁 | **第1步五頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-088_meow-palm.md) | `cms_system：event/20261223_meow_palm/source/images/meow_palm_SRC069_gui_v2/` |
 | AR-089 | 沙漠寶箱 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-089_desert-genie.md) | `cms_system：event/20261118_blind_box/assets/source/gui_v2/` |

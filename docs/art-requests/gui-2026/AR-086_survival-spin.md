@@ -1,6 +1,6 @@
 # AR-086 生存轉盤：GUI 全局升級
 
-- 狀態：**第1步三頁總覽已交待認可**
+- 狀態：**V1 三頁已認可；54 張獨立 GUI 元件已交付待檢查**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`cms_system：event/20261111_survival_spin/assets/source/gui_v2/`
@@ -52,3 +52,7 @@
 ## 接入 QA 補充（2026-12-26）
 共用 `event/shared/strings.js`、`hub-prizes.js` 已涵蓋轉盤日語控制、結果與遊戲中心獎品/規則，並非缺少整套日語翻譯。待接入許可再先直接測兩款 `from=game-center` 的 ja 模式；若通過，再評估 Game Center `stage.js` 對這兩款的針對性 ja 路由，勿將所有外部活動一併更改。CMS 獎池與遊戲中心獎池／記錄不同，不可把總覽示意值帶入正式設定。
 本項僅補交接規格，未修改程式、未發布。
+## 2026-12-26｜獨立 GUI 元件 v1 交付
+- 熊隊長認可 V1 三頁；CMS art/gui-2026 提交 [74b9385](https://github.com/mootech-asia/cms_system/commit/74b93854462e0a498bc0ea89618759516a240d6a)，遠端 68 檔驗證通過。
+- 54 透明無文字 PNG：三款結果票根/共用、樓層/次數牌、主要/次要/Auto/Skip/Shop/Collect 三態，Fast 原 IMG037/038 九切衍生，規則/紀錄卡及控制圖示；5 原生母圖、總覽、320/390 控制比例、三款結果 QA、提示詞、尺寸九切、交接。邊距≥10px、三態 alpha 一樣。Fast 沿原認可兩圖，未重畫；Auto/Fast/Skip 三等寬，Shop 與整排同寬，高54 CSS px。靜態示意未實機。
+- 原稿在 event/20261111_survival_spin/assets/source/gui_v2/components/ar086-v1/。保留七扇區（360/7）、盤框/指針/中心、粉綠舞台、字標、原角色與原獎池。不改程式、不發布。守衛 3D 另按 AR-100 已交近遠與十段動作，最新 manifest 為準，禁止重生成/扣點。Claude 讀 [AR086_COMPONENTS_HANDOFF.md](https://github.com/mootech-asia/cms_system/blob/74b93854462e0a498bc0ea89618759516a240d6a/event/20261111_survival_spin/docs/AR086_COMPONENTS_HANDOFF.md) 接入預覽，以測試資料檢查，熊隊長認可後才正式更新。
