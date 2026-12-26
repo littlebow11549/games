@@ -1,0 +1,4585 @@
+{
+  "local": {
+    "url": "http://127.0.0.1:8173/02_brave_guy/",
+    "physicalDevice": false,
+    "engines": [
+      {
+        "engine": "webkit",
+        "stages": [
+          {
+            "stage": "1-1",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5294929458099734,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "1-1",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3303971005342043,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.4310107976811055,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3342837079001356,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050121,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "1-1",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.4418279967580132,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.43518771536329787,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.3743447779517797,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "1-2",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5746080133978247,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "1-2",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.2824625601444297,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.4310107976811055,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3363248561176101,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050121,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "1-2",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.4418279967580132,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.43518771536329787,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.3743447779517797,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "1-3",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5745691755582907,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "1-3",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.2824016927581632,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.4056927851292018,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3342837079001356,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050121,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "1-3",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.441616387438732,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.38801781819688286,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.3743447779517797,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "1-4",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5745963594991335,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "1-4",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.2821588848908392,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.4056927851292018,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3363248561176101,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050121,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "1-4",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.4418279967580132,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.38801781819688286,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.3743447779517797,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "2-1",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5745924669026203,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "2-1",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.28348665547843366,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.4056927851292018,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3342837079001356,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050121,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "2-1",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.4414751090736326,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.3781035067239074,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.36080467249201836,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "2-2",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.574561432707863,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "2-2",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.2860489735448256,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.4431118314462879,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3342837079001356,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050121,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "2-2",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.44189845229999697,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.4198382592298862,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.3743447779517797,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-0",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5745498182658257,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-0",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.282553984802616,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.4056927851292018,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3342837079001356,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050121,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-0",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.4420392452166803,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.38801781819688286,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.36080467249201836,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-1",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.574561432707863,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-1",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.28631519008996464,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.4056927851292018,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3342837079001356,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050121,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-1",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.442250121309268,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.38801781819688286,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.36080467249201836,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-2",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5745885732931745,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-2",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.282189177357249,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.4056927851292018,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3363248561176101,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050121,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-2",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.4421798749463193,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.38801781819688286,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.3743447779517797,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-3",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5746002291543424,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-3",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.2824625601444297,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.4056927851292018,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3342837079001356,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050121,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-3",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.44246063780145173,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.38801781819688286,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.3743447779517797,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-4",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5745885732931745,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-4",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.2867815915355979,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.39778951351068065,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3363248561176101,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050121,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-4",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.44140440449153684,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.38801781819688286,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.36080467249201836,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-6",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5745498182658257,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-6",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.28644838087095403,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.4056927851292018,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3342837079001356,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050121,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-6",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.4416869612523386,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.38801781819688286,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.36080467249201836,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-7",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5745924669026203,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-7",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.28671492344465693,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.4056927851292018,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3342837079001356,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050121,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-7",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.4417575018072274,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.38801781819688286,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.3743447779517797,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-5",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5745847031163495,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-5",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.28234089007936997,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.4056927851292018,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3342837079001356,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050121,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-5",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.44196886844801464,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.38801781819688286,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.3743447779517797,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          }
+        ],
+        "errors": [],
+        "entry": {
+          "url": "http://127.0.0.1:8173/02_brave_guy/play.html?v=20261226assist1",
+          "dev": false
+        },
+        "complete": true
+      },
+      {
+        "engine": "chromium",
+        "stages": [
+          {
+            "stage": "1-1",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.528713693095588,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "1-1",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.33024634841095707,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.4310107976811055,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3342837079001356,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050118,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "1-1",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.4419899859941975,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.4198382592298862,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.3743447779517797,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-1",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5743995534228183,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-1",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.28220284554967723,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.4056927851292018,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3363248561176101,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050118,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-1",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.4330114101892167,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.38801781819688286,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.36080467249201836,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-5",
+            "who": "brave",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill1|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5740391445757514,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill2|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.5589739009552829,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_skill3|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.41906212593931014,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "angel"
+                ],
+                "clips": [
+                  "angel_ult|companion|angel|motion-v2",
+                  "Angel_Idle|idle|angel|motion-v2"
+                ],
+                "delta": 0.4953448911852981,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-5",
+            "who": "angel",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill2|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.2819050858483135,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill3|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.4056927851292018,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "student_spirit"
+                ],
+                "clips": [
+                  "student_spirit_skill1|companion|student_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.3342837079001356,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "assistTransform",
+                "kinds": [
+                  "student_spirit",
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "student_spirit_assistTransform|companion|student_spirit|motion-v2",
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|student_spirit|motion-v2"
+                ],
+                "delta": 0.9994675832050118,
+                "finite": true,
+                "transform": true,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          },
+          {
+            "stage": "3-5",
+            "who": "nightmare",
+            "moves": [
+              {
+                "move": "skill1",
+                "expected": "skill2",
+                "first": "skill2",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.43939489997692016,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill2",
+                "expected": "skill3",
+                "first": "skill3",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.38801781819688286,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "skill3",
+                "expected": "skill1",
+                "first": "skill1",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.3743447779517797,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "idle",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              },
+              {
+                "move": "ult",
+                "expected": "ult",
+                "first": "ult",
+                "kinds": [
+                  "brave_spirit"
+                ],
+                "clips": [
+                  "brave_spirit_ult|companion|brave_spirit|motion-v2",
+                  "Spirit_Hover|idle|brave_spirit|motion-v2"
+                ],
+                "delta": 0.5389286400225892,
+                "finite": true,
+                "transform": false,
+                "holdAt1_5": "ult",
+                "end": "idle",
+                "busy": false,
+                "mixer": true,
+                "transition": true
+              }
+            ]
+          }
+        ],
+        "errors": [],
+        "entry": {
+          "url": "http://127.0.0.1:8173/02_brave_guy/play.html?v=20261226assist1",
+          "dev": false
+        },
+        "complete": true
+      }
+    ],
+    "setup": "No candidate URL; hidden roster unlock, target enemy health/positions, bond meter and direct stage selection injected in isolated test memory. Fixed-step integration checks, not natural full playthrough."
+  },
+  "visualAndCancel": [
+    {
+      "who": "brave",
+      "move": "skill1",
+      "kind": "angel",
+      "state": "skill1",
+      "clip": "angel_skill1|companion|angel|motion-v2",
+      "transition": true,
+      "beam": false
+    },
+    {
+      "who": "brave",
+      "move": "skill2",
+      "kind": "angel",
+      "state": "skill2",
+      "clip": "angel_skill2|companion|angel|motion-v2",
+      "transition": true,
+      "beam": false
+    },
+    {
+      "who": "brave",
+      "move": "skill3",
+      "kind": "angel",
+      "state": "skill3",
+      "clip": "angel_skill3|companion|angel|motion-v2",
+      "transition": true,
+      "beam": false
+    },
+    {
+      "who": "brave",
+      "move": "ult",
+      "kind": "angel",
+      "state": "ult",
+      "clip": "angel_ult|companion|angel|motion-v2",
+      "transition": true,
+      "beam": false
+    },
+    {
+      "who": "brave",
+      "stageChange": {
+        "cancelled": true,
+        "state": "idle"
+      }
+    },
+    {
+      "who": "angel",
+      "move": "skill1",
+      "kind": "student_spirit",
+      "state": "skill2",
+      "clip": "student_spirit_skill2|companion|student_spirit|motion-v2",
+      "transition": true,
+      "beam": false
+    },
+    {
+      "who": "angel",
+      "move": "skill2",
+      "kind": "student_spirit",
+      "state": "skill3",
+      "clip": "student_spirit_skill3|companion|student_spirit|motion-v2",
+      "transition": true,
+      "beam": false
+    },
+    {
+      "who": "angel",
+      "move": "skill3",
+      "kind": "student_spirit",
+      "state": "skill1",
+      "clip": "student_spirit_skill1|companion|student_spirit|motion-v2",
+      "transition": true,
+      "beam": false
+    },
+    {
+      "who": "angel",
+      "move": "ult",
+      "kind": "brave_spirit",
+      "state": "ult",
+      "clip": "brave_spirit_ult|companion|brave_spirit|motion-v2",
+      "transition": true,
+      "beam": true
+    },
+    {
+      "who": "angel",
+      "stageChange": {
+        "cancelled": true,
+        "state": "idle"
+      }
+    },
+    {
+      "who": "nightmare",
+      "move": "skill1",
+      "kind": "brave_spirit",
+      "state": "skill2",
+      "clip": "brave_spirit_skill2|companion|brave_spirit|motion-v2",
+      "transition": true,
+      "beam": false
+    },
+    {
+      "who": "nightmare",
+      "move": "skill2",
+      "kind": "brave_spirit",
+      "state": "skill3",
+      "clip": "brave_spirit_skill3|companion|brave_spirit|motion-v2",
+      "transition": true,
+      "beam": false
+    },
+    {
+      "who": "nightmare",
+      "move": "skill3",
+      "kind": "brave_spirit",
+      "state": "skill1",
+      "clip": "brave_spirit_skill1|companion|brave_spirit|motion-v2",
+      "transition": true,
+      "beam": false
+    },
+    {
+      "who": "nightmare",
+      "move": "ult",
+      "kind": "brave_spirit",
+      "state": "ult",
+      "clip": "brave_spirit_ult|companion|brave_spirit|motion-v2",
+      "transition": true,
+      "beam": true
+    },
+    {
+      "who": "nightmare",
+      "stageChange": {
+        "cancelled": true,
+        "state": "idle"
+      }
+    }
+  ],
+  "unitTests": 49,
+  "gate": "06角色與動作12/12; manual phone proof remains open",
+  "physicalPhone": false
+}

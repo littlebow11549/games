@@ -1,3 +1,4 @@
+import {companionClip} from './companion-motion.js?v=20261226assist1';
 import {PoseTransition,useNewMotion} from './motion-transition.js?v=20261226motion2';
 import {polishActorClip,motionTransitionSeconds} from './motion-polish.js?v=20261226motion2';
 const MOTION_V2=typeof location!=='undefined'&&useNewMotion(location.search);
@@ -18,7 +19,7 @@ import * as THREE from '../vendor/three/three.module.min.js';
 // GLB 載入器約 150KB，只有 manifest 真的指定了模型才動態載入，沒模型時不拖慢開場
 let SkeletonUtils = null;
 
-const ONE_SHOT = new Set(['rescue', 'attack', 'attack1', 'attack2', 'attack3', 'skill1', 'skill2', 'skill3', 'ult', 'dodge', 'hit', 'die', 'transformArrival', 'burst', 'spawn', 'talk', 'attackWindup', 'wave', 'finalDash', 'finalQuake', 'copyCast', 'chargeRush', 'gossipCast', 'spreadCast', 'officeFan', 'officeSummon', 'officeWhistle', 'officeHeal', 'officeMeeting', 'hellRush', 'hellQuake', 'hellFire', 'hellTaunt', 'hellKi', 'guanDive', 'guanPies', 'kabanSlam', 'kabanSummon']);
+const ONE_SHOT = new Set(['assistTransform','rescue', 'attack', 'attack1', 'attack2', 'attack3', 'skill1', 'skill2', 'skill3', 'ult', 'dodge', 'hit', 'die', 'transformArrival', 'burst', 'spawn', 'talk', 'attackWindup', 'wave', 'finalDash', 'finalQuake', 'copyCast', 'chargeRush', 'gossipCast', 'spreadCast', 'officeFan', 'officeSummon', 'officeWhistle', 'officeHeal', 'officeMeeting', 'hellRush', 'hellQuake', 'hellFire', 'hellTaunt', 'hellKi', 'guanDive', 'guanPies', 'kabanSlam', 'kabanSummon']);
 
 const toon = (color, extra = {}) => new THREE.MeshToonMaterial({ color, ...extra });
 const mesh = (geo, material, x = 0, y = 0, z = 0) => {
@@ -733,12 +734,14 @@ export class GltfVisual extends ImpactVisual {
     if(profile?.beats.rescue)states.rescue=states.idle;
     if (states.run && !states.stun) states.stun=states.idle;
     if (kind==='nightmare') states.talk=states.idle;
+    if(['student_spirit','brave_spirit','angel'].includes(kind))for(const state of ['skill1','skill2','skill3','ult',...(kind==='student_spirit'?['assistTransform']:[])])states[state]=cfg.clips.idle;
     for (const [state, clipName] of Object.entries(states)) {
       const clip = THREE.AnimationClip.findByName(clips, appearance?.kingWake&&state==='spawn'?'KingWake':clipName);
       if (!clip) continue;
       const key = role + '/' + state + '/' + clip.name+(MOTION_V2?'/motion-v2':'');
       if (!motion.has(key)) {
-        const punch = polishPunchClip(THREE, scene, clip, kind, state);
+        const companion = companionClip(THREE,scene,clip,kind,state);
+        const punch = companion || polishPunchClip(THREE, scene, clip, kind, state);
         const base=punch !== clip ? punch : combatClip(THREE,scene,clip,kind,state,false,cfg.rotationY);
         const performed=performanceClip(THREE,scene,base,role,state);
         motion.set(key,MOTION_V2?polishActorClip(THREE,scene,performed,role,state):performed);
