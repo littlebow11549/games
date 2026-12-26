@@ -1,6 +1,6 @@
 // 五章、每章十二關，三種玩法輪流。每章多一種花樣：炸彈、冰封、上鎖的寶物、盤面旋轉、全部混合。
 // 步數與星等分數由 tests/tune.mjs 依模擬結果寫進 tuning.js。
-import { TUNING } from './tuning.js';
+import { TUNING } from './tuning.js?v=s22';
 export const CHAPTER = 12;
 const F = [
   [{}, { bomb: 1 }, { bomb: 1 }, { bomb: 2 }],
