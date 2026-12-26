@@ -1,5 +1,8 @@
 # 《無盡之戰》階段性規劃（PLAN.md）
 
+### EW-FOUR　四獸 3D 評測
+中央總監 release/ew-four → game-character 的 four-kui、four-paoxiao、four-dijiang 各由同名代理承辦，中央負責 four-mini，game-scene 由中央整合，game-qa 獨立複核。採 E14 原稿及多角度比例、E42 法線、E46 同鏡動作及 S05，逐招測出擊、回穩及減少動態。保留原版，不變更關卡玩法或以平面原畫替代建模。
+
 ### 2026-12-26　EW-MASTER-R2　全關場景、盤身與髮絲
 - 中央 release/ew-terrain，場景總監 terrain_director 帶 game-scene 分支 ew-district 負責第 1、2、6 區，storm 分支負責第 3、4 區，中央修崑崙。game-character 分支 ew-dragon 由 dragon_check 負責同骨架雕塑與髮束。game-qa 交 terrain_qa 獨立檢視。S05、E45、E46、E42 與 scene-review，依上次玩家鏡位逐一對照，保持判定、尺寸與介面不變。採用手工三維搭配原有素材，避免以平面圖遮蔽戰場。僅 terrain=atelier 評測。
 

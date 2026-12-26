@@ -1,0 +1,112 @@
+EW-FOUR.5 | Independent Node QA | 2026-12-26T05:27:37.139Z
+10194 sampled poses, actual THREE mesh vertices. Camera aspect 1.29, canvas 720 x 558.
+Source checks PASS: KO notified before wait(800), Dijiang clock/nova do not unwind, duel half=.57.
+mini PASS | 376 poses | ground -0.000000 | maze only
+kui PASS | 3116 poses | ground 0.000000 | arena 0.561035 / .57 (min 4px mesh margin)
+paoxiao PASS | 3586 poses | ground 0.001716 | arena 0.552505 / .57 (min 8px mesh margin)
+dijiang PASS | 3116 poses | ground 0.213521 | arena 0.552186 / .57 (min 8px mesh margin)
+
+Source SHA-256
+aa744919785e17140d4f1f661f0e9ea754c9eec5285a1d27af29f1fc45f03fc1 kaiju/stage.js
+56800a9e1c61f0027361b5d9b8c8ff55e695a4a317581ae796e97f220906c915 world/four.js
+009a3f15d38a501f522e0ee29172235e5617a327b3491833d5c37a760e6b19cf world/four-kui.js
+6a12acd7e21cbc628430df74fa0f5a0094fa9968a2391eb496ba3f72a696629c world/four-dijiang.js
+76062576b57207f1a1beb838dc9db4b443de879810f16f9f5a0616cf515039aa world/four-mini.js
+f82a096738486e92967d73e87402ff333d78e3f149badff8bd11c4066c641e4e world/four-paoxiao.js
+
+Regular poses | node qa-four.mjs
+EW-FOUR QA; local y=0, tolerance .001; arena visible mesh vertices; excludes Sprite glow, non-mesh VFX, CSS / scene clipping. Maze has no orthographic crop constraint.
+kui { ms: 1052, draws: 32, faces: 56186, verts: 35318, samples: 524 }
+duel idle ground 0.0000 0 KuiLeg_Silver big half 0.5073 big Y:KuiMane_Fleece
+duel wind ground 0.0000 0 KuiLeg_Silver big half 0.5202 small Y:KuiMane_Amethyst
+duel hit ground 0.0000 0 KuiLeg_Silver big half 0.5229 small Y:KuiMane_Amethyst
+duel hurt ground 0.0000 0 KuiLeg_Silver big half 0.5000 big Y:KuiLeg_Silver
+duel down ground 0.0000 0 KuiLeg_Silver big half 0.5379 big Y:KuiMane_Amethyst
+duel long wind ground 0.0000 0 KuiLeg_Silver big half 0.5359 small Y:KuiMane_Amethyst
+duel reflect ground 0.0000 0 KuiLeg_Silver big half 0.5000 big Y:KuiLeg_Silver
+duel long down ground 0.0000 0 KuiLeg_Silver big half 0.5562 big Y:KuiMane_Amethyst
+kui PASS {
+  worstY: 0,
+  worstFrame: 0.5562319949822769,
+  limit: 0.57,
+  marginPixels: 6
+}
+dijiang { ms: 374, draws: 40, faces: 58186, verts: 43824, samples: 524 }
+duel idle ground 0.3862 0 Claws / Engraved brass big half 0.5288 big Y:Broken zodiac / Cut sapphire
+duel wind ground 0.7515 0 Claws / Engraved brass big half 0.5430 big Y:Broken zodiac / Cut sapphire
+duel hit ground 0.4002 0 Claws / Engraved brass big half 0.5346 big Y:Broken zodiac / Cut sapphire
+duel hurt ground 0.3495 0 Claws / Engraved brass big half 0.5203 big Y:Claws / Engraved brass
+duel down ground 0.6971 0 Claws / Engraved brass big half 0.5144 big Y:Broken zodiac / Cut sapphire
+duel long wind ground 1.3957 0 Claws / Engraved brass big half 0.5522 big Y:Broken zodiac / Cut sapphire
+duel reflect ground 0.2135 0 Claws / Engraved brass big half 0.5515 big Y:Broken zodiac / Cut sapphire
+duel long down ground 1.7382 0 Claws / Engraved brass big half 0.4103 big Y:Broken zodiac / Cut sapphire
+dijiang PASS {
+  worstY: 0.2135208981030744,
+  worstFrame: 0.5521861221771521,
+  limit: 0.57,
+  marginPixels: 8
+}
+mini { ms: 147, draws: 21, faces: 14018, verts: 41140, samples: 376 }
+maze idle ground -0.0000 0 Digits mini_slam
+maze run ground -0.0000 0 Digits mini_slam
+maze wind ground -0.0000 0 Digits mini_charge
+maze hit ground -0.0000 0 Digits mini_slam
+maze hurt ground -0.0000 0 Digits mini_slam
+maze down ground -0.0000 0 Digits mini_slam
+mini PASS {
+  worstY: -1.45912179005947e-8,
+  worstFrame: 0,
+  limit: 0.57,
+  marginPixels: null
+}
+paoxiao { ms: 352, draws: 24, faces: 35749, verts: 26155, samples: 994 }
+duel idle ground 0.0017 0 ForeRHoofSurface big half 0.5093 big X:PlumeSurface
+duel wind ground 0.0017 0 HindRHoofSurface big half 0.5216 big X:PlumeSurface
+duel hit ground 0.0017 0 ForeRHoofSurface big half 0.5274 small X:PlumeSurface
+duel hurt ground 0.0017 0 ForeRHoofSurface big half 0.5263 big X:PlumeSurface
+duel down ground 0.0017 0 ForeRHoofSurface big half 0.5521 big X:PalmRSurface
+duel long wind ground 0.0017 0 HindRHoofSurface big half 0.5282 big X:PlumeSurface
+duel reflect ground 0.0017 0 ForeRHoofSurface big half 0.5463 small X:PlumeSurface
+duel long down ground 0.0017 0 ForeRHoofSurface big half 0.4981 big X:PalmRSurface
+maze idle ground 0.0017 0 ForeRHoofSurface paoxiao_cannon
+maze run ground 0.0017 0 ForeRHoofSurface paoxiao_cannon
+maze wind ground 0.0017 0 ForeRHoofSurface paoxiao_cannon
+maze hit ground 0.0017 0 ForeRHoofSurface paoxiao_cannon
+maze hurt ground 0.0017 0 ForeRHoofSurface paoxiao_cannon
+maze down ground 0.0017 0 ForeRHoofSurface paoxiao_cannon
+paoxiao PASS {
+  worstY: 0.0017161498069763192,
+  worstFrame: 0.5521446778573945,
+  limit: 0.57,
+  marginPixels: 8
+}
+
+KO and reflected KO (36 times, 18 frames, 2 attack IDs) | node qa-ko.mjs kui dijiang paoxiao
+EW-FOUR QA; local y=0, tolerance .001; arena visible mesh vertices; excludes Sprite glow, non-mesh VFX, CSS / scene clipping. Maze has no orthographic crop constraint.
+kui { ms: 915, draws: 32, faces: 56186, verts: 35318, samples: 2592 }
+duel down ground 0.0000 0 KuiLeg_Silver small half 0.5610 small Y:KuiMane_Amethyst
+duel reflect ground 0.0000 0 KuiLeg_Silver small half 0.5610 small Y:KuiMane_Amethyst
+kui PASS {
+  worstY: 0,
+  worstFrame: 0.5610346421969243,
+  limit: 0.57,
+  marginPixels: 4
+}
+dijiang { ms: 424, draws: 40, faces: 58186, verts: 43824, samples: 2592 }
+duel down ground 0.4869 0 Claws / Engraved brass small half 0.5236 small Y:Broken zodiac / Cut sapphire
+duel reflect ground 0.4120 0 Claws / Engraved brass big half 0.5454 big Y:Broken zodiac / Cut sapphire
+dijiang PASS {
+  worstY: 0.41203431589798634,
+  worstFrame: 0.5454329746800234,
+  limit: 0.57,
+  marginPixels: 12
+}
+paoxiao { ms: 903, draws: 24, faces: 35749, verts: 26155, samples: 2592 }
+duel down ground 0.0017 0 ForeRHoofSurface small half 0.5525 small X:PalmRSurface
+duel reflect ground 0.0017 0 ForeRHoofSurface small half 0.5459 small X:PlumeSurface
+paoxiao PASS {
+  worstY: 0.0017161498069763192,
+  worstFrame: 0.5525054097642834,
+  limit: 0.57,
+  marginPixels: 8
+}

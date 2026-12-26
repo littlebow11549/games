@@ -279,7 +279,7 @@ export function installForgeArt(sys) {
   const suction = instances(box, glow(0xff9a2e, .75), 36, 'DevourFlow');
   const drawBoss = time => {
     const b = stage.boss, live = maw && b && !b.dead;
-    if (maw) {
+    if (maw && maw.head) {
       maw.head.rotation.x = b?.state === 'windup' ? -.22 + Math.sin(time * 14) * .03 : b?.down ? .7 : Math.sin(time * 1.6) * .05;
       maw.tail.rotation.y = Math.sin(time * 1.8) * .18;
       maw.root.rotation.x = b?.down ? .2 : 0;
@@ -330,7 +330,8 @@ export function installForgeArt(sys) {
   return {
     actor(f) {
       if (f.id === 'enemy08') f.mesh.add(mech());
-      if (f.id === 'beast04') { maw = paoxiao(keep, creature); f.mesh.add(maw.root); }
+      if (f.id === 'beast04' && f.sculpt) maw = f.sculpt;
+      else if (f.id === 'beast04') { maw = paoxiao(keep, creature); f.mesh.add(maw.root); }
       if (f.id === 'prop_beastcore') {
         const orb = new THREE.Mesh(orbGeo, orbMat); orb.position.y = .85;
         for (const rx of [0, Math.PI / 2]) { const ringMesh = new THREE.Mesh(cageGeo, cageMat); ringMesh.rotation.x = rx; orb.add(ringMesh); }

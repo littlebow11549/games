@@ -1186,6 +1186,20 @@
       "sha256": "d451d5a182734b41aa914ee75026df1ee45d1316fef677a5052ae4914832ffca"
     },
     {
+      "path": "game-library/records/scene-motion-four/record.json",
+      "git": "0c197802cdfcaad3a744f6fc7098b7de350db2b6",
+      "asset": "game-library/records/scene-motion-four/asset.mp4",
+      "id": "scene-motion-four",
+      "date": "2026-12-26",
+      "title": "E46 四獸對照與雙模式戰鬥動作",
+      "source": "《無盡之戰》自製四隻首領模型，EW-FOUR u9",
+      "use": "遊戲模型同時展示兩種出招。另以迷宮腕甲接地、決戰長時間倒地及視口測試驗證。",
+      "tags": "無盡之戰 夔 狍鴞 帝江 小型巨獸 建模 動作 接地",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "7690b967f405dd45dd01eb3f5491bb6b3ca029239b08e5f6c61e6cfcf800ecb8"
+    },
+    {
       "path": "game-library/records/scene-motion-master/record.json",
       "git": "061227de4d52af8ee8adce9498e8ef550e5744c2",
       "asset": "game-library/records/scene-motion-master/asset.mp4",
