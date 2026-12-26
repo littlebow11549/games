@@ -11,6 +11,10 @@ import { install, num } from './board-art.js?v=s22';
 const $ = s => document.querySelector(s), app = $('#app'), card = $('#card'), canvas = $('#board');
 const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const q = new URLSearchParams(location.search);
+// 獨立 GUI 元件預覽：?ui=new 才載入，正式預設不變
+if (q.get('ui') === 'new') await new Promise(ok => { const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'css/ui.css?v=ui4', onload: ok, onerror: ok }); document.documentElement.dataset.ui = 'new'; document.head.append(l);
+  // 先載好會臨時換上的狀態圖，免得第一次按下時按鈕閃一下
+  for (const n of ['button_primary_pressed', 'button_primary_disabled', 'button_secondary_pressed', 'goal_done', 'goal_low', 'board_frame_frenzy', 'combo_fill_frenzy', 'station_ring_pressed', 'toggle_on', 'toggle_off', ...['close', 'settings', 'pause', 'previous', 'next'].map(i => `icon_${i}_pressed`)]) new Image().src = `../assets/runtime/pic/pug-captain/ui/${n}.webp`; });
 const KEY = 'pug_crew_sample_v1';
 const save = Object.assign({ stars: {}, best: {}, sound: true, music: true, vibrate: true, flash: true }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* 私密模式照玩，只是不留紀錄 */ } };
@@ -83,7 +87,7 @@ function hud(up) {
 }
 function comboBar() {
   const c = G.combo, hot = c.frenzy > 0; app.classList.toggle('frenzy', hot); view.frenzy = hot;
-  $('#combo i').style.transform = `scaleX(${hot ? c.frenzy / Combo.FRENZY : c.n / Combo.FULL})`; $('#combo span').innerHTML = hot ? `${t('frenzy')} ${num('×2')}` : c.n ? `${t('combo')} ${num(`${c.n}/${Combo.FULL}`)}` : t('combo');
+  { const p = hot ? c.frenzy / Combo.FRENZY : c.n / Combo.FULL, bar = $('#combo i').style; bar.transform = `scaleX(${p})`; bar.setProperty('--p', p); } $('#combo span').innerHTML = hot ? `${t('frenzy')} ${num('×2')}` : c.n ? `${t('combo')} ${num(`${c.n}/${Combo.FULL}`)}` : t('combo');
   $('#combo').style.visibility = G.L.mode === 'recall' ? 'hidden' : '';
 }
 async function start(id) {
