@@ -1,0 +1,169 @@
+{
+  "source_file": "EW_TRIPO4_Shard_H35_4K.glb",
+  "source_sha256": "325a33bf9ea19f697fc6e7273ea07601ce2fc7a4fa9f660230fe50594df06bd0",
+  "source_bytes": 186857980,
+  "source_unchanged": true,
+  "source_complete": true,
+  "gltf_version": 2,
+  "original_scene_bounds": {
+    "min": [
+      -0.1861836165189743,
+      -0.06286165863275528,
+      0.0
+    ],
+    "max": [
+      0.1861836165189743,
+      0.06286165863275528,
+      1.0
+    ],
+    "size": [
+      0.3723672330379486,
+      0.12572331726551056,
+      1.0
+    ]
+  },
+  "model_objects": 1,
+  "triangle_count": 4996986,
+  "vertex_count": 2528697,
+  "meshes": [
+    {
+      "object": "tripo_node_f581fd43-4a58-4f3b-8c63-cac15444f232",
+      "vertices": 2528697,
+      "faces": 4996986,
+      "triangles": 4996986,
+      "uv_layers": 1,
+      "materials": [
+        "tripo_material_f581fd43-4a58-4f3b-8c63-cac15444f232"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "tripo_material_f581fd43-4a58-4f3b-8c63-cac15444f232",
+      "images": [
+        "EW_TRIPO4_Shard_H35_4K_basecolor.jpg",
+        "EW_TRIPO4_Shard_H35_4K_rm.jpg",
+        "EW_TRIPO4_Shard_H35_4K_normal.png"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "name": "EW_TRIPO4_Shard_H35_4K_basecolor.jpg",
+      "width": 4096,
+      "height": 4096,
+      "channels": 4,
+      "source": "FILE",
+      "packed": true,
+      "colorspace": "sRGB"
+    },
+    {
+      "name": "EW_TRIPO4_Shard_H35_4K_normal.png",
+      "width": 4096,
+      "height": 4096,
+      "channels": 4,
+      "source": "FILE",
+      "packed": true,
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "EW_TRIPO4_Shard_H35_4K_rm.jpg",
+      "width": 4096,
+      "height": 4096,
+      "channels": 4,
+      "source": "FILE",
+      "packed": true,
+      "colorspace": "Non-Color"
+    }
+  ],
+  "gltf_embedded_images": [
+    {
+      "name": "EW_TRIPO4_Shard_H35_4K_basecolor.jpg",
+      "mimeType": "image/jpeg",
+      "embedded": true
+    },
+    {
+      "name": "EW_TRIPO4_Shard_H35_4K_rm.jpg",
+      "mimeType": "image/jpeg",
+      "embedded": true
+    },
+    {
+      "name": "EW_TRIPO4_Shard_H35_4K_normal.png",
+      "mimeType": "image/png",
+      "embedded": true
+    }
+  ],
+  "original_skins": 0,
+  "original_animations": 0,
+  "render_mode": "all",
+  "orientation_assumption": "-Y",
+  "orientation_visual_check_required": true,
+  "render_glb_is_original": true,
+  "downsampled_geometry": false,
+  "camera_type": "ORTHO",
+  "ortho_scale": 1.1711610555648804,
+  "render_size": 640,
+  "samples": 32,
+  "turntable_size": 384,
+  "turntable_samples": 16,
+  "turntable_frames": 48,
+  "turntable_fps": 12,
+  "rendered_angles": [
+    0.0,
+    7.5,
+    15.0,
+    22.5,
+    30.0,
+    37.5,
+    45.0,
+    52.5,
+    60.0,
+    67.5,
+    75.0,
+    82.5,
+    90.0,
+    97.5,
+    105.0,
+    112.5,
+    120.0,
+    127.5,
+    135.0,
+    142.5,
+    150.0,
+    157.5,
+    165.0,
+    172.5,
+    180.0,
+    187.5,
+    195.0,
+    202.5,
+    210.0,
+    217.5,
+    225.0,
+    232.5,
+    240.0,
+    247.5,
+    255.0,
+    262.5,
+    270.0,
+    277.5,
+    285.0,
+    292.5,
+    300.0,
+    307.5,
+    315.0,
+    322.5,
+    330.0,
+    337.5,
+    345.0,
+    352.5
+  ],
+  "rendered_ortho_files": [
+    "01-front.png",
+    "02-facing-left.png",
+    "03-back.png",
+    "04-facing-right.png",
+    "05-top.png"
+  ],
+  "rendered_frame_count": 48
+}

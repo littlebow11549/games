@@ -1,0 +1,88 @@
+{
+  "asset": "Dijiang bell belt",
+  "original": "EW_TRIPO4_Bells_H35_4K.glb",
+  "bytes": 190591652,
+  "sha256": "4cacd57e9db5cac6f6788df5875f72f7c6c543443a79f6ae2749af9d6acf833f",
+  "job": "https://studio.tripo3d.ai/zh/workspace/generate/6670b9e1-708e-4aac-b278-895276afaa8e",
+  "credits": 70,
+  "settings": "H3.5 Ultra 4K PBR De-light private multi-view",
+  "originalSource": "4c48ead82534551a71c106be5cfa7e489bd1815a props/04-bells",
+  "triangles": 4927930,
+  "vertices": 2515424,
+  "skins": 0,
+  "animations": 0,
+  "parts": [
+    {
+      "sha256": "67af2c6ba3427550914a6290b497e11e384e39fbb682985c8c5b48ec2940bcd1",
+      "bytes": 50331648,
+      "file": "EW_TRIPO4_Bells_H35_4K.glb.part001"
+    },
+    {
+      "sha256": "577be7e935b81e58d1efbd5410a63531293205fdf6bc0dc4ad29e29461a6876a",
+      "bytes": 50331648,
+      "file": "EW_TRIPO4_Bells_H35_4K.glb.part002"
+    },
+    {
+      "sha256": "ababf6aaee92bdd3b80e83cdceb69a9b62e077f7a60b43b08823e9a0d80ea8ae",
+      "bytes": 50331648,
+      "file": "EW_TRIPO4_Bells_H35_4K.glb.part003"
+    },
+    {
+      "sha256": "c44dce3c3b3ad4d9ed6cde3b45c6a75e7fae5d5d29fe66d442afa0321522c789",
+      "bytes": 39596708,
+      "file": "EW_TRIPO4_Bells_H35_4K.glb.part004"
+    }
+  ],
+  "textures": [
+    {
+      "mime": "image/jpeg",
+      "sha256": "0ed5fbf8960fb737f83d41a7273984ffedf3f16bae2f00bcf87320c2362a55dc",
+      "bytes": 2993377,
+      "file": "textures/embedded_texture_1.jpg"
+    },
+    {
+      "mime": "image/jpeg",
+      "sha256": "7c11943e4158e2f937f6fd209a8adaca6bf95f110a3320b5badbdb9c465b93dd",
+      "bytes": 2234894,
+      "file": "textures/embedded_texture_2.jpg"
+    },
+    {
+      "mime": "image/png",
+      "sha256": "03f217d32d74b8c8b5bcfcfc3e0809aca878b7bb291a057771361aebe4482c48",
+      "bytes": 15547349,
+      "file": "textures/embedded_texture_3.png"
+    }
+  ],
+  "textureReferences": [
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 1,
+      "sampler": 1
+    },
+    {
+      "source": 2,
+      "sampler": 2
+    }
+  ],
+  "materialReferences": [
+    {
+      "name": "tripo_material_48beab7b-b6aa-4d47-aaf1-89bbdb327df1",
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 1
+        }
+      },
+      "normalTexture": {
+        "index": 2
+      }
+    }
+  ],
+  "reassembly": "Concatenate parts in numeric order without alteration (or use sole GLB as-is); sha256 must match original.",
+  "status": "Raw high-poly, pending user shape review; no rig or runtime."
+}

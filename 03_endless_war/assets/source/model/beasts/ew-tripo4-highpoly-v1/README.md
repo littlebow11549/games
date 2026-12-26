@@ -20,3 +20,6 @@
 | 破碎時輪 | https://studio.tripo3d.ai/zh/workspace/generate/6d8e3b76-1059-4bc6-a6ca-c4f37fc313f3 | 70 |
 | 六鈴腰帶 | https://studio.tripo3d.ai/zh/workspace/generate/6670b9e1-708e-4aac-b278-895276afaa8e | 70 |
 | 浮晶 | https://studio.tripo3d.ai/zh/workspace/generate/5fed0a17-a4e1-4c0a-9d2d-3630e3a32011 | 70 |
+
+## 全部高模原件與 QA 歸檔完成
+10組原始模型分卷、獨立4K貼圖、逐組manifest與review/五視圖、原稿比對和360度轉台全部交付。完整形體缺口、GLB實測幾何及下一階段交接請讀 [REVIEW_HANDOFF.md](REVIEW_HANDOFF.md)。等待熊隊長核准造型，未減面、骨架、動作或正式接入；已扣700點整，未額外扣點。
