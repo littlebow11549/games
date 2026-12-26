@@ -1,6 +1,6 @@
 // 過關率模擬（report.mjs 看結果、tune.mjs 訂步數）：careful 記得住全部地雷與寶物；casual 記得一半，其餘亂選。
 import { Board, Combo, clearScore, stars, POWER, TAP_CHAIN_LIMIT } from '../js/rules.js';
-export function play(L, seed, memory, { tapCascade = false } = {}) {
+export function play(L, seed, memory, { tapCascade = true } = {}) {
   const b = new Board({ ...L, seed }); b.hide('mine', L.mine); b.hide('treasure', L.treasure); b.lock(L.locked || 0); b.freeze(L.ice || 0);
   let know = b.under.map(u => u && b.rand() < memory ? u : null), combo = new Combo();
   let hearts = 3, moves = L.moves, score = 0, got = 0, def = 0, turn = 0, frenzies = 0;

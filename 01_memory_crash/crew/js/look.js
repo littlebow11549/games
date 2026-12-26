@@ -1,5 +1,5 @@
 // 正式造型（2026-12-26 使用者核准）：新 Logo、藝術字、太空艙介面、3D 小巴。只換外觀，不碰規則、分數與存檔。
-import { usePug, useStill } from './pug.js?v=s20';
+import { usePug, useStill } from './pug.js?v=s21';
 import { t, lang } from './i18n.js';
 const A = n => `../assets/runtime/pic/branding/pug-captain/pug_captain_${n}_${lang}.webp`;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -17,5 +17,5 @@ export function word(n, alt, ms = 1000) {
 export function dress() {
   document.querySelector('#title').innerHTML = `<img src="${A('logo')}" alt="${t('title')} ${t('part')}">`;
   for (const n of ['start', 'clear', 'close', 'frenzy', 'right']) new Image().src = A('word_' + n);
-  import('./pug3d.js?v=s20').then(m => m.loadPug()).then(usePug).catch(e => { console.warn('3D pug unavailable, using the still', e); useStill(); });
+  import('./pug3d.js?v=s21').then(m => m.loadPug()).then(usePug).catch(e => { console.warn('3D pug unavailable, using the still', e); useStill(); });
 }

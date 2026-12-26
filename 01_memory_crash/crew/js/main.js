@@ -3,15 +3,15 @@ import { LEVELS, CHALLENGES, CHAPTER, endlessRound } from './levels.js';
 import { View } from './view.js';
 import { GlowView } from './glow-view.js';
 import { sfx, music, configure, unlock, hush } from './audio.js';
-import { pug } from './pug.js?v=s20';
-import * as look from './look.js?v=s20';
+import { pug } from './pug.js?v=s21';
+import * as look from './look.js?v=s21';
 import { t, lang } from './i18n.js?v=tapchain1';
-import { install, num } from './board-art.js?v=s20';
+import { install, num } from './board-art.js?v=s21';
 
 const $ = s => document.querySelector(s), app = $('#app'), card = $('#card'), canvas = $('#board');
 const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const q = new URLSearchParams(location.search), tapChainPreview = q.get('tapchain') === 'new';
-const KEY = tapChainPreview ? 'pug_crew_tapchain_preview_v1' : 'pug_crew_sample_v1';
+const q = new URLSearchParams(location.search);
+const KEY = 'pug_crew_sample_v1';
 const save = Object.assign({ stars: {}, best: {}, sound: true, music: true, vibrate: true, flash: true }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* 私密模式照玩，只是不留紀錄 */ } };
 // 發光特效為預設；?fx=old 可開回舊特效比對
@@ -47,9 +47,9 @@ const btn = (act, label, alt) => `<button class="go${alt ? ' alt' : ''}" data-ac
 function intro(id) {
   const solo = typeof id === 'string', L = solo ? CHALLENGES[id] : LEVELS[id], early = solo || id < 9, has = k => L.rounds?.some(r => r[k]), tips = [];
   if (!solo) chapter = Math.floor(id / CHAPTER);
-  if (early) tips.push(t(L.mode === 'tap' && tapChainPreview ? 'how_tap_chain' : 'how_' + L.mode));
+  if (early) tips.push(t(L.mode === 'tap' ? 'how_tap_chain' : 'how_' + L.mode));
   for (const [on, k] of [[has('reverse'), 'how_reverse'], [has('two'), 'how_two'], [has('rotate'), 'how_rotate'], [L.ice, 'how_ice'], [L.locked, 'how_lock'], [L.turn, 'how_turn'], [early && L.bombs, 'how_bomb'], [early && L.treasure, 'how_layer']]) if (on) tips.push(t(k));
-  if (!tips.length) tips.push(t(L.mode === 'tap' && tapChainPreview ? 'how_tap_chain' : 'how_' + L.mode));
+  if (!tips.length) tips.push(t(L.mode === 'tap' ? 'how_tap_chain' : 'how_' + L.mode));
   const need = [L.treasure && !solo && `${icon('chest')}${t('treasure')} ${num(L.treasure)}`, L.defuse && `${icon('bomb')}${t('bombs')} ${num(L.defuse)}`, L.moves && `${t('moves')} ${num(L.moves)}`, L.rounds && `${t('round')} ${num(L.rounds.length)}`, L.seconds && `${t('seconds')} ${num(L.seconds)}`].filter(Boolean);
   const back = () => { shut(); if (!G) return; showMap(); };
   open(`<div class="top" data-mode="${L.mode}"><i>${icon(L.mode)}</i><b>${solo ? t(L.mode) : t('level', { n: num(id + 1) })}</b></div>${tips.map(x => `<p>${x}</p>`).join('')}<div class="need">${need.map(x => `<span>${x}</span>`).join('')}</div>${btn('go', t('start'))}${btn('back', t('map'), 1)}`, { go: () => { shut(); start(id); }, back }, back);
@@ -186,7 +186,7 @@ async function act(kind, a, z) {
   const { b, ok, L } = G; G.phase = 'busy'; view.hintCells = null; view.sel = -1; hud();
   const spend = () => { if (L.moves && !(G.combo.frenzy > 0)) { G.moves--; hud('moves'); } };
   try {
-    let color = null; const tapBefore = L.mode === 'tap' && tapChainPreview ? b.tapSnapshot() : null;
+    let color = null; const tapBefore = L.mode === 'tap' ? b.tapSnapshot() : null;
     if (kind === 'swap') {
       if (!b.canSwap(a, z)) { sfx.wrong(); if (![a, z].some(i => b.cells[i]?.k === 'bomb' || b.cells[i]?.ice)) await ok(view.swap(a, z, true)); else view.nope([a]); return idle(); }
       sfx.tap(); spend(); await ok(view.swap(a, z)); b.swap(a, z); const P = [z, a].filter(i => POWER[b.cells[i]?.k]);
