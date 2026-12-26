@@ -1,6 +1,6 @@
 # AR-085 幸運轉盤：GUI 全局升級
 
-- 狀態：**第2步25元件及七獎品圖示V4已交，獨立預覽已接入並通過Chrome測試（b5247f8）；正式版不動**
+- 狀態：**第2步25元件與V5七圖示已交，獨立預覽Chrome通過（c0e23ee），待公網發布驗證；正式版不動**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/`
@@ -76,3 +76,6 @@ Fast V3 除兩張橘色圖外，需從既有 `aria-pressed` toggle 取得狀態�
 
 ## 2026-12-26 11:00 設計修正與預覽部署核准
 使用者對 V4 評語「你的設計要乾淨整潔一點。現在的好看是好看。就是很土」。V5 改為簡潔的柔光3D：七種原語意/色彩、清晰外形、統一大小與光源，去掉放射紋、繁複金邊、浮雕飾件、過量高光，不以堆裝飾代替精緻感。保留V4歷史稿及路由。使用者同意兩款（AR085與AR090）一起部署到獨立 Netlify 免費預覽，約15免費部署點一次，不變動原正式站；V5更新完成後再部署。
+
+## 2026-12-26 V5 簡潔質感交件
+CMS美術分支 [f6c8de1](https://github.com/mootech-asia/cms_system/commit/f6c8de1a83b39f7de7ffe9540c9636fba5a9a97c)（11個新增檔；7張192×192真透明、1536×1024原生圖、24/48/192 QA圖與表、README），保留 V4。獨立預覽分支 [c0e23ee](https://github.com/mootech-asia/cms_system/commit/c0e23ee41ff3417e2286caa3f59b53c0420d3e9c)，新增 IMG211–217 版本化 runtime 七張，`?gui=ar085-v5` 開啟、原 V4 路由仍可用。390繁中/320英文實際合併包 Chrome 自檢通過，7/7 PNG載入、Fast切換、54px熱區、無橫向溢出、無JS錯；無實際抽獎或交易。兩款已上傳同一個 Netlify 獨立預覽，部署中，等公網驗證後才提供正式預覽網址；Git main不動。
