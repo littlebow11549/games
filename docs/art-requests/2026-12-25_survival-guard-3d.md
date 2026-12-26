@@ -1,6 +1,6 @@
 # AR-100 生存轉盤守衛 3D 角色
 
-- 狀態：**Mixamo綁骨完成（累計80/90點），兩段代表動作通過；其餘八段及近遠模製作中**
+- 狀態：**十段動作＋近／遠模型候選已交（CMS 23d7fb8），等實機驗收；累計80/90點**
 - 使用者指示（2026-12-25）：生存轉盤的角色也做 3D
 - 主責：Kevin（設定圖、模型、骨架、動作）；網頁檢查與接入：Claude；定案：使用者
 - 用途：生存轉盤舞台上的守衛，取代現在 400×500 的四段連續圖
@@ -141,3 +141,6 @@ CMS [b9c2f09](https://github.com/mootech-asia/cms_system/commit/b9c2f09be9c67028
 
 ## 2026-12-26 11:19 使用者認可代表動作
 熊隊長明確選「通過，繼續完整動作」。保留已認可的4秒idle與3秒joy_big，沿用同一原始 Tripo 骨架與衍生動畫，製作八段其餘表列動作並驗收，改善近/遠模型、獨立白圈與材質、減骨等規格。原始版本保留，實扣仍80/90點，不再生成或額外扣點，不推正式分支，交實際動畫與模型 QA。
+
+## 2026-12-26 11:34 十段動作與近遠候選交付
+CMS [23d7fb8](https://github.com/mootech-asia/cms_system/tree/23d7fb80b3766caa2cb88906cff48db7b9869588/event/shared/hosts/source/guard/final-review-v2)，`art/ar100-guard-model` 47 新檔；遠端正常 fast-forward 核對。原始 08dc236 保留，另有 `AR100_Guard_All10_Source_V2.glb` 和 `guard-near-v2.glb`（1,142,392 B / 22,786 tris / 13,601 verts）、`guard-far-v2.glb`（497,620 B / 5,103 tris / 3,821 verts），31 weighted joints、每頂點≤4，4指骨/手，3節點、5材質、1.5m/+Z/腳底 Y≈0，近景2048 albedo及1024 normal/RM、遠景1024 albedo及512 maps、獨立白圈 emissiveFactor 0–1、連帽跟隨骨。10段 clip 時長與 idle 端點對齊；20支正側面24fps WebM、源碼及近遠接觸／白圈圖、QA 同存。實際 Meshopt 解碼近283遠439 views零 mismatch；各594/共1188時間樣本零非有限頂點，近/遠跳離地28.06cm，最低地面誤差近0.00138mm／遠2.216mm。遠景 key tolerance 0.55°/0.28mm；原本兩段核准動作 accessor 在原始全10 source 不改。沒有武器或裝備功能模型、額外點數或正式遊戲變動。候選需實際 loader 支援 MeshoptDecoder；Claude 依 README 接入隔離預覽，實機手機、燈光、跳躍裁切及切換待驗收，不能當成正式完成。
