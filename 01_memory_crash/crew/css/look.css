@@ -9,7 +9,10 @@
 [data-look] .icon:active{box-shadow:inset 0 2px 0 #9dc0ff80,inset 0 0 0 2px #5c8dff,0 1px 0 #070d2e}
 /* 選關 */
 [data-look] .hero{flex-basis:196px;gap:0;margin-top:12px}
-[data-look] .hero canvas{max-height:204px;filter:drop-shadow(0 8px 10px #04082a90)}
+/* 主視覺畫在艙頂外殼之後、Logo 之前；素材的底邊與右邊已做透明漸層，直接融進地圖背景。 */
+[data-look] #app{isolation:isolate}[data-look] #map{z-index:auto}[data-look] #map>:not(.hero){position:relative;z-index:1}
+[data-look] .hero{position:relative;justify-content:flex-end}[data-look] .hero h1{position:relative;z-index:1}
+[data-look] .hero::before{content:"";position:absolute;z-index:-1;left:-14px;bottom:-14px;height:calc(100% + 52px);aspect-ratio:1170/804;background:url("../../assets/runtime/pic/pug-captain/map_visual.webp") 0 0/100% 100%;pointer-events:none}
 [data-look] h1{max-width:none!important;min-width:0;flex:0 1 210px;text-shadow:none;line-height:0}
 [data-look] h1 img{width:100%;height:auto;filter:drop-shadow(0 5px 8px #04082a90)}
 [data-look] .chap b{flex:none;margin-left:auto}[data-look] .chap span{flex:none;margin-right:auto}
@@ -64,6 +67,10 @@
 @media (orientation:landscape) and (max-height:560px){[data-look] #app::after{height:64px;opacity:.7}[data-look] .crew{grid-template-columns:38% minmax(0,1fr)}[data-look] footer{margin:0}[data-look] .hero{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.pop{animation:none}}
 @media (orientation:landscape){[data-look] #app{background-position:50% 12%}}
+/* 小手機：小巴整顆頭要露在艙頂與關閉鍵下方；360 寬的長螢幕還有空間，標題區放高。 */
+@media (max-width:360px),(max-height:620px) and (orientation:portrait){[data-look] .hero::before{bottom:-8px;height:calc(100% + 42px)}}
+@media (max-width:360px) and (min-height:680px){[data-look] .hero{flex-basis:150px}[data-look] h1{flex-basis:180px}}
+@media (orientation:landscape) and (max-height:560px){[data-look] h1{flex-basis:176px}[data-look] .hero::before{height:calc(100% + 60px)}}
 /* 第一章：十二座地標。整格都能點；路線從底座穿過，換行時繞外側。 */
 [data-chapter="0"] #nodes{--road:27px;row-gap:2px}
 [data-chapter="0"] #nodes li{place-items:stretch}
