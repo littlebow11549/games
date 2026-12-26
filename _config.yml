@@ -20,6 +20,10 @@ exclude:
   - 01_memory_crash/assets/source
   - 01_memory_crash/assets/records
   - 01_memory_crash/crew/assets/source
+  - 01_memory_crash/assets/runtime/models/pug.glb
+  - 01_memory_crash/assets/runtime/models/pug-far.glb
+  - 01_memory_crash/assets/runtime/models/pug-far-mouth-v2.glb
+  - 01_memory_crash/assets/runtime/models/pug-energy-blade.glb
   - 01_memory_crash/tools
   - 02_brave_guy/assets/source
   - 02_brave_guy/assets/records

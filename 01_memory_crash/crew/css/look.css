@@ -1,0 +1,70 @@
+/* 新造型預覽（?look=new）：玩具太空艙。方向依 AR-080 六頁總覽；只覆蓋外觀，位置與熱區沿用 crew.css。 */
+[data-look]{--ink:#070d2e;--deep:#0a1450;--panel:#14297e;--line:#3f7bff;--hull:#2a55c8;--hull-hi:#6f9dff;--hull-lo:#101f66;--m:#0d8fd8}
+[data-look] #app{background:
+ radial-gradient(1.5px 1.5px at 12% 14%,#fff,#0000),radial-gradient(1.5px 1.5px at 82% 9%,#fff,#0000),radial-gradient(2px 2px at 67% 22%,#bfe4ff,#0000),radial-gradient(1.5px 1.5px at 30% 31%,#fff,#0000),radial-gradient(2px 2px at 91% 38%,#ffe9a8,#0000),radial-gradient(1.5px 1.5px at 8% 46%,#fff,#0000),radial-gradient(1.5px 1.5px at 55% 55%,#cfe6ff,#0000),radial-gradient(2px 2px at 20% 68%,#fff,#0000),radial-gradient(1.5px 1.5px at 88% 66%,#fff,#0000),radial-gradient(1.5px 1.5px at 44% 82%,#cfe6ff,#0000),
+ radial-gradient(60% 26% at 78% 20%,#7a3df055,#0000),radial-gradient(70% 30% at 12% 40%,#1f8bff40,#0000),
+ linear-gradient(#0d1450,#141a6b 45%,#0a1046)}
+[data-look] .screen{z-index:1}
+/* 艙頂：弧形外殼、青色燈條、金色扣環 */
+[data-look] #app::after{content:"";position:absolute;z-index:0;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 104px);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 104' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%232444b8'/%3E%3Cstop offset='.55' stop-color='%231a3496'/%3E%3Cstop offset='1' stop-color='%230f1f66'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0H390V104C378 78 352 66 300 62H90C38 66 12 78 0 104Z' fill='%23050a28' opacity='.55'/%3E%3Cpath d='M0 0H390V96C378 72 352 60 300 57H90C38 60 12 72 0 96Z' fill='url(%23a)'/%3E%3Cpath d='M0 96C12 72 38 60 90 57H300C352 60 378 72 390 96' fill='none' stroke='%236f9dff' stroke-width='2.5'/%3E%3Cpath d='M14 74C24 65 38 60 56 57M376 74C366 65 352 60 334 57' fill='none' stroke='%2362f0ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") top/100% 100% no-repeat}
+[data-look] .bar{min-height:46px}
+[data-look] .icon{background:linear-gradient(#3563dc,#1b379c);box-shadow:inset 0 2px 0 #9dc0ff80,inset 0 0 0 2px #5c8dff,0 3px 0 #070d2e}
+[data-look] .icon:active{box-shadow:inset 0 2px 0 #9dc0ff80,inset 0 0 0 2px #5c8dff,0 1px 0 #070d2e}
+[data-look] .tag{border:2px solid var(--gold);background:linear-gradient(#a6f1ff,#5fd0f5);padding:3px 16px;box-shadow:0 3px 0 #070d2e}
+/* 選關 */
+[data-look] .hero{flex-basis:196px;gap:0;margin-top:12px}
+[data-look] .hero canvas{max-height:204px;filter:drop-shadow(0 8px 10px #04082a90)}
+[data-look] h1{max-width:none!important;min-width:0;flex:0 1 210px;text-shadow:none;line-height:0}
+[data-look] h1 img{width:100%;height:auto;filter:drop-shadow(0 5px 8px #04082a90)}
+[data-look] .chap b{flex:none;margin-left:auto}[data-look] .chap span{flex:none;margin-right:auto}
+[data-look] .chap{position:relative;isolation:isolate;gap:8px}
+[data-look] .chap::before{content:"";position:absolute;z-index:-1;inset:3px 54px;border-radius:22px;background:linear-gradient(#182c86,#0d1a5a);box-shadow:inset 0 0 0 2.5px var(--gold),0 3px 0 #070d2e}
+[data-look] #nodes{margin:8px 0 6px}
+[data-look] #nodes::before{content:"";position:absolute;z-index:0;left:50%;top:50%;width:min(86%,330px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 34% 26%,#8a7bff70,#4a3cc850 38%,#241c7a50 66%,#0000 71%);box-shadow:inset -18px -22px 50px #060b3080}
+[data-look] #nodes li::before{background:#4fd8ff;height:5px;opacity:1;border-radius:3px;box-shadow:0 0 0 2px #1b3aa6,0 0 12px #38c8ff90;margin-top:-10px}
+[data-look] #nodes .down::before{width:5px;height:100%;background:#4fd8ff;margin:0 0 0 -2.5px}
+[data-look] .node span{background:radial-gradient(circle at 36% 24%,#ffffff66,#0000 42%),var(--m);box-shadow:inset 0 -5px 0 #0004,0 0 0 3px #0a1450,0 6px 0 1px #7f9fe6,0 10px 0 0 #1b2f86,0 13px 10px #04082a}
+[data-look] .node.now span{box-shadow:inset 0 -5px 0 #0004,0 0 0 4px var(--gold),0 0 18px 4px #ffc53d90,0 6px 0 2px #ffd978,0 10px 0 0 #a86a10,0 13px 10px #04082a}
+[data-look] .node small{margin-top:9px;color:#6e86d8;filter:drop-shadow(0 1px 0 #04082a)}
+[data-look] .solo{background:linear-gradient(#1c36a0,#0f1f66);border-radius:20px;box-shadow:inset 0 2px 0 #8fb4ff70,inset 0 0 0 2.5px #4a7cf5,0 0 0 3px #070d2e}
+[data-look] .solo h2{color:#dbe7ff}
+[data-look] #solo button{background:linear-gradient(#ffffff30,#0000 50%),var(--m);box-shadow:inset 0 2px 0 #ffffff70,inset 0 0 0 1.5px #ffffff40,0 4px 0 #070d2e}
+/* 遊戲中：三種玩法各有主色 */
+[data-look] #game[data-mode=recall]{--m:#7a55e8;--mh:#b79cff}[data-look] #game[data-mode=tap]{--m:#0d8fd8;--mh:#62e4ff}[data-look] #game[data-mode=swap]{--m:#d94a8f;--mh:#ff8fc6}
+[data-look] #game .bar b{padding:5px 22px 6px;border-radius:20px;background:linear-gradient(#ffffff2e,#0000 55%),var(--m);box-shadow:inset 0 0 0 2.5px var(--mh),0 3px 0 #070d2e;text-shadow:0 1px 2px #04082a}
+[data-look] #game #hearts{background:#0b1656;border-radius:16px;padding:6px 7px;box-shadow:inset 0 0 0 2px #3f6be0}
+[data-look] #hearts svg{width:22px;height:22px}
+[data-look] .crew{margin-top:14px;grid-template-columns:minmax(0,min(47%,210px)) minmax(0,1fr);column-gap:6px}
+[data-look] .crew canvas{filter:drop-shadow(0 6px 8px #04082a90)}
+[data-look] #say{box-shadow:0 3px 0 #9fb6ea}
+[data-look] .goal{background:linear-gradient(#1a2f92,#0c1858);box-shadow:inset 0 0 0 2px var(--mh),0 3px 0 #070d2e;font-size:21px;border-radius:13px;min-height:42px}
+[data-look] .goal small{color:#d5e2ff}[data-look] .goal.done{background:linear-gradient(#17976c,#0c6044);box-shadow:inset 0 0 0 2px #7dffc9,0 3px 0 #070d2e}[data-look] .goal.low{background:linear-gradient(#d23659,#8d1838);box-shadow:inset 0 0 0 2px #ff9db3,0 3px 0 #070d2e}
+[data-look] .boardbox{background:#0a1246;box-shadow:0 0 0 3px var(--mh),0 0 0 7px var(--m),0 0 0 9px #070d2e,0 0 26px var(--m)}
+[data-look] .frenzy .boardbox{box-shadow:0 0 0 3px #fff0b8,0 0 0 7px var(--gold),0 0 0 9px #7a3b00,0 0 36px #ffb62e}
+[data-look] footer{margin-top:12px}
+[data-look] #combo{height:38px;border-radius:19px;background:#0a1246;box-shadow:inset 0 0 0 2.5px var(--mh),0 3px 0 #070d2e}
+[data-look] #combo i{inset:6px 9px;border-radius:12px;background:linear-gradient(#fff8,#0000 45%),var(--mh)}
+[data-look] #combo::after{content:"";position:absolute;inset:6px 9px;background:repeating-linear-gradient(90deg,#0000 0 calc(10% - 3px),#0a1246 calc(10% - 3px) 10%)}
+[data-look] #combo span{z-index:2}
+[data-look] .frenzy #combo i{background:linear-gradient(#fff3b8,#ffae1f)}
+[data-look] #peek{border-radius:18px}
+[data-look] #peek:disabled{background:linear-gradient(#2a469f,#1a2f7a);color:#b3c5f2;box-shadow:inset 0 0 0 2px #4a6cc8}
+/* 藝術字 */
+.word{display:block;width:100%;height:auto}
+.pop{position:absolute;z-index:3;inset:0;display:grid;place-items:center;pointer-events:none;animation:wordin .26s cubic-bezier(.2,1.5,.4,1);transition:opacity .2s,scale .2s}
+.pop .word{width:auto;max-width:84%;max-height:34%;filter:drop-shadow(0 6px 10px #04082ac0)}.pop.out{opacity:0;scale:1.08}
+@keyframes wordin{0%{scale:.6;opacity:0}}
+/* 視窗：深色任務面板 */
+[data-look] dialog{background:linear-gradient(#1b2f92,#0d1956);color:#f4f8ff;border-radius:26px;box-shadow:inset 0 2px 0 #9dc0ff70,0 0 0 3px #62d8ff,0 0 0 8px #2a55c8,0 0 0 10px #070d2e,0 0 40px #38a8ff70;overflow-x:hidden}
+[data-look] dialog p{color:#dce7ff}
+[data-look] dialog .top[data-mode]{font-size:26px}[data-look] dialog .top i{box-shadow:inset 0 3px 0 #ffffff60,0 0 0 3px #ffffff30}
+[data-look] dialog .top .word{width:min(230px,78%);margin:auto}
+[data-look] .need span{background:#0a1450;box-shadow:inset 0 0 0 2px #4a7cf5}
+[data-look] .go{background:linear-gradient(#ffe07a,#ffb521 60%,#f79a12);box-shadow:inset 0 2px 0 #fffbe0,inset 0 0 0 2px #ffdf7f,0 4px 0 #a85e00;border-radius:27px}
+[data-look] .go:active{box-shadow:inset 0 2px 0 #fffbe0,0 1px 0 #a85e00}
+[data-look] .go.alt{background:linear-gradient(#2b55c4,#173388);color:#e7f1ff;box-shadow:inset 0 2px 0 #8fb4ff70,inset 0 0 0 2px #4fb4ff,0 4px 0 #070d2e}
+[data-look] .stars{color:#3a53a8}[data-look] .set{border-color:#3f63c8}[data-look] .set i{background:#5a6da8}
+[data-look] .set[aria-checked=true] i{background:#19b374}
+@media (max-width:360px),(max-height:620px){[data-look] .hero{flex-basis:96px;margin-top:0}[data-look] h1{flex-basis:128px}[data-look] .goal{font-size:15px;min-height:28px}[data-look] .crew{margin-top:2px;grid-template-columns:28% minmax(0,1fr)}[data-look] #app::after{height:80px}[data-look] #nodes{margin:3px 0}[data-look] .node small{margin-top:5px}[data-look] .node span{box-shadow:inset 0 -4px 0 #0004,0 0 0 2px #0a1450,0 4px 0 1px #7f9fe6}[data-look] footer{margin-top:9px}[data-look] #game .bar b{font-size:16px;padding:3px 14px 4px}}
+@media (orientation:landscape) and (max-height:560px){[data-look] #app::after{height:64px;opacity:.7}[data-look] .crew{grid-template-columns:38% minmax(0,1fr)}[data-look] footer{margin:0}[data-look] .hero{margin-top:0}[data-look] #nodes::before{width:auto;height:96%}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}

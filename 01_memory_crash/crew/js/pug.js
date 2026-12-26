@@ -7,8 +7,17 @@ let state = 'idle', from = 0, until = 0, shown = '';
 export function pug(name, ms = 0) { state = name; from = performance.now(); until = ms ? from + ms : 0; get(name); }
 export function preload() { Object.keys(FPS).forEach(get); }
 const nodes = () => document.querySelectorAll('canvas[data-pug]');
+// 3D 小巴接手後，2D 圖不再畫；每秒最多 30 格。
+let body = null, last = 0;
+export function use3d(p) { body = p; from = 0; last = performance.now(); }
+function draw3d(now) {
+  if (now - last < 32) return; const dt = Math.min(.1, (now - last) / 1000); last = now;
+  const on = [...nodes()].filter(c => c.offsetParent); if (!on.length || document.hidden) return;
+  body.play(state); body.draw(on, still.matches ? 0 : dt);
+}
 function tick(now) {
   requestAnimationFrame(tick); if (until && now > until) pug('idle');
+  if (body) return draw3d(now);
   const i = get(state); if (!i.complete || !i.naturalWidth) return;
   const f = still.matches ? 0 : Math.floor((now - from) / 1000 * FPS[state]) % 8, key = state + f;
   if (key === shown) return; shown = key;
