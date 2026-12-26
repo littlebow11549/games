@@ -131,7 +131,7 @@
 | AR-076 | 無盡之戰 | 守護獸 3D 模型 5 隻（夔、九尾狐、燭龍、文鰩、旋龜），共鳴技變身用 | **B1 夔無特效四視圖候選已交待認可，3D模型未開始，付費須確認** | [2026-12-25_war-guardian-beasts.md](2026-12-25_war-guardian-beasts.md) | `03_endless_war/assets/source/3d/guardian/` |
 | AR-091 | 全部 | GUI 升級總表與共通規則，一款一份需求單（AR-077 到 AR-090） | **AR-077 星之旅途 V7 正式接入並已驗證上線（R6.6.2-gui7p1）；AR-078～090 共13款首輪總覽已交；AR-085 V5簡潔七圖示、AR-090 V2修正均已接入並驗證獨立公網預覽，待使用者認可；其餘逐款認可後才拆件** | [總表](gui-2026/README.md) | 各款自訂 |
 | AR-077 | 星之旅途 | GUI 全局升級，12 頁 | **V7 已認可並接入正式遊戲（R6.6.2-gui7p1）；五導覽＋17控制素材正式使用，Chrome 已驗收主要流程；其餘獨立元件／模型延後** | [需求單](gui-2026/AR-077_star-journey.md) | `games：04_idle_party/assets/source/pic/gui_v2/` |
-| AR-078 | 勇氣超人 | GUI 全局升級，8 頁 | **第1步八頁總覽已交付待認可，元件未做** | [需求單](gui-2026/AR-078_brave-guy.md) | `games：02_brave_guy/assets/source/pic/gui_v2/` |
+| AR-078 | 勇氣超人 | GUI 全局升級，8 頁 | **V1 已認可，212 張 PNG 獨立元件及三角色戰鬥按鍵已交待檢查** | [需求單](gui-2026/AR-078_brave-guy.md) | `games：02_brave_guy/assets/source/pic/gui_v2/` |
 | AR-079 | 無盡之戰 | GUI 全局升級，13 頁 | **第1步十三頁總覽已交付待認可，元件未做** | [需求單](gui-2026/AR-079_endless-war.md) | `games：03_endless_war/assets/source/pic/gui_v2/` |
 | AR-080 | 衝啊小巴隊長 | GUI 全局升級，6 頁 | **五章 60 關地圖美術全部上線（2026-12-26），另含七道具、共用數字、「單獨挑戰」三顆按鈕；點擊連鎖與平衡後步數已正式上線；獨立 GUI 元件 v1（58 張）已正式上線** | [需求單](gui-2026/AR-080_pug-crew.md) | `games：01_memory_crash/crew/assets/source/pic/gui_v2/` |
 | AR-081 | 記憶水晶 | GUI 全局升級，6 頁 | **第1步六頁總覽已交待認可** | [需求單](gui-2026/AR-081_memory-crash.md) | `games：01_memory_crash/assets/source/pic/gui_v2/` |

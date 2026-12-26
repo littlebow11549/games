@@ -1,0 +1,4014 @@
+{
+  "stage_card_locked": {
+    "file": "stage_card_locked.png",
+    "group": "stage",
+    "size": [
+      740,
+      228
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      730,
+      218
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "same fixed canvas, live text right, actual screenshot left; no invented progress or changed rules",
+    "source": "GPT ImageGen",
+    "aperture_bbox": [
+      37,
+      35,
+      363,
+      185
+    ]
+  },
+  "stage_mask_locked": {
+    "file": "stage_mask_locked.png",
+    "group": "mask",
+    "size": [
+      740,
+      228
+    ],
+    "alpha_bbox": [
+      37,
+      35,
+      363,
+      185
+    ],
+    "margin_px": 35,
+    "slice_T_R_B_L_px": null,
+    "note": "CSS alpha mask, same exact canvas as frame; clip scene/portrait below the frame; not a displayed white image",
+    "source": "derived exact alpha aperture"
+  },
+  "stage_card_playable": {
+    "file": "stage_card_playable.png",
+    "group": "stage",
+    "size": [
+      740,
+      228
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      730,
+      218
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "same fixed canvas, live text right, actual screenshot left; no invented progress or changed rules",
+    "source": "GPT ImageGen",
+    "aperture_bbox": [
+      39,
+      36,
+      363,
+      186
+    ]
+  },
+  "stage_mask_playable": {
+    "file": "stage_mask_playable.png",
+    "group": "mask",
+    "size": [
+      740,
+      228
+    ],
+    "alpha_bbox": [
+      39,
+      36,
+      363,
+      186
+    ],
+    "margin_px": 36,
+    "slice_T_R_B_L_px": null,
+    "note": "CSS alpha mask, same exact canvas as frame; clip scene/portrait below the frame; not a displayed white image",
+    "source": "derived exact alpha aperture"
+  },
+  "stage_card_playable_pressed": {
+    "file": "stage_card_playable_pressed.png",
+    "group": "stage",
+    "size": [
+      740,
+      228
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      730,
+      218
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "actual click feedback; original availability unchanged",
+    "source": "GPT ImageGen"
+  },
+  "stage_card_cleared": {
+    "file": "stage_card_cleared.png",
+    "group": "stage",
+    "size": [
+      740,
+      228
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      730,
+      218
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "same fixed canvas, live text right, actual screenshot left; no invented progress or changed rules",
+    "source": "GPT ImageGen",
+    "aperture_bbox": [
+      38,
+      36,
+      363,
+      183
+    ]
+  },
+  "stage_mask_cleared": {
+    "file": "stage_mask_cleared.png",
+    "group": "mask",
+    "size": [
+      740,
+      228
+    ],
+    "alpha_bbox": [
+      38,
+      36,
+      363,
+      183
+    ],
+    "margin_px": 36,
+    "slice_T_R_B_L_px": null,
+    "note": "CSS alpha mask, same exact canvas as frame; clip scene/portrait below the frame; not a displayed white image",
+    "source": "derived exact alpha aperture"
+  },
+  "stage_card_cleared_pressed": {
+    "file": "stage_card_cleared_pressed.png",
+    "group": "stage",
+    "size": [
+      740,
+      228
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      730,
+      218
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "actual click feedback; original availability unchanged",
+    "source": "GPT ImageGen"
+  },
+  "stage_card_boss": {
+    "file": "stage_card_boss.png",
+    "group": "stage",
+    "size": [
+      740,
+      228
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      730,
+      218
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "same fixed canvas, live text right, actual screenshot left; no invented progress or changed rules",
+    "source": "GPT ImageGen",
+    "aperture_bbox": [
+      44,
+      38,
+      361,
+      192
+    ]
+  },
+  "stage_mask_boss": {
+    "file": "stage_mask_boss.png",
+    "group": "mask",
+    "size": [
+      740,
+      228
+    ],
+    "alpha_bbox": [
+      44,
+      38,
+      361,
+      192
+    ],
+    "margin_px": 36,
+    "slice_T_R_B_L_px": null,
+    "note": "CSS alpha mask, same exact canvas as frame; clip scene/portrait below the frame; not a displayed white image",
+    "source": "derived exact alpha aperture"
+  },
+  "stage_card_boss_pressed": {
+    "file": "stage_card_boss_pressed.png",
+    "group": "stage",
+    "size": [
+      740,
+      228
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      730,
+      218
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "actual click feedback; original availability unchanged",
+    "source": "GPT ImageGen"
+  },
+  "hero_card_selected": {
+    "file": "hero_card_selected.png",
+    "group": "hero",
+    "size": [
+      740,
+      250
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      730,
+      240
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "fixed card; show only unlocked original roster",
+    "source": "GPT ImageGen",
+    "aperture_bbox": [
+      46,
+      66,
+      319,
+      208
+    ]
+  },
+  "hero_mask_selected": {
+    "file": "hero_mask_selected.png",
+    "group": "mask",
+    "size": [
+      740,
+      250
+    ],
+    "alpha_bbox": [
+      46,
+      66,
+      319,
+      208
+    ],
+    "margin_px": 42,
+    "slice_T_R_B_L_px": null,
+    "note": "CSS alpha mask, same exact canvas as frame; clip scene/portrait below the frame; not a displayed white image",
+    "source": "derived exact alpha aperture"
+  },
+  "hero_card_selected_pressed": {
+    "file": "hero_card_selected_pressed.png",
+    "group": "hero",
+    "size": [
+      740,
+      250
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      730,
+      240
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "existing button selection, no invented selected status",
+    "source": "GPT ImageGen"
+  },
+  "hero_card_unselected": {
+    "file": "hero_card_unselected.png",
+    "group": "hero",
+    "size": [
+      740,
+      250
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      730,
+      240
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "fixed card; show only unlocked original roster",
+    "source": "GPT ImageGen",
+    "aperture_bbox": [
+      43,
+      46,
+      321,
+      208
+    ]
+  },
+  "hero_mask_unselected": {
+    "file": "hero_mask_unselected.png",
+    "group": "mask",
+    "size": [
+      740,
+      250
+    ],
+    "alpha_bbox": [
+      43,
+      46,
+      321,
+      208
+    ],
+    "margin_px": 42,
+    "slice_T_R_B_L_px": null,
+    "note": "CSS alpha mask, same exact canvas as frame; clip scene/portrait below the frame; not a displayed white image",
+    "source": "derived exact alpha aperture"
+  },
+  "hero_card_unselected_pressed": {
+    "file": "hero_card_unselected_pressed.png",
+    "group": "hero",
+    "size": [
+      740,
+      250
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      730,
+      240
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "existing button selection, no invented selected status",
+    "source": "GPT ImageGen"
+  },
+  "hero_card_disabled": {
+    "file": "hero_card_disabled.png",
+    "group": "hero",
+    "size": [
+      740,
+      250
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      730,
+      240
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "when disabled is actually used; do not show hidden locked guests",
+    "source": "GPT ImageGen"
+  },
+  "modal_panel": {
+    "file": "modal_panel.png",
+    "group": "panel",
+    "size": [
+      720,
+      900
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      710,
+      890
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      105,
+      94,
+      105,
+      94
+    ],
+    "note": "9slice with dark interior, keep approved 暫停／突破 artwork separate",
+    "source": "GPT ImageGen"
+  },
+  "result_panel": {
+    "file": "result_panel.png",
+    "group": "panel",
+    "size": [
+      720,
+      900
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      710,
+      890
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      105,
+      94,
+      105,
+      94
+    ],
+    "note": "9slice with dark interior, keep approved 暫停／突破 artwork separate",
+    "source": "GPT ImageGen"
+  },
+  "dialogue_paper": {
+    "file": "dialogue_paper.png",
+    "group": "dialogue",
+    "size": [
+      750,
+      268
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      740,
+      258
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      78,
+      95,
+      65,
+      165
+    ],
+    "note": "existing dialog body, top-left blank name anchor; keep chapter/bingo/speech behaviour",
+    "source": "GPT ImageGen"
+  },
+  "dialogue_dark": {
+    "file": "dialogue_dark.png",
+    "group": "dialogue",
+    "size": [
+      750,
+      240
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      740,
+      230
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      66,
+      95,
+      65,
+      95
+    ],
+    "note": "existing dark narration/support only as appropriate, no new functions",
+    "source": "GPT ImageGen"
+  },
+  "nameplate_hero": {
+    "file": "nameplate_hero.png",
+    "group": "dialogue",
+    "size": [
+      300,
+      96
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      290,
+      86
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      26,
+      68,
+      26,
+      78
+    ],
+    "note": "speaker name programmatic; map actual speaker only",
+    "source": "GPT ImageGen"
+  },
+  "nameplate_angel": {
+    "file": "nameplate_angel.png",
+    "group": "dialogue",
+    "size": [
+      300,
+      96
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      290,
+      86
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      26,
+      68,
+      26,
+      78
+    ],
+    "note": "speaker name programmatic; map actual speaker only",
+    "source": "GPT ImageGen"
+  },
+  "nameplate_boss": {
+    "file": "nameplate_boss.png",
+    "group": "dialogue",
+    "size": [
+      300,
+      96
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      290,
+      86
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      26,
+      68,
+      26,
+      78
+    ],
+    "note": "speaker name programmatic; map actual speaker only",
+    "source": "GPT ImageGen"
+  },
+  "result_stat_tile": {
+    "file": "result_stat_tile.png",
+    "group": "panel",
+    "size": [
+      340,
+      240
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      330,
+      230
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      60,
+      60,
+      60,
+      60
+    ],
+    "note": "actual clear time or defeats, live values",
+    "source": "GPT ImageGen"
+  },
+  "button_primary_normal": {
+    "file": "button_primary_normal.png",
+    "group": "button",
+    "size": [
+      640,
+      144
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      134
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      35,
+      105,
+      35,
+      115
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_primary_pressed": {
+    "file": "button_primary_pressed.png",
+    "group": "button",
+    "size": [
+      640,
+      144
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      134
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      35,
+      105,
+      35,
+      115
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_primary_disabled": {
+    "file": "button_primary_disabled.png",
+    "group": "button",
+    "size": [
+      640,
+      144
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      134
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      35,
+      105,
+      35,
+      115
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_secondary_green_normal": {
+    "file": "button_secondary_green_normal.png",
+    "group": "button",
+    "size": [
+      640,
+      144
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      134
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      35,
+      105,
+      35,
+      115
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_secondary_green_pressed": {
+    "file": "button_secondary_green_pressed.png",
+    "group": "button",
+    "size": [
+      640,
+      144
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      134
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      35,
+      105,
+      35,
+      115
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_secondary_green_disabled": {
+    "file": "button_secondary_green_disabled.png",
+    "group": "button",
+    "size": [
+      640,
+      144
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      134
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      35,
+      105,
+      35,
+      115
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_secondary_ivory_normal": {
+    "file": "button_secondary_ivory_normal.png",
+    "group": "button",
+    "size": [
+      640,
+      144
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      134
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      35,
+      105,
+      35,
+      115
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_secondary_ivory_pressed": {
+    "file": "button_secondary_ivory_pressed.png",
+    "group": "button",
+    "size": [
+      640,
+      144
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      134
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      35,
+      105,
+      35,
+      115
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_secondary_ivory_disabled": {
+    "file": "button_secondary_ivory_disabled.png",
+    "group": "button",
+    "size": [
+      640,
+      144
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      134
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      35,
+      105,
+      35,
+      115
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_danger_normal": {
+    "file": "button_danger_normal.png",
+    "group": "button",
+    "size": [
+      640,
+      144
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      134
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      35,
+      105,
+      35,
+      115
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_danger_pressed": {
+    "file": "button_danger_pressed.png",
+    "group": "button",
+    "size": [
+      640,
+      144
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      134
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      35,
+      105,
+      35,
+      115
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_danger_disabled": {
+    "file": "button_danger_disabled.png",
+    "group": "button",
+    "size": [
+      640,
+      144
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      134
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      35,
+      105,
+      35,
+      115
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_quiet_normal": {
+    "file": "button_quiet_normal.png",
+    "group": "button",
+    "size": [
+      260,
+      112
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      250,
+      102
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      26,
+      60,
+      26,
+      60
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_quiet_pressed": {
+    "file": "button_quiet_pressed.png",
+    "group": "button",
+    "size": [
+      260,
+      112
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      250,
+      102
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      26,
+      60,
+      26,
+      60
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_quiet_disabled": {
+    "file": "button_quiet_disabled.png",
+    "group": "button",
+    "size": [
+      260,
+      112
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      250,
+      102
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      26,
+      60,
+      26,
+      60
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_chip_normal": {
+    "file": "button_chip_normal.png",
+    "group": "button",
+    "size": [
+      260,
+      112
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      250,
+      102
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      26,
+      60,
+      26,
+      60
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_chip_pressed": {
+    "file": "button_chip_pressed.png",
+    "group": "button",
+    "size": [
+      260,
+      112
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      250,
+      102
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      26,
+      60,
+      26,
+      60
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "button_chip_disabled": {
+    "file": "button_chip_disabled.png",
+    "group": "button",
+    "size": [
+      260,
+      112
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      250,
+      102
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      26,
+      60,
+      26,
+      60
+    ],
+    "note": "live labels, 30% localization room",
+    "source": "GPT ImageGen"
+  },
+  "meter_hp_frame": {
+    "file": "meter_hp_frame.png",
+    "group": "hud",
+    "size": [
+      420,
+      62
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      410,
+      52
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      18,
+      55,
+      18,
+      55
+    ],
+    "note": "retain original anchors, lag overlay, label and actual width",
+    "source": "GPT ImageGen"
+  },
+  "meter_hp_fill": {
+    "file": "meter_hp_fill.png",
+    "group": "hud",
+    "size": [
+      420,
+      62
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      404,
+      46
+    ],
+    "margin_px": 16,
+    "slice_T_R_B_L_px": null,
+    "note": "full-width fill layer; apply clip-path or right inset from actual value; keep original lag",
+    "source": "GPT ImageGen"
+  },
+  "meter_hp_track_mask": {
+    "file": "meter_hp_track_mask.png",
+    "group": "mask",
+    "size": [
+      420,
+      62
+    ],
+    "alpha_bbox": [
+      34,
+      21,
+      388,
+      42
+    ],
+    "margin_px": 20,
+    "slice_T_R_B_L_px": null,
+    "note": "CSS mask for actual interior clip, exact frame canvas",
+    "source": "derived native track alpha"
+  },
+  "meter_courage_frame": {
+    "file": "meter_courage_frame.png",
+    "group": "hud",
+    "size": [
+      420,
+      62
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      410,
+      52
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      18,
+      55,
+      18,
+      55
+    ],
+    "note": "retain original anchors, lag overlay, label and actual width",
+    "source": "GPT ImageGen"
+  },
+  "meter_courage_fill": {
+    "file": "meter_courage_fill.png",
+    "group": "hud",
+    "size": [
+      420,
+      62
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      404,
+      46
+    ],
+    "margin_px": 16,
+    "slice_T_R_B_L_px": null,
+    "note": "full-width fill layer; apply clip-path or right inset from actual value; keep original lag",
+    "source": "GPT ImageGen"
+  },
+  "meter_courage_track_mask": {
+    "file": "meter_courage_track_mask.png",
+    "group": "mask",
+    "size": [
+      420,
+      62
+    ],
+    "alpha_bbox": [
+      36,
+      20,
+      390,
+      43
+    ],
+    "margin_px": 19,
+    "slice_T_R_B_L_px": null,
+    "note": "CSS mask for actual interior clip, exact frame canvas",
+    "source": "derived native track alpha"
+  },
+  "meter_guilt_frame": {
+    "file": "meter_guilt_frame.png",
+    "group": "hud",
+    "size": [
+      420,
+      62
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      410,
+      52
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      18,
+      55,
+      18,
+      55
+    ],
+    "note": "retain original anchors, lag overlay, label and actual width",
+    "source": "GPT ImageGen"
+  },
+  "meter_guilt_fill": {
+    "file": "meter_guilt_fill.png",
+    "group": "hud",
+    "size": [
+      420,
+      62
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      404,
+      46
+    ],
+    "margin_px": 16,
+    "slice_T_R_B_L_px": null,
+    "note": "full-width fill layer; apply clip-path or right inset from actual value; keep original lag",
+    "source": "GPT ImageGen"
+  },
+  "meter_guilt_track_mask": {
+    "file": "meter_guilt_track_mask.png",
+    "group": "mask",
+    "size": [
+      420,
+      62
+    ],
+    "alpha_bbox": [
+      37,
+      21,
+      388,
+      42
+    ],
+    "margin_px": 20,
+    "slice_T_R_B_L_px": null,
+    "note": "CSS mask for actual interior clip, exact frame canvas",
+    "source": "derived native track alpha"
+  },
+  "meter_boss_frame": {
+    "file": "meter_boss_frame.png",
+    "group": "hud",
+    "size": [
+      640,
+      80
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      70
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      18,
+      55,
+      18,
+      55
+    ],
+    "note": "retain original anchors, lag overlay, label and actual width",
+    "source": "GPT ImageGen"
+  },
+  "meter_boss_fill": {
+    "file": "meter_boss_fill.png",
+    "group": "hud",
+    "size": [
+      640,
+      80
+    ],
+    "alpha_bbox": [
+      16,
+      16,
+      624,
+      64
+    ],
+    "margin_px": 16,
+    "slice_T_R_B_L_px": null,
+    "note": "full-width fill layer; apply clip-path or right inset from actual value; keep original lag",
+    "source": "GPT ImageGen"
+  },
+  "meter_boss_track_mask": {
+    "file": "meter_boss_track_mask.png",
+    "group": "mask",
+    "size": [
+      640,
+      80
+    ],
+    "alpha_bbox": [
+      47,
+      27,
+      596,
+      56
+    ],
+    "margin_px": 24,
+    "slice_T_R_B_L_px": null,
+    "note": "CSS mask for actual interior clip, exact frame canvas",
+    "source": "derived native track alpha"
+  },
+  "boss_nameplate": {
+    "file": "boss_nameplate.png",
+    "group": "hud",
+    "size": [
+      440,
+      95
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      430,
+      85
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      24,
+      80,
+      24,
+      80
+    ],
+    "note": "boss name(s) remain DOM; preserve dual boss meter",
+    "source": "GPT ImageGen"
+  },
+  "result_fastest_panel": {
+    "file": "result_fastest_panel.png",
+    "group": "panel",
+    "size": [
+      700,
+      254
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      690,
+      244
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": [
+      60,
+      80,
+      60,
+      80
+    ],
+    "note": "top 3 existing records, retain preview exclusion / no fictional records",
+    "source": "GPT ImageGen"
+  },
+  "glyph_hp": {
+    "file": "glyph_hp.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      10,
+      20,
+      182,
+      172
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "only as existing semantic decoration; no added game controls",
+    "source": "GPT ImageGen"
+  },
+  "glyph_courage": {
+    "file": "glyph_courage.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      28,
+      10,
+      163,
+      182
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "only as existing semantic decoration; no added game controls",
+    "source": "GPT ImageGen"
+  },
+  "glyph_guilt": {
+    "file": "glyph_guilt.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      10,
+      12,
+      182,
+      179
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "only as existing semantic decoration; no added game controls",
+    "source": "GPT ImageGen"
+  },
+  "glyph_locked": {
+    "file": "glyph_locked.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      21,
+      10,
+      171,
+      182
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "only as existing semantic decoration; no added game controls",
+    "source": "GPT ImageGen"
+  },
+  "glyph_cleared": {
+    "file": "glyph_cleared.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      10,
+      17,
+      182,
+      175
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "only as existing semantic decoration; no added game controls",
+    "source": "GPT ImageGen"
+  },
+  "glyph_boss": {
+    "file": "glyph_boss.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      10,
+      15,
+      182,
+      176
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "only as existing semantic decoration; no added game controls",
+    "source": "GPT ImageGen"
+  },
+  "glyph_resume": {
+    "file": "glyph_resume.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      11,
+      10,
+      181,
+      182
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "only as existing semantic decoration; no added game controls",
+    "source": "GPT ImageGen"
+  },
+  "glyph_restart": {
+    "file": "glyph_restart.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      10,
+      180,
+      182
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "only as existing semantic decoration; no added game controls",
+    "source": "GPT ImageGen"
+  },
+  "glyph_home": {
+    "file": "glyph_home.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      11,
+      10,
+      180,
+      182
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "only as existing semantic decoration; no added game controls",
+    "source": "GPT ImageGen"
+  },
+  "icon_close_normal": {
+    "file": "icon_close_normal.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      10,
+      23,
+      182,
+      169
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "existing controls only, no new close on pause",
+    "source": "GPT ImageGen"
+  },
+  "icon_close_pressed": {
+    "file": "icon_close_pressed.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      10,
+      23,
+      182,
+      169
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "existing controls only, no new close on pause",
+    "source": "GPT ImageGen"
+  },
+  "icon_close_disabled": {
+    "file": "icon_close_disabled.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      10,
+      23,
+      182,
+      169
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "existing controls only, no new close on pause",
+    "source": "GPT ImageGen"
+  },
+  "icon_back_normal": {
+    "file": "icon_back_normal.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      10,
+      23,
+      182,
+      169
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "existing controls only, no new close on pause",
+    "source": "GPT ImageGen"
+  },
+  "icon_back_pressed": {
+    "file": "icon_back_pressed.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      10,
+      23,
+      182,
+      169
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "existing controls only, no new close on pause",
+    "source": "GPT ImageGen"
+  },
+  "icon_back_disabled": {
+    "file": "icon_back_disabled.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      10,
+      23,
+      182,
+      169
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "existing controls only, no new close on pause",
+    "source": "GPT ImageGen"
+  },
+  "icon_down_normal": {
+    "file": "icon_down_normal.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      11,
+      10,
+      180,
+      182
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "existing controls only, no new close on pause",
+    "source": "GPT ImageGen"
+  },
+  "icon_down_pressed": {
+    "file": "icon_down_pressed.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      11,
+      10,
+      180,
+      182
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "existing controls only, no new close on pause",
+    "source": "GPT ImageGen"
+  },
+  "icon_down_disabled": {
+    "file": "icon_down_disabled.png",
+    "group": "glyph",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      11,
+      10,
+      180,
+      182
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "existing controls only, no new close on pause",
+    "source": "GPT ImageGen"
+  },
+  "stage_thumb_1-0": {
+    "file": "stage_thumb_1-0.png",
+    "group": "stage_art",
+    "size": [
+      360,
+      280
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      350,
+      270
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "source screenshot; if scene changed, update using same actual current camera; never call target art runtime",
+    "source": "docs/art-requests/refs/brave-guy-atmosphere/plate_1-0_entry.webp"
+  },
+  "stage_thumb_1-1": {
+    "file": "stage_thumb_1-1.png",
+    "group": "stage_art",
+    "size": [
+      360,
+      280
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      350,
+      270
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "source screenshot; if scene changed, update using same actual current camera; never call target art runtime",
+    "source": "docs/art-requests/refs/brave-guy-atmosphere/plate_1-1_entry.webp"
+  },
+  "stage_thumb_1-2": {
+    "file": "stage_thumb_1-2.png",
+    "group": "stage_art",
+    "size": [
+      360,
+      280
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      350,
+      270
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "source screenshot; if scene changed, update using same actual current camera; never call target art runtime",
+    "source": "docs/art-requests/refs/brave-guy-atmosphere/plate_1-2_entry.webp"
+  },
+  "stage_thumb_1-3": {
+    "file": "stage_thumb_1-3.png",
+    "group": "stage_art",
+    "size": [
+      360,
+      280
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      350,
+      270
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "source screenshot; if scene changed, update using same actual current camera; never call target art runtime",
+    "source": "docs/art-requests/refs/brave-guy-atmosphere/plate_1-3_entry.webp"
+  },
+  "stage_thumb_1-4": {
+    "file": "stage_thumb_1-4.png",
+    "group": "stage_art",
+    "size": [
+      360,
+      280
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      350,
+      270
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "source screenshot; if scene changed, update using same actual current camera; never call target art runtime",
+    "source": "docs/art-requests/refs/brave-guy-atmosphere/plate_1-4_entry.webp"
+  },
+  "stage_thumb_2-1": {
+    "file": "stage_thumb_2-1.png",
+    "group": "stage_art",
+    "size": [
+      360,
+      280
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      350,
+      270
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "source screenshot; if scene changed, update using same actual current camera; never call target art runtime",
+    "source": "docs/art-requests/refs/brave-guy-atmosphere/plate_2-1_entry.webp"
+  },
+  "stage_thumb_2-2": {
+    "file": "stage_thumb_2-2.png",
+    "group": "stage_art",
+    "size": [
+      360,
+      280
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      350,
+      270
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "source screenshot; if scene changed, update using same actual current camera; never call target art runtime",
+    "source": "docs/art-requests/refs/brave-guy-atmosphere/plate_2-2_entry.webp"
+  },
+  "stage_thumb_3-0": {
+    "file": "stage_thumb_3-0.png",
+    "group": "stage_art",
+    "size": [
+      360,
+      280
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      350,
+      270
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "source screenshot; if scene changed, update using same actual current camera; never call target art runtime",
+    "source": "docs/art-requests/refs/brave-guy-atmosphere/plate_3-0_entry.webp"
+  },
+  "stage_thumb_3-1": {
+    "file": "stage_thumb_3-1.png",
+    "group": "stage_art",
+    "size": [
+      360,
+      280
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      350,
+      270
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "source screenshot; if scene changed, update using same actual current camera; never call target art runtime",
+    "source": "docs/art-requests/refs/brave-guy-atmosphere/plate_3-1_entry.webp"
+  },
+  "stage_thumb_3-2": {
+    "file": "stage_thumb_3-2.png",
+    "group": "stage_art",
+    "size": [
+      360,
+      280
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      350,
+      270
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "source screenshot; if scene changed, update using same actual current camera; never call target art runtime",
+    "source": "docs/art-requests/refs/brave-guy-atmosphere/plate_3-2_entry.webp"
+  },
+  "stage_thumb_3-3": {
+    "file": "stage_thumb_3-3.png",
+    "group": "stage_art",
+    "size": [
+      360,
+      280
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      350,
+      270
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "source screenshot; if scene changed, update using same actual current camera; never call target art runtime",
+    "source": "docs/art-requests/refs/brave-guy-atmosphere/plate_3-3_entry.webp"
+  },
+  "stage_thumb_3-4": {
+    "file": "stage_thumb_3-4.png",
+    "group": "stage_art",
+    "size": [
+      360,
+      280
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      350,
+      270
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "source screenshot; if scene changed, update using same actual current camera; never call target art runtime",
+    "source": "docs/art-requests/refs/brave-guy-atmosphere/plate_3-4_entry.webp"
+  },
+  "stage_thumb_3-5": {
+    "file": "stage_thumb_3-5.png",
+    "group": "stage_art",
+    "size": [
+      360,
+      280
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      350,
+      270
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "source screenshot; if scene changed, update using same actual current camera; never call target art runtime",
+    "source": "docs/art-requests/refs/brave-guy-atmosphere/plate_3-5_entry.webp"
+  },
+  "stage_thumb_3-6": {
+    "file": "stage_thumb_3-6.png",
+    "group": "stage_art",
+    "size": [
+      360,
+      280
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      350,
+      270
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "source screenshot; if scene changed, update using same actual current camera; never call target art runtime",
+    "source": "docs/art-requests/refs/brave-guy-atmosphere/plate_3-6_entry.webp"
+  },
+  "stage_thumb_3-7": {
+    "file": "stage_thumb_3-7.png",
+    "group": "stage_art",
+    "size": [
+      360,
+      280
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      350,
+      270
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "source screenshot; if scene changed, update using same actual current camera; never call target art runtime",
+    "source": "docs/art-requests/refs/brave-guy-atmosphere/plate_3-7_entry.webp"
+  },
+  "stage_thumb_4-1": {
+    "file": "stage_thumb_4-1.png",
+    "group": "stage_art",
+    "size": [
+      360,
+      280
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      350,
+      270
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "source screenshot; if scene changed, update using same actual current camera; never call target art runtime",
+    "source": "docs/art-requests/refs/brave-guy-atmosphere/plate_4-1_entry.webp"
+  },
+  "hero_portrait_brave": {
+    "file": "hero_portrait_brave.png",
+    "group": "hero_art",
+    "size": [
+      320,
+      242
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      310,
+      232
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "approved VISUAL REVISION 02 crop; no new character/face",
+    "source": "02_brave_guy/assets/source/pic/sheet/charactor04 original JPG"
+  },
+  "hero_portrait_angel": {
+    "file": "hero_portrait_angel.png",
+    "group": "hero_art",
+    "size": [
+      320,
+      242
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      310,
+      232
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "approved VISUAL REVISION 02 crop; no new character/face",
+    "source": "02_brave_guy/assets/source/pic/sheet/charactor02 original JPG"
+  },
+  "hero_portrait_nightmare": {
+    "file": "hero_portrait_nightmare.png",
+    "group": "hero_art",
+    "size": [
+      320,
+      242
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      310,
+      232
+    ],
+    "margin_px": 10,
+    "slice_T_R_B_L_px": null,
+    "note": "approved VISUAL REVISION 02 crop; no new character/face",
+    "source": "02_brave_guy/assets/source/pic/sheet/charactor11 original JPG"
+  },
+  "combat_brave_attack_normal": {
+    "file": "combat_brave_attack_normal.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      14,
+      12,
+      177,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_attack_pressed": {
+    "file": "combat_brave_attack_pressed.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      14,
+      12,
+      177,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_attack_disabled": {
+    "file": "combat_brave_attack_disabled.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      14,
+      12,
+      177,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_dodge_normal": {
+    "file": "combat_brave_dodge_normal.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      13,
+      12,
+      178,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_dodge_pressed": {
+    "file": "combat_brave_dodge_pressed.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      13,
+      12,
+      178,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_dodge_disabled": {
+    "file": "combat_brave_dodge_disabled.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      13,
+      12,
+      178,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_skill1_normal": {
+    "file": "combat_brave_skill1_normal.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      14,
+      12,
+      177,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_skill1_pressed": {
+    "file": "combat_brave_skill1_pressed.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      14,
+      12,
+      177,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_skill1_disabled": {
+    "file": "combat_brave_skill1_disabled.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      14,
+      12,
+      177,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_skill2_normal": {
+    "file": "combat_brave_skill2_normal.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      179,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_skill2_pressed": {
+    "file": "combat_brave_skill2_pressed.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      179,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_skill2_disabled": {
+    "file": "combat_brave_skill2_disabled.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      179,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_skill3_normal": {
+    "file": "combat_brave_skill3_normal.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_skill3_pressed": {
+    "file": "combat_brave_skill3_pressed.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_skill3_disabled": {
+    "file": "combat_brave_skill3_disabled.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_ult_normal": {
+    "file": "combat_brave_ult_normal.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      179,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_ult_pressed": {
+    "file": "combat_brave_ult_pressed.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      179,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_ult_disabled": {
+    "file": "combat_brave_ult_disabled.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      179,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_transform_normal": {
+    "file": "combat_brave_transform_normal.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      178
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_transform_pressed": {
+    "file": "combat_brave_transform_pressed.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      178
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_transform_disabled": {
+    "file": "combat_brave_transform_disabled.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      178
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_transform_ready": {
+    "file": "combat_brave_transform_ready.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      178
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_lock_normal": {
+    "file": "combat_brave_lock_normal.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_lock_pressed": {
+    "file": "combat_brave_lock_pressed.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_lock_disabled": {
+    "file": "combat_brave_lock_disabled.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_lock_off": {
+    "file": "combat_brave_lock_off.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_lock_on": {
+    "file": "combat_brave_lock_on.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_cycle_normal": {
+    "file": "combat_brave_cycle_normal.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      178
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_cycle_pressed": {
+    "file": "combat_brave_cycle_pressed.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      178
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_brave_cycle_disabled": {
+    "file": "combat_brave_cycle_disabled.png",
+    "group": "combat_brave",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      178
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_atlas_brave_normal": {
+    "file": "combat_atlas_brave_normal.png",
+    "group": "atlas",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_bbox": [
+      24,
+      24,
+      1230,
+      1227
+    ],
+    "margin_px": 24,
+    "slice_T_R_B_L_px": null,
+    "note": "1254×1254, 3×3 exact 418 cell, row-major attack,dodge,skill1,skill2,skill3,ult,transform,lock,cycle. No press/disabled logic change and no old alternate styles overwritten.",
+    "source": "GPT ImageGen"
+  },
+  "combat_atlas_brave_pressed": {
+    "file": "combat_atlas_brave_pressed.png",
+    "group": "atlas",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_bbox": [
+      24,
+      24,
+      1230,
+      1227
+    ],
+    "margin_px": 24,
+    "slice_T_R_B_L_px": null,
+    "note": "1254×1254, 3×3 exact 418 cell, row-major attack,dodge,skill1,skill2,skill3,ult,transform,lock,cycle. No press/disabled logic change and no old alternate styles overwritten.",
+    "source": "GPT ImageGen"
+  },
+  "combat_atlas_brave_disabled": {
+    "file": "combat_atlas_brave_disabled.png",
+    "group": "atlas",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_bbox": [
+      24,
+      24,
+      1230,
+      1227
+    ],
+    "margin_px": 24,
+    "slice_T_R_B_L_px": null,
+    "note": "1254×1254, 3×3 exact 418 cell, row-major attack,dodge,skill1,skill2,skill3,ult,transform,lock,cycle. No press/disabled logic change and no old alternate styles overwritten.",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_attack_normal": {
+    "file": "combat_angel_attack_normal.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_attack_pressed": {
+    "file": "combat_angel_attack_pressed.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_attack_disabled": {
+    "file": "combat_angel_attack_disabled.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_dodge_normal": {
+    "file": "combat_angel_dodge_normal.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_dodge_pressed": {
+    "file": "combat_angel_dodge_pressed.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_dodge_disabled": {
+    "file": "combat_angel_dodge_disabled.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_skill1_normal": {
+    "file": "combat_angel_skill1_normal.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_skill1_pressed": {
+    "file": "combat_angel_skill1_pressed.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_skill1_disabled": {
+    "file": "combat_angel_skill1_disabled.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_skill2_normal": {
+    "file": "combat_angel_skill2_normal.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      178
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_skill2_pressed": {
+    "file": "combat_angel_skill2_pressed.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      178
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_skill2_disabled": {
+    "file": "combat_angel_skill2_disabled.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      178
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_skill3_normal": {
+    "file": "combat_angel_skill3_normal.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      178
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_skill3_pressed": {
+    "file": "combat_angel_skill3_pressed.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      178
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_skill3_disabled": {
+    "file": "combat_angel_skill3_disabled.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      178
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_ult_normal": {
+    "file": "combat_angel_ult_normal.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      178
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_ult_pressed": {
+    "file": "combat_angel_ult_pressed.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      178
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_ult_disabled": {
+    "file": "combat_angel_ult_disabled.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      13,
+      180,
+      178
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_transform_normal": {
+    "file": "combat_angel_transform_normal.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_transform_pressed": {
+    "file": "combat_angel_transform_pressed.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_transform_disabled": {
+    "file": "combat_angel_transform_disabled.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_transform_ready": {
+    "file": "combat_angel_transform_ready.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_lock_normal": {
+    "file": "combat_angel_lock_normal.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_lock_pressed": {
+    "file": "combat_angel_lock_pressed.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_lock_disabled": {
+    "file": "combat_angel_lock_disabled.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_lock_off": {
+    "file": "combat_angel_lock_off.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_lock_on": {
+    "file": "combat_angel_lock_on.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_cycle_normal": {
+    "file": "combat_angel_cycle_normal.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_cycle_pressed": {
+    "file": "combat_angel_cycle_pressed.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_angel_cycle_disabled": {
+    "file": "combat_angel_cycle_disabled.png",
+    "group": "combat_angel",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_atlas_angel_normal": {
+    "file": "combat_atlas_angel_normal.png",
+    "group": "atlas",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_bbox": [
+      24,
+      25,
+      1230,
+      1225
+    ],
+    "margin_px": 24,
+    "slice_T_R_B_L_px": null,
+    "note": "1254×1254, 3×3 exact 418 cell, row-major attack,dodge,skill1,skill2,skill3,ult,transform,lock,cycle. No press/disabled logic change and no old alternate styles overwritten.",
+    "source": "GPT ImageGen"
+  },
+  "combat_atlas_angel_pressed": {
+    "file": "combat_atlas_angel_pressed.png",
+    "group": "atlas",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_bbox": [
+      24,
+      25,
+      1230,
+      1225
+    ],
+    "margin_px": 24,
+    "slice_T_R_B_L_px": null,
+    "note": "1254×1254, 3×3 exact 418 cell, row-major attack,dodge,skill1,skill2,skill3,ult,transform,lock,cycle. No press/disabled logic change and no old alternate styles overwritten.",
+    "source": "GPT ImageGen"
+  },
+  "combat_atlas_angel_disabled": {
+    "file": "combat_atlas_angel_disabled.png",
+    "group": "atlas",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_bbox": [
+      24,
+      25,
+      1230,
+      1225
+    ],
+    "margin_px": 24,
+    "slice_T_R_B_L_px": null,
+    "note": "1254×1254, 3×3 exact 418 cell, row-major attack,dodge,skill1,skill2,skill3,ult,transform,lock,cycle. No press/disabled logic change and no old alternate styles overwritten.",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_attack_normal": {
+    "file": "combat_nightmare_attack_normal.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_attack_pressed": {
+    "file": "combat_nightmare_attack_pressed.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_attack_disabled": {
+    "file": "combat_nightmare_attack_disabled.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_dodge_normal": {
+    "file": "combat_nightmare_dodge_normal.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_dodge_pressed": {
+    "file": "combat_nightmare_dodge_pressed.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_dodge_disabled": {
+    "file": "combat_nightmare_dodge_disabled.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      14,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_skill1_normal": {
+    "file": "combat_nightmare_skill1_normal.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_skill1_pressed": {
+    "file": "combat_nightmare_skill1_pressed.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_skill1_disabled": {
+    "file": "combat_nightmare_skill1_disabled.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_skill2_normal": {
+    "file": "combat_nightmare_skill2_normal.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_skill2_pressed": {
+    "file": "combat_nightmare_skill2_pressed.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_skill2_disabled": {
+    "file": "combat_nightmare_skill2_disabled.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_skill3_normal": {
+    "file": "combat_nightmare_skill3_normal.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      15,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_skill3_pressed": {
+    "file": "combat_nightmare_skill3_pressed.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      15,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_skill3_disabled": {
+    "file": "combat_nightmare_skill3_disabled.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      15,
+      180,
+      177
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_ult_normal": {
+    "file": "combat_nightmare_ult_normal.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_ult_pressed": {
+    "file": "combat_nightmare_ult_pressed.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_ult_disabled": {
+    "file": "combat_nightmare_ult_disabled.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      179
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_transform_normal": {
+    "file": "combat_nightmare_transform_normal.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      16,
+      180,
+      176
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_transform_pressed": {
+    "file": "combat_nightmare_transform_pressed.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      16,
+      180,
+      176
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_transform_disabled": {
+    "file": "combat_nightmare_transform_disabled.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      16,
+      180,
+      176
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_transform_ready": {
+    "file": "combat_nightmare_transform_ready.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      16,
+      180,
+      176
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_lock_normal": {
+    "file": "combat_nightmare_lock_normal.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      18,
+      180,
+      174
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_lock_pressed": {
+    "file": "combat_nightmare_lock_pressed.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      18,
+      180,
+      174
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_lock_disabled": {
+    "file": "combat_nightmare_lock_disabled.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      18,
+      180,
+      174
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_lock_off": {
+    "file": "combat_nightmare_lock_off.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      18,
+      180,
+      174
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_lock_on": {
+    "file": "combat_nightmare_lock_on.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      18,
+      180,
+      174
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_cycle_normal": {
+    "file": "combat_nightmare_cycle_normal.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      16,
+      180,
+      176
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_cycle_pressed": {
+    "file": "combat_nightmare_cycle_pressed.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      16,
+      180,
+      176
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_nightmare_cycle_disabled": {
+    "file": "combat_nightmare_cycle_disabled.png",
+    "group": "combat_nightmare",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      16,
+      180,
+      176
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "same center & hit area; preserve actual game aria, cooldown and skill unlock logic",
+    "source": "GPT ImageGen"
+  },
+  "combat_atlas_nightmare_normal": {
+    "file": "combat_atlas_nightmare_normal.png",
+    "group": "atlas",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_bbox": [
+      24,
+      24,
+      1230,
+      1221
+    ],
+    "margin_px": 24,
+    "slice_T_R_B_L_px": null,
+    "note": "1254×1254, 3×3 exact 418 cell, row-major attack,dodge,skill1,skill2,skill3,ult,transform,lock,cycle. No press/disabled logic change and no old alternate styles overwritten.",
+    "source": "GPT ImageGen"
+  },
+  "combat_atlas_nightmare_pressed": {
+    "file": "combat_atlas_nightmare_pressed.png",
+    "group": "atlas",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_bbox": [
+      24,
+      24,
+      1230,
+      1221
+    ],
+    "margin_px": 24,
+    "slice_T_R_B_L_px": null,
+    "note": "1254×1254, 3×3 exact 418 cell, row-major attack,dodge,skill1,skill2,skill3,ult,transform,lock,cycle. No press/disabled logic change and no old alternate styles overwritten.",
+    "source": "GPT ImageGen"
+  },
+  "combat_atlas_nightmare_disabled": {
+    "file": "combat_atlas_nightmare_disabled.png",
+    "group": "atlas",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_bbox": [
+      24,
+      24,
+      1230,
+      1221
+    ],
+    "margin_px": 24,
+    "slice_T_R_B_L_px": null,
+    "note": "1254×1254, 3×3 exact 418 cell, row-major attack,dodge,skill1,skill2,skill3,ult,transform,lock,cycle. No press/disabled logic change and no old alternate styles overwritten.",
+    "source": "GPT ImageGen"
+  },
+  "joystick_brave_base": {
+    "file": "joystick_brave_base.png",
+    "group": "joystick",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      244,
+      243
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "center unchanged; base and movable knob separate; preserve pointer capture, stick travel and existing CSS sizes",
+    "source": "GPT ImageGen"
+  },
+  "joystick_brave_knob": {
+    "file": "joystick_brave_knob.png",
+    "group": "joystick",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      13,
+      12,
+      178,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "center unchanged; base and movable knob separate; preserve pointer capture, stick travel and existing CSS sizes",
+    "source": "GPT ImageGen"
+  },
+  "joystick_angel_base": {
+    "file": "joystick_angel_base.png",
+    "group": "joystick",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      244,
+      243
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "center unchanged; base and movable knob separate; preserve pointer capture, stick travel and existing CSS sizes",
+    "source": "GPT ImageGen"
+  },
+  "joystick_angel_knob": {
+    "file": "joystick_angel_knob.png",
+    "group": "joystick",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      13,
+      12,
+      178,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "center unchanged; base and movable knob separate; preserve pointer capture, stick travel and existing CSS sizes",
+    "source": "GPT ImageGen"
+  },
+  "joystick_nightmare_base": {
+    "file": "joystick_nightmare_base.png",
+    "group": "joystick",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      244,
+      243
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "center unchanged; base and movable knob separate; preserve pointer capture, stick travel and existing CSS sizes",
+    "source": "GPT ImageGen"
+  },
+  "joystick_nightmare_knob": {
+    "file": "joystick_nightmare_knob.png",
+    "group": "joystick",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      13,
+      12,
+      178,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "center unchanged; base and movable knob separate; preserve pointer capture, stick travel and existing CSS sizes",
+    "source": "GPT ImageGen"
+  },
+  "combat_common_push_palm_normal": {
+    "file": "combat_common_push_palm_normal.png",
+    "group": "common",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "special palm follows existing palmAvailable override; common lock-off reference, optional pause/mute alt art. Preserve actual toggle semantics; original muted top button stays unless complete paired state chosen.",
+    "source": "GPT ImageGen"
+  },
+  "combat_common_push_palm_pressed": {
+    "file": "combat_common_push_palm_pressed.png",
+    "group": "common",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "special palm follows existing palmAvailable override; common lock-off reference, optional pause/mute alt art. Preserve actual toggle semantics; original muted top button stays unless complete paired state chosen.",
+    "source": "GPT ImageGen"
+  },
+  "combat_common_push_palm_disabled": {
+    "file": "combat_common_push_palm_disabled.png",
+    "group": "common",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      12,
+      12,
+      180,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "special palm follows existing palmAvailable override; common lock-off reference, optional pause/mute alt art. Preserve actual toggle semantics; original muted top button stays unless complete paired state chosen.",
+    "source": "GPT ImageGen"
+  },
+  "combat_common_lock_off_normal": {
+    "file": "combat_common_lock_off_normal.png",
+    "group": "common",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      13,
+      12,
+      178,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "special palm follows existing palmAvailable override; common lock-off reference, optional pause/mute alt art. Preserve actual toggle semantics; original muted top button stays unless complete paired state chosen.",
+    "source": "GPT ImageGen"
+  },
+  "combat_common_lock_off_pressed": {
+    "file": "combat_common_lock_off_pressed.png",
+    "group": "common",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      13,
+      12,
+      178,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "special palm follows existing palmAvailable override; common lock-off reference, optional pause/mute alt art. Preserve actual toggle semantics; original muted top button stays unless complete paired state chosen.",
+    "source": "GPT ImageGen"
+  },
+  "combat_common_lock_off_disabled": {
+    "file": "combat_common_lock_off_disabled.png",
+    "group": "common",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      13,
+      12,
+      178,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "special palm follows existing palmAvailable override; common lock-off reference, optional pause/mute alt art. Preserve actual toggle semantics; original muted top button stays unless complete paired state chosen.",
+    "source": "GPT ImageGen"
+  },
+  "combat_common_pause_normal": {
+    "file": "combat_common_pause_normal.png",
+    "group": "common",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      13,
+      12,
+      179,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "special palm follows existing palmAvailable override; common lock-off reference, optional pause/mute alt art. Preserve actual toggle semantics; original muted top button stays unless complete paired state chosen.",
+    "source": "GPT ImageGen"
+  },
+  "combat_common_pause_pressed": {
+    "file": "combat_common_pause_pressed.png",
+    "group": "common",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      13,
+      12,
+      179,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "special palm follows existing palmAvailable override; common lock-off reference, optional pause/mute alt art. Preserve actual toggle semantics; original muted top button stays unless complete paired state chosen.",
+    "source": "GPT ImageGen"
+  },
+  "combat_common_pause_disabled": {
+    "file": "combat_common_pause_disabled.png",
+    "group": "common",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      13,
+      12,
+      179,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "special palm follows existing palmAvailable override; common lock-off reference, optional pause/mute alt art. Preserve actual toggle semantics; original muted top button stays unless complete paired state chosen.",
+    "source": "GPT ImageGen"
+  },
+  "combat_common_sound_on_normal": {
+    "file": "combat_common_sound_on_normal.png",
+    "group": "common",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      13,
+      12,
+      178,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "special palm follows existing palmAvailable override; common lock-off reference, optional pause/mute alt art. Preserve actual toggle semantics; original muted top button stays unless complete paired state chosen.",
+    "source": "GPT ImageGen"
+  },
+  "combat_common_sound_on_pressed": {
+    "file": "combat_common_sound_on_pressed.png",
+    "group": "common",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      13,
+      12,
+      178,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "special palm follows existing palmAvailable override; common lock-off reference, optional pause/mute alt art. Preserve actual toggle semantics; original muted top button stays unless complete paired state chosen.",
+    "source": "GPT ImageGen"
+  },
+  "combat_common_sound_on_disabled": {
+    "file": "combat_common_sound_on_disabled.png",
+    "group": "common",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_bbox": [
+      13,
+      12,
+      178,
+      180
+    ],
+    "margin_px": 12,
+    "slice_T_R_B_L_px": null,
+    "note": "special palm follows existing palmAvailable override; common lock-off reference, optional pause/mute alt art. Preserve actual toggle semantics; original muted top button stays unless complete paired state chosen.",
+    "source": "GPT ImageGen"
+  }
+}
