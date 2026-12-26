@@ -116,3 +116,8 @@ V1 已退回；之前的實機預覽實際是 Chromium 軟體渲染、390×844 D
 
 ### 貼到新對話｜正式預設
 接手勇氣超人AR-075-M1，最新決議是全16關新版材質已獲使用者要求轉正式，不能再描述成只在評測模式可見。先讀本交接最後的正式預設節、material-mode.js及PLAN，核對正式無參數入口、mat4快取與22項測試；材料預設新版，materials=old僅供比較，正式存檔與解鎖不變。
+
+## 正式預設發布完成
+2026-12-26，PR #70已合併，正式發布提交 `49046a667b7c43b98a6e9abc917750acda8b4d05`。[Pages部署51894220401](https://github.com/littlebow11549/games/actions/runs/51894220401) success。
+一般入口 https://littlebow11549.github.io/games/02_brave_guy/ 的index／play已回傳mat4。線上以無參數根入口進入iframe（僅v快取參數，dev=false、material=true），驗證1-0、1-1、3-6、2-1、4-1均實際載入新版、可移動，無pageerror／shader error。全16關一般模式已於發布前逐關驗證。沒有評測參數也看得到，不更動正式存檔與解鎖。
+最新接續：全16關新版材質是正式預設；舊版僅materials=old比較。沿用本交接正式預設節及22項測試，不要再把一般入口描述成舊版或候選限定。
