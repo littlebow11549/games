@@ -6,7 +6,7 @@
 
 [無盡之戰｜EW-TEX-ALL　11 關 122 房逐房對照與燭龍 3D 候選](handoffs/2026-12-26-endless-war-all.md)
 
-[勇氣超人 AR-075-M1｜全16關新版材質正式預設已上線](handoffs/2026-12-26-brave-guy-materials-water.md)
+[勇氣超人 AR-075-M1／QA1｜全16關正式材質，雙核心32次複核完成、真機待驗](handoffs/2026-12-26-brave-guy-materials-water.md)
 
 [無盡之戰｜EW-TEX-01-R2 依 AR-103 重做遊戲內材質、三場評測直達](handoffs/2026-12-26-endless-war-kunlun.md)
 
