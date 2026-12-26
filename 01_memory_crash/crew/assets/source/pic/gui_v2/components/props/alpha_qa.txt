@@ -1,0 +1,14 @@
+power_row native 1254x1254 alpha0=1162182 partial=409984 opaque=350 bounds=120,378,1130,878 center=253
+power_row final 1024x1024 alpha0=775689 partial=272226 opaque=661 bounds=98,309,923,717 center=253
+power_col native 1254x1254 alpha0=1169051 partial=402936 opaque=529 bounds=397,69,854,1170 center=253
+power_col final 1024x1024 alpha0=780098 partial=267303 opaque=1175 bounds=324,56,698,955 center=253
+power_blast native 1254x1254 alpha0=949974 partial=621466 opaque=1076 bounds=91,91,1158,1163 center=253
+power_blast final 1024x1024 alpha0=634206 partial=412438 opaque=1932 bounds=74,74,945,950 center=253
+power_color native 1254x1254 alpha0=863511 partial=708536 opaque=469 bounds=144,153,1101,1111 center=253
+power_color final 1024x1024 alpha0=576756 partial=470531 opaque=1289 bounds=118,125,899,907 center=253
+timed_bomb native 1254x1254 alpha0=768245 partial=803695 opaque=576 bounds=112,105,1138,1158 center=253
+timed_bomb final 1024x1024 alpha0=512918 partial=534457 opaque=1201 bounds=91,85,929,946 center=253
+ice_overlay native 1254x1254 alpha0=1252574 partial=317781 opaque=2161 bounds=93,102,1160,1154 center=0
+ice_overlay final 1024x1024 alpha0=836348 partial=208026 opaque=4202 bounds=76,84,947,943 center=0
+treasure_locked native 1254x1254 alpha0=745017 partial=827101 opaque=398 bounds=82,180,1171,1047 center=253
+treasure_locked final 1024x1024 alpha0=498178 partial=549451 opaque=947 bounds=67,147,956,855 center=253
