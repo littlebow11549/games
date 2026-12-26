@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[勇氣超人 AR-075-M1｜全16關材質、牆面及物件；手機全關預覽部署中](handoffs/2026-12-26-brave-guy-materials-water.md)
+[勇氣超人 AR-075-M1｜全16關材質、牆面及物件；手機16關預覽已上線（待實際試玩）](handoffs/2026-12-26-brave-guy-materials-water.md)
 
 [無盡之戰｜EW-TEX-01-R2 依 AR-103 重做遊戲內材質、三場評測直達](handoffs/2026-12-26-endless-war-kunlun.md)
 
