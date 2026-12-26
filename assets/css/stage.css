@@ -24,7 +24,6 @@ button,select{font:inherit;color:inherit}button{cursor:pointer;background:none;b
 #world .art.on{opacity:1;transform:none}
 #world .square .art-bg{left:auto;right:0;width:auto;height:100%;aspect-ratio:1;max-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 30%);mask:linear-gradient(90deg,transparent,#000 30%)}
 #world .art-fg{right:9%;bottom:0;height:86%;width:auto;translate:calc(var(--px,0)*-22px) calc(var(--py,0)*-10px);transition:translate .3s linear}
-#world [data-art=memory-crash] .art-fg{right:40%;height:62%;bottom:19%}
 #world [data-art=endless-war] .art-fg{right:0;height:84%;bottom:0}
 
 /* Logo artwork and the play button share one width; the height term keeps tall logos below the header on short screens. */
@@ -54,14 +53,12 @@ button,select{font:inherit;color:inherit}button{cursor:pointer;background:none;b
 .game-card{position:relative;grid-column:span 4;border-radius:18px;overflow:hidden;background:#0004}
 .few-1 .game-card{grid-column:span 12}.few-2 .game-card{grid-column:span 6}
 .mosaic [data-game-id=star-journey]{grid-column:span 8}.mosaic [data-game-id=endless-war]{grid-column:span 8}
-.mosaic [data-game-id=meow-palm]{order:-3}.mosaic [data-game-id=star-journey]{order:-2}.mosaic [data-game-id=endless-war]{order:-1}
+.mosaic [data-game-id=memory-crash]{order:-3}.mosaic [data-game-id=star-journey]{order:-2}.mosaic [data-game-id=endless-war]{order:-1}
 .mosaic [data-game-id=porter],.mosaic [data-game-id=card-pack],.mosaic [data-game-id=lucky-wheel]{order:1}
-.mosaic [data-game-id=survival-spin],.mosaic [data-game-id=christmas-star],.mosaic [data-game-id=memory-crash]{order:2}
+.mosaic [data-game-id=survival-spin],.mosaic [data-game-id=christmas-star],.mosaic [data-game-id=meow-palm]{order:2}
 .tile{position:absolute;inset:0;display:block}
 .tile .art{transition:transform .6s var(--out)}.tile:hover .art{transform:scale(1.03)}
 .tile .art-blur{display:none}.tile .art-fg{height:96%;right:4%;bottom:0}
-[data-game-id=memory-crash] .tile .art-fg{height:80%;right:52%;bottom:4%}
-.mosaic [data-game-id=memory-crash] .art-fg{height:66%;right:auto;left:1%;bottom:20%}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,#0004 34%,transparent 58%)}
 .tile-logo{position:absolute;z-index:1;left:22px;bottom:22px;width:min(56%,270px);height:34%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 3px 8px #0008);transition:transform .35s var(--out)}
 .tile-info{position:absolute;z-index:1;left:22px;right:22px;bottom:20px;font-size:14px;line-height:1.6;color:#ffffffe0;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .35s var(--out)}.tile-info strong{position:absolute;clip-path:inset(50%)}
@@ -77,7 +74,7 @@ footer{padding:0 var(--edge) 40px;font-size:13px;color:var(--faint)}
  .stage{min-height:600px;max-height:860px}
  #world::after{background:linear-gradient(0deg,var(--tint) 29%,color-mix(in srgb,var(--tint) 78%,transparent) 42%,transparent 66%),linear-gradient(180deg,#0007,transparent 18%)}
  #world .art-bg{height:72%}#world .square .art-bg{left:50%;right:auto;height:auto;width:max(100%,72svh);translate:-50%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
- #world .art-fg,#world [data-art=endless-war] .art-fg{height:auto;width:108%;right:-14%;bottom:36%}#world [data-art=memory-crash] .art-fg{height:auto;width:66%;right:17%;bottom:37%}
+ #world .art-fg,#world [data-art=endless-war] .art-fg{height:auto;width:108%;right:-14%;bottom:36%}
  .copy{--logo-w:min(270px,70vw,32svh);text-align:center}.copy h1{margin-inline:auto}.hero-kind{margin-top:12px;font-size:13px}.hero-text{margin:6px auto 16px;font-size:15px;line-height:1.6}.play{width:100%;min-height:54px}
  .rail{gap:8px;margin-top:16px;padding-bottom:18px;scroll-snap-type:x proximity}.pick{flex:0 0 92px;height:72px;border-radius:10px}.pick[aria-pressed=true]{box-shadow:0 0 0 2px #fff}
  .all{padding-top:44px}.kinds{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
