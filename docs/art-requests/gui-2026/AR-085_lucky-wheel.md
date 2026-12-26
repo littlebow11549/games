@@ -1,6 +1,6 @@
 # AR-085 幸運轉盤：GUI 全局升級
 
-- 狀態：**第2步25元件及七獎品圖示V4已交，使用者要求接入獨立遊戲預覽；正式版不動**
+- 狀態：**第2步25元件及七獎品圖示V4已交，獨立預覽已接入並通過Chrome測試（b5247f8）；正式版不動**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/`
@@ -70,3 +70,6 @@ Fast V3 除兩張橘色圖外，需從既有 `aria-pressed` toggle 取得狀態�
 
 ## 2026-12-26 V4 七圖示修正
 熊隊長要求現金、免費轉動、儲值加碼、積分、金幣、神秘禮物、再試一次都重新設計。CMS [df3cf11](https://github.com/mootech-asia/cms_system/commit/df3cf1139204fb82b114951860a570c6401cf5e3)，七真透明 PNG 192×192、外8px全透明、原生GPT圖、對照板與 QA；保留 V3 與共用 SVG。使用者「趕快套入遊戲」，授權獨立預覽接入，不改獎池、機率、價格、玩法、正式版；預覽待實測。
+
+## 2026-12-26 V4 實際遊戲預覽
+[CMS b5247f8](https://github.com/mootech-asia/cms_system/commit/b5247f812e16c1313c496f8d02c048469c6c996c)（`preview/ar085-gui-v4`）；`?gui=ar085-v4` 開啟，預覽資料獨立，正式 main 不變。32檔、25版控素材、七新icon僅取代Lucky CMS icon對應，遊戲中心 Porter 獎池配圖保留。實際 Chrome 7/7，320/390/1440、英韓泰和繁中/日文Hub直開，控制54px，Shop同寬，Fast toggled aria-pressed 與 ON/OFF，無橫向溢出、無JS錯；未進行實際抽獎或實體手機。等使用者確認獨立公開預覽部署，不變更正式版。
