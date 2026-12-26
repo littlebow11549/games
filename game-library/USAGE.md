@@ -137,6 +137,7 @@
 | E46 | 目標圖與遊戲內材質對照 | - | scene-match | 不適用 | 適用 | 評測 | 適用 | 適用 | [中樞、影廊與燭龍祭壇](../docs/handoffs/2026-12-26-endless-war-kunlun.md) 分開驗場景與戰鬥。[逐作判斷](https://github.com/littlebow11549/skill-library/blob/main/notes/games/handoffs/2026-12-26-scene-match.md) |
 | QA46 | 場景及首領模型取證 | - | scene-match-dragon | 不適用 | 適用 | 評測 | 適用 | 適用 | [E46 逐房與實戰](../docs/handoffs/2026-12-26-endless-war-all.md) 適用各作三維場景與首領，平面棋盤無需模型。 |
 | QA47 | 同鏡模型動作及多段出擊 | - | scene-motion-master | 不適用 | 適用 | 評測 | 適用 | 適用 | [E46 三連擊與場景驗收](../docs/handoffs/2026-12-26-endless-war-master.md) 將模型展示、實戰畫面與逐擊判定分開驗證。 |
+| QA48 | 盤身接地與髮尾慣性 | - | scene-motion-atelier | 不適用 | 適用 | 評測 | 適用 | 適用 | [E46 場景與燭龍](../docs/handoffs/2026-12-26-endless-war-atelier.md) 核對蒙皮頂點、髮根固定與減少動態。 |
 
 ## 2026-12-26 勇氣超人 AR-075-M1 全16關
 採用 S05／T11／材質光影與 imagegen 原創材質。16關各自指定地板及牆面，木材／地毯／大理石／鋪石／球場／玉石／黑曜石按場景使用；標準模型表面資料、建築與室內牆面細節、有水處動水均接入候選。全16關本機手機尺寸可移動、可觸控攻擊，無缺檔／例外／shader error；原生觸控搖桿測試通過。20項相關測試通過。真機效能與使用者視覺驗收待辦。[逐關證據](../docs/handoffs/2026-12-26-brave-guy-materials-water.md)。

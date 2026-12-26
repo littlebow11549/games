@@ -1,5 +1,5 @@
 import { zhulongMaster } from "./zhulong-master.js";
-import { masterOn, studioOn } from '../core/config.js';
+import { atelierOn, masterOn, studioOn } from '../core/config.js';
 import { surface } from './terrain-art.js';
 // Between sky and earth (5-2): two great gilt wheels in a violet dusk, the winch, the loose carriage, the gaze
 // that walks the candle gallery, two singers around a sleeping heart, a street that hangs the wrong way up,
@@ -73,7 +73,7 @@ const GAZE = `
   void main(){ float n=texture2D(noise,at.xz*.16+vec2(time*.4,0.)).r, k=1.-abs(at.z-edge)/1.1;
     gl_FragColor=vec4(mix(vec3(1.,.55,.18),vec3(1.,.95,.72),k)*(.8+.5*n),smoothstep(0.,.35,k)*.82); }`;
 
-function extras({ sys, stage, map, root, keep, mats, basic, glow, instances, set, box, flat, clock, rail, noise, gem, gemMat, WORLDSPACE }) {
+function extras({ sys, stage, map, root, keep, mats, basic, glow, instances, set, box, flat, clock, rail, noise, gem, gemMat, halos, WORLDSPACE }) {
   const { data } = sys, { g } = stage, creature = beastMaterials(keep), [hx, hz] = HUB, one = new Kit();
   if (mats.scale) creature.scale = mats.scale;
   // ---------- the two wheels ----------
@@ -124,7 +124,14 @@ function extras({ sys, stage, map, root, keep, mats, basic, glow, instances, set
   const teeth = instances(arrowGeo, basic(GOLD, .85), 24, 'RimArrows', rim);
   const flame = instances(keep(new THREE.TetrahedronGeometry(.2, 0)), basic(0xffb24a), 26, 'Embers');
   // Build the studio sculpt with the rest of the level, before the boss enters.
-  const readyDragon = masterOn() ? zhulongMaster(keep) : studioOn() ? zhulong(keep, creature) : null;
+  const readyDragon = masterOn() ? zhulongMaster(keep, atelierOn()) : studioOn() ? zhulong(keep, creature) : null;
+  const atelier=atelierOn() && surface('heavens');
+  if (atelier) {
+    // Warm reflected light from the well keeps the expression legible
+    // against the sunset. No extra point light or shadow pass.
+    const face=readyDragon.head.getObjectByName('Face');
+    if (face) face.material.emissive.setHex(0x4c281c);
+  }
   let dragon = null, sway = 0;
 
   return {
@@ -156,6 +163,17 @@ function extras({ sys, stage, map, root, keep, mats, basic, glow, instances, set
       const inBoss = id === 'boss' || near(hx, hz, 26); rim.visible = inBoss && sys.fallen > 0; if (rim.visible) { const dir = sys.day ? 1 : -1; if (!still) sway += dt * dir * data.arena.drift / rimR; for (let i = 0; i < 24; i++) { const a = i / 24 * TAU + sway, r = rimR + 1.6; set(teeth, i, Math.cos(a) * r, .04, Math.sin(a) * r, .9, 1, .9, -a + (dir > 0 ? 0 : Math.PI)); } teeth.instanceMatrix.needsUpdate = true; }
       gem.visible = inBoss; gemMat.emissive.setHex(sys.day ? 0x3fb4d8 : 0x7a5cff);
       flame.visible = !!dragon && !dragon.f.dead;
+      if(atelier){
+        // Retract the floating orbits to the altar during combat so the
+        // lower coils and telegraphs are not hidden by the rear arcs.
+        const combat=flame.visible;
+        halos.forEach((m,i)=>{
+          m.position.y=combat ? 1.72-.35*i : 3.04+.3*i;
+          m.scale.setScalar(combat ? .72 : 1.12);
+        });
+        if(combat)gem.position.y=2.56;
+        gem.scale.set(1.65,2.67,1.65).multiplyScalar(combat ? .77 : 1);
+      }
       if (dragon) {
         const { f: b, head, eyes, root: body } = dragon; if (b.dead) { dragon = null; flame.visible = false; return; }
         b.bar.visible = false;

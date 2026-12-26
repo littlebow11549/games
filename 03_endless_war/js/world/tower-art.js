@@ -1,3 +1,4 @@
+import { atelier } from './atelier-industry.js';
 import { industry, tackDrum } from './master-industry.js';
 // Thunder tower (3-2). Each floor is a terrace of war drums on concentric galleries round one drum
 // column; only the floor the party stands on is drawn, and the lifts carry the view between them.
@@ -42,6 +43,7 @@ export function installTowerArt(sys) {
     f.group.add(deck); rooms[r.id] = deck;
     drumBody(f.kit, r, sys.floorOf[r.id] === 4 ? PLUM : LACQUER);
     industry(f.kit, r, deck, 'tower');
+    atelier(f.kit, r, deck, 'tower', sys, mats, keep, clock);
   }
 
   // ---------- galleries round the axis, far below the decks ----------

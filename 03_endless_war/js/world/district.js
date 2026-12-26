@@ -1,3 +1,4 @@
+import { atelierDistrict } from './atelier-district.js';
 import { masterDistrict } from './master-district.js';
 import { studioDistrict } from './studio-district.js';
 import * as THREE from 'three';
@@ -58,6 +59,7 @@ function scenery(root,map,keep,time) {
   });
   layer.renderOrder=-7;
   root.add(layer);
+  return art;
 }
 
 // A continuous run of treads follows each straight span. Only the elbows overlap.
@@ -134,7 +136,8 @@ export function district(root,stage,keep,time) {
   if (!views[map.stage]) return;
   studioDistrict(root,stage,keep,time);
   masterDistrict(root,stage,keep);
-  scenery(root,map,keep,time);
+  const chart=scenery(root,map,keep,time);
+  atelierDistrict(root,stage,keep,time,chart);
   const deck=treads(root,map,keep);
   const zone=map.stage, port=zone==='2-1',temple=zone==='2-2',reactor=zone==='1-2';
   const casing=temple?0x15443f:port?0x593b28:0x203547;

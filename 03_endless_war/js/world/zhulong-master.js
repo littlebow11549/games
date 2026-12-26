@@ -2,6 +2,7 @@
 // the visual rig. Cooldowns, telegraphs, movement and hit tests stay in Foe.
 import * as T from 'three';
 import { Shell, sculpt } from './zhulong-studio.js';
+import { atelierCurves, atelierSection, hookBands, atelierMane, flowHair } from './zhulong-atelier.js';
 
 const { sin, cos, PI, min, max, exp } = Math;
 const v = (x=0,y=0,z=0) => new T.Vector3(x,y,z);
@@ -11,7 +12,7 @@ const joints = 42, collar = 38, rise = 28;
 
 // A single sweep from tail to skull. The last fourteen frames are the neck.
 // Weight by path position instead of height so stacked coils move independently.
-function spine(keep, mat) {
+function masterCurves() {
   const points = [];
   for (let i=0;i<=48;i++) {
     const t=i/48, a=2.4-12.7*t, r=2.62-.92*t;
@@ -20,28 +21,42 @@ function spine(keep, mat) {
   points.push(v(1.44,2.5,.68),v(1.45,2.56,-.37),v(.69,2.52,-.68),v(.08,2.52,.13),v(0,2.8,.73));
   const coil=new T.CatmullRomCurve3(points);
   const neck=new T.CatmullRomCurve3([points.at(-1),v(0,3.75,1),v(0,5.44,.42),v(0,6.7,.05),v(0,7.88,.29)]);
+  return {coil,neck};
+}
+function spine(keep, mat, atelier) {
+  const {coil,neck}=atelier ? atelierCurves() : masterCurves();
   const shell=new Shell(), ids=[], weights=[];
   const frames=[], rows=112, sides=18, bend=92;
   for (let j=0;j<=rows*2;j++) {
     const a=j/2, upper=a>=bend, u=upper?(a-bend)/(rows-bend):a/bend;
     const spline=upper?neck:coil, p=spline.getPointAt(u), d=spline.getTangentAt(u);
     // Parallel transport the underbelly round the inside of the final coil.
-    const x=v().crossVectors(d,v(0,-1,0)).normalize();
+    let x,z,r;
+    if(atelier){
+      ({x,z}=atelierSection(d,u,upper,p.y));
+      r=1;
+    } else {
+    x=v().crossVectors(d,v(0,-1,0)).normalize();
     if (a>bend-5) x.lerp(v(1,0,0),smooth(a,bend-5,bend)).normalize();
-    const z=v().crossVectors(x,d).normalize();
+    z=v().crossVectors(x,d).normalize();
     x.crossVectors(d,z).normalize();
-    const r=upper ? .81-.37*u : .79*min(1,u*7+.035)+.042*sin(PI*u);
+    r=upper ? .81-.37*u : .79*min(1,u*7+.035)+.042*sin(PI*u);
+    }
     const index=upper?rise+u*(joints-rise):rise*u;
     const joint=min(joints-1,Math.floor(index)), b=index-joint;
-    frames.push((angle,lift,color)=>{
+    const sample=(angle,lift)=>p.clone().addScaledVector(x,sin(angle)*r*lift)
+      .addScaledVector(z,cos(angle)*r*lift);
+    const frame=(angle,lift,color,position)=>{
       ids.push(joint,joint+1,0,0);
       weights.push(1-b,b,0,0);
-      return shell.point(p.clone().addScaledVector(x,sin(angle)*r*lift)
-        .addScaledVector(z,cos(angle)*r*lift),color);
-    });
+      return shell.point(position??sample(angle,lift),color);
+    };
+    frame.sample=sample;
+    frames.push(frame);
   }
   // Bed of lacquer, with an ivory belly and overlapping raised diamond plates.
-  const redBed=new T.Color(0x821524), bellyBed=new T.Color(0xa15640);
+  const plateStart=atelier ? 168 : bend*2;
+  const redBed=new T.Color(atelier ? 0x62132b : 0x821524), bellyBed=new T.Color(0xa15640);
   const tile=new T.Color(0x99182b), bright=new T.Color(0xd6403b);
   const bone=new T.Color(0xffe2c5), copper=new T.Color(0xd48559);
   const gold=new T.Color(0xf6bd58), gleam=new T.Color(0xffe3a6);
@@ -53,7 +68,7 @@ function spine(keep, mat) {
   for (let j=1;j<rows*2;j+=2) for(let i=0;i<sides;i++) {
     const a=2*PI*(i+((j>>1)%2)*.5)/sides, w=PI/sides*1.045;
     const pale=cos(a)>.70;
-    if (pale && j>=bend*2-3) continue;
+    if (pale && j>=plateStart-3) continue;
     const tint=pale?bone:tile.clone().lerp(bright,.25+.28*cos(a*.8+j*.43)**2);
     const edge=pale?copper:tile, hi=pale?bone:bright;
     const k=frames[j](a,1.058,tint);
@@ -63,7 +78,7 @@ function spine(keep, mat) {
     for(let q=1;q<=4;q++)shell.index.push(k,k+q%4+1,k+q);
   }
   // Wide overlapping ventral plates, individually bevelled along the lower edge.
-  for(let j=bend*2;j<=rows*2-2;j+=2) {
+  for(let j=plateStart;j<=rows*2-2;j+=2) {
     for(let i=-6;i<=6;i++) {
       const a=i*.139, shade=bone.clone().lerp(copper,.51*Math.abs(i/6));
       const k=frames[j](a,1.106-.054*cos(a*2),shade);
@@ -73,7 +88,8 @@ function spine(keep, mat) {
     }
   }
   // Fine gold meander set on the outside of the scales. It inherits their skin weights.
-  for(const start of [37,90,141]) {
+  if (atelier) hookBands(shell,frames);
+  else for(const start of [37,90,141]) {
     const step=[0,0,0,0,0,1,2,3,4,4,4,4,4,3,2,1,1,1,1,2,3,4,5,5,5,5,5];
     for(let i=0;i<step.length;i++) {
       const a=-PI/2-.19*step[i], j=start+i;
@@ -146,9 +162,9 @@ function vestment(keep,mat,light) {
   return group;
 }
 
-export function zhulongMaster(keep) {
+export function zhulongMaster(keep, atelier=false) {
   const root=new T.Group(), head=new T.Group();
-  root.name='ZhulongMaster'; head.name='ZhulongHead';
+  root.name=atelier?'ZhulongAtelier':'ZhulongMaster'; head.name='ZhulongHead';
   // The original bust was 1.38x. Leave enough room to read the long neck
   // while keeping the eye line visible above the combat UI.
   head.scale.set(.81,.87,.82);
@@ -157,11 +173,11 @@ export function zhulongMaster(keep) {
   }));
   const hide=material(.48,.17), skin=material(.76), metal=material(.34,.36);
   const light=keep(new T.MeshBasicMaterial({color:amber,toneMapped:false}));
-  const {mesh,bones,rest}=spine(keep,hide), cape=vestment(keep,skin,light);
+  const {mesh,bones,rest}=spine(keep,hide,atelier), cape=vestment(keep,skin,light);
   root.add(mesh,head,cape);
   const face=new Shell(), horns=new Shell();
   sculpt(face,horns,true);
-  const hair=mane(keep,skin);
+  const hair=atelier ? atelierMane(keep,skin) : mane(keep,skin);
   for(const {m} of hair) head.add(m);
   head.add(face.mesh(keep,skin,'Face'),horns.mesh(keep,metal,'Antlers'));
   const eyes=[], brows=[];
@@ -245,7 +261,8 @@ export function zhulongMaster(keep) {
     head.rotation.set(-.57-.29*windup+.53*hit+.66*drop,yaw,-yaw*.30+drop*.32);
     cape.position.copy(bones[collar].position);
     cape.quaternion.copy(bones[collar].quaternion);
-    for(const {m,side,layer} of hair) {
+    if(atelier) flowHair(hair,dt,t,yaw,windup,hit,drop,still);
+    else for(const {m,side,layer} of hair) {
       const swish=still?0:sin(t*2.45-layer*.84+side*.28);
       m.rotation.set(.044*swish+.14*windup-hit*(.33-layer*.07)-drop*.13,
         side*(swish*.072+.08*windup+.24*hit)-yaw*.21,.065*swish+.05*side*hit);

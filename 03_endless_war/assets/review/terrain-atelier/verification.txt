@@ -1,0 +1,14 @@
+11 stages, 122 rooms + 5 alternates. Decoded PNG/JSON: {'base': 127, 'old': 127, 'new': 127} complete triples 127/127.
+base/old: 127/127 different; three smallest RGB MAE: [(4.357, '1-2-vault'), (5.597, '1-1-secret'), (5.76, '4-1-vault')]
+old/new: 127/127 different; three smallest RGB MAE: [(4.484, '1-1-secret'), (4.587, '4-2-arena'), (5.053, '1-2-vault')]
+base/new: 127/127 different; three smallest RGB MAE: [(7.628, '1-2-vault'), (8.446, '1-1-secret'), (9.153, '1-2-secret')]
+NOTE: 10 tower captures omit floor in JSON. Verify floor visually.
+PASS metadata, pairing and image integrity
+{"framesChecked":185,"minimumAdjacentDot":0.9086394459542458,"old":"ZhulongMaster","hairs":64,"rootPinned":true,"fps":[24,30,60,120],"inertia":true,"reducedMotion":true}
+zhulong_gaze [ [ 71, 1.5299999999999998 ] ]
+zhulong_coil [ [ 77, 2.83 ] ]
+zhulong_flame [ [ 59, 2.83 ] ]
+zhulong_ambush [ [ 60, 2.83 ], [ 95, 2.83 ], [ 131, 2.83 ] ]
+zhulong_daynight [ [ 120, 2.83 ] ]
+Foe.update synchronization passed { runs: 120, impacts: 168 }
+{ n: 168, maxSink: 0, worst: 0.011943896056455811, verts: 14955 }

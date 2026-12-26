@@ -1,0 +1,11 @@
+{
+  "id": "scene-motion-atelier",
+  "date": "2026-12-26",
+  "title": "E46 燭龍盤身接地與髮尾動態",
+  "source": "無盡之戰 5-2 自製 3D 燭龍，EW-MASTER-R2 內部驗收",
+  "use": "兩版模型採同組模擬戰鬥狀態，左側 u7，右側 u8。另驗證變形後的頂點與實戰鏡頭。",
+  "tags": "無盡之戰 場景 角色 蒙皮 頭髮 動作",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "d451d5a182734b41aa914ee75026df1ee45d1316fef677a5052ae4914832ffca"
+}

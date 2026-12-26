@@ -1,7 +1,8 @@
+import {skylight,iceVeins,brocade} from './kunlun-atelier.js';
 import { terraceLight, patina, prism } from './kunlun-master.js';
 // AR-103 finishes. All ornament is in object or floor space. The same rooms,
 // colliders, light-floor shapes and clock drive both variants.
-import { masterOn, studioOn } from '../core/config.js';
+import { atelierOn, masterOn, studioOn } from '../core/config.js';
 import * as THREE from 'three';
 import { surface } from './terrain-art.js';
 const tau = 2*Math.PI;
@@ -73,8 +74,8 @@ export function paving(c,w,h,finish,size) {
           const a=t*.42+k*4.1+m*3.55;
           c.lineTo(x0+Math.sin(a)*.16+Math.cos(2.1*a)*.082+t*.062*(m===1?-1:1),stride*t/22);
         }
-        c.strokeStyle=dark?'#afcde235':'#83523340'; c.lineWidth=.022; c.stroke();
-        c.translate(.023,0); c.strokeStyle='#ffffff47'; c.stroke();
+        c.strokeStyle=dark?(atelierOn()?'#afcde214':'#afcde235'):'#83523340'; c.lineWidth=.022; c.stroke();
+        c.translate(.023,0); c.strokeStyle=atelierOn()?'#ffffff21':'#ffffff47'; c.stroke();
       }
       c.restore();
     }
@@ -83,7 +84,7 @@ export function paving(c,w,h,finish,size) {
       c.fillStyle='#c0ae8591';c.fillRect(a-.18,b,.36,.022);c.fillRect(a,b-.18,.022,.36);
     }
   }
-  if(dark) {
+  if(dark && !atelierOn()) {
     for(let i=0;i<4;i++)crest(c,w/2+(i%2?3:-3),i<2?2.6:h-4,.91,i%2?Math.PI:0);
   }
 }
@@ -105,7 +106,11 @@ export function sanctuary(c,x,z,r) {
   }
   for(let j=0;j<8;j++) {
     const a=(j+.5)*Math.PI/4, d=boss ? (masterOn()?4.89:4.36) : 4.95;
-    crest(c,x+d*Math.cos(a),z+d*Math.sin(a),boss?.87:.95,a+Math.PI/2);
+    if(atelierOn()) {
+      c.save();c.translate(x+d*Math.cos(a),z+d*Math.sin(a));c.rotate(a+Math.PI/2);
+      const f=new Path2D('M-1.23 .14 Q-.43 .16 -.29 -.15 C.11 -.7 .51 -.14 .2 -.04 Q.01 .07 .049 -.11 M-.32 .17 Q.16 .18 .54 -.14 Q.84 -.35 1.03 -.04 Q.77 -.19 .58 .04 Q.19 .34 -.32 .17Z');
+      c.fillStyle='#136269';c.fill(f);trace(c,f,metal(c,0,0,1.1),.047);c.restore();
+    }else crest(c,x+d*Math.cos(a),z+d*Math.sin(a),boss?.87:.95,a+Math.PI/2);
   }
   pool(c,x,z,4.3,'#1a2446ad');
 }
@@ -118,7 +123,7 @@ export function grounding(c,room,solids) {
     c.save();c.translate(x,z);c.rotate(.73);
     const g=c.createLinearGradient(0,0,r+l,0);
     if(masterOn()){
-      g.addColorStop(0,'#0c1233b8');g.addColorStop(.95,'#18244482');g.addColorStop(1,'#2f344763');
+      g.addColorStop(0,atelierOn()?'#0c12335b':'#0c1233b8');g.addColorStop(.95,atelierOn()?'#18244423':'#18244482');g.addColorStop(1,atelierOn()?'#2f344700':'#2f344763');
     }else{
     g.addColorStop(0,'#141633bb');g.addColorStop(.75,'#17254669');g.addColorStop(1,'#202a4514');
     }
@@ -147,6 +152,7 @@ export function skyMaterial(keep,atlas,mat,boss,night) {
     vec3 mainSky=texture2D(heavens,vec2(u,(v+${boss?'2.':'0.'})/3.)).rgb;
     vec3 darkSky=texture2D(heavens,vec2(u,(v+1.)/3.)).rgb;
     ${masterOn() && boss ? 'mainSky=mix(mainSky,vec3(dot(mainSky,vec3(.35,.55,.1))),.26)*vec3(.99,1.,.94);' : ''}
+    ${atelierOn()?'darkSky*=.79;':''}
     col=mix(mainSky,darkSky,twilight*${boss?'.58':'1.'});
     // The eye:`);
   return tex;
@@ -191,6 +197,8 @@ export function polishDeck(mat,night,shadow,boss) {
         outgoingLight+=vec3(1.,.76,.43)*sparkle*stria*.25*(1.-dusk);
         outgoingLight*=1.-.26*gilded;
         ${masterOn()?terraceLight:''}
+      ${atelierOn()?skylight:''}
+        ${atelierOn()&&boss?'outgoingLight*=vec3(1.23,1.01,.94);':''}
         ` : ''}
         #include <opaque_fragment>`);
   };
@@ -262,6 +270,12 @@ export function refractCrystal(mat,env,noise,boss,night) {
       ` : ''}
       outgoingLight+=vec3(.57,.86,.87)*(1.-smoothstep(-.94,-.14,jewel.y));
         ${masterOn()?prism:''}
+      ${atelierOn()?iceVeins:''}
+      ${atelierOn()&&boss?`
+        vec3 azure=mix(vec3(.002,.14,.33),vec3(.046,.73,.92),.45+.4*normal.x+.13*shard);
+        outgoingLight=.28*outgoingLight+azure*(.48+.47*step(.0,plane.x))
+             +vec3(.23,.46,.53)*pow(clamp(.28-jewel.y,0.,1.),2.)+.66*bevel;
+      `:''}
       #include <opaque_fragment>`);
   };
 }
@@ -324,6 +338,7 @@ export function lightSilk(mat,center) {
     light*=vec3(.91,.82,.7)*(.79+.32*n);
     ${masterOn() ? 'float boundary=min(abs(radius-5.2),abs(radius-7.8)); light=mix(light,vec3(.96,.84,.63),.69)+vec3(.34,.28,.17)*exp(-boundary*5.)+.087*vec3(plank*seam);' : ''}
     light+=vec3(.36,.30,.20)*(exp(-fret*43.)+.42*exp(-lattice*38.)+.8*lace);
+    ${atelierOn()?brocade:''}
     ` : ''}
     float blink=`);
 }

@@ -1,3 +1,4 @@
+import { atelier } from './atelier-industry.js';
 import { industry, fittings } from './master-industry.js';
 // Storm city (3-1). Islands hang on chains over the cloud sea; dungeon coordinates throughout.
 import * as THREE from 'three';
@@ -36,6 +37,7 @@ export function installStormArt(sys) {
     dressRoom(kit, r);
     const deck = new THREE.Mesh(deckGeo, deckMaterial(keep, r, clock, noise));
     industry(kit, r, deck, 'sky');
+    atelier(kit, r, deck, 'sky', sys, mats, keep, clock);
     if (r.id !== 'train' && r.id !== 'secret') pool(kit, ['glow', 'ceramic', 'cloth', 'wood', 'brass']);
     const group = kit.build(mats, keep, 'Island_' + r.id);
     deck.position.set(r.cx, 0, r.cz); deck.scale.set(r.w, 1, r.h); deck.receiveShadow = true; deck.name = 'Deck_' + r.id;

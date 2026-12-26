@@ -1,3 +1,4 @@
+import { atelier } from './atelier-industry.js';
 import { industry, fittings } from './master-industry.js';
 // Core furnace (4-2): basalt ring around the crucible, the two core pipes, molten channels with lit
 // edges, nozzle smoke and fire, pump wheels, cooling towers, the ore track and the furnace creatures.
@@ -66,6 +67,7 @@ export function installForgeArt(sys) {
     deck.position.set(r.cx, 0, r.cz); deck.scale.set(r.w, 1, r.h); deck.receiveShadow = true; deck.name = 'Deck_' + r.id; root.add(deck);
     const kit = kits.get(r.id);
     industry(kit, r, deck, 'forge');
+    atelier(kit, r, deck, 'forge', sys, mats, keep, clock);
     kit.box('rock', ROCK, r.cx, -.75, r.cz, r.w + .5, 1.4, r.h + .5);
     kit.box('rock', ROCKDARK, r.cx, -2.6, r.cz, r.w + 1.6, 2.3, r.h + 1.6);
     kit.box('rock', DEEP, r.cx, -5, r.cz, r.w + 3, 2.6, r.h + 3);

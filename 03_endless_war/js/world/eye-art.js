@@ -1,4 +1,5 @@
-import { masterOn } from '../core/config.js';
+import {sunCourt,cornice,detail,marquetry,altarFlare} from './kunlun-atelier.js';
+import { atelierOn, masterOn } from '../core/config.js';
 import { capital, threshold, sightline } from './kunlun-master.js';
 import { skyMaterial, polishDeck, grounding, burnish, refractCrystal, crown, enamel, lightSilk, glowWell } from './kunlun-finish.js';
 import { surface, clad, cutCrystal } from './terrain-art.js';
@@ -91,6 +92,7 @@ export function installSkyArt(sys, look) {
   if (surface('column')) mats.column = clad(keep, keep(mats.ceramic.clone()), 'column', 1, .5);
   if (surface('scale-red')) mats.scale = clad(keep, keep(new THREE.MeshStandardMaterial({roughness:.32, metalness:.16})), 'scale-red', 1, .125);
   const atlas=surface('heavens'), master=atlas && masterOn();
+  const atelier=atlas && atelierOn(), court=atelier && keep(sunCourt(g));
   if(atlas){
     mats.gold=keep(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.26}));
     mats.turquoise=keep(new THREE.MeshStandardMaterial({roughness:.2}));
@@ -119,7 +121,7 @@ export function installSkyArt(sys, look) {
   const kits = new Map(map.rooms.map(r => [r.id, new Kit()]));
   for (const r of map.rooms) {
     const deck = new THREE.Mesh(flat, deckMaterial(keep, r, clock, noise, look.decks[r.id], { wet: '0.', warm: '#5a4a68',
-      finish: atlas ? c => { grounding(c,r,sys.solids); if(master) threshold(c,r); } : null }));
+      finish: atlas ? c => { grounding(c,r,sys.solids); if(master) threshold(c,r); if(atelier) marquetry(c,r,!look.eye); } : null }));
     if(atlas) polishDeck(deck.material,sky.night,r.id==='shadowpath',!look.eye);
     deck.position.set(r.cx, 0, r.cz); deck.scale.set(r.w, 1, r.h); deck.receiveShadow = true; deck.name = 'Deck_' + r.id; root.add(deck);
     const kit = kits.get(r.id);
@@ -161,7 +163,11 @@ export function installSkyArt(sys, look) {
 
   // ---------- cover and set pieces ----------
   const kitAt = (x, z) => kits.get((map.rooms.find(r => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1) ?? map.rooms[0]).id);
-  for (const [x, z, q, kind] of sys.solids) look.prop(kitAt(x, z), x, z, q, kind);
+  for (const [x, z, q, kind] of sys.solids) {
+    const room=kitAt(x,z);
+    look.prop(room,x,z,q,kind);
+    if(atelier && (kind!=='conduit'||look.eye)) detail(room,x,z,q,kind);
+  }
   look.decor(kits, map, rand);
   for (const [id, kit] of kits) {
     const group=kit.build(mats, keep, look.name + '_' + id, false);
@@ -203,12 +209,13 @@ export function installSkyArt(sys, look) {
   else cutCrystal(gemMat);
   if(master) for(const m of [gemMat,rail,mats.turquoise])sightline(m,sky.hero);
   const gem = new THREE.Mesh(gemGeo, gemMat); gem.position.set(cx, 4, cz); gem.scale.set(1.35, 2.6, 1.35);
+  if(atelier)altarFlare(root,keep,cx,cz,sky.night,!look.eye);
   if(master) { gem.castShadow=true; if(!look.eye)gem.scale.set(1.65,2.67,1.65); } root.add(gem);
-  const halos = [2.1, 2.7, 3.3].map((r, i) => { const m = new THREE.Mesh(keep(new THREE.TorusGeometry(r, atlas ? [.047,.064,.092][i] : .07, atlas ? 10 : 6, atlas ? 80 : 48)), rail); m.position.set(cx, 3.6 + i * .3, cz); root.add(m); return m; });
+  const halos = [2.1, 2.7, 3.3].map((r, i) => { const m = new THREE.Mesh(keep(new THREE.TorusGeometry(r, atlas ? (atelier ? [.066,.091,.103][i] : [.047,.064,.092][i]) : .07, atlas ? 10 : 6, atlas ? 80 : 48)), rail); m.position.set(cx, (atelier && !look.eye ? 3.04 : 3.6) + i * .3, cz); root.add(m); return m; });
   if(atlas){
     if(master) for (const m of halos) {
       m.castShadow=true;
-      if (!look.eye) m.scale.setScalar(1.13);
+      if (!look.eye) m.scale.setScalar(atelier?1.12:1.13);
     }
     const sockets=keep(new THREE.SphereGeometry(.21,20,12));
     const rims=keep(new THREE.TorusGeometry(.21,.048,7,28));
@@ -242,7 +249,7 @@ export function installSkyArt(sys, look) {
   spikeKit.hoop('glow', RED, 0, .08, 0, .42, .045, 0, Math.PI / 2, 18);
   const thorn = spikeKit.build(mats, keep, 'SpikeMarker', false), guards = [];
   let wave = 0;
-  const more = look.extras?.({ sys, stage, map, root, keep, mats, basic, glow, instances, set, box, flat, clock, rail, noise, gem, gemMat, WORLDSPACE });
+  const more = look.extras?.({ sys, stage, map, root, keep, mats, basic, glow, instances, set, box, flat, clock, rail, noise, gem, gemMat, halos, WORLDSPACE });
 
   return {
     actor(f) {
@@ -260,6 +267,7 @@ export function installSkyArt(sys, look) {
       sky.night.value = e; sky.soon.value = sys.soon && !still ? 1 : 0;
       const want = sys.day ? (sys.soon ? .25 + .75 * sys.left / sys.warning() : 1) : (sys.soon ? .28 * (1 - sys.left / sys.warning()) : 0);
       sky.lid.value += (want - sky.lid.value) * Math.min(1, dt * 5);
+      if(court)court.cast(h);
       sky.hero.value.set(h.x, h.z); look.eye ? eyeAt.set(h.x * .9 + 5, h.z - 15) : eyeAt.set(1e6, 1e6);
       const mix = pair => shade.copy(pair[0]).lerp(pair[1], e);
       g.scene.fog?.color.copy(mix(fogs)); g.scene.background?.copy?.(shade);
@@ -281,8 +289,8 @@ export function installSkyArt(sys, look) {
       const work = sys.prompt; dial.visible = !!work; if (work) { const r = 1.1 + .1 * Math.cos(time * 4); dial.position.set(work.x, .1, work.z); dial.scale.set(r, 1, r); }
       mirror.rotation.y = Math.sin(time * .8) * .25; mirror.position.y = 2.3 + Math.sin(time * 1.4) * .08; slit.scale.x = sys.locked === 'night' || (!sys.locked && !sys.day) ? .5 : .1;
       face.material.color.setHex(sys.locked === 'night' ? 0x6d8cff : 0xffe9a8);
-      gem.rotation.y = time * .35; gem.position.y = (master && !look.eye ? 3.32 : 4) + Math.sin(time * .9) * .14; gemMat.emissiveIntensity = .6 + .35 * Math.sin(time * 2) + wave * .8;
-      halos.forEach((m, i) => { m.rotation.set(Math.PI / 2 + (atlas ? (master ? (look.eye ? -.30 : .12) : -.43) : 0) + Math.sin(time * .5 + i) * (atlas ? .12 : .22), 0, time * .3 * (i % 2 ? 1 : -1)); }); orrery.forEach((m, i) => m.rotation.set(time * .5 + i, time * .3 * (i ? 1 : -1), 0));
+      gem.rotation.y = time * .35 + (atelier && look.eye?.32:0); gem.position.y = (master && !look.eye ? (atelier?2.92:3.32) : 4) + Math.sin(time * .9) * .14; gemMat.emissiveIntensity = .6 + .35 * Math.sin(time * 2) + wave * .8;
+      halos.forEach((m, i) => { m.rotation.set(Math.PI / 2 + (atlas ? (master ? (look.eye ? (atelier?-.21:-.30) : (atelier?-.11:.12)) : -.43) : 0) + Math.sin(time * .5 + i) * (atlas ? .12 : .22), 0, time * .3 * (i % 2 ? 1 : -1)); }); orrery.forEach((m, i) => m.rotation.set(time * .5 + i, time * .3 * (i ? 1 : -1), 0));
       const room = stage.activeRoom, dark = room?.id === look.dark ? e : 0;
       veilMat.uniforms.dark.value += (dark - veilMat.uniforms.dark.value) * Math.min(1, dt * 4); veil.visible = veilMat.uniforms.dark.value > .02; veil.position.set(h.x, .05, h.z - 5);
       let d = 0; if (veil.visible) for (const f of g.foes) if (!f.dead && !f.def.isProp && f.room === look.dark && d < 24) f.def.isBoss ? set(embers, d++, f.x + f.face.x * 1.6, 4.1, f.z + f.face.z * 1.6, 3.2 + .4 * Math.sin(time * 5)) : set(embers, d++, f.x, f.def.height * .62, f.z, .8 + f.radius * .6);
@@ -398,7 +406,10 @@ export function colonnade(kits, map, rand) {
       const x = r.x0 + r.w * i / n; if (doors.some(d => Math.abs(d - x) < 2.4)) { last = null; continue; }
       const h = 2.2 + rand() * 1.6;
       kit.drum(surface('column') ? 'column' : 'ceramic', MARBLE, x, h / 2 - .4, z, .26, .32, h, 8); kit.box('gilt', GOLD, x, h - .36, z, .8, .14, .8);
-      if(masterOn() && surface('heavens'))capital(kit,x,h,z);
+      if(masterOn() && surface('heavens')) {
+        capital(kit,x,h,z);
+        if(atelierOn())cornice(kit,r,x,h,z,last,i);
+      }
       if(surface('heavens'))for(const y of [.03,h-.52,h-.74])kit.hoop('gold',GOLD,x,y,z,.31,.038,0,Math.PI/2,16);
       for (let k = 0; k < 4; k++) {
         const a=x+(rand()-.5)*.7, b=.3+rand()*h*.8, radius=.16+rand()*.14;
@@ -415,7 +426,7 @@ function decor(kits, map, rand) {
   const at = id => [kits.get(id), map.byId[id]];
   { // The great ring that holds the core, seen past the last wall.
     const [kit, r] = at('core');
-    for (const [rad, y] of [[13, -1.5], [10, .4], [7, 2]]) { kit.hoop('ceramic', MARBLE, r.cx, y, r.z0 - 13, rad, .5, 0, Math.PI / 2, 56); kit.hoop('gilt', GOLD, r.cx, y + .5, r.z0 - 13, rad, .14, 0, Math.PI / 2, 56); }
+    for (const [rad, y] of [[13, -1.5], [10, .4], [7, 2]]) { kit.hoop(atelierOn() && surface('heavens')?'jasper':'ceramic', MARBLE, r.cx, y, r.z0 - 13, rad, .5, 0, Math.PI / 2, 56); kit.hoop('gilt', GOLD, r.cx, y + .5, r.z0 - 13, rad, .14, 0, Math.PI / 2, 56); }
     kit.drum('glow', 0xfff0c0, r.cx, 1, r.z0 - 13, .5, 2.4, 9, 10);
   }
   { // Cable-car window, facing the light of the core.

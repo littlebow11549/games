@@ -331,7 +331,9 @@ export class Game {
       if (dt > 0) { this.step(dt); stepped = true; }
       const h = this.party.active;
       this.camRig.update(real, h, { x: h.vx, z: h.vz }, this.trauma, this.time, this.fx.ultimates?.pushIn);
-      this.sun.position.set(h.x - 8, 16, h.z + 6); this.sun.target.position.set(h.x, 0, h.z);
+      if(this.sun.userData.court)this.sun.position.set(h.x-10,16,h.z-11);
+      else this.sun.position.set(h.x - 8, 16, h.z + 6);
+      this.sun.target.position.set(h.x, 0, h.z);
       this.hud.update(real);
       this.foeOverlays?.draw(this.foes, this.camera, this.party.targetLock.target, h);
       this.renderer.render(this.scene, this.camera);

@@ -663,7 +663,7 @@ async function boot() {
     start.focus({ preventScroll: true });
   }
   // Optional Quick Pass shortcuts. Reuse normal encounters, camera and controls.
-  if (quickPass && q.get('show') === 'skills' && ['art','studio','master'].includes(q.get('terrain')) && game.phase === 'combat') {
+  if (quickPass && q.get('show') === 'skills' && ['art','studio','master','atelier'].includes(q.get('terrain')) && game.phase === 'combat') {
     const scene=q.get('vista'), stage=game.stage;
     if ((stage.id==='5-1' && scene==='core') || (stage.id==='5-2' && scene==='boss')) {
       stage.jumpToBoss({ review:true });

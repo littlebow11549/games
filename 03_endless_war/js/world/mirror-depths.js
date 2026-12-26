@@ -1,3 +1,4 @@
+import { atelierDistrict } from './atelier-district.js';
 import { masterDistrict, refractMemory } from './master-district.js';
 import { mirrorGlaze } from './studio-light.js';
 import { artOn, masterOn } from '../core/config.js';
@@ -283,6 +284,8 @@ export function installDepths(stage) {
   }
   map.rooms.forEach(reflect);
   masterDistrict(group,stage,keep,memory);
+  const atelierClock={value:0};
+  atelierDistrict(group,stage,keep,atelierClock,abyss,memory);
   const updateFragments=installFragments(stage,group,keep);
   const archGeo=keep(new THREE.TorusGeometry(1,.065,8,40,Math.PI));
   const portals=[];
@@ -425,6 +428,7 @@ export function installDepths(stage) {
       shadows.update();
       const time=g.reduceMotion?0:stage.time;
       updateFragments(time);
+      atelierClock.value=time;
       const lens=stage.keys.has('lens');
       for(const {l,veil,lightRing,seal,opened,closed} of portals){
         const open=l.lock?stage.openLocks.has(l.i):lens;
