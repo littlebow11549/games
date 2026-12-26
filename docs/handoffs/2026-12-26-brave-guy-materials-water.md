@@ -96,3 +96,8 @@ V1 已退回；之前的實機預覽實際是 Chromium 軟體渲染、390×844 D
 
 ### 最新貼到新對話
 接手 littlebow11549/games《勇氣超人》AR-075-M1全16關與PR #69，最新是全關材質版本，不是兩關代表樣。讀本交接最後一節、PLAN及material-profiles.js；採用S05／T11與imagegen原創材質。全16關本機進場及操作、20項測試通過；先核對全關手機預覽連結的線上部署與快取mat3，再收實體手機試玩／視覺意見，不可把瀏覽器取景當真機驗收。
+
+## 公開預覽已上線
+2026-12-26，PR #69 已合併，發布提交 `97161dca2f5d7ddf3311146dbff779ea0136e21f`。[GitHub Pages部署51891419110](https://github.com/littlebow11549/games/actions/runs/51891419110) success；線上play.html已回傳mat3，12/12新材質HTTP200，材質配置包含16關，真實線上選關畫面16個關卡均可選。
+手機入口：https://littlebow11549.github.io/games/02_brave_guy/play.html?dev=all&materials=new&previewStage=all&q=2
+操作：選關 → 選角色 → 進入遊戲。評測模式沿用原角色選擇流程，使用獨立存檔。實體手機幀率與使用者認可仍待本次試玩；不把線上瀏覽器取景當真機。
