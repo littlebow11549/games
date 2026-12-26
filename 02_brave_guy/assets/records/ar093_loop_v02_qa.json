@@ -1,0 +1,247 @@
+{
+ "note": "AR-093 loops v02. Cut from the FLAC masters; measured only, not approved by ear. bgm_boss_lan keeps loop v01.",
+ "switch": "?music=new",
+ "crossfadeMs": 45,
+ "tracks": [
+  {
+   "file": "brave_guy_bgm04_boss_folaidiKing_ar093_loop_v02",
+   "start": 25.5081,
+   "end": 76.9989,
+   "duration": 51.4908,
+   "waveMatch": 0.036,
+   "gainDb": 1.5,
+   "ogg": {
+    "lufs": -13.5,
+    "truePeak": -2.5,
+    "samplesOff": 0,
+    "joinStep": 0.0745,
+    "usualStepP99": 0.1334,
+    "bytes": 1161920
+   },
+   "mp3": {
+    "lufs": -13.6,
+    "truePeak": -3.0,
+    "samplesOff": 0,
+    "joinStep": 0.0561,
+    "usualStepP99": 0.1354,
+    "bytes": 1237293
+   }
+  },
+  {
+   "file": "brave_guy_bgm06_boss_guan_ar093_loop_v02",
+   "start": 14.0107,
+   "end": 69.0307,
+   "duration": 55.02,
+   "waveMatch": 0.036,
+   "gainDb": 1.8,
+   "ogg": {
+    "lufs": -13.5,
+    "truePeak": -3.0,
+    "samplesOff": 0,
+    "joinStep": 0.0357,
+    "usualStepP99": 0.1295,
+    "bytes": 1257626
+   },
+   "mp3": {
+    "lufs": -13.5,
+    "truePeak": -3.1,
+    "samplesOff": 0,
+    "joinStep": 0.0397,
+    "usualStepP99": 0.1323,
+    "bytes": 1321965
+   }
+  },
+  {
+   "file": "brave_guy_bgm11_boss_midKing_ar093_loop_v02",
+   "start": 20.254,
+   "end": 79.7249,
+   "duration": 59.4709,
+   "waveMatch": 0.18,
+   "gainDb": 2.1,
+   "ogg": {
+    "lufs": -13.4,
+    "truePeak": -3.0,
+    "samplesOff": 0,
+    "joinStep": 0.0803,
+    "usualStepP99": 0.1362,
+    "bytes": 1341257
+   },
+   "mp3": {
+    "lufs": -13.5,
+    "truePeak": -3.3,
+    "samplesOff": 0,
+    "joinStep": 0.0601,
+    "usualStepP99": 0.1387,
+    "bytes": 1428525
+   }
+  },
+  {
+   "file": "brave_guy_bgm12_boss_qian_ar093_loop_v02",
+   "start": 18.2406,
+   "end": 80.085,
+   "duration": 61.8444,
+   "waveMatch": 0.315,
+   "gainDb": 2.1,
+   "ogg": {
+    "lufs": -13.5,
+    "truePeak": -2.4,
+    "samplesOff": 0,
+    "joinStep": 0.0023,
+    "usualStepP99": 0.1362,
+    "bytes": 1429041
+   },
+   "mp3": {
+    "lufs": -13.5,
+    "truePeak": -2.7,
+    "samplesOff": 0,
+    "joinStep": 0.0031,
+    "usualStepP99": 0.1381,
+    "bytes": 1485549
+   }
+  },
+  {
+   "file": "brave_guy_bgm15_brave_ar093_loop_v02",
+   "start": 36.7149,
+   "end": 89.9618,
+   "duration": 53.2469,
+   "waveMatch": 0.185,
+   "gainDb": 1.5,
+   "ogg": {
+    "lufs": -13.4,
+    "truePeak": -3.1,
+    "samplesOff": 0,
+    "joinStep": 0.0466,
+    "usualStepP99": 0.1321,
+    "bytes": 1223290
+   },
+   "mp3": {
+    "lufs": -13.5,
+    "truePeak": -3.2,
+    "samplesOff": 0,
+    "joinStep": 0.0274,
+    "usualStepP99": 0.1343,
+    "bytes": 1279341
+   }
+  },
+  {
+   "file": "brave_guy_bgm21_stage_1_0_dorm_ar093_loop_v02",
+   "start": 14.2174,
+   "end": 70.7913,
+   "duration": 56.5739,
+   "waveMatch": 0.025,
+   "gainDb": 2.0,
+   "ogg": {
+    "lufs": -13.3,
+    "truePeak": -2.6,
+    "samplesOff": 0,
+    "joinStep": 0.0083,
+    "usualStepP99": 0.1287,
+    "bytes": 1251946
+   },
+   "mp3": {
+    "lufs": -13.5,
+    "truePeak": -2.7,
+    "samplesOff": 0,
+    "joinStep": 0.0065,
+    "usualStepP99": 0.1309,
+    "bytes": 1359405
+   }
+  },
+  {
+   "file": "brave_guy_bgm22_stage_1_1_school_corridor_ar093_loop_v02",
+   "start": 2.1861,
+   "end": 61.115,
+   "duration": 58.9289,
+   "waveMatch": 0.085,
+   "gainDb": 2.1,
+   "ogg": {
+    "lufs": -13.4,
+    "truePeak": -2.5,
+    "samplesOff": 0,
+    "joinStep": 0.0088,
+    "usualStepP99": 0.1148,
+    "bytes": 1300155
+   },
+   "mp3": {
+    "lufs": -13.5,
+    "truePeak": -2.8,
+    "samplesOff": 0,
+    "joinStep": 0.0099,
+    "usualStepP99": 0.1167,
+    "bytes": 1415853
+   }
+  },
+  {
+   "file": "brave_guy_bgm26_stage_2_1_dark_forest_ar093_loop_v02",
+   "start": 21.0877,
+   "end": 81.5344,
+   "duration": 60.4467,
+   "waveMatch": 0.368,
+   "gainDb": 1.4,
+   "ogg": {
+    "lufs": -13.4,
+    "truePeak": -2.6,
+    "samplesOff": 0,
+    "joinStep": 0.0696,
+    "usualStepP99": 0.1315,
+    "bytes": 1391683
+   },
+   "mp3": {
+    "lufs": -13.5,
+    "truePeak": -2.6,
+    "samplesOff": 0,
+    "joinStep": 0.0512,
+    "usualStepP99": 0.1323,
+    "bytes": 1452141
+   }
+  },
+  {
+   "file": "brave_guy_bgm37_talk_ar093_loop_v02",
+   "start": 23.5895,
+   "end": 80.2181,
+   "duration": 56.6286,
+   "waveMatch": 0.094,
+   "gainDb": -0.4,
+   "ogg": {
+    "lufs": -15.1,
+    "truePeak": -5.1,
+    "samplesOff": 0,
+    "joinStep": 0.0196,
+    "usualStepP99": 0.1017,
+    "bytes": 1341843
+   },
+   "mp3": {
+    "lufs": -15.3,
+    "truePeak": -4.9,
+    "samplesOff": 0,
+    "joinStep": 0.0204,
+    "usualStepP99": 0.1033,
+    "bytes": 1360557
+   }
+  },
+  {
+   "file": "brave_guy_bgm38_title_ar093_loop_v02",
+   "start": 28.3484,
+   "end": 83.5647,
+   "duration": 55.2163,
+   "waveMatch": 0.268,
+   "gainDb": 2.1,
+   "ogg": {
+    "lufs": -13.4,
+    "truePeak": -2.3,
+    "samplesOff": 0,
+    "joinStep": 0.0245,
+    "usualStepP99": 0.1398,
+    "bytes": 1288607
+   },
+   "mp3": {
+    "lufs": -13.5,
+    "truePeak": -2.0,
+    "samplesOff": 0,
+    "joinStep": 0.0318,
+    "usualStepP99": 0.1421,
+    "bytes": 1326573
+   }
+  }
+ ]
+}

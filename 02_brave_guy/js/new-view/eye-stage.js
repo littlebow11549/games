@@ -3,15 +3,15 @@
 import * as T from '../../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from '../../vendor/three/addons/utils/BufferGeometryUtils.js';
-import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stage-art/route-data.js?v=20261225lt';
-import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261225lt';
-import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261225lt';
-import {traceOutline} from './outline.js?v=20261225lt';
-import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261225lt';
-import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261225lt';
-import {buildRoom,surfaceTexture} from './eye-room.js?v=20261225lt';
-import {dressFx,fxSamples} from './campus-fx.js?v=20261225lt';
-import {EYE_THEMES} from './eye-themes.js?v=20261225lt';
+import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stage-art/route-data.js?v=20261226tx';
+import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261226tx';
+import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226tx';
+import {traceOutline} from './outline.js?v=20261226tx';
+import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226tx';
+import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261226tx';
+import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226tx';
+import {dressFx,fxSamples} from './campus-fx.js?v=20261226tx';
+import {EYE_THEMES} from './eye-themes.js?v=20261226tx';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
 const PI=Math.PI,DAIS=.24;
@@ -37,22 +37,24 @@ export async function prepareEyeStage(id,{renderer,quality}){
   // Collision keeps answering to the original fixtures, whatever is drawn.
   const meta={...game.meta,boundary:fixtureWalkBoundary(ground,data.props)};
   const decor=theme.decor||[],glbs=[...new Set([...props.filter(p=>!isTree(p)),...decor,...(theme.islands||[])].filter(p=>!isPlanter(p)).map(p=>p.glb))];
-  const outdoor=!theme.room;
+  const outdoor=!theme.room,tex=theme.textures,sheet=f=>textures.loadAsync(new URL('eye-textures/'+f,art).href);
   const loads=await Promise.allSettled([
-    textures.loadAsync(new URL(data.floor.map,cinema).href),
+    tex?sheet(tex.floor):textures.loadAsync(new URL(data.floor.map,cinema).href),
     textures.loadAsync(new URL('foliage.webp',campus).href),
     outdoor?textures.loadAsync(new URL('horizon.webp',campus).href):null,
     outdoor?textures.loadAsync(new URL('ground_grass.webp',campus).href):null,
+    tex?sheet(tex.wall):null,
+    tex?sheet(tex.brass):null,
     ...(theme.campus||[]).map(f=>models.loadAsync(new URL(f+'.glb',campus).href)),
     ...glbs.map(f=>models.loadAsync(new URL(f,f.startsWith('night-tripo/')?art:cinema).href)),
   ]);
   const bad=loads.find(l=>l.status==='rejected');
   if(bad){for(const l of loads)if(l.status==='fulfilled'&&l.value){if(l.value.scene)freeModel(l.value);else l.value.dispose();}throw bad.reason;}
-  const [floorMap,foliage,horizon,grass,...rest]=loads.map(l=>l.value);
+  const [floorMap,foliage,horizon,grass,wallMap,brassMap,...rest]=loads.map(l=>l.value);
   const kits=Object.fromEntries((theme.campus||[]).map((f,i)=>[f,rest[i]])),gltf=new Map(glbs.map((f,i)=>[f,rest[(theme.campus||[]).length+i]]));
   let used=false;
   return {meta,get available(){return !used;},dress(world,sun,camera,hero,fx){
-    used=true;return dress({id,theme,data,props,game,ground,outdoor,scene:world,sun,camera,hero,fx,renderer,quality,floorMap,foliage,horizon,grass,kits,gltf});
+    used=true;return dress({id,theme,data,props,game,ground,outdoor,scene:world,sun,camera,hero,fx,renderer,quality,floorMap,foliage,horizon,grass,wallMap,brassMap,kits,gltf});
   }};
 }
 function freeModel(m){m.scene.traverse(o=>{if(!o.isMesh)return;o.geometry.dispose();for(const mat of[].concat(o.material)){for(const v of Object.values(mat))if(v?.isTexture)v.dispose();mat.dispose();}});}
@@ -94,8 +96,8 @@ export function lineUp(item,rect,{solid,taken}){
 }
 const span=p=>{const c=Math.abs(Math.cos(p.yaw||0)),s=Math.abs(Math.sin(p.yaw||0));return {x:p.x,z:p.z,hw:(p.w*c+p.d*s)/2,hd:(p.w*s+p.d*c)/2};};
 
-function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx,renderer,quality,floorMap,foliage,horizon,grass,kits,gltf}){
-  resetShared();setMood(theme.mood);shared.seeThrough.value=1;
+function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx,renderer,quality,floorMap,foliage,horizon,grass,wallMap,brassMap,kits,gltf}){
+  const tex=theme.textures;resetShared();setMood(theme.mood);shared.seeThrough.value=1;
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;shared.wind.value=calm?.25:1;
   const root=new T.Group();root.name=id+' | Eye level';
   const own=[],keep=o=>(own.push(o),o),low=quality?.shadows===false;
@@ -160,6 +162,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   // Tall pieces standing against a wall come and go with that wall.
   const wallOf=p=>{if(outdoor||p.h<2||isPlanter(p))return '';const q=span(p),near=[['West',q.x-q.hw-rect[0]],['North',q.z-q.hd-rect[1]],['East',rect[2]-q.x-q.hw],['South',rect[3]-q.z-q.hd]].sort((a,b)=>a[1]-b[1])[0];return near[1]<1.1?near[0]:'';};
   const attached=[],byModel=new Map();for(const p of placed)if(!isPlanter(p)){const k=p.glb+'|'+wallOf(p);byModel.set(k,[...(byModel.get(k)||[]),p]);}
+  if(brassMap){keep(brassMap);brassMap.colorSpace=T.SRGBColorSpace;brassMap.wrapS=brassMap.wrapT=T.RepeatWrapping;brassMap.flipY=false;brassMap.anisotropy=4;}
   const pivot=new T.Object3D(),shift=new T.Matrix4(),part=new T.Matrix4();let triangles=0;
   for(const [key,list] of byModel){
     const [file,wall]=key.split('|');
@@ -168,7 +171,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
     shift.makeTranslation(-mid.x,-box.min.y,-mid.z);
     source.traverse(o=>{
       if(!o.isMesh)return;
-      for(const m of[].concat(o.material)){if(!m.userData.eye){m.userData.eye=true;m.metalness=0;m.metalnessMap=null;m.roughness=Math.max(.7,m.roughness);seeThrough(m);const lift=Object.entries(theme.lift||{}).find(([k])=>file.includes(k))?.[1]??theme.modelLift;if(lift){m.emissiveMap=m.map;m.emissive=new T.Color(lift);m.emissiveIntensity=1;}}}
+      for(const m of[].concat(o.material)){if(!m.userData.eye){m.userData.eye=true;if(brassMap&&m.name==='bronze'){m.map?.dispose();m.map=brassMap;}m.metalness=0;m.metalnessMap=null;m.roughness=Math.max(.7,m.roughness);seeThrough(m);const lift=Object.entries(theme.lift||{}).find(([k])=>file.includes(k))?.[1]??theme.modelLift;if(lift){m.emissiveMap=m.map;m.emissive=new T.Color(lift);m.emissiveIntensity=1;}}}
       const batch=new T.InstancedMesh(o.geometry,o.material,list.length);batch.name='Model / '+file.split('/').pop();
       list.forEach((p,i)=>{pivot.position.set(p.x,p.y,p.z);pivot.rotation.set(0,p.yaw||0,0);pivot.scale.set(p.w/size.x,p.h/size.y,p.d/size.z);pivot.updateMatrix();batch.setMatrixAt(i,part.multiplyMatrices(pivot.matrix,shift).multiply(o.matrixWorld));});
       batch.castShadow=!low;batch.receiveShadow=true;batch.computeBoundingSphere();root.add(batch);own.push(batch);if(wall)attached.push([wall,batch]);
@@ -206,7 +209,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   let start=null;{const {rows,cell}=game.meta,mid=Math.floor(rows.length/2);rows.forEach((row,j)=>{const i=row.indexOf('S');if(i>=0)start={x:(i-mid)*cell,z:(j-mid)*cell};});}
   const env={root,arenas,start,ponds,add,keep,own,rect,rings,outer,holes,solid,taken,props,theme,kits,foliage,leafMat,turf,rng,low,DAIS};
   if(theme.room){
-    const room=buildRoom(rect,theme.room),mat=keep(propMaterial(keep(room.atlas)));
+    const room=buildRoom(rect,wallMap?{...theme.room,maps:{wall:wallMap.image,brass:brassMap.image,wallGain:tex.wallGain,brassGain:tex.brassGain}}:theme.room),mat=keep(propMaterial(keep(room.atlas)));
     sides=room.sides.map(s=>({mesh:add(s.geometry,mat,'Wall '+s.name),name:s.name,seen:s.seen}));
     add(room.ceiling,mat,'Ceiling');
   }else{

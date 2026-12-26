@@ -1,11 +1,14 @@
 // Rooms for the eye-level stages: painted wall bays with real depth, windows, a coffered ceiling.
 // One atlas per room, so the whole shell is two draws per side.
 import * as T from '../../vendor/three/three.module.min.js';
-import {rng} from './stage-kit.js?v=20261225lt';
+import {rng} from './stage-kit.js?v=20261226tx';
 
-const C=512,COLS=4,ROWS=2;
+const C=512,COLS=4;
 // Atlas cells. The view outside the windows is two cells wide.
-const CELL={wall:[0,0,1],trim:[1,0,1],view:[2,0,2],art:[0,1,1],ceiling:[1,1,1],glow:[2,1,1],accent:[3,1,1]};
+const PAINTED={rows:2,wall:[0,0,1,1],trim:[1,0,1,1],view:[2,0,2,1],art:[0,1,1,1],ceiling:[1,1,1,1],glow:[2,1,1,1],accent:[3,1,1,1],banner:[3,1,1,1]};
+// With delivered textures the wall keeps its full 1024 x 1536 and brass gets a sheet of its own.
+const DELIVERED={...PAINTED,rows:5,wall:[0,2,2,3],accent:[2,2,1,1],banner:[3,2,1,1]};
+const cellsOf=p=>p.maps?DELIVERED:PAINTED;
 const mix=(a,b,t)=>'#'+new T.Color(a).lerp(new T.Color(b),t).getHexString();
 
 function brush(g,w,h,color,seed,{n=150,drift=.16,vertical=false}={}){
@@ -59,25 +62,34 @@ const ARTS={
   frame(g,c,a){g.fillStyle=mix(a,'#3a2410',.25);g.fillRect(0,0,C,C);g.strokeStyle=mix(a,'#ffffff',.5);g.lineWidth=10;g.strokeRect(20,20,C-40,C-40);const q=g.createLinearGradient(0,50,0,460);q.addColorStop(0,'#3b2f66');q.addColorStop(.6,'#c86a7a');q.addColorStop(1,'#ffcf8a');g.fillStyle=q;g.fillRect(50,50,C-100,C-100);g.fillStyle='#2b1d44';g.beginPath();g.moveTo(50,462);g.lineTo(190,250);g.lineTo(270,350);g.lineTo(350,200);g.lineTo(462,462);g.fill();},
   shelf(g,c){g.fillStyle=mix(c,'#120a1e',.72);g.fillRect(0,0,C,C);const r=rng(14),p=['#a8433f','#3f6ea8','#d0a24a','#4a8a63','#7c4f9a','#d9cdb8'];for(let y=0;y<4;y++){let x=14;while(x<484){const w=14+r()*20,h=78+r()*28;g.fillStyle=p[(r()*6)|0];g.fillRect(x,y*128+116-h,w,h);g.fillStyle='#ffffff33';g.fillRect(x+2,y*128+116-h,4,h);x+=w+2+(r()<.1?26:0);}g.fillStyle=mix(c,'#ffffff',.2);g.fillRect(0,y*128+114,C,14);}},
 };
+// Delivered sheets are flat colour; the room light darkens them, so the stage may add some back.
+function sheet(g,image,w,h,gain=0){g.drawImage(image,0,0,w,h);if(gain){g.globalCompositeOperation='lighter';g.globalAlpha=gain;g.drawImage(image,0,0,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-over';}}
+// Woven hanging: a border, a coin with a square eye, two folds. No lettering.
+function hanging(g,w,h,cloth,gold){
+  brush(g,w,h,cloth,17,{n:70,vertical:true});g.strokeStyle=gold;g.lineWidth=16;g.strokeRect(26,14,w-52,h-28);g.lineWidth=5;g.strokeRect(50,32,w-100,h-64);
+  g.save();g.translate(w/2,h/2);g.scale(2.1,1);g.lineWidth=11;g.beginPath();g.arc(0,0,78,0,7);g.stroke();g.lineWidth=5;g.beginPath();g.arc(0,0,60,0,7);g.stroke();g.lineWidth=9;g.strokeRect(-21,-21,42,42);g.restore();
+  for(const x of[w*.3,w*.7]){const q=g.createLinearGradient(x-46,0,x+46,0);q.addColorStop(0,'#00000000');q.addColorStop(.5,'#0a141055');q.addColorStop(.62,'#ffffff14');q.addColorStop(1,'#ffffff00');g.fillStyle=q;g.fillRect(x-46,0,92,h);}
+}
 function paintAtlas(p){
-  const cv=document.createElement('canvas');cv.width=C*COLS;cv.height=C*ROWS;const g=cv.getContext('2d');
-  const cell=(k,draw)=>{const [x,y,w]=CELL[k];g.save();g.translate(x*C,y*C);g.beginPath();g.rect(0,0,w*C,C);g.clip();draw(w*C,C);g.restore();};
-  cell('wall',(w,h)=>{brush(g,w,h,p.wall,1);WALLS[p.pattern||'plaster'](g,p.wall,p.accent);shade(g,w,h,[[0,'#1a103066'],[.16,'#1a103000'],[.72,'#1a103000'],[1,'#1a103055']]);});
+  const CELL=cellsOf(p),cv=document.createElement('canvas');cv.width=C*COLS;cv.height=C*CELL.rows;const g=cv.getContext('2d');
+  const cell=(k,draw)=>{const [x,y,w,h]=CELL[k];g.save();g.translate(x*C,y*C);g.beginPath();g.rect(0,0,w*C,h*C);g.clip();draw(w*C,h*C);g.restore();};
+  cell('wall',(w,h)=>{if(p.maps){sheet(g,p.maps.wall,w,h,p.maps.wallGain);return;}brush(g,w,h,p.wall,1);WALLS[p.pattern||'plaster'](g,p.wall,p.accent);shade(g,w,h,[[0,'#1a103066'],[.16,'#1a103000'],[.72,'#1a103000'],[1,'#1a103055']]);});
   cell('trim',(w,h)=>{brush(g,w,h,p.trim,2,{vertical:true});g.strokeStyle=mix(p.trim,'#120820',.55);g.lineWidth=14;g.strokeRect(7,7,w-14,h-14);g.strokeStyle=mix(p.trim,'#ffffff',.45);g.lineWidth=5;g.strokeRect(20,20,w-40,h-40);shade(g,w,h,[[0,'#ffffff30'],[.2,'#ffffff00'],[1,'#12082044']]);});
   cell('view',(w,h)=>VIEWS[p.view||'day'](g,w,h));
   cell('art',(w,h)=>ARTS[p.art||'frame'](g,p.wall,p.accent));
   cell('ceiling',(w,h)=>{brush(g,w,h,p.ceiling||mix(p.wall,'#1a1230',.35),3,{n:90});});
   cell('glow',(w,h)=>{const q=g.createRadialGradient(w/2,h/2,20,w/2,h/2,w*.72);q.addColorStop(0,'#fffdf2');q.addColorStop(1,p.lamp||'#ffe2a6');g.fillStyle=q;g.fillRect(0,0,w,h);});
-  cell('accent',(w,h)=>{brush(g,w,h,p.accent,6,{vertical:true});shade(g,w,h,[[0,'#ffffff55'],[.4,'#ffffff00'],[1,'#12082055']]);});
+  cell('accent',(w,h)=>{if(p.maps)sheet(g,p.maps.brass,w,h,p.maps.brassGain);else brush(g,w,h,p.accent,6,{vertical:true});shade(g,w,h,[[0,'#ffffff55'],[.4,'#ffffff00'],[1,'#12082055']]);});
+  if(p.maps)cell('banner',(w,h)=>hanging(g,w,h,mix(p.wall,'#0f6a4c',.45),p.accent));
   const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
 }
 
 // Collects quads; faces wind counter-clockwise seen from the side they point to.
-function sheetBuilder(){
+function sheetBuilder(CELL){
   const pos=[],nor=[],uv=[],col=[],idx=[];
   const quad=(a,b,c,d,n,cell,glow=0,[u0,v0,u1,v1]=[0,0,1,1])=>{
-    const k=pos.length/3,[cx,cy,cw]=CELL[cell],m=.004;pos.push(...a,...b,...c,...d);for(let i=0;i<4;i++){nor.push(...n);col.push(glow,0,0,0);}
-    const U=u=>(cx+cw*(m+u*(1-2*m)))/COLS,V=v=>1-(cy+1-(m+v*(1-2*m)))/ROWS;
+    const k=pos.length/3,[cx,cy,cw,ch]=CELL[cell],m=.004;pos.push(...a,...b,...c,...d);for(let i=0;i<4;i++){nor.push(...n);col.push(glow,0,0,0);}
+    const U=u=>(cx+cw*(m+u*(1-2*m)))/COLS,V=v=>1-(cy+ch*(1-m-v*(1-2*m)))/CELL.rows;
     uv.push(U(u0),V(v0),U(u1),V(v0),U(u1),V(v1),U(u0),V(v1));idx.push(k,k+1,k+2,k,k+2,k+3);
   };
   const build=()=>{const g=new T.BufferGeometry();for(const [n,a,s] of[['position',pos,3],['normal',nor,3],['uv',uv,2],['color',col,4]])g.setAttribute(n,new T.Float32BufferAttribute(a,s));g.setIndex(idx);g.computeBoundingSphere();return g;};
@@ -85,7 +97,7 @@ function sheetBuilder(){
 }
 // A wall is drawn in its own frame: u runs along it, y up, d out into the room.
 function wallSide(origin,along,inward,length,p,seed){
-  const {quad,build}=sheetBuilder(),r=rng(seed),H=p.height,at=(u,y,d)=>[origin[0]+along[0]*u+inward[0]*d,y,origin[1]+along[1]*u+inward[1]*d];
+  const {quad,build}=sheetBuilder(cellsOf(p)),r=rng(seed),H=p.height,at=(u,y,d)=>[origin[0]+along[0]*u+inward[0]*d,y,origin[1]+along[1]*u+inward[1]*d];
   const N=[inward[0],0,inward[1]],A=[along[0],0,along[1]],B=[-along[0],0,-along[1]];
   const flat=(u0,u1,y0,y1,d,cell,glow,uvs)=>quad(at(u0,y0,d),at(u1,y0,d),at(u1,y1,d),at(u0,y1,d),N,cell,glow,uvs);
   const box=(u0,u1,y0,y1,d,cell,glow=0)=>{
@@ -109,7 +121,7 @@ function wallSide(origin,along,inward,length,p,seed){
       if(kind==='art')box(u0+w*.2,u1-w*.2,1.45,Math.min(H-1.0,1.45+w*.6),.09,'art',.10);
       else if(kind==='shelf')box(u0+w*.1,u1-w*.1,.1,Math.min(H-.7,3.6),.42,'art');
       else if(kind==='lamp'){const c=(u0+u1)/2;box(c-.12,c+.12,H*.42,H*.62,.20,'glow',1);box(c-.20,c+.20,H*.40,H*.42,.26,'accent');box(c-.20,c+.20,H*.62,H*.64,.26,'accent');}
-      else if(kind==='banner')box(u0+w*.3,u1-w*.3,H*.34,H-.7,.07,'accent');
+      else if(kind==='banner')box(u0+w*.3,u1-w*.3,H*.34,H-.7,.07,'banner');
     }
     box(u0,u1,0,p.wainscot??.95,.07,'trim');
   }
@@ -126,7 +138,7 @@ export function buildRoom([x0,z0,x1,z1],p){
     {name:'West',geometry:wallSide([x0,z1],[0,-1],[1,0],d,p,7),seen:c=>c.x>x0},
     {name:'East',geometry:wallSide([x1,z0],[0,1],[-1,0],d,p,11),seen:c=>c.x<x1},
   ];
-  const {quad,build}=sheetBuilder(),down=[0,-1,0];
+  const {quad,build}=sheetBuilder(cellsOf(p)),down=[0,-1,0];
   const panel=(a,b,c,e,y,cell,glow)=>quad([a,y,b],[c,y,b],[c,y,e],[a,y,e],down,cell,glow);
   const nx=Math.max(1,Math.round(w/4.6)),nz=Math.max(1,Math.round(d/4.6)),sx=w/nx,sz=d/nz,lit=p.ceilingLight??.5;
   // It runs on past the walls: the camera often stands just outside the room.

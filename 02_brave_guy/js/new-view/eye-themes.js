@@ -124,3 +124,9 @@ const LIGHT={
 if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('light')==='new')for(const [id,over] of Object.entries(LIGHT)){
   const t=EYE_THEMES[id];for(const [k,v] of Object.entries(over))t[k]=v&&typeof v==='object'&&!Array.isArray(v)&&t[k]?{...t[k],...v}:v;
 }
+
+// AR-072 texture sample (?tex=new): the first delivered sheets, one stage only. The floor keeps its own colours.
+const TEXTURES={
+  '3-6':{textures:{wall:'brave_guy_eyetex_wall_3-6_v2.webp',floor:'brave_guy_eyetex_floor_3-6_v2.webp',brass:'brave_guy_eyetex_mat_brass_v2.webp',wallGain:.85,brassGain:.25},floorStyle:{tile:5,base:'#857a6c',baseMix:.5,saturation:.8}},
+};
+if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('tex')==='new')for(const [id,over] of Object.entries(TEXTURES))Object.assign(EYE_THEMES[id],over);

@@ -1,7 +1,7 @@
 // Where actors may walk, where enemies enter and when a room is cleared. No drawing here:
 // js/new-view builds what stands around this ground.
 import * as T from '../../vendor/three/three.module.min.js';
-import {mapPoint} from './campus-route-layout.js?v=20261225lt';
+import {mapPoint} from './campus-route-layout.js?v=20261226tx';
 
 const base=new URL('../../assets/runtime/stage-art/routes/',import.meta.url);
 const world=(p,m)=>({x:(p[0]/100-.5)*m.width,z:(p[1]/100-.5)*m.depth});

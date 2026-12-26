@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as THREE from '../vendor/three/three.module.min.js';
-import {CourageArts} from '../js/glow/courage-arts.js?v=20261225lt';
-import {GuestArts,HOLD} from '../js/glow/guest-arts.js?v=20261225lt';
+import {CourageArts} from '../js/glow/courage-arts.js?v=20261226tx';
+import {GuestArts,HOLD} from '../js/glow/guest-arts.js?v=20261226tx';
 
 const p={x:0,z:0},f={x:0,z:-1},pts=Array.from({length:5},(_,i)=>({x:Math.sin(i/5*Math.PI*2)*4.5,z:Math.cos(i/5*Math.PI*2)*4.5}));
 const make=(reduce=false)=>{const g=new CourageArts(new THREE.Scene(),()=>reduce),hits=[];return {g,hits,a:new GuestArts(g,l=>hits.push(l))};};
