@@ -111,7 +111,7 @@
 | AR-049 | 無盡之戰 | 巨獸決戰過場動畫（即夢；先做第 1 場 14 支） | **首戰依12/12改定4支大小招，4支 runtime 皆存在；後續場次及影片原稿另核對，不重做14支舊規格** | [需求](2026-12-11_endless-war_kaiju-cutscenes.md) | `03_endless_war/assets/source/video/kaiju/` |
 | AR-050 | 無盡之戰 | 各關主視覺（標題左右滑動選關的背景，1-2～5-2 共 9 張；1-1 沿用已定案圖） | **十關已交付待檢查**（1-1 沿用、1-2 既有，2-1 至 5-2 本批補齊） | [需求](2026-12-11_endless-war_stage-keyart.md) | `03_endless_war/assets/source/pic/keyart/` |
 | AR-051 | 無盡之戰 | 缺失美術補單（總監盤點）：副本互動物件 12 件、1-1 首領小型巨獸模型、敵方攻擊特效、敵人血條與狀態小標、我方範圍貼花、傷害數字 | **D 段血條 V2、狀態 V3 已接入戰鬥審稿，待驗收**；B 段三視圖已交待審，模型待審圖後製作；C 段四組敵方攻擊動畫、E 段四組地面貼花均已交付待檢查；F 段戰鬥數字與巨獸轉向圖已交待檢查，A 段依原單 | [需求](2026-12-11_endless-war_missing-art.md) | `03_endless_war/assets/source/`（各段另寫） |
-| AR-052 | 無盡之戰 | 第二區起角色建模與動作分批，含礦工群組提案 | **夔既有代表樣待審；嚴烈／狍鴞／礦工四視圖已交待認可；石破 Claude 候選14段動作完成待驗收，未實裝**。其他沿用 AR-036／039，不重複計件 | [分批單](2026-12-12_endless-war_model-waves.md) · [派工表](2026-12-12_endless-war_model-waves.csv) | `03_endless_war/assets/runtime/models/` |
+| AR-052 | 無盡之戰 | 第二區起角色建模與動作分批，含礦工群組提案 | **夔既有代表樣待審；嚴烈／狍鴞／礦工四視圖已交待認可；石破 Claude 候選14段動作完成待驗收，未實裝**。燭龍／核心守衛四視圖隨AR-103已交待認可；其他沿用 AR-036／039，不重複計件 | [分批單](2026-12-12_endless-war_model-waves.md) · [派工表](2026-12-12_endless-war_model-waves.csv) | `03_endless_war/assets/runtime/models/` |
 | AR-053 | 無盡之戰 | 深海神殿石坪、遠廊、相柳過渡立繪 | g5 接入 | [第 48 頁比對](2026-12-13_endless-war_tidal-floor.md) | `03_endless_war/assets/runtime/bg/` |
 | AR-054 | 無盡之戰 | 第一章中央車站與反應爐街區材質 | g8 已接入，待使用者驗收 | [第 47 頁比對](2026-12-13_endless-war_city-materials.md) | `03_endless_war/assets/runtime/bg/` |
 | AR-055 | 無盡之戰 | 六場巨靈決戰 2D 分層與隱藏關雙形態 | g8 已接入，待使用者驗收 | [場景與角色](2026-12-13_endless-war_kaiju-layers.md) | `03_endless_war/assets/source/pic/concept/` |
@@ -157,7 +157,7 @@
 | AR-099 | 喵來神掌 | 音效 19 個重做，配樂與使用者提供的保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-099_meow-palm.md) | 見需求單 |
 | AR-100 | 生存轉盤 | 守衛 3D 角色：模型、骨架、10 段動作 | **第一批T字四視圖、材質及背帶外觀候選已交待認可（9db1fd9）；未提交Tripo或扣點** | [需求單](2026-12-25_survival-guard-3d.md) | 見單內第 6 節 |
 | AR-101 | 星之旅途 | 首發四人 Q 版 3D 角色：陶阿圓、貝恩霍夫、岑向野、溫小扣 | **待製作，先交陶阿圓 T 字四視圖；Tripo 扣點未核准** | [需求單](2026-12-25_star-journey-heroes-3d.md) | 見單內第 6 節 |
-| AR-103 | 無盡之戰 | 5-1、5-2 場景目標畫面、材質、景物設定，燭龍與核心守衛四視圖，專屬音效清單 | **待製作，先交第 1 批 5 張；不插隊；3D 與音效點數未核准**（AR-102 保留給勇氣超人道具） | [需求單](2026-12-26_endless-war_5-1-5-2.md) | `03_endless_war/assets/source/pic/level5/` |
+| AR-103 | 無盡之戰 | 5-1、5-2 場景目標畫面、材質、景物設定，燭龍與核心守衛四視圖，專屬音效清單 | **第1批5張已交待認可（1047bfa），第2批與3D/音效未開始**（AR-102 保留給勇氣超人道具） | [需求單](2026-12-26_endless-war_5-1-5-2.md) | `03_endless_war/assets/source/pic/level5/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。

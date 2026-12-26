@@ -59,3 +59,7 @@
 ## 2026-12-26｜第二批模型前置圖（不扣點）
 
 嚴烈 model10、狍鴞 beast04、礦工 npc_miner01 已完成三張 1536×1024 原生四視造型檢查圖，前三視正側背＋斜俯視。檔位見 [製作與驗收紀錄](../../03_endless_war/assets/source/model/characters/ar052-turnarounds/README.md)。夔既有代表樣仍待認可，石破已由 Claude 完成候選減面及14段動作、待使用者確認，均不重生。三張新圖供造型驗收，未送 Tripo、未生成 GLB、未修改程式或正式檔。
+
+
+## AR-103 D 批同源角色代表樣｜2026-12-26
+beast05 燭龍、enemy10 核心守衛四視圖參考已交（[1047bfa](https://github.com/littlebow11549/games/commit/1047bfa5493fc4ef2f175d02d70d66ed45f959e5)；`03_endless_war/assets/source/pic/level5/ew5_turn_beast05_zhulong.png`、`ew5_turn_enemy10_core-guard.png`）。僅設定候選未建3D；等使用者認可及點數核准，不另重製同角色參考或重複計費。

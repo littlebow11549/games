@@ -1,0 +1,56 @@
+[
+  {
+    "scene": "core",
+    "sample": "hair color threshold",
+    "refCount": 811.0,
+    "targetCount": 881.0,
+    "refXY": [
+      462.9,
+      776.8
+    ],
+    "targetXY": [
+      464.2,
+      778.2
+    ],
+    "deltaXY": [
+      1.3,
+      1.5
+    ]
+  },
+  {
+    "scene": "shadowpath",
+    "sample": "hair color threshold",
+    "refCount": 760.0,
+    "targetCount": 604.0,
+    "refXY": [
+      467.9,
+      773.7
+    ],
+    "targetXY": [
+      466.5,
+      776.4
+    ],
+    "deltaXY": [
+      -1.4,
+      2.7
+    ]
+  },
+  {
+    "scene": "boss",
+    "sample": "hair color threshold",
+    "refCount": 608.0,
+    "targetCount": 597.0,
+    "refXY": [
+      460.0,
+      1320.1
+    ],
+    "targetXY": [
+      461.3,
+      1324.5
+    ],
+    "deltaXY": [
+      1.3,
+      4.3
+    ]
+  }
+]
