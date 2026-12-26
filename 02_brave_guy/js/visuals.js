@@ -1,14 +1,14 @@
 import {PoseTransition,useNewMotion} from './motion-transition.js?v=20261226motion1';
 import {polishActorClip,motionTransitionSeconds} from './motion-polish.js?v=20261226motion1';
 const MOTION_V2=typeof location!=='undefined'&&useNewMotion(location.search);
-import {createEnemyFooting} from './enemy-footing.js?v=20261226items';
-import {buildPlayerGait} from './player-gait.js?v=20261226items';
-import {performances,performanceClip} from './actor-performance.js?v=20261226items';
-import {ActorInk} from './actor-ink.js?v=20261226items';
-import {combatClip,hasAttackVariant} from './combat-motion.js?v=20261226items';
-import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261226items';
-import { buildJiamangPan } from './jiasen-motion.js?v=20261226items';
-import { buildFolaidiBed } from './folaidi-motion.js?v=20261226items';
+import {createEnemyFooting} from './enemy-footing.js?v=20261226duo';
+import {buildPlayerGait} from './player-gait.js?v=20261226duo';
+import {performances,performanceClip} from './actor-performance.js?v=20261226duo';
+import {ActorInk} from './actor-ink.js?v=20261226duo';
+import {combatClip,hasAttackVariant} from './combat-motion.js?v=20261226duo';
+import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261226duo';
+import { buildJiamangPan } from './jiasen-motion.js?v=20261226duo';
+import { buildFolaidiBed } from './folaidi-motion.js?v=20261226duo';
 import {applyBraveToon} from './stage-art/brave-toon.js';
 // 角色外觀層。兩種實作共用同一介面：
 //   root（THREE.Group，原點在腳底、面向 +Z）、play(state)、update(dt)、flash()

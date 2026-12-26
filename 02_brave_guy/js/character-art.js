@@ -1,5 +1,5 @@
-import { CHARACTER_ART as art } from './character-art-data.js?v=20261226items';
-import { lang } from './i18n.js?v=20261226items';
+import { CHARACTER_ART as art } from './character-art-data.js?v=20261226duo';
+import { lang } from './i18n.js?v=20261226duo';
 const requested=new URLSearchParams(location.search).get('skillStyle');
 let style=requested==='legacy'||art.reviewStyles.includes(requested)?requested:art.defaultStyle;
 export const characterArtEnabled=()=>art.reviewStyles.includes(style);

@@ -1,6 +1,6 @@
 import * as T from '../vendor/three/three.module.min.js';
 import {loadModel,createVisual} from './visuals.js?v=20261226motion1';
-import {performances} from './actor-performance.js?v=20261226items';
+import {performances} from './actor-performance.js?v=20261226duo';
 const $=id=>document.getElementById(id),query=new URLSearchParams(location.search),candidate=query.get('motion')==='new';
 const names={student:'學生',worker:'上班族',brave:'勇氣超人',nightmare:'惡夢超人',angel_playable:'小天使・可操作',angel:'小天使・支援',student_spirit:'學生英靈',brave_spirit:'超人英靈',ganqiao:'小幹譙',ganqiao_mid:'悶幹譙',ganqiaoFull:'幹譙龍',midKing:'特大隻悶幹譙',jiasen:'假森',jiamang:'假忙森',jiamangKing:'假忙森主管',folaidi:'佛賴弟',folaidiKing:'佛賴弟王',kaban:'加班鬼',kabanKing:'加班鬼王',qian_school:'錢大姐',qian_manager:'錢經理',lan_school:'藍教頭',lan_manager:'藍經理',hell:'地獄超人',xinji:'新雞',guan:'冠老闆',baguashe:'八卦蛇',junxiong:'俊熊・校園',junxiong_office:'俊熊・職場',incubus:'夢魘超人',incubus_final:'夢魘超人・最終型態'};
 const labels={idle:'待機',run:'跑步',backstep:'後撤',attack:'攻擊',attack1:'左拳／第一擊',attack2:'右拳／第二擊',attack3:'第三擊',skill1:'技能一',skill2:'技能二',skill3:'技能三',ult:'大招',dodge:'閃避',hit:'受擊',die:'倒下',stun:'暈眩／防禦',transform:'變身',transformArrival:'變身登場',burst:'爆發',spawn:'登場',rescue:'救援',talk:'低語',wave:'波動',finalDash:'最終衝刺',finalQuake:'最終震地',copyCast:'複製施法',chargeRush:'衝撞',gossipCast:'八卦施法',spreadCast:'散射',officeFan:'揮扇',officeSummon:'召喚',officeWhistle:'吹哨',officeHeal:'治療',officeMeeting:'會議',hellRush:'地獄衝刺',hellQuake:'地獄震地',hellFire:'地獄火焰',hellTaunt:'挑釁',hellKi:'地獄氣功',guanDive:'俯衝',guanPies:'派餅',kabanSlam:'重砸',kabanSummon:'加班召喚'};

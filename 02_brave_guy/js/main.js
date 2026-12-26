@@ -1,19 +1,19 @@
 import {useNewMotion} from './motion-transition.js?v=20261226motion1';
 const NEW_ACTOR_MOTION=useNewMotion(location.search);
 import {useNewMaterials} from './new-view/material-mode.js';
-import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261226items';
-import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261226items';
-import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261226items';
-import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261226items';
-import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261226items';
-import {makeEnemySeparation} from './crowd-separation.js?v=20261226items';
-import {bossHealthRows} from './boss-health.js?v=20261226items';
-import {showSupportBubble} from './support-bubble.js?v=20261226items';
-import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261226items';
-import {createFollowCamera,stickToWorld,enableLook} from './new-view/follow-camera.js?v=20261226items';
-import {createEdgeThreats,unseenThreats} from './new-view/edge-threats.js?v=20261226items';
-import {makeStoryMaze} from './stage-art/story-maze-engine.js?v=20261226items';
-import {paintCampusRadar} from './stage-art/campus-radar.js?v=20261226items';
+import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261226duo';
+import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261226duo';
+import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261226duo';
+import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261226duo';
+import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261226duo';
+import {makeEnemySeparation} from './crowd-separation.js?v=20261226duo';
+import {bossHealthRows} from './boss-health.js?v=20261226duo';
+import {showSupportBubble} from './support-bubble.js?v=20261226duo';
+import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261226duo';
+import {createFollowCamera,stickToWorld,enableLook} from './new-view/follow-camera.js?v=20261226duo';
+import {createEdgeThreats,unseenThreats} from './new-view/edge-threats.js?v=20261226duo';
+import {makeStoryMaze} from './stage-art/story-maze-engine.js?v=20261226duo';
+import {paintCampusRadar} from './stage-art/campus-radar.js?v=20261226duo';
 const useBraveQuake=new URLSearchParams(location.search).get('vfx')!=='legacy';
 // The approved update is the default. Keep an explicit no-storage comparison switch.
 const motionRoutePreview = new URLSearchParams(location.search).get('polish') !== '0';
@@ -22,65 +22,66 @@ const musouPreview = motionRoutePreview && new URLSearchParams(location.search).
 let stagePack=null;
 async function prepareScene(id){
   const pack=id==='1-1'
-    ? await (await import('./new-view/campus-stage.js?v=20261226items')).prepareCampusView({renderer,quality:Q()})
-    : await (await import('./new-view/eye-stage.js?v=20261226items')).prepareEyeStage(id,{renderer,quality:Q()});
+    ? await (await import('./new-view/campus-stage.js?v=20261226duo')).prepareCampusView({renderer,quality:Q()})
+    : await (await import('./new-view/eye-stage.js?v=20261226duo')).prepareEyeStage(id,{renderer,quality:Q()});
   stagePack={id,pack};
 }
-import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261226items';
-import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261226items';
-import { angelText } from './angel-language.js?v=20261226items';
-import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261226items';
-import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261226items';
-import { createFieldItems } from './field-items.js?v=20261226items';
-import { prepareItems } from './item-models.js?v=20261226items';
-import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261226items';
-import { createGuestCombat } from './guest-combat.js?v=20261226items';
-import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261226items';
-import { makeBurstAura } from './burst-aura.js?v=20261226items';
-import { findDeadEnds } from './dead-ends.js?v=20261226items';
-import { placeSpeech } from './speech-layout.js?v=20261226items';
-import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261226items';
-import { createSecretToggle } from './secret-toggle.js?v=20261226items';
-import { createJourneyRestart } from './journey-restart.js?v=20261226items';
-import { createCoach } from './coach.js?v=20261226items';
-import { createProgressReset } from './progress-reset.js?v=20261226items';
-import { preloadImages, prepareGameplay, gameplayIsReady, waitForArtwork, preloadLanguage, warmCharacterTitles } from './loading.js?v=20261226items';
+import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261226duo';
+import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261226duo';
+import { angelText } from './angel-language.js?v=20261226duo';
+import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261226duo';
+import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261226duo';
+import { createFieldItems, ITEM_STAGES } from './field-items.js?v=20261226duo';
+import { prepareItems } from './item-models.js?v=20261226duo';
+import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261226duo';
+import { createPartnerAssist, PARTNERS, HERO_MOVES } from './partner-assist.js?v=20261226duo';
+import { createGuestCombat } from './guest-combat.js?v=20261226duo';
+import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261226duo';
+import { makeBurstAura } from './burst-aura.js?v=20261226duo';
+import { findDeadEnds } from './dead-ends.js?v=20261226duo';
+import { placeSpeech } from './speech-layout.js?v=20261226duo';
+import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261226duo';
+import { createSecretToggle } from './secret-toggle.js?v=20261226duo';
+import { createJourneyRestart } from './journey-restart.js?v=20261226duo';
+import { createCoach } from './coach.js?v=20261226duo';
+import { createProgressReset } from './progress-reset.js?v=20261226duo';
+import { preloadImages, prepareGameplay, gameplayIsReady, waitForArtwork, preloadLanguage, warmCharacterTitles } from './loading.js?v=20261226duo';
 // 勇氣超人 遊戲底層：關卡流程（14 關）、兩種型態、四條計量、拳頭與氣功、變身、守關者招式庫、三層死亡保險。
 // 規格見 DESIGN.md；關卡與對白在 story.js，正式介面/過場素材由美術層接入。
-import { RunRecords, formatTime, words } from './run-records.js?v=20261226items';
-import { disposeOwned } from './dispose-owned.js?v=20261226items';
+import { RunRecords, formatTime, words } from './run-records.js?v=20261226duo';
+import { disposeOwned } from './dispose-owned.js?v=20261226duo';
 import * as THREE from '../vendor/three/three.module.min.js';
-import { buildWorld, ARENA_RADIUS } from './world.js?v=20261226items';
-import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261226items';
-import { punchTiming } from './protagonist-punch.js?v=20261226items';
+import { buildWorld, ARENA_RADIUS } from './world.js?v=20261226duo';
+import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261226duo';
+import { punchTiming } from './protagonist-punch.js?v=20261226duo';
 import { createVisual, loadModel } from './visuals.js?v=20261226motion1';
-import { createActorShadows } from './actor-shadows.js?v=20261226items';
-import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261226items';
-import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261226items';
-import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261226items';
-import {beamInk,kiOrb} from './attack-art.js?v=20261226items';
-import {breathShot,advanceBreath,disposeBreath} from './energy-art.js?v=20261226items';
-import { lighten } from './glow/blend.js?v=20261226items';
-import { ImpactFeel } from './glow/impact-feel.js?v=20261226items';
-import { GuestArts, HOLD } from './glow/guest-arts.js?v=20261226items';
-import { CourageArts, glowOn } from './glow/courage-arts.js?v=20261226items';
-import { Fx } from './fx.js?v=20261226items';
-import { revealMobHealth } from './battle-readability.js?v=20261226items';
-import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261226items';
-import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261226items';
-import { createCinematics } from './cinematics.js?v=20261226items';
-import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261226items';
-import { createOpening } from './opening.js?v=20261226items';
-import { createMenuMotion } from './menu-motion.js?v=20261226items';
-import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261226items';
-import { Input, lockViewport } from './input.js?v=20261226items';
-import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261226items';
-import { GameAudio } from './audio.js?v=20261226items';
-import {previewMusic} from './music-preview.js?v=20261226items';
-import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261226items';
-import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261226items';
-import { moveEnemyStride, finishEnemyStride, turnEnemyFacing } from './enemy-stride.js?v=20261226items';
-import { drawMinimapSprite, minimapArtReady } from './minimap-art.js?v=20261226items';
+import { createActorShadows } from './actor-shadows.js?v=20261226duo';
+import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261226duo';
+import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261226duo';
+import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261226duo';
+import {beamInk,kiOrb} from './attack-art.js?v=20261226duo';
+import {breathShot,advanceBreath,disposeBreath} from './energy-art.js?v=20261226duo';
+import { lighten } from './glow/blend.js?v=20261226duo';
+import { ImpactFeel } from './glow/impact-feel.js?v=20261226duo';
+import { GuestArts, HOLD } from './glow/guest-arts.js?v=20261226duo';
+import { CourageArts, glowOn } from './glow/courage-arts.js?v=20261226duo';
+import { Fx } from './fx.js?v=20261226duo';
+import { revealMobHealth } from './battle-readability.js?v=20261226duo';
+import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261226duo';
+import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261226duo';
+import { createCinematics } from './cinematics.js?v=20261226duo';
+import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261226duo';
+import { createOpening } from './opening.js?v=20261226duo';
+import { createMenuMotion } from './menu-motion.js?v=20261226duo';
+import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261226duo';
+import { Input, lockViewport } from './input.js?v=20261226duo';
+import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261226duo';
+import { GameAudio } from './audio.js?v=20261226duo';
+import {previewMusic} from './music-preview.js?v=20261226duo';
+import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261226duo';
+import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261226duo';
+import { moveEnemyStride, finishEnemyStride, turnEnemyFacing } from './enemy-stride.js?v=20261226duo';
+import { drawMinimapSprite, minimapArtReady } from './minimap-art.js?v=20261226duo';
 
 // ---------- 數值表（調手感改這裡；基準值出自 DESIGN.md 4.8） ----------
 
@@ -520,37 +521,57 @@ const fieldItems = ITEMS_ON ? createFieldItems({ scene, hero, fx, sfx: name => a
   ready: () => Boolean(itemIcons), notice: name => popup(hero.pos, 3, tf('撿到：{0}', t(name)), 'good') }) : null;
 const plainForm = () => hero.form === 'brave' ? 1 : 1.9; // 平常型態的拳頭很弱，道具與助陣不能跟著變弱
 const itemsActive = () => Boolean(fieldItems?.active) && !guest();
+const bondActive = () => ITEMS_ON && Boolean(ITEM_STAGES[stage().id]);
+const assistFoes = () => enemies.filter(e => alive(e) && !e.fly && !e.untouchable && !e.castInvuln);
+// 操作小天使或惡夢超人時，換主角、勇氣超人來幫忙；招式與特效都用他自己原本的
+const partnerAssist = createPartnerAssist({ scene, hero, pos: angel.pos, skills: SKILLS, glow, fx, jolt, sfx: name => audio.sfx(name), constrain: clampArena,
+  reduce: () => reducedBattleMotion.matches, dispose: disposeOwned, makeBeam: (w, l) => glow ? glow.beam(w, l) : beamInk(w, l),
+  aim: from => bestHeading(from, assistFoes().map(e => e.pos)),
+  line: (a, b, w, m, o, skip) => asSource('assist', () => lineStrike(a, b, w, m, o, skip)), area: (p, r, m, o) => asSource('assist', () => areaStrike(p, r, m, o)),
+  shoot: (from, f, power) => fireKi(from, f, power, true),
+  place(name) { const v = angel.vis?.[name]; if (!v || v === angel.visual) return; angel.visual = v; for (const x of Object.values(angel.vis)) x.root.visible = x === v; v.play('idle'); } });
 function startItems(id) {
   if (!fieldItems) return;
   bond.reset(); fieldItems.start(guest() ? null : id); itemIcons = null; delete $('btn-item').dataset.item;
   const theme = fieldItems.theme; if (theme) prepareItems(renderer, theme).then(icons => { if (fieldItems.theme === theme) itemIcons = icons; }).catch(err => console.warn('items', err));
-  boolIfChanged($('bond'), 'hidden', !itemsActive()); $('hud').classList.toggle('with-bond', itemsActive());
+  boolIfChanged($('bond'), 'hidden', !bondActive()); $('hud').classList.toggle('with-bond', bondActive());
 }
 function useItem() {
   if (!itemsActive() || hero.state === 'dead' || hero.state === 'transforming' || game.phase !== 'playing') return;
   if (!fieldItems.held) { popup(hero.pos, 2.6, t('（沒有道具）'), 'guard'); return; }
   fieldItems.use();
 }
-// 默契滿了，小天使看情況出一招；威力是親自操作時的一半
+// 默契滿了，夥伴看情況出一招；威力是親自操作時的一半
 function updateItems(dt) {
-  if (!itemsActive()) return;
-  fieldItems.update(dt, game.bossSpawned && enemies.some(e => e.def.boss && alive(e)));
+  if (partnerAssist.busy) { if (hero.state === 'dead') partnerAssist.clear(); else partnerAssist.update(dt); }
+  if (!bondActive()) return;
+  if (itemsActive()) fieldItems.update(dt, game.bossSpawned && enemies.some(e => e.def.boss && alive(e)));
   bond.tick(dt);
   if (!bond.ready || hero.state === 'dead' || game.phase !== 'playing') return;
-  const foes = enemies.filter(e => alive(e) && !e.fly && !e.untouchable && !e.castInvuln), at = r => foes.filter(e => dist2d(e.pos, hero.pos) <= r + e.def.radius);
+  const foes = assistFoes(), at = r => foes.filter(e => dist2d(e.pos, hero.pos) <= r + e.def.radius);
   const seen = at(BOND.reach), move = chooseAssist({ near: at(BOND.crowdReach).length, seen: seen.length, hp: hero.hp / hero.maxHp, combo: game.combo, ultUsed: bond.ultUsed });
   if (!move) return;
   bond.spend(move);
-  asSource('assist', () => guestCombat.begin('angel', move, { assist: BOND.power * plainForm(), yaw: bestHeading(hero.pos, seen.map(e => e.pos)) ?? hero.yaw }));
+  if (hero.sayEl) { hero.sayEl.remove(); hero.sayEl = null; } hero.sayNext = null; taunt.backT = Math.max(taunt.backT, 2.6); // 夥伴講話時主角先閉嘴，對話框才不會疊在一起
+  const yaw = bestHeading(hero.pos, seen.map(e => e.pos)) ?? hero.yaw;
+  if (guest()) {
+    const partner = PARTNERS[hero.character], own = HERO_MOVES[move];
+    partnerAssist.begin(hero.character, own, { power: BOND.power, yaw });
+    popup(hero.pos, 4.2, tf(partner.label, t(SKILLS[own].name)), 'good');
+    supportSpeech(partner.lines[own]);
+    return;
+  }
+  asSource('assist', () => guestCombat.begin('angel', move, { assist: BOND.power * plainForm(), yaw }));
   angel.rescueT = 1.1; if (angel.visual?.actions?.rescue) angel.visual.play('rescue');
   const name = ROSTER.angel.skills[['skill1', 'skill2', 'skill3', 'ult'].indexOf(move)];
-  popup(hero.pos, 5.4, tf('小天使助陣：{0}', angelText(t(name))), 'good');
+  popup(hero.pos, 4.2, tf('小天使助陣：{0}', angelText(t(name))), 'good');
   supportSpeech({ skill1: '看不下去了，閃邊。', skill2: '圍這麼近，當我是空氣嗎？', skill3: '站我後面。只有這一次。', ult: '打得還行。剩下的我收。' }[move]);
 }
 function updateItemHud() {
   const on = itemsActive(), btn = $('btn-item'), kind = on ? fieldItems.held : null;
-  boolIfChanged(btn, 'hidden', !on); if (!on) return;
+  boolIfChanged(btn, 'hidden', !on); if (!bondActive()) return;
   $('bond').style.setProperty('--charge', (bond.value / BOND.full).toFixed(2)); $('bond').classList.toggle('full', bond.value >= BOND.full);
+  if (!on) return;
   if (btn.dataset.item === (kind || '')) return;
   btn.dataset.item = kind || ''; btn.firstElementChild.innerHTML = kind && itemIcons ? `<img src="${itemIcons[kind]}" alt="">` : ''; btn.classList.toggle('ready', !!kind);
   btn.setAttribute('aria-label', kind ? tf('使用道具：{0}', t(fieldItems.name)) : t('沒有道具'));
@@ -659,7 +680,7 @@ function resetHero() {
 }
 
 function clearField() {
-  guestCombat.clear();fieldItems?.clear();nightmareBossSkills.clear();
+  guestCombat.clear();partnerAssist.clear();fieldItems?.clear();nightmareBossSkills.clear();
   lockTargetEnemy = null;
   manualLockTarget = null;
   for (const e of enemies) { scene.remove(e.visual.root); e.visual.dispose(); if (e.bar) e.bar.remove();if(e.controlBadge)e.controlBadge.remove(); }
@@ -724,7 +745,7 @@ function startStage(index, character=null) {
   const stageId=STAGES[index]?.id;
   if(!stageId)return;
   const pack=stagePack?.id===stageId&&stagePack.pack.available!==false?stagePack.pack:null;
-  const stageVisualKinds=selectedCharacter==='angel'?['angel_playable','student_spirit']:selectedCharacter==='nightmare'?['nightmare','brave_spirit']:[STAGES[index].form];
+  const stageVisualKinds=selectedCharacter==='angel'?['angel_playable','student_spirit','brave_spirit']:selectedCharacter==='nightmare'?['nightmare','brave_spirit']:[STAGES[index].form];
   if(selectedCharacter!=='angel'&&selectedCharacter!=='nightmare')stageVisualKinds.push('brave');
   if (STAGES[index].boss==='nightmare'&&!stageVisualKinds.includes('nightmare')) stageVisualKinds.push('nightmare');
   const campusModel=STAGES[index].boss==='qian'?'qian_school':STAGES[index].boss==='lan'?'lan_school':null;
@@ -2860,14 +2881,7 @@ function updateHero(dt) {
     if (hero.data.step === 0) trackAttackLock();
     if (hero.data.step === 0 && hero.t >= 0.14) {
       hero.data.step = 1;
-      const g = new THREE.Group();
-      g.add(lighten(kiOrb(s.radius)));
-      g.position.set(hero.pos.x, 1.2, hero.pos.z).addScaledVector(forward(hero.yaw), 1.2);
-      scene.add(g);
-      shots.push({ mesh: g, vel: forward(hero.yaw).multiplyScalar(s.speed), life: s.life, radius: s.radius, mult: s.mult, hostile: false, hitSet: new Set(), blast: s.blast, blastMult: s.blastMult, src: 'skill2' });
-      fx.projectileWake(g,shots.at(-1).vel,s.radius,0xa5ed63);
-      if (glow) { glow.kiShot(hero.pos, forward(hero.yaw), g, s.life); jolt('heavy'); } else fx.releaseWave(hero.pos,3,0xbfee75,.25);
-      audio.sfx('ki_shot');
+      fireKi(hero.pos, forward(hero.yaw));
     }
     if (hero.t >= s.dur) hero.state = 'free';
   } else if (hero.state === 'skill3') {
@@ -2951,6 +2965,18 @@ function updateHero(dt) {
 
 // ---------- 飛行物 ----------
 
+// 主角親手打的與助陣的氣功彈同一顆；助陣那顆只是威力減半、不算進默契
+function fireKi(from, f, power = 1, assist = false) {
+  const s = SKILLS.skill2, g = new THREE.Group();
+  g.add(lighten(kiOrb(s.radius)));
+  g.position.set(from.x, 1.2, from.z).addScaledVector(f, 1.2);
+  scene.add(g);
+  shots.push({ mesh: g, vel: f.clone().multiplyScalar(s.speed), life: s.life, radius: s.radius, mult: s.mult * power, hostile: false, hitSet: new Set(), blast: s.blast, blastMult: s.blastMult * power, src: 'skill2', assist });
+  fx.projectileWake(g,shots.at(-1).vel,s.radius,0xa5ed63);
+  if (glow) { glow.kiShot(from, f, g, s.life); jolt('heavy'); } else fx.releaseWave(from,3,0xbfee75,.25);
+  audio.sfx('ki_shot');
+}
+
 function updateShots(dt) {
   for (const s of shots) {
     s.life -= dt;
@@ -2978,13 +3004,14 @@ function updateShots(dt) {
         if (s.hitSet.has(e) || !alive(e)) continue;
         if (dist2d(s.mesh.position, e.pos) < s.radius + e.def.radius) { s.hitSet.add(e); res.push(damageEnemy(e, s.mult, { from: hero.pos, kb: 9, launch: 6, src: s.src })); }
       }
-      tally(res, false);
+      const source = s.assist ? 'assist' : hitSource;
+      asSource(source, () => tally(res, false));
       s.mesh.rotation.y += dt * 6;
       if (s.life <= 0 || out) {
         audio.sfx('ki_blast');
         if (glow) { glow.kiBlast(s.mesh.position, s.blast); jolt('skill2'); game.hitstop = Math.max(game.hitstop, 0.1); }
         else { fx.releaseWave(s.mesh.position,s.blast,0xb9ff62,.4); fx.burst(s.mesh.position, 0x9be564, 24, 10, 1, 0.3); }
-        areaStrike(s.mesh.position, s.blast, s.blastMult, { kb: 10, launch: 8, heavy: true, power: 'skill' });
+        asSource(source, () => areaStrike(s.mesh.position, s.blast, s.blastMult, { kb: 10, launch: 8, heavy: true, power: 'skill' }));
         s.life = 0;
       }
     }
@@ -3254,11 +3281,13 @@ function supportTarget(out) {
 
 function updateAngel(dt) {
   if (!angel.visual) return;
+  if (partnerAssist.busy && game.phase !== 'playing' && game.phase !== 'ending') partnerAssist.clear();
+  const pose = partnerAssist.pose;
   angel.rescueT=Math.max(0,(angel.rescueT||0)-dt);
   const target=supportTarget(tmp);
   const followX=THREE.MathUtils.clamp((target.x-angel.pos.x)*.16,-.26,.26);
   const followZ=THREE.MathUtils.clamp((target.z-angel.pos.z)*.14,-.21,.21);
-  angel.pos.lerp(target,1-Math.exp(-4*dt));
+  if(!pose)angel.pos.lerp(target,1-Math.exp(-4*dt));
   const root=angel.visual.root, modelCompanion=angel.visual.kind==='angel'&&!!angel.visual.actions?.idle;
   const facing=Math.atan2(hero.pos.x-angel.pos.x,hero.pos.z-angel.pos.z);
   if(modelCompanion){
@@ -3276,6 +3305,9 @@ function updateAngel(dt) {
     root.position.set(angel.pos.x,guest()?2.1+Math.sin(game.time*4)*.15:1.5,angel.pos.z);
     root.rotation.y=facing;
   }
+  if (pose) { // 出招中：位置與姿勢由招式決定，收招後再飄回肩旁
+    root.position.set(pose.x, pose.y, pose.z); root.rotation.set(pose.lean, pose.yaw, 0, 'YXZ'); root.scale.setScalar(pose.size); angel.acted = true;
+  } else if (angel.acted) { angel.acted = false; for (const v of Object.values(angel.vis)) { v.root.scale.setScalar(1); v.root.rotation.order = 'XYZ'; } }
   angel.visual.update(dt);
   if(angel.visual.state==='rescue'&&!angel.visual.current.isRunning())angel.visual.play('idle');
   angel.quiet = Math.max(0, angel.quiet - dt);
@@ -3884,7 +3916,7 @@ addEventListener('keydown', (e) => {
 document.addEventListener('visibilitychange', () => { if (document.hidden && game.phase === 'playing') setPaused(true); });
 
 // 供自動化測試與除錯讀取狀態
-window.__game = { get foes() { return enemies.filter(alive); }, routeTarget, camera, renderer, scene, fx, get follow() { return follow; }, updateHud, nightmareBossSkills, COMBO, guestCombat, fieldItems, bond, rosterPicker, get support(){return {name:supportName(),visual:angel.visual}}, game, hero, save, STAGES, setDiff, get maze() { return maze; }, hurt: (n) => hurtHero(n), get diff() { return diff; }, get quality() { return quality; }, get lockOn() { return lockOn; }, get lockTarget() { return lockTargetEnemy; }, setLock, cycleLockTarget, get audio() { return audio; }, get enemies() { return enemies; }, get dialog() { return dialog; }, get hazards() { return hazards; },
+window.__game = { get foes() { return enemies.filter(alive); }, routeTarget, camera, renderer, scene, fx, get follow() { return follow; }, updateHud, nightmareBossSkills, COMBO, guestCombat, fieldItems, bond, rosterPicker, partnerAssist, get support(){return {name:supportName(),visual:angel.visual}}, game, hero, save, STAGES, setDiff, get maze() { return maze; }, hurt: (n) => hurtHero(n), get diff() { return diff; }, get quality() { return quality; }, get lockOn() { return lockOn; }, get lockTarget() { return lockTargetEnemy; }, setLock, cycleLockTarget, get audio() { return audio; }, get enemies() { return enemies; }, get dialog() { return dialog; }, get hazards() { return hazards; },
   onHit, addRescues, get lockMarker() { return lockMarker; }, runs, prepareGameplay, startAwakening, endGame, startSkill, startGame, startStage, spawnEnemy, spawnBoss, clearStage, guiltBurst, cinematics, hurtHero, advanceDialog, showMenu, damageEnemy, MOVES, HERO, GAUGE, SKILLS,
   // 測試用：不經過畫面更新直接推進模擬
   step(n = 1, dt = 1 / 30) { for (let i = 0; i < n; i++) { if (game.phase === 'playing' || game.phase === 'ending') { update(dt); updateAngel(dt); } } } };

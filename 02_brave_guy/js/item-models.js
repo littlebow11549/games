@@ -2,7 +2,7 @@
 // bevelled parts, ink outlines, printed labels, and painted light (matcaps) that reads in any stage.
 import * as THREE from '../vendor/three/three.module.min.js';
 import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
-import { themedModels } from './item-models-themed.js?v=20261226items';
+import { themedModels } from './item-models-themed.js?v=20261226duo';
 
 const PI = Math.PI, INK = '#1d1426', FONT = '"BG Black","Noto Sans TC",sans-serif';
 const canvas = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; };
