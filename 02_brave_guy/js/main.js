@@ -1,17 +1,17 @@
 import {useNewMaterials} from './new-view/material-mode.js';
-import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261226live';
-import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261226live';
-import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261226live';
-import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261226live';
-import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261226live';
-import {makeEnemySeparation} from './crowd-separation.js?v=20261226live';
-import {bossHealthRows} from './boss-health.js?v=20261226live';
-import {showSupportBubble} from './support-bubble.js?v=20261226live';
-import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261226live';
-import {createFollowCamera,stickToWorld,enableLook} from './new-view/follow-camera.js?v=20261226live';
-import {createEdgeThreats,unseenThreats} from './new-view/edge-threats.js?v=20261226live';
-import {makeStoryMaze} from './stage-art/story-maze-engine.js?v=20261226live';
-import {paintCampusRadar} from './stage-art/campus-radar.js?v=20261226live';
+import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261226items';
+import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261226items';
+import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261226items';
+import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261226items';
+import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261226items';
+import {makeEnemySeparation} from './crowd-separation.js?v=20261226items';
+import {bossHealthRows} from './boss-health.js?v=20261226items';
+import {showSupportBubble} from './support-bubble.js?v=20261226items';
+import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261226items';
+import {createFollowCamera,stickToWorld,enableLook} from './new-view/follow-camera.js?v=20261226items';
+import {createEdgeThreats,unseenThreats} from './new-view/edge-threats.js?v=20261226items';
+import {makeStoryMaze} from './stage-art/story-maze-engine.js?v=20261226items';
+import {paintCampusRadar} from './stage-art/campus-radar.js?v=20261226items';
 const useBraveQuake=new URLSearchParams(location.search).get('vfx')!=='legacy';
 // The approved update is the default. Keep an explicit no-storage comparison switch.
 const motionRoutePreview = new URLSearchParams(location.search).get('polish') !== '0';
@@ -20,65 +20,65 @@ const musouPreview = motionRoutePreview && new URLSearchParams(location.search).
 let stagePack=null;
 async function prepareScene(id){
   const pack=id==='1-1'
-    ? await (await import('./new-view/campus-stage.js?v=20261226live')).prepareCampusView({renderer,quality:Q()})
-    : await (await import('./new-view/eye-stage.js?v=20261226live')).prepareEyeStage(id,{renderer,quality:Q()});
+    ? await (await import('./new-view/campus-stage.js?v=20261226items')).prepareCampusView({renderer,quality:Q()})
+    : await (await import('./new-view/eye-stage.js?v=20261226items')).prepareEyeStage(id,{renderer,quality:Q()});
   stagePack={id,pack};
 }
-import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261226live';
-import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261226live';
-import { angelText } from './angel-language.js?v=20261226live';
-import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261226live';
-import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261226live';
-import { createFieldItems } from './field-items.js?v=20261226live';
-import { prepareItems } from './item-models.js?v=20261226live';
-import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261226live';
-import { createGuestCombat } from './guest-combat.js?v=20261226live';
-import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261226live';
-import { makeBurstAura } from './burst-aura.js?v=20261226live';
-import { findDeadEnds } from './dead-ends.js?v=20261226live';
-import { placeSpeech } from './speech-layout.js?v=20261226live';
-import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261226live';
-import { createSecretToggle } from './secret-toggle.js?v=20261226live';
-import { createJourneyRestart } from './journey-restart.js?v=20261226live';
-import { createCoach } from './coach.js?v=20261226live';
-import { createProgressReset } from './progress-reset.js?v=20261226live';
-import { preloadImages, prepareGameplay, gameplayIsReady, waitForArtwork, preloadLanguage, warmCharacterTitles } from './loading.js?v=20261226live';
+import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261226items';
+import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261226items';
+import { angelText } from './angel-language.js?v=20261226items';
+import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261226items';
+import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261226items';
+import { createFieldItems } from './field-items.js?v=20261226items';
+import { prepareItems } from './item-models.js?v=20261226items';
+import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261226items';
+import { createGuestCombat } from './guest-combat.js?v=20261226items';
+import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261226items';
+import { makeBurstAura } from './burst-aura.js?v=20261226items';
+import { findDeadEnds } from './dead-ends.js?v=20261226items';
+import { placeSpeech } from './speech-layout.js?v=20261226items';
+import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261226items';
+import { createSecretToggle } from './secret-toggle.js?v=20261226items';
+import { createJourneyRestart } from './journey-restart.js?v=20261226items';
+import { createCoach } from './coach.js?v=20261226items';
+import { createProgressReset } from './progress-reset.js?v=20261226items';
+import { preloadImages, prepareGameplay, gameplayIsReady, waitForArtwork, preloadLanguage, warmCharacterTitles } from './loading.js?v=20261226items';
 // 勇氣超人 遊戲底層：關卡流程（14 關）、兩種型態、四條計量、拳頭與氣功、變身、守關者招式庫、三層死亡保險。
 // 規格見 DESIGN.md；關卡與對白在 story.js，正式介面/過場素材由美術層接入。
-import { RunRecords, formatTime, words } from './run-records.js?v=20261226live';
-import { disposeOwned } from './dispose-owned.js?v=20261226live';
+import { RunRecords, formatTime, words } from './run-records.js?v=20261226items';
+import { disposeOwned } from './dispose-owned.js?v=20261226items';
 import * as THREE from '../vendor/three/three.module.min.js';
-import { buildWorld, ARENA_RADIUS } from './world.js?v=20261226live';
-import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261226live';
-import { punchTiming } from './protagonist-punch.js?v=20261226live';
-import { createVisual, loadModel } from './visuals.js?v=20261226live';
-import { createActorShadows } from './actor-shadows.js?v=20261226live';
-import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261226live';
-import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261226live';
-import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261226live';
-import {beamInk,kiOrb} from './attack-art.js?v=20261226live';
-import {breathShot,advanceBreath,disposeBreath} from './energy-art.js?v=20261226live';
-import { lighten } from './glow/blend.js?v=20261226live';
-import { ImpactFeel } from './glow/impact-feel.js?v=20261226live';
-import { GuestArts, HOLD } from './glow/guest-arts.js?v=20261226live';
-import { CourageArts, glowOn } from './glow/courage-arts.js?v=20261226live';
-import { Fx } from './fx.js?v=20261226live';
-import { revealMobHealth } from './battle-readability.js?v=20261226live';
-import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261226live';
-import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261226live';
-import { createCinematics } from './cinematics.js?v=20261226live';
-import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261226live';
-import { createOpening } from './opening.js?v=20261226live';
-import { createMenuMotion } from './menu-motion.js?v=20261226live';
-import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261226live';
-import { Input, lockViewport } from './input.js?v=20261226live';
-import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261226live';
-import { GameAudio } from './audio.js?v=20261226live';
-import {previewMusic} from './music-preview.js?v=20261226live';
-import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261226live';
-import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261226live';
-import { moveEnemyStride, finishEnemyStride, turnEnemyFacing } from './enemy-stride.js?v=20261226live';
-import { drawMinimapSprite, minimapArtReady } from './minimap-art.js?v=20261226live';
+import { buildWorld, ARENA_RADIUS } from './world.js?v=20261226items';
+import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261226items';
+import { punchTiming } from './protagonist-punch.js?v=20261226items';
+import { createVisual, loadModel } from './visuals.js?v=20261226items';
+import { createActorShadows } from './actor-shadows.js?v=20261226items';
+import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261226items';
+import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261226items';
+import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261226items';
+import {beamInk,kiOrb} from './attack-art.js?v=20261226items';
+import {breathShot,advanceBreath,disposeBreath} from './energy-art.js?v=20261226items';
+import { lighten } from './glow/blend.js?v=20261226items';
+import { ImpactFeel } from './glow/impact-feel.js?v=20261226items';
+import { GuestArts, HOLD } from './glow/guest-arts.js?v=20261226items';
+import { CourageArts, glowOn } from './glow/courage-arts.js?v=20261226items';
+import { Fx } from './fx.js?v=20261226items';
+import { revealMobHealth } from './battle-readability.js?v=20261226items';
+import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261226items';
+import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261226items';
+import { createCinematics } from './cinematics.js?v=20261226items';
+import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261226items';
+import { createOpening } from './opening.js?v=20261226items';
+import { createMenuMotion } from './menu-motion.js?v=20261226items';
+import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261226items';
+import { Input, lockViewport } from './input.js?v=20261226items';
+import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261226items';
+import { GameAudio } from './audio.js?v=20261226items';
+import {previewMusic} from './music-preview.js?v=20261226items';
+import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261226items';
+import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261226items';
+import { moveEnemyStride, finishEnemyStride, turnEnemyFacing } from './enemy-stride.js?v=20261226items';
+import { drawMinimapSprite, minimapArtReady } from './minimap-art.js?v=20261226items';
 
 // ---------- 數值表（調手感改這裡；基準值出自 DESIGN.md 4.8） ----------
 
@@ -504,14 +504,13 @@ const guestCombat = createGuestCombat({scene,hero,enemies:()=>enemies,fx,audio:{
   hit:(e,m,o)=>{const result=damageEnemy(e,m,o);asSource(guest()?null:'assist',()=>tally([result],false,true));return result;},
   line:lineStrike,move:moveHeroBy,constrain:clampArena,
   arts:glow&&new GuestArts(glow,level=>{jolt(level);if(HOLD[level])game.hitstop=Math.max(game.hitstop,HOLD[level]);})});
-// ---------- 隨機道具與夥伴助陣（正式版，目前開放 1-2；?items=old 關掉比對）----------
+// ---------- 隨機道具與夥伴助陣（正式版，1-0 與 4-1 不出現；?items=old 關掉比對）----------
 let hitSource = null; // 'item'：道具打中；'assist'：夥伴打中。用來決定默契怎麼加
 function asSource(source, run) { const was = hitSource; hitSource = source; try { return run(); } finally { hitSource = was; } }
 const ITEMS_ON = new URLSearchParams(location.search).get('items') !== 'old';
 const ITEM_SOUND = { pickup_drop: 'combo_10', pickup: 'ui_confirm', item_throw: 'swing', bomb_tick: 'guilt_tick', ball_bounce: 'guard' };
 const bond = createBond();
 let itemIcons = null; // 模型與按鍵圖準備好之後才開始掉道具
-if (ITEMS_ON) prepareItems(renderer).then(icons => { itemIcons = icons; }).catch(err => console.warn('items', err));
 const fieldItems = ITEMS_ON ? createFieldItems({ scene, hero, fx, sfx: name => audio.sfx(ITEM_SOUND[name] || name),
   targets: () => enemies.filter(e => alive(e) && !e.fly), constrain: clampArena, aim: aimYaw,
   open: (a, b) => !maze || maze.lineClear(a, b, .2),
@@ -521,7 +520,8 @@ const plainForm = () => hero.form === 'brave' ? 1 : 1.9; // 平常型態的拳�
 const itemsActive = () => Boolean(fieldItems?.active) && !guest();
 function startItems(id) {
   if (!fieldItems) return;
-  bond.reset(); fieldItems.start(guest() ? null : id);
+  bond.reset(); fieldItems.start(guest() ? null : id); itemIcons = null; delete $('btn-item').dataset.item;
+  const theme = fieldItems.theme; if (theme) prepareItems(renderer, theme).then(icons => { if (fieldItems.theme === theme) itemIcons = icons; }).catch(err => console.warn('items', err));
   boolIfChanged($('bond'), 'hidden', !itemsActive()); $('hud').classList.toggle('with-bond', itemsActive());
 }
 function useItem() {

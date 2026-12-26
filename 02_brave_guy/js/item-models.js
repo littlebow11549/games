@@ -2,6 +2,7 @@
 // bevelled parts, ink outlines, printed labels, and painted light (matcaps) that reads in any stage.
 import * as THREE from '../vendor/three/three.module.min.js';
 import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
+import { themedModels } from './item-models-themed.js?v=20261226items';
 
 const PI = Math.PI, INK = '#1d1426', FONT = '"BG Black","Noto Sans TC",sans-serif';
 const canvas = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; };
@@ -133,9 +134,9 @@ function bucket(b) {
   for (const s of [-1, 1]) b.add(new THREE.SphereGeometry(.036, 12, 8), { k: 'metal', c: '#dfe6ee', at: [.385 * s, .25, 0], o: .012 });
   b.add(tube([[-.385, .25, 0], [-.36, .45, -.05], [-.2, .60, -.09], [0, .65, -.10], [.2, .60, -.09], [.36, .45, -.05], [.385, .25, 0]], .015, 36), { k: 'metal', c: '#dfe6ee', o: .01 }).add(new THREE.CapsuleGeometry(.036, .16, 6, 12), { c: '#ff6f91', at: [0, .648, -.10], r: [0, 0, PI / 2], o: .014 });
 }
-let standee = null;
-function decoy(b) {
-  const T = standee, sign = paint(320, 150, (g) => { g.fillStyle = '#c99859'; g.fillRect(0, 0, 320, 150); g.strokeStyle = '#b3813f'; g.lineWidth = 3; for (let i = 0; i < 14; i++) { g.beginPath(); g.moveTo(0, i * 11 + 4); g.lineTo(320, i * 11 + 4); g.stroke(); } g.fillStyle = '#fffaf0'; g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.roundRect(16, 14, 288, 122, 8); g.fill(); g.stroke(); text(g, '上課中', 160, 56, 58, '#24406e'); text(g, '本人有在聽', 160, 110, 32, '#c24a3a'); });
+const standees = new Map(), STANDEE = { campus: '紙板人立牌', office: '上班族紙板人立牌' };
+function decoy(b, who = 'campus', line = '上課中', aside = '本人有在聽') {
+  const T = standees.get(who), sign = paint(320, 150, (g) => { g.fillStyle = '#c99859'; g.fillRect(0, 0, 320, 150); g.strokeStyle = '#b3813f'; g.lineWidth = 3; for (let i = 0; i < 14; i++) { g.beginPath(); g.moveTo(0, i * 11 + 4); g.lineTo(320, i * 11 + 4); g.stroke(); } g.fillStyle = '#fffaf0'; g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.roundRect(16, 14, 288, 122, 8); g.fill(); g.stroke(); text(g, line, 160, 56, 58, '#24406e'); text(g, aside, 160, 110, 32, '#c24a3a'); });
   const kraft = '#c08a4c'; for (let i = 0; i < 6; i++) b.add(plane(1.3, 1.3), { k: 'paper', c: i % 2 ? '#a97638' : '#d3a264', map: T, alpha: true, at: [0, .16, -.018 * (i + 1)], o: 0 });
   b.add(plane(1.3, 1.3), { k: 'paper', map: T, alpha: true, at: [0, .16, 0], o: 0 });
   b.add(slab(.98, .46, .05, .03), { k: 'paper', c: kraft, at: [0, -.50, .05], o: .02 }).add(plane(.95, .43), { k: 'paper', map: sign, at: [0, -.50, .078], o: 0 });
@@ -145,13 +146,17 @@ function decoy(b) {
 
 const MODELS = {
   toss(b) { notebook(b); pencil(b, [-.30, .10, .13], [0, 0, .42]); pencil(b, [-.16, .14, .17], [0, 0, .12], '#ff7d6e'); ruler(b, [.10, .30, -.10], [0, 0, -.62]); eraser(b, [.24, -.27, .20], [.1, -.25, .25]); },
-  bomb: clock, roll: basketball, slip: bucket, decoy,
+  bomb: clock, roll: basketball, slip: bucket, decoy: (b) => decoy(b),
 };
 const TOSSED = [(b) => pencil(b), (b) => eraser(b), notebook, (b) => pencil(b, [0, 0, 0], [0, 0, 0], '#ff7d6e'), (b) => ruler(b)];
+const KINDS = Object.keys(MODELS);
+const SETS = { campus: { ...MODELS, tossed: TOSSED, puddle: { inner: '#d6fbffd8', mid: '#78d8f2c8', outer: '#3f9fe0d8', shore: '#f2ffffee', deep: '#2f86c890' } }, ...themedModels({ lathe, tube, plane, slab, paint, text, decoy }) };
 const built = new Map();
 const model = (key, build) => { if (!built.has(key)) { const b = bench(); build(b); built.set(key, b.done()); } return built.get(key).clone(); };
-export const itemModel = (kind) => model(kind, MODELS[kind]);
-export const tossedModel = (i) => { const k = i % TOSSED.length; return model('toss' + k, TOSSED[k]); };
+export const itemModel = (kind, set = 'campus') => model(set + kind, SETS[set][kind]);
+export const tossedModel = (i, set = 'campus') => { const list = SETS[set].tossed, k = i % list.length; return model(set + 'toss' + k, list[k]); };
+/** Things on casters glide and turn; round things tumble and bounce. */
+export const glides = (set) => !!SETS[set].glide;
 
 /** A little star that burns at the end of the clock's fuse. */
 export function fuseSpark() {
@@ -160,28 +165,37 @@ export function fuseSpark() {
   g.position.set(.55, .52, -.16); return g;
 }
 /** Puddle painted once: an uneven pool with a bright shore and reflections. */
-let puddleMap = null;
-export function puddleTexture() {
-  return puddleMap ??= paint(512, 512, (g) => {
+const puddles = new Map();
+export function puddleTexture(set = 'campus') {
+  const tone = SETS[set].puddle;
+  if (!puddles.has(set)) puddles.set(set, paint(512, 512, (g) => {
     const edge = (k) => { g.beginPath(); for (let i = 0; i <= 120; i++) { const a = i / 120 * 2 * PI, r = (208 + 20 * Math.sin(a * 3 + 1) + 15 * Math.sin(a * 5 + 2.2) + 8 * Math.sin(a * 9)) * k; g[i ? 'lineTo' : 'moveTo'](256 + Math.cos(a) * r, 256 + Math.sin(a) * r); } g.closePath(); };
-    const q = g.createRadialGradient(220, 210, 30, 256, 256, 240); q.addColorStop(0, '#d6fbffd8'); q.addColorStop(.6, '#78d8f2c8'); q.addColorStop(1, '#3f9fe0d8'); edge(1); g.fillStyle = q; g.fill(); g.lineWidth = 9; g.strokeStyle = '#f2ffffee'; g.stroke(); edge(.93); g.lineWidth = 4; g.strokeStyle = '#2f86c890'; g.stroke();
+    const q = g.createRadialGradient(220, 210, 30, 256, 256, 240); q.addColorStop(0, tone.inner); q.addColorStop(.6, tone.mid); q.addColorStop(1, tone.outer); edge(1); g.fillStyle = q; g.fill(); g.lineWidth = 9; g.strokeStyle = tone.shore; g.stroke(); edge(.93); g.lineWidth = 4; g.strokeStyle = tone.deep; g.stroke();
     g.lineCap = 'round'; g.strokeStyle = '#ffffffd8'; for (const [x, y, r, a, l, w] of [[250, 250, 150, 3.4, .9, 15], [250, 250, 118, 3.6, .5, 9], [262, 262, 160, .3, .7, 12], [262, 262, 92, .5, .9, 7], [330, 180, 26, 0, 6.3, 5], [180, 330, 18, 0, 6.3, 4]]) { g.lineWidth = w; g.beginPath(); g.arc(x, y, r, a, a + l); g.stroke(); }
-  });
+  }));
+  return puddles.get(set);
 }
-/** Loads the standee print and builds everything ahead of the first drop. */
-export async function prepareItems(renderer) {
-  standee ??= await new THREE.TextureLoader().loadAsync(new URL('../assets/runtime/pic/items/brave_guy_item05_紙板人立牌.webp', import.meta.url).href).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; });
-  await document.fonts?.load(`900 40px ${FONT}`, '期限作業簿').catch(() => {});
-  for (const k of Object.keys(MODELS)) itemModel(k); for (let i = 0; i < TOSSED.length; i++) tossedModel(i); puddleTexture();
-  return renderer ? itemIcons(renderer) : null;
+const ready = new Map();
+/** Loads the print and builds one place's items ahead of its first drop. Resolves to the button icons. */
+export function prepareItems(renderer, set = 'campus') {
+  if (!ready.has(set)) ready.set(set, build(renderer, set).catch((err) => { ready.delete(set); throw err; }));
+  return ready.get(set);
+}
+async function build(renderer, set) {
+  if (STANDEE[set] && !standees.has(set)) standees.set(set, await new THREE.TextureLoader().loadAsync(new URL(`../assets/runtime/pic/items/brave_guy_item05_${STANDEE[set]}.webp`, import.meta.url).href).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }));
+  await document.fonts?.load(`900 40px ${FONT}`, '期限作業簿急件速回最終版第次修改再一其實好卡紙加班特調中在放空').catch(() => {});
+  // One model per tick, so entering a stage never stalls on the whole set.
+  const rest = () => new Promise((go) => setTimeout(go));
+  for (const k of KINDS) { itemModel(k, set); await rest(); } for (let i = 0; i < SETS[set].tossed.length; i++) { tossedModel(i, set); await rest(); } puddleTexture(set);
+  return renderer ? itemIcons(renderer, set) : null;
 }
 /** Button icons are photographs of the models, so the button always matches the pickup. */
-function itemIcons(renderer, S = 160) {
+function itemIcons(renderer, set, S = 160) {
   const target = new THREE.WebGLRenderTarget(S, S, { samples: 4 }), scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, .1, 20), px = new Uint8Array(S * S * 4), out = {};
   const old = { t: renderer.getRenderTarget(), c: renderer.getClearColor(new THREE.Color()), a: renderer.getClearAlpha(), tone: renderer.toneMapping };
   target.texture.colorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;
-  for (const kind of Object.keys(MODELS)) {
-    const m = itemModel(kind), box = new THREE.Box3().setFromObject(m), r = box.getSize(new THREE.Vector3()).length() / 2, mid = box.getCenter(new THREE.Vector3()); m.rotation.y = kind === 'decoy' ? 0 : -.35; scene.add(m);
+  for (const kind of KINDS) {
+    const m = itemModel(kind, set), box = new THREE.Box3().setFromObject(m), r = box.getSize(new THREE.Vector3()).length() / 2, mid = box.getCenter(new THREE.Vector3()); m.rotation.y = kind === 'decoy' ? 0 : SETS[set].view?.[kind] ?? -.35; scene.add(m);
     cam.position.copy(mid).add(new THREE.Vector3(0, r * .9, r * 4.1)); cam.lookAt(mid); renderer.setRenderTarget(target); renderer.setClearColor(0, 0); renderer.clear(); renderer.render(scene, cam); renderer.readRenderTargetPixels(target, 0, 0, S, S, px); scene.remove(m);
     out[kind] = canvas(S, S, (g) => { const im = g.createImageData(S, S); for (let y = 0; y < S; y++) im.data.set(px.subarray((S - 1 - y) * S * 4, (S - y) * S * 4), y * S * 4); for (let i = 0; i < im.data.length; i += 4) { const a = im.data[i + 3] / 255; if (a > 0 && a < 1) for (let n = 0; n < 3; n++) im.data[i + n] = Math.min(255, im.data[i + n] / a); } g.putImageData(im, 0, 0); }).toDataURL('image/png');
   }
