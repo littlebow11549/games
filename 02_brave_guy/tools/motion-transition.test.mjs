@@ -11,8 +11,9 @@ function setup(){
  const tick=dt=>{transition.update(dt);mixer.update(dt);};
  transition.to(a,0);return {root,mixer,a,b,c,transition,tick};
 }
-test('candidate opt-in leaves existing animation as default',()=>{
- assert.equal(useNewMotion(''),false);assert.equal(useNewMotion('?dev=all'),false);assert.equal(useNewMotion('?motion=new'),true);
+test('new motion is the official default with URL-only legacy comparison',()=>{
+ assert.equal(useNewMotion(''),true);assert.equal(useNewMotion('?dev=all'),true);assert.equal(useNewMotion('?motion=new'),true);
+ assert.equal(useNewMotion('?motion=old'),false);assert.equal(useNewMotion('?dev=all&motion=old'),false);assert.equal(useNewMotion('?materials=old'),true);
 });
 test('interrupting a partial fade never resets the source weight',()=>{
  const {root,b,c,transition,tick}=setup();transition.to(b,.1);tick(.02);const displayed=root.position.x;
