@@ -1,6 +1,6 @@
 # AR-085 幸運轉盤：GUI 全局升級
 
-- 狀態：**待製作，先交升級總覽板**
+- 狀態：**第1步三頁總覽已交待認可**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/`
@@ -42,3 +42,9 @@
 - 頁面用到的共通元件：主要鍵、次要鍵、視窗底板、關閉鍵
 
 元件上**不放文字和數字**，規格照共通規則第 4 節。
+
+
+## 交付紀錄｜2026-12-26
+- CMS `art/gui-2026` 提交 [78473ee](https://github.com/mootech-asia/cms_system/commit/78473ee2c9d4c56aae01198147a916f1c9237145)：三張780×1688、總覽1500×1138、3張原生、前後對照、設計調用及QA共10檔。
+- 需求六種獎品，實際來源/config另有Try Again，保持共7等角扇區（每51.4286°）、原獎品/icon、原金燈圈、主SPIN中心及官方兔比站位。字水平分行、SPIN集中視覺、Auto/Fast/Skip同尺寸、Fast ON/OFF字與色、商店鍵縮小；領獎舞台沿百老匯首演風，規則節目單不新增文案。原Logo與舞台三處驗證雜湊相同、原SVG與poster沿用。
+- 使用 event-workflow、game-ui-art、mobile-viewport 及鎖定原素材。原生03錯誤轉盤/角色不採用。未改程式、正式檔、遊戲規則或發布，使用者認可才拆透明元件。
