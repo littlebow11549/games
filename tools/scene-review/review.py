@@ -16,7 +16,7 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent
 ORIGIN = "http://127.0.0.1:8173"
 GAMES = {
-    "01": ("01_memory_crash/index.html", 390, 844),
+    "01": ("01_memory_crash/index.html?classic", 390, 844),
     "02": ("02_brave_guy/play.html?dev=all", 390, 844),
     "03": ("03_endless_war/index.html?dev=all", 844, 390),
     "04": ("04_idle_party/field-review.html", 390, 430),
