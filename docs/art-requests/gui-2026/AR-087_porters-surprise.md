@@ -1,6 +1,6 @@
 # AR-087 狗狗波特的驚喜：GUI 全局升級
 
-- 狀態：**第1步四頁總覽已交待認可**
+- 狀態：**V1 四頁已認可；49 張獨立 GUI 元件已交付待檢查**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`cms_system：event/20261222_porters_surprise/assets/source/gui_v2/`
@@ -46,3 +46,7 @@
 - CMS `art/gui-2026` [b778575](https://github.com/mootech-asia/cms_system/commit/b77857560e64ba23cea1f57ab9a8e144532921c8)：四張 780×1688、四張原生 977×1610、總覽、前後比較、設計調用與 QA，共12檔；遠端 head／檔案清單已核對。
 - 01 原3D角色、7泡、夜園、Logo、Walk、藍單開橘全開固定，底部規則/次數/紀錄採同形金框項圈吊牌（232×91、390寬116×45.5 CSS px，原SVG圖示、字31px）。02 原開泡泡畫面保留，正式揭曉到最高稀有度時才顯示代表獎牌（既有 Star ticket/Grand prize，原 IMG035 圖集），不代表實際抽獎、不提前揭露。03 原俯視庭園、波特金爪印、原散步及回程文案，花園指示牌，無寶時不加假方向。04 夜色革皮、奶油收藏剪貼簿、原禮盒/原空狀態/20筆/關閉。BB-30 次數用完框不重畫。
 - 鎖定原圖同座標逐像素差異0：01 0–1381行、02 0–1291行、03 345–1437行、04 上方0–419行。使用 event-workflow/game-ui-art/mobile-viewport、原場景復貼及縮圖視覺互驗，未接入、未實機測試、未改正式檔／程式或發布；待認可後拆元件。
+## 2026-12-26｜獨立 GUI 元件 V1 交付
+- 熊隊長認可 V1 四頁；CMS art/gui-2026 提交 [7ee248f](https://github.com/mootech-asia/cms_system/commit/7ee248f3ca5e970d1063e4d4fc1e94b170739fd7)，遠端 63 檔驗證通過。
+- 49 真透明無文字 PNG：收藏簿封面／紙頁／標題／空態花環、散步提示／有目標方向／回程、普通／大獎獎牌、原 SVG glyph 與三個同形項圈吊牌、共通輔助鍵三態/控制/非零次視窗。5 原生母圖、總覽、390/320比例/24/44圖示自檢、尺寸九切、提示詞、QA。邊≥10px、三態 alpha 完全一致、空態正中透明，原 IMG035/原 SVG 語意保留。不改程式或正式圖檔。
+- 原稿 event/20261222_porters_surprise/assets/source/gui_v2/components/ar087-v1/；讀 [AR087_COMPONENTS_HANDOFF.md](https://github.com/mootech-asia/cms_system/blob/7ee248f3ca5e970d1063e4d4fc1e94b170739fd7/event/20261222_porters_surprise/docs/AR087_COMPONENTS_HANDOFF.md)。鎖定波特 3D/庭園/七泡/藍單開橘全開/原聲音/BB-30/原挖寶光和各落點；無目標不顯方向、真實獎項揭曉才突出大獎。Claude 依 web-preview.py/index 內嵌載入表接入獨立預覽，用測試資料驗證；未實機、未上線。
