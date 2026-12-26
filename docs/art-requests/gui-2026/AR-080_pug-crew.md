@@ -132,3 +132,9 @@ components/digits/ 新增 4 套語意色、同字形 0–9 與 +×/:.-，透明 
 - 路徑：01_memory_crash/crew/assets/source/pic/gui_v2/；pug-crew_rotation_planet_background_v1.png；components/stations/pug-crew_rotation_station_37_armillary_sphere_v1.png 至 48_rotation_citadel_v1.png。記憶紫、點擊藍、滑動粉依固定關卡循環，圖上僅模式標誌，無字/數字。
 - AR080_ROTATION_README_v1.md、背景與地標 QA/提示詞、四張原生母圖、32/44px 審稿圖與地圖位置示意已交。待熊隊長認可才由 Claude 接入正式程式，附實機截圖；本次無程式或 runtime 變更，未扣外部點數。
 - 第五章黑洞水晶宮及獨立 GUI 元件未動。
+
+## 2026-12-26 旋轉星（第 4 章）接入
+- 背景與第 37–48 關 12 地標接入第四章；前三章、第五章、玩法與數值未動。
+- 第 43、44 關地標切圖時頂端少切一截，由原生母圖 native-1 重切成 `_v2`，v1 原稿保留。
+- 第 46 關時鐘圖示的箭頭方向與其他記憶關相反，不影響辨識，之後有空再統一。
+- 模擬手機 320×568、390×664、390×844、844×390，三語無錯誤；12 座地標逐座觸控都開到正確關卡；第 38 關實際走到盤面旋轉，寶箱數量不變；規則測試 22 項全過。實體手機未測。

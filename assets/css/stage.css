@@ -86,3 +86,5 @@ footer{padding:0 var(--edge) 40px;font-size:13px;color:var(--faint)}
 .art-bg{object-position:50% 22%}
 /* Landscape art keeps its subject right of centre, so narrow stages crop from the left. */
 @media(min-width:761px){#world .art-bg{object-position:80% 22%}}
+/* AR-108 小巴隊長手機封面：圖貼齊頁首下方，Logo 縮小，讓臉和雙腳都露出來 */
+@media(max-width:480px){#world [data-art=memory-crash] .art-bg{height:auto;aspect-ratio:2/3;top:calc(58px - 20.2vw);-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}.copy:has([data-game=memory-crash]){--logo-w:min(222px,58vw,30svh)}}
