@@ -1,0 +1,375 @@
+{
+  "background": {
+    "file": "pug-crew_frost_planet_background_v1.png",
+    "source_size": [
+      853,
+      1844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "mode": "RGB"
+  },
+  "station_dimensions": [
+    512,
+    512
+  ],
+  "expected_ground_baseline_exclusive_y": 480,
+  "items": [
+    {
+      "level": 13,
+      "name": "冰川研究門",
+      "mode": "記憶",
+      "file": "components/stations/pug-crew_frost_station_13_glacier_gate_v1.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        42,
+        20,
+        469,
+        480
+      ],
+      "base_bottom_exclusive": 480,
+      "source_crop_size": [
+        524,
+        565
+      ],
+      "alpha_corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 50.52,
+      "sha256": "4718cb3dbfa776595cf44a441da51ee023bc46fcaf2e153e2dd7a6c0f4a777e2"
+    },
+    {
+      "level": 14,
+      "name": "冰霜採掘機",
+      "mode": "點擊",
+      "file": "components/stations/pug-crew_frost_station_14_frost_drill_v1.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        33,
+        20,
+        479,
+        480
+      ],
+      "base_bottom_exclusive": 480,
+      "source_crop_size": [
+        524,
+        541
+      ],
+      "alpha_corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 48.62,
+      "sha256": "ce087840f7e0d97d9a229f87ec2816d08459da7b2667bd494e7fb4107ddd36e9"
+    },
+    {
+      "level": 15,
+      "name": "冰晶橋",
+      "mode": "滑動",
+      "file": "components/stations/pug-crew_frost_station_15_ice_bridge_v1.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        26,
+        122,
+        486,
+        480
+      ],
+      "base_bottom_exclusive": 480,
+      "source_crop_size": [
+        570,
+        443
+      ],
+      "alpha_corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 52.5,
+      "sha256": "4fd0acb15ee830f5967945cd9ff5dc5683e0f0d67001f36889f824ed4875894d"
+    },
+    {
+      "level": 16,
+      "name": "極光觀測站",
+      "mode": "記憶",
+      "file": "components/stations/pug-crew_frost_station_16_aurora_observatory_v1.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        26,
+        33,
+        486,
+        480
+      ],
+      "base_bottom_exclusive": 480,
+      "source_crop_size": [
+        547,
+        532
+      ],
+      "alpha_corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 44.59,
+      "sha256": "a8708cf3bf3dd253e8be889a392036298632c5b42d79159bece3403f2b64c117"
+    },
+    {
+      "level": 17,
+      "name": "冰凍渦輪",
+      "mode": "點擊",
+      "file": "components/stations/pug-crew_frost_station_17_frozen_turbine_v1.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        36,
+        20,
+        476,
+        480
+      ],
+      "base_bottom_exclusive": 480,
+      "source_crop_size": [
+        528,
+        552
+      ],
+      "alpha_corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 46.8,
+      "sha256": "a7583e3d7825279e35aec5d6cf50386c9ba140e0aa68bb80cdb85a8c7c5cd8bc"
+    },
+    {
+      "level": 18,
+      "name": "鏡晶洞窟",
+      "mode": "滑動",
+      "file": "components/stations/pug-crew_frost_station_18_mirror_cave_v1.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        34,
+        20,
+        477,
+        480
+      ],
+      "base_bottom_exclusive": 480,
+      "source_crop_size": [
+        542,
+        563
+      ],
+      "alpha_corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 48.74,
+      "sha256": "a3e6b4e0f75fcab1bd95b8e25c070e01660cf42c6d2d87e7e921980fe4069971"
+    },
+    {
+      "level": 19,
+      "name": "冰晶記憶殿",
+      "mode": "記憶",
+      "file": "components/stations/pug-crew_frost_station_19_ice_memory_shrine_v1.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        55,
+        20,
+        456,
+        480
+      ],
+      "base_bottom_exclusive": 480,
+      "source_crop_size": [
+        515,
+        591
+      ],
+      "alpha_corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 56.15,
+      "sha256": "510a8abf20d228b2fd21dcc634615ecef3598836207669425e5b585d650268bf"
+    },
+    {
+      "level": 20,
+      "name": "雪地接駁站",
+      "mode": "點擊",
+      "file": "components/stations/pug-crew_frost_station_20_snow_shuttle_field_v1.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        26,
+        57,
+        486,
+        480
+      ],
+      "base_bottom_exclusive": 480,
+      "source_crop_size": [
+        559,
+        514
+      ],
+      "alpha_corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 43.35,
+      "sha256": "567afe732da2be116b1416def2c35e69eb818b56dc6079b9e4a4e304df1f3214"
+    },
+    {
+      "level": 21,
+      "name": "寒霜傳送門",
+      "mode": "滑動",
+      "file": "components/stations/pug-crew_frost_station_21_frost_portal_v1.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        29,
+        20,
+        482,
+        480
+      ],
+      "base_bottom_exclusive": 480,
+      "source_crop_size": [
+        512,
+        520
+      ],
+      "alpha_corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 39.26,
+      "sha256": "ea916c5d5a131da587e432a33090332804663422dee91726fc0cf669ad9783ac"
+    },
+    {
+      "level": 22,
+      "name": "冰川高塔",
+      "mode": "記憶",
+      "file": "components/stations/pug-crew_frost_station_22_glacial_tower_v1.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        67,
+        20,
+        445,
+        480
+      ],
+      "base_bottom_exclusive": 480,
+      "source_crop_size": [
+        460,
+        560
+      ],
+      "alpha_corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 58.26,
+      "sha256": "1b282e5560f25e67bc1419e74d853728d6f2d4c382f5f80df689b55bddb7c489"
+    },
+    {
+      "level": 23,
+      "name": "極地信標",
+      "mode": "點擊",
+      "file": "components/stations/pug-crew_frost_station_23_polar_beacon_v1.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        48,
+        20,
+        464,
+        480
+      ],
+      "base_bottom_exclusive": 480,
+      "source_crop_size": [
+        507,
+        561
+      ],
+      "alpha_corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 52.7,
+      "sha256": "43788b44d6222b8597cf447504a5e4c556a071ccc503f8dce18867f1bd0542ab"
+    },
+    {
+      "level": 24,
+      "name": "極光水晶城堡",
+      "mode": "滑動",
+      "file": "components/stations/pug-crew_frost_station_24_aurora_crystal_castle_v1.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        50,
+        20,
+        461,
+        480
+      ],
+      "base_bottom_exclusive": 480,
+      "source_crop_size": [
+        537,
+        601
+      ],
+      "alpha_corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 52.97,
+      "sha256": "c24a32c6c8aa86bc3e69911dfa4858a57b5598d3d3550e1dd345e5b369adab32"
+    }
+  ],
+  "source_blobs": {
+    "bg": "2844d1d3ad5e50576ca67e7ea9d06e2f527a016b",
+    "s01": "1ae18ea605eca96a5ee3e80cfc993770e22a03a7",
+    "s02": "94ae7be4d751558085e055e04f8c36529b10b092",
+    "s03": "c2184cb84b242b4f9b8c9213eac6a27c5ca13ec4"
+  }
+}

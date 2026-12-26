@@ -1,6 +1,6 @@
 # AR-080 衝啊小巴隊長：GUI 全局升級
 
-- 狀態：**V3 第一章已換正式版；待交其餘四章背景與地標、獨立 GUI 元件**
+- 狀態：**V3 第一章已換正式版；冰霜星（第2章）代表樣已交待審；待交其餘三章背景與地標、獨立 GUI 元件**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`games：01_memory_crash/crew/assets/source/pic/gui_v2/`
@@ -99,3 +99,11 @@
 熊隊長退回同色清除原本紫色圓盤造型，要求重設計及所有倒數與數字使用同一套設計系統。已交 components/props/pug-crew_prop_power_color_v2.png（單體六角幻彩星晶，1024×1024真透明）及 pug-crew_prop_review_v2.png；其他六件沿用 V1，不採用舊色清除 V1。
 components/digits/ 新增 4 套語意色、同字形 0–9 與 +×/:.-，透明 PNG 1536×128、SVG 向量母稿、等寬 metrics JSON、14/18px 總覽。全部數字及文字動態由程式排；限時炸彈原圖不含固定數字。共用數值、倒數、關卡、連鎖、分數、步數、任務/結算，保留三種玩法主色、實際數值與可及性文字。尚未改 runtime，等認可與整合驗收。
 點擊爆破連鎖獨立預覽提交 dccdd74；?tapchain=new 才啟用，實際公網 Chrome 第2關 seed7 同一次操作觸發×2、×3，只扣一步，22 項規則測試全過。正式預設及星等門檻不變，預覽難度待熊隊長試玩。
+
+## 2026-12-26 冰霜星（第2章）代表樣 v1 交付
+- 本次僅第 2 章 13–24 關，12 地標、無字背景與審稿板。原稿放 gui_v2/。
+- 背景 pug-crew_frost_planet_background_v1.png，780×1688 RGB；頭部星球及極光、中段冰原地平線、下半留暗。
+- components/stations/pug-crew_frost_station_13_glacier_gate_v1.png 至 24_aurora_crystal_castle_v1.png，各 512×512 真透明、最長邊≤460、Alpha bbox 底部排齊 y=480、四角 Alpha=0。13/16/19/22 記憶紫、14/17/20/23 點擊青藍、15/18/21/24 滑動桃紅；每關獨立形象。
+- pug-crew_frost_stations_review_v1.png（32/48px 縮圖）、pug-crew_frost_map_review_v1.png（位置示意）為審稿，不可當實機扁平圖。
+- AR080_FROST_README_v1.md、AR080_FROST_PROMPTS_v1.json、AR080_FROST_QA_v1.json；4張 ImageGen 原生母圖在 ar080-native-frost-v1/。圖檔尺寸、真透明與對齊均自檢通過；未扣外部點數。
+- 等使用者認可，再進其餘三章。由 Claude 接入原 runtime，保留程式排數字/星星/路徑/點擊區；本次未修改程式或發布。
