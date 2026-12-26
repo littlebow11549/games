@@ -132,3 +132,6 @@ components/digits/ 新增 4 套語意色、同字形 0–9 與 +×/:.-，透明 
 - 路徑：01_memory_crash/crew/assets/source/pic/gui_v2/；pug-crew_rotation_planet_background_v1.png；components/stations/pug-crew_rotation_station_37_armillary_sphere_v1.png 至 48_rotation_citadel_v1.png。記憶紫、點擊藍、滑動粉依固定關卡循環，圖上僅模式標誌，無字/數字。
 - AR080_ROTATION_README_v1.md、背景與地標 QA/提示詞、四張原生母圖、32/44px 審稿圖與地圖位置示意已交。待熊隊長認可才由 Claude 接入正式程式，附實機截圖；本次無程式或 runtime 變更，未扣外部點數。
 - 第五章黑洞水晶宮及獨立 GUI 元件未動。
+
+## 2026-12-26 16:38 驗收
+熊隊長確認「可以」「趕快上吧」，旋轉星第37–48關定案，授權 Claude 接入，實機檢查後上線；第五章仍不動。
