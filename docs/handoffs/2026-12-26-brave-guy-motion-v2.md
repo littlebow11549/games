@@ -53,6 +53,14 @@
 
 沿用E47與先前已完成的31型態／281狀態。41項專項與角色部門12/12自動檢查通過；無參數動作展示31/281逐狀態通過，正常根入口以隔離存檔及既有測試API逐關驗證全16關。後續補部署、線上一般入口與舊版比較結果。真機FPS／發熱仍待實體手機，正式轉換不冒稱新真機驗收。
 
+## 正式預設發布完成
+
+2026-12-26，PR #73合併，runtime提交ea30e8706366db2e9bb97be35ccff77750ac2d8e；[Pages部署51906518575](https://github.com/littlebow11549/games/actions/runs/51906518575) success。一般入口 https://littlebow11549.github.io/games/02_brave_guy/ 不帶motion、dev或previewStage，即使用全角色新版動作，iframe只有motion2快取鍵。
+
+發布後WebKit與Chromium手機尺寸各16/16正常進場，主角、支援及各關Boss均有新版過渡；dev=false。無參數動作展示31/31型態、281/281狀態通過，無page error／warning。兩核心另驗motion=old的1-0及4-1可回退；URL比較不寫設定。41專項及角色部門12/12通過，Git追蹤模組版本鍵0衝突。前後場景新版材質、角色解鎖、存檔鍵與正常進度沿用。
+
+本輪正式切換四項（預設與快取、專項檢查、一般入口與全角色驗證、公開部署與回讀）4/4完成。真機FPS／發熱、長時間群戰仍屬待驗項，沒有把主機WebKit／SwiftShader當手機。對話outputs/motion-default含本地與線上逐關JSON、全角色結果及正式交付摘要；不用再將新版描述成候選限定。
+
 ## 貼到新對話
 
 接手勇氣超人AR-074-BG1-D，使用者已明確要求全角色新版動作轉正式。不要再稱僅motion=new候選可見。一般入口https://littlebow11549.github.io/games/02_brave_guy/ ，31型態／281狀態預設新版，motion=old僅URL比較；存檔與解鎖不變。讀本交接最新正式決議與發布附記、PLAN及useNewMotion；快取motion2，保留所有其他遊戲更新。真機FPS／發熱仍待驗，不把瀏覽器模擬當真機。
