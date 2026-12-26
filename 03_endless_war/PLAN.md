@@ -896,3 +896,8 @@ The 2026-12-13 continuous exploration score remains available via `?music=old`. 
 
 ### EW-TRIPO-4 · AR-039 四獸 Studio 版
 中央總監 → 美術收檔／角色動作 → release/ew-four。以 EW-FOUR 的核准原稿為準。依 E14、character-design、character-rig、AR-066 小巴與波特真下顎案例，先製作四向等高本體與可拆配件三視圖，依非人肢體數保留夔單足、帝江無面。複核正側背比例與間隙 → Studio 私密多視圖核對報價並取得熊隊長同意 → 分別保存高模與原貼圖、轉台核稿 → LOD、關節與口部、原地動作及實機驗證。原型程式網格不作為 Tripo 成果，正式版不變。
+
+## EW-TRIPO-4R｜四獸遊戲版與動作評測
+熊隊長核准四本體造型，零追加扣點。中央總監 → 角色動作、美術收檔 → release/ew-four。rig_kui、rig_pao、rig_di 分別處理夔、狍鴞、帝江，中央負責小獸、共用輸出、接入與驗收。使用 74206d9 原始高模清單，先驗證分卷與內嵌貼圖，依 character-rig、character-clips、E14、E47 和 AR-039，保留原稿，離線減面、從原材質重烘和非人形權重，先驗待機與代表攻擊，再驗其餘原地動作。僅評測開關可載入。檢查嘴、接地、四肢與配件、同鏡頭比對、實際遊戲流程，未經實機認可不上正式版。
+
+R1 已接入評測。近遠各四份 GLB，詳見[遊戲比對與動作驗收](../docs/handoffs/2026-12-26-endless-war-tripo4-runtime.md)。一般入口不下載本批模型，正式啟用仍需熊隊長核准。

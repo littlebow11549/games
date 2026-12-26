@@ -48,7 +48,10 @@ const $ = (s) => document.querySelector(s);
 async function boot() {
   if (mountH5()) return;
   if(fourOn()){
-    try{flags.four=await import('./world/four.js')}
+    try{
+      flags.four=await import('./world/four.js');
+      await flags.four.preparePreview(q.get('beasts'));
+    }
     catch(e){console.warn('EW-FOUR',e)}
   }
   // Suppress selection and artwork dragging inside this game document only.

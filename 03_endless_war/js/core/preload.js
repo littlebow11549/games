@@ -116,7 +116,8 @@ export function initPreload(version) {
     void Promise.allSettled([import('../kaiju/index.js'), import('../ui/mirror.js'), import('../ui/ending.js')]);
     await ready;
     if (!globalThis.EW_ASSETS) return;
-    paths = Object.keys(globalThis.EW_ASSETS).filter(p => (shipoOn() || !p.includes('/model06')) &&
+    // The selected Tripo LOD is awaited by preparePreview. Never queue both sets for regular play.
+    paths = Object.keys(globalThis.EW_ASSETS).filter(p => !p.includes('/models/tripo4/') && (shipoOn() || !p.includes('/model06')) &&
       (artOn() || !p.includes('/terrain-v2/')) && (terrainOn() || !p.includes('/terrain-v1/')));
     if (controlled) {
       try {

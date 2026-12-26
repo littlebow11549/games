@@ -7,7 +7,8 @@ export function quickPassHref(href, active) {
   const settings = new URLSearchParams();
   for (const key of ['lang', 'reduce']) if (url.searchParams.has(key)) settings.set(key, url.searchParams.get(key));
   if (active) settings.set('quickpass', '1');
-  if(active && url.searchParams.get('beasts')==='3d') settings.set('beasts','3d');
+  const beasts=url.searchParams.get('beasts');
+  if(active && ['3d','tripo','tripo-far'].includes(beasts)) settings.set('beasts',beasts);
   const mode = url.searchParams.get('terrain');
   if (['new','art','studio','master'].includes(mode) || (active && mode==='atelier')) settings.set('terrain',mode);
   url.search = settings;

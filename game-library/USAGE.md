@@ -142,6 +142,7 @@
 | QA49 | 首領跨模式與倒地鏡位 | - | scene-motion-four | 不適用 | 適用 | 評測 | 適用 | 適用 | [E46 四獸](../docs/handoffs/2026-12-26-endless-war-four.md) 逐姿勢檢查可見網格及決戰鏡位，另看遊戲實景與介面。 |
 | QA50 | 非人型四視圖與可拆配件 | - | ew-tripo4-views | 適用 | 適用 | 製作 | 適用 | 暫緩 | [四獸圖面](../03_endless_war/assets/source/model/beasts/ew-tripo4-v1/comparison.jpg) 手指、尾向與附肢分離，其他作建模時套用，庭院無此批需求。 |
 | QA51 | 高模驗收時核對原檔與轉台 | - | ew-tripo4-highpoly-qa | 適用 | 適用 | 製作 | 適用 | 暫緩 | [四獸高模複核](../docs/handoffs/2026-12-26-endless-war-tripo4.md) 原件、貼圖與視圖已核。其他作有高模時沿用，庭院無此需求。 |
+| QA52 | 非人形骨架、下顎與六動作驗收 | - | ew-tripo4-r1-motion | 適用 | 適用 | 評測 | 適用 | 暫緩 | [四獸測試與比對](../docs/handoffs/2026-12-26-endless-war-tripo4-runtime.md) 近遠模型與雙機位影片。其他作遇多肢角色時採用。 |
 
 ## 2026-12-26 勇氣超人 AR-075-M1 全16關
 採用 S05／T11／材質光影與 imagegen 原創材質。16關各自指定地板及牆面，木材／地毯／大理石／鋪石／球場／玉石／黑曜石按場景使用；標準模型表面資料、建築與室內牆面細節、有水處動水均接入候選。全16關本機手機尺寸可移動、可觸控攻擊，無缺檔／例外／shader error；原生觸控搖桿測試通過。20項相關測試通過。真機效能與使用者視覺驗收待辦。[逐關證據](../docs/handoffs/2026-12-26-brave-guy-materials-water.md)。

@@ -1,0 +1,25 @@
+demo.mp4 40.166667 seconds 964 frames 44d3dc9d93c9689fd9c9edcc61f55105cf3dd0dbf53afe9d4d640736a9752f31
+0 idle motion 16561 15747 top/bottom max 1 5
+0 move motion 111847 134116 top/bottom max 0 0
+0 attack motion 84874 57550 top/bottom max 0 0
+0 skill motion 149147 104146 top/bottom max 0 0
+0 hit motion 38629 30000 top/bottom max 0 0
+0 death motion 113712 113416 top/bottom max 0 0
+1 idle motion 52282 191542 top/bottom max 0 5
+1 move motion 205474 245448 top/bottom max 0 8
+1 attack motion 122110 165953 top/bottom max 0 13
+1 skill motion 148835 225912 top/bottom max 0 7
+1 hit motion 79214 110291 top/bottom max 0 4
+1 death motion 167112 197016 top/bottom max 0 8
+2 idle motion 8960 36307 top/bottom max 0 4
+2 move motion 86897 196798 top/bottom max 0 8
+2 attack motion 49455 89783 top/bottom max 0 6
+2 skill motion 116992 134307 top/bottom max 0 9
+2 hit motion 22592 58970 top/bottom max 0 5
+2 death motion 95443 141690 top/bottom max 0 9
+3 idle motion 59380 122333 top/bottom max 1 5
+3 move motion 176716 183912 top/bottom max 0 15
+3 attack motion 110800 147667 top/bottom max 0 12
+3 skill motion 124216 189154 top/bottom max 0 5
+3 hit motion 76089 89941 top/bottom max 0 4
+3 death motion 149008 156292 top/bottom max 0 7

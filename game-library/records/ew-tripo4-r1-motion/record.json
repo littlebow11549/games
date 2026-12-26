@@ -1,0 +1,11 @@
+{
+  "id": "ew-tripo4-r1-motion",
+  "date": "2026-12-26",
+  "title": "四獸近景骨架與六動作正背側展示",
+  "source": "《無盡之戰》EW-TRIPO-4 R1。由本機 Three.js 直接載入四隻遊戲版近景 GLB。製作與驗收腳本見 03_endless_war/tools/tripo4。 此處收錄網頁播放版。母片無損分卷存於 03_endless_war/assets/review/ew-tripo4-r1/master/。",
+  "use": "檢查口部、接地、裝備和動作輪廓。分鏡各自取景，遊戲比例與戰鬥時序另見實際關卡。",
+  "tags": "無盡之戰 Tripo 非人形 骨架 蒙皮 動畫 驗收",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "6676edb3511ab71f26e37f4c311d2f4c53aedc875e1a287486a8f8ce02ef2c15"
+}

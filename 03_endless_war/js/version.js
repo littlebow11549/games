@@ -3,9 +3,9 @@
 // 全部使用同一個版本鍵；各模組之間的 import 一律寫不帶 ?v= 的相對路徑，由 import map 補上。
 // 新增或刪除 js 檔時必須同步更新 MODULES；tools/tests/version.test.mjs 會比對磁碟上的檔案。
 (function (g) {
-  const VERSION = '20261226u9';
+  const VERSION = '20261226t4r1';
   const MODULES = [
-    'world/four.js', 'world/four-mini.js', 'world/four-paoxiao.js', 'world/four-kui.js', 'world/four-dijiang.js',
+    'world/tripo4.js', 'world/four.js', 'world/four-mini.js', 'world/four-paoxiao.js', 'world/four-kui.js', 'world/four-dijiang.js',
     'main.js', 'ui/hex.js',
     'combat/review-fx.js', 'combat/target-lock.js', 'ui/minimap.js', 'ui/quick-pass.js', 'ui/review.js', 'ui/guide.js', 'ui/mirror.js', 'ui/mirror-film.js', 'ui/ending.js', 'ui/ultimate.js',
     'core/preload.js', 'core/config.js', 'core/assets.js', 'core/data.js', 'core/save.js', 'core/team.js', 'ui/team-picker.js', 'core/i18n.js', 'core/audio.js', 'core/footfalls.js', 'core/orientation.js', 'core/camera.js', 'core/input.js', 'core/dev.js', 'core/game.js',
