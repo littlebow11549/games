@@ -1,3 +1,4 @@
+import {useNewMaterials} from './new-view/material-mode.js';
 import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261226vw';
 import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261226vw';
 import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261226vw';
@@ -19,8 +20,8 @@ const musouPreview = motionRoutePreview && new URLSearchParams(location.search).
 let stagePack=null;
 async function prepareScene(id){
   const pack=id==='1-1'
-    ? await (await import('./new-view/campus-stage.js?v=20261226mat3')).prepareCampusView({renderer,quality:Q()})
-    : await (await import('./new-view/eye-stage.js?v=20261226mat3')).prepareEyeStage(id,{renderer,quality:Q()});
+    ? await (await import('./new-view/campus-stage.js?v=20261226mat4')).prepareCampusView({renderer,quality:Q()})
+    : await (await import('./new-view/eye-stage.js?v=20261226mat4')).prepareEyeStage(id,{renderer,quality:Q()});
   stagePack={id,pack};
 }
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261226vw';
@@ -3892,7 +3893,7 @@ requestAnimationFrame(frame);
 boot().then(()=>{
   // A mobile preview opens a real stage in the separate evaluation save.
   const params=new URLSearchParams(location.search),id=params.get('previewStage');
-  if(DEV_ALL&&params.get('materials')==='new'&&id){
+  if(DEV_ALL&&useNewMaterials(location.search)&&id){
     if(id==='all'){menuView='stages';showMenu();return;}
     const index=STAGES.findIndex(s=>s.id===id);
     if(index>=0)startStage(index,'brave');

@@ -1,7 +1,8 @@
 // AR-075-M1: reversible surface relief. Reuses the authored colour sheets.
 import * as T from '../../vendor/three/three.module.min.js';
+import {useNewMaterials} from './material-mode.js';
 import {MATERIAL_PROFILES} from './material-profiles.js';
-export const MATERIAL_DETAIL=typeof location!=='undefined'&&new URLSearchParams(location.search).get('materials')==='new';
+export const MATERIAL_DETAIL=typeof location!=='undefined'&&useNewMaterials(location.search);
 
 // New source images are stored separately; these names are stable material slots.
 const asset=new URL('../../assets/runtime/stage-art/surface-v2/',import.meta.url);
