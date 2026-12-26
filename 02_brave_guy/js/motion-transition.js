@@ -56,4 +56,4 @@ export class PoseTransition {
   }
 }
 
-export const useNewMotion = (search='') => new URLSearchParams(search).get('motion')==='new';
+export const useNewMotion = (search='') => new URLSearchParams(search).get('motion')!=='old';

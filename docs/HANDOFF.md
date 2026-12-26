@@ -10,7 +10,7 @@
 
 [勇氣超人 AR-075-M1／QA1｜全16關正式材質，雙核心32次複核完成、真機待驗](handoffs/2026-12-26-brave-guy-materials-water.md)
 
-[勇氣超人 AR-074-BG1｜全31型態／281狀態動作候選已上線、待視覺與真機驗收](handoffs/2026-12-26-brave-guy-motion-v2.md)
+[勇氣超人 AR-074-BG1｜全31型態／281狀態新版動作正式預設](handoffs/2026-12-26-brave-guy-motion-v2.md)
 
 [無盡之戰｜EW-TEX-01-R2 依 AR-103 重做遊戲內材質、三場評測直達](handoffs/2026-12-26-endless-war-kunlun.md)
 

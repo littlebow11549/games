@@ -1,5 +1,5 @@
-import {PoseTransition,useNewMotion} from './motion-transition.js?v=20261226motion1';
-import {polishActorClip,motionTransitionSeconds} from './motion-polish.js?v=20261226motion1';
+import {PoseTransition,useNewMotion} from './motion-transition.js?v=20261226motion2';
+import {polishActorClip,motionTransitionSeconds} from './motion-polish.js?v=20261226motion2';
 const MOTION_V2=typeof location!=='undefined'&&useNewMotion(location.search);
 import {createEnemyFooting} from './enemy-footing.js?v=20261226items';
 import {buildPlayerGait} from './player-gait.js?v=20261226items';
