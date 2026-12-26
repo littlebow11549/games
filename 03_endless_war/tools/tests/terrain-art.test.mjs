@@ -56,3 +56,27 @@ test('Opt-in, bounded decodes, graceful failure, retry and cancellation on distr
   await prepareSurfaces('1-1');
   assert.deepEqual(names.filter(surface),[]);
 });
+
+test('The Kunlun sky is exclusive to the art review and releases on district exit',async () => {
+  globalThis.location={search:'?terrain=art'};
+  globalThis.EW={VERSION:'test'};
+  globalThis.Image=class {
+    naturalWidth=1254; naturalHeight=1254;
+    async decode() {}
+  };
+  globalThis.document={createElement:()=>({getContext:()=>({drawImage(){}})})};
+  const url=texturePath('heavens');
+  assert.ok(readFileSync(new URL('data/asset-list.js',root),'utf8').includes(JSON.stringify(url)));
+  assert.ok(stagePriority('5-1',url)<stagePriority('4-1',url));
+  await prepareSurfaces('5-1');
+  assert.equal(surface('heavens').width,1254);
+  const atlas=surface('heavens');
+  await prepareSurfaces('5-2');
+  assert.equal(atlas,surface('heavens'));
+  await prepareSurfaces('3-1');
+  assert.equal(surface('heavens'),undefined);
+  location.search='?terrain=new';
+  await prepareSurfaces('5-1');
+  assert.equal(surface('heavens'),undefined);
+  assert.ok(surface('starchart'));
+});

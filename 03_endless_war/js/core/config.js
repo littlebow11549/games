@@ -28,4 +28,6 @@ export const TELE = { tint: COLORS.warn, fillOpacity: 0.5, artOpacity: 0.92 };
 // Preview: Shi Po fights only with ?shipo=new until his in-stage look is approved.
 export const shipoOn = () => typeof location !== 'undefined' && new URLSearchParams(location.search).get('shipo') === 'new';
 // Keep the approved stage surfaces available while the new set is in review.
-export const terrainOn = () => typeof location !== 'undefined' && new URLSearchParams(location.search).get('terrain') === 'new';
+const terrainMode = () => typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('terrain');
+export const terrainOn = () => ['new','art'].includes(terrainMode());
+export const artOn = () => terrainMode() === 'art';

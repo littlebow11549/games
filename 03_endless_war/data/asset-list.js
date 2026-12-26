@@ -779,6 +779,7 @@ globalThis.EW_ASSETS = {
  "assets/runtime/pic/terrain-v1/ew5_tex_wall-frieze.webp": "a072d641315f522de86ff386",
  "assets/runtime/pic/terrain-v1/ew5_tex_worn-floor.webp": "932befc0a4ee44b770bb849a",
  "assets/runtime/pic/terrain-v1/ew6_tex_lake-enamel.webp": "be2af6fd5d3b6fc49466e6e8",
+ "assets/runtime/pic/terrain-v2/ew5_sky.webp": "1b75d33e07dfde97c36eb483",
  "assets/runtime/pic/ui/ar044/health-fill.png": "8bed283edb35a3a33ddbfada",
  "assets/runtime/pic/ui/ar044/health-track.png": "6373de252c42ebb89b294d94",
  "assets/runtime/pic/ui/ar044/hud-objective-frame.png": "2c978029f6bb23e2e5d51295",

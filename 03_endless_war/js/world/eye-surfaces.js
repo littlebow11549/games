@@ -1,10 +1,13 @@
-import { chart } from './terrain-art.js';
+import { paving, sanctuary } from './kunlun-finish.js';
+import { chart, surface } from './terrain-art.js';
 // Kunlun core surfaces: pale marble, gilt orbit inlays and cyan data channels, painted at load.
 import { line, ring, inlay, charge, crack, slabs, scroll } from './storm-surfaces.js';
 
 const TAU = Math.PI * 2;
 const marble = [186, 186, 200], worn = [164, 166, 184], lab = [158, 172, 188], cave = [74, 80, 110];
-export const floor = (c, w, h, r, base = marble, tw = 2.4) => slabs(c, w, h, r, { tw, th: tw * .75, base,
+export const floor = (c, w, h, r, base = marble, tw = 2.4) => surface('heavens') ?
+  paving(c,w,h,base[0] < 155 ? 'night-floor' : base[0] < 172 ? 'worn-floor' : 'jade-floor',tw) :
+  slabs(c, w, h, r, { tw, th: tw * .75, base,
   finish: base[0] < 155 ? 'night-floor' : base[0] < 172 ? 'worn-floor' : 'jade-floor', groove: '#59608a', edge: '#fff3d588', vary: 16 });
 export const orbit = (c, x, z, list) => { for (const rad of list) inlay((k, col) => ring(c, x, z, rad, .065 * k, col)); };
 export function frame(c, w, h, d = .55) { inlay((k, col) => line(c, [[d, d], [w - d, d], [w - d, h - d], [d, h - d], [d, d]], .055 * k, col)); }
@@ -73,7 +76,8 @@ export const eyeDecks = {
   rest(c, w, h, r) { floor(c, w, h, r, lab, 2); frame(c, w, h); orbit(c, w / 2, h / 2, [2, 2.6]); },
   core(c, w, h, r) {
     floor(c, w, h, r); frame(c, w, h, .4);
-    chart(c,12,12,7,.74);
+    if(surface('heavens'))sanctuary(c,12,12,7);
+    else chart(c,12,12,7,.74);
     orbit(c, 12, 12, [3.3, 5.6, 7, 9.6]); ticks(c, 12, 12, 9.7, 72, .22);
     charge((k, col) => { for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) line(c, [[12 + dx * 3.6, 12 + dz * 3.6], [12 + dx * 11.2, 12 + dz * 11.2]], .09 * k, col); });
     for (let i = 0; i < 8; i++) { const a = (i + .5) * TAU / 8; scroll(c, 12 + Math.cos(a) * 10.7, 12 + Math.sin(a) * 10.7, .4, i % 2 ? -1 : 1); }

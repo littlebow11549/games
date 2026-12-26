@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[無盡之戰｜EW-TEX-01-R2 依 AR-103 重做遊戲內材質、三場評測直達](handoffs/2026-12-26-endless-war-kunlun.md)
+
 [無盡之戰｜EW-TEX-01　七關材質候選與逐房複測](handoffs/2026-12-26-endless-war-terrain.md)
 
 [四款正式遊戲設計系統與遊戲中心規格（另列衝啊小巴隊長候選）](DESIGN_SYSTEM.md) · [文件盤點交接](handoffs/2026-12-25-game-design-systems.md)

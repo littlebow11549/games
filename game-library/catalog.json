@@ -1144,6 +1144,20 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/scene-match/record.json",
+      "git": "7b62221c96c63305cdcd2ee0caaae197a0086fe7",
+      "asset": "game-library/records/scene-match/asset.png",
+      "id": "scene-match",
+      "date": "2026-12-26",
+      "title": "E46 原畫、實機與戰鬥對照及三時相雲海",
+      "source": "無盡之戰 EW-TEX-01-R2 原創 ImageGen 雲海圖集，原始提示詞隨專案保存",
+      "tags": "場景 地形 天空 三維 貼圖 光影 遊戲 相機",
+      "use": "從上到下依序為白晝、夜間、日月同天。材質以相機投影取樣，保留原本遊戲時計與光橋。跨部門複用方法參見共用技能庫 E46。",
+      "status": "原件",
+      "file": "asset.png",
+      "sha256": "6009b508a01ffa9964552b032df0ee06fa47233db356fcd8547f990030a4b5f7"
+    },
+    {
       "path": "game-library/records/shared-load-frames/record.json",
       "git": "5ee4479fe9709e38d8565838a76c5b2a3451118a",
       "id": "shared-load-frames",
