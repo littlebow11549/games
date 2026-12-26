@@ -113,3 +113,9 @@ components/digits/ 新增 4 套語意色、同字形 0–9 與 +×/:.-，透明 
 - 模擬手機檢查 320×568、390×844、844×390，三語無錯誤；開鎖兩段、解凍、拆彈與連鎖 ×2、×3（只扣一步）皆正常；規則測試 22 項全過。實體手機未測。
 - **使用者 2026-12-26 認可並換成正式版**，`?art=new` 不再需要；點擊連鎖仍只在 `?tapchain=new`。
 - 下一批：第三章寶庫星，背景 1 張＋第 25–36 關 12 地標，規格同冰霜星。
+
+## 2026-12-26 寶庫星（第3章）代表樣 v1 交付
+- 熊隊長 15:53 確認冰霜星、七道具與共用數字（含千分位）已上正式版，指定接第3章。此次只做 25–36 關；第4、5章不動。
+- 原稿在 01_memory_crash/crew/assets/source/pic/gui_v2/：pug-crew_vault_planet_background_v1.png（780×1688 無字）、components/stations/pug-crew_vault_station_25_key_observatory_v1.png 到 36_cosmic_vault_fortress_v1.png（512×512 RGBA，最長邊460、bbox 底排齊 y=480、四角 A=0）。25/28/31/34 記憶紫、26/29/32/35 點擊青藍、27/30/33/36 滑動桃紅，各關獨立造型，圖上無數字或文字。
+- 琥珀金環星、遠景金庫鎖孔遺跡、深色寂靜地面，下半部低對比；pug-crew_vault_stations_review_v1.png（32/44px）與 pug-crew_vault_map_review_v1.png（蛇形路線及程式位置示意，非真實遊戲）。AR080_VAULT_README_v1.md、BG 和 STATIONS 提示/QA 分檔、4 張原生母圖均已交。
+- 本次只交素材與需求文件，無付費工具、沒有改程式或發布。待熊隊長認可再由 Claude 接入第3章，保留原玩法與狀態；其餘2章待另令。

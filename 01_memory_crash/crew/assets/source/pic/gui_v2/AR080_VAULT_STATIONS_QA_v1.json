@@ -1,0 +1,254 @@
+﻿[
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     55,
+                     20,
+                     456,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_vault_station_25_key_observatory_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     40,
+                     20,
+                     471,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_vault_station_26_lock_reactor_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     26,
+                     130,
+                     486,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_vault_station_27_vault_bridge_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     56,
+                     20,
+                     455,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_vault_station_28_jewel_archive_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     42,
+                     20,
+                     470,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_vault_station_29_coin_sorter_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     30,
+                     20,
+                     482,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_vault_station_30_key_rail_lift_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     44,
+                     20,
+                     467,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_vault_station_31_compass_shrine_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     26,
+                     41,
+                     486,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_vault_station_32_star_safe_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     32,
+                     20,
+                     479,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_vault_station_33_chest_portal_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     42,
+                     20,
+                     470,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_vault_station_34_ancient_vault_seal_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     26,
+                     75,
+                     486,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_vault_station_35_crystal_reserve_bank_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     26,
+                     45,
+                     486,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_vault_station_36_cosmic_vault_fortress_v1.png"
+    }
+]

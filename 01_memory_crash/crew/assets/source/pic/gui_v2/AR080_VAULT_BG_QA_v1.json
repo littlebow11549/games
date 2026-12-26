@@ -1,0 +1,25 @@
+{
+  "background": {
+    "rgb": true,
+    "native_sha256": "049b3500de3abdb0157790f3e8ba5a4f1c3d705e327de8873b93713209b0ea44",
+    "path": "pug-crew_vault_planet_background_v1.png",
+    "height": 1688,
+    "native_width": 977,
+    "lower55_sample": {
+      "p95_y": 32.6,
+      "range": "0–255 sRGB weighted luma; y>=760",
+      "mean_y": 24.8,
+      "count": 11368,
+      "alpha": "opaque"
+    },
+    "native_height": 1610,
+    "crop": {
+      "width": 743.95735,
+      "height": 1610,
+      "x": 233.04265,
+      "y": 0
+    },
+    "sha256": "b046bc63db34651351142fe5a448bc9d00ec135069f0921db6980b964416641b",
+    "width": 780
+  }
+}
