@@ -1,6 +1,6 @@
 # AR-090 甜點王國：GUI 全局升級
 
-- 狀態：**第一步方向通過，編號與白字修正 V2 已交，使用者要求接入獨立預覽**
+- 狀態：**第一步方向通過，編號與白字修正 V2 已交，獨立預覽已接入並通過Chrome測試（b62c773）**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`cms_system：event/20261202_sweet_kingdom/assets/source/gui_v2/`
@@ -49,3 +49,6 @@
 
 ## 2026-12-26 V2 修正
 使用者退回粉紅編號膠囊，指定圖2白字，其他通過。CMS [df3cf11](https://github.com/mootech-asia/cms_system/commit/df3cf1139204fb82b114951860a570c6401cf5e3)，3張候選頁、總覽、近照及 QA；金框糖霜圓章提供無字真透明192px版及原生版，白字由程式排。指定矩形外零像素差。使用者「趕快套入遊戲」，只接入隔離預覽，不動獎品、玩法、正式版；待實測。
+
+## 2026-12-26 V2 實際遊戲預覽
+[CMS b62c773](https://github.com/mootech-asia/cms_system/commit/b62c7733beae1d9fd3388e1f302c89535fa7dd3a)（`preview/ar090-sweet-gui-v2`）；12檔、三種候選框、原正式最高級框保留。390×844與320×693實際 Chrome，白色 Open 10 / Collect / Shop、三數字金框，10張模擬結果與Collect完整可見（320 y608.6–680.6）。沒有JS錯誤，正式 main、玩法與獎池未改；沒有真正交易/實體手機測試。待使用者確認獨立公開預覽部署。
