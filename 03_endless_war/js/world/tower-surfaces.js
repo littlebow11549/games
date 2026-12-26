@@ -1,3 +1,5 @@
+import { artOn } from '../core/config.js';
+import { beatenBronze } from './terrace-detail.js';
 import { grain } from './terrain-art.js';
 // Thunder tower surfaces: every floor is a drumhead. Ring-laid stone, leather skins and bronze tacks,
 // plus the brighter cloud sea whose eye tightens as the party climbs.
@@ -28,6 +30,7 @@ function skin(c, x, z, rad, tone = '#b59a72') {
   g.addColorStop(0, '#d9c49a'); g.addColorStop(.7, tone); g.addColorStop(1, '#5d4632');
   c.fillStyle = g; c.beginPath(); c.arc(x, z, rad, 0, TAU); c.fill();
   inlay((k, col) => ring(c, x, z, rad, .09 * k, col));
+  if(artOn())beatenBronze(c,x,z,rad);
   const tacks = Math.round(rad * 9);
   for (let i = 0; i < tacks; i++) {
     const a = i / tacks * TAU, px = x + Math.cos(a) * (rad - .27), pz = z + Math.sin(a) * (rad - .27);

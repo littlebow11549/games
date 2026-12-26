@@ -1,3 +1,5 @@
+import { artOn } from '../core/config.js';
+import { silverDial } from './terrace-detail.js';
 import { grain, surface } from './terrain-art.js';
 import { installFragments } from './mirror-fragments.js';
 import { bellCasting } from './mirror-bell.js';
@@ -94,6 +96,7 @@ function enamel(dial) {
       c.strokeRect(376,376,79,79); c.strokeRect(395,395,41,41);
     }
   }
+  if(dial && artOn())silverDial(c);
   // Flecks in the enamel and a worn highlight along each brushed tile.
   let seed=689;
   const rand=()=> (seed=seed*16807%2147483647)/2147483647;

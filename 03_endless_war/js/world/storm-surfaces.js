@@ -1,3 +1,5 @@
+import { artOn } from '../core/config.js';
+import { scoring, turbine } from './terrace-detail.js';
 import { surface, tile, grain } from './terrain-art.js';
 // Storm city surfaces. Every map is painted at load, one deck per island plus shared hull finishes.
 import * as THREE from 'three';
@@ -142,6 +144,7 @@ export function slabs(c, w, h, r, { tw, th, base, vary = 16, shift = .5, groove 
     c.fillStyle = '#0b0c1c66'; c.fillRect(x + .03, z + th - .07, tw - .06, .04);
     if (r() > .8) crack(c, x + r() * tw, z + r() * th, r, .5 + skew);
   }
+  if(finish==='forge-plate' && artOn())scoring(c,w,h);
 }
 export function crack(c, x, z, r, len) {
   c.strokeStyle = '#0d0f20aa'; c.lineWidth = .025; c.beginPath(); c.moveTo(x, z);
@@ -176,6 +179,7 @@ export const decks = {
     slabs(c, w, h, r, { tw: 2, th: 1.25, base: slate });
     const x = w / 2, z = h / 2 + .4;
     c.fillStyle = '#262a4a'; c.beginPath(); c.arc(x, z, 3.5, 0, 7); c.fill();
+    if(artOn())turbine(c,x,z);
     for (let k = 0; k < 24; k++) { const a = k * Math.PI / 12; ring(c, x, z, 3.2, .26, k % 2 ? '#d9913c' : '#20233f', a, a + Math.PI / 12); }
     inlay((k, col) => ring(c, x, z, 2.75, .07 * k, col));
     charge((k, col) => ring(c, x, z, 2.35, .045 * k, col));
@@ -330,11 +334,14 @@ export function deckMaterial(keep, room, clock, noise, paint = decks[room.id], l
   c.scale(PPM, PPM);
   const r = stream(room.id.length * 731 + room.x0 * 17 + 5);
   c.save(); paint(c, room.w, room.h, r, room); c.restore();
-  wear(c, room.w, room.h, r, look.warm ?? (room.id === 'market' || room.id === 'train' ? '#8a4a1c' : '#5a3418'));
+  if (look.finish) look.finish(c);
+  else wear(c, room.w, room.h, r, look.warm ?? (room.id === 'market' || room.id === 'train' ? '#8a4a1c' : '#5a3418'));
   keep(map);
   const mat = keep(new THREE.MeshStandardMaterial({ map, roughness: .5, metalness: .12 }));
   const dry = look.wet ?? (room.id === 'train' ? '0.' : room.id === 'bridge' || room.id === 'mill' ? '.4' : '1.');
-  mat.customProgramCacheKey = () => 'storm-deck' + dry;
+  const polish = artOn() && !look.finish && (surface('sky-steel') || surface('thunder-jade') || surface('forge-plate'));
+  const tint = !polish ? '' : surface('forge-plate') ? '1.,.45,.13' : '.38,.74,1.';
+  mat.customProgramCacheKey = () => 'storm-deck' + dry + tint;
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, { time: clock.time, flash: clock.flash, noise: { value: noise } });
     s.vertexShader = 'varying vec3 deck;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ndeck=(modelMatrix*vec4(position,1.)).xyz;');
@@ -357,6 +364,12 @@ export function deckMaterial(keep, room, clock, noise, paint = decks[room.id], l
       float streak=smoothstep(.5,.74,col+.10*(fine.r-.5));
       vec3 sky=mix(vec3(.30,.34,1.),vec3(1.,.47,.16),smoothstep(.52,.62,tone));
       outgoingLight+=sky*streak*wet*(.13+flash*.35)+vec3(.55,.62,1.)*drop*.42+wet*vec3(.035,.03,.10)+charge*.85;
+      ${tint ? `
+      vec3 ray=normalize(cameraPosition-deck);
+      float split=abs(ray.x+.16+(ray.z-.62)*.47+(fine.r-.5)*.065);
+      float gleam=.18*exp(-split*28.)+.047*exp(-split*6.);
+      outgoingLight+=vec3(${tint})*gleam*max(0.,fine.r*1.3+.08-broad.g*.31);
+      ` : ''}
       outgoingLight+=vec3(.30,.28,.60)*flash*(.1+.16*wet);
       #include <opaque_fragment>`);
   };

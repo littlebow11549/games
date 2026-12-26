@@ -1,7 +1,7 @@
 // Material masters are independent of gameplay masks. Composite each deck once,
 // below its original inlays, tracks and room-specific warnings.
 import * as THREE from 'three';
-import { terrainOn } from '../core/config.js';
+import { terrainOn, artOn } from '../core/config.js';
 import { project } from './maze-surfaces.js';
 
 const sky = ['jade-floor','worn-floor','night-floor','starchart','gilt-bronze','column','wall-frieze'];
@@ -10,6 +10,7 @@ export const surfaces = {
   '4-2':['forge-plate'], '5-1':sky, '5-2':[...sky,'scale-red'], '6-1':['lake-enamel'],
 };
 export function texturePath(name) {
+  if (name === 'heavens') return 'assets/runtime/pic/terrain-v2/ew5_sky.webp';
   const zone = name === 'lake-enamel' ? 6 : sky.includes(name) || name === 'scale-red' ? 5 :
     name === 'mine-schist' || name === 'forge-plate' ? 4 : 3;
   return 'assets/runtime/pic/terrain-v1/ew' + zone + '_tex_' + name + '.webp';
@@ -19,7 +20,8 @@ let generation = 0;
 export function surface(name) { return loaded.get(name); }
 export async function prepareSurfaces(id) {
   if (!terrainOn()) return;
-  const token = ++generation, names = surfaces[id] || [];
+  const token = ++generation, names = [...(surfaces[id] || [])];
+  if (artOn() && names.includes('jade-floor')) names.push('heavens');
   for (const name of loaded.keys()) if (!names.includes(name)) loaded.delete(name);
   // Bound concurrent full-size decodes. Only one district's working set survives.
   const pending = names.filter(name => !loaded.has(name));
@@ -34,6 +36,7 @@ export async function prepareSurfaces(id) {
         // A plate spans ~90 CSS px. Keep 256 texels per plate, even on a phone.
         const canvas = document.createElement('canvas');
         canvas.width = 1024; canvas.height = name === 'wall-frieze' ? 256 : 1024;
+        if (name === 'heavens') { canvas.width = image.naturalWidth; canvas.height = image.naturalHeight; }
         const ctx = canvas.getContext('2d');
         ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(image,0,0,canvas.width,canvas.height);

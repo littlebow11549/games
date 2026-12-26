@@ -1,5 +1,8 @@
 # 《無盡之戰》階段性規劃（PLAN.md）
 
+### 2026-12-26　EW-TEX-01-R2　依美術目標重做
+- 中央 Codex，terrain_director 指派 game-scene／game-engineering。game-qa 獨立複核。採 S05、E45、threejs-materials-lighting，查原稿清冊及 AR-103 三張目標。固定原地形與玩家視角。保留預設與 terrain=new，terrain=art 另驗。只加圖集和遊戲材質、分層、預載與評測直達。
+
 ### 2026-12-26　EW-TEX-01　新迷宮材質（下版清單 1 項）
 - 中央 Codex 統籌，terrain_director 派工。game-scene 地坪與建材、game-engineering 接圖與預載由中央承辦，game-qa 獨立複核。依 u2 玩家視角同鏡位比較。只改材質、載入及配套清單。保留正式預設、版面、鏡頭、關卡機制及戰鬥判定。
 - 設計調用紀錄。查閱 LIB-01、共用 games 查表、最新 5-1／5-2、AR-053、054、056、103。採 S05 同鏡位、E22 週期鋪面、N10 上緣亮線與分層、N22 查貼圖及繪製次數。使用 scene-review 和 threejs-materials-lighting。N08 採舊金明暗，保留原光源，避免全金屬在無環境反射時變黑。不重做關卡或採用未核准的角色提案。

@@ -1,3 +1,5 @@
+import { artOn } from '../core/config.js';
+import { schist } from './terrace-detail.js';
 import { grain, tile } from './terrain-art.js';
 // Wasteland mine surfaces: packed earth, ore dust, rail beds and steel plate, painted at load.
 import { line, ring, inlay, hazard, crack } from './storm-surfaces.js';
@@ -13,6 +15,7 @@ function dirt(c, w, h, r, base, vary = 22) {
     c.beginPath(); c.ellipse(x, z, s, s * (.3 + r() * .5), r() * TAU, 0, TAU); c.fill();
   }
   grain(c, 'mine-schist', w, h, 9.6, .67);
+  if(artOn())schist(c,w,h);
   for (let i = 0; i < w * h * 7; i++) {
     const x = r() * w, z = r() * h, s = .02 + r() * r() * .12;
     c.fillStyle = '#1a0f0c88'; c.fillRect(x + .025, z + .03, s, s * .7);
