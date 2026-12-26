@@ -1,0 +1,88 @@
+{
+  "asset": "War banner",
+  "original": "EW_TRIPO4_Banner_H35_4K.glb",
+  "bytes": 181915088,
+  "sha256": "867b51e9e664acb226a7759e4bded65fe2d1a753791f36f0ed3119f0cc9faabe",
+  "job": "https://studio.tripo3d.ai/zh/workspace/generate/bcd45dfc-a068-4947-84af-dd42df057dbf",
+  "credits": 70,
+  "settings": "H3.5 Ultra 4K PBR De-light private multi-view",
+  "originalSource": "4c48ead82534551a71c106be5cfa7e489bd1815a props/01-banner",
+  "triangles": 4995540,
+  "vertices": 2537179,
+  "skins": 0,
+  "animations": 0,
+  "parts": [
+    {
+      "sha256": "6699ca2bfa6fcf1ce98d03786cf3456b0d952d912505fc7d6aebe9fb37c32499",
+      "file": "EW_TRIPO4_Banner_H35_4K.glb.part001",
+      "bytes": 50331648
+    },
+    {
+      "sha256": "4ccabd6f4d4469e8add47bce101f5fc9c38e808f48c1afbe1f77024a5a6c84f0",
+      "file": "EW_TRIPO4_Banner_H35_4K.glb.part002",
+      "bytes": 50331648
+    },
+    {
+      "sha256": "e599cbb8ad239cb652061d7a59470f702db1bfbc5165acde245e39d4cc4e25e6",
+      "file": "EW_TRIPO4_Banner_H35_4K.glb.part003",
+      "bytes": 50331648
+    },
+    {
+      "sha256": "f3e50017fd9a4e6edb8ab5b3ee384e40998d8a73f367f2fdd6587dba6aaf08ea",
+      "file": "EW_TRIPO4_Banner_H35_4K.glb.part004",
+      "bytes": 30920144
+    }
+  ],
+  "textures": [
+    {
+      "sha256": "57aa088ce7e1d77943ae8db5e6292d7e54cc04337954e68f55b8fbfbe7842a90",
+      "file": "textures/embedded_texture_1.jpg",
+      "bytes": 1554830,
+      "mime": "image/jpeg"
+    },
+    {
+      "sha256": "8ad26f0a5f6bcbbdf678d64c38a72fd9bf86324c80a69a51ddd92b48a8017026",
+      "file": "textures/embedded_texture_2.jpg",
+      "bytes": 1243976,
+      "mime": "image/jpeg"
+    },
+    {
+      "sha256": "171e851a27f05bd9243143ca51b2d2ce2a623016ecb76df98a32d1ea4e41e834",
+      "file": "textures/embedded_texture_3.png",
+      "bytes": 7531681,
+      "mime": "image/png"
+    }
+  ],
+  "textureReferences": [
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 1,
+      "sampler": 1
+    },
+    {
+      "source": 2,
+      "sampler": 2
+    }
+  ],
+  "materialReferences": [
+    {
+      "name": "tripo_material_863b1b5a-32d9-4f6b-850d-1fa064cc45f2",
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 1
+        }
+      },
+      "normalTexture": {
+        "index": 2
+      }
+    }
+  ],
+  "reassembly": "Concatenate parts in numeric order without alteration (or use sole GLB as-is); sha256 must match original.",
+  "status": "Raw high-poly, pending user shape review; no rig or runtime."
+}

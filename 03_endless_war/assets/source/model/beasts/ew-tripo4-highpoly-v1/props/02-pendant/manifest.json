@@ -1,0 +1,88 @@
+{
+  "asset": "Kui pendant",
+  "original": "EW_TRIPO4_Pendant_H35_4K.glb",
+  "bytes": 169366820,
+  "sha256": "a1409016a6efdb0807cdfbf53df8494bf62d899c45a31e0b16871d6ce01c30f3",
+  "job": "https://studio.tripo3d.ai/zh/workspace/generate/70eee0b5-9054-4a19-b778-072d09b7cdb4",
+  "credits": 70,
+  "settings": "H3.5 Ultra 4K PBR De-light private multi-view",
+  "originalSource": "4c48ead82534551a71c106be5cfa7e489bd1815a props/02-pendant",
+  "triangles": 4631134,
+  "vertices": 2350309,
+  "skins": 0,
+  "animations": 0,
+  "parts": [
+    {
+      "sha256": "a52b047a95e080b3594b63514735a48fa7602bc8a070eceae6a82fc29a2dbee4",
+      "bytes": 50331648,
+      "file": "EW_TRIPO4_Pendant_H35_4K.glb.part001"
+    },
+    {
+      "sha256": "ec8215cc6d73a23a6116805e3d3521cb692707c3976cc891d0eddcdb60c84cba",
+      "bytes": 50331648,
+      "file": "EW_TRIPO4_Pendant_H35_4K.glb.part002"
+    },
+    {
+      "sha256": "9df85d219d265b7cc20293c2b77998ba68f891ee3eef037c156ab6c259206360",
+      "bytes": 50331648,
+      "file": "EW_TRIPO4_Pendant_H35_4K.glb.part003"
+    },
+    {
+      "sha256": "673c8ab0b39faf3224d333cc95fdbc7db1a0c71b645a921055c3a23b60dc2551",
+      "bytes": 18371876,
+      "file": "EW_TRIPO4_Pendant_H35_4K.glb.part004"
+    }
+  ],
+  "textures": [
+    {
+      "sha256": "37e46c5e04e15a3d15e0e568ca54bc7af8bcc871718b2b109cbff527b25b8a2a",
+      "mime": "image/jpeg",
+      "bytes": 1690695,
+      "file": "textures/embedded_texture_1.jpg"
+    },
+    {
+      "sha256": "863f79eabfe1f3e9fa9643789c482c306d9292f4024675bcf41a68208784c337",
+      "mime": "image/jpeg",
+      "bytes": 1598427,
+      "file": "textures/embedded_texture_2.jpg"
+    },
+    {
+      "sha256": "aad9c44610912c276e637accf2cae997d09c56269f03b0a7fbde658a4a51412c",
+      "mime": "image/png",
+      "bytes": 7088261,
+      "file": "textures/embedded_texture_3.png"
+    }
+  ],
+  "textureReferences": [
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 1,
+      "sampler": 1
+    },
+    {
+      "source": 2,
+      "sampler": 2
+    }
+  ],
+  "materialReferences": [
+    {
+      "name": "tripo_material_7ec49203-bbe5-4c19-b694-26fca44a0acf",
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 1
+        }
+      },
+      "normalTexture": {
+        "index": 2
+      }
+    }
+  ],
+  "reassembly": "Concatenate parts in numeric order without alteration (or use sole GLB as-is); sha256 must match original.",
+  "status": "Raw high-poly, pending user shape review; no rig or runtime."
+}
