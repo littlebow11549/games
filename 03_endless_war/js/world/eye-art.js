@@ -1,3 +1,4 @@
+import { surface, clad, cutCrystal } from './terrain-art.js';
 // Kunlun core (5-1): marble terraces over a sea of cloud, the dragon's eye that opens and shuts below it,
 // floors made of light, gilded core guards, the mirror altar and the great crystal.
 import * as THREE from 'three';
@@ -28,6 +29,18 @@ const clouds = ([d0, d1, n0, n1]) => `
     float puff=smoothstep(.40,.66,a*.62+b*.45);
     vec3 day=mix(vec3(${d0}),vec3(${d1}),puff), dusk=mix(vec3(${n0}),vec3(${n1}),puff);
     vec3 col=mix(day,dusk,night);
+    ${surface('jade-floor') ? `
+    // Use the same noise sheet as the animated sky. No extra geometry.
+    vec2 drift=at.xz*.058+vec2(.004,-.002)*time;
+    vec4 bank=texture2D(noise,drift);
+    float curl=texture2D(noise,drift*2.65+bank.rg*.18).g;
+    float mass=.52*a+.28*b+.14*bank.g+.06*curl;
+    float edge=smoothstep(.455,.545,mass);
+    float ridge=smoothstep(.47,.55,mass)*(1.-smoothstep(.545,.625,mass));
+    vec3 shadow=mix(day*.69,dusk*.57,night);
+    vec3 pearl=mix(vec3(1.,.91,.84),vec3(.24,.31,.56),night);
+    col=mix(shadow,pearl,edge*(.58+.4*curl))+ridge*vec3(.16,.11,.06);
+    ` : ''}
     // The eye: lids close over it as night comes, so the sky itself is the clock.
     vec2 p=(at.xz-hero)/vec2(15.,8.2); float open=max(.02,lid), arch=(1.-p.x*p.x)*open;
     float inside=smoothstep(.0,.05,arch-abs(p.y))*step(abs(p.x),1.);
@@ -67,6 +80,13 @@ export function installSkyArt(sys, look) {
   const clock = { time: { value: 0 }, flash: { value: 0 }, gust: { value: new THREE.Vector2() } }, sky = { night: { value: 0 }, soon: { value: 0 }, lid: { value: 1 }, hero: { value: new THREE.Vector2() } };
   const noise = keep(noiseMap()), mats = hullMaterials(keep, clock), rand = stream(look.seed);
   mats.gilt = keep(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .34, metalness: .12, emissive: 0x4a2e08, emissiveIntensity: .8 }));
+  if (surface('gilt-bronze')) {
+    clad(keep, mats.gilt, 'gilt-bronze', .32, .32, true);
+    mats.gilt.roughness = .28;
+    mats.gilt.metalness = .24;
+  }
+  if (surface('column')) mats.column = clad(keep, keep(mats.ceramic.clone()), 'column', 1, .5);
+  if (surface('scale-red')) mats.scale = clad(keep, keep(new THREE.MeshStandardMaterial({roughness:.32, metalness:.16})), 'scale-red', 1, .125);
   const hemi = g.scene.children.find(o => o.isHemisphereLight);
   const before = { fog: g.scene.fog?.color.getHex(), bg: g.scene.background?.getHex?.(), sun: [g.sun?.color.getHex(), g.sun?.intensity], hemi: hemi && [hemi.color.getHex(), hemi.groundColor.getHex(), hemi.intensity] };
   const tone = i => [new THREE.Color(DAY[i]), new THREE.Color(NIGHT[i])], fogs = tone(0), suns = tone(1), skies = tone(3), grounds = tone(4);
@@ -117,7 +137,7 @@ export function installSkyArt(sys, look) {
     const across = w.x1 - w.x0 > w.z1 - w.z0, len = across ? w.x1 - w.x0 : w.z1 - w.z0, n = Math.max(1, Math.round(len / 1.5));
     for (let i = 0; i < n; i++) { const k = (i + .5) / n * len; posts.push([across ? w.x0 + k : (w.x0 + w.x1) / 2, across ? (w.z0 + w.z1) / 2 : w.z0 + k, across, len / n]); }
   }
-  const curb = instances(box, keep(new THREE.MeshStandardMaterial({ color: 0xd8d8ea, roughness: .5 })), posts.length, 'Parapets'), caps = instances(box, rail, posts.length, 'ParapetCaps');
+  const curb = instances(box, clad(keep,keep(new THREE.MeshStandardMaterial({ color: 0xd8d8ea, roughness: .5 })), 'wall-frieze', .55, 2.2, true), posts.length, 'Parapets'), caps = instances(box, rail, posts.length, 'ParapetCaps');
   curb.receiveShadow = true;
   posts.forEach(([x, z, across, w], i) => { set(curb, i, x, .22, z, across ? w * .92 : .42, .44, across ? .42 : w * .92); set(caps, i, x, .48, z, across ? w * .96 : .5, .08, across ? .5 : w * .96); });
 
@@ -156,6 +176,7 @@ export function installSkyArt(sys, look) {
   const mirror = new THREE.Group(), hoopGeo = keep(new THREE.TorusGeometry(.62, .08, 8, 28)), face = new THREE.Mesh(keep(new THREE.CircleGeometry(.58, 28)), basic(0xffe9a8, 1, { side: THREE.DoubleSide })), slit = new THREE.Mesh(box, basic(0x4a1c10));
   slit.scale.set(.1, .8, .04); slit.position.z = .02; mirror.add(new THREE.Mesh(hoopGeo, rail), face, slit); mirror.position.set(61, 2.3, 60.4); mirror.rotation.x = -.5; if (data.altar) root.add(mirror);
   const gemGeo = keep(new THREE.OctahedronGeometry(1, 0)), gemMat = keep(new THREE.MeshStandardMaterial({ color: 0xbdf3ff, emissive: 0x3fb4d8, emissiveIntensity: .75, roughness: .12, metalness: .1, flatShading: true }));
+  cutCrystal(gemMat);
   const gem = new THREE.Mesh(gemGeo, gemMat); gem.position.set(cx, 4, cz); gem.scale.set(1.35, 2.6, 1.35); root.add(gem);
   const halos = [2.1, 2.7, 3.3].map((r, i) => { const m = new THREE.Mesh(keep(new THREE.TorusGeometry(r, .07, 6, 48)), rail); m.position.set(cx, 3.6 + i * .3, cz); root.add(m); return m; });
   const orrery = [1.1, 1.5].map(r => { const m = new THREE.Mesh(keep(new THREE.TorusGeometry(r, .06, 6, 36)), rail); m.position.set(59, 2, 140); if (data.altar) root.add(m); return m; });
@@ -275,7 +296,7 @@ function coreGuard(mats, keep) {
 
 export function prop(kit, x, z, r, kind) {
   if (kind === 'pillar') {
-    kit.drum('ceramic', MARBLE, x, .16, z, r * 1.05, r * 1.2, .32, 10); kit.drum('ceramic', MARBLE, x, 1.5, z, r * .62, r * .74, 2.4, 10);
+    kit.drum('ceramic', MARBLE, x, .16, z, r * 1.05, r * 1.2, .32, 10); kit.drum(surface('column') ? 'column' : 'ceramic', MARBLE, x, 1.5, z, r * .62, r * .74, 2.4, 10);
     for (const y of [.46, 2.6]) kit.hoop('gilt', GOLD, x, y, z, r * .8, .07, 0, Math.PI / 2, 18); kit.drum('glow', 0xffe9b0, x, 2.86, z, .04, r * .5, .5, 6);
   } else if (kind === 'crystal') {
     kit.drum('rock', STONE, x, .2, z, r * .9, r * 1.1, .4, 7);
@@ -290,7 +311,7 @@ export function prop(kit, x, z, r, kind) {
   } else if (kind === 'shelf') {
     kit.box('steel', DARK, x, .9, z, 1.8, 1.8, .6); for (let i = 0; i < 3; i++) { kit.box('gilt', GOLD, x, .35 + i * .55, z + .3, 1.8, .06, .08); kit.box('glow', i % 2 ? 0x8ce8ff : 0xffd9a0, x - .4 + i * .3, .6 + i * .5, z + .31, .5, .28, .04); }
   } else if (kind === 'altar') {
-    for (let i = 0; i < 3; i++) kit.drum('ceramic', i % 2 ? SHADE : MARBLE, x, .2 + i * .34, z, r * (1 - i * .22), r * (1.08 - i * .22), .34, 12);
+    for (let i = 0; i < 3; i++) kit.drum(surface('column') ? 'column' : 'ceramic', i % 2 ? SHADE : MARBLE, x, .2 + i * .34, z, r * (1 - i * .22), r * (1.08 - i * .22), .34, 12);
     kit.hoop('gilt', GOLD, x, 1.1, z, r * .55, .07, 0, Math.PI / 2, 24); kit.drum('glow', 0xffe0a0, x, 1.22, z, r * .4, r * .4, .06, 16);
   } else if (kind === 'truck') {
     kit.box('steel', STONE, x, .85, z, 2.1, 1.1, 1.6); kit.box('ceramic', MARBLE, x, 1.45, z, 2, .16, 1.5); kit.box('glow', 0xffb05a, x + 1.06, .8, z, .04, .22, 1); for (const a of [-.7, .7]) for (const b of [-.8, .8]) kit.drum('steel', DARK, x + a, .34, z + b, .34, .34, .2, 10, 0, Math.PI / 2);
@@ -299,9 +320,9 @@ export function prop(kit, x, z, r, kind) {
   } else if (kind === 'orrery') {
     kit.drum('ceramic', MARBLE, x, .22, z, r, r * 1.1, .44, 14); kit.hoop('gilt', GOLD, x, .48, z, r * .9, .07, 0, Math.PI / 2, 28); kit.drum('gilt', GOLD, x, 1.1, z, .12, .22, 1.2, 8); kit.ball('glow', 0xffdf96, x, 2, z, .42);
   } else if (kind === 'conduit') {
-    kit.drum('ceramic', MARBLE, x, .9, z, r * .72, r, 1.8, 9); kit.hoop('gilt', GOLD, x, 1.3, z, r * .9, .08, 0, Math.PI / 2, 18); kit.drum('glow', CYAN, x, 1.95, z, r * .5, r * .5, .3, 9);
+    kit.drum(surface('column') ? 'column' : 'ceramic', MARBLE, x, .9, z, r * .72, r, 1.8, 9); kit.hoop('gilt', GOLD, x, 1.3, z, r * .9, .08, 0, Math.PI / 2, 18); kit.drum('glow', CYAN, x, 1.95, z, r * .5, r * .5, .3, 9);
   } else if (kind === 'heart') {
-    for (let i = 0; i < 3; i++) kit.drum('ceramic', i % 2 ? SHADE : MARBLE, x, .25 + i * .45, z, r * (1 - i * .24), r * (1.02 - i * .24), .5, 24);
+    for (let i = 0; i < 3; i++) kit.drum(surface('column') ? 'column' : 'ceramic', i % 2 ? SHADE : MARBLE, x, .25 + i * .45, z, r * (1 - i * .24), r * (1.02 - i * .24), .5, 24);
     for (let i = 0; i < 3; i++) kit.hoop('gilt', GOLD, x, .5 + i * .45, z, r * (1 - i * .24), .08, 0, Math.PI / 2, 40);
     kit.drum('glow', 0xffe9b0, x, 1.45, z, 1.1, 1.1, .08, 20);
   }
@@ -315,7 +336,7 @@ export function colonnade(kits, map, rand) {
     for (let i = 0; i <= n; i++) {
       const x = r.x0 + r.w * i / n; if (doors.some(d => Math.abs(d - x) < 2.4)) { last = null; continue; }
       const h = 2.2 + rand() * 1.6;
-      kit.drum('ceramic', MARBLE, x, h / 2 - .4, z, .26, .32, h, 8); kit.box('gilt', GOLD, x, h - .36, z, .8, .14, .8);
+      kit.drum(surface('column') ? 'column' : 'ceramic', MARBLE, x, h / 2 - .4, z, .26, .32, h, 8); kit.box('gilt', GOLD, x, h - .36, z, .8, .14, .8);
       for (let k = 0; k < 4; k++) kit.ball('ceramic', LEAF, x + (rand() - .5) * .7, .3 + rand() * h * .8, z + .3, .16 + rand() * .14, .7);
       if (last && rand() > .35) { const top = Math.min(h, last.h); kit.beam('ceramic', SHADE, [last.x, top - .1, z], [x, top - .1, z], .3); kit.beam('gilt', GOLD, [last.x, top + .12, z], [x, top + .12, z], .1); }
       last = { x, h };

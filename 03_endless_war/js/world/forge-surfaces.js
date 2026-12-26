@@ -3,7 +3,7 @@ import { line, ring, inlay, hazard, crack, slabs, scroll } from './storm-surface
 
 const TAU = Math.PI * 2;
 const basalt = [92, 76, 76], iron = [96, 88, 92], ash = [112, 90, 80];
-const floor = (c, w, h, r, base = basalt) => slabs(c, w, h, r, { tw: 2.2, th: 1.6, base, groove: '#1b0f10', edge: '#ffd6b044', vary: 18 });
+const floor = (c, w, h, r, base = basalt) => slabs(c, w, h, r, { finish:'forge-plate', tw: 2.2, th: 1.6, base, groove: '#1b0f10', edge: '#ffd6b044', vary: 18 });
 // Raised ledges read as a light lip over a dark drop, never by colour alone.
 function ledge(c, x, z, w, h) {
   c.strokeStyle = '#150a0a'; c.lineWidth = .34; c.strokeRect(x, z, w, h);

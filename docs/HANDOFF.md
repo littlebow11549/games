@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[無盡之戰｜EW-TEX-01　七關材質候選與逐房複測](handoffs/2026-12-26-endless-war-terrain.md)
+
 [四款正式遊戲設計系統與遊戲中心規格（另列衝啊小巴隊長候選）](DESIGN_SYSTEM.md) · [文件盤點交接](handoffs/2026-12-25-game-design-systems.md)
 
 [星之旅途｜戰鬥發光特效（正式預設，?fx=old 可切回）](handoffs/2026-12-25-star-journey-glow-fx.md)

@@ -949,6 +949,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/layered-terrain/record.json",
+      "git": "3415d4f19131ec6850a0c8b01378051cf5da45e8",
+      "id": "layered-terrain",
+      "date": "2026-12-26",
+      "source": "https://github.com/littlebow11549/skill-library/blob/15b1f184f2491bba0f5fc47b5db2054340543405/notes/games/handoffs/2026-12-26-layered-terrain.md",
+      "title": "E45 關卡底材分層與缺圖回退",
+      "tags": "無盡之戰 場景 地形 貼圖 預載 三維",
+      "use": "共用技能庫 E45 索引。底材置於玩法標記之下，逐房驗證覆蓋率與缺圖回退。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/local-sfx-shortlist/record.json",
       "git": "3092ad0569aaeeb278648abf9fe30a382c0d503d",
       "id": "local-sfx-shortlist",
@@ -1345,6 +1358,18 @@
       "game": "勇氣超人"
     },
     {
+      "path": "02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx10_boss_defeat_ko_user.wav",
+      "git": "455c22d220b834da3a0fc46a415f96e044eced2e",
+      "title": "brave_guy_sfx10_boss_defeat_ko_user.wav",
+      "game": "勇氣超人"
+    },
+    {
+      "path": "02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx175_victory_human_cheer_user.wav",
+      "git": "e75ac392dd3b2fb3376d0b1cc959c9811115438c",
+      "title": "brave_guy_sfx175_victory_human_cheer_user.wav",
+      "game": "勇氣超人"
+    },
+    {
       "path": "02_brave_guy/assets/source/pic/reference/brave_guy_reference01_braveguy_cover_back.jpg",
       "git": "8bc9de40708f94fcfb295ed931b77c5730f3e026",
       "title": "brave_guy_reference01_braveguy_cover_back.jpg",
@@ -1384,18 +1409,6 @@
       "path": "02_brave_guy/assets/source/pic/reference/brave_guy_reference07_sheet_layout_example.webp",
       "git": "cbdbd6dfb7701baae9b42e21a5f91558fdd51a64",
       "title": "brave_guy_reference07_sheet_layout_example.webp",
-      "game": "勇氣超人"
-    },
-    {
-      "path": "02_brave_guy/assets/source/sfx/brave_guy_sfx10_boss_defeat_ko_user.wav",
-      "git": "455c22d220b834da3a0fc46a415f96e044eced2e",
-      "title": "brave_guy_sfx10_boss_defeat_ko_user.wav",
-      "game": "勇氣超人"
-    },
-    {
-      "path": "02_brave_guy/assets/source/sfx/brave_guy_sfx175_victory_human_cheer_user.wav",
-      "git": "e75ac392dd3b2fb3376d0b1cc959c9811115438c",
-      "title": "brave_guy_sfx175_victory_human_cheer_user.wav",
       "game": "勇氣超人"
     },
     {
@@ -2170,6 +2183,72 @@
       "path": "04_idle_party/assets/source/pic/reference/README.md",
       "git": "ec2303fdcd553d6ab3f261ca4f74c8b79dea9bbf",
       "title": "星之旅途｜遊戲參考資料",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/direction-02/README.md",
+      "git": "ed4da90b9ca05eb3500b63a8c3e42f8c07d76ee4",
+      "title": "AR-070｜星之旅途戰鬥方向 A/B（代表樣，未接入）",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/direction-02/README_b_v2.md",
+      "git": "d47f1daae96f3e91cd3583796b7db0958fd2cccd",
+      "title": "AR-070｜B 暮色低斜後方戰鬥定案修正版",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/direction-02/SHA256SUMS.txt",
+      "git": "54f11f9fc7bbe30736083d3447f08f2554ae6303",
+      "title": "SHA256SUMS.txt",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/direction-02/SHA256SUMS_b_v2.txt",
+      "git": "887148f96ebb5ef027f223532b8fcd9262bda4c3",
+      "title": "SHA256SUMS_b_v2.txt",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/direction-02/b_v2_measurements.json",
+      "git": "04d248830c1e210292c999915b5f14eb83e000a4",
+      "title": "b_v2_measurements.json",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/direction-02/battle_a.png",
+      "git": "1f0488eaa768067d9d7243eb922e25c6e1dd24c4",
+      "title": "battle_a.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/direction-02/battle_a_clean.png",
+      "git": "a3f342ab28e21ec3236bf4cb3d18ae1d67a85f21",
+      "title": "battle_a_clean.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/direction-02/battle_b.png",
+      "git": "3d10c57c71541a51bd439fc785aaf55a024e17ac",
+      "title": "battle_b.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/direction-02/battle_b_clean.png",
+      "git": "bfd7370ba91d8c85cbf9d44d48fe65820b907512",
+      "title": "battle_b_clean.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/direction-02/battle_b_v2.png",
+      "git": "ee15c7d5f2a983c50ff196b48a8c5a028828bc7d",
+      "title": "battle_b_v2.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/direction-02/battle_b_v2_clean.png",
+      "git": "de72d45f4f5d1c9990d412dce18ac2cc54568479",
+      "title": "battle_b_v2_clean.png",
       "game": "星之旅途"
     },
     {

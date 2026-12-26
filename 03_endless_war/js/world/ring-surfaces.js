@@ -1,3 +1,4 @@
+import { chart } from './terrain-art.js';
 // Between sky and earth (5-2): pale star-chart stone, gilt orbits and violet lightning inlay, painted at load.
 import { line, ring, charge, crack, scroll } from './storm-surfaces.js';
 import { floor, orbit, frame, ticks, eye } from './eye-surfaces.js';
@@ -39,7 +40,7 @@ export const ringDecks = {
   vault(c, w, h, r) { floor(c, w, h, r, pearl, 1.8); frame(c, w, h); orbit(c, w / 2, h / 2, [2.2, 2.6]); for (const s of [-1, 1]) scroll(c, w / 2 + s * 3.4, h / 2, .5, s); },
   rest(c, w, h, r) { floor(c, w, h, r, pearl, 2); frame(c, w, h); orbit(c, w / 2, h / 2, [2, 2.6]); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; ring(c, w / 2 + Math.cos(a) * 2.3, h / 2 + Math.sin(a) * 2.3, .28, .09, ['#ff8a4a', '#a98bff', '#5fe0b8', '#6fd8ff', '#f3c06a', '#ffe9b0'][i]); } },
   boss(c, w, h, r) {
-    floor(c, w, h, r); frame(c, w, h, .4); orbit(c, 14, 14, [3.3, 5.2, 7.8, 10.1, 13.4]); ticks(c, 14, 14, 10.2, 96, .3); ticks(c, 14, 14, 13, 96, .3);
+    floor(c, w, h, r); frame(c, w, h, .4); chart(c,14,14,7.8,.68); orbit(c, 14, 14, [3.3, 5.2, 7.8, 10.1, 13.4]); ticks(c, 14, 14, 10.2, 96, .3); ticks(c, 14, 14, 13, 96, .3);
     charge((k, col) => { for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) line(c, [[14 + dx * 3.6, 14 + dz * 3.6], [14 + dx * 13, 14 + dz * 13]], .1 * k, col); });
     for (let i = 0; i < 12; i++) { const a = (i + .5) * TAU / 12; scroll(c, 14 + Math.cos(a) * 11.7, 14 + Math.sin(a) * 11.7, .5, i % 2 ? -1 : 1); }
   },

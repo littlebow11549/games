@@ -1,3 +1,4 @@
+import { surface } from './terrain-art.js';
 // Between sky and earth (5-2): two great gilt wheels in a violet dusk, the winch, the loose carriage, the gaze
 // that walks the candle gallery, two singers around a sleeping heart, a street that hangs the wrong way up,
 // and the torch dragon. Sky, decks, guards and day/night come from the shared Kunlun art.
@@ -19,7 +20,7 @@ export const installRingArt = sys => installSkyArt(sys, LOOK);
 function prop(kit, x, z, r, kind) {
   if (kind === 'conduit') return; // They fall in the last phase, so they are built as moving pieces.
   if (kind === 'column') {
-    kit.drum('ceramic', MARBLE, x, .16, z, r * 1.1, r * 1.25, .32, 10); kit.drum('ceramic', SHADE, x, 1.7, z, r * .7, r * .82, 2.8, 10);
+    kit.drum('ceramic', MARBLE, x, .16, z, r * 1.1, r * 1.25, .32, 10); kit.drum(surface('column') ? 'column' : 'ceramic', SHADE, x, 1.7, z, r * .7, r * .82, 2.8, 10);
     for (const y of [.5, 1.7, 3]) kit.hoop('gilt', GOLD, x, y, z, r * .86, .07, 0, Math.PI / 2, 18);
     for (let i = 0; i < 3; i++) { const a = i / 3 * TAU + .5; kit.drum('ceramic', 0xfff2dc, x + Math.cos(a) * r * 1.35, .34, z + Math.sin(a) * r * 1.35, .1, .12, .5, 7); kit.drum('glow', 0xffb648, x + Math.cos(a) * r * 1.35, .74, z + Math.sin(a) * r * 1.35, .01, .09, .3, 6); }
   } else if (kind === 'winch') {
@@ -72,6 +73,7 @@ const GAZE = `
 
 function extras({ sys, stage, map, root, keep, mats, basic, glow, instances, set, box, flat, clock, rail, noise, gem, gemMat, WORLDSPACE }) {
   const { data } = sys, { g } = stage, creature = beastMaterials(keep), [hx, hz] = HUB, one = new Kit();
+  if (mats.scale) creature.scale = mats.scale;
   // ---------- the two wheels ----------
   const wheels = [[80, -2.4, .9, 1], [49, -1.9, .7, -1]].map(([r, y, w, dir]) => {
     const spin = new THREE.Group(); spin.position.set(hx, y, hz);

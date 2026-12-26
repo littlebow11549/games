@@ -1,3 +1,4 @@
+import { grain, tile } from './terrain-art.js';
 // Wasteland mine surfaces: packed earth, ore dust, rail beds and steel plate, painted at load.
 import { line, ring, inlay, hazard, crack } from './storm-surfaces.js';
 
@@ -11,6 +12,7 @@ function dirt(c, w, h, r, base, vary = 22) {
     c.fillStyle = `rgba(${base[0] + d | 0},${base[1] + d * .9 | 0},${base[2] + d * .7 | 0},.55)`;
     c.beginPath(); c.ellipse(x, z, s, s * (.3 + r() * .5), r() * TAU, 0, TAU); c.fill();
   }
+  grain(c, 'mine-schist', w, h, 9.6, .67);
   for (let i = 0; i < w * h * 7; i++) {
     const x = r() * w, z = r() * h, s = .02 + r() * r() * .12;
     c.fillStyle = '#1a0f0c88'; c.fillRect(x + .025, z + .03, s, s * .7);
@@ -28,6 +30,7 @@ function plates(c, x0, z0, w, h, r, tone = [104, 98, 96]) {
   for (let x = x0; x < x0 + w - .05; x += 1.6) for (let z = z0; z < z0 + h - .05; z += 1.6) {
     const d = r() * 18 - 9, a = Math.min(1.56, x0 + w - x), b = Math.min(1.56, z0 + h - z);
     c.fillStyle = `rgb(${tone[0] + d | 0},${tone[1] + d | 0},${tone[2] + d | 0})`; c.fillRect(x + .02, z + .02, a, b);
+    tile(c,'forge-plate',x,z,a,b,Math.round((x-x0)/1.6),Math.round((z-z0)/1.6),.84);
     c.fillStyle = '#ffe6c233'; c.fillRect(x + .04, z + .04, a - .05, .035);
     for (const [u, v] of [[.14, .14], [a - .14, .14], [.14, b - .14], [a - .14, b - .14]]) { c.fillStyle = '#1b1413'; c.beginPath(); c.arc(x + u, z + v, .055, 0, TAU); c.fill(); }
   }

@@ -1,3 +1,4 @@
+import { surface, tile, grain } from './terrain-art.js';
 // Storm city surfaces. Every map is painted at load, one deck per island plus shared hull finishes.
 import * as THREE from 'three';
 import { project } from './maze-surfaces.js';
@@ -104,6 +105,8 @@ export function hullMaterials(keep, clock) {
   for (const [role, paint] of Object.entries(finishes)) {
     const { c, map } = canvasMap(256, 256);
     paint(c, stream(role.length * 977 + 31));
+    const sheet = role === 'steel' && (surface('sky-steel') || surface('forge-plate'));
+    if (sheet) c.drawImage(sheet,0,0,512,512,0,0,256,256);
     map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.setScalar(1 / finishSize[role]);
     keep(map);
     const mat = keep(new THREE.MeshStandardMaterial({ map, vertexColors: true, metalness: role === 'brass' ? .35 : role === 'steel' ? .3 : .04,
@@ -127,13 +130,14 @@ export function hullMaterials(keep, clock) {
 }
 
 // ---------- decks ----------
-export function slabs(c, w, h, r, { tw, th, base, vary = 16, shift = .5, groove = '#15172b', edge = '#c4cdf455', skew = 0 }) {
+export function slabs(c, w, h, r, { tw, th, base, vary = 16, shift = .5, groove = '#15172b', edge = '#c4cdf455', skew = 0, finish = 'sky-steel' }) {
   c.fillStyle = groove; c.fillRect(0, 0, w, h);
   let row = 0;
   for (let z = 0; z < h; z += th, row++) for (let x = -(row % 2) * tw * shift; x < w; x += tw) {
     const d = (r() - .5) * vary, [a, b, e] = base, tint = r() > .86 ? 9 : 0;
     c.fillStyle = `rgb(${a + d + tint | 0},${b + d | 0},${e + d * 1.3 | 0})`;
     c.fillRect(x + .025, z + .025, tw - .05, th - .05);
+    tile(c,finish,x,z,tw,th,Math.round(x/tw + (row%2)*shift),row,finish === 'sky-steel' ? .72 : .9);
     c.fillStyle = edge; c.fillRect(x + .03, z + .03, tw - .06, .022); c.fillRect(x + .03, z + .03, .018, th - .06);
     c.fillStyle = '#0b0c1c66'; c.fillRect(x + .03, z + th - .07, tw - .06, .04);
     if (r() > .8) crack(c, x + r() * tw, z + r() * th, r, .5 + skew);
@@ -198,6 +202,7 @@ export const decks = {
       for (let k = 0; k < 9; k++) { c.fillStyle = k % 2 ? '#17132066' : '#e2bca526'; c.fillRect(r() * w, z + .06 + r() * .34, 1 + r() * 3, .02); }
       if (r() > .72) { c.fillStyle = '#0a0b18'; c.fillRect(r() > .5 ? 0 : w - 1.4, z, 1.4, .47); }
     }
+    grain(c, 'cedar', w, h, 10, .7, 'overlay');
     for (const x of [1.7, w / 2, w - 1.7]) {
       c.fillStyle = '#23263f'; c.fillRect(x - .32, 0, .64, h); c.fillStyle = '#747fa8'; c.fillRect(x - .26, 0, .52, h);
       c.fillStyle = '#c3cdf0'; c.fillRect(x - .26, 0, .05, h);
@@ -224,6 +229,7 @@ export const decks = {
       line(c, [[x + .2, z + 1.3], [x + 1.3, z + .2]], .09, '#d2e6ff40');
       if (r() > .5) for (let k = 0; k < 6; k++) crack2(c, x + 1, z + 1, r);
     }
+    grain(c, 'thunder-jade', w, h, 7, .7, 'overlay');
     for (let x = 0; x <= w; x += pane) line(c, [[x, 0], [x, h]], .15, '#a57a49');
     for (let z = 0; z <= h; z += pane) line(c, [[0, z], [w, z]], .15, '#a57a49');
     hazard(c, 0, 0, w, .3); hazard(c, 0, h - .3, w, .3);
@@ -263,6 +269,7 @@ export const decks = {
       c.fillStyle = `rgb(${v + warm},${v - 4},${v + 20 - warm / 2})`; c.beginPath(); c.roundRect(x + .03, z + .03, .54, .36, .1); c.fill();
       c.fillStyle = '#ffe8d02e'; c.fillRect(x + .1, z + .05, .38, .04);
     }
+    grain(c, 'thunder-jade', w, h, 5, .7, 'overlay');
     for (const [x, z, a, col] of [[5.4, 6, .12, '#8d3440'], [18.2, 7, -.1, '#35568d'], [6, 16.4, -.06, '#9a6a31'], [17.6, 16.6, .1, '#5b3f86']]) {
       c.save(); c.translate(x, z); c.rotate(a); c.fillStyle = '#120f20aa'; c.fillRect(-2.05, -1.2, 4.2, 2.6);
       c.fillStyle = col; c.fillRect(-2, -1.25, 4, 2.5); c.lineWidth = .1; c.strokeStyle = '#e9bd78'; c.strokeRect(-1.8, -1.05, 3.6, 2.1);
@@ -281,6 +288,7 @@ export const decks = {
     for (let z = 0; z < h; z += .32) for (let x = -r() * 2; x < w; x += 2.4) {
       const v = 82 + r() * 26 | 0; c.fillStyle = `rgb(${v + 34},${v + 2},${v - 6})`; c.fillRect(x, z, 2.38, .3); c.fillStyle = '#f5cd9a33'; c.fillRect(x, z, 2.38, .03);
     }
+    grain(c, 'cedar', w, h, 9, .7, 'overlay');
     c.fillStyle = '#171426'; c.fillRect(0, h / 2 - 1.15, w, 2.3); c.fillStyle = '#7f2f45'; c.fillRect(0, h / 2 - 1.05, w, 2.1);
     for (const s of [-1, 1]) line(c, [[0, h / 2 + s * .88], [w, h / 2 + s * .88]], .08, '#e9bd78');
     for (let x = 1; x < w; x += 2) scroll(c, x, h / 2, .42, x % 4 < 2 ? 1 : -1);
