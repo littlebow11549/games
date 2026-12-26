@@ -1,6 +1,6 @@
 # AR-085 幸運轉盤：GUI 全局升級
 
-- 狀態：**第1步三頁總覽已交待認可**
+- 狀態：**第1步三頁總覽 V2 已交待認可**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/`
@@ -35,7 +35,7 @@
 
 ## 第 2 步：可接入的元件（總覽板通過後才做）
 - 自動、快速、跳過三鍵的一般、開啟、停用
-- 商店鍵縮小版
+- 商店鍵與自動／快速／略過整排同寬、54 CSS px 高；視覺降階，不縮窄。Fast 沿用已核准 IMG039/040。
 - 中獎舞台框：普通、大獎、再一次
 - 六種獎品的立體圖示
 - 規則與獎品的節目單框
@@ -48,3 +48,8 @@
 - CMS `art/gui-2026` 提交 [78473ee](https://github.com/mootech-asia/cms_system/commit/78473ee2c9d4c56aae01198147a916f1c9237145)：三張780×1688、總覽1500×1138、3張原生、前後對照、設計調用及QA共10檔。
 - 需求六種獎品，實際來源/config另有Try Again，保持共7等角扇區（每51.4286°）、原獎品/icon、原金燈圈、主SPIN中心及官方兔比站位。字水平分行、SPIN集中視覺、Auto/Fast/Skip同尺寸、Fast ON/OFF字與色、商店鍵縮小；領獎舞台沿百老匯首演風，規則節目單不新增文案。原Logo與舞台三處驗證雜湊相同、原SVG與poster沿用。
 - 使用 event-workflow、game-ui-art、mobile-viewport 及鎖定原素材。原生03錯誤轉盤/角色不採用。未改程式、正式檔、遊戲規則或發布，使用者認可才拆透明元件。
+
+## V2 補正｜2026-12-26
+- [CMS 12d213e](https://github.com/mootech-asia/cms_system/commit/12d213e00810cebf30eda29430e411b633937c2b)：三頁 `_v2.png`、總覽 `lucky-wheel_gui_board_v2.png`、前後比較 `AR085_before_after_v2.png`、`AR085_v2_README.md`。V1 保留。
+- 依 12/25 已核准契約，Shop 與上排整體同寬（718 px），高 108 px（390 px 預覽為 54 CSS px）；降低視覺亮度而不縮小。Fast 直接沿用 IMG039/040 的開關素材，Shop 沿用 IMG002，圓頭不變形。
+- 元件仍待認可。後續接入 QA 另驗日語啟動路由及按鈕語系 fallback，不修改現行程式。
