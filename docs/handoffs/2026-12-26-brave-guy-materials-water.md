@@ -101,3 +101,18 @@ V1 已退回；之前的實機預覽實際是 Chromium 軟體渲染、390×844 D
 2026-12-26，PR #69 已合併，發布提交 `97161dca2f5d7ddf3311146dbff779ea0136e21f`。[GitHub Pages部署51891419110](https://github.com/littlebow11549/games/actions/runs/51891419110) success；線上play.html已回傳mat3，12/12新材質HTTP200，材質配置包含16關，真實線上選關畫面16個關卡均可選。
 手機入口：https://littlebow11549.github.io/games/02_brave_guy/play.html?dev=all&materials=new&previewStage=all&q=2
 操作：選關 → 選角色 → 進入遊戲。評測模式沿用原角色選擇流程，使用獨立存檔。實體手機幀率與使用者認可仍待本次試玩；不把線上瀏覽器取景當真機。
+
+## 正式預設｜使用者2026-12-26明確要求（最新決議）
+使用者要求「新版材質設成正式預設，全部16關都套用，不要只在評測模式才看得到」。此決議取代前述候選限定說明。
+- 所有正常遊戲入口預設使用新版材質及配套光色，**不需要dev=all、materials=new或任何評測參數**。
+- 正式入口：`https://littlebow11549.github.io/games/02_brave_guy/`。沿用原正式存檔、選關解鎖、開場與角色流程，沒有清除或重置進度。
+- URL-only比較：`?materials=old` 才回退舊材質；不寫入本機設定，移除參數即恢復新版。舊的materials=new連結仍相容。
+- `material-mode.js` 統一決策，surface-detail及eye-themes共用，避免材質與光色狀態不一致。入口／場景／surface快取mat4；index.html內iframe版本也同步更新，避免已試玩預覽的手機沿用舊模組。
+- 22項相關測試通過，Git追蹤模組版本鍵0衝突。
+- 本機390×844從**無參數index.html**開啟：iframe僅有v快取參數、沒有dev或materials、window.__dev不存在；16/16關透過測試API進場，均實際使用新版材質、可移動。正常存檔模式不自動解鎖後續關，測試用內部API切關不進正式檔案。
+- 舊版比較另外驗1-0及2-1，MATERIAL_DETAIL=false、沒有新版表面資料；移動仍正常。記錄在本次work/normal-material-qa/report.json，對話輸出另附摘要。
+- 不新增美術、不改原圖、玩法或存檔鍵。實體手機FPS／發熱和長時間遊玩仍需真機；本輪是依使用者授權將全16關既有成果轉正式，不代表補做了真機測試。
+- 目前等待正式部署及一般網址線上回讀；發布結果由本次回報及後續附記補上。
+
+### 貼到新對話｜正式預設
+接手勇氣超人AR-075-M1，最新決議是全16關新版材質已獲使用者要求轉正式，不能再描述成只在評測模式可見。先讀本交接最後的正式預設節、material-mode.js及PLAN，核對正式無參數入口、mat4快取與22項測試；材料預設新版，materials=old僅供比較，正式存檔與解鎖不變。

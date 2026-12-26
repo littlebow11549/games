@@ -8,13 +8,13 @@ import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=
 import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226vw';
 import {traceOutline} from './outline.js?v=20261226vw';
 import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226vw';
-import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261226mat3';
-import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226mat3';
+import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261226mat4';
+import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226mat4';
 import {buildVaultDoor} from './vault-door.js?v=20261226vw';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261226vw';
-import {EYE_THEMES} from './eye-themes.js?v=20261226mat3';
+import {EYE_THEMES} from './eye-themes.js?v=20261226mat4';
 
-import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js';
+import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261226mat4';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
 const PI=Math.PI,DAIS=.24;

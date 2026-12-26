@@ -7,9 +7,9 @@ import {campusLayout,mapPoint,routeRings,bellBase} from '../stage-art/campus-rou
 import {makeCampusEncounters} from '../stage-art/route-data.js?v=20261226vw';
 import {rng,inRing,normals,strip,dark,shapeOf,cards,barkTexture,bush,cherryTree,greenTree} from './stage-kit.js?v=20261226vw';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261226vw';
-import {shared,resetShared,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261226mat3';
+import {shared,resetShared,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261226mat4';
 
-import {MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js';
+import {MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261226mat4';
 
 const base=new URL('../../assets/runtime/stage-art/campus-view/',import.meta.url);
 const url=f=>new URL(f,base).href;
