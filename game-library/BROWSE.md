@@ -27,6 +27,7 @@
 - [Hollowcore 俯視射擊與程序地圖](../game-library/records/hollowcore/record.json) · 筆記
 - [多語插畫視窗、圖集與批次獎品簿](../game-library/records/illustrated-reward-ledger/record.json) · 筆記
 - [鑲邊遮光修正與定鏡深度複用](../game-library/records/inlay-visibility-depth/record.json) · 筆記
+- [E47 連續中斷的骨架混合與展示時序](../game-library/records/interrupted-animation-blends/record.json) · 筆記
 - [E45 關卡底材分層與缺圖回退](../game-library/records/layered-terrain/record.json) · 筆記
 - [本機音效候選與配畫試聽](../game-library/records/local-sfx-shortlist/record.json) · 筆記
 - [證據式製作與演出節奏（50ms 連續圖）](../game-library/records/mengto-method/record.json) · 筆記
@@ -148,12 +149,12 @@
 - [star-journey-reference-guide.pdf](../docs/references/game-images/star-journey-reference-guide.pdf)
 - [star-journey-reference-screenshots-2026-12-14.zip](../docs/references/game-images/star-journey-reference-screenshots-2026-12-14.zip)
 - [Tripo 多視圖製作與接入](../docs/references/tripo-workflow.md)
-- [character-factory](../game-library/sources/character-factory/character-factory.md)
-- [character-design](../game-library/sources/character-factory/character-design.md)
-- [character-rig](../game-library/sources/character-factory/character-rig.md)
 - [character-clips](../game-library/sources/character-factory/character-clips.md)
+- [character-design](../game-library/sources/character-factory/character-design.md)
 - [character-engine](../game-library/sources/character-factory/character-engine.md)
+- [character-factory](../game-library/sources/character-factory/character-factory.md)
 - [character-review](../game-library/sources/character-factory/character-review.md)
+- [character-rig](../game-library/sources/character-factory/character-rig.md)
 - [character-show](../game-library/sources/character-factory/character-show.md)
 
 ## 勇氣超人參考資料

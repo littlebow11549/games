@@ -1,3 +1,5 @@
+import {useNewMotion} from './motion-transition.js?v=20261226motion1';
+const NEW_ACTOR_MOTION=useNewMotion(location.search);
 import {useNewMaterials} from './new-view/material-mode.js';
 import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261226live';
 import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261226live';
@@ -51,7 +53,7 @@ import * as THREE from '../vendor/three/three.module.min.js';
 import { buildWorld, ARENA_RADIUS } from './world.js?v=20261226live';
 import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261226live';
 import { punchTiming } from './protagonist-punch.js?v=20261226live';
-import { createVisual, loadModel } from './visuals.js?v=20261226live';
+import { createVisual, loadModel } from './visuals.js?v=20261226motion1';
 import { createActorShadows } from './actor-shadows.js?v=20261226live';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261226live';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261226live';
@@ -2765,7 +2767,8 @@ function updateHero(dt) {
       const travel = followPlayerInput(hero.pos, moveHeroBy, mv, speed, dt);
       groundSpeed = travel.speed;
       if (travel.yaw !== null) hero.yaw = travel.yaw;
-      if (groundSpeed > .05) hero.visual.playStride('run',Math.max(.48,groundSpeed/baseSpeed));
+      if(NEW_ACTOR_MOTION)hero.visual.playLocomotion(groundSpeed);
+      else if (groundSpeed > .05) hero.visual.playStride('run',Math.max(.48,groundSpeed/baseSpeed));
       else hero.visual.play('idle');
     } else {
       groundSpeed = advancePlayerStride(walkVelocity, hero.pos, moveHeroBy, mv, speed, dt);

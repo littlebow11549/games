@@ -1,3 +1,6 @@
+import {PoseTransition,useNewMotion} from './motion-transition.js?v=20261226motion1';
+import {polishActorClip,motionTransitionSeconds} from './motion-polish.js?v=20261226motion1';
+const MOTION_V2=typeof location!=='undefined'&&useNewMotion(location.search);
 import {createEnemyFooting} from './enemy-footing.js?v=20261226live';
 import {buildPlayerGait} from './player-gait.js?v=20261226live';
 import {performances,performanceClip} from './actor-performance.js?v=20261226live';
@@ -724,6 +727,7 @@ export class GltfVisual extends ImpactVisual {
     this.mixer = new THREE.AnimationMixer(model);
     this.actions = {};
     const role=appearance?.role || kind, profile=performances[role];
+    this.motionRole=role;
     if(profile)this.ink=new ActorInk(role,this.root,model,appearance?.height || cfg.height || 1.5);
     const states={...cfg.clips};
     if(profile?.beats.rescue)states.rescue=states.idle;
@@ -732,14 +736,16 @@ export class GltfVisual extends ImpactVisual {
     for (const [state, clipName] of Object.entries(states)) {
       const clip = THREE.AnimationClip.findByName(clips, appearance?.kingWake&&state==='spawn'?'KingWake':clipName);
       if (!clip) continue;
-      const key = role + '/' + state + '/' + clip.name;
+      const key = role + '/' + state + '/' + clip.name+(MOTION_V2?'/motion-v2':'');
       if (!motion.has(key)) {
         const punch = polishPunchClip(THREE, scene, clip, kind, state);
         const base=punch !== clip ? punch : combatClip(THREE,scene,clip,kind,state,false,cfg.rotationY);
-        motion.set(key,performanceClip(THREE,scene,base,role,state));
+        const performed=performanceClip(THREE,scene,base,role,state);
+        motion.set(key,MOTION_V2?polishActorClip(THREE,scene,performed,role,state):performed);
         if (state==='attack' && hasAttackVariant(kind)) {
           const alternate=combatClip(THREE,scene,clip,kind,state,true,cfg.rotationY);
-          motion.set(key+'/alternate',performanceClip(THREE,scene,alternate,role,state));
+          const performedAlternate=performanceClip(THREE,scene,alternate,role,state);
+          motion.set(key+'/alternate',MOTION_V2?polishActorClip(THREE,scene,performedAlternate,role,state):performedAlternate);
         }
       }
       this.actions[state] = this.mixer.clipAction(motion.get(key));
@@ -747,14 +753,18 @@ export class GltfVisual extends ImpactVisual {
     }
     if (['student','worker','brave','nightmare','angel_playable'].includes(kind) && !appearance?.role) {
       const source = THREE.AnimationClip.findByName(clips,cfg.clips.run);
-      if (source && !motion.has('playerGait')) {
+      const gaitKey=MOTION_V2?'playerGait/motion-v2':'playerGait';
+      if (source && !motion.has(gaitKey)) {
         const idle = THREE.AnimationClip.findByName(clips,cfg.clips.idle);
-        motion.set('playerGait',buildPlayerGait(THREE,scene,source,kind,cfg.rotationY,idle));
+        const baked=buildPlayerGait(THREE,scene,source,kind,cfg.rotationY,idle);
+        if(MOTION_V2&&baked)for(const gait of Object.values(baked))gait.clip=polishActorClip(THREE,scene,gait.clip,role,'run');
+        motion.set(gaitKey,baked);
       }
-      const gait = motion.get('playerGait');
+      const gait = motion.get(gaitKey);
       if (gait) this.gaits = Object.fromEntries(Object.entries(gait).map(([mode,{clip,stride,offset}]) =>
         [mode,{action:this.mixer.clipAction(clip),stride:stride*scale,offset}]));
     }
+    this.transition=MOTION_V2?new PoseTransition(THREE,this.mixer,[...Object.values(this.actions),...Object.values(this.gaits||{}).map(g=>g.action),this.alternateAttack]):null;
     this.current = null;
     this.state = '';
     this.flashT = 0;
@@ -821,7 +831,8 @@ export class GltfVisual extends ImpactVisual {
       const phase = this.current===previous.action ? this.current.time + previous.offset : 0;
       action.reset().setLoop(THREE.LoopRepeat,Infinity);
       action.time = (phase - offset + 1) % 1;
-      if (this.current) action.crossFadeFrom(this.current,.09,false);
+      if(this.transition)this.transition.to(action,.09);
+      else if (this.current) action.crossFadeFrom(this.current,.09,false);
       this.current = action.play();
       this.state = 'run';
     }
@@ -878,7 +889,8 @@ export class GltfVisual extends ImpactVisual {
       next.setLoop(THREE.LoopRepeat, Infinity);
       next.timeScale = 1;
     }
-    if (this.current && this.current !== next && (punchTiming[this.kind]?.[state] || state === 'hit' || state === 'attack')) next.crossFadeFrom(this.current, Math.min(.032, dur * .12), false);
+    if(this.transition)this.transition.to(next,motionTransitionSeconds(this.motionRole,state,dur));
+    else if (this.current && this.current !== next && (punchTiming[this.kind]?.[state] || state === 'hit' || state === 'attack')) next.crossFadeFrom(this.current, Math.min(.032, dur * .12), false);
     else if (this.current && this.current !== next && state==='spawn')this.current.stop();
     else if (this.current && this.current !== next) next.crossFadeFrom(this.current, this.kind==='brave' && ['dodge','skill1','skill2','skill3','ult','hit','transformArrival','burst'].includes(state) ? Math.min(0.05,dur*0.2) : 0.1, false);
     next.play();
@@ -899,6 +911,7 @@ export class GltfVisual extends ImpactVisual {
     this.updateRecoil(dt);
     this.reactionLeft=Math.max(0,(this.reactionLeft||0)-dt);
     this.footing?.restore();
+    this.transition?.update(dt);
     this.mixer.update(dt);
     if(this.current){
       const punch=this.glove&&(this.state==='attack1'||this.state==='attack2');
@@ -923,6 +936,7 @@ export class GltfVisual extends ImpactVisual {
 
   dispose() {
     this.ink?.dispose();
+    this.transition?.dispose();
     this.mixer.stopAllAction();
     if(this.ownedMats){
       const model=this.mixer.getRoot();

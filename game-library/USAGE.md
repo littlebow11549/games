@@ -144,3 +144,5 @@
 採用 S05／T11／材質光影與 imagegen 原創材質。16關各自指定地板及牆面，木材／地毯／大理石／鋪石／球場／玉石／黑曜石按場景使用；標準模型表面資料、建築與室內牆面細節、有水處動水均接入候選。全16關本機手機尺寸可移動、可觸控攻擊，無缺檔／例外／shader error；原生觸控搖桿測試通過。20項相關測試通過。真機效能與使用者視覺驗收待辦。[逐關證據](../docs/handoffs/2026-12-26-brave-guy-materials-water.md)。
 
 AR-075-M1正式預設：2026-12-26使用者明確要求一般遊戲全部16關直接使用新版，不限定評測模式。材質／配套光色共用URL模式函式，無參數預設新版、materials=old回退，未更動正式存檔及解鎖；22項測試通過，正式入口逐關驗證見同份交接最新節。
+
+| E47 | 連續中斷的骨架混合與展示時序 | - | interrupted-animation-blends | 不適用 | 評測 | 適用 | 適用 | 暫緩 | 勇氣超人AR-074-BG1以既有Mixer捕捉顯示姿勢、最多snapshot＋target、核對實戰gait與seek offset；31/281及41專項通過。其他遊戲依共享筆記條件評估，未聲稱實作。[交接](../docs/handoffs/2026-12-26-brave-guy-motion-v2.md) · [共享E47](https://github.com/littlebow11549/skill-library/blob/c6c824be7c22020e24e2f097775226e7226d3cd9/notes/games/handoffs/2026-12-26-interrupted-animation-blends.md) |

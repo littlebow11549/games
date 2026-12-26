@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[勇氣超人 AR-074-BG1｜全31型態／281狀態動作候選、待視覺與真機驗收](handoffs/2026-12-26-brave-guy-motion-v2.md)
+
 [無盡之戰｜EW-FOUR　夔、狍鴞、帝江與小型巨獸 3D](handoffs/2026-12-26-endless-war-four.md)
 
 [無盡之戰｜EW-MASTER-R2　全區比較、燭龍盤身與髮絲](handoffs/2026-12-26-endless-war-atelier.md)
