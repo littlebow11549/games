@@ -1,0 +1,40 @@
+# 勇氣超人 AR-074-BG1｜全角色動作優化候選
+
+使用者在場景複核後要求優化所有動作，並確認包含所有可玩角色、敵人及Boss。中央／角色動作部承辦Codex；唯讀獨立QA motion_review；工作分支codex/brave-motion-v2。
+
+## 交付範圍與實際方法
+
+28套既有GLB、31種角色／型態、281個執行狀態，另有5骨架的走／跑gait。281包含共用片段、別名與型態，不是281段新原作。以現役骨架動作疊加兩個實際上身關節的起手／重心／延遲收勢；保留原角色網格、腿腳／根骨軌道、片段長度及已知接觸姿勢。沒有生成新造型、Blender原稿或新GLB，也沒有使用付費服務。
+
+- `js/motion-transition.js`：先捕捉已顯示骨架，再停舊actions，以一份可重用常數pose向目標混合。修正crossFadeFrom在淡入途中被中斷時權重跳回1，以及同招reset跳動。最多快照＋目標兩個有效action；結束只留目標。保留time/timeScale/LoopOnce/結尾固定，離場解除binding與uncache。
+- `js/motion-polish.js`：31角色／型態獨立骨名與既有演出profile，各族群用不同強度；進攻在已知release時刻回到來源姿勢，不挪傷害／投射事件。週期調整保留首尾，腳與根骨不重寫。來源與重建配方在`assets/source/3d/motion-v2/recipe.json`，逐狀態列GLB片名／來源秒數及SHA256；record65說明方法與限制。
+- `js/visuals.js`：只在`motion=new`採用新clip、gait與過渡器，快取鍵分開；其他入口維持現役動作。`main.js`目前路線模式繞過生成gait，候選已接回按碰撞後groundSpeed調步頻的playLocomotion；移動及立即朝向輸入的控制契約不改，避免額外轉向延遲造成倒滑。
+- `motion-review.html`／`js/motion-review.js`：31角色、逐狀態、四角度、倍率、暫停與拖曳時間軸、現行版比較、遊戲試玩。玩家走跑使用實際gait；保留起播offset，拖0%與重播一致。共骨架Boss身高用4.4／4.6／3.4實戰數值。studio鏡頭依身高取景，不是遊戲1:1；其他招式預設依原片段長度展示。
+
+## 已完成驗證
+
+1. 新專項41/41通過：31角色逐狀態＋1覆蓋、4過渡／opt-in、5種可玩骨架walk/run足點前後一致。實際模型、原片長、接觸與腳部資料都入測；佛賴弟王spawn另對實際KingWake。
+2. 角色部門06自動檢查12/12 PASS；`git diff --check`及Git追蹤模組版本鍵0衝突。同步產生的未追蹤「 2」副本不納入／不刪除；task.py start因此拒絕，已改用手動查庫、department-skills與獨立QA。不能聲稱整個repo總閘門通過。game-library build與逐作狀態／證據路徑核對通過；完整library check停在既有未追蹤技能副本，未刪除副本，也未將這項說成全庫PASS。
+3. WebKit主機Apple GPU，390×844：31/31、281/281逐狀態播放、快速中斷及同招重播；零page error、warning、shader錯誤、非有限骨架值。update(0)最大分量差約3e-8；過渡最多2個，收束後1個有效action。合併最新正式分支後已重跑全部31/281與部門閘門。
+4. 本地遊戲motion=new：16/16關啟動；15種Boss的54個現役招式入口以原start/update定步進模擬，均走新過渡、骨架有限、無page/shader錯誤。這不是54場真人戰鬥或16關完整通關。最終型態等另外在31/281展示測試覆蓋。
+5. 三個可玩角色在實際遊戲觸發跑動、攻擊、閃避、四技能含ult及受擊；確認worker／angel_playable／nightmare_strideRun新gait。第一次固定等待時間的brave ult輸入早於上招收尾，沒有當成功；改等實際free後重驗成功，屬測試修正。
+6. 對話outputs/motion-v2提供31角色合集、六段勇氣超人代表樣（待機／跑步／左右拳／衝拳／光束，各三角度）、遊戲操作錄影、31張原圖與JSON。展示MP4為390×844、24fps、無音軌；六段用遊戲動作長度，合集其餘段按來源片長。影片抽查正面／側面拳路及衝拳起手收勢，不等於全281段美術認可。
+
+## 協作與技能
+
+採用共享技能庫92794c7之ozz-animation評估原則（保留Three播放器，未接Ozz runtime）、game-feel分級、character-clips／character-review的體重／接觸／遊戲大小、S05、QA47、gait-phase-floor。沒有為了工具換引擎，2D兔比補間不適用現役3D骨架。
+新方法E47「連續中斷的骨架混合與展示時序」已歸檔至skill-library，提交c6c824be7c22020e24e2f097775226e7226d3cd9；檢查0錯誤，保留同時新增的E46內容。逐作適用與實測界線見共享筆記及本repo USAGE。
+
+發布前對齊共用分支f77b6a5：保留最新14關道具／助陣、夜晚及辦公室外觀、11首配樂及3-6金庫變更；未將舊main或其他模組的vw版本覆蓋回去。只改本案入口／visuals快取motion1，其他模組沿items。沒有讀取或播放配樂做動作測試，音訊請求於測試隔離。
+
+## 入口與待驗
+
+- 遊戲候選：`https://littlebow11549.github.io/games/02_brave_guy/?dev=all&motion=new&previewStage=all`，獨立評測存檔、全關選單。
+- 模型展示：`https://littlebow11549.github.io/games/02_brave_guy/motion-review.html?motion=new`。
+- 正式一般入口全16關材質仍預設新版；新動作僅motion=new。頁面部署與線上回讀結果在後續附記，不用PR成功代替上線。
+- 真機iOS Safari／Android Chrome的FPS、發熱、耗電、長時間群戰與玩家視覺認可待驗；沒有接到實體手機。武器／衣物全狀態穿插沒有完整量測。既有敗北過場會接管，未把離線Die當完整敗北實戰驗收。缺die／hit多是合法N/A，不硬造不存在的實戰狀態。
+- 製作驗收8項：姿勢調整、過渡修正、實戰gait、自動檢查、瀏覽器複核、公開候選、玩家視覺認可、手機真機驗收。公開成功後6/8＝75%，最後兩項保持待驗，不報100%。
+
+## 貼到新對話
+
+接手勇氣超人AR-074-BG1，全可玩角色＋敵人／Boss動作候選。讀本交接最後發布附記、PLAN及assets/source/3d/motion-v2/recipe.json。motion=new涵蓋28模型／31型態／281狀態；修正快速中斷／同招重播權重跳動，路線模式用碰撞後速度的實戰gait。41專項、部門12/12、31/281瀏覽器及本地16關／54Boss入口已驗；不是281段全新原作或全通關。新版動作尚非正式預設，先收玩家視覺與實體iOS／Android驗收。場景材質仍正式新版，保留同時更新的道具、助陣、配樂與金庫，不回退。E47共享筆記已推c6c824b。

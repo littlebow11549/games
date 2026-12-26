@@ -1,0 +1,1675 @@
+{
+  "task": "AR-074-BG1",
+  "date": "2026-12-26",
+  "models": 28,
+  "roles": 31,
+  "runtimeStates": 281,
+  "newOriginalAnimations": false,
+  "method": "Existing GLB + cached upper-body keyframe polish + reusable displayed-pose transition; authored foot/root tracks, source durations and known release pose retained. No Blender or third-party music generation.",
+  "recipeModules": [
+    "js/motion-polish.js",
+    "js/motion-transition.js"
+  ],
+  "optIn": "motion=new",
+  "physicalPhoneTested": false,
+  "roleData": [
+    {
+      "role": "student",
+      "modelKind": "student",
+      "source": "assets/runtime/stage-art/brave_guy_charactor01_student_motion.glb",
+      "sourceSHA256": "e951f0787d2327af344ffc4529b0c1f7cdea06d7a903c3d6e06428862d176b3d",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.75
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.6200000047683716
+        },
+        {
+          "id": "attack1",
+          "sourceClip": "Punch_L",
+          "sourceSeconds": 0.5
+        },
+        {
+          "id": "attack2",
+          "sourceClip": "Punch_R",
+          "sourceSeconds": 0.5
+        },
+        {
+          "id": "dodge",
+          "sourceClip": "Dodge",
+          "sourceSeconds": 0.3199999928474426
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Hit_Recoil",
+          "sourceSeconds": 0.4399999976158142
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Stun",
+          "sourceSeconds": 0.8999999761581421
+        },
+        {
+          "id": "die",
+          "sourceClip": "Die",
+          "sourceSeconds": 0.8199999928474426
+        },
+        {
+          "id": "transform",
+          "sourceClip": "Transform",
+          "sourceSeconds": 1.149999976158142
+        }
+      ]
+    },
+    {
+      "role": "worker",
+      "modelKind": "worker",
+      "source": "assets/runtime/stage-art/brave_guy_charactor15_worker_motion.glb",
+      "sourceSHA256": "8dfdc054eda3db48f11102a5762ffb1e89ab20c92d11556de914ac2d2ef9b2ac",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.75
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.6200000047683716
+        },
+        {
+          "id": "attack1",
+          "sourceClip": "Punch_L",
+          "sourceSeconds": 0.5
+        },
+        {
+          "id": "attack2",
+          "sourceClip": "Punch_R",
+          "sourceSeconds": 0.5
+        },
+        {
+          "id": "dodge",
+          "sourceClip": "Dodge",
+          "sourceSeconds": 0.3199999928474426
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Hit_Recoil",
+          "sourceSeconds": 0.4399999976158142
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Stun",
+          "sourceSeconds": 0.8999999761581421
+        },
+        {
+          "id": "die",
+          "sourceClip": "Die",
+          "sourceSeconds": 0.8199999928474426
+        },
+        {
+          "id": "transform",
+          "sourceClip": "Transform",
+          "sourceSeconds": 1.149999976158142
+        }
+      ]
+    },
+    {
+      "role": "brave",
+      "modelKind": "brave",
+      "source": "assets/runtime/stage-art/BraveGuy_Toon_Actions_Runtime.glb",
+      "sourceSHA256": "d1d8ed1d60aae6ea8dd4789198a51008ff7cbf84ccc785759e43651ee63f7e84",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 2.6666666666666665
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.625
+        },
+        {
+          "id": "attack1",
+          "sourceClip": "Punch_L",
+          "sourceSeconds": 1
+        },
+        {
+          "id": "attack2",
+          "sourceClip": "Punch_R",
+          "sourceSeconds": 1
+        },
+        {
+          "id": "attack3",
+          "sourceClip": "Spin_Kick",
+          "sourceSeconds": 1
+        },
+        {
+          "id": "dodge",
+          "sourceClip": "Evade_Slip",
+          "sourceSeconds": 1.25
+        },
+        {
+          "id": "skill1",
+          "sourceClip": "Courage_Dash_Punch",
+          "sourceSeconds": 1.25
+        },
+        {
+          "id": "skill2",
+          "sourceClip": "Ki_Ball",
+          "sourceSeconds": 1.5
+        },
+        {
+          "id": "skill3",
+          "sourceClip": "Ki_Ground_Quake",
+          "sourceSeconds": 2
+        },
+        {
+          "id": "ult",
+          "sourceClip": "Super_Courage_Beam",
+          "sourceSeconds": 3
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Hit_Recoil",
+          "sourceSeconds": 1
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Stun_Guard",
+          "sourceSeconds": 1.3333333333333333
+        },
+        {
+          "id": "transformArrival",
+          "sourceClip": "Transform_Arrive",
+          "sourceSeconds": 2
+        },
+        {
+          "id": "burst",
+          "sourceClip": "Guilt_Burst",
+          "sourceSeconds": 2
+        }
+      ]
+    },
+    {
+      "role": "nightmare",
+      "modelKind": "nightmare",
+      "source": "assets/runtime/stage-art/brave_guy_charactor03_nightmare_motion.glb",
+      "sourceSHA256": "f15a01772e7d93d101966eec45df600848b5cd6746356549520c7191927ac9fb",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.75
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.6200000047683716
+        },
+        {
+          "id": "attackWindup",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.75
+        },
+        {
+          "id": "attack1",
+          "sourceClip": "Punch_L",
+          "sourceSeconds": 0.5
+        },
+        {
+          "id": "attack2",
+          "sourceClip": "Punch_R",
+          "sourceSeconds": 0.5
+        },
+        {
+          "id": "dodge",
+          "sourceClip": "Dodge",
+          "sourceSeconds": 0.3199999928474426
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Hit_Recoil",
+          "sourceSeconds": 0.4399999976158142
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Stun",
+          "sourceSeconds": 0.8999999761581421
+        },
+        {
+          "id": "die",
+          "sourceClip": "Die",
+          "sourceSeconds": 0.8199999928474426
+        },
+        {
+          "id": "attack3",
+          "sourceClip": "Spin_Kick",
+          "sourceSeconds": 0.5600000023841858
+        },
+        {
+          "id": "skill1",
+          "sourceClip": "Dash",
+          "sourceSeconds": 0.5199999809265137
+        },
+        {
+          "id": "skill2",
+          "sourceClip": "Drones",
+          "sourceSeconds": 0.6499999761581421
+        },
+        {
+          "id": "skill3",
+          "sourceClip": "Shout",
+          "sourceSeconds": 0.6800000071525574
+        },
+        {
+          "id": "ult",
+          "sourceClip": "Arsenal",
+          "sourceSeconds": 0.949999988079071
+        },
+        {
+          "id": "talk",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.75
+        }
+      ]
+    },
+    {
+      "role": "angel_playable",
+      "modelKind": "angel_playable",
+      "source": "assets/runtime/stage-art/brave_guy_charactor02_angel_motion.glb",
+      "sourceSHA256": "a36f41de6852df5c7dc014866ee013a94d4273ee620db47159cfa9830f4a1568",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Angel_Idle",
+          "sourceSeconds": 2.6666667461395264
+        },
+        {
+          "id": "run",
+          "sourceClip": "Angel_Run",
+          "sourceSeconds": 0.625
+        },
+        {
+          "id": "attack",
+          "sourceClip": "Angel_CastForward",
+          "sourceSeconds": 1.5
+        },
+        {
+          "id": "dodge",
+          "sourceClip": "Angel_Dodge",
+          "sourceSeconds": 1.25
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Angel_Hit",
+          "sourceSeconds": 1.0
+        },
+        {
+          "id": "die",
+          "sourceClip": "Angel_Hit",
+          "sourceSeconds": 1.0
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Angel_Stun",
+          "sourceSeconds": 1.3333333730697632
+        },
+        {
+          "id": "skill1",
+          "sourceClip": "Angel_CastForward",
+          "sourceSeconds": 1.5
+        },
+        {
+          "id": "skill2",
+          "sourceClip": "Angel_CastArea",
+          "sourceSeconds": 2.0
+        },
+        {
+          "id": "skill3",
+          "sourceClip": "Angel_CastArea",
+          "sourceSeconds": 2.0
+        },
+        {
+          "id": "ult",
+          "sourceClip": "Angel_CastUltimate",
+          "sourceSeconds": 3.0
+        },
+        {
+          "id": "burst",
+          "sourceClip": "Angel_Burst",
+          "sourceSeconds": 2.0
+        }
+      ]
+    },
+    {
+      "role": "angel",
+      "modelKind": "angel",
+      "source": "assets/runtime/stage-art/brave_guy_charactor02_angel_companion.glb",
+      "sourceSHA256": "4582e2b12c6d004e69c4d20ed5cf13ca620990f94110b2dd41278b1481949a52",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Angel_Idle",
+          "sourceSeconds": 2.6666667461395264
+        },
+        {
+          "id": "rescue",
+          "sourceClip": "Angel_Idle",
+          "sourceSeconds": 2.6666667461395264
+        }
+      ]
+    },
+    {
+      "role": "student_spirit",
+      "modelKind": "student_spirit",
+      "source": "assets/runtime/stage-art/brave_guy_charactor01_student_spirit.glb",
+      "sourceSHA256": "0d0ce06bf70a741ea9dda832edd5557b91f7c2dc1b75b2905cd3314682aa047a",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Spirit_Hover",
+          "sourceSeconds": 1.5
+        },
+        {
+          "id": "rescue",
+          "sourceClip": "Spirit_Hover",
+          "sourceSeconds": 1.5
+        }
+      ]
+    },
+    {
+      "role": "brave_spirit",
+      "modelKind": "brave_spirit",
+      "source": "assets/runtime/stage-art/brave_guy_charactor04_brave_spirit.glb",
+      "sourceSHA256": "38cd32d97128e23259607afa3ded8e6e3625b3aad5166049a2a67f49cdbf4494",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Spirit_Hover",
+          "sourceSeconds": 1.5
+        },
+        {
+          "id": "rescue",
+          "sourceClip": "Spirit_Hover",
+          "sourceSeconds": 1.5
+        }
+      ]
+    },
+    {
+      "role": "ganqiao",
+      "modelKind": "ganqiao",
+      "source": "assets/runtime/stage-art/brave_guy_charactor03_ganqiao_initial_motion.glb",
+      "sourceSHA256": "41b2f9580df1d31482ec9a01e2d223bd1a16825ff0feca38c15ba1bdd9b757ff",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.7000000476837158
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.6800000071525574
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Flinch",
+          "sourceSeconds": 0.30000001192092896
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Dazed",
+          "sourceSeconds": 0.7799999713897705
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.800000011920929
+        },
+        {
+          "id": "attack",
+          "sourceClip": "Swipe",
+          "sourceSeconds": 0.75
+        }
+      ]
+    },
+    {
+      "role": "ganqiao_mid",
+      "modelKind": "ganqiao_mid",
+      "source": "assets/runtime/stage-art/brave_guy_charactor03_ganqiao_mid_motion.glb",
+      "sourceSHA256": "2d4e5c6e2a9db1fff5613dd88db77bd42caa0fc297cff98ff20a2e541914920a",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.7000000476837158
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.7699999809265137
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Flinch",
+          "sourceSeconds": 0.30000001192092896
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Dazed",
+          "sourceSeconds": 0.7799999713897705
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.800000011920929
+        },
+        {
+          "id": "attack",
+          "sourceClip": "Swipe",
+          "sourceSeconds": 0.75
+        },
+        {
+          "id": "skill1",
+          "sourceClip": "Roar",
+          "sourceSeconds": 0.5
+        },
+        {
+          "id": "skill2",
+          "sourceClip": "Charge",
+          "sourceSeconds": 1.5
+        },
+        {
+          "id": "skill3",
+          "sourceClip": "Slam",
+          "sourceSeconds": 0.949999988079071
+        }
+      ]
+    },
+    {
+      "role": "ganqiaoFull",
+      "modelKind": "ganqiaoFull",
+      "source": "assets/runtime/stage-art/brave_guy_charactor03_ganqiao_final_motion.glb",
+      "sourceSHA256": "9a3b2079bc98c3c1232292c0562034db6505e1454b3315057e1101a7d75f2ce6",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.7000000476837158
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.7699999809265137
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Flinch",
+          "sourceSeconds": 0.30000001192092896
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Dazed",
+          "sourceSeconds": 0.7799999713897705
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.800000011920929
+        },
+        {
+          "id": "attack",
+          "sourceClip": "Swipe",
+          "sourceSeconds": 0.75
+        },
+        {
+          "id": "skill1",
+          "sourceClip": "Breath",
+          "sourceSeconds": 1.899999976158142
+        },
+        {
+          "id": "skill2",
+          "sourceClip": "Charge",
+          "sourceSeconds": 1.5
+        },
+        {
+          "id": "skill3",
+          "sourceClip": "Slam",
+          "sourceSeconds": 0.949999988079071
+        }
+      ]
+    },
+    {
+      "role": "midKing",
+      "modelKind": "ganqiao_mid",
+      "source": "assets/runtime/stage-art/brave_guy_charactor03_ganqiao_mid_motion.glb",
+      "sourceSHA256": "2d4e5c6e2a9db1fff5613dd88db77bd42caa0fc297cff98ff20a2e541914920a",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.7000000476837158
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.7699999809265137
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Flinch",
+          "sourceSeconds": 0.30000001192092896
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Dazed",
+          "sourceSeconds": 0.7799999713897705
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.800000011920929
+        },
+        {
+          "id": "attack",
+          "sourceClip": "Swipe",
+          "sourceSeconds": 0.75
+        },
+        {
+          "id": "skill1",
+          "sourceClip": "Roar",
+          "sourceSeconds": 0.5
+        },
+        {
+          "id": "skill2",
+          "sourceClip": "Charge",
+          "sourceSeconds": 1.5
+        },
+        {
+          "id": "skill3",
+          "sourceClip": "Slam",
+          "sourceSeconds": 0.949999988079071
+        }
+      ]
+    },
+    {
+      "role": "jiasen",
+      "modelKind": "jiasen",
+      "source": "assets/runtime/stage-art/brave_guy_charactor08_jiasen_motion.glb",
+      "sourceSHA256": "30e09d13915f6f2beba87d1bc6f2553cf986e997c70d343dd3496f71158c8389",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.6399999856948853
+        },
+        {
+          "id": "run",
+          "sourceClip": "Stride",
+          "sourceSeconds": 0.6899999976158142
+        },
+        {
+          "id": "attack",
+          "sourceClip": "Strike",
+          "sourceSeconds": 1.0
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Flinch",
+          "sourceSeconds": 0.2800000011920929
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Stagger",
+          "sourceSeconds": 0.8700000047683716
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.7799999713897705
+        }
+      ]
+    },
+    {
+      "role": "jiamang",
+      "modelKind": "jiamang",
+      "source": "assets/runtime/stage-art/brave_guy_charactor17_jiamang_motion.glb",
+      "sourceSHA256": "8220e44e8e20d3149160d497f43f79b66b1e9546c9e4056f48f35f3a9caf35cf",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.6399999856948853
+        },
+        {
+          "id": "run",
+          "sourceClip": "Stride",
+          "sourceSeconds": 0.6899999976158142
+        },
+        {
+          "id": "attack",
+          "sourceClip": "Strike",
+          "sourceSeconds": 1.0499999523162842
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Flinch",
+          "sourceSeconds": 0.2800000011920929
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Stagger",
+          "sourceSeconds": 0.8700000047683716
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.7799999713897705
+        },
+        {
+          "id": "backstep",
+          "sourceClip": "Backstep",
+          "sourceSeconds": 0.8199999928474426
+        },
+        {
+          "id": "skill1",
+          "sourceClip": "Stomp",
+          "sourceSeconds": 0.949999988079071
+        },
+        {
+          "id": "skill2",
+          "sourceClip": "Rush",
+          "sourceSeconds": 1.5
+        },
+        {
+          "id": "skill3",
+          "sourceClip": "Call",
+          "sourceSeconds": 0.5
+        }
+      ]
+    },
+    {
+      "role": "jiamangKing",
+      "modelKind": "jiamang",
+      "source": "assets/runtime/stage-art/brave_guy_charactor17_jiamang_motion.glb",
+      "sourceSHA256": "8220e44e8e20d3149160d497f43f79b66b1e9546c9e4056f48f35f3a9caf35cf",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.6399999856948853
+        },
+        {
+          "id": "run",
+          "sourceClip": "Stride",
+          "sourceSeconds": 0.6899999976158142
+        },
+        {
+          "id": "attack",
+          "sourceClip": "Strike",
+          "sourceSeconds": 1.0499999523162842
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Flinch",
+          "sourceSeconds": 0.2800000011920929
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Stagger",
+          "sourceSeconds": 0.8700000047683716
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.7799999713897705
+        },
+        {
+          "id": "backstep",
+          "sourceClip": "Backstep",
+          "sourceSeconds": 0.8199999928474426
+        },
+        {
+          "id": "skill1",
+          "sourceClip": "Stomp",
+          "sourceSeconds": 0.949999988079071
+        },
+        {
+          "id": "skill2",
+          "sourceClip": "Rush",
+          "sourceSeconds": 1.5
+        },
+        {
+          "id": "skill3",
+          "sourceClip": "Call",
+          "sourceSeconds": 0.5
+        }
+      ]
+    },
+    {
+      "role": "folaidi",
+      "modelKind": "folaidi",
+      "source": "assets/runtime/stage-art/brave_guy_charactor05_folaidi_motion.glb",
+      "sourceSHA256": "04f8d06522852de13f4545090691a45254b4ff15583a5794df391563b4df5d73",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.649999976158142
+        },
+        {
+          "id": "run",
+          "sourceClip": "Stride",
+          "sourceSeconds": 0.7200000286102295
+        },
+        {
+          "id": "backstep",
+          "sourceClip": "Backstep",
+          "sourceSeconds": 0.8600000143051147
+        },
+        {
+          "id": "attack",
+          "sourceClip": "Throw",
+          "sourceSeconds": 0.949999988079071
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Flinch",
+          "sourceSeconds": 0.2800000011920929
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Stagger",
+          "sourceSeconds": 0.8500000238418579
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.800000011920929
+        },
+        {
+          "id": "spawn",
+          "sourceClip": "Emerge",
+          "sourceSeconds": 0.44999998807907104
+        },
+        {
+          "id": "skill1",
+          "sourceClip": "Stomp",
+          "sourceSeconds": 0.949999988079071
+        },
+        {
+          "id": "skill2",
+          "sourceClip": "Rush",
+          "sourceSeconds": 1.5
+        },
+        {
+          "id": "skill3",
+          "sourceClip": "Call",
+          "sourceSeconds": 0.5
+        }
+      ]
+    },
+    {
+      "role": "folaidiKing",
+      "modelKind": "folaidi",
+      "source": "assets/runtime/stage-art/brave_guy_charactor05_folaidi_motion.glb",
+      "sourceSHA256": "04f8d06522852de13f4545090691a45254b4ff15583a5794df391563b4df5d73",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.649999976158142
+        },
+        {
+          "id": "run",
+          "sourceClip": "Stride",
+          "sourceSeconds": 0.7200000286102295
+        },
+        {
+          "id": "backstep",
+          "sourceClip": "Backstep",
+          "sourceSeconds": 0.8600000143051147
+        },
+        {
+          "id": "attack",
+          "sourceClip": "Throw",
+          "sourceSeconds": 0.949999988079071
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Flinch",
+          "sourceSeconds": 0.2800000011920929
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Stagger",
+          "sourceSeconds": 0.8500000238418579
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.800000011920929
+        },
+        {
+          "id": "spawn",
+          "sourceClip": "KingWake",
+          "sourceSeconds": 0.44999998807907104
+        },
+        {
+          "id": "skill1",
+          "sourceClip": "Stomp",
+          "sourceSeconds": 0.949999988079071
+        },
+        {
+          "id": "skill2",
+          "sourceClip": "Rush",
+          "sourceSeconds": 1.5
+        },
+        {
+          "id": "skill3",
+          "sourceClip": "Call",
+          "sourceSeconds": 0.5
+        }
+      ]
+    },
+    {
+      "role": "kaban",
+      "modelKind": "kaban",
+      "source": "assets/runtime/stage-art/brave_guy_charactor16_kaban_crowd_motion.glb",
+      "sourceSHA256": "98608d0c8cd2971ae5c54b4f016a81c1583d200c7f09692852de5c22e211e7a0",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.4500000476837158
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.699999988079071
+        },
+        {
+          "id": "attack",
+          "sourceClip": "Attack",
+          "sourceSeconds": 0.800000011920929
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Hit",
+          "sourceSeconds": 0.23999999463558197
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.8799999952316284
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.4500000476837158
+        }
+      ]
+    },
+    {
+      "role": "kabanKing",
+      "modelKind": "kabanKing",
+      "source": "assets/runtime/stage-art/brave_guy_charactor16_kaban_king_motion.glb",
+      "sourceSHA256": "35efc7d31f8847fc2d52555fd8187184a62a9a11f2c3058cbf1e06fdb41af792",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.4500000476837158
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.699999988079071
+        },
+        {
+          "id": "attack",
+          "sourceClip": "Attack",
+          "sourceSeconds": 0.800000011920929
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Hit",
+          "sourceSeconds": 0.23999999463558197
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.8799999952316284
+        },
+        {
+          "id": "spawn",
+          "sourceClip": "Spawn",
+          "sourceSeconds": 0.44999998807907104
+        },
+        {
+          "id": "kabanSlam",
+          "sourceClip": "Slam",
+          "sourceSeconds": 0.949999988079071
+        },
+        {
+          "id": "chargeRush",
+          "sourceClip": "Charge",
+          "sourceSeconds": 1.5
+        },
+        {
+          "id": "kabanSummon",
+          "sourceClip": "Summon",
+          "sourceSeconds": 0.5199999809265137
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.4500000476837158
+        }
+      ]
+    },
+    {
+      "role": "qian_school",
+      "modelKind": "qian_school",
+      "source": "assets/runtime/stage-art/brave_guy_charactor09_qian_school_motion.glb",
+      "sourceSHA256": "35731ba7ba7cd6bbeb40436e621f0888da5246eb715001657795defd8953091f",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.7999999523162842
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.6499999761581421
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Flinch",
+          "sourceSeconds": 0.4000000059604645
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Dazed",
+          "sourceSeconds": 0.949999988079071
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.8500000238418579
+        },
+        {
+          "id": "attack",
+          "sourceClip": "Strike",
+          "sourceSeconds": 0.550000011920929
+        },
+        {
+          "id": "skill1",
+          "sourceClip": "Fan",
+          "sourceSeconds": 1.0
+        },
+        {
+          "id": "skill2",
+          "sourceClip": "Charge",
+          "sourceSeconds": 0.699999988079071
+        },
+        {
+          "id": "skill3",
+          "sourceClip": "Summon",
+          "sourceSeconds": 0.5199999809265137
+        }
+      ]
+    },
+    {
+      "role": "qian_manager",
+      "modelKind": "qian_manager",
+      "source": "assets/runtime/stage-art/brave_guy_charactor09_qian_manager_motion.glb",
+      "sourceSHA256": "fe165ac369929c13536b85acebe7c360015d048c87b32b27d6deaafda59379c2",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.5499999523162842
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.7599999904632568
+        },
+        {
+          "id": "spawn",
+          "sourceClip": "Spawn",
+          "sourceSeconds": 0.44999998807907104
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.800000011920929
+        },
+        {
+          "id": "officeFan",
+          "sourceClip": "Fan",
+          "sourceSeconds": 1.0
+        },
+        {
+          "id": "chargeRush",
+          "sourceClip": "Charge",
+          "sourceSeconds": 1.5
+        },
+        {
+          "id": "officeSummon",
+          "sourceClip": "Summon",
+          "sourceSeconds": 0.5199999809265137
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.5499999523162842
+        }
+      ]
+    },
+    {
+      "role": "lan_school",
+      "modelKind": "lan_school",
+      "source": "assets/runtime/stage-art/brave_guy_charactor10_lan_school_motion.glb",
+      "sourceSHA256": "332492a1dccd4684e04a3dd95db6531596afac21cfd4e8c7ed62d9914b0dc44e",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.7999999523162842
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.6499999761581421
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Flinch",
+          "sourceSeconds": 0.4000000059604645
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Dazed",
+          "sourceSeconds": 0.949999988079071
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.8500000238418579
+        },
+        {
+          "id": "attack",
+          "sourceClip": "Strike",
+          "sourceSeconds": 0.550000011920929
+        },
+        {
+          "id": "skill1",
+          "sourceClip": "Whistle",
+          "sourceSeconds": 1.0
+        },
+        {
+          "id": "skill2",
+          "sourceClip": "Spread",
+          "sourceSeconds": 0.6499999761581421
+        },
+        {
+          "id": "skill3",
+          "sourceClip": "Slam",
+          "sourceSeconds": 1.5499999523162842
+        }
+      ]
+    },
+    {
+      "role": "lan_manager",
+      "modelKind": "lan_manager",
+      "source": "assets/runtime/stage-art/brave_guy_charactor10_lan_manager_motion.glb",
+      "sourceSHA256": "ccdb6a31412fd6e07fa499862bc246e3d398ca518fcadda687ff0d8fd8230e47",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.5499999523162842
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.7599999904632568
+        },
+        {
+          "id": "spawn",
+          "sourceClip": "Spawn",
+          "sourceSeconds": 0.44999998807907104
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.800000011920929
+        },
+        {
+          "id": "officeWhistle",
+          "sourceClip": "Whistle",
+          "sourceSeconds": 1.0
+        },
+        {
+          "id": "spreadCast",
+          "sourceClip": "Spread",
+          "sourceSeconds": 0.7200000286102295
+        },
+        {
+          "id": "officeHeal",
+          "sourceClip": "Heal",
+          "sourceSeconds": 2.200000047683716
+        },
+        {
+          "id": "officeMeeting",
+          "sourceClip": "Meeting",
+          "sourceSeconds": 0.5199999809265137
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.5499999523162842
+        }
+      ]
+    },
+    {
+      "role": "hell",
+      "modelKind": "hell",
+      "source": "assets/runtime/stage-art/brave_guy_charactor14_hell_motion.glb",
+      "sourceSHA256": "708c93bcaa3eb315ade66ae10e5724991a57d5976450f79db324b8c15419b914",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.4500000476837158
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.7200000286102295
+        },
+        {
+          "id": "spawn",
+          "sourceClip": "Spawn",
+          "sourceSeconds": 0.44999998807907104
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.8799999952316284
+        },
+        {
+          "id": "hellRush",
+          "sourceClip": "Rush",
+          "sourceSeconds": 0.949999988079071
+        },
+        {
+          "id": "hellQuake",
+          "sourceClip": "Quake",
+          "sourceSeconds": 0.8999999761581421
+        },
+        {
+          "id": "hellFire",
+          "sourceClip": "Fire",
+          "sourceSeconds": 0.5099999904632568
+        },
+        {
+          "id": "hellTaunt",
+          "sourceClip": "Taunt",
+          "sourceSeconds": 0.699999988079071
+        },
+        {
+          "id": "hellKi",
+          "sourceClip": "Ki",
+          "sourceSeconds": 0.699999988079071
+        },
+        {
+          "id": "attackWindup",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.4500000476837158
+        },
+        {
+          "id": "attack1",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.4500000476837158
+        },
+        {
+          "id": "attack2",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.4500000476837158
+        },
+        {
+          "id": "attack3",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.4500000476837158
+        },
+        {
+          "id": "skill1",
+          "sourceClip": "Rush",
+          "sourceSeconds": 0.949999988079071
+        },
+        {
+          "id": "skill2",
+          "sourceClip": "Ki",
+          "sourceSeconds": 0.699999988079071
+        },
+        {
+          "id": "skill3",
+          "sourceClip": "Quake",
+          "sourceSeconds": 0.8999999761581421
+        },
+        {
+          "id": "ult",
+          "sourceClip": "Fire",
+          "sourceSeconds": 0.5099999904632568
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.4500000476837158
+        }
+      ]
+    },
+    {
+      "role": "xinji",
+      "modelKind": "xinji",
+      "source": "assets/runtime/stage-art/brave_guy_charactor19_xinji_motion.glb",
+      "sourceSHA256": "9621ea66ff0e9c8d7adbcaf4393cc8e7cd46afc1ebc3dafa06ae40c6f6d776b2",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.350000023841858
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.6399999856948853
+        },
+        {
+          "id": "spawn",
+          "sourceClip": "Spawn",
+          "sourceSeconds": 0.6399999856948853
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Hit",
+          "sourceSeconds": 0.23000000417232513
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.8999999761581421
+        },
+        {
+          "id": "copyCast",
+          "sourceClip": "Snapshot",
+          "sourceSeconds": 0.800000011920929
+        },
+        {
+          "id": "chargeRush",
+          "sourceClip": "Charge",
+          "sourceSeconds": 1.5
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.350000023841858
+        }
+      ]
+    },
+    {
+      "role": "guan",
+      "modelKind": "guan",
+      "source": "assets/runtime/stage-art/brave_guy_charactor25_boss_guan_motion.glb",
+      "sourceSHA256": "21120abf7438af4fdec15c17aa08288e60e22f60e02899535a215b9577ac4786",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.4500000476837158
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.7200000286102295
+        },
+        {
+          "id": "spawn",
+          "sourceClip": "Spawn",
+          "sourceSeconds": 0.44999998807907104
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.8799999952316284
+        },
+        {
+          "id": "guanDive",
+          "sourceClip": "Dive",
+          "sourceSeconds": 2.200000047683716
+        },
+        {
+          "id": "guanPies",
+          "sourceClip": "Pies",
+          "sourceSeconds": 0.4099999964237213
+        },
+        {
+          "id": "spreadCast",
+          "sourceClip": "Spread",
+          "sourceSeconds": 0.7200000286102295
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.4500000476837158
+        }
+      ]
+    },
+    {
+      "role": "baguashe",
+      "modelKind": "baguashe",
+      "source": "assets/runtime/stage-art/brave_guy_charactor20_baguashe_motion.glb",
+      "sourceSHA256": "ad2d65c52557015043b6a0f8674e25bbe5bcbf3f4262768fa03e73b0e945c897",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.350000023841858
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.6399999856948853
+        },
+        {
+          "id": "spawn",
+          "sourceClip": "Spawn",
+          "sourceSeconds": 0.6399999856948853
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Hit",
+          "sourceSeconds": 0.23000000417232513
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.8999999761581421
+        },
+        {
+          "id": "gossipCast",
+          "sourceClip": "Whisper",
+          "sourceSeconds": 0.6000000238418579
+        },
+        {
+          "id": "spreadCast",
+          "sourceClip": "Spread",
+          "sourceSeconds": 0.7200000286102295
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.350000023841858
+        }
+      ]
+    },
+    {
+      "role": "junxiong",
+      "modelKind": "junxiong",
+      "source": "assets/runtime/stage-art/brave_guy_charactor06_junxiong_motion.glb",
+      "sourceSHA256": "cbe3c7b83d33cdcdfc411a05f39b928a120f7720a380eeed28fc791eecc59f6b",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Peek",
+          "sourceSeconds": 1.2000000476837158
+        },
+        {
+          "id": "attack",
+          "sourceClip": "Startle",
+          "sourceSeconds": 0.8999999761581421
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Caught",
+          "sourceSeconds": 0.8999999761581421
+        }
+      ]
+    },
+    {
+      "role": "junxiong_office",
+      "modelKind": "junxiong_office",
+      "source": "assets/runtime/stage-art/brave_guy_charactor06_junxiong_office_motion.glb",
+      "sourceSHA256": "6b8bd0737624c5a1a5ce1b4ecb4c117fd1af85b11a403cee7016e7f0e5ddbe0c",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Peek",
+          "sourceSeconds": 1.2000000476837158
+        },
+        {
+          "id": "attack",
+          "sourceClip": "Startle",
+          "sourceSeconds": 0.8999999761581421
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Caught",
+          "sourceSeconds": 0.8999999761581421
+        }
+      ]
+    },
+    {
+      "role": "incubus",
+      "modelKind": "incubus",
+      "source": "assets/runtime/stage-art/brave_guy_charactor26_incubus_motion.glb",
+      "sourceSHA256": "8dca2021333aeb8d0be9c311997495a76198a2e8dd700f0855354de85a011c38",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.7000000476837158
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.699999988079071
+        },
+        {
+          "id": "talk",
+          "sourceClip": "Talk",
+          "sourceSeconds": 0.699999988079071
+        },
+        {
+          "id": "attackWindup",
+          "sourceClip": "Windup",
+          "sourceSeconds": 0.550000011920929
+        },
+        {
+          "id": "attack1",
+          "sourceClip": "Punch",
+          "sourceSeconds": 0.4000000059604645
+        },
+        {
+          "id": "attack2",
+          "sourceClip": "Hook",
+          "sourceSeconds": 0.4000000059604645
+        },
+        {
+          "id": "attack3",
+          "sourceClip": "Sweep",
+          "sourceSeconds": 0.4000000059604645
+        },
+        {
+          "id": "skill1",
+          "sourceClip": "Dash",
+          "sourceSeconds": 1.2999999523162842
+        },
+        {
+          "id": "skill2",
+          "sourceClip": "Drones",
+          "sourceSeconds": 0.800000011920929
+        },
+        {
+          "id": "skill3",
+          "sourceClip": "Shout",
+          "sourceSeconds": 0.800000011920929
+        },
+        {
+          "id": "ult",
+          "sourceClip": "King",
+          "sourceSeconds": 1.149999976158142
+        },
+        {
+          "id": "wave",
+          "sourceClip": "Wave",
+          "sourceSeconds": 2.0
+        },
+        {
+          "id": "finalDash",
+          "sourceClip": "FinalDash",
+          "sourceSeconds": 0.949999988079071
+        },
+        {
+          "id": "finalQuake",
+          "sourceClip": "Quake",
+          "sourceSeconds": 0.8500000238418579
+        },
+        {
+          "id": "spawn",
+          "sourceClip": "Awaken",
+          "sourceSeconds": 0.7200000286102295
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Hit",
+          "sourceSeconds": 0.23999999463558197
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.8999999761581421
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.7000000476837158
+        }
+      ]
+    },
+    {
+      "role": "incubus_final",
+      "modelKind": "incubus_final",
+      "source": "assets/runtime/stage-art/brave_guy_charactor26_incubus_final_motion.glb",
+      "sourceSHA256": "c8921c1967499ec7384e71c974fe2006346ed01617491e8191ae9ae1727d7106",
+      "states": [
+        {
+          "id": "idle",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.7000000476837158
+        },
+        {
+          "id": "run",
+          "sourceClip": "Run",
+          "sourceSeconds": 0.699999988079071
+        },
+        {
+          "id": "talk",
+          "sourceClip": "Talk",
+          "sourceSeconds": 0.699999988079071
+        },
+        {
+          "id": "attackWindup",
+          "sourceClip": "Windup",
+          "sourceSeconds": 0.550000011920929
+        },
+        {
+          "id": "attack1",
+          "sourceClip": "Punch",
+          "sourceSeconds": 0.4000000059604645
+        },
+        {
+          "id": "attack2",
+          "sourceClip": "Hook",
+          "sourceSeconds": 0.4000000059604645
+        },
+        {
+          "id": "attack3",
+          "sourceClip": "Sweep",
+          "sourceSeconds": 0.4000000059604645
+        },
+        {
+          "id": "skill1",
+          "sourceClip": "Dash",
+          "sourceSeconds": 1.2999999523162842
+        },
+        {
+          "id": "skill2",
+          "sourceClip": "Drones",
+          "sourceSeconds": 0.800000011920929
+        },
+        {
+          "id": "skill3",
+          "sourceClip": "Shout",
+          "sourceSeconds": 0.800000011920929
+        },
+        {
+          "id": "ult",
+          "sourceClip": "King",
+          "sourceSeconds": 1.149999976158142
+        },
+        {
+          "id": "wave",
+          "sourceClip": "Wave",
+          "sourceSeconds": 2.0
+        },
+        {
+          "id": "finalDash",
+          "sourceClip": "FinalDash",
+          "sourceSeconds": 0.949999988079071
+        },
+        {
+          "id": "finalQuake",
+          "sourceClip": "Quake",
+          "sourceSeconds": 0.8500000238418579
+        },
+        {
+          "id": "spawn",
+          "sourceClip": "Awaken",
+          "sourceSeconds": 0.7200000286102295
+        },
+        {
+          "id": "hit",
+          "sourceClip": "Hit",
+          "sourceSeconds": 0.23999999463558197
+        },
+        {
+          "id": "die",
+          "sourceClip": "Fall",
+          "sourceSeconds": 0.8999999761581421
+        },
+        {
+          "id": "stun",
+          "sourceClip": "Idle",
+          "sourceSeconds": 1.7000000476837158
+        }
+      ]
+    }
+  ],
+  "recipeSHA256": {
+    "js/motion-polish.js": "82b24b416b46e7060829ff4fc1e3e4c1678965f18637e56dc12581e69dc6bc91",
+    "js/motion-transition.js": "c828e621237dfbd407ce63367a47e97d3cbe4c2e0c47a3259a6ee81712dea666"
+  },
+  "runtimeVersion": "20261226motion1"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "interrupted-animation-blends",
+  "date": "2026-12-26",
+  "title": "E47 連續中斷的骨架混合與展示時序",
+  "source": "https://github.com/littlebow11549/skill-library/blob/c6c824be7c22020e24e2f097775226e7226d3cd9/notes/games/handoffs/2026-12-26-interrupted-animation-blends.md",
+  "use": "勇氣超人AR-074-BG1用既有Mixer修中斷跳動，分開展示與實戰gait；其他遊戲依筆記逐作判斷。",
+  "tags": "GLB 動作 混合 snapshot gait 中斷",
+  "status": "筆記",
+  "file": "",
+  "sha256": ""
+}

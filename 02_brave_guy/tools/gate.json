@@ -133,6 +133,14 @@
     {
      "id": "nightmare-drone",
      "cmd": "node --test 02_brave_guy/tools/nightmare-drone.test.mjs"
+    },
+    {
+     "id": "motion-transition",
+     "cmd": "node --test 02_brave_guy/tools/motion-transition.test.mjs"
+    },
+    {
+     "id": "motion-polish",
+     "cmd": "node --test 02_brave_guy/tools/motion-polish.test.mjs"
     }
    ],
    "manual": [
