@@ -13,16 +13,18 @@ export const SLAM = Object.freeze({ hit: .36, echo: .56, end: .8 });
 export const WAVE = Object.freeze({ wait: .2, dur: 1.8, turn: 1.4 });
 
 /** place(name): shows that companion model and returns nothing. aim(from): heading that covers the most enemies, or null. */
-export function createPartnerAssist({ scene, hero, pos, skills, line, area, shoot, constrain, aim, place, dispose, makeBeam, glow = null, fx, sfx, jolt = () => {}, reduce = () => false }) {
+export function createPartnerAssist({ scene, hero, pos, skills, line, area, shoot, constrain, aim, place, dispose, makeBeam, animate = () => {}, glow = null, fx, sfx, jolt = () => {}, reduce = () => false }) {
   let run = null, beam = null;
   const ahead = (p, f, d) => new THREE.Vector3(p.x + f.x * d, 0, p.z + f.z * d);
   const endBeam = () => { if (beam) { dispose(beam); beam = null; } };
-  function clear() { if (!run) return; endBeam(); const { home } = run; run = null; place(home); }
+  function clear() { if (!run) return; endBeam(); const { home } = run; run = null; place(home); animate('idle'); }
 
   function begin(who, move, { power = 1, yaw = hero.yaw } = {}) {
     clear();
     const p = PARTNERS[who], f = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
     run = { move, home: p.visual, change: move === 'ult' ? p.change : 0, power, yaw, f, t: 0, step: 0, tick: 0, hum: 0, hit: new Set(), from: pos.clone(), at: pos.clone(), pose: { x: pos.x, y: 2.05, z: pos.z, yaw, lean: 0, size: 1 } };
+    place(p.visual);
+    animate(move==='ult'&&p.change?'assistTransform':move, move==='ult'&&p.change?p.change*.5:move==='skill1'?RUSH.wait+RUSH.dur+.2:move==='skill2'?.55:move==='skill3'?SLAM.end:p.change+WAVE.wait+WAVE.dur+.25);
     if (move === 'ult') sfx('beam_start'); else if (move === 'skill1') sfx('dash');
   }
 
@@ -65,7 +67,7 @@ export function createPartnerAssist({ scene, hero, pos, skills, line, area, shoo
     ult(r, dt) {
       const s = skills.ult, o = r.pose, start = r.change + WAVE.wait, t = r.t - start;
       o.size = 1.45; o.lean = t < 0 ? -.2 : .3; o.y = 1.45;
-      if (r.change && r.step === 0 && r.t >= r.change * .5) { r.step = 1; place('brave'); fx.ring(r.at, .3, 3.4, 0xc8ff75, .4); fx.pillar(r.at, .9, 8, 0xe1ff9c, .45); sfx('courage_full'); }
+      if (r.change && r.step === 0 && r.t >= r.change * .5) { r.step = 1; place('brave'); animate('ult',r.change*.5+WAVE.wait+WAVE.dur+.25); fx.ring(r.at, .3, 3.4, 0xc8ff75, .4); fx.pillar(r.at, .9, 8, 0xe1ff9c, .45); sfx('courage_full'); }
       if (t < 0) return false;
       const width = s.width * .7;
       if (!r.shot) { r.shot = true; beam = makeBeam(width, s.length); scene.add(beam); if (glow) glow.beamStart(r.at, r.f, WAVE.dur); }

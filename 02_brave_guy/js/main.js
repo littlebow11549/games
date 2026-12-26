@@ -1,3 +1,4 @@
+import {COMPANION_SECONDS} from './companion-motion.js?v=20261226assist1';
 import {useNewMotion} from './motion-transition.js?v=20261226motion2';
 const NEW_ACTOR_MOTION=useNewMotion(location.search);
 import {useNewMaterials} from './new-view/material-mode.js';
@@ -34,7 +35,7 @@ import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } fro
 import { createFieldItems, ITEM_STAGES } from './field-items.js?v=20261226duo';
 import { prepareItems } from './item-models.js?v=20261226duo';
 import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261226duo';
-import { createPartnerAssist, PARTNERS, HERO_MOVES } from './partner-assist.js?v=20261226duo';
+import { createPartnerAssist, PARTNERS, HERO_MOVES } from './partner-assist.js?v=20261226assist1';
 import { createGuestCombat } from './guest-combat.js?v=20261226duo';
 import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261226duo';
 import { makeBurstAura } from './burst-aura.js?v=20261226duo';
@@ -54,7 +55,7 @@ import * as THREE from '../vendor/three/three.module.min.js';
 import { buildWorld, ARENA_RADIUS } from './world.js?v=20261226duo';
 import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261226duo';
 import { punchTiming } from './protagonist-punch.js?v=20261226duo';
-import { createVisual, loadModel } from './visuals.js?v=20261226motion2';
+import { createVisual, loadModel } from './visuals.js?v=20261226assist1';
 import { createActorShadows } from './actor-shadows.js?v=20261226duo';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261226duo';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261226duo';
@@ -529,6 +530,7 @@ const partnerAssist = createPartnerAssist({ scene, hero, pos: angel.pos, skills:
   aim: from => bestHeading(from, assistFoes().map(e => e.pos)),
   line: (a, b, w, m, o, skip) => asSource('assist', () => lineStrike(a, b, w, m, o, skip)), area: (p, r, m, o) => asSource('assist', () => areaStrike(p, r, m, o)),
   shoot: (from, f, power) => fireKi(from, f, power, true),
+  animate(state,duration) { angel.visual?.play(state,duration); },
   place(name) { const v = angel.vis?.[name]; if (!v || v === angel.visual) return; angel.visual = v; for (const x of Object.values(angel.vis)) x.root.visible = x === v; v.play('idle'); } });
 function startItems(id) {
   if (!fieldItems) return;
@@ -562,7 +564,7 @@ function updateItems(dt) {
     return;
   }
   asSource('assist', () => guestCombat.begin('angel', move, { assist: BOND.power * plainForm(), yaw }));
-  angel.rescueT = 1.1; if (angel.visual?.actions?.rescue) angel.visual.play('rescue');
+  angel.assistT = COMPANION_SECONDS[move]; if (angel.visual?.actions?.[move]) angel.visual.play(move,angel.assistT);
   const name = ROSTER.angel.skills[['skill1', 'skill2', 'skill3', 'ult'].indexOf(move)];
   popup(hero.pos, 4.2, tf('小天使助陣：{0}', angelText(t(name))), 'good');
   supportSpeech({ skill1: '看不下去了，閃邊。', skill2: '圍這麼近，當我是空氣嗎？', skill3: '站我後面。只有這一次。', ult: '打得還行。剩下的我收。' }[move]);
@@ -654,7 +656,7 @@ function resetHero() {
   hero.base = stage().form;
   angel.visual=hero.character==='angel'?angel.vis.student:hero.character==='nightmare'?angel.vis.brave:angel.vis.angel;
   for(const v of Object.values(angel.vis))v.root.visible=v===angel.visual;
-  angel.sayT=0;angel.quiet=0;angel.rescueT=0;hero.rescueLines=0;hero.guestHurtAt=0;$('angel-bubble').hidden=true;
+  angel.sayT=0;angel.quiet=0;angel.rescueT=0;angel.assistT=0;hero.rescueLines=0;hero.guestHurtAt=0;$('angel-bubble').hidden=true;
   hero.maxHp = HERO.maxHp + (game.abilities.has('hp') ? 200 : 0);
   Object.assign(hero, {
     hp: hero.maxHp, courage: 0, qi: 0, guilt: 0, guiltMax: GAUGE.guiltBase,
@@ -3284,6 +3286,7 @@ function updateAngel(dt) {
   if (partnerAssist.busy && game.phase !== 'playing' && game.phase !== 'ending') partnerAssist.clear();
   const pose = partnerAssist.pose;
   angel.rescueT=Math.max(0,(angel.rescueT||0)-dt);
+  angel.assistT=Math.max(0,(angel.assistT||0)-dt);
   const target=supportTarget(tmp);
   const followX=THREE.MathUtils.clamp((target.x-angel.pos.x)*.16,-.26,.26);
   const followZ=THREE.MathUtils.clamp((target.z-angel.pos.z)*.14,-.21,.21);
@@ -3309,7 +3312,7 @@ function updateAngel(dt) {
     root.position.set(pose.x, pose.y, pose.z); root.rotation.set(pose.lean, pose.yaw, 0, 'YXZ'); root.scale.setScalar(pose.size); angel.acted = true;
   } else if (angel.acted) { angel.acted = false; for (const v of Object.values(angel.vis)) { v.root.scale.setScalar(1); v.root.rotation.order = 'XYZ'; } }
   angel.visual.update(dt);
-  if(angel.visual.state==='rescue'&&!angel.visual.current.isRunning())angel.visual.play('idle');
+  if(!partnerAssist.busy && (['skill1','skill2','skill3','ult'].includes(angel.visual.state)?angel.assistT===0:angel.visual.state==='rescue'&&angel.rescueT===0))angel.visual.play('idle');
   angel.quiet = Math.max(0, angel.quiet - dt);
   if (angel.sayT > 0) { angel.sayT -= dt; if (angel.sayT <= 0) $('angel-bubble').hidden = true; }
 }

@@ -122,3 +122,20 @@ chromium：ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000
 接手勇氣超人AR-074-BG1-QA2，正式入口https://littlebow11549.github.io/games/02_brave_guy/ 已預設新版，只有motion=old比較舊版。讀正式動作交接、results.json、controls.json、multitouch-trace.json、boss-moves/report.json、roles/report.json。不要把WebKit主機GPU／Chromium SwiftShader當手機FPS；真機iOS／Android流暢度、長時間群戰與手感待驗。保留夥伴助陣四招根姿勢設計的覆蓋限制，不誇稱骨架招式全驗收。
 
 原始紀錄已歸檔至 [record66](../../02_brave_guy/assets/records/brave_guy_record66_motion_default_qa.json)，包含保留的測試工具失敗、補測及多指事件追蹤。獨立唯讀QA formal_motion_review 完成覆核，無重大資料不符。遊戲程式未變，本輪不需重新切換預設。
+
+
+## AR-074-BG1-P｜夥伴四招骨架正式補齊（2026-12-26）
+使用者授權直接實作、設為正式及交付手機入口。主責Codex/game-character；分支codex/brave-partner-skeleton；獨立唯讀QA partner_motion_qa。採E47及scene-review。
+
+- 小天使四招以原rig手臂／軀幹關節產生獨立關鍵幀；主角精靈、勇氣精靈四招使用原skin的Body／Wing_L／Wing_R關節，不只搬動root、不改核准造型。沒有借人形骨架硬套精靈。
+- partner-assist新增animate回呼；起手、主角精靈大招.225秒變身、勇氣精靈持續展翼與收勢均連接play。clear即使同一模型也明確idle；取消、重入與換關會移除光束。
+- 小天使有獨立assistT，說話rescueT不會截斷大招。原傷害、判傷、冷卻、默契規則與解鎖不變。1-0、4-1既有不觸發助陣規則保留，其餘14關正式套用，不需候選參數。
+- 正式載入鏈與展示頁統一快取assist1；新模組companion-motion.js、visuals與main接入；不新增GLB或音樂。
+- 本地WebKit：14可用關×3選角×4招=168項；Chromium：1-1／3-1／3-5×3選角×4招=36項。透過隔離存檔、敵人位置／HP與默契表注入，走正式updateItems自動判斷，再固定步長查真rig關節變化、finite、clip、收招idle、mixer／transition；不是自然通關或手機FPS測試。
+- 12張代表動作實畫與三次出招中換關補測；49/49 Node、角色模組12/12、diff-check通過。獨立QA審查已完成；公開部署／回讀於後續附記。
+- 素材與來源：既有GLB及原idle，程序生成關節曲線；母模型、腳部與root軌不變，原先281狀態盤點不含這次新增助陣狀態。測試原件record67，對話outputs/partner-motion。
+
+正式入口 https://littlebow11549.github.io/games/02_brave_guy/ 。本輪功能交付四項：骨架實作、部門及獨立QA、正常模式實際助陣、公開發布與回讀；發布回讀成功後4/4完成。iOS／Android真機FPS、發熱與多指手感仍未驗收，不以主機瀏覽器冒充真機。
+
+### 貼到新對話
+接手勇氣超人AR-074-BG1-P，使用者已授權夥伴四招骨架正式預設。讀本交接最新章節與record67。保留小天使、主角精靈、勇氣精靈既有造型及原傷害時序，companion-motion為真rig關節軌，快取assist1。正式入口不用候選參數；後續只補真機iOS／Android效能與玩家視覺回饋，不要把已交付四招說成未接骨架。
