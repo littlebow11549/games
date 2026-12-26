@@ -1,3 +1,4 @@
+import { industry, fittings } from './master-industry.js';
 // Storm city (3-1). Islands hang on chains over the cloud sea; dungeon coordinates throughout.
 import * as THREE from 'three';
 import { contactShadows } from './contact-shadows.js';
@@ -33,8 +34,10 @@ export function installStormArt(sys) {
     const kit = new Kit();
     if (r.id !== 'train' && r.id !== 'vault' && r.id !== 'secret' && r.id !== 'bridge') island(kit, r.x0, r.z0, r.x1, r.z1, 101 + i * 37, 5.5 + r.w * .12);
     dressRoom(kit, r);
+    const deck = new THREE.Mesh(deckGeo, deckMaterial(keep, r, clock, noise));
+    industry(kit, r, deck, 'sky');
     if (r.id !== 'train' && r.id !== 'secret') pool(kit, ['glow', 'ceramic', 'cloth', 'wood', 'brass']);
-    const group = kit.build(mats, keep, 'Island_' + r.id), deck = new THREE.Mesh(deckGeo, deckMaterial(keep, r, clock, noise));
+    const group = kit.build(mats, keep, 'Island_' + r.id);
     deck.position.set(r.cx, 0, r.cz); deck.scale.set(r.w, 1, r.h); deck.receiveShadow = true; deck.name = 'Deck_' + r.id;
     group.add(deck); root.add(group); rooms[r.id] = group;
   });
@@ -219,6 +222,7 @@ function weathervane(mats, keep) {
   kit.sheet(INK.red, [0, .95, -.7], [0, 1.5, -.9], [0, 1.45, -1.9], [0, .95, -1.7], 3); kit.ball('ceramic', INK.white, 0, .35, 0, .26); return kit.build(mats, keep, 'Weathervane', false);
 }
 function block(kit, x, z, r, kind) {
+  fittings(kit, x, z, r, kind);
   if (kind === 'anchor') { kit.box('steel', INK.dark, x, .15, z, r * 2, .3, r * 2); kit.box('steel', INK.gun, x, .62, z, r * 1.6, .85, r * 1.6); kit.box('brass', INK.brass, x, 1.06, z, r * 1.75, .12, r * 1.75); kit.drum('steel', 0xc3d2ff, x, 1.4, z, .24, .3, .65, 10); chain(kit, [x - r, .5, z + r], [x + r, 1.5, z - r * .2], -.1, .95, 0xc3cdf4); kit.box('glow', INK.cyan, x, .6, z + r * .82, r, .1, .05); }
   else if (kind === 'mill') { millTower(kit, x, z, 1.5, r / 1.5); for (let i = 0; i < 3; i++) kit.box('wood', INK.wood, x, 1.75, z, r * 2.6, .1, .3, i * 1.05); }
   else { // Market statue: a coiled storm guardian on a lit plinth.

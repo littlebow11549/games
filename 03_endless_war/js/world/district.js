@@ -1,3 +1,4 @@
+import { masterDistrict } from './master-district.js';
 import { studioDistrict } from './studio-district.js';
 import * as THREE from 'three';
 import { terrainMap } from './terrain-maps.js';
@@ -132,6 +133,7 @@ export function district(root,stage,keep,time) {
   const {map}=stage;
   if (!views[map.stage]) return;
   studioDistrict(root,stage,keep,time);
+  masterDistrict(root,stage,keep);
   scenery(root,map,keep,time);
   const deck=treads(root,map,keep);
   const zone=map.stage, port=zone==='2-1',temple=zone==='2-2',reactor=zone==='1-2';

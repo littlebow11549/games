@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { studioOn } from '../core/config.js';
+import { studioOn, masterOn } from '../core/config.js';
 
 // Local goldsmithing around the existing seals. All distances below are in
 // a 512-unit engraving plate. Leave its centre clear for the station glyph,
@@ -115,7 +115,7 @@ export function studioDistrict(root,stage,keep,time) {
   if(zone<0)return;
   const geo=keep(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2));
   const mat=keep(new THREE.ShaderMaterial({
-    uniforms:{plate:{value:keep(engraving(zone))},time},defines:{AREA:zone},
+    uniforms:{plate:{value:keep(engraving(zone))},time},defines:{AREA:zone,MASTER:masterOn()?1:0},
     transparent:true,depthWrite:false,
     vertexShader:`
       varying vec2 room,world,size;
@@ -186,6 +186,47 @@ export function studioDistrict(root,stage,keep,time) {
             light=mix(vec3(.11,.86,1.),vec3(.96,1.,.64),gate(ray,.08,.46));
             shadow+=.14*(1.-gate(ray,1.,3.6));
           #endif
+        #endif
+        #if MASTER==1
+          // Raking sunset, reflected windows and broken wet highlights.
+          // Mask at seams and leave the central gameplay focus quieter.
+          vec2 cell=floor(p*vec2(8.,24.));
+          vec3 speck=fract(cell.xyx*vec3(.1031,.11369,.13787));
+          speck+=dot(speck,speck.yzx+19.19);
+          float scratch=fract((speck.x+speck.y)*speck.z);
+          float salt=sin(1.84*p.x+1.23*p.y+sin(2.3*p.y))+sin(p.y*.84-p.x*.47);
+          float wet=smoothstep(-1.12,1.35,salt+.71*scratch);
+          float aisle=room.y+size.y*.5;
+          float bay=abs(room.x+.11*room.y+.12*scratch);
+          float foot=gate(bay-3.96,1.47,1.83)*gate(aisle,.5,4.86);
+          float shadowline=gate(mod(room.x+aisle*.56,2.54)-1.27,.05,.13);
+          float rake=gate(aisle,1.4,7.2)*shadowline;
+          shadow=min(.82,shadow+.47*foot+.19*rake+.17*(1.-wet));
+          float stripLight=gate(bay-3.82,.14,1.5)*gate(aisle,1.6,10.6);
+          float streak=pow(scratch,3.)*.52+.26;
+          float trace=stripLight*wet*streak;
+          vec2 solarRay=vec2(p.x-p.y*.57,p.x+p.y*.76);
+          float diffuse=gate(mod(solarRay.x+sin(solarRay.y*.6)*.43,12.)-6.,.9,3.5);
+          float sparkle=gate(mod(solarRay.x+.16*scratch,3.25)-1.625,.02,.08);
+          #if AREA==0
+            vec3 sky=mix(vec3(.14,.79,1.),vec3(1.,.52,.18),smoothstep(-1.,1.,room.x));
+            float bend=min(size.y*.21,3.51);
+            float lane=min(4.27,size.x*.345)-clamp((abs(room.y)-bend)/1.68,0.,1.)*(size.y>20.?1.82:.84*min(1.,side/16.));
+            float bulb=min(abs(abs(room.y)-bend*.51),abs(abs(room.y)-min(size.y*.5-1.12,bend+1.99)));
+            float pool=length(vec2(abs(room.x)-lane,bulb*.8));
+            float lampFalloff=1.-smoothstep(.06,1.34,pool);
+            sky=mix(sky,room.y<0.?vec3(.14,.84,1.):vec3(1.,.54,.13),lampFalloff);
+            glint=.41*glint+trace*.54+wet*diffuse*(.22+.14*streak)+lampFalloff*(.22+.15*streak);
+          #elif AREA==1
+            vec3 sky=mix(vec3(1.,.36,.05),vec3(.18,.68,.87),smoothstep(.1,.75,sin(size.y+p.y*.48)));
+            glint=.49*glint+trace*.6+wet*diffuse*(.16+.28*streak);
+          #else
+            vec3 sky=mix(vec3(.07,.66,.9),vec3(.53,1.,.97),diffuse);
+            glint=.54*glint+trace*.43+wet*(diffuse*(.14+.26*streak)+sparkle*.18);
+          #endif
+          light=mix(light,sky,.73);
+          glint=min(.61,glint);
+          inlay.a*=.59;
         #endif
         float etch=min(1.,inlay.a)*(.62+.19*grit);
         float shine=glint*(1.-bevel);

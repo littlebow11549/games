@@ -1,5 +1,6 @@
+import { masterDistrict, refractMemory } from './master-district.js';
 import { mirrorGlaze } from './studio-light.js';
-import { artOn } from '../core/config.js';
+import { artOn, masterOn } from '../core/config.js';
 import { silverDial } from './terrace-detail.js';
 import { grain, surface } from './terrain-art.js';
 import { installFragments } from './mirror-fragments.js';
@@ -144,18 +145,28 @@ function reflectedTower() {
   return tex;
 }
 
-// Decode the two large images before entering the maze, even on a cold cache.
+// Decode the mirror images before entering the maze, even on a cold cache.
 // Hand the decoded images to the next scene; its own disposer owns the textures.
 const prepared=new Map();
+const memoryPath=index=>'runtime/pic/bg/keyart_'+index+'-1.webp';
 const imageUrl=path=>'assets/'+path+'?v='+globalThis.EW.VERSION;
 export async function prepareMirrorArt() {
   if(typeof Image==='undefined') return;
-  await Promise.all(['runtime/pic/mirror/bell-taotie.png','runtime/pic/mirror/abyss.png'].map(async path=>{
+  const abyss='runtime/pic/mirror/abyss.png';
+  const decode=async path=>{
     const image=new Image();
     image.src=imageUrl(path);
     await image.decode();
-    prepared.set(path,image);
+    return image;
+  };
+  const fallback=decode(abyss);
+  const paths=['runtime/pic/mirror/bell-taotie.png',abyss];
+  if(masterOn()) for(let i=1;i<=5;i++)paths.push(memoryPath(i));
+  const images=await Promise.all(paths.map((path,i)=>{
+    if(path===abyss)return fallback;
+    return i<2 ? decode(path) : decode(path).catch(()=>fallback);
   }));
+  paths.forEach((path,i)=>prepared.set(path,images[i]));
 }
 
 export function installDepths(stage) {
@@ -259,17 +270,19 @@ export function installDepths(stage) {
   function reflect(r) {
     const index = r.id.startsWith('frag') ? Number(r.id.slice(4)) : 0;
     if(!memory.has(index)){
-      const map=index ? picture('runtime/pic/bg/keyart_'+index+'-1.webp') : abyss;
+      const map=index ? picture(memoryPath(index)) : abyss;
       memory.set(index,keep(new THREE.MeshBasicMaterial({
         map, color:zones[index-1] || 0x98cbff, transparent:true, opacity:index ? .28 : .15,
         blending:THREE.AdditiveBlending, depthWrite:false,
       })));
     }
+    refractMemory(memory.get(index));
     const m=mesh(group,reflection,memory.get(index),r.cx,.012,r.cz);
     m.scale.set(r.w,r.h,1); m.rotation.x=-Math.PI/2;
     if(index) m.rotation.z=Math.PI;
   }
   map.rooms.forEach(reflect);
+  masterDistrict(group,stage,keep,memory);
   const updateFragments=installFragments(stage,group,keep);
   const archGeo=keep(new THREE.TorusGeometry(1,.065,8,40,Math.PI));
   const portals=[];

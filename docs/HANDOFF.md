@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[無盡之戰｜EW-MASTER　11 關實景、燭龍比例與三連突襲](handoffs/2026-12-26-endless-war-master.md)
+
 [無盡之戰｜EW-TEX-ALL　11 關 122 房逐房對照與燭龍 3D 候選](handoffs/2026-12-26-endless-war-all.md)
 
 [勇氣超人 AR-075-M1｜全16關新版材質正式預設已上線](handoffs/2026-12-26-brave-guy-materials-water.md)

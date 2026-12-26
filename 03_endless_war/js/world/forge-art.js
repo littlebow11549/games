@@ -1,3 +1,4 @@
+import { industry, fittings } from './master-industry.js';
 // Core furnace (4-2): basalt ring around the crucible, the two core pipes, molten channels with lit
 // edges, nozzle smoke and fire, pump wheels, cooling towers, the ore track and the furnace creatures.
 import * as THREE from 'three';
@@ -64,6 +65,7 @@ export function installForgeArt(sys) {
     const deck = new THREE.Mesh(deckGeo, deckMaterial(keep, r, clock, noise, forgeDecks[r.id], { wet: '0.', warm: '#7a2c10' }));
     deck.position.set(r.cx, 0, r.cz); deck.scale.set(r.w, 1, r.h); deck.receiveShadow = true; deck.name = 'Deck_' + r.id; root.add(deck);
     const kit = kits.get(r.id);
+    industry(kit, r, deck, 'forge');
     kit.box('rock', ROCK, r.cx, -.75, r.cz, r.w + .5, 1.4, r.h + .5);
     kit.box('rock', ROCKDARK, r.cx, -2.6, r.cz, r.w + 1.6, 2.3, r.h + 1.6);
     kit.box('rock', DEEP, r.cx, -5, r.cz, r.w + 3, 2.6, r.h + 3);
@@ -372,6 +374,7 @@ export function installForgeArt(sys) {
 }
 
 function prop(kit, x, z, r, kind) {
+  fittings(kit, x, z, r, kind);
   if (kind === 'support') {
     kit.drum('rock', ROCK, x, .2, z, r, r * 1.2, .4, 8);
     kit.drum('steel', INK.gun, x, 1.2, z, r * .45, r * .55, 2.0, 8);

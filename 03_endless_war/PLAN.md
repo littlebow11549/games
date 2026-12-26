@@ -1,5 +1,8 @@
 # 《無盡之戰》階段性規劃（PLAN.md）
 
+### 2026-12-26　EW-MASTER　全場景原稿與燭龍動作複核
+- 中央 Codex，總監 terrain_director，release/ew-terrain。game-scene 分支 ew-district 辦 1–2 區與鏡淵、storm 辦 3–4 區、中央辦崑崙。game-character 分支 ew-dragon 由 dragon_check 重做燭龍比例與動作，game-qa 由 terrain_qa 獨立複核。S05、E45、E46、scene-review、threejs-materials-lighting。沿用正式場景、鏡頭、玩法和操作，新增 terrain=master 供對照。分別看分區概念、三張 AR-103 與 3D 模型原圖，以 122 房同鏡取景及姿態取樣驗收。
+
 - 補件。總監核定 game-scene 部門 ew-district 補前兩區、中央補後七關，game-character 部門 ew-dragon 補燭龍免點數程式造型。只在 terrain=studio 開啟，保留正式、new、art，逐房實拍四處樓層、晝夜與實戰再複核。
 ### 2026-12-26　EW-TEX-ALL　全關卡實景比對
 - 中央 Codex、總監 terrain_director，release/ew-terrain。game-scene 由中央進行全 11 關同鏡實拍，game-character 由 dragon_check 核對燭龍，terrain_qa 獨立複查。沿用 S05、E45、E46、scene-review 與 threejs-materials-lighting。只驗收場景與模型現況，保持正式設定、操作與鏡頭。比較預設與 terrain=art，分開標示未改房間、原畫及實戰。

@@ -4,7 +4,7 @@ import * as T from 'three';
 const V = (x=0,y=0,z=0) => new T.Vector3(x,y,z), TAU = 2*Math.PI;
 const curve = list => new T.CatmullRomCurve3(list.map(p=>V(...p)));
 const {sin,cos,pow} = Math;
-class Shell {
+export class Shell {
   p=[]; c=[]; index=[];
   point(p, c) {
     this.p.push(...p.toArray()); this.c.push(...c.toArray());
@@ -73,7 +73,7 @@ function armour(shell,path,rows,neck) {
 }
 
 const ink=0x311520, gold=0xbc6d35, lit=0xffebae;
-function sculpt(face,metal) {
+export function sculpt(face,metal,portrait=null) {
   // Chin, cheekbones, brow, forehead and crown.
   const rings=[[-.88,.04,.11,.49],[-.80,.23,.34,.34],[-.61,.46,.53,.22],
     [-.38,.59,.64,.13],[-.12,.67,.71,.08],[.16,.69,.74,.03],
@@ -94,13 +94,13 @@ function sculpt(face,metal) {
   face.strand([[.18,.92,.55],[.34,.62,.61],[.41,.39,.64],[.38,.30,.68]],.065,0x441c24);
   for(const s of [-1,1]){
     face.oval(0xf2b492,s*.68,-.06,.05,.12,.23,.1,-s*.3);
-    face.strand([[s*.06,.17,.81],[s*.35,.28,.712],[s*.61,.32,.503]],
+    if (!portrait) face.strand([[s*.06,.17,.81],[s*.35,.28,.712],[s*.61,.32,.503]],
       t=>.054*sin(.26+2.94*t),ink,ink);
     face.strand([[s*.10,.03,.803],[s*.33,.081,.733],[s*.56,.17,.583]],
       t=>.048*sin(.14+2.98*t),0x301119);
     for(let i=0;i<3;i++)face.strand([[s*.61,.02-i*.09,.46],[s*.5,-.12-i*.08,.59],[s*(.34+i*.055),-.20-i*.10,.72-i*.034]],
       t=>.042*(1-t)+.002,0x902632,0xdf4238,6,5);
-    for(let k=0;k<12;k++){
+    if (!portrait) for(let k=0;k<12;k++){
       const a=k*.51, outer=k>8, dy=.25*cos(a), z=-.68+sin(a)*.55;
       const width=1.18+.81*(.5+.5*sin(k*4.28+s*.4));
       const streak=k===3||k===10;

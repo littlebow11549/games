@@ -1,3 +1,4 @@
+import { industry, tackDrum } from './master-industry.js';
 // Thunder tower (3-2). Each floor is a terrace of war drums on concentric galleries round one drum
 // column; only the floor the party stands on is drawn, and the lifts carry the view between them.
 import * as THREE from 'three';
@@ -40,6 +41,7 @@ export function installTowerArt(sys) {
     deck.position.set(r.cx, 0, r.cz); deck.scale.set(r.w, 1, r.h); deck.receiveShadow = true; deck.name = 'Deck_' + r.id;
     f.group.add(deck); rooms[r.id] = deck;
     drumBody(f.kit, r, sys.floorOf[r.id] === 4 ? PLUM : LACQUER);
+    industry(f.kit, r, deck, 'tower');
   }
 
   // ---------- galleries round the axis, far below the decks ----------
@@ -272,6 +274,7 @@ function column(kit, x, z, r, top, color) {
   kit.lathe('brass', INK.brass, x, top + .1, z, [[r * .9, 0], [r * .7, .4], [.15, .9]], 14); kit.ball('glow', 0xcfe8ff, x, top + 1.3, z, r * .22);
 }
 function thunderDrum(kit, r) {
+  tackDrum(kit, r);
   kit.lathe('wood', 0x9a7f8e, 0, .3, 0, [[r * .82, 0], [r * 1.05, .28], [r * 1.05, .6], [r * .9, .88]], 14);
   for (const y of [.3, 1.18]) kit.hoop('brass', INK.brass, 0, y, 0, r * (y > 1 ? .92 : .86), .08, 0, Math.PI / 2, 22);
   for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; kit.beam('brass', INK.cream, [Math.sin(a) * r * .95, .32, Math.cos(a) * r * .95], [Math.sin(a + .5) * r, 1.14, Math.cos(a + .5) * r], .06); }

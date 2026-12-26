@@ -1,6 +1,7 @@
+import { terraceLight, patina, prism } from './kunlun-master.js';
 // AR-103 finishes. All ornament is in object or floor space. The same rooms,
 // colliders, light-floor shapes and clock drive both variants.
-import { studioOn } from '../core/config.js';
+import { masterOn, studioOn } from '../core/config.js';
 import * as THREE from 'three';
 import { surface } from './terrain-art.js';
 const tau = 2*Math.PI;
@@ -43,7 +44,7 @@ export function paving(c,w,h,finish,size) {
     c.fillStyle=dark?'#34384a':finish==='worn-floor'?'#c4b7a7':'#e4e2df';
     c.fillRect(x+.021,z+.021,size-.042,stride-.042);
     if(slab){
-      c.globalAlpha=studioOn() ? (dark ? .65 : .74) : (dark?.58:.46);
+      c.globalAlpha=masterOn() ? (dark ? .48 : .54) : studioOn() ? (dark ? .65 : .74) : (dark?.58:.46);
       c.drawImage(slab,(k%4+.07)*n,((k>>2)+.07)*n,n*.86,n*.86,x+.021,z+.021,size-.042,stride-.042);
       c.globalAlpha=1;
     }
@@ -64,7 +65,7 @@ export function paving(c,w,h,finish,size) {
       c.lineWidth=.019;
       c.strokeStyle=dark?'#c7b1809e':'#f8d591db';
       c.strokeRect(.1,.1,.11,.11);
-      for(let m=0;m<3;m++){
+      for(let m=0;m<(masterOn()?1:3);m++){
         c.beginPath();
         const x0=size*((m*9+k*3)%17)/17;
         c.moveTo(x0,-.04);
@@ -103,7 +104,7 @@ export function sanctuary(c,x,z,r) {
     c.restore();
   }
   for(let j=0;j<8;j++) {
-    const a=(j+.5)*Math.PI/4, d=boss?4.36:4.95;
+    const a=(j+.5)*Math.PI/4, d=boss ? (masterOn()?4.89:4.36) : 4.95;
     crest(c,x+d*Math.cos(a),z+d*Math.sin(a),boss?.87:.95,a+Math.PI/2);
   }
   pool(c,x,z,4.3,'#1a2446ad');
@@ -116,7 +117,11 @@ export function grounding(c,room,solids) {
     const l=kind==='heart'?1.6:2.25;
     c.save();c.translate(x,z);c.rotate(.73);
     const g=c.createLinearGradient(0,0,r+l,0);
+    if(masterOn()){
+      g.addColorStop(0,'#0c1233b8');g.addColorStop(.95,'#18244482');g.addColorStop(1,'#2f344763');
+    }else{
     g.addColorStop(0,'#141633bb');g.addColorStop(.75,'#17254669');g.addColorStop(1,'#202a4514');
+    }
     c.fillStyle=g;c.beginPath();c.roundRect(0,-r,r+l,2*r,r*.68);c.fill();c.restore();
     pool(c,x,z,r*1.48,'#11182ddc');
     if(kind==='conduit'||kind==='crystal')pool(c,x-.25,z-.38,r*1.5,'#8afcfd7e');
@@ -141,6 +146,7 @@ export function skyMaterial(keep,atlas,mat,boss,night) {
     float v=.016+.96*(1.-abs(mod(f,2.)-1.));
     vec3 mainSky=texture2D(heavens,vec2(u,(v+${boss?'2.':'0.'})/3.)).rgb;
     vec3 darkSky=texture2D(heavens,vec2(u,(v+1.)/3.)).rgb;
+    ${masterOn() && boss ? 'mainSky=mix(mainSky,vec3(dot(mainSky,vec3(.35,.55,.1))),.26)*vec3(.99,1.,.94);' : ''}
     col=mix(mainSky,darkSky,twilight*${boss?'.58':'1.'});
     // The eye:`);
   return tex;
@@ -153,6 +159,7 @@ export function polishDeck(mat,night,shadow,boss) {
   mat.onBeforeCompile=s=>{
     compile(s);
     s.uniforms.dusk=night;
+    if(masterOn())s.fragmentShader=s.fragmentShader.replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n#include <shadowmask_pars_fragment>');
     s.fragmentShader='uniform float dusk;\n'+s.fragmentShader
       .replace('diffuseColor.rgb*=.72+fine.g*.62;', 'diffuseColor.rgb*=.90+fine.g*.20;')
       .replace('#include <opaque_fragment>',`
@@ -183,6 +190,7 @@ export function polishDeck(mat,night,shadow,boss) {
         outgoingLight+=vec3(.53,.72,1.)*moon*(.32+.63*stria)*dusk;
         outgoingLight+=vec3(1.,.76,.43)*sparkle*stria*.25*(1.-dusk);
         outgoingLight*=1.-.26*gilded;
+        ${masterOn()?terraceLight:''}
         ` : ''}
         #include <opaque_fragment>`);
   };
@@ -202,6 +210,7 @@ export function burnish(mat) {
       float grain=clamp(dot(diffuseColor.rgb,vec3(.65,.28,.07)),0.,1.);
       vec3 gold=mix(vec3(.047,.012,.003),vec3(.92,.42,.061),smoothstep(-.34,.78,refl.y));
       outgoingLight=gold*(.32+.72*grain)+vec3(1.,.78,.31)*(shine*2.7+band*.92+rim*.35)+.065*outgoingLight;
+        ${masterOn()?patina:''}
       #include <opaque_fragment>`);
   };
 }
@@ -252,6 +261,7 @@ export function refractCrystal(mat,env,noise,boss,night) {
       outgoingLight+=vec3(.035,.27,.19)*smoothstep(-.1,.19,shard);
       ` : ''}
       outgoingLight+=vec3(.57,.86,.87)*(1.-smoothstep(-.94,-.14,jewel.y));
+        ${masterOn()?prism:''}
       #include <opaque_fragment>`);
   };
 }
@@ -259,7 +269,7 @@ export function refractCrystal(mat,env,noise,boss,night) {
 export function crown(kit,x,z,r) {
   for (let i=0;i<3;i++){
     const radius=r*(1-i*.24), h=.5+i*.45;
-    kit.drum('alabaster',i===1?0xabc2ce:0xfffcf5,x,h-.239,z,radius,radius+.05,.475,56);
+    kit.drum(masterOn() && i===2?'jasper':'alabaster',i===1?0xabc2ce:0xfffcf5,x,h-.239,z,radius,radius+.05,.475,56);
     kit.hoop('gold',0xffdd9a,x,h,z,radius,.083,0,Math.PI/2,64);
     kit.hoop('gold',0xffdd9a,x,h-.343,z,radius+.04,.036,0,Math.PI/2,64);
     kit.hoop('gilt',0xffdd9a,x,h+.002,z,radius-.21,.028,0,Math.PI/2,64);
@@ -279,7 +289,7 @@ export function enamel(mat,rock=false) {
     s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',rock?`
       vec3 n=normalize(normal);
       float edge=pow(1.-abs(dot(n,normalize(vViewPosition))),3.);
-      outgoingLight=mix(outgoingLight,vec3(.026,.032,.066),.45)+edge*vec3(.048,.063,.094);
+      outgoingLight=mix(outgoingLight,vec3(.026,.032,.066),${masterOn()?'.83':'.45'})+edge*vec3(.048,.063,.094);
       #include <opaque_fragment>`:`
       vec3 v=normalize(vViewPosition);
       vec3 r=reflect(-v,normal);
@@ -312,6 +322,7 @@ export function lightSilk(mat,center) {
     float lattice=abs(fract((q.x+q.y)*.71)-.5);
     float fret=abs(fract((radius+.14*sin(u))*.82)-.5);
     light*=vec3(.91,.82,.7)*(.79+.32*n);
+    ${masterOn() ? 'float boundary=min(abs(radius-5.2),abs(radius-7.8)); light=mix(light,vec3(.96,.84,.63),.69)+vec3(.34,.28,.17)*exp(-boundary*5.)+.087*vec3(plank*seam);' : ''}
     light+=vec3(.36,.30,.20)*(exp(-fret*43.)+.42*exp(-lattice*38.)+.8*lace);
     ` : ''}
     float blink=`);

@@ -1,3 +1,4 @@
+import { industry } from './master-industry.js';
 // Wasteland mine (4-1): open-cut terraces at dusk, hunter camp, the excavator searchlight, lava light
 // below the pit, the lift lighthouse, cracked walls that leak light, the miners and the sandstorm.
 import * as THREE from 'three';
@@ -41,6 +42,7 @@ export function installMineArt(sys) {
     const deck = new THREE.Mesh(deckGeo, deckMaterial(keep, r, clock, noise, mineDecks[r.id], { wet: '0.', warm: '#6a3410' }));
     deck.position.set(r.cx, 0, r.cz); deck.scale.set(r.w, 1, r.h); deck.receiveShadow = true; deck.name = 'Deck_' + r.id; root.add(deck);
     const kit = kits.get(r.id);
+    industry(kit, r, deck, 'mine');
     // Stepped bedrock under each room reads as the next bench down.
     kit.box('rock', ROCK, r.cx, -.75, r.cz, r.w + .5, 1.4, r.h + .5);
     kit.box('rock', ROCKDARK, r.cx, -2.6, r.cz, r.w + 2, 2.3, r.h + 2);

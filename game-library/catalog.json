@@ -1172,6 +1172,20 @@
       "sha256": "6009b508a01ffa9964552b032df0ee06fa47233db356fcd8547f990030a4b5f7"
     },
     {
+      "path": "game-library/records/scene-motion-master/record.json",
+      "git": "061227de4d52af8ee8adce9498e8ef550e5744c2",
+      "asset": "game-library/records/scene-motion-master/asset.mp4",
+      "id": "scene-motion-master",
+      "date": "2026-12-26",
+      "title": "E46 燭龍頭身、蓄力、三連擊與倒地對照",
+      "source": "無盡之戰 5-2 自製 3D 燭龍，EW-MASTER 遊戲內部驗收",
+      "use": "兩版模型採同組模擬戰鬥狀態，左為上次評測，右為本次評測。另以實際戰鬥狀態機檢查各次命中幀。",
+      "tags": "無盡之戰 場景 首領 角色 蒙皮 時序 實作 動作",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "fad2e82e0e6ee6314815ee8a539cce1aa97283857ed70ad373a4f486d6b920ed"
+    },
+    {
       "path": "game-library/records/shared-load-frames/record.json",
       "git": "5ee4479fe9709e38d8565838a76c5b2a3451118a",
       "id": "shared-load-frames",

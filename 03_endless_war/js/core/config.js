@@ -29,6 +29,7 @@ export const TELE = { tint: COLORS.warn, fillOpacity: 0.5, artOpacity: 0.92 };
 export const shipoOn = () => typeof location !== 'undefined' && new URLSearchParams(location.search).get('shipo') === 'new';
 // Keep the approved stage surfaces available while the new set is in review.
 const terrainMode = () => typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('terrain');
-export const terrainOn = () => ['new','art','studio'].includes(terrainMode());
-export const studioOn = () => terrainMode() === 'studio';
+export const terrainOn = () => ['new','art','studio','master'].includes(terrainMode());
+export const masterOn = () => terrainMode() === 'master';
+export const studioOn = () => terrainMode() === 'studio' || masterOn();
 export const artOn = () => terrainMode() === 'art' || studioOn();

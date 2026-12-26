@@ -44,6 +44,7 @@
 - [骨架角色互動、平滑移動與聲畫同步](../game-library/records/responsive-pet-gestures/record.json) · 筆記
 - [E46 補例　場景與燭龍戰鬥視角](../game-library/records/scene-match-dragon/record.json) · 原件 · [下載](../game-library/records/scene-match-dragon/asset.png)
 - [E46 原畫、實機與戰鬥對照及三時相雲海](../game-library/records/scene-match/record.json) · 原件 · [下載](../game-library/records/scene-match/asset.png)
+- [E46 燭龍頭身、蓄力、三連擊與倒地對照](../game-library/records/scene-motion-master/record.json) · 原件 · [下載](../game-library/records/scene-motion-master/asset.mp4)
 - [沿用場景材質的載入動畫與目的地指示](../game-library/records/shared-load-frames/record.json) · 筆記
 - [有號遮罩分離邊光與場景景深](../game-library/records/signed-focus-mask/record.json) · 筆記
 - [骨架表面漸細毛束](../game-library/records/skinned-taper-locks/record.json) · 筆記
