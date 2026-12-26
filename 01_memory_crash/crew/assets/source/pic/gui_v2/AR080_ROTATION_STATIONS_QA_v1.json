@@ -1,0 +1,254 @@
+﻿[
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     69,
+                     20,
+                     442,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_rotation_station_37_armillary_sphere_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     52,
+                     20,
+                     459,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_rotation_station_38_gear_reactor_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     62,
+                     20,
+                     449,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_rotation_station_39_spinning_top_launchpad_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     77,
+                     20,
+                     435,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_rotation_station_40_star_windmill_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     34,
+                     20,
+                     478,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_rotation_station_41_orbital_rail_switch_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     28,
+                     20,
+                     483,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_rotation_station_42_spacecraft_carousel_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     70,
+                     20,
+                     441,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_rotation_station_43_pendulum_tower_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     59,
+                     20,
+                     452,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_rotation_station_44_turbine_engine_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     37,
+                     20,
+                     474,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_rotation_station_45_gyro_racetrack_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     54,
+                     20,
+                     457,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_rotation_station_46_star_chart_clock_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     46,
+                     20,
+                     466,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_rotation_station_47_energy_flywheel_v1.png"
+    },
+    {
+        "size":  [
+                     512,
+                     512
+                 ],
+        "max_edge":  460,
+        "pixel_format":  "Format32bppArgb",
+        "bbox":  [
+                     48,
+                     20,
+                     463,
+                     480
+                 ],
+        "corners":  [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+        "file":  "pug-crew_rotation_station_48_rotation_citadel_v1.png"
+    }
+]

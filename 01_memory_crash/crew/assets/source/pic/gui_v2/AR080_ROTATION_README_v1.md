@@ -1,0 +1,12 @@
+# AR-080 第四章｜旋轉星 v1
+
+目前只交第 37–48 關，不動第五章。
+
+- 無字背景：pug-crew_rotation_planet_background_v1.png，780×1688 RGB，原生 853×1844，0.46px 等比中心裁切後縮小；暗區 bottom55% 平均亮度 21.88 /255，95 百分位 27.67/255。
+- 12 座地標：components/stations/pug-crew_rotation_station_37_armillary_sphere_v1.png 到 48_rotation_citadel_v1.png；512×512 RGBA，最長邊460，bbox 底部 y480，四角 alpha=0，獨立造型、只有模式符號，無字/數字。37/40/43/46 記憶紫；38/41/44/47 點擊青藍；39/42/45/48 滑動桃紅。
+- 地標縮圖 32/44px 自檢：pug-crew_rotation_stations_review_v1.png。地圖路線、關卡編號及星數僅預覽示意：pug-crew_rotation_map_review_v1.png；不是實機，不能直接做扁平 runtime 圖。
+- 原生母圖 ar080-native-rotation-v1/ 共 4 張；BG QA、STATIONS PROMPTS/QA 分檔。內建 ImageGen、System.Drawing 與原有地標透明切片/對齊流程，不使用外部付費服務；無程式修改。
+- 需 Claude 維持正式前三章、玩法、路線、數字系統、星等與狀態不變，只在使用者認可後接入第4章。第五章及獨立 GUI 元件留待另令。實機截圖待 Claude。
+
+## 背景 Prompt
+Create a premium portrait videogame CHAPTER MAP BACKGROUND illustration for Captain Pug, chapter 4 Rotation Star. The reference is approved chapter 3 Vault Star: use only its exact background composition hierarchy, visual fidelity, and quiet dark map space, NOT its gold palette or vault theme. New distinct world: a celestial mechanical planet whose huge concentric orbital ring system and offset gyroscope orbital tracks visibly imply rotation, luminous teal cyan, violet-blue and brushed cool titanium, complex refined star-shaped orbital hubs, fine subtle radially arranged tracks; a wide sky with a richly rendered rotating planet near the upper central-right third, readable from small phone scale. A distant silhouette of monumental gyroscope and low windmill-like orbital structures along the horizon at y~34-39%, cool electric teal dawn with subtle magenta violet atmosphere, high-quality polished cinematic 3D painterly game environment, not cheap cartoon. Surface is geological basalt mixed with worn rotating mechanical arcs, but only faint, dark low-contrast shapes from 43% to bottom. Bottom 55% must be intentionally quiet and dark navy/charcoal, like the reference, absolutely no foreground object, no bright path/rings, subtle texture only, so 12 program-generated landmarks and their route can overlay clearly. Keep all meaningful objects in top 40%, planet in central area so portrait crop preserves it. Full bleed 780x1688 tall portrait 0.462:1 composition, generate high-resolution narrow portrait. No character, no text, no numbers, no letters, no logos, no map route, no level icons, no UI, no glare clutter. Use clear restrained high-end visual hierarchy, distinctive from ice, crystal and gold vault chapters.
