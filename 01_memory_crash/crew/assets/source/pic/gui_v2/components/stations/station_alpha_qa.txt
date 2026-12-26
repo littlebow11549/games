@@ -1,0 +1,12 @@
+pug-crew_station_01_time_gate.png 512x512 alphaCorner=0 sourceBox=530 x 506 outputBox=460 x 439
+pug-crew_station_02_touch_crystal.png 512x512 alphaCorner=0 sourceBox=500 x 515 outputBox=447 x 460
+pug-crew_station_03_swap_bridge.png 512x512 alphaCorner=0 sourceBox=557 x 476 outputBox=460 x 393
+pug-crew_station_04_observatory.png 512x512 alphaCorner=0 sourceBox=569 x 521 outputBox=460 x 421
+pug-crew_station_05_reactor.png 512x512 alphaCorner=0 sourceBox=572 x 485 outputBox=460 x 390
+pug-crew_station_06_twin_obelisk.png 512x512 alphaCorner=0 sourceBox=566 x 482 outputBox=460 x 392
+pug-crew_station_07_memory_shrine.png 512x512 alphaCorner=0 sourceBox=542 x 512 outputBox=460 x 435
+pug-crew_station_08_shuttle_pad.png 512x512 alphaCorner=0 sourceBox=575 x 452 outputBox=460 x 362
+pug-crew_station_09_rose_portal.png 512x512 alphaCorner=0 sourceBox=527 x 479 outputBox=460 x 418
+pug-crew_station_10_memory_tower.png 512x512 alphaCorner=0 sourceBox=506 x 515 outputBox=452 x 460
+pug-crew_station_11_crystal_beacon.png 512x512 alphaCorner=0 sourceBox=500 x 512 outputBox=449 x 460
+pug-crew_station_12_final_crystal_gate.png 512x512 alphaCorner=0 sourceBox=581 x 506 outputBox=460 x 401
