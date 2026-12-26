@@ -133,7 +133,7 @@
 | AR-077 | 星之旅途 | GUI 全局升級，12 頁 | **V7 已認可並接入正式遊戲（R6.6.2-gui7p1）；五導覽＋17控制素材正式使用，Chrome 已驗收主要流程；其餘獨立元件／模型延後** | [需求單](gui-2026/AR-077_star-journey.md) | `games：04_idle_party/assets/source/pic/gui_v2/` |
 | AR-078 | 勇氣超人 | GUI 全局升級，8 頁 | **第1步八頁總覽已交付待認可，元件未做** | [需求單](gui-2026/AR-078_brave-guy.md) | `games：02_brave_guy/assets/source/pic/gui_v2/` |
 | AR-079 | 無盡之戰 | GUI 全局升級，13 頁 | **第1步十三頁總覽已交付待認可，元件未做** | [需求單](gui-2026/AR-079_endless-war.md) | `games：03_endless_war/assets/source/pic/gui_v2/` |
-| AR-080 | 衝啊小巴隊長 | GUI 全局升級，6 頁 | **V3 第一章十二地標、寶箱、危險水晶與水晶星背景已換正式版；V4「單獨挑戰」三顆按鈕也已放進遊戲（2026-12-26）；待交其餘四章背景與地標、獨立 GUI 元件；七款道具 V1、60 關盤點已交待審** | [需求單](gui-2026/AR-080_pug-crew.md) | `games：01_memory_crash/crew/assets/source/pic/gui_v2/` |
+| AR-080 | 衝啊小巴隊長 | GUI 全局升級，6 頁 | **V3 第一章十二地標、寶箱、危險水晶與水晶星背景已換正式版；V4「單獨挑戰」三顆按鈕也已放進遊戲（2026-12-26）；待交其餘四章背景與地標、獨立 GUI 元件；七款道具（同色清除 V2）、數字系統 V1、60 關盤點已交待審；連鎖獨立預覽** | [需求單](gui-2026/AR-080_pug-crew.md) | `games：01_memory_crash/crew/assets/source/pic/gui_v2/` |
 | AR-081 | 記憶水晶 | GUI 全局升級，6 頁 | **第1步六頁總覽已交待認可** | [需求單](gui-2026/AR-081_memory-crash.md) | `games：01_memory_crash/assets/source/pic/gui_v2/` |
 | AR-082 | 遊戲中心 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可** | [需求單](gui-2026/AR-082_game-center.md) | `games：assets/source/pic/gui_v2/` |
 | AR-083 | 聖誕星願 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-083_christmas-star.md) | `cms_system：event/20261204_christmas_star/assets/source/gui_v2/` |
@@ -151,7 +151,7 @@
 | AR-093 | 勇氣超人 | 音樂 37 首重做，熱血搖滾加 trance；合成音效重做，使用者提供的保留 | **37配樂/41音效已選；首批11首FLAC歸檔，全部接成預覽待試聽；第二批待下月額度** | [需求單](audio-2026/AR-093_brave-guy.md) | 見需求單 |
 | AR-094 | 無盡之戰 | 舊音重混的音效重做，配樂與使用者提供的保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-094_endless-war.md) | 見需求單 |
 | AR-095 | 星之旅途 | 配樂 5 首與揭曉音重做 | **排後，等使用者說開始** | [需求單](audio-2026/AR-095_star-journey.md) | 見需求單 |
-| AR-096 | 記憶水晶、小巴隊長 | 音樂與音效重做，先確認配樂來源 | **排後，等使用者說開始** | [需求單](audio-2026/AR-096_memory-crash.md) | 見需求單 |
+| AR-096 | 記憶水晶、小巴隊長 | 音樂與音效重做，先確認配樂來源 | **小巴五首專屬配樂及統一封面定案、已收錄合輯，下載待額度；記憶水晶與音效原順序排後** | [需求單](audio-2026/AR-096_memory-crash.md) | 見需求單 |
 | AR-097 | 轉盤、聖誕等六款活動 | 兩款轉盤與聖誕星願的音效重做，其餘三款整套保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-097_events.md) | 見需求單 |
 | AR-098 | 狗狗波特 | 開獎音效 11 個重做，其餘保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-098_porter.md) | 見需求單 |
 | AR-099 | 喵來神掌 | 音效 19 個重做，配樂與使用者提供的保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-099_meow-palm.md) | 見需求單 |

@@ -1,0 +1,148 @@
+{
+  "game": "衝啊小巴隊長｜宇宙魔幻水晶篇",
+  "request": "AR-096",
+  "date": "2026-12-26",
+  "status": "selected_by_user_2026-12-26_waiting_download_credits",
+  "model": "Suno v6.1",
+  "creation_credits_used": 50,
+  "visual_credits_used": 0,
+  "downloaded": false,
+  "cover": "pug_captain_ost_cover_v1.png",
+  "slots": [
+    {
+      "slot": "crew_map",
+      "title": "星際出發",
+      "prompt": "112 BPM, uplifting playful cinematic chiptune-inflected space adventure instrumental; bright mallet bell and short whistling analog synth lead, buoyant round bass, light acoustic drums/celesta, playful heroic orchestral accents, crisp syncopation, clear memorable original four-note motif, joyful space exploration, sophisticated not nursery music, clean mix, seamless-feeling game loop, no intro silence, no vocals or voice samples.",
+      "negative_style": "vocals, choir, speaking, vocal chops, samples of existing songs, field recording, long silent intro, abrasive distortion",
+      "target_bpm": 112,
+      "takes": [
+        {
+          "take": "A",
+          "selected": true,
+          "suno_id": "6f86cc20-8e2a-4e74-a41f-d87900fbb208",
+          "suno_url": "https://suno.com/song/6f86cc20-8e2a-4e74-a41f-d87900fbb208",
+          "duration_seconds": 53.68,
+          "measured_bpm": 114,
+          "suno_listen_check": "No human voice, speech, singing, or vocal chops are audible. It’s a bright, playful 8-bit/chiptune cue with a bouncing synth lead and simple driving percussion, well suited to a lighthearted crew map. The beat is a steady 114 BPM in 4/4. It starts straight into its main melody and ends with a clean, definite finish; its repetitive groove should loop well, though a seamless loop point may need a short transition. The relatively sparse arrangement leaves room for gameplay and UI sounds. Suitability: 8/10."
+        },
+        {
+          "take": "B",
+          "selected": false,
+          "suno_id": "a2c15756-0fd2-44e3-b9ff-7aa2333a1ead",
+          "suno_url": "https://suno.com/song/a2c15756-0fd2-44e3-b9ff-7aa2333a1ead",
+          "duration_seconds": 32.88,
+          "measured_bpm": 112.6,
+          "suno_listen_check": "No human voice, speech, singing, or vocal chops are audible; the brief voice-like rhythmic sounds are synthesized. It’s bright, upbeat electronic BGM with a melodic synth lead, pulsing bass, and punchy drums. The beat is a steady 112.6 BPM in 4/4. It opens straight into the synth melody and ends with a sudden stop, so it feels more like a short cue than a seamless loop; add a matched tail or edit the endpoints for repeating use. The busy lead and drums may compete somewhat with gameplay/UI sounds, though there is some room for short effects. Suitability for a crew-map scene: 7/10—energetic and polished, but rather full for a navigation screen and not loop-ready as-is."
+        }
+      ]
+    },
+    {
+      "slot": "crew_recall",
+      "title": "星光的記憶",
+      "prompt": "100 BPM, calm luminous space puzzle instrumental, sparse crystalline celesta, softly pulsing analog pads, occasional gentle plucked synth and delicate mallets, minimal light percussion, warm round bass, ample rhythmic space for individual memory cue tones, soft dynamic arc, engrossing focus, understated original motif, game loop, no vocals or vocal textures.",
+      "negative_style": "vocals, choir, speaking, vocal chops, samples of existing songs, field recording, long silent intro, abrasive distortion",
+      "target_bpm": 100,
+      "takes": [
+        {
+          "take": "A",
+          "selected": true,
+          "suno_id": "1c4b695e-2d11-4957-86e6-aa4e8f735c3d",
+          "suno_url": "https://suno.com/song/1c4b695e-2d11-4957-86e6-aa4e8f735c3d",
+          "duration_seconds": 184.36,
+          "measured_bpm": 100,
+          "suno_listen_check": "The track is a sparse, ambient electronic cue: warm synth pads with delicate bell-like chimes, calm and reflective with a gently nostalgic, homecoming feel. No human voice, speech, singing, or vocal chops are audible. It measures about 100 BPM, though the light, unforced pulse feels secondary to the atmosphere. It fades in softly and trails off gradually; the repeating textures sound loop-friendly, but the fade-out means the ending may need a matching loop point for a seamless repeat. Its restrained layers leave plenty of room for gameplay audio and dialogue. Suitability for a crew-recall scene: 9/10.\n\n```json\n{\"bpm\":100,\"human_voice_or_vocals\":false,\"opening\":\"soft fade-in\",\"ending\":\"gradual fade-out\",\"repeat_suitability\":\"loop-friendly textures; fade-out may need a matched loop point\",\"gameplay_audio_space\":\"ample\",\"scene_suitability_score\":9}\n```"
+        },
+        {
+          "take": "B",
+          "selected": false,
+          "suno_id": "ab245880-363b-4f5c-bd37-bba27e7cd07f",
+          "suno_url": "https://suno.com/song/ab245880-363b-4f5c-bd37-bba27e7cd07f",
+          "duration_seconds": 87.2,
+          "measured_bpm": 101.1,
+          "suno_listen_check": "The track has a bright, bouncy chiptune-style synth melody over a steady beat and percussive bass, with a playful, energetic feel. I hear no human voice, speech, singing, or vocal chops. It is about 101 BPM in 4/4; the repetitive arrangement and consistent edges sound loop-friendly, and the mix appears to leave room for gameplay effects. Suitability for **crew_recall: 7/10**—the upbeat, clean game-BGM character fits, though it may feel lighter and more playful than a tense or dramatic recall scene.\n\n```json\n{\"bpm\":101.1,\"meter\":\"4/4\",\"human_voice_or_vocal_chops\":false,\"opening_ending\":\"consistent and loop-friendly\",\"gameplay_sound_space\":\"yes\",\"suitability_score\":7}\n```"
+        }
+      ]
+    },
+    {
+      "slot": "crew_tap",
+      "title": "水晶爆破",
+      "prompt": "120 BPM, energetic bouncy electro-funk space puzzle instrumental, nimble syncopated slap synth bass, plucky crystal arpeggios, compact punchy drums and clean claps, playful call-response synth melody, small upbeat builds for chain reaction, strong rhythmic pocket, distinct from memory and swap, bright modern console puzzle soundtrack, smooth loop-friendly form, no vocals or samples.",
+      "negative_style": "vocals, choir, speaking, vocal chops, samples of existing songs, field recording, long silent intro, abrasive distortion",
+      "target_bpm": 120,
+      "takes": [
+        {
+          "take": "A",
+          "selected": false,
+          "suno_id": "d95cd44d-513a-4a33-be1a-e9946805c7e7",
+          "suno_url": "https://suno.com/song/d95cd44d-513a-4a33-be1a-e9946805c7e7",
+          "duration_seconds": 72,
+          "measured_bpm": 120,
+          "suno_listen_check": "No human voice, speech, singing, or vocal chops are audible. It’s bright, punchy electronic/chiptune-leaning arcade music with steady drums, pulsing bass, and playful synth hooks. It starts straight into the groove and ends abruptly; the steady 4/4 pattern suggests repeat use, though a perfectly seamless loop point isn’t confirmed. The dense rhythm and lead may compete somewhat with gameplay effects, but there is still room for taps and clicks. Measured tempo: 120 BPM. Suitability for crew_tap: 8/10.\n\n```json\n{\"human_voice_or_vocal_chops\":false,\"approx_bpm\":120,\"meter\":\"4/4\",\"opening\":\"Immediate full groove\",\"ending\":\"Abrupt stop\",\"repeat_suitability\":\"Consistent groove; loop-friendly, exact seamlessness unconfirmed\",\"gameplay_sound_space\":\"Some room, though the prominent drums and synth lead may compete\",\"suitability_score\":8}\n```"
+        },
+        {
+          "take": "B",
+          "selected": true,
+          "suno_id": "8e8a0755-90e2-4e12-9ece-c4b808489130",
+          "suno_url": "https://suno.com/song/8e8a0755-90e2-4e12-9ece-c4b808489130",
+          "duration_seconds": 89.92,
+          "measured_bpm": 119.6,
+          "suno_listen_check": "The track is a bright, playful retro-electronic cue with crisp programmed drums, punchy synth bass, and arpeggiated synth leads. No human voice, speech, singing, or vocal chops are audible. Its steady 119.6 BPM, consistent upbeat energy, and clean mix leave room for gameplay effects; the rhythm starts immediately and the track ends abruptly, so it should work well as a loop, though the abrupt cutoff may need a loop-point check. Suitability for crew_tap: 8/10.\n\n```json\n{\"bpm\":119.6,\"voice_present\":false,\"opening\":\"Immediate rhythmic start\",\"ending\":\"Abrupt stop\",\"repeat_suitability\":\"Good loop candidate; verify loop point\",\"gameplay_sound_space\":\"Ample\",\"suitability_score\":8}\n```"
+        }
+      ]
+    },
+    {
+      "slot": "crew_swap",
+      "title": "星軌疾行",
+      "prompt": "126 BPM, flowing uplifting melodic electronic space adventure instrumental, rolling percussive bass, quick glassy arpeggio streams, bright synth chord movement, shuffling crisp hi-hats, gently driving four-on-floor kick contrasted with playful breaks, soaring original lead that feels like gliding across a crystalline planet, moderate not frantic, loop-friendly, no human vocals or voice.",
+      "negative_style": "vocals, choir, speaking, vocal chops, samples of existing songs, field recording, long silent intro, abrasive distortion",
+      "target_bpm": 126,
+      "takes": [
+        {
+          "take": "A",
+          "selected": false,
+          "suno_id": "b0adbfc6-189c-44ad-88d6-89e0dfaba239",
+          "suno_url": "https://suno.com/song/b0adbfc6-189c-44ad-88d6-89e0dfaba239",
+          "duration_seconds": 149.96,
+          "measured_bpm": 128.8,
+          "suno_listen_check": "The track is a bright, high-energy electronic dance instrumental with a steady four-on-the-floor kick, thick bass, and layered synth lead/pads. I hear no human voice, speech, singing, vocal chops, or other human vocal sounds. It measures about 129 BPM in 4/4. The sustained, dense intensity could energize a crew-swap scene, but the busy full-range arrangement may compete with gameplay effects; its steady beat should support a loop, though the opening/ending are not especially tailored as a seamless loop. Suitability: 7/10.\n\n```json\n{\"bpm\":128.8,\"meter\":\"4/4\",\"human_voice\":false,\"spoken_or_sung_vocals\":false,\"vocal_chops\":false,\"loop_suitability\":\"moderate; steady pulse, but seamless opening/ending not confirmed\",\"gameplay_sound_space\":\"limited to moderate; dense, energetic mix may compete with effects\",\"suitability_score\":7}\n```"
+        },
+        {
+          "take": "B",
+          "selected": true,
+          "suno_id": "7a4756ea-6b4c-4da1-80d1-cfb36c094f42",
+          "suno_url": "https://suno.com/song/7a4756ea-6b4c-4da1-80d1-cfb36c094f42",
+          "duration_seconds": 143.44,
+          "measured_bpm": 128,
+          "suno_listen_check": "This is an energetic, driving electronic cue: a slightly distorted synth lead rides over rhythmic bass and steady drums. There are no audible human voices, speech, singing, or vocal chops. It opens with a brief rhythmic synth intro, keeps a consistent pulse, and ends with a quick fade; it appears loop-friendly, though the ending may need a small trim or crossfade for a perfectly seamless repeat. At about 128 BPM, it suits a lively crew-swap moment, but the busy lead and drums could compete somewhat with gameplay sounds. Suitability: 8/10."
+        }
+      ]
+    },
+    {
+      "slot": "crew_fever",
+      "title": "水晶狂熱",
+      "prompt": "132 BPM, exhilarated heroic electro orchestral puzzle game instrumental, energetic four-on-floor kick and real snare fills, rapid bright crystal arpeggios, soaring synth brass, heroic short original hook and sparkling orchestral stabs, driving elastic bass, sustained high-energy from opening without long build, celebratory and fun rather than aggressive, loop-friendly, no vocals, no vocal chops.",
+      "negative_style": "vocals, choir, speaking, vocal chops, samples of existing songs, field recording, long silent intro, abrasive distortion",
+      "target_bpm": 132,
+      "takes": [
+        {
+          "take": "A",
+          "selected": false,
+          "suno_id": "950e10d8-96f0-45f5-9777-f059bf9d8021",
+          "suno_url": "https://suno.com/song/950e10d8-96f0-45f5-9777-f059bf9d8021",
+          "duration_seconds": 74.96,
+          "measured_bpm": 135,
+          "suno_listen_check": "No human voice is audible—no speech, singing, or vocal chops. It has a bright, energetic synth-pop/gamey sound with punchy drum-machine beats and a catchy synth lead, at about 135 BPM in a steady 4/4. A short rhythmic synth intro leads into consistent driving energy, and it ends cleanly and abruptly; its steady arrangement should repeat well, though a seamless loop may need a small transition. The lead and drums are fairly prominent, but the mix still leaves some room for gameplay effects. **Scene suitability: 8/10** for crew_fever: lively and upbeat, though its strong lead may compete with especially prominent game cues."
+        },
+        {
+          "take": "B",
+          "selected": true,
+          "suno_id": "b8b51591-3e71-4678-801d-173a722f9e3b",
+          "suno_url": "https://suno.com/song/b8b51591-3e71-4678-801d-173a722f9e3b",
+          "duration_seconds": 105.8,
+          "measured_bpm": 136.3,
+          "suno_listen_check": "The track is bright, driving 8-bit chiptune, with a prominent synth lead, bass, and steady percussion—playful and competitive, a good fit for crew-fever gameplay. No human voice, speech, singing, vocal chops, or vocal-like sounds are audible. It starts straight into the main melody and ends with a sharp cut; its repetitive, steady arrangement should loop well, though the hard ending may need a short crossfade or edit for a seamless loop. The parts are distinct and leave useful space for gameplay effects. Suitability: 9/10. Measured tempo: about 136 BPM in 4/4, very steady.\n\n```json\n{\"bpm\":136.3,\"meter\":\"4/4\",\"duration_s\":105.8,\"human_voice_present\":false,\"opening\":\"Main melody begins immediately\",\"ending\":\"Sharp cut\",\"loop_suitability\":\"High; repetitive and steady, but hard ending may need an edit\",\"gameplay_sound_space\":\"Good\",\"suitability_score\":9}\n```"
+        }
+      ]
+    }
+  ]
+}

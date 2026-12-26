@@ -52,3 +52,6 @@ Fredoka 600 16px/1.4，Noto Sans TC/JP 等回退，標題 clamp(28px,9vw,40px)�
 任何新棋盤道具新增規則時，必須同步交獨立透明正式原稿、程式 ID、實際狀態與 32/44 px 可讀性檢查。全部 60 關的道具配置見 assets/source/pic/gui_v2/components/props/level_inventory.csv；詳細盤點見同目錄 PUG_ART_GAMEPLAY_AUDIT.md。
 現有六款水晶、寶箱與危險水晶沿用；七件新增獨立圖檔 row、col、blast、color、bomb、ice、locked 已交待認可，尚未入 runtime。方向透過輪廓及箭頭辨識，不只顏色；時限、緊急態由程式排，不能用固定數字；冰封中心透明，不遮住晶體；上鎖寶物第一清除解鎖、第二次收取；紅 X 隱藏陷阱和限時炸彈不同物件。新增點擊連鎖先驗收獨立預覽，其餘玩法與存檔不變。
 AR-109 地圖主視覺與 V4 單獨挑戰三按鈕已正式上線（熊隊長 14:28 確認）；AR-109 B/C 取消。
+
+## 7. 數字設計系統（2026-12-26，待接入）
+所有倒數、關卡、分數、步數、星數與連鎖數值共用 components/digits/ 的等字寬設計。0–9 與 +×/:.- 共 16 格，96×128、1536×128 atlas，依語意用 neutral（白/淡藍）、gold（目標與獎勵）、cyan（連鎖）、danger（<5秒急迫）。同字形、同 advance，不同色，程式值不硬寫、aria 文字保留。時限水晶以正常中性/急迫色數字及動態進度疊在空白母圖上，冰封覆層透明中央。詳見 components/digits/README.md 與 metrics JSON。道具同色清除改用單體幻彩星晶 V2，舊 V1 不採用。未改 runtime。

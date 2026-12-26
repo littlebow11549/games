@@ -1,0 +1,1 @@
+native 1254x1254, final 1024x1024, corner alpha 0, center alpha 253
