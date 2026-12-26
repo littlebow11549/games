@@ -1,6 +1,7 @@
 // 盤面規則。cells[i] = { id, c: 顏色, k: 道具或炸彈種類 }；under[i] 是蓋在格子底下的物件，不隨水晶掉落。
 // 點擊抵銷至少要幾顆相連才消得掉
 export const TAP_MIN = 3;
+export const TAP_CHAIN_LIMIT = 3; // includes the player action (wave 1)
 export const POWER = { row: 1, col: 1, blast: 1, color: 1 };
 
 export function rng(seed) {
@@ -58,6 +59,33 @@ export class Board {
     const seen = new Set([i]), todo = [i];
     while (todo.length) for (const j of this.near(todo.pop())) if (!seen.has(j) && this.free(j) === c) { seen.add(j); todo.push(j); }
     return [...seen];
+  }
+  // Snapshot connected component identity before a player/wave clears the board.
+  // Every free ordinary gem has a stable id; ice and special powers are excluded.
+  tapSnapshot() {
+    const groupOf = new Map(), seen = new Set();
+    for (let i = 0; i < this.n; i++) {
+      if (seen.has(i) || this.free(i) < 0) continue;
+      const cells = this.group(i), key = this.cells[i].id;
+      for (const j of cells) { seen.add(j); groupOf.set(this.cells[j].id, key); }
+    }
+    return groupOf;
+  }
+  // Only a newly connected component of >=3 with a falling/fresh gem qualifies.
+  // A whole old group shifting down intact or an unrelated existing group does not.
+  tapMatches(before, drops) {
+    const moved = new Set(drops.map(d => d.g.id)), seen = new Set(), out = [];
+    for (let i = 0; i < this.n; i++) {
+      if (seen.has(i) || this.free(i) < 0) continue;
+      const cells = this.group(i); cells.forEach(j => seen.add(j));
+      if (cells.length < TAP_MIN) continue;
+      const ids = cells.map(j => this.cells[j].id);
+      if (!ids.some(id => moved.has(id))) continue;
+      const first = before.get(ids[0]);
+      if (first !== undefined && ids.every(id => before.get(id) === first)) continue;
+      out.push({ c: this.cells[i].c, cells, make: null });
+    }
+    return out;
   }
   runs() {
     const S = this.side, out = [];

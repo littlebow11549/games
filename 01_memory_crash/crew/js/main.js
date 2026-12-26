@@ -1,15 +1,16 @@
-import { Board, Combo, POWER, TAP_MIN, clearScore, stars } from './rules.js';
+import { Board, Combo, POWER, TAP_MIN, TAP_CHAIN_LIMIT, clearScore, stars } from './rules.js?v=tapchain1';
 import { LEVELS, CHALLENGES, CHAPTER, endlessRound } from './levels.js';
 import { View } from './view.js';
 import { GlowView } from './glow-view.js';
 import { sfx, music, configure, unlock, hush } from './audio.js';
 import { pug } from './pug.js?v=s14';
 import * as look from './look.js?v=s14';
-import { t, lang } from './i18n.js';
+import { t, lang } from './i18n.js?v=tapchain1';
 
 const $ = s => document.querySelector(s), app = $('#app'), card = $('#card'), canvas = $('#board');
 const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const KEY = 'pug_crew_sample_v1', q = new URLSearchParams(location.search);
+const q = new URLSearchParams(location.search), tapChainPreview = q.get('tapchain') === 'new';
+const KEY = tapChainPreview ? 'pug_crew_tapchain_preview_v1' : 'pug_crew_sample_v1';
 const save = Object.assign({ stars: {}, best: {}, sound: true, music: true, vibrate: true, flash: true }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* 私密模式照玩，只是不留紀錄 */ } };
 // 發光特效為預設；?fx=old 可開回舊特效比對
@@ -45,9 +46,9 @@ const btn = (act, label, alt) => `<button class="go${alt ? ' alt' : ''}" data-ac
 function intro(id) {
   const solo = typeof id === 'string', L = solo ? CHALLENGES[id] : LEVELS[id], early = solo || id < 9, has = k => L.rounds?.some(r => r[k]), tips = [];
   if (!solo) chapter = Math.floor(id / CHAPTER);
-  if (early) tips.push(t('how_' + L.mode));
+  if (early) tips.push(t(L.mode === 'tap' && tapChainPreview ? 'how_tap_chain' : 'how_' + L.mode));
   for (const [on, k] of [[has('reverse'), 'how_reverse'], [has('two'), 'how_two'], [has('rotate'), 'how_rotate'], [L.ice, 'how_ice'], [L.locked, 'how_lock'], [L.turn, 'how_turn'], [early && L.bombs, 'how_bomb'], [early && L.treasure, 'how_layer']]) if (on) tips.push(t(k));
-  if (!tips.length) tips.push(t('how_' + L.mode));
+  if (!tips.length) tips.push(t(L.mode === 'tap' && tapChainPreview ? 'how_tap_chain' : 'how_' + L.mode));
   const need = [L.treasure && !solo && `${icon('chest')}${t('treasure')} ${L.treasure}`, L.defuse && `${icon('bomb')}${t('bombs')} ${L.defuse}`, L.moves && `${t('moves')} ${L.moves}`, L.rounds && `${t('round')} ${L.rounds.length}`, L.seconds && `${t('seconds')} ${L.seconds}`].filter(Boolean);
   const back = () => { shut(); if (!G) return; showMap(); };
   open(`<div class="top" data-mode="${L.mode}"><i>${icon(L.mode)}</i><b>${solo ? t(L.mode) : t('level', { n: id + 1 })}</b></div>${tips.map(x => `<p>${x}</p>`).join('')}<div class="need">${need.map(x => `<span>${x}</span>`).join('')}</div>${btn('go', t('start'))}${btn('back', t('map'), 1)}`, { go: () => { shut(); start(id); }, back }, back);
@@ -152,7 +153,7 @@ function boom(i) { sfx.boom(); buzz([60, 40, 90]); view.art2(i, 1, 2.6, 420); vi
 function resolve(cells, how, make, chain = 1) {
   const { b } = G, hot = G.combo.frenzy > 0, r = b.clear(cells, how, make), at = make?.i ?? cells[0], pts = clearScore(r.gone.length, chain, hot);
   G.score += pts + r.treasures.length * 200 + r.defused.length * 150;
-  view.say(at, `+${pts}`, hot ? '#ffd24a' : '#fff', Math.min(1.5, .75 + r.gone.length * .05)); sfx.pop(r.gone.length, chain + G.combo.n); buzz(r.gone.length > 6 ? 30 : 12);
+  view.say(at, G.L.mode === 'tap' && chain > 1 ? `×${chain}  +${pts}` : `+${pts}`, hot ? '#ffd24a' : '#fff', Math.min(1.5, .75 + r.gone.length * .05)); sfx.pop(r.gone.length, chain + G.combo.n); buzz(r.gone.length > 6 ? 30 : 12);
   if (r.gone.length >= 7) view.kick(.35);
   for (const i of r.treasures) { G.got++; view.at(i, () => { view.art2(i, 0, 2.2); view.say(i, t('found'), '#ffe07a', .9); sfx.chest(); }); }
   for (const i of r.disarmed) view.at(i, () => view.say(i, t('disarm'), '#8ff0c4', .8));
@@ -164,16 +165,27 @@ function resolve(cells, how, make, chain = 1) {
   hud(r.treasures.length ? 'got' : r.defused.length ? 'def' : r.mines.length ? 'heart' : 'score');
   return { r, anim: view.pop(r.gone, how === 'power' ? cells.from ?? at : null).then(() => make && view.born(make.i)) };
 }
-async function settle() {
-  const { b, ok } = G; await ok(view.fall(b.fall()));
+async function settle(tapBefore = null) {
+  const { b, ok } = G;
+  let drops = b.fall();
+  await ok(view.fall(drops));
   if (G.L.mode === 'swap') for (let chain = 2; chain < 14; chain++) { const ms = b.matches(); if (!ms.length) break; await ok(Promise.all(ms.map(m => resolve(m.cells, 'chain', m.make, chain).anim))); if (chain === 4) { say(`${t('combo')} ×${chain}`, 'celebrate'); } await ok(view.fall(b.fall())); }
+  // Only player tap/power actions pass the snapshot. Timer expiry keeps old behavior.
+  if (G.L.mode === 'tap' && tapBefore) for (let chain = 2; chain <= TAP_CHAIN_LIMIT; chain++) {
+    const ms = b.tapMatches(tapBefore, drops); if (!ms.length) break;
+    tapBefore = b.tapSnapshot();
+    const animations = ms.map(m => resolve(m.cells, 'chain', null, chain).anim);
+    say(`${t('chain')} ×${chain}`, chain >= 3 ? 'celebrate' : 'happy', 1000);
+    await ok(Promise.all(animations));
+    drops = b.fall(); await ok(view.fall(drops));
+  }
 }
 async function fire(starts, color) { const { b, ok } = G, f = b.fire(starts, color); pug('happy', 900); await ok(view.cast(starts[0], b.cells[starts[0]]?.k)); sfx.power(); f.beams.forEach(x => view.beam(x)); view.kick(Math.min(1, .3 + f.beams.length * .15)); f.cells.from = starts[0]; await ok(resolve(f.cells, 'power').anim); }
 async function act(kind, a, z) {
   const { b, ok, L } = G; G.phase = 'busy'; view.hintCells = null; view.sel = -1; hud();
   const spend = () => { if (L.moves && !(G.combo.frenzy > 0)) { G.moves--; hud('moves'); } };
   try {
-    let color = null;
+    let color = null; const tapBefore = L.mode === 'tap' && tapChainPreview ? b.tapSnapshot() : null;
     if (kind === 'swap') {
       if (!b.canSwap(a, z)) { sfx.wrong(); if (![a, z].some(i => b.cells[i]?.k === 'bomb' || b.cells[i]?.ice)) await ok(view.swap(a, z, true)); else view.nope([a]); return idle(); }
       sfx.tap(); spend(); await ok(view.swap(a, z)); b.swap(a, z); const P = [z, a].filter(i => POWER[b.cells[i]?.k]);
@@ -182,7 +194,7 @@ async function act(kind, a, z) {
     } else if (kind === 'power') { spend(); await fire([a]); }
     else { const cells = b.group(a); if (cells.length < TAP_MIN) { view.nope(cells.length ? cells : [a]); say(t(b.cells[a].ice ? 'how_ice' : 'few')); sfx.wrong(); return idle(); } color = b.cells[a].c; const k = Board.tapPower(cells.length, b.rand); view.press(a); spend(); await ok(resolve([a, ...cells.filter(i => i !== a)], 'own', k && { k, i: a }).anim); }
     if (G.combo.hit(color)) { sfx.frenzy(); view.ignite(); music('hot'); say(t('frenzy'), 'celebrate', 2500); buzz([30, 30, 30, 30, 60]); view.kick(.6); { const me = G; setTimeout(() => G === me && !me.over && look.word('frenzy', t('frenzy'), 1000), 620); } }
-    comboBar(); G.turn++; await settle();
+    comboBar(); G.turn++; await settle(tapBefore);
     if (L.turn && G.turn % L.turn === 0 && !cleared()) { say(t('turned')); await ok(view.wait(200)); await ok(view.rotate(() => b.rotate())); hud('turn'); }
     if (L.bombs && G.turn % L.bombs.every === 0 && b.cells.filter(c => c.k === 'bomb').length < L.bombs.max) { const old = view.board.cells.map(c => c.id), i = b.addBomb(L.bombs.seconds); if (i >= 0) { view.sprites.delete(old[i]); view.born(i); say(t('how_bomb')); sfx.tick(); } }
     await check();

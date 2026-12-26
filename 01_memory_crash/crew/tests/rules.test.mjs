@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Board, Combo, clearScore, stars } from '../js/rules.js';
+import { Board, Combo, clearScore, stars, TAP_CHAIN_LIMIT } from '../js/rules.js';
 import { LEVELS, CHAPTER, recallMax, endlessRound } from '../js/levels.js';
 
 const make = (rows, mode = 'swap') => { const b = new Board({ side: rows.length, colors: 6, mode, seed: 1 }); b.cells = rows.join('').split('').map(c => c === '.' ? null : { id: b.nextId++, c: +c, k: null }); b.under.fill(null); return b; };
@@ -45,4 +45,53 @@ test('六十關：五章十二關、三種玩法輪流、目標都做得到', ()
     assert.equal(L.mode, ['recall', 'tap', 'swap'][i % 3]); assert.ok(L.marks[0] < L.marks[1]); assert.ok(!L.locked || L.locked <= L.treasure);
     if (L.mode === 'recall') { assert.ok(L.marks[1] < recallMax(L)); for (const r of L.rounds) assert.ok(r.len >= 3 && !(r.two && r.reverse)); } else assert.ok(L.moves >= 8 && L.moves < 60);
   });
+});
+
+test('tap cascade: existing group shifting intact does not clear', () => {
+  const b=make(['0123','0123','0123','4123'],'tap');
+  const before=b.tapSnapshot();
+  b.clear([12],'power'); b.rand=()=>.9;
+  const drops=b.fall(); assert.ok(drops.some(d=>!d.fresh));
+  assert.deepEqual(b.tapMatches(before,drops),[]);
+});
+test('tap cascade: power clear followed by fresh connection qualifies; no distant groups',()=>{
+  const b=make(['0123','0123','0123','4123'],'tap');
+  const before=b.tapSnapshot();
+  b.clear([12],'power'); b.rand=()=>0;
+  const drops=b.fall();
+  const groups=b.tapMatches(before,drops);
+  assert.equal(groups.length,1);
+  assert.deepEqual(groups[0].cells.slice().sort((a,b)=>a-b),[0,4,8,12]);
+  assert.equal(groups[0].make,null);
+});
+test('tap seed 5, 2 auto waves capped: no double counting, distant old group stays, mines safe, lock then treasure',()=>{
+  const b=new Board({...LEVELS[1],seed:5});
+  const before=b.tapSnapshot(), origin=b.group(10);
+  assert.deepEqual(origin,[10,16,22]);
+  const untouched=[0,6,12].map(i=>b.cells[i].id);
+  b.under[3]='mine'; b.under[4]='locked'; b.under[28]='treasure';
+  const initial=b.clear(origin,'own');
+  const used=new Set(initial.gone.map(x=>x.g.id));
+  let prev=before, drops=b.fall(), wave=2, points=clearScore(initial.gone.length);
+  let found=0, unlocks=0; const sizes=[];
+  for (;wave<=TAP_CHAIN_LIMIT;wave++) {
+    const groups=b.tapMatches(prev,drops); if(!groups.length) break;
+    prev=b.tapSnapshot();
+    sizes.push(groups.map(g=>g.cells.length));
+    for(const g of groups) {
+      const r=b.clear(g.cells,'chain',null);
+      assert.equal(r.mines.length,0); assert.equal(r.disarmed.length,0);
+      for(const gone of r.gone){assert.ok(!used.has(gone.g.id)); used.add(gone.g.id);}
+      found+=r.treasures.length; unlocks+=r.unlocked.length;
+      points+=clearScore(r.gone.length,wave)+r.treasures.length*200+r.defused.length*150;
+    }
+    drops=b.fall();
+  }
+  assert.deepEqual(sizes,[[4,6],[3,4,3]]);
+  assert.equal(wave,4); assert.ok(b.tapMatches(prev,drops).length > 0);
+  assert.equal(unlocks,1);assert.equal(found,2);
+  assert.equal(b.under[3],'mine');assert.equal(b.under[4],null);assert.equal(b.under[28],null);
+  assert.deepEqual([0,6,12].map(i=>b.cells[i].id),untouched);
+  assert.ok(b.cells.every(Boolean));assert.equal(new Set(b.cells.map(x=>x.id)).size,b.n);
+  assert.equal(points,901);
 });
