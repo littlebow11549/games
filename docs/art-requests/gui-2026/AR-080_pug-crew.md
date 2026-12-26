@@ -1,6 +1,6 @@
 # AR-080 衝啊小巴隊長：GUI 全局升級
 
-- 狀態：**V3 六頁／十二關地標／兩款道具已交付待認可；V1 方向的程式樣式已換正式版**
+- 狀態：**V3 方向已認可；十二關獨立地標與兩款道具已交付待接入；V1 方向的程式樣式已換正式版**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`games：01_memory_crash/crew/assets/source/pic/gui_v2/`
@@ -77,3 +77,8 @@
 - 六頁總覽 `pug-crew_gui_board_v3.png`；單頁 `pug-crew_gui_01_v3.png`、`pug-crew_gui_02_prop_v3.png` 至 `pug-crew_gui_06_prop_v3.png`；`pug-crew_prop_treasure_v3.png`、`pug-crew_prop_hazard_v3.png`、`pug-crew_prop_review_v3.png`。仍在指定 gui_v2/ 資料夾，V2 無字背景沿用。
 - 原圖 commit `2d47f0297afb4775b57759779d2adddda9d4a73e`；V3素材 commit `bc25c50c9277f02975670e85b9395837b4076a55`；製作提示詞、道具位置與已知限制見 `AR080_GUI_README_v3.md`。
 - 未改程式，未套正式；十二關獨立地標、其他章背景、可用 GUI 元件需認可後製作，實裝保留正式角色、Logo、水晶與實際玩法。
+
+## 2026-12-26 12:46 使用者認可與接入交接
+- 熊隊長：「好多了 上傳吧。然後給我交接文字」。V3 方向認可，Git 已交付十二座 512×512 獨立真透明地標（`components/stations/`），包含總覽與尺寸／透明度驗證；原圖 3 組在 `ar080-native-v3/`。寶箱與陷阱及水晶星背景沿用已交的獨立素材。
+- 地標原圖 `aaf66c6680012f71064a14ae014f2976199bdd0a`；透明交件與交接 `abb42220206717990f622f5e16c84f3a0f8387aa`。
+- 接入文件：[Claude 交接](../../handoffs/2026-12-26-pug-gui-v3-handoff.md)。只准先做可玩預覽，不覆蓋正式圖檔；保留正式角色、Logo、棋盤、五章60關、鎖住寶箱的提示及隱藏/揭曉陷阱，別與 bomb 水晶混用。其餘四章背景與各狀態正式 GUI 元件仍待補件，不能當作已完成。
