@@ -1,6 +1,6 @@
 # AR-085 幸運轉盤：GUI 全局升級
 
-- 狀態：**第2步25元件與V5七圖示已交，獨立預覽Chrome通過（c0e23ee），公網預覽已驗證，待使用者驗收；正式版不動**
+- 狀態：**V5 完整33元件狀態已交，待 Claude 接入新版預覽及使用者驗收；正式版不動**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/`
@@ -82,3 +82,6 @@ CMS美術分支 [f6c8de1](https://github.com/mootech-asia/cms_system/commit/f6c8
 
 ## 獨立公網預覽 2026-12-26 11:09
 [幸運轉盤 V5（繁中）](https://shiny-dodol-5fec87.netlify.app/event/20261111_lucky_wheel/?gui=ar085-v5&lang=zh-Hant)；Netlify Drop 一次合併部署兩款，獨立專案 shiny-dodol-5fec87，已發布。公網實際開頁，7/7 V5圖載入，繁中正常，Fast開關可切換，沒有實際抽獎/交易。正式 main 和原站不變，使用者驗收後再交正式接入。
+
+## 2026-12-26 完整元件收尾
+CMS art/gui-2026 [ac231a4](https://github.com/mootech-asia/cms_system/commit/ac231a47305c0dcfd7019d4734a64eb55443b1f7)，兩款合計遠端 52/52 檔驗證。Lucky 保留原25元件（七圖示採核准V5），新增主、次、Shop、關閉按下/停用8張，合計33使用槽。狀態同尺寸／逐像素alpha及8px安全邊皆通過；原預覽已驗，本批尚未接入。 [交接](https://github.com/mootech-asia/cms_system/blob/ac231a47305c0dcfd7019d4734a64eb55443b1f7/event/20261111_lucky_wheel/docs/AR085_V5_FINAL_HANDOFF.md)。不改正式程式、機率或玩法，零扣點。
