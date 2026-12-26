@@ -74,7 +74,7 @@ const GAME_LOGOS = {
 // Each game supplies its own world: a backdrop, an optional cut-out in front, and a dark tint for the page.
 const PIC='assets/runtime/pic/';
 const WORLD={
- 'memory-crash':{bg:PIC+'stage/pug-captain_desktop.webp',portrait:PIC+'stage/pug-captain_mobile.webp',tint:'#080a2a'},
+ 'memory-crash':{bg:PIC+'game_center_branding01_banner_01.webp',pos:'82% 50%',fg:PIC+'stage/memory-crash_pug.webp',tint:'#04101f'},
  'brave-guy':{tint:'#041208'},
  'endless-war':{bg:PIC+'endless-war-feature-stage.webp',pos:'70% 50%',fg:PIC+'endless-war-feature-weiyan.webp',tint:'#0d0b14'},
  'star-journey':{bg:PIC+'star-journey-banner.webp',pos:'78% 40%',tint:'#150d24'},

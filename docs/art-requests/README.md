@@ -162,7 +162,7 @@
 | AR-105 | 無盡之戰 | 4-1 礦區岩層及工業地坪 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
 | AR-106 | 無盡之戰 | 4-2 熔爐鉚接鋼板 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
 | AR-107 | 無盡之戰 | 3-2、4-1、4-2 場景目標畫面、景物設定、專屬音效清單 | **待製作，先交第 1 批 3 張** | [需求單](2026-12-26_endless-war_3-2_4-1_4-2.md) | `03_endless_war/assets/source/pic/level3-4/` |
-| AR-108 | 遊戲中心 | 衝啊小巴隊長封面，橫直各一張 | **已結案：電腦版與手機版（含底部小縮圖）皆上線（2026-12-26）** | [需求單](2026-12-26_game-center_pug-captain.md) | `assets/source/pic/hub-stage/` |
+| AR-108 | 遊戲中心 | 衝啊小巴隊長封面，橫直各一張 | **已結案：使用者選回記憶水晶時期的巴哥封面，新圖不採用、原稿保留（2026-12-26）** | [需求單](2026-12-26_game-center_pug-captain.md) | `assets/source/pic/hub-stage/` |
 | AR-109 | 衝啊小巴隊長 | 關卡地圖主視覺，取代上方的 3D 小巴 | **A 已由使用者通過並上線；B、C 分層不需要，結案** | [需求單](2026-12-26_pug-crew_map-visual.md) | `01_memory_crash/crew/assets/source/pic/gui_v2/map-visual/` |
 
 ## 給 Claude／Codex：怎麼開新需求
