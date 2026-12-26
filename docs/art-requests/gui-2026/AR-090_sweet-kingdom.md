@@ -1,6 +1,6 @@
 # AR-090 甜點王國：GUI 全局升級
 
-- 狀態：**第一步方向通過，編號與白字修正 V2 已交，獨立預覽已接入並通過Chrome測試（b62c773）**
+- 狀態：**第一步方向通過，編號與白字修正 V2 已交，獨立公網預覽已驗證（b62c773），待使用者驗收**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`cms_system：event/20261202_sweet_kingdom/assets/source/gui_v2/`
@@ -52,3 +52,6 @@
 
 ## 2026-12-26 V2 實際遊戲預覽
 [CMS b62c773](https://github.com/mootech-asia/cms_system/commit/b62c7733beae1d9fd3388e1f302c89535fa7dd3a)（`preview/ar090-sweet-gui-v2`）；12檔、三種候選框、原正式最高級框保留。390×844與320×693實際 Chrome，白色 Open 10 / Collect / Shop、三數字金框，10張模擬結果與Collect完整可見（320 y608.6–680.6）。沒有JS錯誤，正式 main、玩法與獎池未改；沒有真正交易/實體手機測試。待使用者確認獨立公開預覽部署。
+
+## 獨立公網預覽 2026-12-26 11:09
+[甜點王國 V2（English）](https://shiny-dodol-5fec87.netlify.app/event/20261202_sweet_kingdom/?lang=en)；與 Lucky V5 同一 Netlify Drop 部署，公網已驗原遊戲畫面、規則3個 CSS 金框徽章、主 CTA 及 Shop 白字。原 CMS 目前 EN/KO/TH，直接 zh-Hant 會按原規則回到英文；不宣稱完成繁中新增翻譯。320/390 十連 mock 實測見 b62c773 QA；不提供真實交易、正式 main 原樣，等待使用者驗收。
