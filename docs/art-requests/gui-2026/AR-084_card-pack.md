@@ -1,6 +1,6 @@
 # AR-084 魔幻卡包：GUI 全局升級
 
-- 狀態：**第1步三頁總覽已交待認可**
+- 狀態：**V1 三頁方向已認可；48 張獨立 GUI 元件已交付待檢查**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`cms_system：event/20261118_card_pack/assets/source/gui_v2/`
@@ -47,3 +47,7 @@
 - CMS `art/gui-2026` 提交 [31594ac](https://github.com/mootech-asia/cms_system/commit/31594ac778ffe8a002e854db6bf5ae2e14ca7db1)：三張780×1688、總覽1500×1138、3張原生、前後對照、設計調用及QA，共10檔。
 - Homepage 保留原字標、原環形展示、左右卡包/箭頭和原兔比貼圖，4個保護區逐像素一致，中心提示移到卡包下緣。十連現有10項全保留：5×50 Points、2×3 Free Spins、1×20 Coins、2×Try Again；最高一張RARE放大，其餘9張排列，銀/藍框、原獎品SVG與星數保留，無新增紫金獎品，Collect完整。規則用星圖冊面，移除語言、日期、跑馬燈。
 - 使用 event-workflow、game-ui-art、mobile-viewport 及鎖定原素材；原生02多出的角色/Logo未採用。未改正式素材、程式、玩法，等使用者認可才拆元件並交Claude接入。
+## 2026-12-26｜獨立 GUI 元件 v1 交付
+- 熊隊長認可 V1 三頁；CMS art/gui-2026 提交 [9483563](https://github.com/mootech-asia/cms_system/commit/94835634a8a4bc62653a09976a0048247e391b15)，遠端 64 檔驗證通過（61素材/QA/原稿＋設計系統與兩款交接）。
+- 48 張無字/真透明 PNG，包含600×900 四階卡框與正面、底圖、卡背、十連舞台邊框、提示／次數牌、主要/次要三態、紙卷及控制圖示；5 張母圖、總覽、320/390十連靜態與24/44縮小QA、提示詞、尺寸九切及1+9版型文件。保留現有獎品圖、10個原結果（5積分、2免費、1金幣、2再試）、稀有度、卡包、兔比造型與玩法。不改程式、不部署。
+- 位置 event/20261118_card_pack/assets/source/gui_v2/components/ar084-v1/；需讀該目錄 README 和 CMS 事件設計系統。熊隊長要求已完成兔比與聖誕妹模型一併接入，合併交接 [AR084_COMPONENTS_HANDOFF.md](https://github.com/mootech-asia/cms_system/blob/94835634a8a4bc62653a09976a0048247e391b15/event/20261118_card_pack/docs/AR084_COMPONENTS_HANDOFF.md)。模型以原製作對話的最新認可交付與 manifest 為準，不重扣點、不以舊代表樣代替；Claude 先預覽、Chrome 測試資料與動作實機截圖，使用者確認後才替換正式版。
