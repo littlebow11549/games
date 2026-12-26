@@ -163,6 +163,7 @@
 | AR-106 | 無盡之戰 | 4-2 熔爐鉚接鋼板 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
 | AR-107 | 無盡之戰 | 3-2、4-1、4-2 場景目標畫面、景物設定、專屬音效清單 | **待製作，先交第 1 批 3 張** | [需求單](2026-12-26_endless-war_3-2_4-1_4-2.md) | `03_endless_war/assets/source/pic/level3-4/` |
 | AR-108 | 遊戲中心 | 衝啊小巴隊長封面，橫直各一張 | **待製作，先交電腦版 1 張確認；目前用遊戲內 3D 小巴合成圖暫代** | [需求單](2026-12-26_game-center_pug-captain.md) | `assets/source/pic/hub-stage/` |
+| AR-109 | 衝啊小巴隊長 | 關卡地圖主視覺，取代上方的 3D 小巴 | **待製作，先交合成圖 1 張確認，再交分層** | [需求單](2026-12-26_pug-crew_map-visual.md) | `01_memory_crash/crew/assets/source/pic/gui_v2/map-visual/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。
