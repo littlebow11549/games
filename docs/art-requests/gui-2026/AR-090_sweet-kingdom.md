@@ -1,6 +1,6 @@
 # AR-090 甜點王國：GUI 全局升級
 
-- 狀態：**待製作，先交升級總覽板**
+- 狀態：**第1步三頁總覽已交待認可（CMS art/gui-2026）**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`cms_system：event/20261202_sweet_kingdom/assets/source/gui_v2/`
@@ -40,3 +40,9 @@
 - 頁面用到的共通元件：主要鍵、次要鍵、視窗底板、關閉鍵
 
 元件上**不放文字和數字**，規格照共通規則第 4 節。
+
+
+## 2026-12-26 交付紀錄（第1步）
+- CMS `art/gui-2026` [80b7859](https://github.com/mootech-asia/cms_system/commit/80b785943eb378899e893b6ce20cb56bab5c56fd)；遠端驗證 9 檔：3張780×1688、總覽、前後比較、GPT 原生 2 張1024×1536、README、設計調用紀錄。 [歸檔](https://github.com/mootech-asia/cms_system/tree/80b785943eb378899e893b6ce20cb56bab5c56fd/event/20261202_sweet_kingdom/assets/source/gui_v2)。
+- 原角色/卡包/Logo 與三色 foil 保留，01 鎖定 y108–328主標、y457–1481卡包/控制零像素差異。02 10張獎卡順序原樣（糖果皇冠3、糖果星星5、彩虹騎士1、皇家派對1）；三階具造型、色、字與星數差異、Collect完整。03 糖霜框、規則原文、紀錄狀態保留。主動作、Shop與Collect同660×198圖盒、深莓紅字。沒有新增最高級假獎品。
+- 使用者確認方向後才拆出無字透明元件與四級稀有框、更新設計系統；Claude 再接入及實機驗收，現階段未修改程式、正式圖、玩法或上線。

@@ -1,6 +1,6 @@
 # AR-085 幸運轉盤：GUI 全局升級
 
-- 狀態：**第1步三頁總覽 V2 已交待認可**
+- 狀態：**第2步 25 個元件已交，待 Claude 接入預覽及使用者驗收**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/`
@@ -35,7 +35,7 @@
 
 ## 第 2 步：可接入的元件（總覽板通過後才做）
 - 自動、快速、跳過三鍵的一般、開啟、停用
-- 商店鍵與自動／快速／略過整排同寬、54 CSS px 高；視覺降階，不縮窄。Fast 沿用已核准 IMG039/040。
+- 商店鍵與自動／快速／略過整排同寬、54 CSS px 高；視覺降階，不縮窄。Fast 沿用已核准 IMG039/040 輪廓與材質，依 12/26 指示 OFF 深橘、ON 亮橘（V3）。
 - 中獎舞台框：普通、大獎、再一次
 - 六種獎品的立體圖示
 - 規則與獎品的節目單框
@@ -52,4 +52,18 @@
 ## V2 補正｜2026-12-26
 - [CMS 12d213e](https://github.com/mootech-asia/cms_system/commit/12d213e00810cebf30eda29430e411b633937c2b)：三頁 `_v2.png`、總覽 `lucky-wheel_gui_board_v2.png`、前後比較 `AR085_before_after_v2.png`、`AR085_v2_README.md`。V1 保留。
 - 依 12/25 已核准契約，Shop 與上排整體同寬（718 px），高 108 px（390 px 預覽為 54 CSS px）；降低視覺亮度而不縮小。Fast 直接沿用 IMG039/040 的開關素材，Shop 沿用 IMG002，圓頭不變形。
-- 元件仍待認可。後續接入 QA 另驗日語啟動路由及按鈕語系 fallback，不修改現行程式。
+- 元件仍待認可。後續接入 QA 另驗日語啟動路由，不修改現行程式。
+
+## V3 使用者指定橘色｜2026-12-26
+- 使用者 08:46「fast改成橘色」、08:47「其他都ok」。其餘設計方向認可，僅 Fast 改色。CMS [4934152](https://github.com/mootech-asia/cms_system/commit/4934152c527b18b002489f7891b970b3313d01fa) 新增 8 檔，V1/V2 保留。總覽 `lucky-wheel_gui_board_v3.png`；兩張無字真透明原圖 `lucky-wheel_fast_off_orange_v3.png`、`lucky-wheel_fast_on_orange_v3.png`（160×110）。
+- OFF 深橘、ON 亮橘，兩態輪廓、透明度、同寬 Shop、尺寸均不變。V2↔V3 僅 01/03 Fast 內框像素變化，02 零差異，透明度差異 0。未接入或發布。後續拆元件按 V3；實裝仍依使用者確認流程。
+
+## 接入 QA 補充（2026-12-26）
+共用 `event/shared/strings.js`、`hub-prizes.js` 已涵蓋轉盤日語控制、結果與遊戲中心獎品/規則，並非缺少整套日語翻譯。待接入許可再先直接測兩款 `from=game-center` 的 ja 模式；若通過，再評估 Game Center `stage.js` 對這兩款的針對性 ja 路由，勿將所有外部活動一併更改。CMS 獎池與遊戲中心獎池／記錄不同，不可把總覽示意值帶入正式設定。
+Fast V3 除兩張橘色圖外，需從既有 `aria-pressed` toggle 取得狀態並呈現可本地化的可見 ON/OFF cue；現行只顯示單一 Fast 字串。保持同一可聚焦鍵、原鍵尺寸與切換邏輯，檢查 320px fit、44px以上熱區及各語文字，不僅靠顏色。
+本項僅補交接規格，未修改程式、未發布。
+
+
+## 第2步交件｜2026-12-26
+- CMS `art/gui-2026` [d9bed28](https://github.com/mootech-asia/cms_system/commit/d9bed2838a9bc0e2d53623ec60759183a9f36d7b)；[components](https://github.com/mootech-asia/cms_system/tree/d9bed2838a9bc0e2d53623ec60759183a9f36d7b/event/20261111_lucky_wheel/assets/source/gui_v2/components)。25 張無字透明 PNG：9 個三鍵狀態、Shop、主／次／關閉、3種結果舞台、7 原獎品/再試圖、節目單框、題牌（共用視窗用同框）。4 原生 GPT 美術、總覽、manifest、對比與320/390五語離線測試資料，更新該活動 DS01 的 V2 候選附錄。遠端提交/路徑驗證。所有透明 PNG 8px邊界0非零像素；按鈕中心抽樣9狀態最低5.09:1，320/390離線控制兩尺寸五語10/10通過（非正式實機）。Fast V3 直接採原160×110素材九切延展中央，未冒稱重新高解析生成；其餘紅金母檔及原SVG直接復用。
+- Claude 接入預覽前讀 CMS README/manifest/DS附錄，完整保留獎項與原玩法、盤面、Logo、兔比。Shop 同整排寬且高54 CSS px；Fast 依 aria-pressed 本地化可見 ON/OFF；兩款轉盤 ja 直測後才評估 hub 路由。未改正式程式、不發布，待使用者驗收。

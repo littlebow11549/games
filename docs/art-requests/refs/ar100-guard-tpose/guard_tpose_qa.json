@@ -1,0 +1,46 @@
+[
+  {
+    "view": "front",
+    "nativeWidth": 1254,
+    "nativeHeight": 1254,
+    "yTop": 26,
+    "yBottom": 1220,
+    "approxOpaqueHeight": 1195,
+    "foregroundX": 65,
+    "foregroundRight": 1187,
+    "sha256": "c8974c2d7eeee4f219f9d2eeca1df1efe7644ae790483d80ea613b6eeee84c59"
+  },
+  {
+    "view": "left",
+    "nativeWidth": 1254,
+    "nativeHeight": 1254,
+    "yTop": 24,
+    "yBottom": 1216,
+    "approxOpaqueHeight": 1193,
+    "foregroundX": 477,
+    "foregroundRight": 759,
+    "sha256": "a31d273f58d49257dbd1f03547f4ab3a9596f9157d3f56d3d07fbc5c52db94c7"
+  },
+  {
+    "view": "back",
+    "nativeWidth": 1254,
+    "nativeHeight": 1254,
+    "yTop": 25,
+    "yBottom": 1219,
+    "approxOpaqueHeight": 1195,
+    "foregroundX": 64,
+    "foregroundRight": 1189,
+    "sha256": "549d79b190682f3a2022060f8fc68d49dcc069798c451c8183a7bf079371aabf"
+  },
+  {
+    "view": "right",
+    "nativeWidth": 1254,
+    "nativeHeight": 1254,
+    "yTop": 20,
+    "yBottom": 1217,
+    "approxOpaqueHeight": 1198,
+    "foregroundX": 461,
+    "foregroundRight": 739,
+    "sha256": "e42104301d3519012fc67a1a77321529c0af42369bcc66f72afdc086e100d81f"
+  }
+]

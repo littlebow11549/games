@@ -1,9 +1,9 @@
 # AR-088 喵來神掌：GUI 全局升級
 
-- 狀態：**待製作，先交升級總覽板**
+- 狀態：**第1步五頁總覽已交待認可**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
-- 交付位置：`cms_system：event/20261223_meow_palm/source/images/meow_palm_SRC_gui_v2/（SRC 編號由 Kevin 照現有順序取）`
+- 交付位置：`cms_system：event/20261223_meow_palm/source/images/meow_palm_SRC069_gui_v2/`
 - 先讀：[AR-091 共通規則](README.md)、[這款的設計規格](https://github.com/mootech-asia/cms_system/blob/main/event/20261223_meow_palm/docs/DESIGN_SYSTEM.md)
 
 ## 現況
@@ -40,3 +40,10 @@
 - 頁面用到的共通元件：主要鍵、次要鍵、視窗底板、關閉鍵
 
 元件上**不放文字和數字**，規格照共通規則第 4 節。
+ 
+
+## 交付紀錄｜2026-12-26
+- CMS `art/gui-2026` [f1408a6](https://github.com/mootech-asia/cms_system/commit/f1408a698f92c54ff1844956e5477d572ee95f88)：`event/20261223_meow_palm/source/images/meow_palm_SRC069_gui_v2/`，5頁 780×1688、總覽、2張原生、前後比較、設計調用＋QA 共11檔。main 與 art 分支現有 SRC 至068，核驗069新檔及遠端提交。
+- 01 只將現有 History 次要入口改深藍（差分限原按鍵 14537 px），保持幣／CREDIT／投幣／模式／五導航；02 選場與 03 對戰依「不重做整款」要求完全保留，原圖逐像素差異0，原準心/HUD/模式/技能/場景不改。
+- 04 深藍織紋＋復古紅漆金屬面板，Resume 亮紅、Back to menu 深藍、原 Sound ON icon/狀態，原上下實際場景零差異。此4頁暫停內現有設定條亦統一，不另造非五頁的 Settings 畫面。05 原英雄、三籤、Cabinet、四欄篩選及原文案保留，金屬篩選框、金色日曆、低優先 Reset，無紀錄票根機插圖（不造假戰績或CTA），原頂和底像素差異0。
+- 使用 event-workflow、game-ui-art、mobile-viewport，先視覺自檢原尺寸／390縮圖，修正初稿框角和按鍵字緣；非實際 H5/真機驗收，未改程式／正式素材或發布。等待使用者認可才拆元件。
