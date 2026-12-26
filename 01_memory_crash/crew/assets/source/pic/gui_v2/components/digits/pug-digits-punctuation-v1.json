@@ -1,0 +1,15 @@
+{
+  "glyph": ",",
+  "width": 96,
+  "height": 128,
+  "advance": 48,
+  "baseline": 105,
+  "states": [
+    "neutral",
+    "gold",
+    "cyan",
+    "danger"
+  ],
+  "crop": "stateIndex*96+24, 0, 48, 128",
+  "fallback": "Use localized punctuation/spacing in text runs for unsupported characters; retain actual accessible string."
+}

@@ -1,14 +1,14 @@
 // AR-080 棋盤七道具與共用數字（預覽：?art=new）。只換畫面；規則、分數、計時與存檔都不碰。
 import { View } from './view.js';
 const A = '../assets/runtime/pic/pug-captain/', NAMES = ['power_row', 'power_col', 'power_blast', 'power_color', 'timed_bomb', 'ice', 'treasure_locked'];
-const GLYPHS = '0123456789+×/:.-', calm = matchMedia('(prefers-reduced-motion: reduce)');
+const GLYPHS = '0123456789+×/:.-,', calm = matchMedia('(prefers-reduced-motion: reduce)');
 const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(src)); i.src = src; });
 
-// 網頁數字：每格同寬，千分位用窄空隙；讀屏讀到的是原本的文字。顏色由 CSS 的 --digits 決定。
+// 網頁數字：每格同寬，千分位逗號佔半格；讀屏讀到的是原本的文字。顏色由 CSS 的 --digits 決定。
 // 用自訂標籤，避開版面裡大量針對 span、i、b 的既有樣式。
 export function num(value) {
   const text = typeof value === 'number' ? value.toLocaleString() : String(value);
-  return `<pug-num${text.length > 8 ? ' class="long"' : ''}><pug-say>${text}</pug-say>${[...text].map(c => { const i = GLYPHS.indexOf(c); return i < 0 ? '<pug-gap></pug-gap>' : `<pug-digit aria-hidden="true" style="--d:${i}"></pug-digit>`; }).join('')}</pug-num>`;
+  return `<pug-num${text.length > 8 ? ' class="long"' : ''}><pug-say>${text}</pug-say>${[...text].map(c => { const i = GLYPHS.indexOf(c); return i < 0 ? `<pug-gap aria-hidden="true">${c}</pug-gap>` : `<pug-digit aria-hidden="true"${c === ',' ? ' class="comma"' : ''} style="--d:${i}"></pug-digit>`; }).join('')}</pug-num>`;
 }
 
 // 畫布數字：依實際大小先烤好，避免每格都縮放大圖

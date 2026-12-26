@@ -104,7 +104,7 @@
 [data-art=new] #app[data-chapter="1"]{background-image:url("../../assets/runtime/pic/background/pug_captain_bg_frost_star.webp")}
 pug-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 pug-num{--digits:url("../../assets/runtime/pic/pug-captain/digits/neutral.svg");position:relative;display:inline-flex;vertical-align:-.17em;white-space:nowrap;line-height:1}
-pug-digit{flex:none;width:.625em;height:1em;background:var(--digits) calc(var(--d)*-.75em - .0625em) 0/12em 1em no-repeat}pug-gap{flex:none;width:.12em}
+pug-digit{flex:none;width:.625em;height:1em;background:var(--digits) calc(var(--d)*-.75em - .0625em) 0/12.75em 1em no-repeat}pug-digit.comma{width:.3em;background-position-x:-12.215em}pug-gap{flex:none;font-size:.8em;align-self:end}
 :is(#chStars,.node em,.goal.done,.big,#count,.frenzy #combo) pug-num{--digits:url("../../assets/runtime/pic/pug-captain/digits/gold.svg")}
 .goal.low pug-num{--digits:url("../../assets/runtime/pic/pug-captain/digits/danger.svg")}
 [data-art=new] #solo small{white-space:nowrap}#solo pug-num.long{font-size:.86em}
