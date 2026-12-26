@@ -1,0 +1,169 @@
+{
+  "source_file": "EW_TRIPO4_Banner_H35_4K.glb",
+  "source_sha256": "867b51e9e664acb226a7759e4bded65fe2d1a753791f36f0ed3119f0cc9faabe",
+  "source_bytes": 181915088,
+  "source_unchanged": true,
+  "source_complete": true,
+  "gltf_version": 2,
+  "original_scene_bounds": {
+    "min": [
+      -0.13615362346172333,
+      -0.0421469584107399,
+      0.0
+    ],
+    "max": [
+      0.13615362346172333,
+      0.0421469584107399,
+      1.0
+    ],
+    "size": [
+      0.27230724692344666,
+      0.0842939168214798,
+      1.0
+    ]
+  },
+  "model_objects": 1,
+  "triangle_count": 4995540,
+  "vertex_count": 2537179,
+  "meshes": [
+    {
+      "object": "tripo_node_863b1b5a-32d9-4f6b-850d-1fa064cc45f2",
+      "vertices": 2537179,
+      "faces": 4995540,
+      "triangles": 4995540,
+      "uv_layers": 1,
+      "materials": [
+        "tripo_material_863b1b5a-32d9-4f6b-850d-1fa064cc45f2"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "tripo_material_863b1b5a-32d9-4f6b-850d-1fa064cc45f2",
+      "images": [
+        "EW_TRIPO4_Banner_H35_4K_basecolor.jpg",
+        "EW_TRIPO4_Banner_H35_4K_rm.jpg",
+        "EW_TRIPO4_Banner_H35_4K_normal.png"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "name": "EW_TRIPO4_Banner_H35_4K_basecolor.jpg",
+      "width": 4096,
+      "height": 4096,
+      "channels": 4,
+      "source": "FILE",
+      "packed": true,
+      "colorspace": "sRGB"
+    },
+    {
+      "name": "EW_TRIPO4_Banner_H35_4K_normal.png",
+      "width": 4096,
+      "height": 4096,
+      "channels": 4,
+      "source": "FILE",
+      "packed": true,
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "EW_TRIPO4_Banner_H35_4K_rm.jpg",
+      "width": 4096,
+      "height": 4096,
+      "channels": 4,
+      "source": "FILE",
+      "packed": true,
+      "colorspace": "Non-Color"
+    }
+  ],
+  "gltf_embedded_images": [
+    {
+      "name": "EW_TRIPO4_Banner_H35_4K_basecolor.jpg",
+      "mimeType": "image/jpeg",
+      "embedded": true
+    },
+    {
+      "name": "EW_TRIPO4_Banner_H35_4K_rm.jpg",
+      "mimeType": "image/jpeg",
+      "embedded": true
+    },
+    {
+      "name": "EW_TRIPO4_Banner_H35_4K_normal.png",
+      "mimeType": "image/png",
+      "embedded": true
+    }
+  ],
+  "original_skins": 0,
+  "original_animations": 0,
+  "render_mode": "all",
+  "orientation_assumption": "-Y",
+  "orientation_visual_check_required": true,
+  "render_glb_is_original": true,
+  "downsampled_geometry": false,
+  "camera_type": "ORTHO",
+  "ortho_scale": 1.1334201097488403,
+  "render_size": 640,
+  "samples": 32,
+  "turntable_size": 384,
+  "turntable_samples": 16,
+  "turntable_frames": 48,
+  "turntable_fps": 12,
+  "rendered_angles": [
+    0.0,
+    7.5,
+    15.0,
+    22.5,
+    30.0,
+    37.5,
+    45.0,
+    52.5,
+    60.0,
+    67.5,
+    75.0,
+    82.5,
+    90.0,
+    97.5,
+    105.0,
+    112.5,
+    120.0,
+    127.5,
+    135.0,
+    142.5,
+    150.0,
+    157.5,
+    165.0,
+    172.5,
+    180.0,
+    187.5,
+    195.0,
+    202.5,
+    210.0,
+    217.5,
+    225.0,
+    232.5,
+    240.0,
+    247.5,
+    255.0,
+    262.5,
+    270.0,
+    277.5,
+    285.0,
+    292.5,
+    300.0,
+    307.5,
+    315.0,
+    322.5,
+    330.0,
+    337.5,
+    345.0,
+    352.5
+  ],
+  "rendered_ortho_files": [
+    "01-front.png",
+    "02-facing-left.png",
+    "03-back.png",
+    "04-facing-right.png",
+    "05-top.png"
+  ],
+  "rendered_frame_count": 48
+}
