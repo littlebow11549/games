@@ -1,0 +1,155 @@
+/* AR-077 V7: individual approved transparent controls, not flattened screen art.
+   All routes, semantic text, hit zones, live counters and original artwork remain DOM-driven.
+   Entry and portrait guard deliberately retain the original appearance. */
+body.entry-admitted {
+ --v7-ink:#271b35;
+ --v7-plum:#2d1b31;
+ --v7-paper:#f4e8cf;
+ --v7-gold:#c69b61;
+ --v7-lavender:url("../assets/runtime/pic/gui-v7/button_lavender_normal.png");
+ --v7-lavender-down:url("../assets/runtime/pic/gui-v7/button_lavender_pressed.png");
+ --v7-lavender-off:url("../assets/runtime/pic/gui-v7/button_lavender_disabled.png");
+ --v7-mint:url("../assets/runtime/pic/gui-v7/button_mint_normal.png");
+ --v7-mint-down:url("../assets/runtime/pic/gui-v7/button_mint_pressed.png");
+ --v7-mint-off:url("../assets/runtime/pic/gui-v7/button_mint_disabled.png");
+ --v7-quiet:url("../assets/runtime/pic/gui-v7/button_quiet_normal.png");
+ --v7-quiet-down:url("../assets/runtime/pic/gui-v7/button_quiet_pressed.png");
+ --v7-quiet-off:url("../assets/runtime/pic/gui-v7/button_quiet_disabled.png");
+}
+body.entry-admitted :is(#game-dock,.panel-dock) {
+ background:linear-gradient(180deg,#261828,#1a101e);border-top:1px solid #b88e58;
+ box-shadow:0 -2px 8px #160c17a0,inset 0 1px #e0b67b40;
+}
+body.entry-admitted :is(#game-dock,.panel-dock) button {
+ background:none;border:0;filter:none;min-width:0;color:#fff6e8;min-height:58px;
+}
+body.entry-admitted :is(#game-dock,.panel-dock) button::before {
+ inset:0;clip-path:none;background:url("../assets/runtime/pic/gui-v7/nav_base_unselected.png") center/100% 100% no-repeat;
+}
+body.entry-admitted :is(#game-dock,.panel-dock) button[aria-current] {color:#271b35}
+body.entry-admitted :is(#game-dock,.panel-dock) button[aria-current]::before {
+ inset:0;background-image:url("../assets/runtime/pic/gui-v7/nav_base_selected.png");
+}
+body.entry-admitted :is(#game-dock,.panel-dock) .dock-emblem {
+ width:38px;height:33px;filter:none;transform:none;
+}
+body.entry-admitted :is(#game-dock,.panel-dock) button[aria-current] .dock-emblem {
+ width:42px;height:37px;filter:none;transform:none;
+}
+body.entry-admitted :is(#game-dock,.panel-dock) .dock-caption {font-size:clamp(10px,3.1vw,12px);letter-spacing:0;white-space:nowrap}
+@media(max-height:630px){
+ body.entry-admitted :is(#game-dock,.panel-dock) button{min-height:46px}
+ body.entry-admitted :is(#game-dock,.panel-dock) .dock-emblem{width:29px;height:25px}
+ body.entry-admitted :is(#game-dock,.panel-dock) button[aria-current] .dock-emblem{width:32px;height:28px}
+}
+/* Capsule artwork uses a nine-slice: the 100x18 original corners stay proportionate. */
+body.entry-admitted :is(main,#station-menu,#panel,#transaction-confirm,#card-viewer,#gate-codex,.ds-surface-modal,.ds-confirm) :is(
+ .ds-action,.drawer-controls button,.station-prep-actions button,.side-enter,.atlas-commands button,.train-buy,.train-confirm button,
+ [data-open="story"],[data-claim-daily],[data-auto-equip],[data-equip-weapon],[data-equip-gear],[data-gear-kit],
+ .hero-detail-guide,.hero-detail-quick button,.mat-order button,.pool-order-buttons button,.station > button,[data-open="camp"],#copy-public-uid,
+ .trail-header #field-map,.trail-header #retreat-station,#pause
+):not([hidden]):not(.dock-caption) {
+ --v7-button:var(--v7-lavender);--v7-down:var(--v7-lavender-down);--v7-off:var(--v7-lavender-off);
+ background:transparent !important;border:8px solid transparent !important;
+ border-image:var(--v7-button) 18 100 fill / 8px 24px stretch !important;
+ box-shadow:none !important;color:var(--v7-ink) !important;text-shadow:none!important;
+ border-radius:0!important;min-height:44px;min-width:44px;padding:4px 8px;font-style:normal!important;
+}
+body.entry-admitted :is(main,#station-menu,#panel,#transaction-confirm,#card-viewer,#gate-codex,.ds-surface-modal,.ds-confirm) :is(
+ .ds-action--primary,.drawer-controls .gold,.drawer-controls .selected,[data-stone-draw="10"],
+ .side-chosen .side-enter,[data-auto-preview],[data-train-max],[data-train-approve],[data-claim-daily],[data-mat="materialStart"]
+):not([hidden]) {
+ --v7-button:var(--v7-mint);--v7-down:var(--v7-mint-down);--v7-off:var(--v7-mint-off);
+}
+body.entry-admitted :is(main,#station-menu,#panel,#transaction-confirm,#card-viewer,#gate-codex,.ds-surface-modal,.ds-confirm) :is(
+ .ds-action--quiet,.drawer-controls .quiet,[data-cancel-pack],[data-train-cancel],#retreat-station,#pause,.station > button,[data-open="camp"],#copy-public-uid
+):not([hidden]) {
+ --v7-button:var(--v7-quiet);--v7-down:var(--v7-quiet-down);--v7-off:var(--v7-quiet-off);--v7-disabled-ink:#fff6e8;
+ color:#fff6e8!important;
+}
+body.entry-admitted :is(main,#station-menu,#panel,#transaction-confirm,#card-viewer,#gate-codex,.ds-surface-modal,.ds-confirm) button:is(:active,:disabled,[aria-disabled="true"]) {
+ --v7-button:var(--v7-down,var(--v7-lavender-down)) !important;
+}
+body.entry-admitted :is(main,#station-menu,#panel,#transaction-confirm,#card-viewer,#gate-codex,.ds-surface-modal,.ds-confirm) button:is(:disabled,[aria-disabled="true"]) {
+ --v7-button:var(--v7-off,var(--v7-lavender-off)) !important;
+}
+body.entry-admitted :is(main,#station-menu,#panel,#transaction-confirm,#card-viewer,#gate-codex,.ds-surface-modal,.ds-confirm) :is(
+ .ds-action,.drawer-controls button,.station-prep-actions button,.side-enter,.atlas-commands button,.train-buy,.train-confirm button,
+ [data-open="story"],[data-claim-daily],[data-auto-equip],[data-equip-weapon],[data-equip-gear],[data-gear-kit],
+ .hero-detail-guide,.hero-detail-quick button,.mat-order button,.pool-order-buttons button,.station > button,[data-open="camp"],#copy-public-uid,
+ .trail-header #field-map,.trail-header #retreat-station,#pause
+):is(:disabled,[aria-disabled="true"]) {color:var(--v7-disabled-ink,#271b35)!important;opacity:1;cursor:not-allowed}
+body.entry-admitted :is(main,#station-menu,#panel,#transaction-confirm,#card-viewer,#gate-codex,.ds-surface-modal,.ds-confirm) :is(
+ .ds-action,.drawer-controls button,.station-prep-actions button,.side-enter,.atlas-commands button,.train-buy,.train-confirm button,
+ [data-open="story"],[data-claim-daily],[data-auto-equip],[data-equip-weapon],[data-equip-gear],[data-gear-kit],
+ .hero-detail-guide,.hero-detail-quick button,.mat-order button,.pool-order-buttons button,.station > button,[data-open="camp"],#copy-public-uid,
+ .trail-header #field-map,.trail-header #retreat-station,#pause
+)::before{content:none!important}
+body.entry-admitted :is(#panel,#gate-codex) :is(.dialog-head #dismiss,[data-close-hero-detail],[data-art-close],[data-codex-close]) {
+ background:url("../assets/runtime/pic/gui-v7/round_normal.png") center/100% 100% no-repeat!important;
+ border:0!important;box-shadow:none!important;color:#fff6e8!important;min-width:44px;min-height:44px;
+}
+body.entry-admitted :is(#panel,#gate-codex) :is(.dialog-head #dismiss,[data-close-hero-detail],[data-art-close],[data-codex-close]):active{
+ background-image:url("../assets/runtime/pic/gui-v7/round_pressed.png")!important
+}
+body.entry-admitted :is(#panel,#gate-codex) :is(.dialog-head #dismiss,[data-close-hero-detail],[data-art-close],[data-codex-close]):disabled{
+ background-image:url("../assets/runtime/pic/gui-v7/round_disabled.png")!important
+}
+body.entry-admitted #panel #panel-body :is(.atlas-tabs,.story-volumes,.mat-links,.pool-switch,.pool-tabs,.recruit-tabs) button:not([hidden]) {
+ background:transparent!important;border:5px solid transparent!important;
+ border-image:url("../assets/runtime/pic/gui-v7/tab_unselected.png") 22 60 fill / 7px 16px stretch!important;
+ color:#fff6e8!important;box-shadow:none!important;font-style:normal!important;min-height:44px
+}
+body.entry-admitted #panel #panel-body :is(.atlas-tabs,.story-volumes,.mat-links,.pool-switch,.pool-tabs,.recruit-tabs) button:is(.selected,[aria-current="page"],[aria-pressed="true"]){
+ border-image-source:url("../assets/runtime/pic/gui-v7/tab_selected.png")!important;color:#fff6e8!important
+}
+body.entry-admitted #panel #panel-body :is(.atlas-tabs,.story-volumes,.mat-links,.pool-switch,.pool-tabs,.recruit-tabs) button:disabled{
+ border-image-source:url("../assets/runtime/pic/gui-v7/tab_disabled.png")!important;color:#fff6e8!important
+}
+/* Unified dusk/leather and ledger surfaces; no stock art replaced or fabricated. */
+body.entry-admitted :is(#panel,.ds-confirm,.ds-surface-modal) .dialog-head,
+body.entry-admitted .station-title,body.entry-admitted .top {
+ background:linear-gradient(114deg,#3b253c,#231426 67%,#35233a);border-color:#bd995d;
+ box-shadow:inset 0 1px #e5bf7c60,inset 0 -2px #130c15; color:#fff6e8;
+}
+body.entry-admitted #panel .dialog-head h2{color:#f5d5a1}
+body.entry-admitted #panel:is([data-screen="shop"],[data-screen="daily"],[data-screen="camp"],[data-screen="roster"],[data-screen="archive"]) #panel-body,
+body.entry-admitted #panel #panel-body .sj-roster,
+body.entry-admitted #station-menu {
+ background:radial-gradient(ellipse at 50% 0,#fff9e8 0,#f3e6cc 65%,#e7d2b3);color:#271b35;
+}
+body.entry-admitted #panel #panel-body .sj-roster .atlas-card{background:#fff5e3;border-color:#af9161;color:#271b35}
+body.entry-admitted #panel #panel-body .sj-roster .atlas-seats button{background:#fff3df;border-color:#ae905f}
+body.entry-admitted #panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"],[data-screen="history"],[data-screen="expeditions"]) #panel-body {
+ background:radial-gradient(ellipse at 50% 0,#47304c,#281c35 70%);color:#fff6e8;
+}
+body.entry-admitted #panel #panel-body .summon-banner{border-color:#c69b61}
+body.entry-admitted #panel #panel-body .pool-odds{border-color:#a58353}
+body.entry-admitted main :is(.trail-header,.trail-ledger,.field-progress,.trail-progress,.party){
+ border-color:#ac8858;
+}
+body.entry-admitted main .party {background:linear-gradient(180deg,#37233b,#1f132a)}
+body.entry-admitted #battle-skills .battle-skill-choices button{min-width:44px;min-height:44px}
+body.entry-admitted :is(main,#station-menu,#panel,#transaction-confirm,#card-viewer,#gate-codex) :is(button,a):focus-visible {
+ outline:2px solid #78ead2!important;outline-offset:1px;box-shadow:none!important;
+}
+/* Live mileage ledger and readable paper notes. */
+body.entry-admitted main .map-base{
+ background:linear-gradient(100deg,#27192ae8,#3b2639e8);border:1px solid #bc935c;
+ border-bottom:0;padding:4px 7px;box-shadow:inset 0 1px #ebc68c45;border-radius:7px 7px 0 0;
+}
+body.entry-admitted main .map-base small {color:#e5c58f}
+body.entry-admitted main .map-base strong {color:#fff0c7;font-variant-numeric:tabular-nums}
+body.entry-admitted main .mile{
+ background:linear-gradient(105deg,#3b253c,#26192f);border-block:1px solid #b38b57;
+ color:#f3dfbb;box-shadow:inset 0 0 0 1px #1a101d;gap:5px;
+}
+body.entry-admitted main .mile b {color:#ffdfa1}
+body.entry-admitted main .mile progress{
+ height:8px;background:#1b1327;border:1px solid #a58255;border-radius:5px;overflow:hidden
+}
+body.entry-admitted main .mile progress::-webkit-progress-bar{background:#1b1327}
+body.entry-admitted main .mile progress::-webkit-progress-value{background:linear-gradient(90deg,#a17b42,#ffe3a2)}
+body.entry-admitted #panel[data-screen="shop"] #panel-body > .copy {color:#68516c}
+body.entry-admitted #panel #station-menu .log{background:#fdf4e5;border-color:#aa8b63;color:#271b35}
+body.entry-admitted main #pause{font-size:12px}

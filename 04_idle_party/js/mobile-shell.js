@@ -27,7 +27,7 @@ function fillDock(dock) {
     }
     const icon = document.createElement('img');
     icon.className = 'dock-emblem';
-    icon.src = 'assets/runtime/pic/atlas/nav-' + (screen === 'expeditions' ? 'story' : screen) + '.webp';
+    icon.src = 'assets/runtime/pic/gui-v7/nav_' + ({march:'expedition_compass',roster:'party_roster',expeditions:'dungeon_tome',draw:'recruit_invitation',shop:'shop_storefront'})[screen] + '.png';
     icon.alt = '';
     icon.draggable = false;
     const caption = document.createElement('span');
