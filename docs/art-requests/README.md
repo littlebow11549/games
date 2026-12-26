@@ -161,6 +161,7 @@
 | AR-104 | 無盡之戰 | 3-2 雷鼓高塔及 3-1 木橋、玻璃、鋼板 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
 | AR-105 | 無盡之戰 | 4-1 礦區岩層及工業地坪 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
 | AR-106 | 無盡之戰 | 4-2 熔爐鉚接鋼板 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
+| AR-107 | 無盡之戰 | 3-2、4-1、4-2 場景目標畫面、景物設定、專屬音效清單 | **待製作，先交第 1 批 3 張** | [需求單](2026-12-26_endless-war_3-2_4-1_4-2.md) | `03_endless_war/assets/source/pic/level3-4/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。
