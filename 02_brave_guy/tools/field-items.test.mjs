@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {registerHooks} from 'node:module';
 registerHooks({resolve(s,c,n){return n(s.split('?')[0],c);}});
-const {createBag,createDropClock,ITEMS,DROP,ITEM_SETS}=await import('../js/field-items.js');
+const {createBag,createDropClock,ITEMS,DROP,ITEM_SETS,ITEM_STAGES}=await import('../js/field-items.js');
 const {createBond,chooseAssist,bestHeading,BOND}=await import('../js/companion-assist.js');
 
 test('every item turns up once per bag and never twice in a row',()=>{
@@ -28,4 +28,11 @@ test('the assist fits the moment',()=>{
 });
 test('the straight shot faces the thickest group',()=>{
   const yaw=bestHeading({x:0,z:0},[{x:0,z:-5},{x:8,z:0},{x:9,z:.5},{x:7,z:-.5}]);assert.ok(Math.abs(yaw-Math.PI/2)<.2);assert.equal(bestHeading({x:0,z:0},[]),null);
+});
+test('fourteen stages have a named item set; the tutorial and the last fight have none',()=>{
+  assert.equal(Object.keys(ITEM_STAGES).length,14);assert.equal(ITEM_STAGES['1-0'],undefined);assert.equal(ITEM_STAGES['4-1'],undefined);
+  for(const s of Object.values(ITEM_STAGES))assert.ok(ITEM_SETS[s],s);
+});
+test('every item name is translated',async()=>{
+  const {readFileSync}=await import('node:fs');for(const l of['en','ja']){const src=readFileSync(new URL(`../js/lang_${l}.js`,import.meta.url),'utf8');for(const s of Object.values(ITEM_SETS))for(const n of Object.values(s))assert.ok(src.includes(`"${n}":`),l+' '+n);}
 });

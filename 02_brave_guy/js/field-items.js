@@ -1,7 +1,7 @@
 // Random items: defeated enemies drop them, the player carries one and uses it with one button.
 // Drops, throws and traps live here; damage goes through the callbacks supplied by main.js.
 import * as THREE from '../vendor/three/three.module.min.js';
-import { itemModel, tossedModel, puddleTexture, fuseSpark } from './item-models.js?v=20261226live';
+import { itemModel, tossedModel, puddleTexture, fuseSpark, glides } from './item-models.js?v=20261226items';
 
 export const ITEMS = Object.freeze({
   toss: { count: 6, spread: 1.15, range: 7, speed: 17, mult: .8, kb: 5, width: .55 },
@@ -14,8 +14,15 @@ export const DROP = Object.freeze({ first: 6, kills: 25, gap: 8, field: 2, life:
 // Names per place; the behaviour is the same everywhere.
 export const ITEM_SETS = Object.freeze({
   campus: { toss: '亂丟文具', bomb: '期限鬧鐘', roll: '籃球', slip: '打翻的水桶', decoy: '假裝在上課的紙板人' },
+  night: { toss: '松果石頭', bomb: '南瓜燈', roll: '木桶', slip: '黏樹液', decoy: '稻草人' },
+  office: { toss: '亂丟文件', bomb: '過熱印表機', roll: '辦公椅', slip: '打翻的咖啡', decoy: '假裝在加班的紙板人' },
 });
-export const ITEM_STAGES = Object.freeze({ '1-2': 'campus' }); // more stages follow once they have their own themed items
+// 1-0 teaches the basics and 4-1 is his fight alone: neither has items or a companion's help.
+export const ITEM_STAGES = Object.freeze({
+  '1-1': 'campus', '1-2': 'campus', '1-3': 'campus', '1-4': 'campus', '2-1': 'night', '2-2': 'night',
+  '3-0': 'office', '3-1': 'office', '3-2': 'office', '3-3': 'office', '3-4': 'office', '3-5': 'office', '3-6': 'office', '3-7': 'office',
+});
+const FIRST = Object.freeze({ '3-0': 2 }); // a five-enemy stage still gets one item
 
 /** Every kind turns up once before any repeats, and never twice in a row. */
 export function createBag(random = Math.random) {
@@ -26,8 +33,8 @@ export function createBag(random = Math.random) {
   };
 }
 /** Kill counter for drops. */
-export function createDropClock() {
-  let left = DROP.first, wait = 0, boss = DROP.bossFirst;
+export function createDropClock(first = DROP.first) {
+  let left = first, wait = 0, boss = DROP.bossFirst;
   return {
     tick(dt) { wait = Math.max(0, wait - dt); },
     kill(onField) { left--; if (left > 0 || wait > 0 || onField >= DROP.field) return false; left = DROP.kills; wait = DROP.gap; return true; },
@@ -39,7 +46,7 @@ const flat = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const SAFE = 0x5ff2e0; // player-side cyan; red and orange stay reserved for attack warnings
 
 export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constrain, open, aim, notice, ready = () => true, random = Math.random }) {
-  let puddle = null, set = null, held = null, clock = null, bag = null;
+  let puddle = null, theme = 'campus', set = null, held = null, clock = null, bag = null;
   const drops = [], live = [];
   const free = (root) => { scene.remove(root); root.traverse((o) => { if (o.userData.shared) return; o.geometry?.dispose(); for (const m of [].concat(o.material || [])) { if (m.map !== puddle) m.map?.dispose(); m.dispose(); } }); };
   const place = (root, p, y) => { root.position.set(p.x, y, p.z); scene.add(root); return root; };
@@ -50,18 +57,18 @@ export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constr
 
   function drop(at, kind = bag()) {
     const p = new THREE.Vector3(at.x, 0, at.z); constrain(p, .6, hero.pos);
-    const root = new THREE.Group(), model = itemModel(kind); model.position.y = .85; root.add(model);
+    const root = new THREE.Group(), model = itemModel(kind, theme); model.position.y = .85; root.add(model);
     const ring = new THREE.Mesh(new THREE.RingGeometry(.62, .78, 36), new THREE.MeshBasicMaterial({ color: SAFE, transparent: true, opacity: .95, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.y = .05;
     const pad = disc(.62, SAFE, .22); pad.position.y = .045; root.add(ring, pad);
     drops.push({ kind, pos: p, t: 0, root: place(root, p, 0), model }); fx.ring(p, .2, 1.8, SAFE, .5); sfx('pickup_drop');
   }
 
   const USE = {
-    toss(yaw) { const d = ITEMS.toss; for (let i = 0; i < d.count; i++) { const a = yaw + (i / (d.count - 1) - .5) * d.spread; live.push({ kind: 'toss', pos: hero.pos.clone(), yaw: a, left: d.range, t: -i * .025, root: place(tossedModel(i), hero.pos, 1.2) }); } },
-    bomb(yaw) { const to = reach(hero.pos, yaw, ITEMS.bomb.ahead), root = place(new THREE.Group().add(itemModel('bomb'), fuseSpark()), hero.pos, 1.2), mark = disc(ITEMS.bomb.radius, SAFE, .16); place(mark, to, .05); live.push({ kind: 'bomb', from: hero.pos.clone(), pos: to, t: 0, beep: 0, root, mark }); },
-    roll(yaw) { live.push({ kind: 'roll', pos: reach(hero.pos, yaw, .8), vx: Math.sin(yaw), vz: Math.cos(yaw), t: 0, bounces: 0, hit: new Set(), root: place(itemModel('roll'), hero.pos, .5) }); },
-    slip(yaw) { const p = reach(hero.pos, yaw, ITEMS.slip.ahead), root = new THREE.Group(), pool = new THREE.Mesh(new THREE.PlaneGeometry(ITEMS.slip.radius * 2.3, ITEMS.slip.radius * 2.3), new THREE.MeshBasicMaterial({ map: puddle ??= puddleTexture(), transparent: true, depthWrite: false, toneMapped: false })), rim = new THREE.Mesh(new THREE.RingGeometry(.86, .92, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, toneMapped: false })), pail = itemModel('slip'); pool.rotation.x = rim.rotation.x = -Math.PI / 2; pool.rotation.z = random() * 6; pool.position.y = .04; rim.position.y = .05; pail.rotation.set(0, random() * 6, 1.45); pail.position.y = .36; root.add(pool, rim, pail); live.push({ kind: 'slip', pos: p, t: 0, slid: new Map(), root: place(root, p, 0), pool, rim }); },
-    decoy(yaw) { const p = reach(hero.pos, yaw, ITEMS.decoy.ahead), root = place(itemModel('decoy'), p, .8); root.scale.setScalar(1.2); root.rotation.y = yaw + Math.PI; live.push({ kind: 'decoy', pos: p, t: 0, root, yaw: yaw + Math.PI }); fx.ring(p, .3, 3, SAFE, .5); },
+    toss(yaw) { const d = ITEMS.toss; for (let i = 0; i < d.count; i++) { const a = yaw + (i / (d.count - 1) - .5) * d.spread; live.push({ kind: 'toss', pos: hero.pos.clone(), yaw: a, left: d.range, t: -i * .025, root: place(tossedModel(i, theme), hero.pos, 1.2) }); } },
+    bomb(yaw) { const to = reach(hero.pos, yaw, ITEMS.bomb.ahead), root = place(new THREE.Group().add(itemModel('bomb', theme), fuseSpark()), hero.pos, 1.2), mark = disc(ITEMS.bomb.radius, SAFE, .16); place(mark, to, .05); live.push({ kind: 'bomb', from: hero.pos.clone(), pos: to, t: 0, beep: 0, root, mark }); },
+    roll(yaw) { live.push({ kind: 'roll', pos: reach(hero.pos, yaw, .8), vx: Math.sin(yaw), vz: Math.cos(yaw), t: 0, bounces: 0, hit: new Set(), root: place(new THREE.Group().add(itemModel('roll', theme)), hero.pos, .5) }); },
+    slip(yaw) { const p = reach(hero.pos, yaw, ITEMS.slip.ahead), root = new THREE.Group(), pool = new THREE.Mesh(new THREE.PlaneGeometry(ITEMS.slip.radius * 2.3, ITEMS.slip.radius * 2.3), new THREE.MeshBasicMaterial({ map: puddle, transparent: true, depthWrite: false, toneMapped: false })), rim = new THREE.Mesh(new THREE.RingGeometry(.86, .92, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, toneMapped: false })), pail = itemModel('slip', theme); pool.rotation.x = rim.rotation.x = -Math.PI / 2; pool.rotation.z = random() * 6; pool.position.y = .04; rim.position.y = .05; pail.rotation.set(0, random() * 6, 1.45); pail.position.y = .36; root.add(pool, rim, pail); live.push({ kind: 'slip', pos: p, t: 0, slid: new Map(), root: place(root, p, 0), pool, rim }); },
+    decoy(yaw) { const p = reach(hero.pos, yaw, ITEMS.decoy.ahead), root = place(itemModel('decoy', theme), p, .8); root.scale.setScalar(1.2); root.rotation.y = yaw + Math.PI; live.push({ kind: 'decoy', pos: p, t: 0, root, yaw: yaw + Math.PI }); fx.ring(p, .3, 3, SAFE, .5); },
   };
 
   const TICK = {
@@ -90,7 +97,8 @@ export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constr
           if (++c.bounces > d.bounces) return true; c.hit.clear(); fx.ring(c.pos, .2, 1.5, SAFE, .25); sfx('ball_bounce');
         }
       }
-      c.root.position.set(c.pos.x, .5 + Math.abs(Math.sin(c.t * 9)) * .28, c.pos.z); c.root.rotation.y = Math.atan2(c.vx, c.vz); c.root.children[0].rotation.x += d.speed * dt / .5;
+      const glide = glides(theme); c.root.position.set(c.pos.x, .5 + (glide ? 0 : Math.abs(Math.sin(c.t * 9)) * .28), c.pos.z); c.root.rotation.y = Math.atan2(c.vx, c.vz);
+      if (glide) c.root.children[0].rotation.y += dt * 11; else c.root.children[0].rotation.x += d.speed * dt / .5;
       const fresh = around(c.pos, d.width).filter((e) => !c.hit.has(e)); if (fresh.length) { fresh.forEach((e) => c.hit.add(e)); strike(fresh, d.mult, { from: was, kb: d.kb, launch: d.launch }); }
       return c.t >= d.life;
     },
@@ -109,8 +117,8 @@ export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constr
   const finish = (c) => { free(c.root); if (c.mark) free(c.mark); };
 
   return {
-    get active() { return !!set; }, get held() { return held; }, get name() { return held && set[held]; }, get drops() { return drops.map((d) => ({ kind: d.kind, x: d.pos.x, z: d.pos.z })); }, get live() { return live.map((c) => c.kind); },
-    start(stage) { this.clear(); set = ITEM_SETS[ITEM_STAGES[stage]] || null; held = null; clock = createDropClock(); bag = createBag(random); },
+    get active() { return !!set; }, get theme() { return set ? theme : null; }, get held() { return held; }, get name() { return held && set[held]; }, get drops() { return drops.map((d) => ({ kind: d.kind, x: d.pos.x, z: d.pos.z })); }, get live() { return live.map((c) => c.kind); },
+    start(stage) { this.clear(); theme = ITEM_STAGES[stage] || 'campus'; set = ITEM_SETS[ITEM_STAGES[stage]] || null; if (set) puddle = puddleTexture(theme); held = null; clock = createDropClock(FIRST[stage]); bag = createBag(random); },
     clear() { drain(drops, (d) => free(d.root)); drain(live, finish); },
     give(kind) { if (set) held = kind; }, drop,
     onKill(e) { if (set && ready() && !e.def.boss && clock.kill(drops.length)) drop(e.pos); },

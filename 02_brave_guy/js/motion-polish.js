@@ -1,4 +1,4 @@
-import {performances} from './actor-performance.js?v=20261226live';
+import {performances} from './actor-performance.js?v=20261226items';
 // Upper-body weight shifts leave authored leg/foot tracks and the exact release
 // pose untouched. Shared rigs retain separate role profiles and casting beats.
 const anatomy={

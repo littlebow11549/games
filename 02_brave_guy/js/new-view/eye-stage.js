@@ -3,18 +3,18 @@
 import * as T from '../../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from '../../vendor/three/addons/utils/BufferGeometryUtils.js';
-import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stage-art/route-data.js?v=20261226live';
-import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261226live';
-import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226live';
-import {traceOutline} from './outline.js?v=20261226live';
-import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226live';
-import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261226live';
-import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226live';
-import {buildVaultDoor} from './vault-door.js?v=20261226live';
-import {dressFx,fxSamples} from './campus-fx.js?v=20261226live';
-import {EYE_THEMES} from './eye-themes.js?v=20261226live';
+import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stage-art/route-data.js?v=20261226items';
+import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261226items';
+import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226items';
+import {traceOutline} from './outline.js?v=20261226items';
+import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226items';
+import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261226items';
+import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226items';
+import {buildVaultDoor} from './vault-door.js?v=20261226items';
+import {dressFx,fxSamples} from './campus-fx.js?v=20261226items';
+import {EYE_THEMES} from './eye-themes.js?v=20261226items';
 
-import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261226live';
+import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261226items';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
 const PI=Math.PI,DAIS=.24;
