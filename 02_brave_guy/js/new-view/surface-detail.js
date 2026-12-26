@@ -1,14 +1,15 @@
 // AR-075-M1: reversible surface relief. Reuses the authored colour sheets.
 import * as T from '../../vendor/three/three.module.min.js';
+import {MATERIAL_PROFILES} from './material-profiles.js';
 export const MATERIAL_DETAIL=typeof location!=='undefined'&&new URLSearchParams(location.search).get('materials')==='new';
 
 // New source images are stored separately; these names are stable material slots.
 const asset=new URL('../../assets/runtime/stage-art/surface-v2/',import.meta.url);
-const slots={floor:'brave_guy_material01_forest_slate_v2.png',rock:'brave_guy_material02_moss_rock_v2.png',water:'brave_guy_material03_clear_water_v2.png'};
+export const MATERIAL_ASSET_FILES={floor:'brave_guy_material01_forest_slate_v2.png',rock:'brave_guy_material02_moss_rock_v2.png',water:'brave_guy_material03_clear_water_v2.png',wood:'brave_guy_material04_oak_v2.png',carpet:'brave_guy_material05_carpet_v2.png',marble:'brave_guy_material06_marble_v2.png',pavers:'brave_guy_material07_pavers_v2.png',court:'brave_guy_material08_court_v2.png',jade:'brave_guy_material09_jade_v2.png',obsidian:'brave_guy_material10_obsidian_v2.png',plaster:'brave_guy_material11_plaster_v2.png',brass:'brave_guy_material12_brass_v2.png'};
 export async function loadSurfaceArt(renderer,kinds){
  const out={},loader=new T.TextureLoader();
  const loads=await Promise.allSettled(kinds.map(async kind=>{
-  const t=await loader.loadAsync(new URL(slots[kind],asset).href);
+  const t=await loader.loadAsync(new URL(MATERIAL_ASSET_FILES[kind],asset).href);
   t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;
   t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());out[kind]=t;
  }));
@@ -17,8 +18,15 @@ export async function loadSurfaceArt(renderer,kinds){
  return out;
 }
 
+export async function loadStageSurfaces(renderer,id){
+ const p=MATERIAL_PROFILES[id];if(!p)throw Error('Missing material profile '+id);
+ const kinds=[p.floor,p.wall,p.trim,p.rock?'rock':null,p.water?'water':null,p.metal?'brass':null].filter(Boolean);
+ const maps=await loadSurfaceArt(renderer,[...new Set(kinds)]);
+ return {floor:maps[p.floor],wall:maps[p.wall],trim:maps[p.trim],rock:maps.rock,water:maps.water,metal:maps.brass,profile:p};
+}
+
 // Height follows authored material structure, without the V1 synthetic sine grain.
-export function reliefMaps(image,{rock=false,size=1024}={}){
+export function reliefMaps(image,{rock=false,size=512}={}){
  let pixels=null;
  if(image){const cv=document.createElement('canvas');cv.width=cv.height=size;
   const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0,size,size);pixels=ctx.getImageData(0,0,size,size).data;}
@@ -34,11 +42,11 @@ export function reliefMaps(image,{rock=false,size=1024}={}){
  const texture=data=>{const t=new T.DataTexture(data,size,size,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;};
  return {bump:texture(height),roughness:texture(rough)};
 }
-export function dressSurface(material,keep,{rock=false,albedo}={}){
+export function dressSurface(material,keep,{rock=false,albedo,size=512}={}){
  if(!MATERIAL_DETAIL||material.userData.surfaceDetail)return;
- const maps=reliefMaps((albedo||material.map)?.image,{rock});
+ const maps=reliefMaps((albedo||material.map)?.image,{rock,size});
  material.bumpMap=keep(maps.bump);material.roughnessMap=keep(maps.roughness);
- material.bumpScale=rock?.12:.035;material.roughness=1;material.userData.surfaceDetail=true;
+ material.bumpScale=rock?.12:.035;material.roughness=Math.min(1,(material.roughness??.7)*1.15);material.userData.surfaceDetail=true;
  if(rock&&albedo){
   const before=material.onBeforeCompile,key=material.customProgramCacheKey();
   material.onBeforeCompile=(s,r)=>{

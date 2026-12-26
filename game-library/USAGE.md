@@ -136,7 +136,5 @@
 | E45 | 關卡底材分層與缺圖回退 | - | layered-terrain | 不適用 | 適用 | 評測 | 適用 | 適用 | [共用技能庫逐作紀錄](https://github.com/littlebow11549/skill-library/blob/main/notes/games/handoffs/2026-12-26-layered-terrain.md) · [EW-TEX-01](../docs/handoffs/2026-12-26-endless-war-terrain.md) |
 | E46 | 目標圖與遊戲內材質對照 | - | scene-match | 不適用 | 適用 | 評測 | 適用 | 適用 | [中樞、影廊與燭龍祭壇](../docs/handoffs/2026-12-26-endless-war-kunlun.md) 分開驗場景與戰鬥。[逐作判斷](https://github.com/littlebow11549/skill-library/blob/main/notes/games/handoffs/2026-12-26-scene-match.md) |
 
-## 2026-12-26 勇氣超人 AR-075-M1
-S05／T11：候選 `?materials=new` 實作既有色圖衍生的線性凹凸／粗糙度、森林岩石與程序動水，沿用已歸檔波特及喵來神掌參考。同場取景、19 項測試及場景自動 7/7 通過；實體手機與使用者驗收待辦。其他三作未改。[逐作證據](../docs/handoffs/2026-12-26-brave-guy-materials-water.md)。
-
-AR-075-M1 V2：使用者退回 V1 畫質後，沿用材質光影／VIS-01，內建 imagegen 原生1254²色圖、1024²資料圖、岩石三向投影與雙層動水已接森林／校園代表樣。780×1688 Chromium高畫質取景無錯誤；18項focused測試通過，真機仍未驗。[返工證據](../docs/handoffs/2026-12-26-brave-guy-materials-water.md#v2使用者退回畫質好差2026-12-26)。
+## 2026-12-26 勇氣超人 AR-075-M1 全16關
+採用 S05／T11／材質光影與 imagegen 原創材質。16關各自指定地板及牆面，木材／地毯／大理石／鋪石／球場／玉石／黑曜石按場景使用；標準模型表面資料、建築與室內牆面細節、有水處動水均接入候選。全16關本機手機尺寸可移動、可觸控攻擊，無缺檔／例外／shader error；原生觸控搖桿測試通過。20項相關測試通過。真機效能與使用者視覺驗收待辦。[逐關證據](../docs/handoffs/2026-12-26-brave-guy-materials-water.md)。

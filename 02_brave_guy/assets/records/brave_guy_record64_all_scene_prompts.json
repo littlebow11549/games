@@ -1,0 +1,53 @@
+{
+  "generator": "OpenAI built-in imagegen",
+  "upscaled": false,
+  "requested_size": "2048 square; actual sizes in record63",
+  "prompt_prefix": "Use case stylized-concept; single production 3D game seamless albedo, native high resolution square 2048x2048 requested; flat orthographic edge-to-edge material only; premium richly detailed hand-painted realism; readable medium scale structure and crisp natural detail; neutral diffuse lighting; no baked directional light, shadow or highlight; tileable four edges, no perspective, vignette, frame, text, scene or characters.",
+  "materials": [
+    {
+      "key": "wood",
+      "prompt_description": "Warm medium brown aged oak parquet planks, staggered long boards about 7 across, natural readable grain, beveled seams, worn walking paths, restrained knots and subtle scratches. For a dorm and executive office. No loose objects.",
+      "file": "brave_guy_material04_oak_v2.png"
+    },
+    {
+      "key": "carpet",
+      "prompt_description": "Blue-gray commercial woven carpet tiles, finely looped fibers with medium scale heathered yarn variation, a subtle 4 by 4 tile layout, compressed walking wear, clean modern office material. Neutral desaturated gray so tinting for different office rooms remains possible. No patterns or symbols.",
+      "file": "brave_guy_material05_carpet_v2.png"
+    },
+    {
+      "key": "marble",
+      "prompt_description": "Cream ivory limestone and marble floor tiles in large rectangular staggered slabs, fine warm gray veins, tiny pores, softly worn bevels and thin recessed joints, restrained prestigious office lobby surface. No gold decoration or symbols.",
+      "file": "brave_guy_material06_marble_v2.png"
+    },
+    {
+      "key": "pavers",
+      "prompt_description": "Aged warm gray courtyard cobblestone pavers, about 7 by 9 irregular rectangular stones, rounded worn edges, thin mortar joints, sparse moss only in joints, subtle damp marks, readable mineral planes. Desaturated neutral stone for campus courtyard and village street.",
+      "file": "brave_guy_material07_pavers_v2.png"
+    },
+    {
+      "key": "court",
+      "prompt_description": "Fine grain desaturated blue-gray outdoor acrylic sports-court rubber and asphalt material, medium scale worn shoe scuffs and a few hairline cracks, patches of rubbed lighter aggregate. No court lines, painted marks, text or large debris; line markings will be drawn in the game.",
+      "file": "brave_guy_material08_court_v2.png"
+    },
+    {
+      "key": "jade",
+      "prompt_description": "Deep desaturated jade green polished stone floor slabs, restrained pale green mineral veins and occasional narrow aged brass inlay along selected joints, worn chamfer edges, slight rubbed wear. Treasury room surface. No emblems, coins, numbers or lettering.",
+      "file": "brave_guy_material09_jade_v2.png"
+    },
+    {
+      "key": "obsidian",
+      "prompt_description": "Charcoal blue-black glassy obsidian stone slabs for a sinister fantasy hall, large angular mineral fracture planes, subtle restrained emerald mineral inclusions inside cracks, worn glassy facets and tiny chips. No glowing runes, no neon light, no text, no floating rocks.",
+      "file": "brave_guy_material10_obsidian_v2.png"
+    },
+    {
+      "key": "plaster",
+      "prompt_description": "Neutral warm light gray lime plaster wall surface, elegant subtle trowel layers, medium scale mottling, small age cracks and fine mineral pores, crafted painterly realism. No masonry joints, objects, panels, drips or stains that imply gravity, suitable for tinting interior walls and ceilings.",
+      "file": "brave_guy_material11_plaster_v2.png"
+    },
+    {
+      "key": "brass",
+      "prompt_description": "Aged brushed brass metal surface, muted warm gold, fine directional machining grain with medium scale rubbed polish, subtle oxidation in patches and restrained hairline scratches. No bolts, plates, inscriptions, border or objects.",
+      "file": "brave_guy_material12_brass_v2.png"
+    }
+  ]
+}

@@ -8,13 +8,13 @@ import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=
 import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226vw';
 import {traceOutline} from './outline.js?v=20261226vw';
 import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226vw';
-import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261226mat2';
-import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226vw';
+import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261226mat3';
+import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226mat3';
 import {buildVaultDoor} from './vault-door.js?v=20261226vw';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261226vw';
-import {EYE_THEMES} from './eye-themes.js?v=20261226vw';
+import {EYE_THEMES} from './eye-themes.js?v=20261226mat3';
 
-import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadSurfaceArt} from './surface-detail.js';
+import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
 const PI=Math.PI,DAIS=.24;
@@ -55,7 +55,7 @@ export async function prepareEyeStage(id,{renderer,quality}){
   ]);
   const bad=loads.find(l=>l.status==='rejected');
   if(bad){for(const l of loads)if(l.status==='fulfilled'&&l.value){if(l.value.scene)freeModel(l.value);else l.value.dispose();}throw bad.reason;}
-  const detailArt=MATERIAL_DETAIL&&id==='2-1'?await loadSurfaceArt(renderer,['floor','rock','water']):null;
+  const detailArt=MATERIAL_DETAIL?await loadStageSurfaces(renderer,id):null;
   const [floorMap,foliage,horizon,grass,wallMap,brassMap,...rest]=loads.map(l=>l.value);
   const kits=Object.fromEntries((theme.campus||[]).map((f,i)=>[f,rest[i]])),gltf=new Map(glbs.map((f,i)=>[f,rest[(theme.campus||[]).length+i]]));
   let used=false;
@@ -107,7 +107,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;shared.wind.value=calm?.25:1;
   const root=new T.Group();root.name=id+' | Eye level';
   const own=[],keep=o=>(own.push(o),o),low=quality?.shadows===false;
-  Object.values(detailArt||{}).forEach(keep);
+  new Set(Object.values(detailArt||{}).filter(t=>t?.isTexture)).forEach(keep);
   const world=sun.parent,hidden=world.children.filter(o=>o.visible&&!o.isLight&&o!==sun.target);hidden.forEach(o=>o.visible=false);
   const hemi=world.children.find(o=>o.isHemisphereLight);
   const before={background:scene.background,fog:scene.fog,color:sun.color.clone(),intensity:sun.intensity,hemi:hemi?.intensity};
@@ -126,10 +126,10 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   const far=outdoor?0:13,frame=[[rect[0]-far,rect[1]-far],[rect[2]+far,rect[1]-far],[rect[2]+far,rect[3]+far],[rect[0]-far,rect[3]+far]].map(([x,y])=>({x,y}));
 
   // ---- walking surface, kerb, raised surround
-  const floor=makeCinematicFloor(ground,data.walkExtents,detailArt?.floor||floorMap,{...data.floor,...theme.floorStyle});keep(floor.geometry);keep(floor.material);keep(floorMap);floor.receiveShadow=true;root.add(floor);
-  dressSurface(floor.material,keep);
+  const floor=makeCinematicFloor(ground,data.walkExtents,detailArt?.floor||floorMap,{...data.floor,...theme.floorStyle,...(detailArt?{tile:detailArt.profile.tile,tint:detailArt.profile.tint||'#ffffff',baseMix:0,saturation:1,roughness:detailArt.profile.roughness}:{})});keep(floor.geometry);keep(floor.material);keep(floorMap);floor.receiveShadow=true;root.add(floor);
+  dressSurface(floor.material,keep,{size:1024});
   if(theme.mark)markFloor(floor.material,theme,game.encounter,game.framing,rect);
-  const kerbMap=keep(surfaceTexture('kerb',theme.kerb||'#b9a7a0')),kerbMat=keep(propMaterial(detailArt?.rock||kerbMap));
+  const kerbMap=keep(surfaceTexture('kerb',theme.kerb||'#b9a7a0')),kerbMat=keep(propMaterial(detailArt?.rock||detailArt?.floor||kerbMap));
   const profile=[[0,-.04,.60],[0,DAIS-.03,.42],[.05,DAIS,.36],[.34,DAIS,.02]];
   add(dark(mergeGeometries(rings.map(r=>strip(r.points,r.hole?-1:1,profile)))),kerbMat,'Kerb');
   const contact=keep(new T.ShaderMaterial({name:'Kerb shade',transparent:true,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,side:T.DoubleSide,
@@ -145,12 +145,12 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
     add(mergeGeometries(topShapes),turf,'Verge');
   }else{
     const s=theme.surround,g=mergeGeometries(topShapes),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/s.tile,uv.getY(i)/s.tile);
-    const m=new T.MeshStandardMaterial({map:keep(surfaceTexture(s.kind,s.color,s.accent)),roughness:.85});dressSurface(m,keep);seeThrough(m);keep(m);add(g,m,'Raised surround').receiveShadow=true;
+    const m=new T.MeshStandardMaterial({map:detailArt?.floor||keep(surfaceTexture(s.kind,s.color,s.accent)),color:0xffffff,roughness:detailArt?.profile.roughness??.85});dressSurface(m,keep);seeThrough(m);keep(m);add(g,m,'Raised surround').receiveShadow=true;
     if(horizon){horizon.colorSpace=T.SRGBColorSpace;horizon.wrapS=T.RepeatWrapping;keep(horizon);}if(grass)keep(grass);
   }
 
   if(theme.court){
-    const [cx,cz,w,d]=theme.court,m=new T.MeshStandardMaterial({map:keep(courtTexture(w,d)),roughness:.8,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});keep(m);
+    const [cx,cz,w,d]=theme.court,m=new T.MeshStandardMaterial({map:keep(courtTexture(w,d,detailArt?.floor?.image)),roughness:.8,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});keep(m);
     dressSurface(m,keep);
     const g=new T.PlaneGeometry(w,d).rotateX(-PI/2).translate(cx,.012,cz);add(g,m,'Painted court').receiveShadow=true;
   }
@@ -184,7 +184,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
     shift.makeTranslation(-mid.x,-box.min.y,-mid.z);
     source.traverse(o=>{
       if(!o.isMesh)return;
-      for(const m of[].concat(o.material)){if(!m.userData.eye){m.userData.eye=true;if(brassMap&&m.name==='bronze'){m.map?.dispose();m.map=brassMap;}m.metalness=0;m.metalnessMap=null;m.roughness=Math.max(.7,m.roughness);if(/rock|stone|slate/i.test(file))dressSurface(m,keep,{rock:true,albedo:detailArt?.rock});else if(/wood|crate|bench|planter/i.test(file))dressSurface(m,keep);seeThrough(m);const lift=Object.entries(theme.lift||{}).find(([k])=>file.includes(k))?.[1]??theme.modelLift;if(lift){m.emissiveMap=m.map;m.emissive=new T.Color(lift);m.emissiveIntensity=1;}}}
+      for(const m of[].concat(o.material)){if(!m.userData.eye){m.userData.eye=true;if(brassMap&&m.name==='bronze'){m.map?.dispose();m.map=brassMap;}m.metalness=0;m.metalnessMap=null;m.roughness=Math.max(.7,m.roughness);if(/rock|stone|slate/i.test(file))dressSurface(m,keep,{rock:true,albedo:detailArt?.rock});else if(m.map&&!m.transparent)dressSurface(m,keep,{size:256});seeThrough(m);const lift=Object.entries(theme.lift||{}).find(([k])=>file.includes(k))?.[1]??theme.modelLift;if(lift){m.emissiveMap=m.map;m.emissive=new T.Color(lift);m.emissiveIntensity=1;}}}
       const batch=new T.InstancedMesh(o.geometry,o.material,list.length);batch.name='Model / '+file.split('/').pop();
       list.forEach((p,i)=>{pivot.position.set(p.x,p.y,p.z);pivot.rotation.set(0,p.yaw||0,0);pivot.scale.set(p.w/size.x,p.h/size.y,p.d/size.z);pivot.updateMatrix();batch.setMatrixAt(i,part.multiplyMatrices(pivot.matrix,shift).multiply(o.matrixWorld));});
       batch.castShadow=!low;batch.receiveShadow=true;batch.computeBoundingSphere();root.add(batch);own.push(batch);if(wall)attached.push([wall,batch]);
@@ -220,9 +220,9 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   let sides=[],dome=null;
   const arenas=[];for(let k=0;k<Math.max(1,game.framing.waveCount||1);k++){const a=game.encounter.objective(k);if(a)arenas.push(a);}
   let start=null;{const {rows,cell}=game.meta,mid=Math.floor(rows.length/2);rows.forEach((row,j)=>{const i=row.indexOf('S');if(i>=0)start={x:(i-mid)*cell,z:(j-mid)*cell};});}
-  const env={root,arenas,start,ponds,add,keep,own,rect,rings,outer,holes,solid,taken,props,theme,kits,foliage,leafMat,turf,rng,low,DAIS};
+  const env={detailArt,root,arenas,start,ponds,add,keep,own,rect,rings,outer,holes,solid,taken,props,theme,kits,foliage,leafMat,turf,rng,low,DAIS};
   if(theme.room){
-    const room=buildRoom(rect,wallMap?{...theme.room,maps:{wall:wallMap.image,brass:brassMap.image,wallGain:tex.wallGain,brassGain:tex.brassGain},...tex.room,vaultX:placed.find(p=>p.glb===BUILT_VAULT)?.x}:theme.room),mat=keep(propMaterial(keep(room.atlas)));
+    const room=buildRoom(rect,wallMap?{...theme.room,maps:{wall:wallMap.image,brass:brassMap.image,wallGain:tex.wallGain,brassGain:tex.brassGain},...tex.room,vaultX:placed.find(p=>p.glb===BUILT_VAULT)?.x}:theme.room),mat=keep(propMaterial(keep(room.atlas),{detail:detailArt?.wall,trim:detailArt?.trim||detailArt?.metal}));
     sides=room.sides.map(s=>({mesh:add(s.geometry,mat,'Wall '+s.name),name:s.name,seen:s.seen}));
     add(room.ceiling,mat,'Ceiling');
   }else{
@@ -288,11 +288,12 @@ function lightPools(o,theme,placed,practicals,{root,own,keep,pivot,rect}){
 }
 
 // A basketball court painted flat: the long side runs along x.
-function courtTexture(w,d){
+function courtTexture(w,d,image){
   const k=1024/w,c=document.createElement('canvas');c.width=1024;c.height=Math.round(d*k);const g=c.getContext('2d'),r=rng(77),H=c.height;
   g.fillStyle='#c9693f';g.fillRect(0,0,1024,H);g.fillStyle='#5a66b8';g.fillRect(k,k,1024-2*k,H-2*k);
   g.fillStyle='#c9693f';for(const x of[k,1024-6.8*k])g.fillRect(x,H/2-2.45*k,5.8*k,4.9*k);g.beginPath();g.arc(512,H/2,1.8*k,0,7);g.fill();
   for(let i=0;i<2600;i++){g.fillStyle=r()<.5?'#ffffff0d':'#1a10400f';const s=2+r()*9;g.fillRect(r()*1024,r()*H,s*2.2,s*.5);}
+  if(image){g.save();g.globalCompositeOperation='soft-light';g.globalAlpha=.74;const scale=4*k;for(let y=0;y<H;y+=scale)for(let x=0;x<1024;x+=scale)g.drawImage(image,x,y,scale,scale);g.restore();}
   g.strokeStyle='#fff4e2';g.lineWidth=.12*k;g.strokeRect(k,k,1024-2*k,H-2*k);g.beginPath();g.moveTo(512,k);g.lineTo(512,H-k);g.stroke();
   g.beginPath();g.arc(512,H/2,1.8*k,0,7);g.stroke();
   for(const [x,s] of[[k,1],[1024-k,-1]]){g.strokeRect(Math.min(x,x+s*5.8*k),H/2-2.45*k,5.8*k,4.9*k);g.beginPath();g.arc(x+s*5.8*k,H/2,1.8*k,0,7);g.stroke();g.beginPath();g.ellipse(x+s*1.5*k,H/2,6.7*k,Math.min(6.7*k,H/2-1.6*k),0,s>0?-PI/2:PI/2,s>0?PI/2:PI*1.5);g.stroke();}
@@ -336,7 +337,7 @@ function markFloor(material,theme,encounter,framing,rect){
 }
 
 // Lawns, planting, trees, boundary walls and distant buildings of the open-air stages.
-function dressYard({root,arenas,start,ponds,add,keep,own,rect,rings,holes,solid,taken,props,theme,kits,foliage,leafMat,turf,low}){
+function dressYard({detailArt,root,arenas,start,ponds,add,keep,own,rect,rings,holes,solid,taken,props,theme,kits,foliage,leafMat,turf,low}){
   const pivot=new T.Object3D(),r=rng(theme.seed||41);
   const put=(name,geometry,material,list)=>{
     if(!list.length)return;const m=new T.InstancedMesh(geometry,material,list.length);m.name=name;
@@ -357,7 +358,7 @@ function dressYard({root,arenas,start,ponds,add,keep,own,rect,rings,holes,solid,
   const sheets=new Map();
   const piece=(file,name)=>{
     const g=kits[file];g.scene.updateMatrixWorld(true);let mesh=null;g.scene.traverse(o=>{if(o.isMesh&&(!name||o.name===name))mesh=o;});if(!mesh)throw Error('Missing campus piece '+name);
-    if(!sheets.has(file)){mesh.material.map.anisotropy=4;sheets.set(file,keep(propMaterial(mesh.material.map)));}
+    if(!sheets.has(file)){mesh.material.map.anisotropy=4;sheets.set(file,keep(propMaterial(mesh.material.map,{detail:detailArt?.wall,trim:detailArt?.trim})));}
     const geo=keep(mesh.geometry.clone());geo.applyMatrix4(mesh.matrixWorld);if(!geo.attributes.color)dark(geo);
     if(theme.windowGlow){const c=geo.attributes.color;for(let i=0;i<c.count;i++)if(c.getX(i)>.05)c.setX(i,Math.min(1,c.getX(i)*theme.windowGlow));}
     return [geo,sheets.get(file)];

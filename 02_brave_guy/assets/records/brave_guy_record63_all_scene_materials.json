@@ -1,0 +1,134 @@
+[
+  {
+    "file": "brave_guy_material01_forest_slate_v2.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "bytes": 3218413,
+    "sha256": "436b4451e13412c115b403c00b2ab6510c24da484fca355ef22e25eda6cc7a1f",
+    "identical_to_source": true,
+    "upscaled": false
+  },
+  {
+    "file": "brave_guy_material02_moss_rock_v2.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "bytes": 3201425,
+    "sha256": "c7cc23dbd540d1eb17671f3345aeac0211bcfed1bef4975c010dceb736fd13b8",
+    "identical_to_source": true,
+    "upscaled": false
+  },
+  {
+    "file": "brave_guy_material03_clear_water_v2.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "bytes": 2257739,
+    "sha256": "a81d60ac3e1dc2fe583e441797a5dfc682ccbed3f066ecbd852c2823da0a44fe",
+    "identical_to_source": true,
+    "upscaled": false
+  },
+  {
+    "file": "brave_guy_material04_oak_v2.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "bytes": 2946157,
+    "sha256": "b46e35d2b29208da1c0c96c1980097b7bf638c89cd95087a158198357a41f878",
+    "identical_to_source": true,
+    "upscaled": false
+  },
+  {
+    "file": "brave_guy_material05_carpet_v2.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "bytes": 4608556,
+    "sha256": "ee9f856030abfa7f07ec4bbd74b3899028edc5ef4446a4839f98412ca6585024",
+    "identical_to_source": true,
+    "upscaled": false
+  },
+  {
+    "file": "brave_guy_material06_marble_v2.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "bytes": 2613592,
+    "sha256": "afd02d0fe8317f24cc91bc380f3c33320a3c1489c0aced1c4c54bf5c5f37c89f",
+    "identical_to_source": true,
+    "upscaled": false
+  },
+  {
+    "file": "brave_guy_material07_pavers_v2.png",
+    "native_size": [
+      1107,
+      1421
+    ],
+    "bytes": 3289510,
+    "sha256": "3c2fba457c07b7535f15bb6928c174ea692464322e8495178a6b8205fa19f95c",
+    "identical_to_source": true,
+    "upscaled": false
+  },
+  {
+    "file": "brave_guy_material08_court_v2.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "bytes": 3435955,
+    "sha256": "ee6cd0df5a47a20f1a23dfd87a9fdcb25675a0d0cdc592ad043678777ffc0528",
+    "identical_to_source": true,
+    "upscaled": false
+  },
+  {
+    "file": "brave_guy_material09_jade_v2.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "bytes": 2595793,
+    "sha256": "9acb206b11485d66b190d7ea9f214bd0fe38a96c3d8ea97ad624a650e908bde0",
+    "identical_to_source": true,
+    "upscaled": false
+  },
+  {
+    "file": "brave_guy_material10_obsidian_v2.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "bytes": 2359972,
+    "sha256": "39f4ace792848d7514666ecafaf4a963cf665c9aca9303f3678a5e27b486b502",
+    "identical_to_source": true,
+    "upscaled": false
+  },
+  {
+    "file": "brave_guy_material11_plaster_v2.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "bytes": 3373250,
+    "sha256": "199d8db51b51c56158b6328afea56211270e8465fd8e7ddaa9e177dd9e56c586",
+    "identical_to_source": true,
+    "upscaled": false
+  },
+  {
+    "file": "brave_guy_material12_brass_v2.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "bytes": 2615873,
+    "sha256": "36d14242f156bf9c7f5296ad84c8e85d9a33195dad43fae894a2922e299f9ff0",
+    "identical_to_source": true,
+    "upscaled": false
+  }
+]

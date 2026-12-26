@@ -7,9 +7,9 @@ import {campusLayout,mapPoint,routeRings,bellBase} from '../stage-art/campus-rou
 import {makeCampusEncounters} from '../stage-art/route-data.js?v=20261226vw';
 import {rng,inRing,normals,strip,dark,shapeOf,cards,barkTexture,bush,cherryTree,greenTree} from './stage-kit.js?v=20261226vw';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261226vw';
-import {shared,resetShared,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261226mat2';
+import {shared,resetShared,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261226mat3';
 
-import {MATERIAL_DETAIL,loadSurfaceArt} from './surface-detail.js';
+import {MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js';
 
 const base=new URL('../../assets/runtime/stage-art/campus-view/',import.meta.url);
 const url=f=>new URL(f,base).href;
@@ -64,7 +64,7 @@ export async function prepareCampusView({renderer,quality}){
   const [horizon,foliage,paver,checker,grass,tower,wing,green,kit]=await Promise.all([
     tex('horizon.webp'),tex('foliage.webp',false),tex('ground_paver.webp'),tex('ground_checker.webp'),tex('ground_grass.webp'),
     ...['campus_clock_tower.glb','campus_wing.glb','campus_greenhouse.glb','campus_kit.glb'].map(f=>gl.loadAsync(url(f)))]);
-  const detailArt=MATERIAL_DETAIL?await loadSurfaceArt(renderer,['water']):null;
+  const detailArt=MATERIAL_DETAIL?await loadStageSurfaces(renderer,'1-1'):null;
   let used=false;
   return {meta:campusLayout(),get available(){return !used;},dress(scene,sun,camera,hero,fx){used=true;return dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,checker,grass,tower,wing,green,kit,detailArt});}};
 }
@@ -76,14 +76,15 @@ function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,
   const root=new T.Group();root.name='1-1 | Campus at eye level';
   const fixed=new T.Group();root.add(fixed);
   const own=[horizon,foliage,paver,checker,grass],keep=o=>(own.push(o),o);
-  Object.values(detailArt||{}).forEach(keep);
+  new Set(Object.values(detailArt||{}).filter(t=>t?.isTexture)).forEach(keep);
+  paver=detailArt?.floor||paver;
   const hidden=sun.parent.children.filter(o=>o.visible&&!o.isLight&&o!==sun.target);hidden.forEach(o=>o.visible=false);
   const before={background:scene.background,fog:scene.fog,color:sun.color.clone(),intensity:sun.intensity};
   scene.background=null;scene.fog=null;
 
   // ---- models: one material per baked sheet, instanced placements
   const meshes=g=>{const o=[];g.scene.updateMatrixWorld(true);g.scene.traverse(m=>{if(m.isMesh)o.push(m);});return o;};
-  const sheet=g=>{const m=meshes(g)[0].material,t=m.map;t.anisotropy=4;keep(t);m.dispose();return keep(propMaterial(t));};
+  const sheet=g=>{const m=meshes(g)[0].material,t=m.map;t.anisotropy=4;keep(t);m.dispose();return keep(propMaterial(t,{detail:detailArt?.wall,trim:detailArt?.trim}));};
   const geo=m=>{const g=m.geometry;g.applyMatrix4(m.matrixWorld);if(!g.attributes.color)dark(g);return keep(g);};
   const mats={tower:sheet(tower),wing:sheet(wing),green:sheet(green),kit:sheet(kit)};
   const pieces=Object.fromEntries(meshes(kit).map(m=>[m.name,geo(m)]));

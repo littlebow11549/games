@@ -102,8 +102,20 @@ void clearSight(){
 }
 `;
 const prop=light+`
+#ifdef WALL_DETAIL
+uniform sampler2D wallDetail,trimDetail;uniform vec4 wallRegion,trimRegion,ceilingRegion;
+float region(vec2 p,vec4 r){return step(r.x,p.x)*step(r.y,p.y)*step(p.x,r.z)*step(p.y,r.w);}
+#endif
 void main(){
  vec4 t=texture2D(map,vUv);
+ #ifdef WALL_DETAIL
+ float wall=region(vUv,wallRegion),trim=region(vUv,trimRegion),ceiling=region(vUv,ceilingRegion);
+ vec3 Nw=abs(normalize(vN));vec2 detailUv=Nw.y>.7?vW.xz*.48:(Nw.x>Nw.z?vW.zy*.48:vW.xy*.48);
+ float d=dot(texture2D(wallDetail,detailUv).rgb,vec3(.2126,.7152,.0722));
+ float wood=dot(texture2D(trimDetail,detailUv).rgb,vec3(.2126,.7152,.0722));
+ t.rgb*=mix(1.,.72+.58*d,max(wall,ceiling)*.80*(1.-step(.5,vGlow)));
+ t.rgb*=mix(1.,.70+.65*wood,trim*.65*(1.-step(.5,vGlow)));
+ #endif
  #ifdef CARD
  if(t.a<.42)discard;
  #endif
@@ -200,10 +212,10 @@ void main(){
 }`;
 
 const base=()=>Object.fromEntries(Object.entries(shared));
-export function propMaterial(map,{card=false,upright=false,side}={}){
-  const defines=MATERIAL_DETAIL&&!card?{SURFACE_DETAIL:''}:{};if(card)defines.CARD='';if(upright)defines.UPRIGHT='';
+export function propMaterial(map,{card=false,upright=false,side,detail,trim}={}){
+  const defines=MATERIAL_DETAIL&&!card?{SURFACE_DETAIL:''}:{};if(detail)defines.WALL_DETAIL='';if(card)defines.CARD='';if(upright)defines.UPRIGHT='';
   return new T.ShaderMaterial({name:card?'Campus foliage':'Campus prop',defines,vertexShader:vertex,fragmentShader:prop,
-    uniforms:{...base(),map:{value:map}},side:side??(card?T.DoubleSide:T.FrontSide),toneMapped:false});
+    uniforms:{...base(),map:{value:map},wallDetail:{value:detail||blank},trimDetail:{value:trim||detail||blank},wallRegion:{value:map?.userData.wallRegion||new T.Vector4(0,0,1,1)},trimRegion:{value:map?.userData.trimRegion||new T.Vector4(0,0,0,0)},ceilingRegion:{value:map?.userData.ceilingRegion||new T.Vector4(0,0,0,0)}},side:side??(card?T.DoubleSide:T.FrontSide),toneMapped:false});
 }
 export function groundMaterial(map,{grass=false,checker=blank,soil=blank,area,plazas}){
   return new T.ShaderMaterial({name:grass?'Campus grass':'Campus paving',defines:{...(grass?{GRASS:''}:{}),...(MATERIAL_DETAIL?{SURFACE_DETAIL:''}:{})},vertexShader:vertex,fragmentShader:ground,

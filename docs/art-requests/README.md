@@ -122,7 +122,7 @@
 | AR-064 | 遊戲中心 | 六款首屏主視覺重做、星之旅途英日字標，共 14 張 | **14 張已收圖並套用** | [需求單](2026-12-23_game-center_stage-art.md) | `assets/source/pic/hub-stage/` |
 | AR-065 | 遊戲中心 | 喵來神掌上架：手機／電腦主視覺、icon 底圖、日文字標，共 4 張 | **4／4 已收圖，已套用** | [需求單](2026-12-23_game-center_meow-palm.md) | `assets/source/pic/hub-stage/`、`assets/source/pic/hub-refresh/` |
 | AR-066 | 記憶水晶、抽獎活動 | 3D 角色：太空巴哥、兔比、聖誕女孩（設定圖、模型、骨架、動作） | **小巴三段重製、兔比和聖誕女孩代表動作已交影片待認可；使用者指定 Tripo 綁骨與嘴部驗證，點數待核准** | [需求單](2026-12-24_3d-characters.md) | 見單內第 6 節 |
-| AR-067 | 衝啊小巴隊長 | 三語系列字標、篇名牌、遊戲藝術字 | **三批24交付位已歸檔待檢查** | [需求單](2026-12-24_pug-crystal-crew-lettering.md) | 見單內 |
+| AR-067 | 衝啊小巴隊長 | 三語系列字標、篇名牌、遊戲藝術字 | **標準字與藝術字已接入預覽 `?look=new`（2026-12-26），待使用者認可；日文名稱待校對** | [需求單](2026-12-24_pug-crystal-crew-lettering.md) | 見單內 |
 | AR-068 | 無盡之戰 | 雷暴浮城5個環境音 | **五音效舊候選已歸檔，新音訊規則前原創非Suno；排後待調整，未正式接入** | [需求單](2026-12-25_endless-war_stormfloat.md) | `03_endless_war/assets/source/sfx/` |
 | AR-069 | 抽獎活動 | 兩款中文字標、挖寶光、生存轉盤配樂、守衛兩種動作 | **第1、2項字標與挖寶光已交，守衛改做 3D（AR-100），關鍵姿勢當動作參考，不補連續圖；配樂排後待音訊規則調整** | [需求單](2026-12-25_event-games-fixes.md) | `assets/source/event-fixes/` |
 | AR-070 | 星之旅途 | 改版方向圖：戰鬥、驛站、招募，各兩種方向 | **戰鬥 B V2 已獲認可，AR-077 04/10 V2＋02 V6先保留** | [需求單](2026-12-25_star-journey-direction.md) | `04_idle_party/assets/source/pic/reference/direction-02/` |
@@ -133,7 +133,7 @@
 | AR-077 | 星之旅途 | GUI 全局升級，12 頁 | **04、10 V2＋02 V6已歸檔，使用者指示暫停** | [需求單](gui-2026/AR-077_star-journey.md) | `games：04_idle_party/assets/source/pic/gui_v2/` |
 | AR-078 | 勇氣超人 | GUI 全局升級，8 頁 | **第1步八頁總覽已交付待認可，元件未做** | [需求單](gui-2026/AR-078_brave-guy.md) | `games：02_brave_guy/assets/source/pic/gui_v2/` |
 | AR-079 | 無盡之戰 | GUI 全局升級，13 頁 | **第1步十三頁總覽已交付待認可，元件未做** | [需求單](gui-2026/AR-079_endless-war.md) | `games：03_endless_war/assets/source/pic/gui_v2/` |
-| AR-080 | 衝啊小巴隊長 | GUI 全局升級，6 頁 | **第1步六頁總覽已交待認可** | [需求單](gui-2026/AR-080_pug-crew.md) | `games：01_memory_crash/crew/assets/source/pic/gui_v2/` |
+| AR-080 | 衝啊小巴隊長 | GUI 全局升級，6 頁 | **第1步六頁總覽已交待認可；預覽 `?look=new` 先以程式樣式照方向套用，無字元件仍待認可後交件** | [需求單](gui-2026/AR-080_pug-crew.md) | `games：01_memory_crash/crew/assets/source/pic/gui_v2/` |
 | AR-081 | 記憶水晶 | GUI 全局升級，6 頁 | **第1步六頁總覽已交待認可** | [需求單](gui-2026/AR-081_memory-crash.md) | `games：01_memory_crash/assets/source/pic/gui_v2/` |
 | AR-082 | 遊戲中心 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可** | [需求單](gui-2026/AR-082_game-center.md) | `games：assets/source/pic/gui_v2/` |
 | AR-083 | 聖誕星願 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-083_christmas-star.md) | `cms_system：event/20261204_christmas_star/assets/source/gui_v2/` |
@@ -155,7 +155,7 @@
 | AR-097 | 轉盤、聖誕等六款活動 | 兩款轉盤與聖誕星願的音效重做，其餘三款整套保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-097_events.md) | 見需求單 |
 | AR-098 | 狗狗波特 | 開獎音效 11 個重做，其餘保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-098_porter.md) | 見需求單 |
 | AR-099 | 喵來神掌 | 音效 19 個重做，配樂與使用者提供的保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-099_meow-palm.md) | 見需求單 |
-| AR-100 | 生存轉盤 | 守衛 3D 角色：模型、骨架、10 段動作 | **Mixamo綁骨完成（累計80/90點），待機、大慶祝通過；其餘八段及近遠模製作中** | [需求單](2026-12-25_survival-guard-3d.md) | 見單內第 6 節 |
+| AR-100 | 生存轉盤 | 守衛 3D 角色：模型、骨架、10 段動作 | **十段動作與近遠模候選已交（CMS 23d7fb8，合計80/90點），待Claude實機驗收；正式版未改** | [需求單](2026-12-25_survival-guard-3d.md) | 見單內第 6 節 |
 | AR-101 | 星之旅途 | 首發四人 Q 版 3D 角色：陶阿圓、貝恩霍夫、岑向野、溫小扣 | **待製作，先交陶阿圓 T 字四視圖；Tripo 扣點未核准** | [需求單](2026-12-25_star-journey-heroes-3d.md) | 見單內第 6 節 |
 | AR-103 | 無盡之戰 | 5-1、5-2 場景目標畫面、材質、景物設定，燭龍與核心守衛四視圖，專屬音效清單 | **第1批5張已交待認可（1047bfa），另有 EW-TEX-01 八張自製貼圖候選。其餘第2批與3D/音效未開始**（AR-102 保留給勇氣超人道具） | [需求單](2026-12-26_endless-war_5-1-5-2.md) | `03_endless_war/assets/source/pic/level5/` |
 | AR-104 | 無盡之戰 | 3-2 雷鼓高塔及 3-1 木橋、玻璃、鋼板 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
