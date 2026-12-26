@@ -186,7 +186,9 @@ function fret(type) {
       }
     } else {
       rect(0,65,N,382,strip?'#092e42de':'#5c351c98');
-      for(const y of [12,55,444,488])rect(0,y,N,14,gold());
+      // Close the highlight at the same gold on both ends of the wrap.
+      const border=grad(0,0,N,0,['#d79a45','#ffe497','#a56a2f','#ffe6af','#d79a45']);
+      for(const y of [12,55,444,488])rect(0,y,N,14,border);
       for(let x=0;x<N;x+=512){
         c.save();c.translate(x,0);
         key(23,100,1.9);key(489,414,1.9,Math.PI);
@@ -200,7 +202,8 @@ function fret(type) {
   streaks(strip?1300:5200);
 }
 function scales() {
-  for(let j=-2;j<16;j++)for(let i=-1;i<=8;i++){
+  // The last row contributes the upper half of its outline across the seam.
+  for(let j=-2;j<=16;j++)for(let i=-1;i<=8;i++){
     c.save();c.translate(i*256+(j%2?128:0),j*128);
     const p='M-128 0L128 0Q128 144 0 199Q-128 144 -128 0Z';
     path(p,grad(0,0,0,196,['#360c1b','#8d1826','#c93824','#fa7841']),'#3a101b',9);
