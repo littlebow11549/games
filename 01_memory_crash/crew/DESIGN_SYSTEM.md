@@ -62,3 +62,10 @@ AR-109 地圖主視覺與 V4 單獨挑戰三按鈕已正式上線（熊隊長 14
 - 網頁數字用 `num()` 產生 `<pug-num>`，讀屏讀原文；千分位逗號用同一套字形，接在執行檔第 17 格，佔半格寬；沒有字形的標點用同行文字補上。畫布數字用同一套向量檔。執行檔在 `assets/runtime/pic/pug-captain/digits/`，漸層改成固定座標，否則「-」畫不出顏色。
 - 語意色：一般白、星數／關卡編號／達成／結算／狂熱金、連鎖倍數冰藍、步數 ≤3、HUD 秒數 ≤10、盤面炸彈 <5 秒用危險色。飄字加深色底襯，才能在亮色水晶上看清楚。對話泡泡內的數字仍用一般文字（白底深字）。
 - 限時炸彈燒完的部分蓋暗，剩下的亮環就是剩餘時間。
+
+## AR-080 獨立 GUI 元件 v1（2026-12-26，候選待驗收）
+- 來源：assets/source/pic/gui_v2/components/ui-v1/；各圖尺寸與 9-slice 參考 AR080_GUI_COMPONENTS_METRICS_v1.json，元件全為 2x 原稿、RGBA、無文字數字，保留至少 10px 透明邊。非 runtime。
+- 風格固定深靛船艙、柔光邊線，主要按鈕金色（搭深色文字），次要深藍（搭白字）；記憶紫 #7A55E8、點擊藍 #0D8FD8、滑動粉 #D94A8F，狂熱金。只用既有模式及語意，不把色彩當唯一狀態提示。
+- hull_*：依直／橫版切換裝飾，不改安全區；nameplate_*、goal_*、combo_housing_*、combo_fill_*、intro_plate_*、chapter_plaque、board_frame_*（透明中心），依原布局與棋盤格座標接入。modal_panel 可 9-slice，獎勵用 star_earned/unearned 獨立疊放。
+- button_primary/secondary_* 與 icon_* normal/pressed/disabled 同形同位置；toggle_on/off 維持狀態；station_ring_* 只疊現有 60 地標（normal/current/pressed/clear），不增加鎖關語意。所有文字、倒數、數字、模式標籤保留原三語與共用數字設計；圖示 192×192 固定，觸控區至少 44×44 CSS px，鍵盤 focus 由 CSS 做；320/390 與桌機檢查可讀性、對比、裁切及實際觸控。
+- 五章地圖已正式上線；本批不重做關卡圖、七道具、數字與三顆單獨挑戰。此項只原稿交付，待熊隊長認可後由 Claude 接入測試。
