@@ -11,8 +11,8 @@ const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = 
 export class View {
   constructor(canvas) { Object.assign(this, { canvas, g: canvas.getContext('2d'), sprites: new Map(), parts: [], fx: [], texts: [], tweens: [], shake: 0, flash: true, turn: 0, dirty: true, cover: 1, dim: 0, lit: new Map(), marks: new Map() }); this.frame = this.frame.bind(this); requestAnimationFrame(this.frame); }
   async load() {
-    const [gems, fx] = await Promise.all([load(A + 'gems/memory_crash_ui04_gems_01.webp'), load(A + 'memory_crash_fx02_fx_01.webp')]);
-    this.fxArt = fx;
+    const [gems, fx, ...props] = await Promise.all(['gems/memory_crash_ui04_gems_01', 'memory_crash_fx02_fx_01', 'pug-captain/prop_treasure', 'pug-captain/prop_hazard'].map(n => load(`${A}${n}.webp`)));
+    this.fxArt = fx; this.props = props;
     // 去掉每格空白，讓各顆水晶在格子裡看起來一樣大
     this.art = ATLAS.map(n => {
       const c = document.createElement('canvas'), w = gems.width / 4, h = gems.height / 3; c.width = w; c.height = h;
@@ -123,15 +123,8 @@ export class View {
   }
   item(x, y, kind, a, T) {
     const g = this.g, r = this.cell * .36; g.save(); g.translate(x, y); g.scale(.6 + .4 * a, .6 + .4 * a); g.globalAlpha = a;
-    if (kind !== 'mine') {
-      g.fillStyle = '#7a4212'; g.strokeStyle = '#3b1c05'; g.lineWidth = r * .1; g.beginPath(); g.roundRect(-r, -r * .1, r * 2, r * .95, r * .12); g.fill(); g.stroke();
-      g.fillStyle = '#a45f1c'; g.beginPath(); g.moveTo(-r, -r * .1); g.bezierCurveTo(-r, -r, r, -r, r, -r * .1); g.closePath(); g.fill(); g.stroke();
-      g.fillStyle = '#ffd24a'; g.fillRect(-r, -r * .2, r * 2, r * .2); g.fillRect(-r * .72, -r * .7, r * .18, r * 1.5); g.fillRect(r * .54, -r * .7, r * .18, r * 1.5); g.beginPath(); g.roundRect(-r * .22, -r * .3, r * .44, r * .5, r * .08); g.fill(); g.stroke();
-      if (kind === 'locked') { g.lineWidth = r * .16; g.strokeStyle = '#eafaff'; g.beginPath(); g.arc(0, -r * .02, r * .3, Math.PI, 0); g.stroke(); g.fillStyle = '#2f8df0'; g.lineWidth = r * .1; g.beginPath(); g.roundRect(-r * .48, -r * .04, r * .96, r * .76, r * .14); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(0, r * .26, r * .13, 0, 7); g.fill(); g.fillRect(-r * .05, r * .28, r * .1, r * .24); }
-    } else {
-      g.fillStyle = '#ff3b5c'; g.strokeStyle = '#fff'; g.lineWidth = r * .1; g.beginPath(); for (let k = 0; k < 16; k++) { const q = k % 2 ? r * .66 : r * 1.02, t = k / 16 * 6.283; g.lineTo(Math.cos(t) * q, Math.sin(t) * q); } g.closePath(); g.fill(); g.stroke();
-      g.lineWidth = r * .2; g.lineCap = 'round'; g.beginPath(); g.moveTo(-r * .26, -r * .26); g.lineTo(r * .26, r * .26); g.moveTo(r * .26, -r * .26); g.lineTo(-r * .26, r * .26); g.stroke();
-    }
+    const s = r * 2.36; g.drawImage(kind === 'mine' ? this.props[1] : this.props[0], -s / 2, -s / 2, s, s);
+    if (kind === 'locked') { g.lineWidth = r * .16; g.strokeStyle = '#eafaff'; g.beginPath(); g.arc(0, -r * .02, r * .3, Math.PI, 0); g.stroke(); g.fillStyle = '#2f8df0'; g.lineWidth = r * .1; g.beginPath(); g.roundRect(-r * .48, -r * .04, r * .96, r * .76, r * .14); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(0, r * .26, r * .13, 0, 7); g.fill(); g.fillRect(-r * .05, r * .28, r * .1, r * .24); }
     g.restore();
   }
   power(x, y, k, kind, T) {

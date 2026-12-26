@@ -3,8 +3,8 @@ import { LEVELS, CHALLENGES, CHAPTER, endlessRound } from './levels.js';
 import { View } from './view.js';
 import { GlowView } from './glow-view.js';
 import { sfx, music, configure, unlock, hush } from './audio.js';
-import { pug } from './pug.js?v=s10';
-import * as look from './look.js?v=s10';
+import { pug } from './pug.js?v=s11';
+import * as look from './look.js?v=s11';
 import { t, lang } from './i18n.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), card = $('#card'), canvas = $('#board');
@@ -32,7 +32,7 @@ function showMap() {
   const first = chapter * CHAPTER, got = LEVELS.reduce((a, _, i) => a + (i >= first && i < first + CHAPTER ? save.stars[i] || 0 : 0), 0);
   app.dataset.chapter = chapter; $('#chName').textContent = t('ch' + chapter); $('#chStars').innerHTML = `<svg><use href="#i-star"/></svg>${got}/${CHAPTER * 3}`;
   $('#chPrev').disabled = !chapter; $('#chNext').disabled = chapter === CHAPTERS - 1; $('#chPrev').ariaLabel = t('prev'); $('#chNext').ariaLabel = t('nextCh');
-  $('#nodes').innerHTML = LEVELS.slice(first, first + CHAPTER).map((L, j) => [L, j + first, j % 3, Math.floor(j / 3)]).map(([L, i, x, y]) => `<li class="${x < 2 ? (y % 2 ? 'left' : 'right') : y < 3 ? 'down' : ''}" style="grid-area:${y + 1}/${y % 2 ? 3 - x : x + 1}"><button class="node${i === now ? ' now' : ''}" data-i="${i}" data-mode="${L.mode}" aria-label="${t('level', { n: i + 1 })} ${t(L.mode)}"><span>${icon(L.mode)}<em>${i + 1}</em></span><small>${[1, 2, 3].map(s => `<svg class="${(save.stars[i] || 0) >= s ? 'on' : ''}"><use href="#i-star"/></svg>`).join('')}</small></button></li>`).join('');
+  $('#nodes').innerHTML = LEVELS.slice(first, first + CHAPTER).map((L, j) => [L, j + first, j % 3, Math.floor(j / 3)]).map(([L, i, x, y]) => `<li class="${x < 2 ? (y % 2 ? 'left' : 'right') : y < 3 ? `down${y % 2 ? ' west' : ''}` : ''}" style="grid-area:${y + 1}/${y % 2 ? 3 - x : x + 1}"><button class="node${look.station(chapter, i - first) && ' site'}${i === now ? ' now' : ''}" data-i="${i}" data-mode="${L.mode}" aria-label="${t('level', { n: i + 1 })} ${t(L.mode)}"><span>${look.station(chapter, i - first) || icon(L.mode)}<em>${i + 1}</em></span><small>${[1, 2, 3].map(s => `<svg class="${(save.stars[i] || 0) >= s ? 'on' : ''}"><use href="#i-star"/></svg>`).join('')}</small></button></li>`).join('');
   $('#solo').innerHTML = Object.keys(CHALLENGES).map(m => `<button data-solo="${m}" data-mode="${m}">${icon(m)}<span>${t(m)}</span><small>${save.best[m] ? t('best', { n: save.best[m].toLocaleString() }) : t('none')}</small></button>`).join('');
 }
 $('#map').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; unlock(); sfx.tap(); if (b.dataset.i) intro(+b.dataset.i); else if (b.dataset.solo) intro(b.dataset.solo); else if (b.id === 'chPrev' || b.id === 'chNext') { chapter = Math.max(0, Math.min(CHAPTERS - 1, chapter + (b.id === 'chNext' ? 1 : -1))); showMap(); } else if (b.id === 'gear') settings(false); else if (b.id === 'exit') leave(); });

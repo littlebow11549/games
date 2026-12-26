@@ -65,3 +65,19 @@
 @media (orientation:landscape) and (max-height:560px){[data-look] #app::after{height:64px;opacity:.7}[data-look] .crew{grid-template-columns:38% minmax(0,1fr)}[data-look] footer{margin:0}[data-look] .hero{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.pop{animation:none}}
 @media (orientation:landscape){[data-look] #app{background-position:50% 12%}}
+/* 第一章：十二座地標。整格都能點；路線從底座穿過，換行時繞外側。 */
+[data-chapter="0"] #nodes{--road:27px;row-gap:2px}
+[data-chapter="0"] #nodes li{place-items:stretch}
+[data-chapter="0"] #nodes li::before{top:auto;bottom:var(--road);margin:0;z-index:0;filter:drop-shadow(0 0 5px #38c8ff);box-shadow:none}
+[data-chapter="0"] #nodes .down::before{left:50%;right:-7px;bottom:auto;top:calc(100% - var(--road) - 5px);width:auto;height:calc(100% + 7px);background:none;border:5px solid #4fd8ff;border-left:0;border-radius:0 48px 48px 0}
+[data-chapter="0"] #nodes .down.west::before{left:-7px;right:50%;border:5px solid #4fd8ff;border-right:0;border-radius:48px 0 0 48px}
+[data-look] .site{position:static;display:block;width:100%;height:100%}
+[data-look] .site span{position:absolute;left:50%;bottom:3px;translate:-50%;width:auto;height:calc(100% + 6px);aspect-ratio:1;background:none;box-shadow:none;border-radius:0;display:block}[data-look] .site.now span{box-shadow:none}
+.site span,.site small{pointer-events:none}
+.site img{position:absolute;z-index:1;inset:0;width:100%;height:100%}
+.site.now span::after{content:"";position:absolute;z-index:0;left:0;right:0;bottom:3%;height:29%;border-radius:50%;background:#ffc53d70;box-shadow:0 0 0 3px var(--gold),0 0 16px 5px #ffc53d}
+[data-look] .site em{z-index:2;left:2%;top:auto;bottom:9%;border-radius:12px;background:#fff6dc}
+[data-look] .site small{position:absolute;z-index:2;left:50%;bottom:0;translate:-34%;margin:0;height:auto;color:#a9b8ee;filter:drop-shadow(0 1px 1px #04082a) drop-shadow(0 0 1px #04082a)}
+[data-look] .site small svg{width:17px;height:17px}
+[data-look] :is(.goal,.need) svg:has([href="#i-chest"]){width:1.75em;height:1.75em;margin:-.2em -.1em -.2em -.2em}
+@media (max-width:360px),(max-height:620px){[data-chapter="0"] #nodes{--road:20px}[data-look] .site small{translate:-24%}[data-look] .site small svg{width:13px;height:13px}[data-look] .site em{left:-4%;bottom:7%}}
