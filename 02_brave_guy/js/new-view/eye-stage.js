@@ -14,6 +14,8 @@ import {buildVaultDoor} from './vault-door.js?v=20261226vw';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261226vw';
 import {EYE_THEMES} from './eye-themes.js?v=20261226vw';
 
+import {dressSurface,shoreTexture,MATERIAL_DETAIL} from './surface-detail.js';
+
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
 const PI=Math.PI,DAIS=.24;
 const BUILT_VAULT='built/vault-door';
@@ -123,6 +125,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
 
   // ---- walking surface, kerb, raised surround
   const floor=makeCinematicFloor(ground,data.walkExtents,floorMap,{...data.floor,...theme.floorStyle});keep(floor.geometry);keep(floor.material);keep(floorMap);floor.receiveShadow=true;root.add(floor);
+  dressSurface(floor.material,keep);
   if(theme.mark)markFloor(floor.material,theme,game.encounter,game.framing,rect);
   const kerbMap=keep(surfaceTexture('kerb',theme.kerb||'#b9a7a0')),kerbMat=keep(propMaterial(kerbMap));
   const profile=[[0,-.04,.60],[0,DAIS-.03,.42],[.05,DAIS,.36],[.34,DAIS,.02]];
@@ -131,7 +134,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
     vertexShader:'varying float k;void main(){k=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float k;void main(){gl_FragColor=vec4(.07,.03,.14,.46*k*k);}'}));
   add(mergeGeometries(rings.map(r=>strip(r.points,r.hole?1:-1,[[0,.012,1],[.85,.012,0]]))),contact,'Kerb shade').renderOrder=1;
   const ponds=theme.pond?holes.filter(r=>r.area>theme.pond):[];
-  if(ponds.length)add(dark(mergeGeometries(ponds.map(r=>shapeOf(r.points))).translate(0,.10,0)),keep(waterMaterial(theme.water||'#1f5f7a')),'Ponds');
+  if(ponds.length)add(dark(mergeGeometries(ponds.map(r=>shapeOf(r.points))).translate(0,.10,0)),keep(waterMaterial(theme.water||'#1f5f7a',MATERIAL_DETAIL?shoreTexture(ponds,keep):null)),'Ponds');
   const topShapes=[shapeOf(frame,outer.map(r=>r.points)),...holes.filter(r=>!ponds.includes(r)).map(r=>shapeOf(r.points))].map(g=>g.translate(0,DAIS-.004,0));
   let turf;
   if(outdoor&&!theme.paved){
@@ -140,12 +143,13 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
     add(mergeGeometries(topShapes),turf,'Verge');
   }else{
     const s=theme.surround,g=mergeGeometries(topShapes),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/s.tile,uv.getY(i)/s.tile);
-    const m=new T.MeshStandardMaterial({map:keep(surfaceTexture(s.kind,s.color,s.accent)),roughness:.85});seeThrough(m);keep(m);add(g,m,'Raised surround').receiveShadow=true;
+    const m=new T.MeshStandardMaterial({map:keep(surfaceTexture(s.kind,s.color,s.accent)),roughness:.85});dressSurface(m,keep);seeThrough(m);keep(m);add(g,m,'Raised surround').receiveShadow=true;
     if(horizon){horizon.colorSpace=T.SRGBColorSpace;horizon.wrapS=T.RepeatWrapping;keep(horizon);}if(grass)keep(grass);
   }
 
   if(theme.court){
     const [cx,cz,w,d]=theme.court,m=new T.MeshStandardMaterial({map:keep(courtTexture(w,d)),roughness:.8,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});keep(m);
+    dressSurface(m,keep);
     const g=new T.PlaneGeometry(w,d).rotateX(-PI/2).translate(cx,.012,cz);add(g,m,'Painted court').receiveShadow=true;
   }
 
@@ -178,7 +182,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
     shift.makeTranslation(-mid.x,-box.min.y,-mid.z);
     source.traverse(o=>{
       if(!o.isMesh)return;
-      for(const m of[].concat(o.material)){if(!m.userData.eye){m.userData.eye=true;if(brassMap&&m.name==='bronze'){m.map?.dispose();m.map=brassMap;}m.metalness=0;m.metalnessMap=null;m.roughness=Math.max(.7,m.roughness);seeThrough(m);const lift=Object.entries(theme.lift||{}).find(([k])=>file.includes(k))?.[1]??theme.modelLift;if(lift){m.emissiveMap=m.map;m.emissive=new T.Color(lift);m.emissiveIntensity=1;}}}
+      for(const m of[].concat(o.material)){if(!m.userData.eye){m.userData.eye=true;if(brassMap&&m.name==='bronze'){m.map?.dispose();m.map=brassMap;}m.metalness=0;m.metalnessMap=null;m.roughness=Math.max(.7,m.roughness);if(/rock|stone|slate/i.test(file))dressSurface(m,keep,{rock:true});else if(/wood|crate|bench|planter/i.test(file))dressSurface(m,keep);seeThrough(m);const lift=Object.entries(theme.lift||{}).find(([k])=>file.includes(k))?.[1]??theme.modelLift;if(lift){m.emissiveMap=m.map;m.emissive=new T.Color(lift);m.emissiveIntensity=1;}}}
       const batch=new T.InstancedMesh(o.geometry,o.material,list.length);batch.name='Model / '+file.split('/').pop();
       list.forEach((p,i)=>{pivot.position.set(p.x,p.y,p.z);pivot.rotation.set(0,p.yaw||0,0);pivot.scale.set(p.w/size.x,p.h/size.y,p.d/size.z);pivot.updateMatrix();batch.setMatrixAt(i,part.multiplyMatrices(pivot.matrix,shift).multiply(o.matrixWorld));});
       batch.castShadow=!low;batch.receiveShadow=true;batch.computeBoundingSphere();root.add(batch);own.push(batch);if(wall)attached.push([wall,batch]);
