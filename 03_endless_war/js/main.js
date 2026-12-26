@@ -24,6 +24,7 @@ import { guide } from './ui/guide.js';
 import { harbourFilm } from './ui/harbour.js';
 import { primeStory, playStory, operationScore, showLoading, loadStory, loadCityScript, loadExtraChapter, OPENING_SCENES, STORY_FLOW } from './ui/story.js';
 
+import {fourOn} from './core/config.js';
 const q = new URLSearchParams(location.search);
 const quickPass = q.get('quickpass') === '1';
 const dev = !quickPass && q.get('dev') === 'all';
@@ -46,6 +47,10 @@ const $ = (s) => document.querySelector(s);
 
 async function boot() {
   if (mountH5()) return;
+  if(fourOn()){
+    try{flags.four=await import('./world/four.js')}
+    catch(e){console.warn('EW-FOUR',e)}
+  }
   // Suppress selection and artwork dragging inside this game document only.
   // Keep native controls, keyboard events and all held pointer gestures intact.
   const blockSelection = e => {
@@ -665,7 +670,7 @@ async function boot() {
   // Optional Quick Pass shortcuts. Reuse normal encounters, camera and controls.
   if (quickPass && q.get('show') === 'skills' && ['art','studio','master','atelier'].includes(q.get('terrain')) && game.phase === 'combat') {
     const scene=q.get('vista'), stage=game.stage;
-    if ((stage.id==='5-1' && scene==='core') || (stage.id==='5-2' && scene==='boss')) {
+    if ((flags.four && scene==='boss' && ['1-1','4-2'].includes(stage.id)) || (stage.id==='5-1' && scene==='core') || (stage.id==='5-2' && scene==='boss')) {
       stage.jumpToBoss({ review:true });
     } else if (stage.id==='5-1' && scene==='night' && stage.teleport('shadowpath')) {
       if(stage.tides.day) stage.tides.turn();

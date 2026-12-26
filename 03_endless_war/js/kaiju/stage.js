@@ -10,6 +10,7 @@ import { createAttackFx } from './attack-fx.js';
 import { createInkStage } from './ink-stage.js';
 import { inkOn } from '../combat/ink-fx.js';
 import { moveActor, prepareMoveArt, playMoveArt } from './move-art.js';
+import { fourOn } from '../core/config.js';
 import { paintArena } from './arena-art.js';
 import { prepareBattleFilms, playMoveFilm, disposeMoveFilm } from './move-film.js';
 
@@ -96,7 +97,12 @@ export class KaijuBattle {
     }
     this.attackFx = inkOn() ? createInkStage(this) : createAttackFx(this, ['p','c'].map(who => moveActor(this.k.slug,this.form,who)));
     document.fonts?.load('900 76px EWUltimate').catch(() => {});
-    this.artReady = paintArena(this.v,this.k.slug,this.form).catch(() => false);
+    this.artReady = paintArena(this.v,this.k.slug,this.form).then(async()=>{
+      if(fourOn() && this.alive){
+        const four=await import('../world/four.js');
+        this.model=four.arenaModel(this);
+      }
+    }).catch(e=>console.warn('EW-FOUR',e));
     if (!this.v.el.classList.contains('still')) this.moveFilms = prepareBattleFilms(this.k.slug, this.form);
     this.audio?.preload?.(['sfx_duel_green_orb', 'sfx_duel_red_orb', 'sfx_wing_pass', 'sfx_mirror_shards', ...(this.k.rewind ? ['sfx_clock_reverse'] : []), ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
     this.bindInput(); this.audio?.music(this.k.bgm);
@@ -770,6 +776,7 @@ export class KaijuBattle {
     }
     let outcome;
     if (a.who === 'c') {
+      this.model?.wind?.(a.kind);
       v.tell.textContent = t('duel.move.' + caster + '.' + a.kind) + '・' + t(a.kind === 'big' ? 'dev.kaiju.big' : 'dev.kaiju.small');
       v.tell.className = `tell on ${a.kind}`;
       await this.wait(700);
@@ -832,6 +839,10 @@ export class KaijuBattle {
     if (!v.el.classList.contains('still')) this.fx(v.world,'duel-hit-'+a.kind,360);
     if (!played) this.audio?.play('sfx_mirror_shards',{ vol:a.kind==='big' ? .84 : .6 });
     const res = resolveAttack(m, outcome);
+    if(a.who==='c')this.model?.strike?.(a.kind);
+    if(res.reflected ? a.who==='c' : a.who==='p' && res.damage>0)this.model?.hurt?.();
+    // Run the knockdown during the existing hit hold, before the results freeze the scene.
+    if(m.c.hp<=0)this.model?.setDefeated?.();
     const impactStar = (target) => {
       if (this.reduce || v.el.classList.contains('still')) return;
       if (this.attackFx?.impact?.(target, a.kind, caster)) return;

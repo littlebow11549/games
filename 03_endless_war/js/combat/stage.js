@@ -35,6 +35,10 @@ export class Stage {
     if (d.tides || d.storm || d.tower || d.mine || d.forge || d.eye || d.rings || id === '1-1' || id === '1-2' || id === '6-1') {
       this.partyRadius = Math.max(...g.party.heroes.map(hero => hero.radius)) * 0.8;
     }
+    if(g.flags?.four){
+      try{this.fourReady=g.flags.four.reserve(id)}
+      catch(e){console.warn('EW-FOUR',e)}
+    }
     this.map = buildMap(d); this.checkpoint = this.map.start;
     this.box = buildGates(this.map);
     g.scene.add(this.box.group);
@@ -473,6 +477,10 @@ export class Stage {
   }
 
   dispose() {
+    if(this.fourReady){
+      this.g.flags.four.release(this.fourReady.root);
+      this.fourReady=null;
+    }
     this.g.reviewFx?.clear();
     if (this.awakenFoe) this.g.hud.holdPrompt(false,0);
     this.removeRims?.();

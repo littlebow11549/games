@@ -45,6 +45,7 @@
 - [E46 補例　場景與燭龍戰鬥視角](../game-library/records/scene-match-dragon/record.json) · 原件 · [下載](../game-library/records/scene-match-dragon/asset.png)
 - [E46 原畫、實機與戰鬥對照及三時相雲海](../game-library/records/scene-match/record.json) · 原件 · [下載](../game-library/records/scene-match/asset.png)
 - [E46 燭龍盤身接地與髮尾動態](../game-library/records/scene-motion-atelier/record.json) · 原件 · [下載](../game-library/records/scene-motion-atelier/asset.mp4)
+- [E46 四獸對照與雙模式戰鬥動作](../game-library/records/scene-motion-four/record.json) · 原件 · [下載](../game-library/records/scene-motion-four/asset.mp4)
 - [E46 燭龍頭身、蓄力、三連擊與倒地對照](../game-library/records/scene-motion-master/record.json) · 原件 · [下載](../game-library/records/scene-motion-master/asset.mp4)
 - [沿用場景材質的載入動畫與目的地指示](../game-library/records/shared-load-frames/record.json) · 筆記
 - [有號遮罩分離邊光與場景景深](../game-library/records/signed-focus-mask/record.json) · 筆記

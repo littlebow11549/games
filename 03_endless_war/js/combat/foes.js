@@ -58,7 +58,11 @@ export class Foe {
     this.bar.position.y = def.height + 0.3;
     this.mesh.add(this.bar);
     g.scene.add(this.mesh);
-    enableEnemy(this);
+    if(def.isBoss && g.flags?.four){
+      try{this.sculpt=g.flags.four.mazeModel(this)}
+      catch(e){console.warn('EW-FOUR',e)}
+    }
+    if(!this.sculpt)enableEnemy(this);
   }
 
   get hpFrac() { return Math.max(0, this.hp / this.maxHp); }
@@ -345,6 +349,7 @@ export class Foe {
     this.bar.quaternion.copy(this.g.camera.quaternion);
     this.bar.quaternion.premultiply(m.quaternion.clone().invert());
     tickCore(this);
-    tickEnemy(this, dt);
+    if(this.sculpt)this.sculpt.tick(dt);
+    else tickEnemy(this, dt);
   }
 }
