@@ -7,7 +7,6 @@
 [data-look] .bar{min-height:46px}
 [data-look] .icon{background:linear-gradient(#3563dc,#1b379c);box-shadow:inset 0 2px 0 #9dc0ff80,inset 0 0 0 2px #5c8dff,0 3px 0 #070d2e}
 [data-look] .icon:active{box-shadow:inset 0 2px 0 #9dc0ff80,inset 0 0 0 2px #5c8dff,0 1px 0 #070d2e}
-[data-look] .tag{border:2px solid var(--gold);background:linear-gradient(#a6f1ff,#5fd0f5);padding:3px 16px;box-shadow:0 3px 0 #070d2e}
 /* 選關 */
 [data-look] .hero{flex-basis:196px;gap:0;margin-top:12px}
 [data-look] .hero canvas{max-height:204px;filter:drop-shadow(0 8px 10px #04082a90)}

@@ -1,6 +1,6 @@
 const T = {
   'zh-Hant': {
-    title: '衝啊小巴隊長', part: '宇宙魔幻水晶篇', sub: '試玩版', adventure: '冒險', solo: '單獨挑戰', recall: '記憶', tap: '點擊抵銷', swap: '滑動抵銷', best: '最高 {n}', none: '還沒有紀錄', level: '第 {n} 關', start: '開始', next: '下一關', again: '再玩一次', map: '回地圖', resume: '繼續', pause: '暫停', sound: '音效', music: '音樂', vibrate: '震動', flash: '閃光', restart: '重新開始', close: '關閉',
+    title: '衝啊小巴隊長', part: '宇宙魔幻水晶篇', adventure: '冒險', solo: '單獨挑戰', recall: '記憶', tap: '點擊抵銷', swap: '滑動抵銷', best: '最高 {n}', none: '還沒有紀錄', level: '第 {n} 關', start: '開始', next: '下一關', again: '再玩一次', map: '回地圖', resume: '繼續', pause: '暫停', sound: '音效', music: '音樂', vibrate: '震動', flash: '閃光', restart: '重新開始', close: '關閉',
     moves: '步數', seconds: '秒數', score: '分數', treasure: '寶物', bombs: '拆炸彈', round: '回合', peek: '再看一眼', hearts: '剩下 {n} 顆心', combo: '連擊', frenzy: '水晶狂熱',
     how_rotate: '發光後盤面會旋轉，位置跟著轉。', how_ice: '冰封的水晶不能動，在旁邊消除就解凍。', how_lock: '上鎖的寶物要在同一格消兩次：第一次開鎖，第二次拿到。', how_turn: '每隔幾步盤面會轉四分之一圈，寶物和地雷跟著轉。', few: '要三顆以上才能消', unlock: '鎖開了，再消一次', turnIn: '步後旋轉', unlocked: '開鎖', prev: '上一章', nextCh: '下一章', ch0: '水晶星', ch1: '冰霜星', ch2: '寶庫星', ch3: '旋轉星', ch4: '黑洞水晶宮',
     how_recall: '水晶會依序發光，照順序點回來。', how_tap: '點三顆以上相連的同色水晶。連得越多，留下的道具越強。', how_swap: '滑動交換相鄰水晶，三顆連線就消除。四顆、五顆會留下道具。',
@@ -10,7 +10,7 @@ const T = {
     win: '過關', lose: '差一點', lose_moves: '步數用完了', lose_hearts: '心用完了', time: '時間到', record: '新紀錄', reach: '撐過 {n} 回合', leave: '再按一次離開',
   },
   en: {
-    title: 'Captain Pug!', part: 'The Magic Space Crystals', sub: 'Preview', adventure: 'Adventure', solo: 'Solo challenge', recall: 'Recall', tap: 'Tap to clear', swap: 'Swipe to match', best: 'Best {n}', none: 'No score yet', level: 'Level {n}', start: 'Start', next: 'Next level', again: 'Play again', map: 'Back to map', resume: 'Resume', pause: 'Paused', sound: 'Sound', music: 'Music', vibrate: 'Vibration', flash: 'Flashes', restart: 'Restart', close: 'Close',
+    title: 'Captain Pug!', part: 'The Magic Space Crystals', adventure: 'Adventure', solo: 'Solo challenge', recall: 'Recall', tap: 'Tap to clear', swap: 'Swipe to match', best: 'Best {n}', none: 'No score yet', level: 'Level {n}', start: 'Start', next: 'Next level', again: 'Play again', map: 'Back to map', resume: 'Resume', pause: 'Paused', sound: 'Sound', music: 'Music', vibrate: 'Vibration', flash: 'Flashes', restart: 'Restart', close: 'Close',
     moves: 'Moves', seconds: 'Seconds', score: 'Score', treasure: 'Treasure', bombs: 'Defuse', round: 'Round', peek: 'Peek again', hearts: '{n} hearts left', combo: 'Combo', frenzy: 'Crystal frenzy',
     how_rotate: 'After the lights, the board turns and the spots turn with it.', how_ice: 'Frozen crystals cannot move. Clear next to them to thaw them.', how_lock: 'Locked treasure needs two clears on the same spot: one to unlock, one to collect.', how_turn: 'Every few moves the board makes a quarter turn. Treasure and mines turn too.', few: 'You need three or more', unlock: 'Unlocked! Clear it again', turnIn: 'to turn', unlocked: 'Unlocked', prev: 'Previous chapter', nextCh: 'Next chapter', ch0: 'Crystal Star', ch1: 'Frost Star', ch2: 'Vault Star', ch3: 'Spinning Star', ch4: 'Black Hole Palace',
     how_recall: 'Crystals light up one by one. Tap them back in order.', how_tap: 'Tap three or more touching crystals of one colour. Bigger groups leave stronger powers.', how_swap: 'Swipe to swap neighbours. Three in a line clears; four or five leaves a power.',
@@ -20,7 +20,7 @@ const T = {
     win: 'Level clear', lose: 'So close', lose_moves: 'Out of moves', lose_hearts: 'Out of hearts', time: 'Time is up', record: 'New best', reach: 'Cleared {n} rounds', leave: 'Press again to leave',
   },
   ja: {
-    title: '突撃！パグ隊長', part: '宇宙の魔法クリスタル編', sub: '試遊版', adventure: 'アドベンチャー', solo: 'モード別チャレンジ', recall: '記憶', tap: 'タップ消し', swap: 'スワイプ消し', best: 'ベスト {n}', none: '記録なし', level: 'レベル {n}', start: 'スタート', next: '次のレベル', again: 'もう一度', map: 'マップへ', resume: '続ける', pause: '一時停止', sound: '効果音', music: '音楽', vibrate: '振動', flash: '光の演出', restart: '最初から', close: '閉じる',
+    title: '突撃！パグ隊長', part: '宇宙の魔法クリスタル編', adventure: 'アドベンチャー', solo: 'モード別チャレンジ', recall: '記憶', tap: 'タップ消し', swap: 'スワイプ消し', best: 'ベスト {n}', none: '記録なし', level: 'レベル {n}', start: 'スタート', next: '次のレベル', again: 'もう一度', map: 'マップへ', resume: '続ける', pause: '一時停止', sound: '効果音', music: '音楽', vibrate: '振動', flash: '光の演出', restart: '最初から', close: '閉じる',
     moves: '手数', seconds: '残り秒', score: 'スコア', treasure: '宝', bombs: '解除', round: 'ラウンド', peek: 'もう一度見る', hearts: '残りハート {n}', combo: 'コンボ', frenzy: 'フィーバー',
     how_rotate: '光ったあと盤面が回り、場所も一緒に動きます。', how_ice: '凍ったクリスタルは動きません。隣を消すと溶けます。', how_lock: '鍵つきの宝は同じマスを2回消します。1回目で解錠、2回目で獲得。', how_turn: '数手ごとに盤面が4分の1回転。宝と地雷も一緒に動きます。', few: '3個以上で消せます', unlock: '解錠！もう一度消そう', turnIn: '手で回転', unlocked: '解錠', prev: '前の章', nextCh: '次の章', ch0: 'クリスタル星', ch1: 'フロスト星', ch2: '宝物庫の星', ch3: '回転星', ch4: 'ブラックホール宮殿',
     how_recall: 'クリスタルが順番に光ります。同じ順番でタップしましょう。', how_tap: '同じ色が3個以上つながった所をタップ。多いほど強いアイテムが残ります。', how_swap: '隣と入れ替えて3個そろえると消えます。4個、5個でアイテムが残ります。',

@@ -3,8 +3,8 @@ import { LEVELS, CHALLENGES, CHAPTER, endlessRound } from './levels.js';
 import { View } from './view.js';
 import { GlowView } from './glow-view.js';
 import { sfx, music, configure, unlock, hush } from './audio.js';
-import { pug } from './pug.js?v=s11';
-import * as look from './look.js?v=s11';
+import { pug } from './pug.js?v=s12';
+import * as look from './look.js?v=s12';
 import { t, lang } from './i18n.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), card = $('#card'), canvas = $('#board');
@@ -20,7 +20,7 @@ const CHAPTERS = LEVELS.length / CHAPTER;
 
 document.documentElement.lang = lang; document.title = t('title');
 look.dress();
-$('#sample').textContent = t('sub'); $('#soloT').textContent = t('solo'); $('#peek span').textContent = t('peek');
+$('#soloT').textContent = t('solo'); $('#peek span').textContent = t('peek');
 $('#exit').ariaLabel = t('close'); $('#gear').ariaLabel = t('sound'); $('#pause').ariaLabel = t('pause'); canvas.ariaLabel = t('title');
 const buzz = p => { if (save.vibrate) navigator.vibrate?.(p); }; view.buzz = buzz;
 
