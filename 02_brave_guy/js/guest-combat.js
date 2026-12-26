@@ -1,10 +1,10 @@
-import { disposeProjectileMaterial } from './pua-projectile.js?v=20261226tx';
-import { createNightmareDrone, createNightmareWave, nightmareShotAim } from './nightmare-drone-art.js?v=20261226tx';
-import { createRoyalArsenal } from './royal-arsenal.js?v=20261226tx';
-import { angelText, angelFont } from './angel-language.js?v=20261226tx';
-import { createAngelIceFx } from './angel-ice-fx.js?v=20261226tx';
-import { dressPortal } from './glow/portal-art.js?v=20261226tx';
-import { lighten } from './glow/blend.js?v=20261226tx';
+import { disposeProjectileMaterial } from './pua-projectile.js?v=20261226vd';
+import { createNightmareDrone, createNightmareWave, nightmareShotAim } from './nightmare-drone-art.js?v=20261226vd';
+import { createRoyalArsenal } from './royal-arsenal.js?v=20261226vd';
+import { angelText, angelFont } from './angel-language.js?v=20261226vd';
+import { createAngelIceFx } from './angel-ice-fx.js?v=20261226vd';
+import { dressPortal } from './glow/portal-art.js?v=20261226vd';
+import { lighten } from './glow/blend.js?v=20261226vd';
 import * as THREE from '../vendor/three/three.module.min.js';
 // Owns all guest projectiles, drones and delayed casts. Simulation time only.
 export function createGuestCombat({scene,hero,enemies,fx,hit,line,move,audio,arena,constrain=(p,margin)=>p.clampLength(0,arena-margin),arts=null}) {

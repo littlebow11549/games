@@ -340,3 +340,4 @@
 - 響度約 -13.5 LUFS，對話約 -15，與現役曲一致。
 - 遊戲內逐槽播放：沒有空洞、爆音或疊播。**只有儀器量測，沒有人耳試聽**；接點是否順由使用者決定。數值在 `02_brave_guy/assets/records/ar093_loop_v02_qa.json`。
 - 部分曲子短於原訂 60 秒，是為了換到較乾淨的接點。
+- 被取代的 7 首 `_loop_v01` 已移到 `02_brave_guy/assets/_alternate/audio-unused/`，不再上傳到網站；`manifest_ar093_batch1_preview.json` 改指向 v02，舊試玩連結照常可用。

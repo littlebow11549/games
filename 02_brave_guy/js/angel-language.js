@@ -1,4 +1,4 @@
-import { lang } from './i18n.js?v=20261226tx';
+import { lang } from './i18n.js?v=20261226vd';
 const lines={
  '王之嘴炮':['Royal Barrage!','王の口撃！'],
  '笨蛋！':['Dummy!','バカ！'],

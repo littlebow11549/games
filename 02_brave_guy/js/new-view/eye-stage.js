@@ -3,18 +3,20 @@
 import * as T from '../../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from '../../vendor/three/addons/utils/BufferGeometryUtils.js';
-import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stage-art/route-data.js?v=20261226tx';
-import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261226tx';
-import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226tx';
-import {traceOutline} from './outline.js?v=20261226tx';
-import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226tx';
-import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261226tx';
-import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226tx';
-import {dressFx,fxSamples} from './campus-fx.js?v=20261226tx';
-import {EYE_THEMES} from './eye-themes.js?v=20261226tx';
+import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stage-art/route-data.js?v=20261226vd';
+import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261226vd';
+import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226vd';
+import {traceOutline} from './outline.js?v=20261226vd';
+import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226vd';
+import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261226vd';
+import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226vd';
+import {buildVaultDoor} from './vault-door.js?v=20261226vd';
+import {dressFx,fxSamples} from './campus-fx.js?v=20261226vd';
+import {EYE_THEMES} from './eye-themes.js?v=20261226vd';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
 const PI=Math.PI,DAIS=.24;
+const BUILT_VAULT='built/vault-door';
 const isTree=p=>/campus-cherry/.test(p.glb),isPlanter=p=>/planter/.test(p.glb);
 
 async function forestGame(){
@@ -33,10 +35,11 @@ export async function prepareEyeStage(id,{renderer,quality}){
   const ground=game.meta.boundary;
   // Dark window panels that once hid behind the high camera become hedges at eye level.
   const hedge=p=>(theme.hedge||[]).some(k=>p.glb.includes(k))?{...p,glb:'shared/campus-planter-53b66df1.glb',h:1.1}:p;
-  const props=[...data.props.filter(p=>!(theme.skip||[]).some(k=>p.id===k||p.glb.includes(k))).map(hedge),...(theme.props||[])];
+  const drawn=p=>theme.textures?.vault&&p.glb.includes('round-vault')?{...p,glb:BUILT_VAULT}:p;
+  const props=[...data.props.filter(p=>!(theme.skip||[]).some(k=>p.id===k||p.glb.includes(k))).map(hedge).map(drawn),...(theme.props||[])];
   // Collision keeps answering to the original fixtures, whatever is drawn.
   const meta={...game.meta,boundary:fixtureWalkBoundary(ground,data.props)};
-  const decor=theme.decor||[],glbs=[...new Set([...props.filter(p=>!isTree(p)),...decor,...(theme.islands||[])].filter(p=>!isPlanter(p)).map(p=>p.glb))];
+  const decor=theme.decor||[],glbs=[...new Set([...props.filter(p=>!isTree(p)),...decor,...(theme.islands||[])].filter(p=>!isPlanter(p)&&p.glb!==BUILT_VAULT).map(p=>p.glb))];
   const outdoor=!theme.room,tex=theme.textures,sheet=f=>textures.loadAsync(new URL('eye-textures/'+f,art).href);
   const loads=await Promise.allSettled([
     tex?sheet(tex.floor):textures.loadAsync(new URL(data.floor.map,cinema).href),
@@ -163,6 +166,10 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   const wallOf=p=>{if(outdoor||p.h<2||isPlanter(p))return '';const q=span(p),near=[['West',q.x-q.hw-rect[0]],['North',q.z-q.hd-rect[1]],['East',rect[2]-q.x-q.hw],['South',rect[3]-q.z-q.hd]].sort((a,b)=>a[1]-b[1])[0];return near[1]<1.1?near[0]:'';};
   const attached=[],byModel=new Map();for(const p of placed)if(!isPlanter(p)){const k=p.glb+'|'+wallOf(p);byModel.set(k,[...(byModel.get(k)||[]),p]);}
   if(brassMap){keep(brassMap);brassMap.colorSpace=T.SRGBColorSpace;brassMap.wrapS=brassMap.wrapT=T.RepeatWrapping;brassMap.flipY=false;brassMap.anisotropy=4;}
+  if(tex?.vault&&placed.some(p=>p.glb===BUILT_VAULT)){
+    const door=buildVaultDoor({brass:brassMap,steel:surfaceTexture('brushed',tex.vault.steel)});gltf.set(BUILT_VAULT,door);
+    for(const m of[door.gold,door.green]){m.userData.eye=true;m.color.setScalar(m===door.gold?tex.vault.gold:1);m.emissive.set('#ffffff');m.emissiveMap=m.map;m.emissiveIntensity=tex.vault.lift;seeThrough(m);}
+  }
   const pivot=new T.Object3D(),shift=new T.Matrix4(),part=new T.Matrix4();let triangles=0;
   for(const [key,list] of byModel){
     const [file,wall]=key.split('|');
@@ -209,7 +216,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   let start=null;{const {rows,cell}=game.meta,mid=Math.floor(rows.length/2);rows.forEach((row,j)=>{const i=row.indexOf('S');if(i>=0)start={x:(i-mid)*cell,z:(j-mid)*cell};});}
   const env={root,arenas,start,ponds,add,keep,own,rect,rings,outer,holes,solid,taken,props,theme,kits,foliage,leafMat,turf,rng,low,DAIS};
   if(theme.room){
-    const room=buildRoom(rect,wallMap?{...theme.room,maps:{wall:wallMap.image,brass:brassMap.image,wallGain:tex.wallGain,brassGain:tex.brassGain}}:theme.room),mat=keep(propMaterial(keep(room.atlas)));
+    const room=buildRoom(rect,wallMap?{...theme.room,maps:{wall:wallMap.image,brass:brassMap.image,wallGain:tex.wallGain,brassGain:tex.brassGain},...tex.room,vaultX:placed.find(p=>p.glb===BUILT_VAULT)?.x}:theme.room),mat=keep(propMaterial(keep(room.atlas)));
     sides=room.sides.map(s=>({mesh:add(s.geometry,mat,'Wall '+s.name),name:s.name,seen:s.seen}));
     add(room.ceiling,mat,'Ceiling');
   }else{
@@ -230,7 +237,9 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   scene.background=new T.Color(L.background);scene.fog=theme.fog?new T.Fog(theme.fog[0],theme.fog[1],theme.fog[2]):null;
   sun.color.set(L.sun);sun.intensity=L.sunIntensity??2.2;if(hemi)hemi.intensity=theme.hemi??.55;
   root.add(new T.HemisphereLight(L.fill,L.ground||L.background,L.fillIntensity??1.7));
-  for(const l of (L.practicals||[]).slice(0,low?1:3)){const b=new T.PointLight(theme.lampTone??l.color,l.intensity*(theme.lampPower??1),l.reach*1.25,2);b.position.set(l.x,l.y+DAIS,l.z);root.add(b);}
+  for(const l of (L.practicals||[]).slice(0,low?1:3)){const b=new T.PointLight(theme.lampTone??l.color,l.intensity*(theme.lampPower??1),l.reach*1.25,2);b.position.set(l.x,l.y+DAIS,l.z);
+    // The lamp above the vault sits inside the solid door; bring it out in front.
+    if(theme.textures?.vault&&Math.hypot(l.x-1.17,l.z+24.37)<1)b.position.set(l.x-1.6,4.9,l.z+2.6);root.add(b);}
   if(theme.pools)lightPools(theme.pools,theme,placed,L.practicals||[],{root,own,keep,pivot,rect});
   scene.add(root);
   const undressFx=fx?dressFx(fx,{calm}):()=>{};

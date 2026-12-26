@@ -8,9 +8,9 @@ const read=path=>readFile(new URL(path,root),'utf8');
 const moduleUrl=code=>'data:text/javascript;base64,'+Buffer.from(code).toString('base64');
 const imports={
  './asset-paths.js':moduleUrl(await read('js/asset-paths.js')),
- './run-records.js?v=20261226tx':moduleUrl('export const words=(code,...options)=>options[0]'),
- './i18n.js?v=20261226tx':moduleUrl('export const lang="zh-Hant"'),
- './character-art-data.js?v=20261226tx':moduleUrl(await read('js/character-art-data.js')),
+ './run-records.js?v=20261226vd':moduleUrl('export const words=(code,...options)=>options[0]'),
+ './i18n.js?v=20261226vd':moduleUrl('export const lang="zh-Hant"'),
+ './character-art-data.js?v=20261226vd':moduleUrl(await read('js/character-art-data.js')),
 };
 let source=await read('js/loading.js');
 for(const [name,url] of Object.entries(imports))source=source.replace(`'${name}'`,`'${url}'`);

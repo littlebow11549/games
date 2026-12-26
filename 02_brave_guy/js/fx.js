@@ -1,10 +1,10 @@
-import {screenSpriteMaterial} from './energy-art.js?v=20261226tx';
-import {dangerDisc,dangerLane,outwardWave,fractureMark,braveQuakeMark,fanWake,fanWind,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261226tx';
-import {reserveHitSpark} from './hit-spark-budget.js?v=20261226tx';
-import {impactProfile,impactFrames,impactAngle} from './impact-art.js?v=20261226tx';
+import {screenSpriteMaterial} from './energy-art.js?v=20261226vd';
+import {dangerDisc,dangerLane,outwardWave,fractureMark,braveQuakeMark,fanWake,fanWind,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261226vd';
+import {reserveHitSpark} from './hit-spark-budget.js?v=20261226vd';
+import {impactProfile,impactFrames,impactAngle} from './impact-art.js?v=20261226vd';
 // 場景內網格／粒子特效與面向鏡頭的8格命中火花。
 // 刀光 slash 在這版改當拳風使用。
-import { disposeOwned } from './dispose-owned.js?v=20261226tx';
+import { disposeOwned } from './dispose-owned.js?v=20261226vd';
 import * as THREE from '../vendor/three/three.module.min.js';
 
 const additive = (color, opacity = 1) => new THREE.MeshBasicMaterial({

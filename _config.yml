@@ -19,6 +19,7 @@ exclude:
   # Every game follows one layout: only assets/runtime ships; masters, records, tools and server code stay in Git.
   - 01_memory_crash/assets/source
   - 01_memory_crash/assets/records
+  - 01_memory_crash/crew/assets/source
   - 01_memory_crash/tools
   - 02_brave_guy/assets/source
   - 02_brave_guy/assets/records

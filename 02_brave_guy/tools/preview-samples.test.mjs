@@ -33,3 +33,12 @@ test('texture sample stays off by default and its sheets exist',async()=>{
   const {wall,floor,brass}=on['3-6'].textures;
   for(const f of[wall,floor,brass])assert.ok(existsSync(root+'assets/runtime/stage-art/eye-textures/'+f),f);
 });
+test('the built vault door keeps the size its floor space was planned for',async()=>{
+  const T=await import('../vendor/three/three.module.min.js');
+  const src=readFileSync(root+'js/new-view/vault-door.js','utf8').replaceAll("'../../vendor/","'"+new URL('../vendor/',import.meta.url).href).replace('brass=calm(brass.image);','');
+  const {buildVaultDoor}=await import('data:text/javascript,'+encodeURIComponent(src));
+  const {scene}=buildVaultDoor({brass:new T.Texture(),steel:new T.Texture()}),box=new T.Box3().setFromObject(scene),size=box.getSize(new T.Vector3());
+  assert.ok(Math.abs(size.x-5.8)<.12&&Math.abs(size.y-5.8)<.12,`${size.x} x ${size.y}`);assert.ok(size.z<=.72,String(size.z));
+  let triangles=0;scene.traverse(o=>{if(o.isMesh){triangles+=o.geometry.attributes.position.count/3;assert.ok(o.geometry.attributes.position.array.every(Number.isFinite));}});
+  assert.ok(triangles<12000,String(triangles));
+});

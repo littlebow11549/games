@@ -1,7 +1,7 @@
 // Rooms for the eye-level stages: painted wall bays with real depth, windows, a coffered ceiling.
 // One atlas per room, so the whole shell is two draws per side.
 import * as T from '../../vendor/three/three.module.min.js';
-import {rng} from './stage-kit.js?v=20261226tx';
+import {rng} from './stage-kit.js?v=20261226vd';
 
 const C=512,COLS=4;
 // Atlas cells. The view outside the windows is two cells wide.
@@ -70,6 +70,18 @@ function hanging(g,w,h,cloth,gold){
   g.save();g.translate(w/2,h/2);g.scale(2.1,1);g.lineWidth=11;g.beginPath();g.arc(0,0,78,0,7);g.stroke();g.lineWidth=5;g.beginPath();g.arc(0,0,60,0,7);g.stroke();g.lineWidth=9;g.strokeRect(-21,-21,42,42);g.restore();
   for(const x of[w*.3,w*.7]){const q=g.createLinearGradient(x-46,0,x+46,0);q.addColorStop(0,'#00000000');q.addColorStop(.5,'#0a141055');q.addColorStop(.62,'#ffffff14');q.addColorStop(1,'#ffffff00');g.fillStyle=q;g.fillRect(x-46,0,92,h);}
 }
+// A wall of deposit boxes: steel doors in brass frames, each with a keyhole and a pull. No numbers.
+ARTS.lockers=(g,c,a)=>{
+  const r=rng(31),cols=4,rows=6,w=C/cols,h=C/rows;g.fillStyle=mix(c,'#04100c',.72);g.fillRect(0,0,C,C);
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    const X=x*w+6,Y=y*h+6,W=w-12,H=h-12,t=mix(mix(c,'#2f8a68',.42),r()<.5?'#ffffff':'#04140e',r()*.10);
+    g.fillStyle=mix(a,'#3a2408',.30);g.fillRect(X,Y,W,H);g.fillStyle=mix(a,'#ffffff',.35);g.fillRect(X,Y,W,2.5);g.fillRect(X,Y,2.5,H);
+    g.fillStyle=t;g.fillRect(X+6,Y+6,W-12,H-12);g.fillStyle=mix(t,'#ffffff',.28);g.fillRect(X+6,Y+6,W-12,3);g.fillStyle=mix(t,'#000000',.42);g.fillRect(X+6,Y+H-10,W-12,4);
+    // A blank name plate above, a round lock below: side by side they read as digits.
+    g.fillStyle=mix(a,'#fff2cc',.45);g.fillRect(X+W*.28,Y+H*.24,W*.44,9);g.fillStyle=mix(a,'#2a1804',.35);g.fillRect(X+W*.28,Y+H*.24+9,W*.44,3);
+    g.fillStyle=mix(a,'#2a1804',.3);g.beginPath();g.arc(X+W*.5,Y+H*.62+1.5,10,0,7);g.fill();g.fillStyle=mix(a,'#ffffff',.2);g.beginPath();g.arc(X+W*.5,Y+H*.62,8.5,0,7);g.fill();
+  }
+};
 function paintAtlas(p){
   const CELL=cellsOf(p),cv=document.createElement('canvas');cv.width=C*COLS;cv.height=C*CELL.rows;const g=cv.getContext('2d');
   const cell=(k,draw)=>{const [x,y,w,h]=CELL[k];g.save();g.translate(x*C,y*C);g.beginPath();g.rect(0,0,w*C,h*C);g.clip();draw(w*C,h*C);g.restore();};
@@ -106,8 +118,10 @@ function wallSide(origin,along,inward,length,p,seed){
     quad(at(u0,y1,d),at(u1,y1,d),at(u1,y1,0),at(u0,y1,0),[0,1,0],cell,glow,[0,.9,1,1]);quad(at(u0,y0,0),at(u1,y0,0),at(u1,y0,d),at(u0,y0,d),[0,-1,0],cell,glow,[0,0,1,.1]);
   };
   const n=Math.max(1,Math.round(length/p.bay)),w=length/n,sill=p.sill??1.15,head=H-(p.head??1.0),deep=.34;
+  // Around a focus (the vault) the wall is planned from its centre outwards: stone, lamp, boxes, lamp ...
+  const planned=u=>{const far=Math.round(Math.abs(u-p.focus)/w);return far<1?'plain':far%2?'lamp':'lockers';};
   for(let i=0;i<n;i++){
-    const u0=i*w,u1=u0+w,kind=p.bays[(i+seed)%p.bays.length],a=u0+w*.13,b=u1-w*.13;
+    const u0=i*w,u1=u0+w,kind=p.focus==null?p.bays[(i+seed)%p.bays.length]:planned(u0+w/2),a=u0+w*.13,b=u1-w*.13;
     if(kind==='window'){
       flat(u0,u1,0,sill,0,'wall',0,[0,0,1,sill/H]);flat(u0,u1,head,H,0,'wall',0,[0,head/H,1,1]);flat(u0,a,sill,head,0,'wall',0,[0,sill/H,.13,head/H]);flat(b,u1,sill,head,0,'wall',0,[.87,sill/H,1,head/H]);
       const span=Math.min(.46,(b-a)/(head-sill)*.5),s=((i*.31+seed*.17)%1)*(1-span);
@@ -119,6 +133,7 @@ function wallSide(origin,along,inward,length,p,seed){
     }else{
       flat(u0,u1,0,H,0,'wall');
       if(kind==='art')box(u0+w*.2,u1-w*.2,1.45,Math.min(H-1.0,1.45+w*.6),.09,'art',.10);
+      else if(kind==='lockers'){box(u0+w*.09,u1-w*.09,1.12,H-1.12,.14,'accent');flat(u0+w*.12,u1-w*.12,1.24,H-1.24,.15,'art',.06);}
       else if(kind==='shelf')box(u0+w*.1,u1-w*.1,.1,Math.min(H-.7,3.6),.42,'art');
       else if(kind==='lamp'){const c=(u0+u1)/2;box(c-.12,c+.12,H*.42,H*.62,.20,'glow',1);box(c-.20,c+.20,H*.40,H*.42,.26,'accent');box(c-.20,c+.20,H*.62,H*.64,.26,'accent');}
       else if(kind==='banner')box(u0+w*.3,u1-w*.3,H*.34,H-.7,.07,'banner');
@@ -133,7 +148,7 @@ function wallSide(origin,along,inward,length,p,seed){
 export function buildRoom([x0,z0,x1,z1],p){
   const atlas=paintAtlas(p),w=x1-x0,d=z1-z0,H=p.height;
   const sides=[
-    {name:'North',geometry:wallSide([x0,z0],[1,0],[0,1],w,p,3),seen:c=>c.z>z0},
+    {name:'North',geometry:wallSide([x0,z0],[1,0],[0,1],w,p.vaultX==null?p:{...p,focus:p.vaultX-x0},3),seen:c=>c.z>z0},
     {name:'South',geometry:wallSide([x1,z1],[-1,0],[0,-1],w,p,5),seen:c=>c.z<z1},
     {name:'West',geometry:wallSide([x0,z1],[0,-1],[1,0],d,p,7),seen:c=>c.x>x0},
     {name:'East',geometry:wallSide([x1,z0],[0,1],[-1,0],d,p,11),seen:c=>c.x<x1},
