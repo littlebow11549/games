@@ -1,0 +1,88 @@
+{
+  "asset": "Mini Beast body",
+  "original": "EW_TRIPO4_Miniboss_Body_H35_4K.glb",
+  "bytes": 183184120,
+  "sha256": "7097be0253a4e508ee987ad58ec14fc0d13afa0af65fd345bb6c4856dc372fa6",
+  "job": "https://studio.tripo3d.ai/zh/workspace/generate/01471d73-f921-4fee-9293-fd66cdb931f4",
+  "credits": 70,
+  "settings": "H3.5 Ultra 4K PBR De-light private multi-view",
+  "originalSource": "4c48ead82534551a71c106be5cfa7e489bd1815a body/01-miniboss01",
+  "triangles": 4914660,
+  "vertices": 2512808,
+  "skins": 0,
+  "animations": 0,
+  "parts": [
+    {
+      "sha256": "4845bb505cf7a66b63729ab978acb79a1f26fd95d6c18a3ce64314ab321a89a9",
+      "bytes": 50331648,
+      "file": "EW_TRIPO4_Miniboss_Body_H35_4K.glb.part001"
+    },
+    {
+      "sha256": "ecba7ee48e3ccf86cc81813a55398d71faa5de08e1a507266ab8bcc1098e07bd",
+      "bytes": 50331648,
+      "file": "EW_TRIPO4_Miniboss_Body_H35_4K.glb.part002"
+    },
+    {
+      "sha256": "4f3a60608f8a7407e5553b1eaad93d259fab1d02138fac0063516e90da9b1de8",
+      "bytes": 50331648,
+      "file": "EW_TRIPO4_Miniboss_Body_H35_4K.glb.part003"
+    },
+    {
+      "sha256": "090bbac52111b1bde31fdde3575daf01308283ae39902081762c7aad91b0c000",
+      "bytes": 32189176,
+      "file": "EW_TRIPO4_Miniboss_Body_H35_4K.glb.part004"
+    }
+  ],
+  "textures": [
+    {
+      "sha256": "859bda44e52b4371d3e675bb1a7eaa3ce98dc532094814bb163d850a083798ba",
+      "bytes": 2049816,
+      "file": "textures/embedded_texture_1.jpg",
+      "mime": "image/jpeg"
+    },
+    {
+      "sha256": "0922cc876173d282fada3ef8ab793a72ff5176d481b3c57dc4f8a9ff90dfe33e",
+      "bytes": 1438812,
+      "file": "textures/embedded_texture_2.jpg",
+      "mime": "image/jpeg"
+    },
+    {
+      "sha256": "ab7a10484ef7e8ebba932627f128751e3a5492e9486a2b6e23d26f3119d87b1c",
+      "bytes": 10153792,
+      "file": "textures/embedded_texture_3.png",
+      "mime": "image/png"
+    }
+  ],
+  "textureReferences": [
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 1,
+      "sampler": 1
+    },
+    {
+      "source": 2,
+      "sampler": 2
+    }
+  ],
+  "materialReferences": [
+    {
+      "name": "tripo_material_b15e038b-1155-4ace-b459-209c226452ea",
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 1
+        }
+      },
+      "normalTexture": {
+        "index": 2
+      }
+    }
+  ],
+  "reassembly": "Concatenate parts in numeric order without alteration (or use sole GLB as-is); sha256 must match original.",
+  "status": "Raw high-poly, pending user shape review; no rig or runtime."
+}
