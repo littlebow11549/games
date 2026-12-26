@@ -104,6 +104,7 @@
 [data-look] #app[data-chapter="1"]{background-image:url("../../assets/runtime/pic/background/pug_captain_bg_frost_star.webp")}
 [data-look] #app[data-chapter="2"]{background-image:url("../../assets/runtime/pic/background/pug_captain_bg_vault_star.webp")}
 [data-look] #app[data-chapter="3"]{background-image:url("../../assets/runtime/pic/background/pug_captain_bg_rotation_star.webp")}
+[data-look] #app[data-chapter="4"]{background-image:url("../../assets/runtime/pic/background/pug_captain_bg_blackhole_palace.webp")}
 pug-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 pug-num{--digits:url("../../assets/runtime/pic/pug-captain/digits/neutral.svg");position:relative;display:inline-flex;vertical-align:-.17em;white-space:nowrap;line-height:1}
 pug-digit{flex:none;width:.625em;height:1em;background:var(--digits) calc(var(--d)*-.75em - .0625em) 0/12.75em 1em no-repeat}pug-digit.comma{width:.3em;background-position-x:-12.215em}pug-gap{flex:none;font-size:.8em;align-self:end}
@@ -115,3 +116,7 @@ pug-digit{flex:none;width:.625em;height:1em;background:var(--digits) calc(var(--
 [data-look] .node em{background:#0b1450;box-shadow:0 0 0 2px #e0a63c,0 2px 0 2px #04102e;padding:0 4px;display:grid;place-items:center}
 [data-look] #count{background:#0b1450;box-shadow:0 0 0 3px var(--gold),0 0 0 6px #04102e;font-size:32px}
 [data-look] #combo span{display:flex;align-items:center;justify-content:center;gap:.35em}
+/* 章名外框：最長的日文、英文章名滿星 36/36 也要放得進去 */
+html[lang=ja][data-look] #app[data-chapter="4"] .chap{font-size:14.5px}
+@media (max-width:360px){[data-look] .chap{gap:5px}[data-look] .chap::before{inset:3px 48px}[data-look] .chap span{font-size:13px;gap:2px}
+html[lang=en][data-look] .chap{font-size:15px}html[lang=en][data-look] #app[data-chapter="4"] .chap{font-size:13px}html[lang=ja][data-look] #app[data-chapter="4"] .chap{font-size:12px;letter-spacing:-.05em}html[data-look] #app[data-chapter="4"] .chap span{font-size:12px}}
