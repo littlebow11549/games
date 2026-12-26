@@ -1,0 +1,21 @@
+{
+  "native": [
+    853,
+    1844
+  ],
+  "crop": [
+    0.4573459715639956,
+    0.0,
+    852.085308056872,
+    1844
+  ],
+  "output": [
+    780,
+    1688
+  ],
+  "format": "RGB",
+  "bottom55pct_luma_mean": 19.04,
+  "bottom55pct_luma_p95": 24.09,
+  "text": "none",
+  "method": "aspect-preserving center crop and downscale"
+}

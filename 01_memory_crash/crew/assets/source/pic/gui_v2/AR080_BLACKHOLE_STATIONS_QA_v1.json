@@ -1,0 +1,412 @@
+[
+  {
+    "level": 49,
+    "mode": "記憶紫",
+    "file": "pug-crew_blackhole_station_49_crescent_singularity_gate_v1.png",
+    "source": "native-0.png",
+    "source_dimensions": [
+      1254,
+      1254
+    ],
+    "source_bbox": [
+      110,
+      60,
+      543,
+      559
+    ],
+    "source_clearance_px": 60,
+    "source_largest_component_area": 158621,
+    "output_dimensions": [
+      512,
+      512
+    ],
+    "alpha_bbox": [
+      55,
+      20,
+      456,
+      480
+    ],
+    "longest_px": 460,
+    "bottom_y_exclusive": 480,
+    "corners_alpha": 0,
+    "transparent": true,
+    "clock_direction": "clockwise; compared to station 37",
+    "visual_qa": "whole top retained; matching mode and no text/numbers; compared against native sheet"
+  },
+  {
+    "level": 50,
+    "mode": "點擊青藍",
+    "file": "pug-crew_blackhole_station_50_gravity_crystal_refinery_v1.png",
+    "source": "native-0.png",
+    "source_dimensions": [
+      1254,
+      1254
+    ],
+    "source_bbox": [
+      707,
+      16,
+      1168,
+      559
+    ],
+    "source_clearance_px": 16,
+    "source_largest_component_area": 145645,
+    "output_dimensions": [
+      512,
+      512
+    ],
+    "alpha_bbox": [
+      58,
+      20,
+      454,
+      480
+    ],
+    "longest_px": 460,
+    "bottom_y_exclusive": 480,
+    "corners_alpha": 0,
+    "transparent": true,
+    "clock_direction": null,
+    "visual_qa": "whole top retained; matching mode and no text/numbers; compared against native sheet"
+  },
+  {
+    "level": 51,
+    "mode": "滑動桃紅",
+    "file": "pug-crew_blackhole_station_51_event_horizon_drawbridge_v1.png",
+    "source": "native-0.png",
+    "source_dimensions": [
+      1254,
+      1254
+    ],
+    "source_bbox": [
+      86,
+      628,
+      596,
+      1198
+    ],
+    "source_clearance_px": 56,
+    "source_largest_component_area": 173512,
+    "output_dimensions": [
+      512,
+      512
+    ],
+    "alpha_bbox": [
+      50,
+      20,
+      462,
+      480
+    ],
+    "longest_px": 460,
+    "bottom_y_exclusive": 480,
+    "corners_alpha": 0,
+    "transparent": true,
+    "clock_direction": null,
+    "visual_qa": "whole top retained; matching mode and no text/numbers; compared against native sheet"
+  },
+  {
+    "level": 52,
+    "mode": "記憶紫",
+    "file": "pug-crew_blackhole_station_52_obsidian_telescope_spire_v1.png",
+    "source": "native-0.png",
+    "source_dimensions": [
+      1254,
+      1254
+    ],
+    "source_bbox": [
+      726,
+      606,
+      1147,
+      1198
+    ],
+    "source_clearance_px": 56,
+    "source_largest_component_area": 130452,
+    "output_dimensions": [
+      512,
+      512
+    ],
+    "alpha_bbox": [
+      93,
+      20,
+      419,
+      480
+    ],
+    "longest_px": 460,
+    "bottom_y_exclusive": 480,
+    "corners_alpha": 0,
+    "transparent": true,
+    "clock_direction": "clockwise; compared to station 37",
+    "visual_qa": "whole top retained; matching mode and no text/numbers; compared against native sheet"
+  },
+  {
+    "level": 53,
+    "mode": "點擊青藍",
+    "file": "pug-crew_blackhole_station_53_gravity_lens_observatory_v1.png",
+    "source": "native-3.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bbox": [
+      41,
+      152,
+      743,
+      898
+    ],
+    "source_clearance_px": 41,
+    "source_largest_component_area": 360577,
+    "output_dimensions": [
+      512,
+      512
+    ],
+    "alpha_bbox": [
+      39,
+      20,
+      472,
+      480
+    ],
+    "longest_px": 460,
+    "bottom_y_exclusive": 480,
+    "corners_alpha": 0,
+    "transparent": true,
+    "note": "Corrected mode plaque. Native-1 upper-left and native-2 lower-right rejected drafts not used.",
+    "clock_direction": null,
+    "visual_qa": "whole top retained; matching mode and no text/numbers; compared against native sheet"
+  },
+  {
+    "level": 54,
+    "mode": "滑動桃紅",
+    "file": "pug-crew_blackhole_station_54_photon_carousel_v1.png",
+    "source": "native-1.png",
+    "source_dimensions": [
+      1263,
+      1246
+    ],
+    "source_bbox": [
+      700,
+      29,
+      1176,
+      549
+    ],
+    "source_clearance_px": 29,
+    "source_largest_component_area": 161040,
+    "output_dimensions": [
+      512,
+      512
+    ],
+    "alpha_bbox": [
+      44,
+      20,
+      468,
+      480
+    ],
+    "longest_px": 460,
+    "bottom_y_exclusive": 480,
+    "corners_alpha": 0,
+    "transparent": true,
+    "clock_direction": null,
+    "visual_qa": "whole top retained; matching mode and no text/numbers; compared against native sheet"
+  },
+  {
+    "level": 55,
+    "mode": "記憶紫",
+    "file": "pug-crew_blackhole_station_55_time_crystal_shrine_v1.png",
+    "source": "native-1.png",
+    "source_dimensions": [
+      1263,
+      1246
+    ],
+    "source_bbox": [
+      84,
+      586,
+      590,
+      1174
+    ],
+    "source_clearance_px": 72,
+    "source_largest_component_area": 193718,
+    "output_dimensions": [
+      512,
+      512
+    ],
+    "alpha_bbox": [
+      57,
+      20,
+      455,
+      480
+    ],
+    "longest_px": 460,
+    "bottom_y_exclusive": 480,
+    "corners_alpha": 0,
+    "transparent": true,
+    "clock_direction": "clockwise; compared to station 37",
+    "visual_qa": "whole top retained; matching mode and no text/numbers; compared against native sheet"
+  },
+  {
+    "level": 56,
+    "mode": "點擊青藍",
+    "file": "pug-crew_blackhole_station_56_singularity_engine_tower_v1.png",
+    "source": "native-1.png",
+    "source_dimensions": [
+      1263,
+      1246
+    ],
+    "source_bbox": [
+      677,
+      581,
+      1199,
+      1174
+    ],
+    "source_clearance_px": 64,
+    "source_largest_component_area": 207805,
+    "output_dimensions": [
+      512,
+      512
+    ],
+    "alpha_bbox": [
+      54,
+      20,
+      458,
+      480
+    ],
+    "longest_px": 460,
+    "bottom_y_exclusive": 480,
+    "corners_alpha": 0,
+    "transparent": true,
+    "clock_direction": null,
+    "visual_qa": "whole top retained; matching mode and no text/numbers; compared against native sheet"
+  },
+  {
+    "level": 57,
+    "mode": "滑動桃紅",
+    "file": "pug-crew_blackhole_station_57_eclipse_court_v1.png",
+    "source": "native-2.png",
+    "source_dimensions": [
+      1261,
+      1247
+    ],
+    "source_bbox": [
+      110,
+      19,
+      558,
+      557
+    ],
+    "source_clearance_px": 19,
+    "source_largest_component_area": 169851,
+    "output_dimensions": [
+      512,
+      512
+    ],
+    "alpha_bbox": [
+      63,
+      20,
+      448,
+      480
+    ],
+    "longest_px": 460,
+    "bottom_y_exclusive": 480,
+    "corners_alpha": 0,
+    "transparent": true,
+    "clock_direction": null,
+    "visual_qa": "whole top retained; matching mode and no text/numbers; compared against native sheet"
+  },
+  {
+    "level": 58,
+    "mode": "記憶紫",
+    "file": "pug-crew_blackhole_station_58_royal_crystal_archive_v1.png",
+    "source": "native-2.png",
+    "source_dimensions": [
+      1261,
+      1247
+    ],
+    "source_bbox": [
+      693,
+      18,
+      1163,
+      557
+    ],
+    "source_clearance_px": 18,
+    "source_largest_component_area": 175228,
+    "output_dimensions": [
+      512,
+      512
+    ],
+    "alpha_bbox": [
+      55,
+      20,
+      456,
+      480
+    ],
+    "longest_px": 460,
+    "bottom_y_exclusive": 480,
+    "corners_alpha": 0,
+    "transparent": true,
+    "clock_direction": "clockwise; compared to station 37",
+    "visual_qa": "whole top retained; matching mode and no text/numbers; compared against native sheet"
+  },
+  {
+    "level": 59,
+    "mode": "點擊青藍",
+    "file": "pug-crew_blackhole_station_59_ascension_gate_v1.png",
+    "source": "native-2.png",
+    "source_dimensions": [
+      1261,
+      1247
+    ],
+    "source_bbox": [
+      107,
+      605,
+      553,
+      1200
+    ],
+    "source_clearance_px": 47,
+    "source_largest_component_area": 162579,
+    "output_dimensions": [
+      512,
+      512
+    ],
+    "alpha_bbox": [
+      82,
+      20,
+      430,
+      480
+    ],
+    "longest_px": 460,
+    "bottom_y_exclusive": 480,
+    "corners_alpha": 0,
+    "transparent": true,
+    "clock_direction": null,
+    "visual_qa": "whole top retained; matching mode and no text/numbers; compared against native sheet"
+  },
+  {
+    "level": 60,
+    "mode": "滑動桃紅",
+    "file": "pug-crew_blackhole_station_60_black_hole_crystal_palace_v1.png",
+    "source": "native-3.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bbox": [
+      793,
+      84,
+      1495,
+      899
+    ],
+    "source_clearance_px": 41,
+    "source_largest_component_area": 354252,
+    "output_dimensions": [
+      512,
+      512
+    ],
+    "alpha_bbox": [
+      57,
+      20,
+      454,
+      480
+    ],
+    "longest_px": 460,
+    "bottom_y_exclusive": 480,
+    "corners_alpha": 0,
+    "transparent": true,
+    "note": "Corrected mode plaque. Native-1 upper-left and native-2 lower-right rejected drafts not used.",
+    "clock_direction": null,
+    "visual_qa": "whole top retained; matching mode and no text/numbers; compared against native sheet"
+  }
+]
