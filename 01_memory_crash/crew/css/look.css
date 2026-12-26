@@ -1,4 +1,4 @@
-/* 新造型預覽（?look=new）：玩具太空艙。方向依 AR-080 六頁總覽；只覆蓋外觀，位置與熱區沿用 crew.css。 */
+/* 正式造型：玩具太空艙。方向依 AR-080 六頁總覽；只覆蓋外觀，位置與熱區沿用 crew.css。 */
 [data-look]{--ink:#070d2e;--deep:#0a1450;--panel:#14297e;--line:#3f7bff;--hull:#2a55c8;--hull-hi:#6f9dff;--hull-lo:#101f66;--m:#0d8fd8}
 [data-look] #app{background:
  radial-gradient(1.5px 1.5px at 12% 14%,#fff,#0000),radial-gradient(1.5px 1.5px at 82% 9%,#fff,#0000),radial-gradient(2px 2px at 67% 22%,#bfe4ff,#0000),radial-gradient(1.5px 1.5px at 30% 31%,#fff,#0000),radial-gradient(2px 2px at 91% 38%,#ffe9a8,#0000),radial-gradient(1.5px 1.5px at 8% 46%,#fff,#0000),radial-gradient(1.5px 1.5px at 55% 55%,#cfe6ff,#0000),radial-gradient(2px 2px at 20% 68%,#fff,#0000),radial-gradient(1.5px 1.5px at 88% 66%,#fff,#0000),radial-gradient(1.5px 1.5px at 44% 82%,#cfe6ff,#0000),

@@ -5,7 +5,7 @@ html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--text);fo
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 button:focus-visible,canvas:focus-visible{outline:3px solid #fff;outline-offset:2px}
 svg{width:1.4em;height:1.4em;display:block;fill:currentColor}
-#app{position:relative;height:100svh;max-width:520px;margin:auto;overflow:hidden;background:linear-gradient(#08193fd0,#08193f80 40%,#061130e8),url("../../assets/runtime/pic/background/memory_crash_background01_水晶大廳.webp") center/cover}
+#app{position:relative;height:100svh;max-width:520px;margin:auto;overflow:hidden;background:#0b1a4a}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 12px)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;flex:none}
 .icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--panel);box-shadow:inset 0 0 0 1.500px var(--line),0 3px 0 #04102e}

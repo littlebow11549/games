@@ -3,7 +3,8 @@ import { LEVELS, CHALLENGES, CHAPTER, endlessRound } from './levels.js';
 import { View } from './view.js';
 import { GlowView } from './glow-view.js';
 import { sfx, music, configure, unlock, hush } from './audio.js';
-import { pug, preload, redraw } from './pug.js';
+import { pug } from './pug.js?v=s9';
+import * as look from './look.js?v=s9';
 import { t, lang } from './i18n.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), card = $('#card'), canvas = $('#board');
@@ -13,21 +14,19 @@ const save = Object.assign({ stars: {}, best: {}, sound: true, music: true, vibr
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* 私密模式照玩，只是不留紀錄 */ } };
 // 發光特效為預設；?fx=old 可開回舊特效比對
 const view = q.get('fx') === 'old' ? new View(canvas) : new GlowView(canvas, $('#game')); view.flash = save.flash; configure(save);
-// ?look=new：新造型預覽，預設不變
-const look = q.get('look') === 'new' ? await import('./look.js') : null; if (look) await look.dress();
 const STOP = Symbol('stop');
 let G = null, chapter = -1;
 const CHAPTERS = LEVELS.length / CHAPTER;
 
 document.documentElement.lang = lang; document.title = t('title');
-if (!look) $('#title').innerHTML = { 'zh-Hant': '<span>衝啊</span><span>小巴隊長</span>', ja: '<span>突撃！</span><span>パグ隊長</span>', en: '<span>Captain</span><span>Pug!</span>' }[lang] + `<small>${t('part')}</small>`;
+look.dress();
 $('#sample').textContent = t('sub'); $('#soloT').textContent = t('solo'); $('#peek span').textContent = t('peek');
 $('#exit').ariaLabel = t('close'); $('#gear').ariaLabel = t('sound'); $('#pause').ariaLabel = t('pause'); canvas.ariaLabel = t('title');
 const buzz = p => { if (save.vibrate) navigator.vibrate?.(p); }; view.buzz = buzz;
 
 /* ---------- 地圖 ---------- */
 function showMap() {
-  G = null; view.paused = false; app.classList.remove('frenzy'); $('#game').hidden = true; $('#map').hidden = false; music('map'); pug('idle'); redraw();
+  G = null; view.paused = false; app.classList.remove('frenzy'); $('#game').hidden = true; $('#map').hidden = false; music('map'); pug('idle');
   const now = LEVELS.findIndex((_, i) => !save.stars[i]);
   if (chapter < 0) chapter = Math.floor((now < 0 ? 0 : now) / CHAPTER);
   const first = chapter * CHAPTER, got = LEVELS.reduce((a, _, i) => a + (i >= first && i < first + CHAPTER ? save.stars[i] || 0 : 0), 0);
@@ -40,7 +39,7 @@ $('#map').addEventListener('click', e => { const b = e.target.closest('button');
 function leave() { window.close(); setTimeout(() => { location.href = '../../'; }, 120); }
 
 /* ---------- 卡片 ---------- */
-function open(html, acts, onEsc) { card.innerHTML = html; card.onclick = e => { const b = e.target.closest('[data-act]'); if (!b) return; unlock(); sfx.tap(); acts[b.dataset.act]?.(b); }; card.oncancel = e => { e.preventDefault(); onEsc?.(); }; if (!card.open) card.showModal(); card.scrollTop = 0; redraw(); }
+function open(html, acts, onEsc) { card.innerHTML = html; card.onclick = e => { const b = e.target.closest('[data-act]'); if (!b) return; unlock(); sfx.tap(); acts[b.dataset.act]?.(b); }; card.oncancel = e => { e.preventDefault(); onEsc?.(); }; if (!card.open) card.showModal(); card.scrollTop = 0; }
 const shut = () => { if (card.open) card.close(); };
 const btn = (act, label, alt) => `<button class="go${alt ? ' alt' : ''}" data-act="${act}">${label}</button>`;
 function intro(id) {
@@ -96,7 +95,7 @@ async function start(id) {
   try {
     await ok(view.deal());
     if (L.treasure) await preview(3, true);
-    if (look) { look.word('start', t('start'), 750); if (L.mode === 'recall') await ok(view.wait(750)); }
+    look.word('start', t('start'), 750); if (L.mode === 'recall') await ok(view.wait(750));
     if (L.mode === 'recall') await recall(); else idle();
   } catch (e) { if (e !== STOP) throw e; }
 }
@@ -128,7 +127,7 @@ async function recall() {
         sfx.note(k); buzz(12); const p = 50 + k * 15; G.score += p; view.light(i, 0, true); view.burst(i, '#ffd24a', 6); view.say(i, `+${p}`, '#ffe07a', .8); setTimeout(() => view.lit.delete(i), 240); hud('score');
       }
     }
-    sfx.chest(); say(t('right'), 'happy', 1200); look?.word('right', t('right'), 700); G.score += 60 * r.len; hud('score'); await ok(view.wait(750));
+    sfx.chest(); say(t('right'), 'happy', 1200); look.word('right', t('right'), 700); G.score += 60 * r.len; hud('score'); await ok(view.wait(750));
   }
   if (L.treasure) await dig();
   if (!L.endless) G.score += G.hearts * 100;
@@ -182,7 +181,7 @@ async function act(kind, a, z) {
       else await ok(Promise.all(b.matches([z, a]).map(m => { color = m.c; return resolve(m.cells, 'own', m.make).anim; })));
     } else if (kind === 'power') { spend(); await fire([a]); }
     else { const cells = b.group(a); if (cells.length < TAP_MIN) { view.nope(cells.length ? cells : [a]); say(t(b.cells[a].ice ? 'how_ice' : 'few')); sfx.wrong(); return idle(); } color = b.cells[a].c; const k = Board.tapPower(cells.length, b.rand); view.press(a); spend(); await ok(resolve([a, ...cells.filter(i => i !== a)], 'own', k && { k, i: a }).anim); }
-    if (G.combo.hit(color)) { sfx.frenzy(); view.ignite(); music('hot'); say(t('frenzy'), 'celebrate', 2500); buzz([30, 30, 30, 30, 60]); view.kick(.6); if (look) { const me = G; setTimeout(() => G === me && !me.over && look.word('frenzy', t('frenzy'), 1000), 620); } else view.say(b.at(b.side >> 1, b.side >> 1), t('frenzy'), '#ffd24a', 1.5); }
+    if (G.combo.hit(color)) { sfx.frenzy(); view.ignite(); music('hot'); say(t('frenzy'), 'celebrate', 2500); buzz([30, 30, 30, 30, 60]); view.kick(.6); { const me = G; setTimeout(() => G === me && !me.over && look.word('frenzy', t('frenzy'), 1000), 620); } }
     comboBar(); G.turn++; await settle();
     if (L.turn && G.turn % L.turn === 0 && !cleared()) { say(t('turned')); await ok(view.wait(200)); await ok(view.rotate(() => b.rotate())); hud('turn'); }
     if (L.bombs && G.turn % L.bombs.every === 0 && b.cells.filter(c => c.k === 'bomb').length < L.bombs.max) { const old = view.board.cells.map(c => c.id), i = b.addBomb(L.bombs.seconds); if (i >= 0) { view.sprites.delete(old[i]); view.born(i); say(t('how_bomb')); sfx.tick(); } }
@@ -220,7 +219,7 @@ function end(win, why) {
   if (solo) { record = score > (save.best[id] || 0); if (record) save.best[id] = score; } else if (n > (save.stars[id] || 0)) save.stars[id] = n; store();
   const me = G, good = win && !solo || record; pug(good ? 'celebrate' : 'sad'); good ? sfx.win() : sfx.lose(); if (win && !solo) { say(t('win')); for (let i = 0; i < G.b.n; i += 5) setTimeout(() => G === me && view.burst(i, '#ffd24a', 8), i * 18); }
   setTimeout(() => { if (G !== me) return; const next = !solo && win && LEVELS[id + 1], home = () => { shut(); showMap(); };
-    const head = look && !solo ? look.art(win ? 'clear' : 'close', t(win ? 'win' : 'lose')) : solo ? (record ? t('record') : L.seconds ? t('time') : t('lose')) : t(win ? 'win' : 'lose');
+    const head = !solo ? look.art(win ? 'clear' : 'close', t(win ? 'win' : 'lose')) : record ? t('record') : L.seconds ? t('time') : t('lose');
     open(`<canvas data-pug width="308" height="440"></canvas><div class="top" style="justify-content:center;margin:0 0 6px"><b>${head}</b></div>${n ? `<div class="stars">${[1, 2, 3].map(s => `<svg class="${n >= s ? 'on' : ''}" style="--i:${s}"><use href="#i-star"/></svg>`).join('')}</div>` : ''}<div class="big">${score.toLocaleString()}</div><p class="mid">${why && !solo ? t(why) : solo && L.endless ? t('reach', { n: G.round }) : solo ? t('best', { n: save.best[id].toLocaleString() }) : t('score')}</p>${next ? btn('next', t('next')) : ''}${btn('again', t('again'), next ? 1 : 0)}${btn('map', t('map'), 1)}`,
       { next: () => { shut(); intro(id + 1); }, again: () => { shut(); start(id); }, map: home }, home); if (!good) pug('sad'); }, 1100);
 }
@@ -244,7 +243,7 @@ canvas.addEventListener('pointermove', e => { if (!down || !G || G.phase !== 'id
 canvas.addEventListener('pointerup', () => { if (down && G?.phase === 'idle' && POWER[G.b.cells[down.i]?.k]) { const i = down.i; act('power', i); } down = null; }); canvas.addEventListener('pointercancel', () => { down = null; });
 canvas.addEventListener('keydown', e => { if (!G) return; const b = G.b, d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); const c = Math.max(0, view.cursor), j = b.at(b.x(c) + d[0], b.y(c) + d[1]); view.cursor = view.cursor < 0 ? 0 : j < 0 ? c : j; view.dirty = true; } else if ((e.key === 'Enter' || e.key === ' ') && view.cursor >= 0) { e.preventDefault(); unlock(); choosePoint(view.cursor); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && G && !card.open) pause(); });
-new ResizeObserver(() => { view.resize(); redraw(); }).observe(canvas);
+new ResizeObserver(() => { view.resize(); }).observe(canvas);
 
 if (q.has('dev')) window.__crew = { get G() { return G; }, view, start, save, act };
-await view.load(); showMap(); document.documentElement.dataset.ready = '1'; setTimeout(preload, 600);
+await view.load(); showMap(); document.documentElement.dataset.ready = '1';
