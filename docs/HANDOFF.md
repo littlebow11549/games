@@ -1,6 +1,8 @@
 # 專案交接入口
 
-[無盡之戰｜EW-TRIPO-4　四獸高模已生成，待熊隊長確認造型，禁止重送](handoffs/2026-12-26-endless-war-tripo4.md)
+[無盡之戰｜EW-TRIPO-4 R1　造型已核准，遊戲版、骨架與動作待驗收](handoffs/2026-12-26-endless-war-tripo4-runtime.md)
+
+[無盡之戰｜EW-TRIPO-4　原始高模與扣點存檔，禁止重送](handoffs/2026-12-26-endless-war-tripo4.md)
 
 [無盡之戰｜EW-FOUR　夔、狍鴞、帝江與小型巨獸 3D](handoffs/2026-12-26-endless-war-four.md)
 

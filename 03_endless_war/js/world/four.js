@@ -5,6 +5,15 @@ import {create as paoxiao} from './four-paoxiao.js';
 import {create as kui} from './four-kui.js';
 import {create as dijiang} from './four-dijiang.js';
 
+let tripo;
+export async function preparePreview(mode){
+  if(mode!=='tripo' && mode!=='tripo-far')return;
+  const module=await import('./tripo4.js');
+  await module.prepare(mode==='tripo-far');
+  tripo=module;
+}
+const spawn=(key,fallback)=>tripo?tripo.make(key,fallback):fallback();
+
 const clamp=x=>Math.max(0,Math.min(1,x));
 const neutral=()=>({t:0,dt:0,id:'',move:0,wind:0,hit:0,recover:0,hurt:0,down:0,still:false});
 
@@ -25,8 +34,8 @@ export function release(root){
 // Drive the wind-up from the scaled attack clock; recoil starts on the
 // exact frame the simulation leaves windup, including zero-duration moves.
 export function reserve(id){
-  if(id==='1-1')return mini();
-  if(id==='4-2')return paoxiao();
+  if(id==='1-1')return spawn('mini',mini);
+  if(id==='4-2')return spawn('pao',paoxiao);
   return null;
 }
 
@@ -34,7 +43,7 @@ export function mazeModel(f){
   const make=f.id==='miniboss01'?mini:f.id==='beast04'?paoxiao:null;
   if(!make) return null;
   const stage=f.g.stage;
-  const rig=stage?.fourReady || make();
+  const rig=stage?.fourReady || spawn(f.id==='miniboss01'?'mini':'pao',make);
   if(stage)stage.fourReady=null;
   const root=new T.Group(),p=neutral();
   root.name='EW-FOUR-'+f.id;
@@ -83,7 +92,7 @@ export function arenaModel(stage){
     r.dispose();r.forceContextLoss();
   }
   try {
-    rig=make();
+    rig=spawn(({kui:'kui',paoxiao:'pao',dijiang:'di'})[k.slug],make);
     const p=neutral();
     rig.animate(p);
     const pivot=new T.Group();
@@ -94,12 +103,14 @@ export function arenaModel(stage){
       const l=new T.DirectionalLight(color,power);l.position.set(x,y,z);scene.add(l);
     }
     const box=new T.Box3().setFromObject(pivot,true),size=box.getSize(new T.Vector3()),centre=box.getCenter(new T.Vector3());
+    if(rig.frame)centre.set(rig.frame[0],rig.frame[1],0);
     camera.position.copy(centre);camera.position.z+=30;
-    const aspect=1.29,half=Math.max(size.y,size.x/aspect)*.57;
+    const aspect=1.29,half=rig.frame?.[2]??Math.max(size.y,size.x/aspect)*.57;
     Object.assign(camera,{left:-half*aspect,right:half*aspect,top:half,bottom:-half});
     camera.updateProjectionMatrix();r.setSize(720,558,false);
     let recoil=0,charge=false,fallen=false,stagger=0,elapsed=0;
     const canvas=r.domElement;canvas.dataset.beast=k.slug;
+    if(rig.frame)canvas.dataset.model=rig.root.name;
     canvas.addEventListener('webglcontextlost',()=>{if(!dead)dispose()});
     function draw(){rig.animate(p);r.render(scene,camera)}
     draw(); plate.replaceWith(canvas);

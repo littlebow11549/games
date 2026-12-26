@@ -31,7 +31,7 @@ export const shipoOn = () => typeof location !== 'undefined' && new URLSearchPar
 export function fourOn(){
   if(typeof location==='undefined')return false;
   const q=new URLSearchParams(location.search);
-  return q.get('quickpass')==='1' && q.get('beasts')==='3d';
+  return q.get('quickpass')==='1' && ['3d','tripo','tripo-far'].includes(q.get('beasts'));
 }
 const terrainMode = () => typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('terrain');
 export const terrainOn = () => ['new','art','studio','master','atelier'].includes(terrainMode());
