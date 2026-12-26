@@ -1,10 +1,10 @@
-import { createVictoryStoryboard } from './victory-storyboard.js?v=20261226vd';
-import { createPictureFilm } from './picture-film.js?v=20261226vd';
-import { waitForArtwork, cancelArtwork } from './loading.js?v=20261226vd';
-import { words } from './run-records.js?v=20261226vd';
-import { BOSS_BANTER } from './boss-banter.js?v=20261226vd';
-import { BOSS_STORYBOARDS, createBossStoryboard } from './boss-storyboards.js?v=20261226vd';
-import { t, lang } from './i18n.js?v=20261226vd';
+import { createVictoryStoryboard } from './victory-storyboard.js?v=20261226vw';
+import { createPictureFilm } from './picture-film.js?v=20261226vw';
+import { waitForArtwork, cancelArtwork } from './loading.js?v=20261226vw';
+import { words } from './run-records.js?v=20261226vw';
+import { BOSS_BANTER } from './boss-banter.js?v=20261226vw';
+import { BOSS_STORYBOARDS, createBossStoryboard } from './boss-storyboards.js?v=20261226vw';
+import { t, lang } from './i18n.js?v=20261226vw';
 export const BOSS_PROFILES = {
  jiamangKing:['假忙森主管','jiamang','#71dfdc','papers','你的鍋，接回去！','zhuangxiong'],
  qianBiz:['錢經理','qian','#ffd84d','coins','妳的帳，別算在我頭上。','qian'],

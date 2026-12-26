@@ -1,6 +1,6 @@
 // 語系切換。中文原文就是鍵：t('中文') 在英文語系下回傳翻譯，找不到就回傳原文。
-import EN from './lang_en.js?v=20261226vd';
-import JA from './lang_ja.js?v=20261226vd';
+import EN from './lang_en.js?v=20261226vw';
+import JA from './lang_ja.js?v=20261226vw';
 
 const KEY = 'braveguy.lang';
 const DICTS = { en: EN, ja: JA };

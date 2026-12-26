@@ -1,4 +1,4 @@
-import {layerActorMotion} from './actor-motion.js?v=20261226vd';
+import {layerActorMotion} from './actor-motion.js?v=20261226vw';
 
 // Contact fractions of the shipped enemy clips. Props stay in their original hand.
 const alternateContacts = {

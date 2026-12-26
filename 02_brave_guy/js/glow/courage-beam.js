@@ -1,7 +1,7 @@
 // 超勇氣波的立體光束：芯、流絲外鞘、螺旋細絲三層圓管加地面氣流，全部加色混合。
 // 本地 +Z 為前方。front 為光束前端、tail 為離手後的尾端（0–1，沿長度）。
 import * as THREE from '../../vendor/three/three.module.min.js';
-import { ADD, noise } from './glow-fx.js?v=20261226vd';
+import { ADD, noise } from './glow-fx.js?v=20261226vw';
 
 const VERT = /* glsl */`
   uniform float radius, len, clock, swell;
