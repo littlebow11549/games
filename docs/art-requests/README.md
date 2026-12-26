@@ -129,7 +129,7 @@
 | AR-071 | 勇氣超人 | 新視角精細 3D 主體 21 組（金庫門、村屋、看台等） | **第1批三件設定圖已交待認可；尚未建模** | [需求單](2026-12-25_brave-guy-eye-view-props.md) | `02_brave_guy/assets/source/3d/eye-view/` |
 | AR-072 | 勇氣超人 | 新視角細緻貼圖 82 張（牆、地、窗景、天花板、飾條、植物、天空、道具材質） | **第 1 批三張 V2 已接成 3-6 預覽，待使用者認可；其餘 11 張等認可** | [需求單](2026-12-25_brave-guy-eye-textures.md) | `02_brave_guy/assets/source/pic/eye-view/` |
 | AR-076 | 無盡之戰 | 守護獸 3D 模型 5 隻（夔、九尾狐、燭龍、文鰩、旋龜），共鳴技變身用 | **B1 夔無特效四視圖候選已交待認可，3D模型未開始，付費須確認** | [2026-12-25_war-guardian-beasts.md](2026-12-25_war-guardian-beasts.md) | `03_endless_war/assets/source/3d/guardian/` |
-| AR-091 | 全部 | GUI 升級總表與共通規則，一款一份需求單（AR-077 到 AR-090） | **AR-077 星之旅途保留候選暫停；AR-078～090 共13款首輪總覽已交；AR-085 25元件＋V5簡潔七圖示、AR-090 V2兩處修正均已接入獨立預覽且Chrome自檢通過；其餘逐款認可後才拆件** | [總表](gui-2026/README.md) | 各款自訂 |
+| AR-091 | 全部 | GUI 升級總表與共通規則，一款一份需求單（AR-077 到 AR-090） | **AR-077 星之旅途保留候選暫停；AR-078～090 共13款首輪總覽已交；AR-085 V5簡潔七圖示、AR-090 V2修正均已接入並驗證獨立公網預覽，待使用者認可；其餘逐款認可後才拆件** | [總表](gui-2026/README.md) | 各款自訂 |
 | AR-077 | 星之旅途 | GUI 全局升級，12 頁 | **04、10 V2＋02 V6已歸檔，使用者指示暫停** | [需求單](gui-2026/AR-077_star-journey.md) | `games：04_idle_party/assets/source/pic/gui_v2/` |
 | AR-078 | 勇氣超人 | GUI 全局升級，8 頁 | **第1步八頁總覽已交付待認可，元件未做** | [需求單](gui-2026/AR-078_brave-guy.md) | `games：02_brave_guy/assets/source/pic/gui_v2/` |
 | AR-079 | 無盡之戰 | GUI 全局升級，13 頁 | **第1步十三頁總覽已交付待認可，元件未做** | [需求單](gui-2026/AR-079_endless-war.md) | `games：03_endless_war/assets/source/pic/gui_v2/` |
@@ -138,12 +138,12 @@
 | AR-082 | 遊戲中心 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可** | [需求單](gui-2026/AR-082_game-center.md) | `games：assets/source/pic/gui_v2/` |
 | AR-083 | 聖誕星願 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-083_christmas-star.md) | `cms_system：event/20261204_christmas_star/assets/source/gui_v2/` |
 | AR-084 | 魔幻卡包 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-084_card-pack.md) | `cms_system：event/20261118_card_pack/assets/source/gui_v2/` |
-| AR-085 | 幸運轉盤 | GUI 全局升級，3 頁 | **25元件＋七圖示V5已交，獨立預覽Chrome通過（CMS c0e23ee）** | [需求單](gui-2026/AR-085_lucky-wheel.md) | `cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/` |
+| AR-085 | 幸運轉盤 | GUI 全局升級，3 頁 | **25元件＋七圖示V5已交，公網預覽已驗待認可（CMS c0e23ee）** | [需求單](gui-2026/AR-085_lucky-wheel.md) | `cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/` |
 | AR-086 | 生存轉盤 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-086_survival-spin.md) | `cms_system：event/20261111_survival_spin/assets/source/gui_v2/` |
 | AR-087 | 狗狗波特的驚喜 | GUI 全局升級，4 頁 | **第1步四頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-087_porters-surprise.md) | `cms_system：event/20261222_porters_surprise/assets/source/gui_v2/` |
 | AR-088 | 喵來神掌 | GUI 全局升級，5 頁 | **第1步五頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-088_meow-palm.md) | `cms_system：event/20261223_meow_palm/source/images/meow_palm_SRC069_gui_v2/` |
 | AR-089 | 沙漠寶箱 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-089_desert-genie.md) | `cms_system：event/20261118_blind_box/assets/source/gui_v2/` |
-| AR-090 | 甜點王國 | GUI 全局升級，3 頁 | **V2修正已交，獨立預覽Chrome通過（CMS b62c773）** | [需求單](gui-2026/AR-090_sweet-kingdom.md) | `cms_system：event/20261202_sweet_kingdom/assets/source/gui_v2/` |
+| AR-090 | 甜點王國 | GUI 全局升級，3 頁 | **V2修正已交，公網預覽已驗待認可（CMS b62c773）** | [需求單](gui-2026/AR-090_sweet-kingdom.md) | `cms_system：event/20261202_sweet_kingdom/assets/source/gui_v2/` |
 | AR-075 | 勇氣超人 | 16 關場景貼圖增強與氛圍升級：32 張目標畫面、36 張氛圍素材，參考波特與喵來神掌 | **第一批已通過；2A三張魔王場地目標圖已交待認可，2B 18張氛圍素材待認可** | [需求單](2026-12-25_brave-guy-atmosphere.md) | `02_brave_guy/assets/source/pic/atmosphere/` |
 | AR-073 | 無盡之戰 | 六位角色的守護獸魔法陣，每組外環與獸紋各 1 張，共 12 張，黑底灰階 | **C1 第3版（特效組程式繪製）已上線；C2～C6 同樣由特效組繪製，已設為正式預設。不需再製圖** | [2026-12-25_war-magic-circles.md](2026-12-25_war-magic-circles.md) | `03_endless_war/assets/source/pic/magic-circles/` |
 | AR-074 | 全部遊戲 | 全角色動作與技能特效重製：先做小巴隊長、勇氣超人、衛焰、霓嵐四個代表樣 | **小巴三段代表動作檢查完成待使用者驗收，待機幅度建議加大，眼皮待精修；不做其餘直到代表樣通過** | [總單](2026-12-25_motion-and-skill-fx.md) | 見單內第 7 節 |
