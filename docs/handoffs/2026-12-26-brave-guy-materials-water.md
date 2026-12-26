@@ -121,3 +121,15 @@ V1 已退回；之前的實機預覽實際是 Chromium 軟體渲染、390×844 D
 2026-12-26，PR #70已合併，正式發布提交 `49046a667b7c43b98a6e9abc917750acda8b4d05`。[Pages部署51894220401](https://github.com/littlebow11549/games/actions/runs/51894220401) success。
 一般入口 https://littlebow11549.github.io/games/02_brave_guy/ 的index／play已回傳mat4。線上以無參數根入口進入iframe（僅v快取參數，dev=false、material=true），驗證1-0、1-1、3-6、2-1、4-1均實際載入新版、可移動，無pageerror／shader error。全16關一般模式已於發布前逐關驗證。沒有評測參數也看得到，不更動正式存檔與解鎖。
 最新接續：全16關新版材質是正式預設；舊版僅materials=old比較。沿用本交接正式預設節及22項測試，不要再把一般入口描述成舊版或候選限定。
+
+## AR-075-QA1｜正式線上16關雙核心複核
+從無參數正式根入口開啟，iframe只有mat4版本鍵，dev=false、dev badge不存在、MATERIAL_DETAIL=true。WebKit 26.4（iPhone13模擬設定）與Chromium148（Pixel5設定）各16/16進場，共32/32實際地板檔案匹配；1-1及2-1均有新版水面材質。各關搖桿指標拖動可移動、觸控攻擊tap已送出；沒有page error、shader error、HTTP錯誤或失敗請求。內部API切關僅用於隔離測試，未改正式存檔或解鎖；不是完整通關。
+
+兩核心320×568窄螢幕的攻擊／閃避／搖桿／暫停／任務／小地圖均在視窗範圍；740×360橫向可繼續戰鬥。一般暫停選單切高可用，像素比2，WebKit緩衝748×1328、Chromium786×1398。截圖另存對話outputs/mobile-official-audit，含32關原始畫面、逐關CSV及JSON。可重跑工具tools/scene-review/mobile-audit-02.py（Python Playwright；從repo根執行，先安裝chromium/webkit；可用AUDIT_OUT指定輸出）。
+
+**畫質與效能限制：** 手機Auto起始中畫質、內部像素比1.5，高畫質上限2。Chromium這台主機實際使用CPU SwiftShader，過程自動降低到1倍，主機p95約33–83ms；WebKit使用Mac Apple GPU，維持1.5，主機p95約17–27ms。這些不能比較成Android與iPhone速度，也不能當手機FPS。貼圖RGBA+mipmap估算最高約280MiB，並非實際GPU記憶體量測，低記憶體手機仍有待驗風險。
+
+首次WebKit於1-0等待進場超時，獨立重開正常，完整重跑16關通過；保留首次載入波動，沒有宣稱永不載入失敗。Chromium轉向初次受自動全螢幕的Playwright視窗調整限制，退出全螢幕後補測通過。此輪沒有修改runtime或重新發布材質。沒有USB手機、adb／devicectl／xctrace或已連線鏡像，真機iOS Safari／Android Chrome的FPS、發熱、耗電、持續戰鬥與手勢手感待驗；本輪音訊停用，不驗音效。
+
+### 貼到新對話｜AR-075-QA1
+接手勇氣超人AR-075-QA1：新版材質是全16關正式預設，無參數入口https://littlebow11549.github.io/games/02_brave_guy/ 。WebKit及Chromium各16/16線上逐關材質與基本操作已驗，共32/32；窄螢幕、橫向、高畫質選單已查。讀本節及tools/scene-review/mobile-audit-02.py；不要把Mac GPU或SwiftShader當手機真機，實體iOS/Android的FPS／發熱／長時間手感仍待驗。使用者接著要求優化所有可玩角色、敵人及Boss的全部動作，另立動作工單，不回退正式材質。
