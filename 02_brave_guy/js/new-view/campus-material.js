@@ -189,13 +189,10 @@ void main(){
  col*=mix(vec3(.36,.26,.34),vec3(1.),s.r);
  float sun=smoothstep(.0,.35,dot(N,sunDir))*sunlight(vW+vec3(0.,.06,0.),3.2);
  #ifdef SURFACE_DETAIL
- float detailFade=1.-smoothstep(.08,.32,length(fwidth(vW.xz)));
- float grain=sin(vW.x*17.+sin(vW.z*9.))*sin(vW.z*14.+sin(vW.x*5.));
- float grainX=cos(vW.x*17.+sin(vW.z*9.))*.12;
- float grainZ=cos(vW.z*14.+sin(vW.x*5.))*.12;
- N=normalize(N+vec3(grainX,0.,grainZ)*detailFade);
- sun*=.92+.08*max(dot(N,sunDir),0.);
- col*=.96+.045*grain*detailFade;
+ vec3 dx=dFdx(vW),dy=dFdy(vW),rx=cross(dy,N),ry=cross(N,dx);
+ float determinant=dot(dx,rx),height=dot(col,vec3(.2126,.7152,.0722));
+ N=normalize(abs(determinant)*N-.025*sign(determinant)*(dFdx(height)*rx+dFdy(height)*ry));
+ sun*=.94+.06*max(dot(N,sunDir),0.);
  #endif
  vec3 lit=col*(sky*.74+key*sun*.74);
  gl_FragColor=vec4(haze(lit),1.);
@@ -213,8 +210,8 @@ export function groundMaterial(map,{grass=false,checker=blank,soil=blank,area,pl
     uniforms:{...base(),map:{value:map},checker:{value:checker},soil:{value:soil},area:{value:area},plaza:{value:plazas}},toneMapped:false});
 }
 // `pool` is standing water: ripples in world space, no banks, the deep tone given by the stage.
-export function waterMaterial(pool,shore){
-  if(MATERIAL_DETAIL)return new T.ShaderMaterial({name:pool?'Detailed pond':'Detailed stream',defines:pool?{POOL:''}:{},vertexShader:vertex,toneMapped:false,uniforms:{...base(),map:{value:blank},deep:{value:new T.Color(pool||'#0b4b54')},shoreMap:{value:shore?.map||blank},shoreArea:{value:shore?.area||new T.Vector4(0,0,1,1)}},fragmentShader:light+WATER_DETAIL});
+export function waterMaterial(pool,shore,waterArt){
+  if(MATERIAL_DETAIL)return new T.ShaderMaterial({name:pool?'Detailed pond':'Detailed stream',defines:pool?{POOL:''}:{},vertexShader:vertex,toneMapped:false,uniforms:{...base(),map:{value:blank},deep:{value:new T.Color(pool||'#0b4b54')},waterArt:{value:waterArt||blank},waterReady:{value:waterArt?1:0},shoreMap:{value:shore?.map||blank},shoreArea:{value:shore?.area||new T.Vector4(0,0,1,1)}},fragmentShader:light+WATER_DETAIL});
   return new T.ShaderMaterial({name:pool?'Still water':'Campus stream',defines:pool?{POOL:''}:{},vertexShader:vertex,toneMapped:false,uniforms:{...base(),map:{value:blank},deep:{value:new T.Color(pool||'#000')}},fragmentShader:light+`
   uniform vec3 deep;
   float cell(vec2 p){vec2 i=floor(p),f=fract(p);float m=1.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 o=vec2(float(x),float(y)),h=fract(sin(vec2(dot(i+o,vec2(127.1,311.7)),dot(i+o,vec2(269.5,183.3))))*43758.5);m=min(m,length(o+.5+.42*sin(time*.9+6.28*h)-f));}return m;}

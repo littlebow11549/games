@@ -2,55 +2,64 @@
 import * as T from '../../vendor/three/three.module.min.js';
 export const MATERIAL_DETAIL=typeof location!=='undefined'&&new URLSearchParams(location.search).get('materials')==='new';
 
-// Tileable, deterministic height and roughness; data maps must stay in linear space.
-export function reliefMaps(image,{rock=false,size=256}={}){
-  let pixels=null;
-  if(image){
-    const cv=document.createElement('canvas');cv.width=cv.height=size;
-    const ctx=cv.getContext('2d',{willReadFrequently:true});
-    ctx.drawImage(image,0,0,size,size);pixels=ctx.getImageData(0,0,size,size).data;
-  }
-  const height=new Uint8Array(size*size*4),rough=new Uint8Array(size*size*4);
-  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-    const i=(y*size+x)*4,u=x/size*Math.PI*2,v=y/size*Math.PI*2;
-    const grain=Math.sin(u*37+Math.sin(v*13)*1.3)*Math.sin(v*29+Math.sin(u*7));
-    const broad=Math.sin(u*3+Math.sin(v*2))*Math.cos(v*4+Math.sin(u*3));
-    const value=pixels?(pixels[i]*.2126+pixels[i+1]*.7152+pixels[i+2]*.0722)/255:.5;
-    const crack=rock?Math.pow(Math.max(0,1-Math.abs(Math.sin(u*5+Math.sin(v*3)*1.4))/.09),2):0;
-    const h=T.MathUtils.clamp(value*.58+.21+broad*.08+grain*.045-crack*.28,0,1);
-    height.set([h*255,h*255,h*255,255],i);
-    const r=T.MathUtils.clamp((rock?.88:.76)+broad*.09+(1-value)*.10,0,1)*255;
-    rough.set([r,r,r,255],i);
-  }
-  const texture=data=>{const t=new T.DataTexture(data,size,size,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;};
-  return {bump:texture(height),roughness:texture(rough)};
+// New source images are stored separately; these names are stable material slots.
+const asset=new URL('../../assets/runtime/stage-art/surface-v2/',import.meta.url);
+const slots={floor:'brave_guy_material01_forest_slate_v2.png',rock:'brave_guy_material02_moss_rock_v2.png',water:'brave_guy_material03_clear_water_v2.png'};
+export async function loadSurfaceArt(renderer,kinds){
+ const out={},loader=new T.TextureLoader();
+ const loads=await Promise.allSettled(kinds.map(async kind=>{
+  const t=await loader.loadAsync(new URL(slots[kind],asset).href);
+  t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;
+  t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());out[kind]=t;
+ }));
+ const bad=loads.find(x=>x.status==='rejected');
+ if(bad){Object.values(out).forEach(t=>t.dispose());throw bad.reason;}
+ return out;
 }
-export function dressSurface(material,keep,{rock=false}={}){
-  if(!MATERIAL_DETAIL||material.userData.surfaceDetail)return;
-  const maps=reliefMaps(material.map?.image,{rock});
-  material.bumpMap=keep(maps.bump);material.roughnessMap=keep(maps.roughness);
-  material.bumpScale=rock?.16:.065;material.roughness=1;
-  material.userData.surfaceDetail=true;
-  if(rock){
-    const before=material.onBeforeCompile,key=material.customProgramCacheKey();
-    material.onBeforeCompile=(s,r)=>{
-      before?.call(material,s,r);
-      s.vertexShader='varying vec3 stoneLocal,stoneUp;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n stoneLocal=position;stoneUp=normal;');
-      s.fragmentShader='varying vec3 stoneLocal,stoneUp;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-       float mineral=sin(stoneLocal.x*7.+sin(stoneLocal.z*9.))*sin(stoneLocal.y*5.+stoneLocal.z*3.);
-       float moss=smoothstep(.25,.8,normalize(stoneUp).y)*smoothstep(-.2,.55,mineral);
-       diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.65,1.13,.66),moss*.55);
-       diffuseColor.rgb*=.95+.08*mineral;`);
-    };
-    material.customProgramCacheKey=()=>key+'|stone-relief-1';
-  }
-  material.needsUpdate=true;
+
+// Height follows authored material structure, without the V1 synthetic sine grain.
+export function reliefMaps(image,{rock=false,size=1024}={}){
+ let pixels=null;
+ if(image){const cv=document.createElement('canvas');cv.width=cv.height=size;
+  const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0,size,size);pixels=ctx.getImageData(0,0,size,size).data;}
+ const height=new Uint8Array(size*size*4),rough=new Uint8Array(size*size*4);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const i=(y*size+x)*4,u=x/size*Math.PI*2,v=y/size*Math.PI*2;
+  const value=pixels?(pixels[i]*.2126+pixels[i+1]*.7152+pixels[i+2]*.0722)/255:.5+.16*Math.sin(u*3)*Math.cos(v*4);
+  const h=T.MathUtils.smoothstep(value,.07,.80)*255;
+  height.set([h,h,h,255],i);
+  const r=T.MathUtils.clamp((rock?.78:.64)+(1-value)*.24,0,1)*255;
+  rough.set([r,r,r,255],i);
+ }
+ const texture=data=>{const t=new T.DataTexture(data,size,size,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;};
+ return {bump:texture(height),roughness:texture(rough)};
+}
+export function dressSurface(material,keep,{rock=false,albedo}={}){
+ if(!MATERIAL_DETAIL||material.userData.surfaceDetail)return;
+ const maps=reliefMaps((albedo||material.map)?.image,{rock});
+ material.bumpMap=keep(maps.bump);material.roughnessMap=keep(maps.roughness);
+ material.bumpScale=rock?.12:.035;material.roughness=1;material.userData.surfaceDetail=true;
+ if(rock&&albedo){
+  const before=material.onBeforeCompile,key=material.customProgramCacheKey();
+  material.onBeforeCompile=(s,r)=>{
+   before?.call(material,s,r);s.uniforms.rockSurface={value:albedo};
+   s.vertexShader='varying vec3 stoneLocal,stoneUp;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n stoneLocal=position;stoneUp=normal;');
+   s.fragmentShader='varying vec3 stoneLocal,stoneUp;uniform sampler2D rockSurface;\n'+s.fragmentShader.replace('#include <map_fragment>',`
+    vec3 weights=pow(abs(normalize(stoneUp)),vec3(4.));weights/=max(dot(weights,vec3(1.)),.0001);
+    vec3 p=stoneLocal*1.25;
+    vec3 stone=texture2D(rockSurface,p.yz).rgb*weights.x+texture2D(rockSurface,p.xz).rgb*weights.y+texture2D(rockSurface,p.xy).rgb*weights.z;
+    diffuseColor.rgb*=stone;
+   `);
+  };
+  material.customProgramCacheKey=()=>key+'|stone-triplanar-v2';
+ }
+ material.needsUpdate=true;
 }
 
 // Encodes distance to the real pond outline; avoids foam across the middle of a pool.
 export function shoreTexture(rings,keep){
   const pts=rings.flatMap(r=>r.points),xs=pts.map(p=>p.x),zs=pts.map(p=>p.y);
-  const x0=Math.min(...xs)-1,z0=Math.min(...zs)-1,w=Math.max(...xs)-x0+1,d=Math.max(...zs)-z0+1,N=128;
+  const x0=Math.min(...xs)-1,z0=Math.min(...zs)-1,w=Math.max(...xs)-x0+1,d=Math.max(...zs)-z0+1,N=512;
   const data=new Uint8Array(N*N*4);
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){
     const px=x0+(x+.5)/N*w,pz=z0+(y+.5)/N*d;let dist=1e6;

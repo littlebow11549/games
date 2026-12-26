@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[勇氣超人 AR-075-M1｜地板、岩石與水流候選，19 項測試通過，待視覺／真機驗收](handoffs/2026-12-26-brave-guy-materials-water.md)
+[勇氣超人 AR-075-M1｜地板、岩石與水流 V2，V1 已退回；原生材質及 DPR2 實畫，待真機驗收](handoffs/2026-12-26-brave-guy-materials-water.md)
 
 [四款正式遊戲設計系統與遊戲中心規格（另列衝啊小巴隊長候選）](DESIGN_SYSTEM.md) · [文件盤點交接](handoffs/2026-12-25-game-design-systems.md)
 
