@@ -84,12 +84,12 @@
 @media (max-width:360px) and (min-height:680px){[data-look] .hero{flex-basis:150px}[data-look] h1{flex-basis:180px}}
 @media (orientation:portrait) and (min-width:361px) and (min-height:621px) and (max-height:759px){[data-look] .hero{flex-basis:132px}[data-look] h1{flex-basis:176px}[data-look] .hero::before{bottom:-8px;height:calc(100% + 42px)}}
 @media (orientation:landscape) and (max-height:560px){[data-look] h1{flex-basis:176px}[data-look] .hero::before{height:calc(100% + 60px)}}
-/* 第一章：十二座地標。整格都能點；路線從底座穿過，換行時繞外側。 */
-[data-chapter="0"] #nodes{--road:27px;row-gap:2px}
-[data-chapter="0"] #nodes li{place-items:stretch}
-[data-chapter="0"] #nodes li::before{top:auto;bottom:var(--road);margin:0;z-index:0;filter:drop-shadow(0 0 5px #38c8ff);box-shadow:none}
-[data-chapter="0"] #nodes .down::before{left:50%;right:-7px;bottom:auto;top:calc(100% - var(--road) - 5px);width:auto;height:calc(100% + 7px);background:none;border:5px solid #4fd8ff;border-left:0;border-radius:0 48px 48px 0}
-[data-chapter="0"] #nodes .down.west::before{left:-7px;right:50%;border:5px solid #4fd8ff;border-right:0;border-radius:48px 0 0 48px}
+/* 有地標的章節：十二座地標。整格都能點；路線從底座穿過，換行時繞外側。 */
+[data-sites] #nodes{--road:27px;row-gap:2px}
+[data-sites] #nodes li{place-items:stretch}
+[data-sites] #nodes li::before{top:auto;bottom:var(--road);margin:0;z-index:0;filter:drop-shadow(0 0 5px #38c8ff);box-shadow:none}
+[data-sites] #nodes .down::before{left:50%;right:-7px;bottom:auto;top:calc(100% - var(--road) - 5px);width:auto;height:calc(100% + 7px);background:none;border:5px solid #4fd8ff;border-left:0;border-radius:0 48px 48px 0}
+[data-sites] #nodes .down.west::before{left:-7px;right:50%;border:5px solid #4fd8ff;border-right:0;border-radius:48px 0 0 48px}
 [data-look] .site{position:static;display:block;width:100%;height:100%}
 [data-look] .site span{position:absolute;left:50%;bottom:3px;translate:-50%;width:auto;height:calc(100% + 6px);aspect-ratio:1;background:none;box-shadow:none;border-radius:0;display:block}[data-look] .site.now span{box-shadow:none}
 .site span,.site small{pointer-events:none}
@@ -99,4 +99,17 @@
 [data-look] .site small{position:absolute;z-index:2;left:50%;bottom:0;translate:-34%;margin:0;height:auto;color:#a9b8ee;filter:drop-shadow(0 1px 1px #04082a) drop-shadow(0 0 1px #04082a)}
 [data-look] .site small svg{width:17px;height:17px}
 [data-look] :is(.goal,.need) svg:has([href="#i-chest"]){width:1.75em;height:1.75em;margin:-.2em -.1em -.2em -.2em}
-@media (max-width:360px),(max-height:620px){[data-chapter="0"] #nodes{--road:20px}[data-look] .site small{translate:-24%}[data-look] .site small svg{width:13px;height:13px}[data-look] .site em{left:-4%;bottom:7%}}
+@media (max-width:360px),(max-height:620px){[data-sites] #nodes{--road:20px}[data-look] .site small{translate:-24%}[data-look] .site small svg{width:13px;height:13px}[data-look] .site em{left:-4%;bottom:7%}}
+/* 預覽 ?art=new：冰霜星背景與共用數字。數字四色同字形，每格同寬；字身約佔格高八成。 */
+[data-art=new] #app[data-chapter="1"]{background-image:url("../../assets/runtime/pic/background/pug_captain_bg_frost_star.webp")}
+pug-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+pug-num{--digits:url("../../assets/runtime/pic/pug-captain/digits/neutral.svg");position:relative;display:inline-flex;vertical-align:-.17em;white-space:nowrap;line-height:1}
+pug-digit{flex:none;width:.625em;height:1em;background:var(--digits) calc(var(--d)*-.75em - .0625em) 0/12em 1em no-repeat}pug-gap{flex:none;width:.12em}
+:is(#chStars,.node em,.goal.done,.big,#count,.frenzy #combo) pug-num{--digits:url("../../assets/runtime/pic/pug-captain/digits/gold.svg")}
+.goal.low pug-num{--digits:url("../../assets/runtime/pic/pug-captain/digits/danger.svg")}
+[data-art=new] #solo small{white-space:nowrap}#solo pug-num.long{font-size:.86em}
+[data-art=new] :is(.goal,.need) svg:has([href="#i-bomb"]){width:1.5em;height:1.5em;margin:-.15em 0}
+@media (max-width:360px){#solo pug-num{font-size:.92em}#solo pug-num.long{font-size:.74em}}
+[data-art=new] .node em{background:#0b1450;box-shadow:0 0 0 2px #e0a63c,0 2px 0 2px #04102e;padding:0 4px;display:grid;place-items:center}
+[data-art=new] #count{background:#0b1450;box-shadow:0 0 0 3px var(--gold),0 0 0 6px #04102e;font-size:32px}
+[data-art=new] #combo span{display:flex;align-items:center;justify-content:center;gap:.35em}

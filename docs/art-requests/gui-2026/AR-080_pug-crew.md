@@ -107,3 +107,8 @@ components/digits/ 新增 4 套語意色、同字形 0–9 與 +×/:.-，透明 
 - pug-crew_frost_stations_review_v1.png（32/48px 縮圖）、pug-crew_frost_map_review_v1.png（位置示意）為審稿，不可當實機扁平圖。
 - AR080_FROST_README_v1.md、AR080_FROST_PROMPTS_v1.json、AR080_FROST_QA_v1.json；4張 ImageGen 原生母圖在 ar080-native-frost-v1/。圖檔尺寸、真透明與對齊均自檢通過；未扣外部點數。
 - 等使用者認可，再進其餘三章。由 Claude 接入原 runtime，保留程式排數字/星星/路徑/點擊區；本次未修改程式或發布。
+
+## 2026-12-26 預覽接入（待使用者驗收）
+- 冰霜星背景、12 地標、七道具與共用數字已接成可玩預覽：`?art=new`；加上 `&tapchain=new` 可同時試點擊連鎖。正式預設不變，第三至五章未動。
+- 模擬手機檢查 320×568、390×844、844×390，三語無錯誤；開鎖兩段、解凍、拆彈與連鎖 ×2、×3（只扣一步）皆正常；規則測試 22 項全過。實體手機未測。
+- 請使用者認可後再換正式版；其餘三章認可後才開始。

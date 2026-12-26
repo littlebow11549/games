@@ -3,13 +3,16 @@ import { LEVELS, CHALLENGES, CHAPTER, endlessRound } from './levels.js';
 import { View } from './view.js';
 import { GlowView } from './glow-view.js';
 import { sfx, music, configure, unlock, hush } from './audio.js';
-import { pug } from './pug.js?v=s14';
-import * as look from './look.js?v=s14';
+import { pug } from './pug.js?v=s15';
+import * as look from './look.js?v=s15';
 import { t, lang } from './i18n.js?v=tapchain1';
 
 const $ = s => document.querySelector(s), app = $('#app'), card = $('#card'), canvas = $('#board');
 const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const q = new URLSearchParams(location.search), tapChainPreview = q.get('tapchain') === 'new';
+// 冰霜星、七道具與共用數字的預覽：?art=new。沒帶參數時 num 原樣輸出，畫面與正式版相同。
+const boardArt = q.get('art') === 'new' ? await import('./board-art.js?v=s15') : null, num = boardArt?.num || (v => typeof v === 'number' ? v.toLocaleString() : v);
+if (boardArt) document.documentElement.dataset.art = 'new';
 const KEY = tapChainPreview ? 'pug_crew_tapchain_preview_v1' : 'pug_crew_sample_v1';
 const save = Object.assign({ stars: {}, best: {}, sound: true, music: true, vibrate: true, flash: true }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* 私密模式照玩，只是不留紀錄 */ } };
@@ -31,10 +34,10 @@ function showMap() {
   const now = LEVELS.findIndex((_, i) => !save.stars[i]);
   if (chapter < 0) chapter = Math.floor((now < 0 ? 0 : now) / CHAPTER);
   const first = chapter * CHAPTER, got = LEVELS.reduce((a, _, i) => a + (i >= first && i < first + CHAPTER ? save.stars[i] || 0 : 0), 0);
-  app.dataset.chapter = chapter; $('#chName').textContent = t('ch' + chapter); $('#chStars').innerHTML = `<svg><use href="#i-star"/></svg>${got}/${CHAPTER * 3}`;
+  app.dataset.chapter = chapter; app.toggleAttribute('data-sites', !!look.station(chapter, 0)); $('#chName').textContent = t('ch' + chapter); $('#chStars').innerHTML = `<svg><use href="#i-star"/></svg>${num(`${got}/${CHAPTER * 3}`)}`;
   $('#chPrev').disabled = !chapter; $('#chNext').disabled = chapter === CHAPTERS - 1; $('#chPrev').ariaLabel = t('prev'); $('#chNext').ariaLabel = t('nextCh');
-  $('#nodes').innerHTML = LEVELS.slice(first, first + CHAPTER).map((L, j) => [L, j + first, j % 3, Math.floor(j / 3)]).map(([L, i, x, y]) => `<li class="${x < 2 ? (y % 2 ? 'left' : 'right') : y < 3 ? `down${y % 2 ? ' west' : ''}` : ''}" style="grid-area:${y + 1}/${y % 2 ? 3 - x : x + 1}"><button class="node${look.station(chapter, i - first) && ' site'}${i === now ? ' now' : ''}" data-i="${i}" data-mode="${L.mode}" aria-label="${t('level', { n: i + 1 })} ${t(L.mode)}"><span>${look.station(chapter, i - first) || icon(L.mode)}<em>${i + 1}</em></span><small>${[1, 2, 3].map(s => `<svg class="${(save.stars[i] || 0) >= s ? 'on' : ''}"><use href="#i-star"/></svg>`).join('')}</small></button></li>`).join('');
-  $('#solo').innerHTML = Object.keys(CHALLENGES).map(m => `<button data-solo="${m}" data-mode="${m}">${icon(m)}<span>${t(m)}</span><small>${save.best[m] ? t('best', { n: save.best[m].toLocaleString() }) : t('none')}</small></button>`).join('');
+  $('#nodes').innerHTML = LEVELS.slice(first, first + CHAPTER).map((L, j) => [L, j + first, j % 3, Math.floor(j / 3)]).map(([L, i, x, y]) => `<li class="${x < 2 ? (y % 2 ? 'left' : 'right') : y < 3 ? `down${y % 2 ? ' west' : ''}` : ''}" style="grid-area:${y + 1}/${y % 2 ? 3 - x : x + 1}"><button class="node${look.station(chapter, i - first) && ' site'}${i === now ? ' now' : ''}" data-i="${i}" data-mode="${L.mode}" aria-label="${t('level', { n: i + 1 })} ${t(L.mode)}"><span>${look.station(chapter, i - first) || icon(L.mode)}<em>${num(i + 1)}</em></span><small>${[1, 2, 3].map(s => `<svg class="${(save.stars[i] || 0) >= s ? 'on' : ''}"><use href="#i-star"/></svg>`).join('')}</small></button></li>`).join('');
+  $('#solo').innerHTML = Object.keys(CHALLENGES).map(m => `<button data-solo="${m}" data-mode="${m}">${icon(m)}<span>${t(m)}</span><small>${save.best[m] ? t('best', { n: num(save.best[m]) }) : t('none')}</small></button>`).join('');
 }
 $('#map').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; unlock(); sfx.tap(); if (b.dataset.i) intro(+b.dataset.i); else if (b.dataset.solo) intro(b.dataset.solo); else if (b.id === 'chPrev' || b.id === 'chNext') { chapter = Math.max(0, Math.min(CHAPTERS - 1, chapter + (b.id === 'chNext' ? 1 : -1))); showMap(); } else if (b.id === 'gear') settings(false); else if (b.id === 'exit') leave(); });
 function leave() { window.close(); setTimeout(() => { location.href = '../../'; }, 120); }
@@ -49,9 +52,9 @@ function intro(id) {
   if (early) tips.push(t(L.mode === 'tap' && tapChainPreview ? 'how_tap_chain' : 'how_' + L.mode));
   for (const [on, k] of [[has('reverse'), 'how_reverse'], [has('two'), 'how_two'], [has('rotate'), 'how_rotate'], [L.ice, 'how_ice'], [L.locked, 'how_lock'], [L.turn, 'how_turn'], [early && L.bombs, 'how_bomb'], [early && L.treasure, 'how_layer']]) if (on) tips.push(t(k));
   if (!tips.length) tips.push(t(L.mode === 'tap' && tapChainPreview ? 'how_tap_chain' : 'how_' + L.mode));
-  const need = [L.treasure && !solo && `${icon('chest')}${t('treasure')} ${L.treasure}`, L.defuse && `${icon('bomb')}${t('bombs')} ${L.defuse}`, L.moves && `${t('moves')} ${L.moves}`, L.rounds && `${t('round')} ${L.rounds.length}`, L.seconds && `${t('seconds')} ${L.seconds}`].filter(Boolean);
+  const need = [L.treasure && !solo && `${icon('chest')}${t('treasure')} ${num(L.treasure)}`, L.defuse && `${icon('bomb')}${t('bombs')} ${num(L.defuse)}`, L.moves && `${t('moves')} ${num(L.moves)}`, L.rounds && `${t('round')} ${num(L.rounds.length)}`, L.seconds && `${t('seconds')} ${num(L.seconds)}`].filter(Boolean);
   const back = () => { shut(); if (!G) return; showMap(); };
-  open(`<div class="top" data-mode="${L.mode}"><i>${icon(L.mode)}</i><b>${solo ? t(L.mode) : t('level', { n: id + 1 })}</b></div>${tips.map(x => `<p>${x}</p>`).join('')}<div class="need">${need.map(x => `<span>${x}</span>`).join('')}</div>${btn('go', t('start'))}${btn('back', t('map'), 1)}`, { go: () => { shut(); start(id); }, back }, back);
+  open(`<div class="top" data-mode="${L.mode}"><i>${icon(L.mode)}</i><b>${solo ? t(L.mode) : t('level', { n: num(id + 1) })}</b></div>${tips.map(x => `<p>${x}</p>`).join('')}<div class="need">${need.map(x => `<span>${x}</span>`).join('')}</div>${btn('go', t('start'))}${btn('back', t('map'), 1)}`, { go: () => { shut(); start(id); }, back }, back);
 }
 function settings(inGame) {
   const row = k => `<button class="set" role="switch" aria-checked="${save[k]}" data-act="${k}">${t(k)}<i></i></button>`;
@@ -69,26 +72,26 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { hus
 function say(text, mood, ms = 1400) { const s = $('#say'); s.textContent = text; s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); if (mood) pug(mood, ms); }
 function hud(up) {
   const L = G.L, chips = [];
-  if (L.moves) chips.push(['moves', `<b>${G.moves}</b><small>${t('moves')}</small>`, G.moves <= 3 ? 'low' : '']);
-  if (L.seconds) chips.push(['sec', `<b>${Math.ceil(G.left)}</b><small>${t('seconds')}</small>`, G.left <= 10 ? 'low' : '']);
-  if (L.mode === 'recall') chips.push(['round', `<b>${L.endless ? G.round + 1 : `${Math.min(G.round + 1, L.rounds.length)}/${L.rounds.length}`}</b><small>${t('round')}</small>`]);
-  if (L.treasure && !G.solo) chips.push(['got', `${icon('chest')}<b>${G.got}/${L.treasure}</b>`, G.got >= L.treasure ? 'done' : '']);
-  if (L.defuse) chips.push(['def', `${icon('bomb')}<b>${Math.min(G.def, L.defuse)}/${L.defuse}</b>`, G.def >= L.defuse ? 'done' : '']);
-  if (L.turn) chips.push(['turn', `<b>${L.turn - G.turn % L.turn}</b><small>${t('turnIn')}</small>`, L.turn - G.turn % L.turn === 1 ? 'low' : '']);
-  chips.push(['score', `<b>${G.score.toLocaleString()}</b><small>${t('score')}</small>`]);
+  if (L.moves) chips.push(['moves', `<b>${num(G.moves)}</b><small>${t('moves')}</small>`, G.moves <= 3 ? 'low' : '']);
+  if (L.seconds) chips.push(['sec', `<b>${num(Math.ceil(G.left))}</b><small>${t('seconds')}</small>`, G.left <= 10 ? 'low' : '']);
+  if (L.mode === 'recall') chips.push(['round', `<b>${num(L.endless ? G.round + 1 : `${Math.min(G.round + 1, L.rounds.length)}/${L.rounds.length}`)}</b><small>${t('round')}</small>`]);
+  if (L.treasure && !G.solo) chips.push(['got', `${icon('chest')}<b>${num(`${G.got}/${L.treasure}`)}</b>`, G.got >= L.treasure ? 'done' : '']);
+  if (L.defuse) chips.push(['def', `${icon('bomb')}<b>${num(`${Math.min(G.def, L.defuse)}/${L.defuse}`)}</b>`, G.def >= L.defuse ? 'done' : '']);
+  if (L.turn) chips.push(['turn', `<b>${num(L.turn - G.turn % L.turn)}</b><small>${t('turnIn')}</small>`, L.turn - G.turn % L.turn === 1 ? 'low' : '']);
+  chips.push(['score', `<b>${num(G.score)}</b><small>${t('score')}</small>`]);
   $('#goals').innerHTML = chips.map(([k, h, c]) => `<span class="goal ${c || ''}${k === up ? ' up' : ''}">${h}</span>`).join('');
   $('#hearts').innerHTML = [1, 2, 3].map(n => `<svg class="${G.hearts >= n ? '' : 'off'}${up === 'heart' && n === G.hearts + 1 ? ' hit' : ''}"><use href="#i-heart"/></svg>`).join(''); $('#hearts').ariaLabel = t('hearts', { n: G.hearts });
   $('#peek').disabled = !G.peeks || G.phase !== 'idle'; $('#peek').hidden = !L.treasure;
 }
 function comboBar() {
   const c = G.combo, hot = c.frenzy > 0; app.classList.toggle('frenzy', hot); view.frenzy = hot;
-  $('#combo i').style.transform = `scaleX(${hot ? c.frenzy / Combo.FRENZY : c.n / Combo.FULL})`; $('#combo span').textContent = hot ? `${t('frenzy')} ×2` : c.n ? `${t('combo')} ${c.n}/${Combo.FULL}` : t('combo');
+  $('#combo i').style.transform = `scaleX(${hot ? c.frenzy / Combo.FRENZY : c.n / Combo.FULL})`; $('#combo span').innerHTML = hot ? `${t('frenzy')} ${num('×2')}` : c.n ? `${t('combo')} ${num(`${c.n}/${Combo.FULL}`)}` : t('combo');
   $('#combo').style.visibility = G.L.mode === 'recall' ? 'hidden' : '';
 }
 async function start(id) {
   const solo = typeof id === 'string', L = solo ? CHALLENGES[id] : LEVELS[id];
   const me = G = { id, solo, L, hearts: 3, moves: L.moves, left: L.seconds, score: 0, got: 0, def: 0, turn: 0, round: 0, peeks: 1, phase: 'busy', combo: new Combo(), idle: 0 };
-  $('#map').hidden = true; $('#game').hidden = false; $('#game').dataset.mode = L.mode; $('#where').textContent = solo ? t(L.mode) : t('level', { n: id + 1 });
+  if (!solo) app.dataset.chapter = Math.floor(id / CHAPTER); $('#map').hidden = true; $('#game').hidden = false; $('#game').dataset.mode = L.mode; $('#where').innerHTML = solo ? t(L.mode) : t('level', { n: num(id + 1) });
   G.b = new Board({ ...L, seed: +q.get('seed') || Math.floor(Math.random() * 1e9) }); G.b.hide('mine', L.mine); G.b.hide('treasure', L.treasure); G.b.lock(L.locked || 0); G.b.freeze(L.ice || 0);
   view.tweens = []; view.cover = 1; view.dim = 0; view.bind(G.b); hud(); comboBar(); pug('idle'); music('play'); say(t(L.treasure ? 'look' : 'watch'));
   const ok = async p => { const r = await p; if (G !== me) throw STOP; return r; };
@@ -102,7 +105,7 @@ async function start(id) {
 }
 async function preview(sec, first) {
   const { ok } = G; await ok(view.coverTo(0)); const c = $('#count'); c.hidden = false;
-  try { for (let n = sec; n > 0; n--) { c.textContent = n; sfx.tick(); await ok(view.wait(first ? 1000 : 800)); } } finally { c.hidden = true; }
+  try { for (let n = sec; n > 0; n--) { c.innerHTML = num(n); sfx.tick(); await ok(view.wait(first ? 1000 : 800)); } } finally { c.hidden = true; }
   await ok(view.coverTo(1)); if (first && G.L.mode !== 'recall') say(t('dark'), 'happy');
 }
 function idle() { if (G.over) return; G.phase = 'idle'; G.idle = 0; hud(); }
@@ -232,7 +235,7 @@ function end(win, why) {
   const me = G, good = win && !solo || record; pug(good ? 'celebrate' : 'sad'); good ? sfx.win() : sfx.lose(); if (win && !solo) { say(t('win')); for (let i = 0; i < G.b.n; i += 5) setTimeout(() => G === me && view.burst(i, '#ffd24a', 8), i * 18); }
   setTimeout(() => { if (G !== me) return; const next = !solo && win && LEVELS[id + 1], home = () => { shut(); showMap(); };
     const head = !solo ? look.art(win ? 'clear' : 'close', t(win ? 'win' : 'lose')) : record ? t('record') : L.seconds ? t('time') : t('lose');
-    open(`<canvas data-pug width="308" height="440"></canvas><div class="top" style="justify-content:center;margin:0 0 6px"><b>${head}</b></div>${n ? `<div class="stars">${[1, 2, 3].map(s => `<svg class="${n >= s ? 'on' : ''}" style="--i:${s}"><use href="#i-star"/></svg>`).join('')}</div>` : ''}<div class="big">${score.toLocaleString()}</div><p class="mid">${why && !solo ? t(why) : solo && L.endless ? t('reach', { n: G.round }) : solo ? t('best', { n: save.best[id].toLocaleString() }) : t('score')}</p>${next ? btn('next', t('next')) : ''}${btn('again', t('again'), next ? 1 : 0)}${btn('map', t('map'), 1)}`,
+    open(`<canvas data-pug width="308" height="440"></canvas><div class="top" style="justify-content:center;margin:0 0 6px"><b>${head}</b></div>${n ? `<div class="stars">${[1, 2, 3].map(s => `<svg class="${n >= s ? 'on' : ''}" style="--i:${s}"><use href="#i-star"/></svg>`).join('')}</div>` : ''}<div class="big">${num(score)}</div><p class="mid">${why && !solo ? t(why) : solo && L.endless ? t('reach', { n: num(G.round) }) : solo ? t('best', { n: num(save.best[id]) }) : t('score')}</p>${next ? btn('next', t('next')) : ''}${btn('again', t('again'), next ? 1 : 0)}${btn('map', t('map'), 1)}`,
       { next: () => { shut(); intro(id + 1); }, again: () => { shut(); start(id); }, map: home }, home); if (!good) pug('sad'); }, 1100);
 }
 
@@ -258,4 +261,4 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && G && !card
 new ResizeObserver(() => { view.resize(); }).observe(canvas);
 
 if (q.has('dev')) window.__crew = { get G() { return G; }, view, start, save, act };
-await view.load(); showMap(); document.documentElement.dataset.ready = '1';
+await view.load(); if (boardArt) await boardArt.install(view); showMap(); document.documentElement.dataset.ready = '1';
