@@ -1,7 +1,7 @@
 // Random items: defeated enemies drop them, the player carries one and uses it with one button.
 // Drops, throws and traps live here; damage goes through the callbacks supplied by main.js.
 import * as THREE from '../vendor/three/three.module.min.js';
-import { itemModel, tossedModel, puddleTexture, fuseSpark } from './item-models.js?v=20261226vw';
+import { itemModel, tossedModel, puddleTexture, fuseSpark } from './item-models.js?v=20261226live';
 
 export const ITEMS = Object.freeze({
   toss: { count: 6, spread: 1.15, range: 7, speed: 17, mult: .8, kb: 5, width: .55 },
@@ -15,7 +15,7 @@ export const DROP = Object.freeze({ first: 6, kills: 25, gap: 8, field: 2, life:
 export const ITEM_SETS = Object.freeze({
   campus: { toss: '亂丟文具', bomb: '期限鬧鐘', roll: '籃球', slip: '打翻的水桶', decoy: '假裝在上課的紙板人' },
 });
-export const ITEM_STAGES = Object.freeze({ '1-2': 'campus' }); // the sample covers one stage
+export const ITEM_STAGES = Object.freeze({ '1-2': 'campus' }); // more stages follow once they have their own themed items
 
 /** Every kind turns up once before any repeats, and never twice in a row. */
 export function createBag(random = Math.random) {

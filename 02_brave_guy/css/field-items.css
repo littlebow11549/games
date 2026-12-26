@@ -1,9 +1,10 @@
 /* Random item button and companion bond meter (placeholder look; the final art comes from the design system). */
 .game-art .bars .bar.bond{--meter-fill:linear-gradient(#ffe3f3 0 17%,#ff8fc8 24% 59%,#c04f92 77%)}
 .game-art #hud.with-bond .quest{margin-top:20px}
-.game-art .bars .bar.bond{width:42%;height:17px}
+.game-art .bars .bar.bond{width:42%;min-width:58px;height:17px}
 .game-art .bars .bar.bond i{width:calc(var(--charge,0)*100%)}
 .game-art .bars .bar.bond.full b{color:#fff6c9}
+.game-art .bars .bar.bond b{white-space:nowrap}
 .game-art .act.item{right:166px;bottom:178px;width:62px;height:62px;border:3px solid #0b2a2c;outline:3px solid #35d6c6;background:radial-gradient(circle at 40% 30%,#4f9aa3,#143840)!important}
 .game-art .act.item::before{content:none}
 .game-art .act.item:not(.ready){opacity:.72;outline-color:#5d7f80}

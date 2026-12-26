@@ -1,5 +1,5 @@
-import { lang } from './i18n.js?v=20261226vw';
-import { words } from './run-records.js?v=20261226vw';
+import { lang } from './i18n.js?v=20261226live';
+import { words } from './run-records.js?v=20261226live';
 // Only this game's progress and rankings. Preferences and other games stay intact.
 export function clearProgress(storage){
  const entries=[];

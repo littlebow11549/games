@@ -126,8 +126,8 @@ if(typeof location!=='undefined'&&(new URLSearchParams(location.search).get('lig
   const t=EYE_THEMES[id];for(const [k,v] of Object.entries(over))t[k]=v&&typeof v==='object'&&!Array.isArray(v)&&t[k]?{...t[k],...v}:v;
 }
 
-// AR-072 texture sample (?tex=new): the first delivered sheets, one stage only. The floor keeps its own colours.
+// AR-072 vault room: the first delivered sheets, one stage only. Default; ?tex=old shows the previous room.
 const TEXTURES={
   '3-6':{textures:{wall:'brave_guy_eyetex_wall_3-6_v2.webp',floor:'brave_guy_eyetex_floor_3-6_v2.webp',brass:'brave_guy_eyetex_mat_brass_v2.webp',wallGain:.85,brassGain:.25,vault:{steel:'#237a59',gold:1.12,lift:.12},room:{art:'lockers',bays:['lamp','lockers','banner','lockers']}},floorStyle:{tile:5,base:'#857a6c',baseMix:.5,saturation:.8}},
 };
-if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('tex')==='new')for(const [id,over] of Object.entries(TEXTURES))Object.assign(EYE_THEMES[id],over);
+if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('tex')!=='old')for(const [id,over] of Object.entries(TEXTURES))Object.assign(EYE_THEMES[id],over);

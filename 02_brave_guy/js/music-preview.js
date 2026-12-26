@@ -1,4 +1,4 @@
-// AR-093 listening sample (?music=new): the first eleven approved songs, cut to loop. The shipped manifest is untouched.
+// AR-093: the first eleven approved songs, cut to loop, are the default. ?music=old plays the previous ones.
 const at=f=>'assets/runtime/audio/music/brave_guy_'+f+'.ogg';
 const corridor=at('bgm22_stage_1_1_school_corridor_ar093_loop_v02');
 export const NEW_MUSIC={
@@ -16,5 +16,5 @@ export const NEW_MUSIC={
   bgm_boss_guan:at('bgm06_boss_guan_ar093_loop_v02'),
 };
 export function previewMusic(manifest,search=globalThis.location?.search??''){
-  return new URLSearchParams(search).get('music')==='new'?{...manifest,audio:{...manifest.audio,...NEW_MUSIC}}:manifest;
+  return new URLSearchParams(search).get('music')!=='old'?{...manifest,audio:{...manifest.audio,...NEW_MUSIC}}:manifest;
 }

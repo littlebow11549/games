@@ -2,7 +2,7 @@
 // see-through zone between camera and hero live here, so every prop answers to the same sun.
 import * as T from '../../vendor/three/three.module.min.js';
 
-import {MATERIAL_DETAIL} from './surface-detail.js?v=20261226mat4';
+import {MATERIAL_DETAIL} from './surface-detail.js?v=20261226live';
 import {WATER_DETAIL} from './water-detail.js';
 
 export const SUN=new T.Vector3(-.62,.56,.60).normalize();

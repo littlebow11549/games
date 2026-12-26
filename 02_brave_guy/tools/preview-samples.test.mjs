@@ -7,11 +7,10 @@ import {NEW_MUSIC,previewMusic} from '../js/music-preview.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const manifest=JSON.parse(readFileSync(root+'assets/manifest.json','utf8'));
 
-test('new music plays only with ?music=new and never edits the shipped list',()=>{
+test('new music is the default, ?music=old goes back, and the shipped list is never edited',()=>{
   const before=JSON.stringify(manifest);
-  assert.equal(previewMusic(manifest,''),manifest);
   assert.equal(previewMusic(manifest,'?music=old'),manifest);
-  const on=previewMusic(manifest,'?dev=all&music=new');
+  const on=previewMusic(manifest,'');
   for(const [slot,file] of Object.entries(NEW_MUSIC))assert.equal(on.audio[slot],file);
   assert.equal(on.audio.bgm_victory,manifest.audio.bgm_victory);
   assert.equal(JSON.stringify(manifest),before);
@@ -22,11 +21,11 @@ test('every sample song replaces a real slot and ships as OGG and MP3',()=>{
     for(const f of[file,file.replace(/\.ogg$/,'.mp3')])assert.ok(existsSync(root+f)&&statSync(root+f).size>5e5,f);
   }
 });
-test('texture sample stays off by default and its sheets exist',async()=>{
-  globalThis.location=undefined;
+test('the vault room is dressed by default, ?tex=old goes back, and its sheets exist',async()=>{
+  globalThis.location={search:'?tex=old'};
   const {EYE_THEMES}=await import('../js/new-view/eye-themes.js?plain');
   assert.equal(EYE_THEMES['3-6'].textures,undefined);
-  globalThis.location={search:'?tex=new'};
+  globalThis.location={search:''};
   const on=(await import('../js/new-view/eye-themes.js?tex')).EYE_THEMES;
   delete globalThis.location;
   assert.deepEqual(Object.keys(on).filter(k=>on[k].textures),['3-6']);
