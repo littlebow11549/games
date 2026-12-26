@@ -1,6 +1,6 @@
 # AR-085 幸運轉盤：GUI 全局升級
 
-- 狀態：**第1步三頁總覽 V2 已交待認可**
+- 狀態：**第1步其餘方向已認可，Fast 橘色 V3 已補正**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/`
@@ -35,7 +35,7 @@
 
 ## 第 2 步：可接入的元件（總覽板通過後才做）
 - 自動、快速、跳過三鍵的一般、開啟、停用
-- 商店鍵與自動／快速／略過整排同寬、54 CSS px 高；視覺降階，不縮窄。Fast 沿用已核准 IMG039/040。
+- 商店鍵與自動／快速／略過整排同寬、54 CSS px 高；視覺降階，不縮窄。Fast 沿用已核准 IMG039/040 輪廓與材質，依 12/26 指示 OFF 深橘、ON 亮橘（V3）。
 - 中獎舞台框：普通、大獎、再一次
 - 六種獎品的立體圖示
 - 規則與獎品的節目單框
@@ -53,3 +53,7 @@
 - [CMS 12d213e](https://github.com/mootech-asia/cms_system/commit/12d213e00810cebf30eda29430e411b633937c2b)：三頁 `_v2.png`、總覽 `lucky-wheel_gui_board_v2.png`、前後比較 `AR085_before_after_v2.png`、`AR085_v2_README.md`。V1 保留。
 - 依 12/25 已核准契約，Shop 與上排整體同寬（718 px），高 108 px（390 px 預覽為 54 CSS px）；降低視覺亮度而不縮小。Fast 直接沿用 IMG039/040 的開關素材，Shop 沿用 IMG002，圓頭不變形。
 - 元件仍待認可。後續接入 QA 另驗日語啟動路由及按鈕語系 fallback，不修改現行程式。
+
+## V3 使用者指定橘色｜2026-12-26
+- 使用者 08:46「fast改成橘色」、08:47「其他都ok」。其餘設計方向認可，僅 Fast 改色。CMS [4934152](https://github.com/mootech-asia/cms_system/commit/4934152c527b18b002489f7891b970b3313d01fa) 新增 8 檔，V1/V2 保留。總覽 `lucky-wheel_gui_board_v3.png`；兩張無字真透明原圖 `lucky-wheel_fast_off_orange_v3.png`、`lucky-wheel_fast_on_orange_v3.png`（160×110）。
+- OFF 深橘、ON 亮橘，兩態輪廓、透明度、同寬 Shop、尺寸均不變。V2↔V3 僅 01/03 Fast 內框像素變化，02 零差異，透明度差異 0。未接入或發布。後續拆元件按 V3；實裝仍依使用者確認流程。
