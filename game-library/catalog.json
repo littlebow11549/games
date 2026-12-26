@@ -832,6 +832,20 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/ew-tripo4-highpoly-qa/record.json",
+      "git": "9ce0c228333e53f07d1c0186a69fa3ed52a08b9c",
+      "asset": "game-library/records/ew-tripo4-highpoly-qa/asset.jpg",
+      "id": "ew-tripo4-highpoly-qa",
+      "date": "2026-12-26",
+      "title": "四獸高模正背面與原畫核對",
+      "source": "EW-TRIPO-4，核准四向母圖 4c48ead 與原始高模 QA 9e44f72。影片在各本體 review 目錄。",
+      "use": "按輪廓排版供核對比例、分色與遺漏配件。原始高模和影片未修改，造型待核。",
+      "tags": "無盡之戰 高模 Tripo 轉台 四獸 五視圖",
+      "status": "原件",
+      "file": "asset.jpg",
+      "sha256": "a575e914ab1f915538d9194fbd31695beac35bf41d14e1559a51a2f5330ea3ab"
+    },
+    {
       "path": "game-library/records/ew-tripo4-views/record.json",
       "git": "6d198e5211cebca43711473b901e48a2e0206028",
       "asset": "game-library/records/ew-tripo4-views/asset.jpg",

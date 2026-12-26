@@ -18,6 +18,7 @@
 - [Ossuary 角色與 3D 製作流程](../game-library/records/character-factory/record.json) · 筆記
 - [建模角色三視圖固定 T 字站姿](../game-library/records/character-t-pose-views/record.json) · 筆記
 - [直接試聽與走到測試點的音效](../game-library/records/discovery-cue/record.json) · 筆記
+- [四獸高模正背面與原畫核對](../game-library/records/ew-tripo4-highpoly-qa/record.json) · 原件 · [下載](../game-library/records/ew-tripo4-highpoly-qa/asset.jpg)
 - [四獸多視圖與獨立配件對照](../game-library/records/ew-tripo4-views/record.json) · 原件 · [下載](../game-library/records/ew-tripo4-views/asset.jpg)
 - [步態相位與雙足支撐](../game-library/records/gait-phase-floor/record.json) · 筆記
 - [探索位置重排與批次保底次數分離](../game-library/records/garden-pity-reservations/record.json) · 筆記

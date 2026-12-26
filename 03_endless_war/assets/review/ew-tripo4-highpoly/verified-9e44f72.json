@@ -1,0 +1,68 @@
+[
+  {
+    "path": "body/01-miniboss01/",
+    "sha256": "7097be0253a4e508ee987ad58ec14fc0d13afa0af65fd345bb6c4856dc372fa6",
+    "triangles": 4914660,
+    "bytes": 183184120,
+    "parts": 4,
+    "textures": 3,
+    "nodes": 1,
+    "skins": [],
+    "animations": []
+  },
+  {
+    "path": "body/02-kui/",
+    "sha256": "bd31451712bbf7222a1eefbaa77d1db0cea0d15bdd12f19cefe2cdd02fa703d4",
+    "triangles": 4946856,
+    "bytes": 187090400,
+    "parts": 4,
+    "textures": 3,
+    "nodes": 1,
+    "skins": [],
+    "animations": []
+  },
+  {
+    "path": "body/03-paoxiao/",
+    "sha256": "945078051fb89b9ab97b0a0c7f9857e0936c0ca9c3ff510a932ff8ff5081f4be",
+    "triangles": 4997766,
+    "bytes": 198125148,
+    "parts": 4,
+    "textures": 3,
+    "nodes": 1,
+    "skins": [],
+    "animations": []
+  },
+  {
+    "path": "body/04-dijiang/",
+    "sha256": "b5c626978452c6407af53cf3ac5cc0b20e35fd419256a8876229d557df7ac686",
+    "triangles": 4884048,
+    "bytes": 194555608,
+    "parts": 4,
+    "textures": 3,
+    "nodes": 1,
+    "skins": [],
+    "animations": []
+  },
+  {
+    "path": "props/01-banner/",
+    "sha256": "867b51e9e664acb226a7759e4bded65fe2d1a753791f36f0ed3119f0cc9faabe",
+    "triangles": 4995540,
+    "bytes": 181915088,
+    "parts": 4,
+    "textures": 3,
+    "nodes": 1,
+    "skins": [],
+    "animations": []
+  },
+  {
+    "path": "props/02-pendant/",
+    "sha256": "a1409016a6efdb0807cdfbf53df8494bf62d899c45a31e0b16871d6ce01c30f3",
+    "triangles": 4631134,
+    "bytes": 169366820,
+    "parts": 4,
+    "textures": 3,
+    "nodes": 1,
+    "skins": [],
+    "animations": []
+  }
+]
