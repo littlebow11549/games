@@ -2,6 +2,9 @@
 // see-through zone between camera and hero live here, so every prop answers to the same sun.
 import * as T from '../../vendor/three/three.module.min.js';
 
+import {MATERIAL_DETAIL} from './surface-detail.js';
+import {WATER_DETAIL} from './water-detail.js';
+
 export const SUN=new T.Vector3(-.62,.56,.60).normalize();
 const c=h=>({value:new T.Color(h)});
 const blank=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);blank.needsUpdate=true;
@@ -99,8 +102,20 @@ void clearSight(){
 }
 `;
 const prop=light+`
+#ifdef WALL_DETAIL
+uniform sampler2D wallDetail,trimDetail;uniform vec4 wallRegion,trimRegion,ceilingRegion;
+float region(vec2 p,vec4 r){return step(r.x,p.x)*step(r.y,p.y)*step(p.x,r.z)*step(p.y,r.w);}
+#endif
 void main(){
  vec4 t=texture2D(map,vUv);
+ #ifdef WALL_DETAIL
+ float wall=region(vUv,wallRegion),trim=region(vUv,trimRegion),ceiling=region(vUv,ceilingRegion);
+ vec3 Nw=abs(normalize(vN));vec2 detailUv=Nw.y>.7?vW.xz*.48:(Nw.x>Nw.z?vW.zy*.48:vW.xy*.48);
+ float d=dot(texture2D(wallDetail,detailUv).rgb,vec3(.2126,.7152,.0722));
+ float wood=dot(texture2D(trimDetail,detailUv).rgb,vec3(.2126,.7152,.0722));
+ t.rgb*=mix(1.,.72+.58*d,max(wall,ceiling)*.80*(1.-step(.5,vGlow)));
+ t.rgb*=mix(1.,.70+.65*wood,trim*.65*(1.-step(.5,vGlow)));
+ #endif
  #ifdef CARD
  if(t.a<.42)discard;
  #endif
@@ -119,6 +134,12 @@ void main(){
  lit+=t.rgb*vTint*key*back*.35*(1.-sun);
  #else
  if(!gl_FrontFacing)N=-N;
+ #ifdef SURFACE_DETAIL
+ vec3 dx=dFdx(vW),dy=dFdy(vW),rx=cross(dy,N),ry=cross(N,dx);
+ float determinant=dot(dx,rx),height=dot(t.rgb,vec3(.2126,.7152,.0722));
+ vec3 gradient=sign(determinant)*(dFdx(height)*rx+dFdy(height)*ry);
+ N=normalize(abs(determinant)*N-.055*gradient);
+ #endif
  float facing=dot(N,sunDir);
  float sun=smoothstep(.0,.30,facing)*sunlight(vW+N*.10,2.2);
  vec3 shade=mix(bounce*.66,sky*.76,N.y*.5+.5);
@@ -179,23 +200,30 @@ void main(){
  #endif
  col*=mix(vec3(.36,.26,.34),vec3(1.),s.r);
  float sun=smoothstep(.0,.35,dot(N,sunDir))*sunlight(vW+vec3(0.,.06,0.),3.2);
+ #ifdef SURFACE_DETAIL
+ vec3 dx=dFdx(vW),dy=dFdy(vW),rx=cross(dy,N),ry=cross(N,dx);
+ float determinant=dot(dx,rx),height=dot(col,vec3(.2126,.7152,.0722));
+ N=normalize(abs(determinant)*N-.025*sign(determinant)*(dFdx(height)*rx+dFdy(height)*ry));
+ sun*=.94+.06*max(dot(N,sunDir),0.);
+ #endif
  vec3 lit=col*(sky*.74+key*sun*.74);
  gl_FragColor=vec4(haze(lit),1.);
  #include <colorspace_fragment>
 }`;
 
 const base=()=>Object.fromEntries(Object.entries(shared));
-export function propMaterial(map,{card=false,upright=false,side}={}){
-  const defines={};if(card)defines.CARD='';if(upright)defines.UPRIGHT='';
+export function propMaterial(map,{card=false,upright=false,side,detail,trim}={}){
+  const defines=MATERIAL_DETAIL&&!card?{SURFACE_DETAIL:''}:{};if(detail)defines.WALL_DETAIL='';if(card)defines.CARD='';if(upright)defines.UPRIGHT='';
   return new T.ShaderMaterial({name:card?'Campus foliage':'Campus prop',defines,vertexShader:vertex,fragmentShader:prop,
-    uniforms:{...base(),map:{value:map}},side:side??(card?T.DoubleSide:T.FrontSide),toneMapped:false});
+    uniforms:{...base(),map:{value:map},wallDetail:{value:detail||blank},trimDetail:{value:trim||detail||blank},wallRegion:{value:map?.userData.wallRegion||new T.Vector4(0,0,1,1)},trimRegion:{value:map?.userData.trimRegion||new T.Vector4(0,0,0,0)},ceilingRegion:{value:map?.userData.ceilingRegion||new T.Vector4(0,0,0,0)}},side:side??(card?T.DoubleSide:T.FrontSide),toneMapped:false});
 }
 export function groundMaterial(map,{grass=false,checker=blank,soil=blank,area,plazas}){
-  return new T.ShaderMaterial({name:grass?'Campus grass':'Campus paving',defines:grass?{GRASS:''}:{},vertexShader:vertex,fragmentShader:ground,
+  return new T.ShaderMaterial({name:grass?'Campus grass':'Campus paving',defines:{...(grass?{GRASS:''}:{}),...(MATERIAL_DETAIL?{SURFACE_DETAIL:''}:{})},vertexShader:vertex,fragmentShader:ground,
     uniforms:{...base(),map:{value:map},checker:{value:checker},soil:{value:soil},area:{value:area},plaza:{value:plazas}},toneMapped:false});
 }
 // `pool` is standing water: ripples in world space, no banks, the deep tone given by the stage.
-export function waterMaterial(pool){
+export function waterMaterial(pool,shore,waterArt){
+  if(MATERIAL_DETAIL)return new T.ShaderMaterial({name:pool?'Detailed pond':'Detailed stream',defines:pool?{POOL:''}:{},vertexShader:vertex,toneMapped:false,uniforms:{...base(),map:{value:blank},deep:{value:new T.Color(pool||'#0b4b54')},waterArt:{value:waterArt||blank},waterReady:{value:waterArt?1:0},shoreMap:{value:shore?.map||blank},shoreArea:{value:shore?.area||new T.Vector4(0,0,1,1)}},fragmentShader:light+WATER_DETAIL});
   return new T.ShaderMaterial({name:pool?'Still water':'Campus stream',defines:pool?{POOL:''}:{},vertexShader:vertex,toneMapped:false,uniforms:{...base(),map:{value:blank},deep:{value:new T.Color(pool||'#000')}},fragmentShader:light+`
   uniform vec3 deep;
   float cell(vec2 p){vec2 i=floor(p),f=fract(p);float m=1.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 o=vec2(float(x),float(y)),h=fract(sin(vec2(dot(i+o,vec2(127.1,311.7)),dot(i+o,vec2(269.5,183.3))))*43758.5);m=min(m,length(o+.5+.42*sin(time*.9+6.28*h)-f));}return m;}

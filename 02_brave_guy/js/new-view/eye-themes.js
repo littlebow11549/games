@@ -121,7 +121,7 @@ const LIGHT={
     floorStyle:{base:'#7d6e62',baseMix:.62,saturation:.55},
     lights:{background:'#16292a',sun:'#fff0d2',fill:'#94a8b8',ground:'#4c4c4a',sunIntensity:1.5,fillIntensity:.95},pools:{color:'#ffc45a',power:.75,reach:4.6,vault:true}},
 };
-if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('light')==='new')for(const [id,over] of Object.entries(LIGHT)){
+if(typeof location!=='undefined'&&(new URLSearchParams(location.search).get('light')==='new'||new URLSearchParams(location.search).get('materials')==='new'))for(const [id,over] of Object.entries(LIGHT)){
   const t=EYE_THEMES[id];for(const [k,v] of Object.entries(over))t[k]=v&&typeof v==='object'&&!Array.isArray(v)&&t[k]?{...t[k],...v}:v;
 }
 

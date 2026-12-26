@@ -1,0 +1,38 @@
+[
+  {
+    "file": "brave_guy_material01_forest_slate_v2.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "bytes": 3218413,
+    "sha256": "436b4451e13412c115b403c00b2ab6510c24da484fca355ef22e25eda6cc7a1f",
+    "source": "OpenAI built-in imagegen, original material, 2026-12-26",
+    "upscaled": false,
+    "source_runtime_identical": true
+  },
+  {
+    "file": "brave_guy_material02_moss_rock_v2.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "bytes": 3201425,
+    "sha256": "c7cc23dbd540d1eb17671f3345aeac0211bcfed1bef4975c010dceb736fd13b8",
+    "source": "OpenAI built-in imagegen, original material, 2026-12-26",
+    "upscaled": false,
+    "source_runtime_identical": true
+  },
+  {
+    "file": "brave_guy_material03_clear_water_v2.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "bytes": 2257739,
+    "sha256": "a81d60ac3e1dc2fe583e441797a5dfc682ccbed3f066ecbd852c2823da0a44fe",
+    "source": "OpenAI built-in imagegen, original material, 2026-12-26",
+    "upscaled": false,
+    "source_runtime_identical": true
+  }
+]

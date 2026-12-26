@@ -93,7 +93,9 @@ function paintAtlas(p){
   cell('glow',(w,h)=>{const q=g.createRadialGradient(w/2,h/2,20,w/2,h/2,w*.72);q.addColorStop(0,'#fffdf2');q.addColorStop(1,p.lamp||'#ffe2a6');g.fillStyle=q;g.fillRect(0,0,w,h);});
   cell('accent',(w,h)=>{if(p.maps)sheet(g,p.maps.brass,w,h,p.maps.brassGain);else brush(g,w,h,p.accent,6,{vertical:true});shade(g,w,h,[[0,'#ffffff55'],[.4,'#ffffff00'],[1,'#12082055']]);});
   if(p.maps)cell('banner',(w,h)=>hanging(g,w,h,mix(p.wall,'#0f6a4c',.45),p.accent));
-  const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
+  const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;
+  for(const name of ['wall','trim','ceiling']){const [x,y,w,h]=CELL[name];t.userData[name+'Region']=new T.Vector4(x/COLS,1-(y+h)/CELL.rows,(x+w)/COLS,1-y/CELL.rows);}
+  return t;
 }
 
 // Collects quads; faces wind counter-clockwise seen from the side they point to.
