@@ -133,7 +133,7 @@
 | AR-077 | 星之旅途 | GUI 全局升級，12 頁 | **V7 已認可並接入正式遊戲（R6.6.2-gui7p1）；五導覽＋17控制素材正式使用，Chrome 已驗收主要流程；其餘獨立元件／模型延後** | [需求單](gui-2026/AR-077_star-journey.md) | `games：04_idle_party/assets/source/pic/gui_v2/` |
 | AR-078 | 勇氣超人 | GUI 全局升級，8 頁 | **第1步八頁總覽已交付待認可，元件未做** | [需求單](gui-2026/AR-078_brave-guy.md) | `games：02_brave_guy/assets/source/pic/gui_v2/` |
 | AR-079 | 無盡之戰 | GUI 全局升級，13 頁 | **第1步十三頁總覽已交付待認可，元件未做** | [需求單](gui-2026/AR-079_endless-war.md) | `games：03_endless_war/assets/source/pic/gui_v2/` |
-| AR-080 | 衝啊小巴隊長 | GUI 全局升級，6 頁 | **V3 第一章十二地標、寶箱、危險水晶與水晶星背景已換正式版；V4「單獨挑戰」三顆按鈕也已放進遊戲（2026-12-26）；冰霜星第2章代表樣（背景+12地標）已交待審；待交其餘三章背景與地標、獨立 GUI 元件；七款道具（同色清除 V2）、數字系統 V1、60 關盤點已交待審；連鎖獨立預覽；冰霜星、七道具、共用數字已接 `?art=new` 預覽待驗收** | [需求單](gui-2026/AR-080_pug-crew.md) | `games：01_memory_crash/crew/assets/source/pic/gui_v2/` |
+| AR-080 | 衝啊小巴隊長 | GUI 全局升級，6 頁 | **正式版已有：第一章水晶星、第二章冰霜星、七道具、共用數字、「單獨挑戰」三顆按鈕（2026-12-26）；點擊連鎖留在獨立預覽；待交第三至五章背景與地標、獨立 GUI 元件** | [需求單](gui-2026/AR-080_pug-crew.md) | `games：01_memory_crash/crew/assets/source/pic/gui_v2/` |
 | AR-081 | 記憶水晶 | GUI 全局升級，6 頁 | **第1步六頁總覽已交待認可** | [需求單](gui-2026/AR-081_memory-crash.md) | `games：01_memory_crash/assets/source/pic/gui_v2/` |
 | AR-082 | 遊戲中心 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可** | [需求單](gui-2026/AR-082_game-center.md) | `games：assets/source/pic/gui_v2/` |
 | AR-083 | 聖誕星願 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-083_christmas-star.md) | `cms_system：event/20261204_christmas_star/assets/source/gui_v2/` |

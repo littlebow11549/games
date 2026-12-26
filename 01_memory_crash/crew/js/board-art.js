@@ -1,4 +1,4 @@
-// AR-080 棋盤七道具與共用數字（預覽：?art=new）。只換畫面；規則、分數、計時與存檔都不碰。
+// AR-080 棋盤七道具與共用數字（2026-12-26 使用者核准換正式版）。只換畫面；規則、分數、計時與存檔都不碰。
 import { View } from './view.js';
 const A = '../assets/runtime/pic/pug-captain/', NAMES = ['power_row', 'power_col', 'power_blast', 'power_color', 'timed_bomb', 'ice', 'treasure_locked'];
 const GLYPHS = '0123456789+×/:.-,', calm = matchMedia('(prefers-reduced-motion: reduce)');

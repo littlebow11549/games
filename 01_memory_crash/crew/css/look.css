@@ -100,16 +100,16 @@
 [data-look] .site small svg{width:17px;height:17px}
 [data-look] :is(.goal,.need) svg:has([href="#i-chest"]){width:1.75em;height:1.75em;margin:-.2em -.1em -.2em -.2em}
 @media (max-width:360px),(max-height:620px){[data-sites] #nodes{--road:20px}[data-look] .site small{translate:-24%}[data-look] .site small svg{width:13px;height:13px}[data-look] .site em{left:-4%;bottom:7%}}
-/* 預覽 ?art=new：冰霜星背景與共用數字。數字四色同字形，每格同寬；字身約佔格高八成。 */
-[data-art=new] #app[data-chapter="1"]{background-image:url("../../assets/runtime/pic/background/pug_captain_bg_frost_star.webp")}
+/* 冰霜星背景與共用數字。數字四色同字形，每格同寬；字身約佔格高八成。 */
+[data-look] #app[data-chapter="1"]{background-image:url("../../assets/runtime/pic/background/pug_captain_bg_frost_star.webp")}
 pug-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 pug-num{--digits:url("../../assets/runtime/pic/pug-captain/digits/neutral.svg");position:relative;display:inline-flex;vertical-align:-.17em;white-space:nowrap;line-height:1}
 pug-digit{flex:none;width:.625em;height:1em;background:var(--digits) calc(var(--d)*-.75em - .0625em) 0/12.75em 1em no-repeat}pug-digit.comma{width:.3em;background-position-x:-12.215em}pug-gap{flex:none;font-size:.8em;align-self:end}
 :is(#chStars,.node em,.goal.done,.big,#count,.frenzy #combo) pug-num{--digits:url("../../assets/runtime/pic/pug-captain/digits/gold.svg")}
 .goal.low pug-num{--digits:url("../../assets/runtime/pic/pug-captain/digits/danger.svg")}
-[data-art=new] #solo small{white-space:nowrap}#solo pug-num.long{font-size:.86em}
-[data-art=new] :is(.goal,.need) svg:has([href="#i-bomb"]){width:1.5em;height:1.5em;margin:-.15em 0}
+[data-look] #solo small{white-space:nowrap}#solo pug-num.long{font-size:.86em}
+[data-look] :is(.goal,.need) svg:has([href="#i-bomb"]){width:1.5em;height:1.5em;margin:-.15em 0}
 @media (max-width:360px){#solo pug-num{font-size:.92em}#solo pug-num.long{font-size:.74em}}
-[data-art=new] .node em{background:#0b1450;box-shadow:0 0 0 2px #e0a63c,0 2px 0 2px #04102e;padding:0 4px;display:grid;place-items:center}
-[data-art=new] #count{background:#0b1450;box-shadow:0 0 0 3px var(--gold),0 0 0 6px #04102e;font-size:32px}
-[data-art=new] #combo span{display:flex;align-items:center;justify-content:center;gap:.35em}
+[data-look] .node em{background:#0b1450;box-shadow:0 0 0 2px #e0a63c,0 2px 0 2px #04102e;padding:0 4px;display:grid;place-items:center}
+[data-look] #count{background:#0b1450;box-shadow:0 0 0 3px var(--gold),0 0 0 6px #04102e;font-size:32px}
+[data-look] #combo span{display:flex;align-items:center;justify-content:center;gap:.35em}

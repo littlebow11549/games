@@ -3,16 +3,14 @@ import { LEVELS, CHALLENGES, CHAPTER, endlessRound } from './levels.js';
 import { View } from './view.js';
 import { GlowView } from './glow-view.js';
 import { sfx, music, configure, unlock, hush } from './audio.js';
-import { pug } from './pug.js?v=s15';
-import * as look from './look.js?v=s15';
+import { pug } from './pug.js?v=s16';
+import * as look from './look.js?v=s16';
 import { t, lang } from './i18n.js?v=tapchain1';
+import { install, num } from './board-art.js?v=s16';
 
 const $ = s => document.querySelector(s), app = $('#app'), card = $('#card'), canvas = $('#board');
 const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const q = new URLSearchParams(location.search), tapChainPreview = q.get('tapchain') === 'new';
-// 冰霜星、七道具與共用數字的預覽：?art=new。沒帶參數時 num 原樣輸出，畫面與正式版相同。
-const boardArt = q.get('art') === 'new' ? await import('./board-art.js?v=s15') : null, num = boardArt?.num || (v => typeof v === 'number' ? v.toLocaleString() : v);
-if (boardArt) document.documentElement.dataset.art = 'new';
 const KEY = tapChainPreview ? 'pug_crew_tapchain_preview_v1' : 'pug_crew_sample_v1';
 const save = Object.assign({ stars: {}, best: {}, sound: true, music: true, vibrate: true, flash: true }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* 私密模式照玩，只是不留紀錄 */ } };
@@ -261,4 +259,5 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && G && !card
 new ResizeObserver(() => { view.resize(); }).observe(canvas);
 
 if (q.has('dev')) window.__crew = { get G() { return G; }, view, start, save, act };
-await view.load(); if (boardArt) await boardArt.install(view); showMap(); document.documentElement.dataset.ready = '1';
+// 道具圖載不到時沿用程式畫的簡圖，不擋遊戲
+await Promise.all([view.load(), install(view).catch(e => console.warn('board art unavailable, using the drawn props', e))]); showMap(); document.documentElement.dataset.ready = '1';
