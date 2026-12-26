@@ -1,0 +1,30 @@
+[
+  {
+    "page": "02",
+    "outsidePixelsChanged": 0,
+    "featheredPixels": 40964,
+    "rect": [
+      22,
+      465,
+      738,
+      753
+    ],
+    "width": 780,
+    "height": 1688,
+    "sha256": "2B2B7DA2C4661368067DEB218CB9019DAFC7C5A95231B73DE0898AC8A8B14B42"
+  },
+  {
+    "page": "06",
+    "outsidePixelsChanged": 0,
+    "featheredPixels": 34100,
+    "rect": [
+      20,
+      350,
+      740,
+      985
+    ],
+    "width": 780,
+    "height": 1688,
+    "sha256": "4BA453D7E86566C800D042E0FEBACE81B610C26C95983D92230C0F555D81500B"
+  }
+]
