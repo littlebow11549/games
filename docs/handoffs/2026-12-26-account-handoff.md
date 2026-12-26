@@ -22,7 +22,7 @@
 
 ## 小巴隊長新造型（已換正式版）
 
-新 Logo、藝術字、3D 小巴、太空艙介面在 `01_memory_crash/crew/`，舊造型已移除。卡通渲染預覽 `?pug=toon` 待使用者認可。說明在該資料夾 `DESIGN_SYSTEM.md` 第 5 節。GPT 下一步交 AR-080 無字元件。
+新 Logo、藝術字、3D 小巴、太空艙介面在 `01_memory_crash/crew/`，舊造型已移除。卡通渲染與水晶星背景也已換正式版。說明在該資料夾 `DESIGN_SYSTEM.md` 第 5 節。GPT 下一步交 AR-080 無字元件。
 
 ## 網站容量（重要）
 

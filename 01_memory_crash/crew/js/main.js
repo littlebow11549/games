@@ -3,8 +3,8 @@ import { LEVELS, CHALLENGES, CHAPTER, endlessRound } from './levels.js';
 import { View } from './view.js';
 import { GlowView } from './glow-view.js';
 import { sfx, music, configure, unlock, hush } from './audio.js';
-import { pug } from './pug.js?v=s9';
-import * as look from './look.js?v=s9';
+import { pug } from './pug.js?v=s10';
+import * as look from './look.js?v=s10';
 import { t, lang } from './i18n.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), card = $('#card'), canvas = $('#board');
