@@ -1,0 +1,169 @@
+{
+  "source_file": "EW_TRIPO4_Kui_Body_H35_4K.glb",
+  "source_sha256": "bd31451712bbf7222a1eefbaa77d1db0cea0d15bdd12f19cefe2cdd02fa703d4",
+  "source_bytes": 187090400,
+  "source_unchanged": true,
+  "source_complete": true,
+  "gltf_version": 2,
+  "original_scene_bounds": {
+    "min": [
+      -0.2904936671257019,
+      -0.4011571705341339,
+      0.0
+    ],
+    "max": [
+      0.2904936671257019,
+      0.4011571705341339,
+      1.0
+    ],
+    "size": [
+      0.5809873342514038,
+      0.8023143410682678,
+      1.0
+    ]
+  },
+  "model_objects": 1,
+  "triangle_count": 4946856,
+  "vertex_count": 2577760,
+  "meshes": [
+    {
+      "object": "tripo_node_46a4e072-cf10-4103-9b6d-1df15966ca68",
+      "vertices": 2577760,
+      "faces": 4946856,
+      "triangles": 4946856,
+      "uv_layers": 1,
+      "materials": [
+        "tripo_material_46a4e072-cf10-4103-9b6d-1df15966ca68"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "tripo_material_46a4e072-cf10-4103-9b6d-1df15966ca68",
+      "images": [
+        "EW_TRIPO4_Kui_Body_H35_4K_basecolor.jpg",
+        "EW_TRIPO4_Kui_Body_H35_4K_rm.jpg",
+        "EW_TRIPO4_Kui_Body_H35_4K_normal.png"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "name": "EW_TRIPO4_Kui_Body_H35_4K_basecolor.jpg",
+      "width": 4096,
+      "height": 4096,
+      "channels": 4,
+      "source": "FILE",
+      "packed": true,
+      "colorspace": "sRGB"
+    },
+    {
+      "name": "EW_TRIPO4_Kui_Body_H35_4K_normal.png",
+      "width": 4096,
+      "height": 4096,
+      "channels": 4,
+      "source": "FILE",
+      "packed": true,
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "EW_TRIPO4_Kui_Body_H35_4K_rm.jpg",
+      "width": 4096,
+      "height": 4096,
+      "channels": 4,
+      "source": "FILE",
+      "packed": true,
+      "colorspace": "Non-Color"
+    }
+  ],
+  "gltf_embedded_images": [
+    {
+      "name": "EW_TRIPO4_Kui_Body_H35_4K_basecolor.jpg",
+      "mimeType": "image/jpeg",
+      "embedded": true
+    },
+    {
+      "name": "EW_TRIPO4_Kui_Body_H35_4K_rm.jpg",
+      "mimeType": "image/jpeg",
+      "embedded": true
+    },
+    {
+      "name": "EW_TRIPO4_Kui_Body_H35_4K_normal.png",
+      "mimeType": "image/png",
+      "embedded": true
+    }
+  ],
+  "original_skins": 0,
+  "original_animations": 0,
+  "render_mode": "all",
+  "orientation_assumption": "-Y",
+  "orientation_visual_check_required": true,
+  "render_glb_is_original": true,
+  "downsampled_geometry": false,
+  "camera_type": "ORTHO",
+  "ortho_scale": 1.5342518091201782,
+  "render_size": 768,
+  "samples": 48,
+  "turntable_size": 480,
+  "turntable_samples": 20,
+  "turntable_frames": 48,
+  "turntable_fps": 12,
+  "rendered_angles": [
+    0.0,
+    7.5,
+    15.0,
+    22.5,
+    30.0,
+    37.5,
+    45.0,
+    52.5,
+    60.0,
+    67.5,
+    75.0,
+    82.5,
+    90.0,
+    97.5,
+    105.0,
+    112.5,
+    120.0,
+    127.5,
+    135.0,
+    142.5,
+    150.0,
+    157.5,
+    165.0,
+    172.5,
+    180.0,
+    187.5,
+    195.0,
+    202.5,
+    210.0,
+    217.5,
+    225.0,
+    232.5,
+    240.0,
+    247.5,
+    255.0,
+    262.5,
+    270.0,
+    277.5,
+    285.0,
+    292.5,
+    300.0,
+    307.5,
+    315.0,
+    322.5,
+    330.0,
+    337.5,
+    345.0,
+    352.5
+  ],
+  "rendered_ortho_files": [
+    "01-front.png",
+    "02-facing-left.png",
+    "03-back.png",
+    "04-facing-right.png",
+    "05-top.png"
+  ],
+  "rendered_frame_count": 48
+}
