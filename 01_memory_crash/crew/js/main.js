@@ -1,20 +1,18 @@
 import { Board, Combo, POWER, TAP_MIN, TAP_CHAIN_LIMIT, clearScore, stars } from './rules.js?v=tapchain1';
-import { LEVELS, CHALLENGES, CHAPTER, endlessRound } from './levels.js?v=s22';
+import { LEVELS, CHALLENGES, CHAPTER, endlessRound } from './levels.js?v=s23';
 import { View } from './view.js';
 import { GlowView } from './glow-view.js';
 import { sfx, music, configure, unlock, hush } from './audio.js';
-import { pug } from './pug.js?v=s22';
-import * as look from './look.js?v=s22';
+import { pug } from './pug.js?v=s23';
+import * as look from './look.js?v=s23';
 import { t, lang } from './i18n.js?v=tapchain1';
-import { install, num } from './board-art.js?v=s22';
+import { install, num } from './board-art.js?v=s23';
 
 const $ = s => document.querySelector(s), app = $('#app'), card = $('#card'), canvas = $('#board');
 const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const q = new URLSearchParams(location.search);
-// 獨立 GUI 元件預覽：?ui=new 才載入，正式預設不變
-if (q.get('ui') === 'new') await new Promise(ok => { const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'css/ui.css?v=ui4', onload: ok, onerror: ok }); document.documentElement.dataset.ui = 'new'; document.head.append(l);
-  // 先載好會臨時換上的狀態圖，免得第一次按下時按鈕閃一下
-  for (const n of ['button_primary_pressed', 'button_primary_disabled', 'button_secondary_pressed', 'goal_done', 'goal_low', 'board_frame_frenzy', 'combo_fill_frenzy', 'station_ring_pressed', 'toggle_on', 'toggle_off', ...['close', 'settings', 'pause', 'previous', 'next'].map(i => `icon_${i}_pressed`)]) new Image().src = `../assets/runtime/pic/pug-captain/ui/${n}.webp`; });
+// 獨立 GUI 元件（正式版）：先載好會臨時換上的狀態圖，免得第一次按下時閃一下；有圖載不到就整組退回程式畫的外觀，按鈕不會消失
+for (const n of ['button_primary_normal', 'button_secondary_normal', 'button_primary_pressed', 'button_primary_disabled', 'button_secondary_pressed', 'goal_done', 'goal_low', 'board_frame_frenzy', 'combo_fill_frenzy', 'station_ring_pressed', 'toggle_on', 'toggle_off', ...['close', 'settings', 'pause', 'previous', 'next'].map(i => `icon_${i}_pressed`)]) Object.assign(new Image(), { onerror() { delete document.documentElement.dataset.ui; }, src: `../assets/runtime/pic/pug-captain/ui/${n}.webp` });
 const KEY = 'pug_crew_sample_v1';
 const save = Object.assign({ stars: {}, best: {}, sound: true, music: true, vibrate: true, flash: true }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* 私密模式照玩，只是不留紀錄 */ } };

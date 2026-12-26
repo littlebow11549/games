@@ -186,3 +186,4 @@ components/digits/ 新增 4 套語意色、同字形 0–9 與 +×/:.-，透明 
 
 ## 2026-12-26｜獨立 GUI 元件 v1 接成預覽
 - 網址加 `?ui=new`；正式預設不變。做法、檢查結果與 `intro_plate_swipe` 的底紋處理見 `01_memory_crash/crew/DESIGN_SYSTEM.md` 最後一節。
+- 同日熊隊長核准，換成正式版；`?ui=new` 不再需要。

@@ -1,4 +1,4 @@
-/* AR-080 獨立 GUI 元件 v1：只在 ?ui=new 載入，只換外觀，不改位置、熱區與棋盤尺寸。
+/* AR-080 獨立 GUI 元件 v1（2026-12-26 使用者核准為正式版）：只換外觀，不改熱區與棋盤尺寸；拿掉 <html data-ui> 就退回程式畫的外觀。
    素材為 2 倍圖，四邊留 10px 透明；膠囊用左右兩段不變形、中間拉長的方式貼上，--h 是元件高度。 */
 /* 膠囊共用：--src 圖、--cap 端點寬、--out 透明邊 */
 [data-ui] :where(.go,#peek,.goal,#game .bar b,#combo,#combo i,.need span){border:0 solid #0000;background:none!important;box-shadow:none!important}
