@@ -3,10 +3,10 @@ import { LEVELS, CHALLENGES, CHAPTER, endlessRound } from './levels.js';
 import { View } from './view.js';
 import { GlowView } from './glow-view.js';
 import { sfx, music, configure, unlock, hush } from './audio.js';
-import { pug } from './pug.js?v=s17';
-import * as look from './look.js?v=s17';
+import { pug } from './pug.js?v=s18';
+import * as look from './look.js?v=s18';
 import { t, lang } from './i18n.js?v=tapchain1';
-import { install, num } from './board-art.js?v=s17';
+import { install, num } from './board-art.js?v=s18';
 
 const $ = s => document.querySelector(s), app = $('#app'), card = $('#card'), canvas = $('#board');
 const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;

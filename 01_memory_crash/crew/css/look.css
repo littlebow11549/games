@@ -102,7 +102,7 @@
 @media (max-width:360px),(max-height:620px){[data-sites] #nodes{--road:20px}[data-look] .site small{translate:-24%}[data-look] .site small svg{width:13px;height:13px}[data-look] .site em{left:-4%;bottom:7%}}
 /* 冰霜星背景與共用數字。數字四色同字形，每格同寬；字身約佔格高八成。 */
 [data-look] #app[data-chapter="1"]{background-image:url("../../assets/runtime/pic/background/pug_captain_bg_frost_star.webp")}
-[data-vault] #app[data-chapter="2"]{background-image:url("../../assets/runtime/pic/background/pug_captain_bg_vault_star.webp")}
+[data-look] #app[data-chapter="2"]{background-image:url("../../assets/runtime/pic/background/pug_captain_bg_vault_star.webp")}
 pug-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 pug-num{--digits:url("../../assets/runtime/pic/pug-captain/digits/neutral.svg");position:relative;display:inline-flex;vertical-align:-.17em;white-space:nowrap;line-height:1}
 pug-digit{flex:none;width:.625em;height:1em;background:var(--digits) calc(var(--d)*-.75em - .0625em) 0/12.75em 1em no-repeat}pug-digit.comma{width:.3em;background-position-x:-12.215em}pug-gap{flex:none;font-size:.8em;align-self:end}

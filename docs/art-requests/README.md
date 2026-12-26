@@ -133,7 +133,7 @@
 | AR-077 | 星之旅途 | GUI 全局升級，12 頁 | **V7 已認可並接入正式遊戲（R6.6.2-gui7p1）；五導覽＋17控制素材正式使用，Chrome 已驗收主要流程；其餘獨立元件／模型延後** | [需求單](gui-2026/AR-077_star-journey.md) | `games：04_idle_party/assets/source/pic/gui_v2/` |
 | AR-078 | 勇氣超人 | GUI 全局升級，8 頁 | **第1步八頁總覽已交付待認可，元件未做** | [需求單](gui-2026/AR-078_brave-guy.md) | `games：02_brave_guy/assets/source/pic/gui_v2/` |
 | AR-079 | 無盡之戰 | GUI 全局升級，13 頁 | **第1步十三頁總覽已交付待認可，元件未做** | [需求單](gui-2026/AR-079_endless-war.md) | `games：03_endless_war/assets/source/pic/gui_v2/` |
-| AR-080 | 衝啊小巴隊長 | GUI 全局升級，6 頁 | **冰霜星、七道具與共用數字已正式接入；寶庫星第3章背景＋12地標已交待認可；其餘兩章及獨立GUI元件待交** | [需求單](gui-2026/AR-080_pug-crew.md) | `games：01_memory_crash/crew/assets/source/pic/gui_v2/` |
+| AR-080 | 衝啊小巴隊長 | GUI 全局升級，6 頁 | **正式版已有：水晶星、冰霜星、寶庫星三章、七道具、共用數字、「單獨挑戰」三顆按鈕（2026-12-26）；點擊連鎖留在獨立預覽；待交第四章旋轉星、第五章黑洞水晶宮、獨立 GUI 元件** | [需求單](gui-2026/AR-080_pug-crew.md) | `games：01_memory_crash/crew/assets/source/pic/gui_v2/` |
 | AR-081 | 記憶水晶 | GUI 全局升級，6 頁 | **第1步六頁總覽已交待認可** | [需求單](gui-2026/AR-081_memory-crash.md) | `games：01_memory_crash/assets/source/pic/gui_v2/` |
 | AR-082 | 遊戲中心 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可** | [需求單](gui-2026/AR-082_game-center.md) | `games：assets/source/pic/gui_v2/` |
 | AR-083 | 聖誕星願 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可（CMS art/gui-2026）** | [需求單](gui-2026/AR-083_christmas-star.md) | `cms_system：event/20261204_christmas_star/assets/source/gui_v2/` |
@@ -162,7 +162,7 @@
 | AR-105 | 無盡之戰 | 4-1 礦區岩層及工業地坪 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
 | AR-106 | 無盡之戰 | 4-2 熔爐鉚接鋼板 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
 | AR-107 | 無盡之戰 | 3-2、4-1、4-2 場景目標畫面、景物設定、專屬音效清單 | **待製作，先交第 1 批 3 張** | [需求單](2026-12-26_endless-war_3-2_4-1_4-2.md) | `03_endless_war/assets/source/pic/level3-4/` |
-| AR-108 | 遊戲中心 | 衝啊小巴隊長封面，橫直各一張 | **電腦版代表樣已交待認可，手機版待通過後製作；目前正式入口暫用圖未變** | [需求單](2026-12-26_game-center_pug-captain.md) | `assets/source/pic/hub-stage/` |
+| AR-108 | 遊戲中心 | 衝啊小巴隊長封面，橫直各一張 | **電腦版已上線（2026-12-26）；待交手機版 1 張，手機畫面與底部小縮圖仍是暫用圖** | [需求單](2026-12-26_game-center_pug-captain.md) | `assets/source/pic/hub-stage/` |
 | AR-109 | 衝啊小巴隊長 | 關卡地圖主視覺，取代上方的 3D 小巴 | **A 已由使用者通過並上線；B、C 分層不需要，結案** | [需求單](2026-12-26_pug-crew_map-visual.md) | `01_memory_crash/crew/assets/source/pic/gui_v2/map-visual/` |
 
 ## 給 Claude／Codex：怎麼開新需求
