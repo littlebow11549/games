@@ -16,7 +16,7 @@
 
 [game.css](css/game.css) 提供基礎 token，後段 `.game-art` 的圖集／主選單／面板樣式優先，不以基礎佔位色替代正式美術。內文 BG Round（粉圓體）；標題 BG Black（思源黑體 Black，900）；[game-typography.css](css/game-typography.css) 遊戲非例外文字粗斜 800、標題及戰鬥字 900。對話、台詞、HUD 等該檔列出的例外保留原字體。11px HUD 數字、14px/1.5 主選單說明、三語黑體回退；勿全域覆蓋藝術字。
 - [hud-art.css](css/hud-art.css)：條高 18px（勇氣/罪惡17），外圓角9／內6px，內距3px、填色 inset 3px 7px；首領條22px。四計量與頭像同一群組，顯示數字和名牌，不能只靠顏色。
-- [controls-layout.css](css/controls-layout.css)：標準鎖定／切換目標 48×48px；基礎形態普攻 108、閃避 76、兩個鎖定鍵 64px；勇氣寶石顯示時要避鎖定，客席自有槽不能推動其他按鍵。ATLAS 狀態與冷卻遮罩不改裁切錨點。正式圖集為 classic2d 每角色 3×3（普攻／閃避／Q、E／R／F、寶石／鎖定／換目標）；歷史多色或 4×3 不切回。
+- [controls-layout.css](css/controls-layout.css)：標準鎖定／切換目標 48×48px；基礎形態普攻 108、閃避 76、兩個鎖定鍵 64px；勇氣寶石顯示時要避鎖定，客席自有槽不能推動其他按鍵。ATLAS 狀態與冷卻遮罩不改裁切錨點。正式圖集為 classic2d 每角色 3×3（普攻／閃避／Q、E／R／F、寶石／鎖定／換目標）；歷史多色或 4×3 不切回。畫面窄於 390 時大招鍵改到 right 126／bottom 114（兩顆小招外側），避免壓住搖桿；三個角色相同。
 
 ## 3. 架構與元件
 - [index.html](index.html) 安全區外框與 9:16 桌機/直式容器、iframe [play.html](play.html)；手持橫式容器可使用安全區全寬。短橫式 HUD 在高 ≤460/360/300px 依 [short-landscape.css](css/short-landscape.css) 縮放，雷達及技能仍可操作、不碰工具鍵。瀏覽器縮放鎖定屬既有實作，非通用新頁面建議。

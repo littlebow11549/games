@@ -20,6 +20,11 @@
   #hud:has(.actions.base-form) #stick-base{left:calc(12px + var(--safe-l));bottom:calc(18px + var(--safe-b));width:96px;height:96px}
 }
 
+/* 畫面窄於 390：大招原位會壓到搖桿，移到兩顆小招外側的空位；搖桿和其他按鍵不動。 */
+@media(max-width:389px){
+  .game-art .act.ult{right:126px;bottom:114px}
+}
+
 #transform-status{margin:.3em 0 0;font:600 11px/1.35 system-ui;text-align:start;overflow-wrap:anywhere}
 .game-art .quest:not(.mini) #transform-status{color:#305220;border-top:1px solid #2b5d2d57;padding-top:4px}
 .game-art .quest.mini:has(#transform-status:not([hidden])){border-radius:13px}
