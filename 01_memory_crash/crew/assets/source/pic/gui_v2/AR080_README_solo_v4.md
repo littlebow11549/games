@@ -1,0 +1,5 @@
+# AR-080 V4｜單獨挑戰 3 款操作卡
+2026-12-26 13:46 熊隊長指出地圖底下 3 個單獨挑戰仍需設計。
+三張正式無字 512x512 PNG 真透明：pug-crew_solo_memory_v4.png（紫晶時間沙漏／時鐘）、pug-crew_solo_tap_v4.png（青藍水晶觸控台／手勢）、pug-crew_solo_swap_v4.png（桃紅雙晶門／雙箭頭）。同外框、相同視覺尺度，延續核准 V3 水晶星關卡地標。底部空白可套程式文字「記憶／點擊抵銷／滑動抵銷」及紀錄值；不要把審稿圖烙字當元件使用。
+原生 GPT ImageGen 圖集 ar080-native-v4/pug-crew_solo_challenges_native.png，commit 1bc8e8ae63532b0e887c8905068a1cd0f13f19d5，透明 Alpha。提示詞：Three separate equal rounded card assets with sculptural violet crystal hourglass, cyan touch console and rose double crystal gates, true alpha, same satin indigo and restrained gold trim, lower quiet label zone, no text. 512 方形三張各保留8px外圍，審稿 map pug-crew_gui_01_solo_v4_final.png 780x1688，局部預覽 pug-crew_solo_review_v4_final.png。
+只更新三按鈕視覺方案，保留單獨挑戰的三種玩法、紀錄、12 關與原路由；實際手機 390/320，須保持可按區和紀錄可讀、留安全區。未改程式、未正式接入，待使用者認可再交 Claude。
