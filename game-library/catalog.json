@@ -1200,7 +1200,7 @@
     },
     {
       "path": "game-library/records/scene-motion-four/record.json",
-      "git": "0c197802cdfcaad3a744f6fc7098b7de350db2b6",
+      "git": "8d53ef2a16990a804e7d3ad07e923fe4a02b2886",
       "asset": "game-library/records/scene-motion-four/asset.mp4",
       "id": "scene-motion-four",
       "date": "2026-12-26",
@@ -1210,7 +1210,7 @@
       "tags": "無盡之戰 夔 狍鴞 帝江 小型巨獸 建模 動作 接地",
       "status": "原件",
       "file": "asset.mp4",
-      "sha256": "7690b967f405dd45dd01eb3f5491bb6b3ca029239b08e5f6c61e6cfcf800ecb8"
+      "sha256": "d4589f88b4b47168f91ee2a3a178b60ad21263a1cd1d97081bff82d8765a69d9"
     },
     {
       "path": "game-library/records/scene-motion-master/record.json",
