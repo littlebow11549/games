@@ -54,4 +54,5 @@ Fredoka 600 16px/1.4，Noto Sans TC/JP 等回退，標題 clamp(28px,9vw,40px)�
 AR-109 地圖主視覺與 V4 單獨挑戰三按鈕已正式上線（熊隊長 14:28 確認）；AR-109 B/C 取消。
 
 ## 7. 數字設計系統（2026-12-26，待接入）
-所有倒數、關卡、分數、步數、星數與連鎖數值共用 components/digits/ 的等字寬設計。0–9 與 +×/:.- 共 16 格，96×128、1536×128 atlas，依語意用 neutral（白/淡藍）、gold（目標與獎勵）、cyan（連鎖）、danger（<5秒急迫）。同字形、同 advance，不同色，程式值不硬寫、aria 文字保留。時限水晶以正常中性/急迫色數字及動態進度疊在空白母圖上，冰封覆層透明中央。詳見 components/digits/README.md 與 metrics JSON。道具同色清除改用單體幻彩星晶 V2，舊 V1 不採用。未改 runtime。
+所有倒數、關卡、分數、步數、星數與連鎖數值共用 components/digits/ 的等字寬設計。0–9 與 +×/:.- 共 16 格，96×128、1536×128 atlas，依語意用 neutral（白/淡藍）、gold（目標與獎勵）、cyan（連鎖）、danger（盤面炸彈 <5 秒；單獨挑戰 HUD ≤10 秒，維持各自原本計時規則）。同字形、同 advance，不同色，程式值不硬寫、aria 文字保留。時限水晶以正常中性/急迫色數字及動態進度疊在空白母圖上，冰封覆層透明中央。詳見 components/digits/README.md 與 metrics JSON。道具同色清除改用單體幻彩星晶 V2，舊 V1 不採用。未改 runtime。
+數字系統補充：components/digits/pug-digits-punctuation-v1.png 為相同四態千分位逗號半格 Atlas，既有16格不變。實際 toLocaleString() 結果與混合文案、可及性文字不掉字；其餘語系標點或空白使用同一文字行 fallback。測試 999→1,000。詳見數字 README。
