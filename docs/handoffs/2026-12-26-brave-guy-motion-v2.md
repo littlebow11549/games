@@ -64,3 +64,61 @@
 ## 貼到新對話
 
 接手勇氣超人AR-074-BG1-D，使用者已明確要求全角色新版動作轉正式。不要再稱僅motion=new候選可見。一般入口https://littlebow11549.github.io/games/02_brave_guy/ ，31型態／281狀態預設新版，motion=old僅URL比較；存檔與解鎖不變。讀本交接最新正式決議與發布附記、PLAN及useNewMotion；快取motion2，保留所有其他遊戲更新。真機FPS／發熱仍待驗，不把瀏覽器模擬當真機。
+
+
+## AR-074-BG1-QA2｜正式全16關動作、控制及效能複核（2026-12-26）
+
+正式入口：https://littlebow11549.github.io/games/02_brave_guy/
+
+新版已是正式預設；本輪無 motion／dev／候選 URL，iframe 的 v 是一般快取版本。未修改遊戲程式與玩家存檔。
+
+## 驗證範圍
+
+WebKit、Chromium 各 16 關 × 3 選角，合計 96 案例；每例可信觸控 tap 普攻與閃避，合計 192 次。後期關卡以既有遊戲 API 直入，隱藏角色僅在隔離測試記憶體解鎖；並非自然解鎖通關。
+
+原始 results.json 的 character 欄誤讀 game.character 因而為 null；迴圈選角與實際 kind 才是本輪角色證據。brave 選角的普通型態是 student／worker，變身型態另於 boss-moves/report.json 逐關核對。
+
+另在 WebKit 逐關將測試角色移至遭遇目標，由正式關卡生成敵人後核對 mixer／transition；完成 16/16 關，並逐關測試勇氣超人變身。這使用位置注入，不是沿路步行通關。
+Boss 另經正式入口載入並固定步長呼叫招式 start／update，54 次招式檢查；不是完整 AI 戰鬥、所有階段／死亡過場驗收。
+無參數動作展示逐狀態檢查：31 型態、281 角色狀態；檢查骨架有限值、零時長轉場姿勢跳動與 active actions。
+
+## 手機操作相容性
+
+| 核心 | 三選角×四技能 | 搖桿取消 | 暫停／恢復 | 320×568按鍵範圍 |
+|---|---:|---|---|---|
+| webkit | 12/12 | True | {'paused': True, 'delta': 0.0, 'resumed': True} | True |
+| chromium | 12/12 | True | {'paused': True, 'delta': 0.0, 'resumed': True} | True |
+
+按鍵為瀏覽器可信 touch tap；兩核心持續拖曳的相容補測為不可信合成事件，不能稱為 iOS 真實手指測試。Chromium 多指另使用可信 CDP touch：初次誤把搖桿手指放開；multitouch-trace.json 證明正確放開攻擊手指後，搖桿保持 translate(0px,-35px)，隨後 touchcancel 復位。原始失敗保留，未當產品缺陷或偷偷改成通過。
+
+橫向740×360主要按鍵皆未出界。橫向戰鬥可玩；非戰鬥／對話會顯示轉直提示。本輪 WebKit 代表取樣末進入對話，因此 gate=true；Chromium仍在戰鬥，gate=false。這是既有方向規則，不把差異誤稱瀏覽器不相容。
+
+## 主機流暢度（不是手機 FPS）
+
+| 核心 | 16關短取樣繪製 FPS 範圍 | p95 幀時間範圍 |
+|---|---:|---:|
+| webkit | 30.1–60.2 | 17.0–35.0 ms |
+| chromium | 13.1–34.4 | 33.4–91.7 ms |
+
+webkit：Apple GPU；DPR 3；頁面錯誤 0。
+
+chromium：ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)；DPR 2.75；頁面錯誤 0。
+
+每關約3.5秒短取樣：角色普攻／閃避後，透過API額外生成該關Boss；可能包含出場／首次著色器成本、與後續自然敵人並存。未固定敵人數、暖機或品質，不能當標準化關卡排名或最高壓力測試。截圖不計入計時。WebKit 3-2 觸發品質1→0、像素比1.5→1，後續約30FPS；不是全關高畫質60FPS。Chromium SwiftShader為CPU軟體繪製，不能推論Android硬體效能。
+
+代表場景另取樣約30秒，紀錄在controls.json。WebKit末進入對話，該段是混合狀態，不能稱為完整30秒持續戰鬥；Chromium末仍playing。這些均非真機長時間熱穩定測試。
+
+## 自動檢查與缺口
+
+- 動作專項41／41、角色模組12／12自動檢查通過；模組仍有人工證據項。
+- 28個GLB、31型態、281個角色／狀態（含共用與別名），另10個程序走跑gait；不是281支獨立新動畫。
+- 夥伴助陣四招目前是根姿勢／特效／判傷，未呼叫skill／attack骨架；支援新版idle／rescue／transition不等於助陣四招骨架驗收。
+- 音訊已攔截，本輪不驗音訊。沒有實體iOS／Android或真機服務，不宣稱手機FPS、溫度、耗電與多指手感通過。所有方向滑步／衣物穿模、完整死亡與Boss全階段亦未全面驗收。
+
+本輪四項驗收：正式預設／全關覆蓋、瀏覽器操作補測、證據與獨立QA、實體手機驗收；前三項完成後為3／4＝75%，真機待驗，不報100%。
+
+### 貼到新對話
+
+接手勇氣超人AR-074-BG1-QA2，正式入口https://littlebow11549.github.io/games/02_brave_guy/ 已預設新版，只有motion=old比較舊版。讀正式動作交接、results.json、controls.json、multitouch-trace.json、boss-moves/report.json、roles/report.json。不要把WebKit主機GPU／Chromium SwiftShader當手機FPS；真機iOS／Android流暢度、長時間群戰與手感待驗。保留夥伴助陣四招根姿勢設計的覆蓋限制，不誇稱骨架招式全驗收。
+
+原始紀錄已歸檔至 [record66](../../02_brave_guy/assets/records/brave_guy_record66_motion_default_qa.json)，包含保留的測試工具失敗、補測及多指事件追蹤。獨立唯讀QA formal_motion_review 完成覆核，無重大資料不符。遊戲程式未變，本輪不需重新切換預設。
