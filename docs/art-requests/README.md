@@ -136,14 +136,14 @@
 | AR-080 | 衝啊小巴隊長 | GUI 全局升級，6 頁 | **五章 60 關地圖美術全部上線（2026-12-26），另含七道具、共用數字、「單獨挑戰」三顆按鈕；點擊連鎖與平衡後步數已正式上線；獨立 GUI 元件 v1（58 張）已正式上線** | [需求單](gui-2026/AR-080_pug-crew.md) | `games：01_memory_crash/crew/assets/source/pic/gui_v2/` |
 | AR-081 | 記憶水晶 | GUI 全局升級，6 頁 | **第1步六頁總覽已交待認可** | [需求單](gui-2026/AR-081_memory-crash.md) | `games：01_memory_crash/assets/source/pic/gui_v2/` |
 | AR-082 | 遊戲中心 | GUI 全局升級，3 頁 | **第1步三頁總覽已交待認可** | [需求單](gui-2026/AR-082_game-center.md) | `games：assets/source/pic/gui_v2/` |
-| AR-083 | 聖誕星願 | GUI 全局升級，3 頁 | **V1 已認可，48 張獨立元件已交待檢查（CMS 60958a5）** | [需求單](gui-2026/AR-083_christmas-star.md) | `cms_system：event/20261204_christmas_star/assets/source/gui_v2/` |
-| AR-084 | 魔幻卡包 | GUI 全局升級，3 頁 | **V1 已認可，48 張獨立元件已交待檢查（CMS 9483563）** | [需求單](gui-2026/AR-084_card-pack.md) | `cms_system：event/20261118_card_pack/assets/source/gui_v2/` |
-| AR-085 | 幸運轉盤 | GUI 全局升級，3 頁 | **V5 完整33狀態槽已交待新版預覽（CMS ac231a4）** | [需求單](gui-2026/AR-085_lucky-wheel.md) | `cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/` |
-| AR-086 | 生存轉盤 | GUI 全局升級，3 頁 | **V1 已認可，54 張獨立元件已交待檢查（CMS 74b9385）** | [需求單](gui-2026/AR-086_survival-spin.md) | `cms_system：event/20261111_survival_spin/assets/source/gui_v2/` |
-| AR-087 | 狗狗波特的驚喜 | GUI 全局升級，4 頁 | **V1 已認可，49 張獨立元件已交待檢查（CMS 7ee248f）** | [需求單](gui-2026/AR-087_porters-surprise.md) | `cms_system：event/20261222_porters_surprise/assets/source/gui_v2/` |
-| AR-088 | 喵來神掌 | GUI 全局升級，5 頁 | **V1 已認可，40 張獨立元件已交待檢查（CMS 0b74c6b）** | [需求單](gui-2026/AR-088_meow-palm.md) | `cms_system：event/20261223_meow_palm/source/images/meow_palm_SRC069_gui_v2/` |
-| AR-089 | 沙漠寶箱 | GUI 全局升級，3 頁 | **V1 已認可，45 張獨立元件已交待檢查（CMS 8823e68）** | [需求單](gui-2026/AR-089_desert-genie.md) | `cms_system：event/20261118_blind_box/assets/source/gui_v2/` |
-| AR-090 | 甜點王國 | GUI 全局升級，3 頁 | **V2 完整25元件＋3母稿已交待新版預覽（CMS ac231a4）** | [需求單](gui-2026/AR-090_sweet-kingdom.md) | `cms_system：event/20261202_sweet_kingdom/assets/source/gui_v2/` |
+| AR-083 | 聖誕星願 | GUI 全局升級，3 頁 | **已接入正式版（2026-12-26）** | [需求單](gui-2026/AR-083_christmas-star.md) | `cms_system：event/20261204_christmas_star/assets/source/gui_v2/` |
+| AR-084 | 魔幻卡包 | GUI 全局升級，3 頁 | **已接入正式版（2026-12-26）** | [需求單](gui-2026/AR-084_card-pack.md) | `cms_system：event/20261118_card_pack/assets/source/gui_v2/` |
+| AR-085 | 幸運轉盤 | GUI 全局升級，3 頁 | **已接入正式版，含 V5 圖示與按下狀態（2026-12-26）** | [需求單](gui-2026/AR-085_lucky-wheel.md) | `cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/` |
+| AR-086 | 生存轉盤 | GUI 全局升級，3 頁 | **已接入正式版，含 3D 守衛（2026-12-26）** | [需求單](gui-2026/AR-086_survival-spin.md) | `cms_system：event/20261111_survival_spin/assets/source/gui_v2/` |
+| AR-087 | 狗狗波特的驚喜 | GUI 全局升級，4 頁 | **已接入正式版，含新隱藏寶箱（2026-12-26）** | [需求單](gui-2026/AR-087_porters-surprise.md) | `cms_system：event/20261222_porters_surprise/assets/source/gui_v2/` |
+| AR-088 | 喵來神掌 | GUI 全局升級，5 頁 | **已接入正式版（2026-12-26）** | [需求單](gui-2026/AR-088_meow-palm.md) | `cms_system：event/20261223_meow_palm/source/images/meow_palm_SRC069_gui_v2/` |
+| AR-089 | 沙漠寶箱 | GUI 全局升級，3 頁 | **已接入預覽 `?ui=new`，待使用者看實機圖認可** | [需求單](gui-2026/AR-089_desert-genie.md) | `cms_system：event/20261118_blind_box/assets/source/gui_v2/` |
+| AR-090 | 甜點王國 | GUI 全局升級，3 頁 | **已接入正式版，含 600×900 獎卡框（2026-12-26）** | [需求單](gui-2026/AR-090_sweet-kingdom.md) | `cms_system：event/20261202_sweet_kingdom/assets/source/gui_v2/` |
 | AR-075 | 勇氣超人 | 16 關場景貼圖增強與氛圍升級：32 張目標畫面、36 張氛圍素材，參考波特與喵來神掌 | **第一批已通過；2A三張魔王場地目標圖已交待認可，2B 18張氛圍素材待認可** | [需求單](2026-12-25_brave-guy-atmosphere.md) | `02_brave_guy/assets/source/pic/atmosphere/` |
 | AR-073 | 無盡之戰 | 六位角色的守護獸魔法陣，每組外環與獸紋各 1 張，共 12 張，黑底灰階 | **C1 第3版（特效組程式繪製）已上線；C2～C6 同樣由特效組繪製，已設為正式預設。不需再製圖** | [2026-12-25_war-magic-circles.md](2026-12-25_war-magic-circles.md) | `03_endless_war/assets/source/pic/magic-circles/` |
 | AR-074 | 全部遊戲 | 全角色動作與技能特效重製：先做小巴隊長、勇氣超人、衛焰、霓嵐四個代表樣 | **小巴三段代表動作檢查完成待使用者驗收，待機幅度建議加大，眼皮待精修；不做其餘直到代表樣通過** | [總單](2026-12-25_motion-and-skill-fx.md) | 見單內第 7 節 |
@@ -155,7 +155,7 @@
 | AR-097 | 轉盤、聖誕等六款活動 | 兩款轉盤與聖誕星願的音效重做，其餘三款整套保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-097_events.md) | 見需求單 |
 | AR-098 | 狗狗波特 | 開獎音效 11 個重做，其餘保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-098_porter.md) | 見需求單 |
 | AR-099 | 喵來神掌 | 音效 19 個重做，配樂與使用者提供的保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-099_meow-palm.md) | 見需求單 |
-| AR-100 | 生存轉盤 | 守衛 3D 角色：模型、骨架、10 段動作 | **十段動作與近遠模候選已交（CMS 23d7fb8，合計80/90點），待Claude實機驗收；正式版未改** | [需求單](2026-12-25_survival-guard-3d.md) | 見單內第 6 節 |
+| AR-100 | 生存轉盤 | 守衛 3D 角色：模型、骨架、10 段動作 | **已接入正式版（2026-12-26）** | [需求單](2026-12-25_survival-guard-3d.md) | 見單內第 6 節 |
 | AR-101 | 星之旅途 | 首發四人 Q 版 3D 角色：陶阿圓、貝恩霍夫、岑向野、溫小扣 | **待製作，先交陶阿圓 T 字四視圖；Tripo 扣點未核准** | [需求單](2026-12-25_star-journey-heroes-3d.md) | 見單內第 6 節 |
 | AR-103 | 無盡之戰 | 5-1、5-2 場景目標畫面、材質、景物設定，燭龍與核心守衛四視圖，專屬音效清單 | **第1批5張已交待認可（1047bfa），另有 EW-TEX-01 八張自製貼圖候選。其餘第2批與3D/音效未開始**（AR-102 保留給勇氣超人道具） | [需求單](2026-12-26_endless-war_5-1-5-2.md) | `03_endless_war/assets/source/pic/level5/` |
 | AR-104 | 無盡之戰 | 3-2 雷鼓高塔及 3-1 木橋、玻璃、鋼板 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
