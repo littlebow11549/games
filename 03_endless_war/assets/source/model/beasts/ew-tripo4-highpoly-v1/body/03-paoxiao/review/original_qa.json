@@ -1,0 +1,169 @@
+{
+  "source_file": "EW_TRIPO4_Paoxiao_Body_H35_4K.glb",
+  "source_sha256": "945078051fb89b9ab97b0a0c7f9857e0936c0ca9c3ff510a932ff8ff5081f4be",
+  "source_bytes": 198125148,
+  "source_unchanged": true,
+  "source_complete": true,
+  "gltf_version": 2,
+  "original_scene_bounds": {
+    "min": [
+      -0.5,
+      -0.42929401993751526,
+      0.0
+    ],
+    "max": [
+      0.5,
+      0.42929401993751526,
+      0.9157069325447083
+    ],
+    "size": [
+      1.0,
+      0.8585880398750305,
+      0.9157069325447083
+    ]
+  },
+  "model_objects": 1,
+  "triangle_count": 4997766,
+  "vertex_count": 2644556,
+  "meshes": [
+    {
+      "object": "tripo_node_6c6162d7-0f7d-4789-ae49-a82eccd5d32f",
+      "vertices": 2644556,
+      "faces": 4997766,
+      "triangles": 4997766,
+      "uv_layers": 1,
+      "materials": [
+        "tripo_material_6c6162d7-0f7d-4789-ae49-a82eccd5d32f"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "tripo_material_6c6162d7-0f7d-4789-ae49-a82eccd5d32f",
+      "images": [
+        "EW_TRIPO4_Paoxiao_Body_H35_4K_basecolor.jpg",
+        "EW_TRIPO4_Paoxiao_Body_H35_4K_rm.jpg",
+        "EW_TRIPO4_Paoxiao_Body_H35_4K_normal.png"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "name": "EW_TRIPO4_Paoxiao_Body_H35_4K_basecolor.jpg",
+      "width": 4096,
+      "height": 4096,
+      "channels": 4,
+      "source": "FILE",
+      "packed": true,
+      "colorspace": "sRGB"
+    },
+    {
+      "name": "EW_TRIPO4_Paoxiao_Body_H35_4K_normal.png",
+      "width": 4096,
+      "height": 4096,
+      "channels": 4,
+      "source": "FILE",
+      "packed": true,
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "EW_TRIPO4_Paoxiao_Body_H35_4K_rm.jpg",
+      "width": 4096,
+      "height": 4096,
+      "channels": 4,
+      "source": "FILE",
+      "packed": true,
+      "colorspace": "Non-Color"
+    }
+  ],
+  "gltf_embedded_images": [
+    {
+      "name": "EW_TRIPO4_Paoxiao_Body_H35_4K_basecolor.jpg",
+      "mimeType": "image/jpeg",
+      "embedded": true
+    },
+    {
+      "name": "EW_TRIPO4_Paoxiao_Body_H35_4K_rm.jpg",
+      "mimeType": "image/jpeg",
+      "embedded": true
+    },
+    {
+      "name": "EW_TRIPO4_Paoxiao_Body_H35_4K_normal.png",
+      "mimeType": "image/png",
+      "embedded": true
+    }
+  ],
+  "original_skins": 0,
+  "original_animations": 0,
+  "render_mode": "all",
+  "orientation_assumption": "-Y",
+  "orientation_visual_check_required": true,
+  "render_glb_is_original": true,
+  "downsampled_geometry": false,
+  "camera_type": "ORTHO",
+  "ortho_scale": 1.7493371963500977,
+  "render_size": 768,
+  "samples": 48,
+  "turntable_size": 480,
+  "turntable_samples": 20,
+  "turntable_frames": 48,
+  "turntable_fps": 12,
+  "rendered_angles": [
+    0.0,
+    7.5,
+    15.0,
+    22.5,
+    30.0,
+    37.5,
+    45.0,
+    52.5,
+    60.0,
+    67.5,
+    75.0,
+    82.5,
+    90.0,
+    97.5,
+    105.0,
+    112.5,
+    120.0,
+    127.5,
+    135.0,
+    142.5,
+    150.0,
+    157.5,
+    165.0,
+    172.5,
+    180.0,
+    187.5,
+    195.0,
+    202.5,
+    210.0,
+    217.5,
+    225.0,
+    232.5,
+    240.0,
+    247.5,
+    255.0,
+    262.5,
+    270.0,
+    277.5,
+    285.0,
+    292.5,
+    300.0,
+    307.5,
+    315.0,
+    322.5,
+    330.0,
+    337.5,
+    345.0,
+    352.5
+  ],
+  "rendered_ortho_files": [
+    "01-front.png",
+    "02-facing-left.png",
+    "03-back.png",
+    "04-facing-right.png",
+    "05-top.png"
+  ],
+  "rendered_frame_count": 48
+}
