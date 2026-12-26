@@ -136,3 +136,5 @@ CMS [b9c2f09](https://github.com/mootech-asia/cms_system/commit/b9c2f09be9c67028
 原始 Tripo GLB [c764b7c](https://github.com/mootech-asia/cms_system/commit/c764b7c9c8b60b7a4fc42e8efe5efe3a0e77f38a)，`event/shared/hosts/source/guard/rig-review-v1/`；2,051,068 bytes、21,768三角、13,011頂點、1 skin、65 joints（52有權重、13末端無權重）、每頂點最多4權重、全部正規化，三張2048。原高0.981m，衍生動作候選縮放到需求的1.5m。
 - 自製原創骨架關鍵格 `idle` 4秒 97個24fps sample、`joy_big` 3秒 73個24fps sample。原速正側 GIF 已交使用者（12fps預覽、原GLB24fps）；實際四權重頂點渲染，跳躍時腳離地27.05cm，蹲地與落地最低Y≈−0.00000134m，無無效頂點，端點相同。動作候選檔2,202,620 bytes。未額外消耗點數。
 - 未符合正式壓縮、50骨上限、分材質與白圈/連帽獨立、低模遠看及手機接入驗證；本階段是代表動作審稿。使用者確認後才進其餘8段與近/遠模工作。未推正式分支。
+
+- **代表動作歸檔** [CMS 08dc236](https://github.com/mootech-asia/cms_system/tree/08dc236c3fe26a7762e26208eb965bd37351022d/event/shared/hosts/source/guard/rig-review-v1)；遠端14檔已核對：原始 rig 不變、`AR100_Guard_Idle_JoyBig_Review_V1.glb`、正側4支原速GIF、動作接觸圖、作者程式及 QA 細節。獨立 art/ar100-guard-model 工作分支，待代表動作認可。
