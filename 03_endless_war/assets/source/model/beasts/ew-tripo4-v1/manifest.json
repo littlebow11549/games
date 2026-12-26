@@ -1,0 +1,614 @@
+[
+  {
+    "file": "body/01-miniboss01/01-front.png",
+    "source": "native/mini2.png",
+    "xywh": [
+      0,
+      0,
+      658,
+      600
+    ],
+    "nativeBounds": [
+      14,
+      115,
+      630,
+      391
+    ],
+    "height": 370,
+    "sha256": "93eeacb0de25b6f4832c7f8d6ed862354ceabfe270448a3f5c7bafaa4723a97f"
+  },
+  {
+    "file": "body/01-miniboss01/02-facing-left.png",
+    "source": "native/mini2.png",
+    "xywh": [
+      658,
+      0,
+      596,
+      600
+    ],
+    "nativeBounds": [
+      44,
+      134,
+      521,
+      372
+    ],
+    "height": 370,
+    "sha256": "ec3601e2021180ff3ff9f3b8575d5008973bc4477ec6cacfacbe3647cd7bb432"
+  },
+  {
+    "file": "body/01-miniboss01/03-back.png",
+    "source": "native/mini2.png",
+    "xywh": [
+      0,
+      600,
+      658,
+      654
+    ],
+    "nativeBounds": [
+      16,
+      96,
+      625,
+      398
+    ],
+    "height": 370,
+    "sha256": "f54cbafef45fd4653efee557b427a1c69b13b6d2af06dbe59d17e93462ca164e"
+  },
+  {
+    "file": "body/01-miniboss01/04-facing-right.png",
+    "source": "native/mini2.png",
+    "xywh": [
+      658,
+      600,
+      596,
+      654
+    ],
+    "nativeBounds": [
+      15,
+      119,
+      521,
+      374
+    ],
+    "height": 370,
+    "sha256": "a408bfedb19f7297afe351dd3c03ce19bfd3f32e65b7e96a33178bfaeec9c2e2"
+  },
+  {
+    "file": "body/02-kui/01-front.png",
+    "source": "native/kui.png",
+    "xywh": [
+      0,
+      0,
+      617,
+      600
+    ],
+    "nativeBounds": [
+      147,
+      20,
+      339,
+      551
+    ],
+    "height": 549,
+    "sha256": "22be6cdcb624d4af79cbd00116296a627db81d2723d2a48b79c057b9aaef9f74"
+  },
+  {
+    "file": "body/02-kui/02-facing-left.png",
+    "source": "native/kui.png",
+    "xywh": [
+      617,
+      0,
+      637,
+      600
+    ],
+    "nativeBounds": [
+      94,
+      20,
+      449,
+      551
+    ],
+    "height": 549,
+    "sha256": "5971c91d01430608f370c6365517f792f5d7c34a472c173a20b096f7d4536ae7"
+  },
+  {
+    "file": "body/02-kui/03-back.png",
+    "source": "native/kuib.png",
+    "xywh": [
+      0,
+      0,
+      1024,
+      1536
+    ],
+    "nativeBounds": [
+      141,
+      92,
+      741,
+      1279
+    ],
+    "height": 549,
+    "sha256": "74984f5b551a48606bf2386923c15dd0a701a6e272a5b2e1a0fb73ffcf4114dd"
+  },
+  {
+    "file": "body/02-kui/04-facing-right.png",
+    "source": "native/kui.png",
+    "xywh": [
+      617,
+      600,
+      637,
+      654
+    ],
+    "nativeBounds": [
+      74,
+      40,
+      453,
+      563
+    ],
+    "height": 549,
+    "sha256": "c3b248eaa4d4f84116e87f5af4ee37ccfa65034def0e062c2d2fc7f609c2161d"
+  },
+  {
+    "file": "body/03-paoxiao/01-front.png",
+    "source": "native/pao2.png",
+    "xywh": [
+      0,
+      0,
+      627,
+      602
+    ],
+    "nativeBounds": [
+      26,
+      33,
+      585,
+      531
+    ],
+    "height": 528,
+    "sha256": "f3230fb63f863dfa42932ee7c52435497220c64688eeaaf83f9733bd5f383742"
+  },
+  {
+    "file": "body/03-paoxiao/02-facing-left.png",
+    "source": "native/pao2.png",
+    "xywh": [
+      627,
+      0,
+      627,
+      602
+    ],
+    "nativeBounds": [
+      78,
+      27,
+      523,
+      537
+    ],
+    "height": 528,
+    "sha256": "93827a0f073dc43b2c7f121b2011dce082bd45e04aa4dbd488a7dcc7944a7f95"
+  },
+  {
+    "file": "body/03-paoxiao/03-back.png",
+    "source": "native/pao2.png",
+    "xywh": [
+      0,
+      602,
+      627,
+      652
+    ],
+    "nativeBounds": [
+      26,
+      56,
+      586,
+      532
+    ],
+    "height": 528,
+    "sha256": "2ca8da8a16c1c4426652acdb8d128776554f7199c6fa0e29410ea6ff3d258470"
+  },
+  {
+    "file": "body/03-paoxiao/04-facing-right.png",
+    "source": "native/pao2.png",
+    "xywh": [
+      627,
+      602,
+      627,
+      652
+    ],
+    "nativeBounds": [
+      15,
+      51,
+      533,
+      537
+    ],
+    "height": 528,
+    "sha256": "183823ce55329a0296bcbeb2659b982d1e1737a962ed10e65aa795d974f9c51f"
+  },
+  {
+    "file": "body/04-dijiang/01-front.png",
+    "source": "native/di.png",
+    "xywh": [
+      0,
+      0,
+      701,
+      615
+    ],
+    "nativeBounds": [
+      50,
+      8,
+      588,
+      591
+    ],
+    "height": 579,
+    "sha256": "a72355f7344e127d7d52151c4d751a30ee721f99fc1cbe2a1ff29a2f379a1c48"
+  },
+  {
+    "file": "body/04-dijiang/02-facing-left.png",
+    "source": "native/di.png",
+    "xywh": [
+      701,
+      0,
+      553,
+      615
+    ],
+    "nativeBounds": [
+      119,
+      10,
+      325,
+      580
+    ],
+    "height": 579,
+    "sha256": "ea1a544a26933c1850e46768833ced0a5ad601a3f03141bb7c5d4d2835e26a43"
+  },
+  {
+    "file": "body/04-dijiang/03-back.png",
+    "source": "native/di.png",
+    "xywh": [
+      0,
+      615,
+      701,
+      639
+    ],
+    "nativeBounds": [
+      49,
+      20,
+      585,
+      592
+    ],
+    "height": 579,
+    "sha256": "974e04d98b4e4fae0993b7fe33c59790548b8767692ebf1b445fe48408a0feb1"
+  },
+  {
+    "file": "body/04-dijiang/04-facing-right.png",
+    "source": "native/di.png",
+    "xywh": [
+      701,
+      615,
+      553,
+      639
+    ],
+    "nativeBounds": [
+      80,
+      21,
+      324,
+      581
+    ],
+    "height": 579,
+    "sha256": "868453b2dad373235c73f956944b387693788f2155713500682baea96ca76eaf"
+  },
+  {
+    "file": "props/01-banner/01-front.png",
+    "source": "native/gear.png",
+    "xywh": [
+      0,
+      0,
+      369,
+      523
+    ],
+    "nativeBounds": [
+      155,
+      27,
+      135,
+      474
+    ],
+    "height": 472,
+    "sha256": "42bfe159804ecd23af3ac33965fad5a20b45909fbfca7b15259067f0c4856b1c"
+  },
+  {
+    "file": "props/01-banner/02-side.png",
+    "source": "native/gear.png",
+    "xywh": [
+      369,
+      0,
+      288,
+      523
+    ],
+    "nativeBounds": [
+      123,
+      26,
+      39,
+      475
+    ],
+    "height": 472,
+    "sha256": "a9841afbde5746f8fc24fe4c09a972716bd2546997050b41deb8f50dbea9bb86"
+  },
+  {
+    "file": "props/01-banner/03-back.png",
+    "source": "native/gear.png",
+    "xywh": [
+      657,
+      0,
+      367,
+      523
+    ],
+    "nativeBounds": [
+      75,
+      27,
+      135,
+      474
+    ],
+    "height": 472,
+    "sha256": "125231a0808c5df940953b1f4e9289f07421471a416b1317712e772990df5714"
+  },
+  {
+    "file": "props/02-pendant/01-front.png",
+    "source": "native/gear.png",
+    "xywh": [
+      0,
+      523,
+      369,
+      496
+    ],
+    "nativeBounds": [
+      180,
+      22,
+      79,
+      439
+    ],
+    "height": 435,
+    "sha256": "24ce08d3be5a4e1edae5f7b2c2450356bc27c07de3a11c407aaa0600eadce835"
+  },
+  {
+    "file": "props/02-pendant/02-side.png",
+    "source": "native/gear.png",
+    "xywh": [
+      369,
+      523,
+      288,
+      496
+    ],
+    "nativeBounds": [
+      115,
+      21,
+      57,
+      440
+    ],
+    "height": 435,
+    "sha256": "370594c908376fd58ff139bc649e6e4135eca1f50c99b2e5dcf59a3fede974ca"
+  },
+  {
+    "file": "props/02-pendant/03-back.png",
+    "source": "native/gear.png",
+    "xywh": [
+      657,
+      523,
+      367,
+      496
+    ],
+    "nativeBounds": [
+      105,
+      22,
+      80,
+      439
+    ],
+    "height": 435,
+    "sha256": "ecf749685ac4f8d28d2f8ff50c78fcb88c080f848b2f4202c948b76f95a2fa9e"
+  },
+  {
+    "file": "props/03-vial/01-front.png",
+    "source": "native/gear.png",
+    "xywh": [
+      0,
+      1019,
+      369,
+      517
+    ],
+    "nativeBounds": [
+      163,
+      34,
+      116,
+      433
+    ],
+    "height": 431,
+    "sha256": "fd8025416f0d33bcb70806cc03ae9bba1e3eb6ffa706c1ef3038ac46ff9e2350"
+  },
+  {
+    "file": "props/03-vial/02-side.png",
+    "source": "native/gear.png",
+    "xywh": [
+      369,
+      1019,
+      288,
+      517
+    ],
+    "nativeBounds": [
+      94,
+      32,
+      98,
+      435
+    ],
+    "height": 431,
+    "sha256": "75d464c76b7642d186429eeb0f33cebb8c1ce239bff88fa42752be6aeb6075d8"
+  },
+  {
+    "file": "props/03-vial/03-back.png",
+    "source": "native/gear.png",
+    "xywh": [
+      657,
+      1019,
+      367,
+      517
+    ],
+    "nativeBounds": [
+      86,
+      34,
+      118,
+      433
+    ],
+    "height": 431,
+    "sha256": "f271c89c097b13e7ae28d054451213cc2778c19a85ee112f4c905cb9c2d4d3b4"
+  },
+  {
+    "file": "props/04-clock/01-front.png",
+    "source": "native/shards.png",
+    "xywh": [
+      0,
+      0,
+      673,
+      644
+    ],
+    "nativeBounds": [
+      45,
+      14,
+      565,
+      610
+    ],
+    "height": 606,
+    "sha256": "65ebfb5f1e775bd27174f2e6309fc5c02947af74a52b1dcaa1854ba9eb693e61"
+  },
+  {
+    "file": "props/04-clock/02-side.png",
+    "source": "native/shards.png",
+    "xywh": [
+      673,
+      0,
+      182,
+      644
+    ],
+    "nativeBounds": [
+      80,
+      14,
+      32,
+      610
+    ],
+    "height": 606,
+    "sha256": "2ba7ea393ebaaee549ead50f7d4996a0cd9d4a80aba7252efa5ce47eedef685d"
+  },
+  {
+    "file": "props/04-clock/03-back.png",
+    "source": "native/shards.png",
+    "xywh": [
+      855,
+      0,
+      681,
+      644
+    ],
+    "nativeBounds": [
+      70,
+      13,
+      565,
+      611
+    ],
+    "height": 606,
+    "sha256": "aa2f349f102bbf04520010d53c69ee315293197171cf073b6ecab6d0b4a3fe1c"
+  },
+  {
+    "file": "props/04-bells/01-front.png",
+    "source": "native/clock.png",
+    "xywh": [
+      0,
+      612,
+      673,
+      412
+    ],
+    "nativeBounds": [
+      86,
+      51,
+      533,
+      256
+    ],
+    "height": 253,
+    "sha256": "facc5ee3d55dde8cdc3f11ccda0fdbbd49a686990b2a4b2101f8e2b1f38bcde5"
+  },
+  {
+    "file": "props/04-bells/02-side.png",
+    "source": "native/clock.png",
+    "xywh": [
+      673,
+      612,
+      182,
+      412
+    ],
+    "nativeBounds": [
+      54,
+      49,
+      82,
+      255
+    ],
+    "height": 253,
+    "sha256": "d67cac6e261c708a516fee642a8904f77ae416958baa6eeea5c84579cb14f580"
+  },
+  {
+    "file": "props/04-bells/03-back.png",
+    "source": "native/clock.png",
+    "xywh": [
+      855,
+      612,
+      681,
+      412
+    ],
+    "nativeBounds": [
+      62,
+      52,
+      531,
+      255
+    ],
+    "height": 253,
+    "sha256": "de8b26ccf5355be749a431d6a25f6f1966fa911550dcbaaf60da30ff16100335"
+  },
+  {
+    "file": "props/04-shard/01-front.png",
+    "source": "native/shards.png",
+    "xywh": [
+      0,
+      644,
+      673,
+      380
+    ],
+    "nativeBounds": [
+      268,
+      17,
+      117,
+      309
+    ],
+    "height": 308,
+    "sha256": "9e92c1bfed109bfa4dcf1efba121f754b07223d6eb547039b776a6bc6869a858"
+  },
+  {
+    "file": "props/04-shard/02-side.png",
+    "source": "native/shards.png",
+    "xywh": [
+      673,
+      644,
+      182,
+      380
+    ],
+    "nativeBounds": [
+      77,
+      16,
+      34,
+      310
+    ],
+    "height": 308,
+    "sha256": "002dcb13c44524a097ee288f68b325c3f3e695af235f3e29e36f9f0511450244"
+  },
+  {
+    "file": "props/04-shard/03-back.png",
+    "source": "native/shards.png",
+    "xywh": [
+      855,
+      644,
+      681,
+      380
+    ],
+    "nativeBounds": [
+      297,
+      17,
+      116,
+      309
+    ],
+    "height": 308,
+    "sha256": "d3c521b61089b806285f748e19110078236aa9f81998d33024dafd8287289b39"
+  }
+]

@@ -832,6 +832,20 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/ew-tripo4-views/record.json",
+      "git": "6d198e5211cebca43711473b901e48a2e0206028",
+      "asset": "game-library/records/ew-tripo4-views/asset.jpg",
+      "id": "ew-tripo4-views",
+      "date": "2026-12-26",
+      "title": "四獸多視圖與獨立配件對照",
+      "source": "AR-039 四獸設定候選，原件在 03_endless_war/assets/source/model/beasts/ew-tripo4-v1/",
+      "use": "各作建模前檢查尾向、掌指和配件。原圖分組與路徑見 EW-TRIPO-4 交接，未送件。",
+      "tags": "Tripo T字 四視圖 分件 夔 狍鴞 帝江 小型巨獸",
+      "status": "原件",
+      "file": "asset.jpg",
+      "sha256": "93b8fd737455961bb560f48d700195f15d7925c56141b7226e39775f54f60b90"
+    },
+    {
       "path": "game-library/records/gait-phase-floor/record.json",
       "git": "1b4f7098d57bf9067da1748d7eb78722364c3481",
       "id": "gait-phase-floor",

@@ -893,3 +893,6 @@ AR-051 B 段的 1-1 首領三視輸入圖由本線承接，依 sheet18 V3 第二
 
 ## 2026-12-26 | Approved combat score release (20261226u2)
 The 2026-12-13 continuous exploration score remains available via `?music=old`. The approved default now uses the existing five region combat tracks and shared elite track in sealed encounters, with a 1s entry delay, 4s clear delay, at least 8s between ordinary score transitions, and no more than two transitioning decks. Exploration resumes from its saved cue. Boss, rest, story, awakening, result and 6-1 routing remain unchanged. No stage, battle logic, source audio, or user-provided sounds were modified.
+
+### EW-TRIPO-4 · AR-039 四獸 Studio 版
+中央總監 → 美術收檔／角色動作 → release/ew-four。以 EW-FOUR 的核准原稿為準。依 E14、character-design、character-rig、AR-066 小巴與波特真下顎案例，先製作四向等高本體與可拆配件三視圖，依非人肢體數保留夔單足、帝江無面。複核正側背比例與間隙 → Studio 私密多視圖核對報價並取得熊隊長同意 → 分別保存高模與原貼圖、轉台核稿 → LOD、關節與口部、原地動作及實機驗證。原型程式網格不作為 Tripo 成果，正式版不變。
