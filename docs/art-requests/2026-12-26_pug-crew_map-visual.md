@@ -1,6 +1,6 @@
 # AR-109 衝啊小巴隊長：關卡地圖主視覺
 
-- 狀態：**待製作，先交 A 合成圖 1 張給使用者確認，通過後再交 B、C 分層**
+- 狀態：**A 合成圖 v1 與兩尺寸 Logo 疊圖已交付，待熊隊長認可；B、C 暫不製作。**
 - 承辦：GPT 製圖，Claude 收圖、壓縮、套用。不扣點
 - repo `littlebow11549/games`，分支 `claude/fervent-ride-4h0vjm`，不可 force push
 - 使用者 2026-12-26 附上地圖上方小巴的截圖，指示「改成一張精美視覺圖」。
@@ -49,3 +49,12 @@
 - 只交圖，不改程式，不覆蓋 `runtime` 檔案。
 
 與 [AR-108 遊戲中心封面](2026-12-26_game-center_pug-captain.md) 是同一個角色，兩張要看得出是同一位畫師的作品；AR-108 是跳起來的動作，本單是站姿指揮，不要重複。
+
+## 6. 交付紀錄（2026-12-26，A 代表樣）
+
+- 位置：01_memory_crash/crew/assets/source/pic/gui_v2/map-visual/
+- pug-crew_map_visual_v1.png：1560×1072，無字 RGB PNG。
+- pug-crew_map_visual_v1_logo_390.png：390×268，正式繁中 Logo 210×158。
+- pug-crew_map_visual_v1_logo_320.png：320×156，正式繁中 Logo 128×96。
+- 目視估測小巴臉中心 x21%、y40%；含頭罩與伸手輪廓寬約39%。完整雙腳，左手叉腰，右手指向前方；右側深藍低對比區域與 Logo 無明顯重疊，水晶星球在上方，地平線在下方。320 寬靜態檢查延伸右側背景，不拉伸角色。
+- 工具、參考與提示詞見同目錄 README.md。未使用 Tripo、未扣點、未改程式或 runtime。靜態疊圖不是實機驗收；待 A 認可，再做 B、C。
