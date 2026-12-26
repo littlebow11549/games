@@ -662,6 +662,16 @@ async function boot() {
     start.addEventListener('blur', () => start.classList.remove('initial-focus'), { once: true });
     start.focus({ preventScroll: true });
   }
+  // Optional Quick Pass shortcuts. Reuse normal encounters, camera and controls.
+  if (quickPass && q.get('show') === 'skills' && q.get('terrain') === 'art' && game.phase === 'combat') {
+    const scene=q.get('vista'), stage=game.stage;
+    if ((stage.id==='5-1' && scene==='core') || (stage.id==='5-2' && scene==='boss')) {
+      stage.jumpToBoss({ review:true });
+    } else if (stage.id==='5-1' && scene==='night' && stage.teleport('shadowpath')) {
+      if(stage.tides.day) stage.tides.turn();
+      stage.tides.night=1;
+    }
+  }
   if (blessingPreview && game.phase === 'combat') {
     const room = game.stage.map.rooms.find(r => r.bless);
     if (room) game.stage.offerBlessing(room);

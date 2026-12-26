@@ -1,6 +1,6 @@
 # AR-085 幸運轉盤：GUI 全局升級
 
-- 狀態：**第2步 25 個元件已交，待 Claude 接入預覽及使用者驗收**
+- 狀態：**第2步25元件與V5七圖示已交，獨立預覽Chrome通過（c0e23ee），公網預覽已驗證，待使用者驗收；正式版不動**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/`
@@ -67,3 +67,18 @@ Fast V3 除兩張橘色圖外，需從既有 `aria-pressed` toggle 取得狀態�
 ## 第2步交件｜2026-12-26
 - CMS `art/gui-2026` [d9bed28](https://github.com/mootech-asia/cms_system/commit/d9bed2838a9bc0e2d53623ec60759183a9f36d7b)；[components](https://github.com/mootech-asia/cms_system/tree/d9bed2838a9bc0e2d53623ec60759183a9f36d7b/event/20261111_lucky_wheel/assets/source/gui_v2/components)。25 張無字透明 PNG：9 個三鍵狀態、Shop、主／次／關閉、3種結果舞台、7 原獎品/再試圖、節目單框、題牌（共用視窗用同框）。4 原生 GPT 美術、總覽、manifest、對比與320/390五語離線測試資料，更新該活動 DS01 的 V2 候選附錄。遠端提交/路徑驗證。所有透明 PNG 8px邊界0非零像素；按鈕中心抽樣9狀態最低5.09:1，320/390離線控制兩尺寸五語10/10通過（非正式實機）。Fast V3 直接採原160×110素材九切延展中央，未冒稱重新高解析生成；其餘紅金母檔及原SVG直接復用。
 - Claude 接入預覽前讀 CMS README/manifest/DS附錄，完整保留獎項與原玩法、盤面、Logo、兔比。Shop 同整排寬且高54 CSS px；Fast 依 aria-pressed 本地化可見 ON/OFF；兩款轉盤 ja 直測後才評估 hub 路由。未改正式程式、不發布，待使用者驗收。
+
+## 2026-12-26 V4 七圖示修正
+熊隊長要求現金、免費轉動、儲值加碼、積分、金幣、神秘禮物、再試一次都重新設計。CMS [df3cf11](https://github.com/mootech-asia/cms_system/commit/df3cf1139204fb82b114951860a570c6401cf5e3)，七真透明 PNG 192×192、外8px全透明、原生GPT圖、對照板與 QA；保留 V3 與共用 SVG。使用者「趕快套入遊戲」，授權獨立預覽接入，不改獎池、機率、價格、玩法、正式版；預覽待實測。
+
+## 2026-12-26 V4 實際遊戲預覽
+[CMS b5247f8](https://github.com/mootech-asia/cms_system/commit/b5247f812e16c1313c496f8d02c048469c6c996c)（`preview/ar085-gui-v4`）；`?gui=ar085-v4` 開啟，預覽資料獨立，正式 main 不變。32檔、25版控素材、七新icon僅取代Lucky CMS icon對應，遊戲中心 Porter 獎池配圖保留。實際 Chrome 7/7，320/390/1440、英韓泰和繁中/日文Hub直開，控制54px，Shop同寬，Fast toggled aria-pressed 與 ON/OFF，無橫向溢出、無JS錯；未進行實際抽獎或實體手機。等使用者確認獨立公開預覽部署，不變更正式版。
+
+## 2026-12-26 11:00 設計修正與預覽部署核准
+使用者對 V4 評語「你的設計要乾淨整潔一點。現在的好看是好看。就是很土」。V5 改為簡潔的柔光3D：七種原語意/色彩、清晰外形、統一大小與光源，去掉放射紋、繁複金邊、浮雕飾件、過量高光，不以堆裝飾代替精緻感。保留V4歷史稿及路由。使用者同意兩款（AR085與AR090）一起部署到獨立 Netlify 免費預覽，約15免費部署點一次，不變動原正式站；V5更新完成後再部署。
+
+## 2026-12-26 V5 簡潔質感交件
+CMS美術分支 [f6c8de1](https://github.com/mootech-asia/cms_system/commit/f6c8de1a83b39f7de7ffe9540c9636fba5a9a97c)（11個新增檔；7張192×192真透明、1536×1024原生圖、24/48/192 QA圖與表、README），保留 V4。獨立預覽分支 [c0e23ee](https://github.com/mootech-asia/cms_system/commit/c0e23ee41ff3417e2286caa3f59b53c0420d3e9c)，新增 IMG211–217 版本化 runtime 七張，`?gui=ar085-v5` 開啟、原 V4 路由仍可用。390繁中/320英文實際合併包 Chrome 自檢通過，7/7 PNG載入、Fast切換、54px熱區、無橫向溢出、無JS錯；無實際抽獎或交易。兩款已上傳同一個 Netlify 獨立預覽，部署中，等公網驗證後才提供正式預覽網址；Git main不動。
+
+## 獨立公網預覽 2026-12-26 11:09
+[幸運轉盤 V5（繁中）](https://shiny-dodol-5fec87.netlify.app/event/20261111_lucky_wheel/?gui=ar085-v5&lang=zh-Hant)；Netlify Drop 一次合併部署兩款，獨立專案 shiny-dodol-5fec87，已發布。公網實際開頁，7/7 V5圖載入，繁中正常，Fast開關可切換，沒有實際抽獎/交易。正式 main 和原站不變，使用者驗收後再交正式接入。

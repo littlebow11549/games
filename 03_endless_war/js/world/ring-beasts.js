@@ -1,3 +1,4 @@
+import { surface } from './terrain-art.js';
 // Procedural stand-in for the torch dragon (no final model yet): a crimson serpent coiled on itself with a
 // pale human face, white-streaked mane and golden antlers. Silhouette follows keyart_5-2_brief.
 import * as THREE from 'three';
@@ -15,7 +16,7 @@ function serpent(kit, points, r0, r1, fins = 2) {
   for (let i = 0; i < n; i++) {
     const a = curve.getPointAt(i / n), b = curve.getPointAt((i + 1) / n), k = i / n, r = (r0 + (r1 - r0) * k) * (i ? 1 : .7), dir = b.clone().sub(a), len = dir.length(); dir.normalize();
     const q = new THREE.Quaternion().setFromUnitVectors(UP, dir), mid = a.clone().add(b).multiplyScalar(.5);
-    kit.add('rock', i % 3 ? SCALE : DEEP, new THREE.CylinderGeometry(r * 1.02, r * .94, len * 1.25, 9), new THREE.Matrix4().compose(mid, q, V(1, 1, 1)));
+    kit.add(surface('scale-red') ? 'scale' : 'rock', i % 3 ? SCALE : DEEP, new THREE.CylinderGeometry(r * 1.02, r * .94, len * 1.25, 9), new THREE.Matrix4().compose(mid, q, V(1, 1, 1)));
     const side = V(0, 0, 0).crossVectors(dir, UP).normalize(), top = V(0, 0, 0).crossVectors(side, dir).normalize();
     const out = Math.abs(dir.y) > .7 ? V(-Math.sign(mid.x || 1) * .2, 0, -1).normalize() : top;
     if (i % fins === 0) spike(kit, 'steel', i % 4 ? FIN : HORN, mid.clone().addScaledVector(out, r * .8).toArray(), mid.clone().addScaledVector(out, r * 1.75).addScaledVector(dir, -.35).toArray(), r * .34, 4);

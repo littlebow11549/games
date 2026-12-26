@@ -1,0 +1,11 @@
+{
+  "id": "layered-terrain",
+  "date": "2026-12-26",
+  "source": "https://github.com/littlebow11549/skill-library/blob/15b1f184f2491bba0f5fc47b5db2054340543405/notes/games/handoffs/2026-12-26-layered-terrain.md",
+  "title": "E45 關卡底材分層與缺圖回退",
+  "tags": "無盡之戰 場景 地形 貼圖 預載 三維",
+  "use": "共用技能庫 E45 索引。底材置於玩法標記之下，逐房驗證覆蓋率與缺圖回退。",
+  "status": "筆記",
+  "file": "",
+  "sha256": ""
+}

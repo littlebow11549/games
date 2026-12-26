@@ -27,6 +27,7 @@
 - [Hollowcore 俯視射擊與程序地圖](../game-library/records/hollowcore/record.json) · 筆記
 - [多語插畫視窗、圖集與批次獎品簿](../game-library/records/illustrated-reward-ledger/record.json) · 筆記
 - [鑲邊遮光修正與定鏡深度複用](../game-library/records/inlay-visibility-depth/record.json) · 筆記
+- [E45 關卡底材分層與缺圖回退](../game-library/records/layered-terrain/record.json) · 筆記
 - [本機音效候選與配畫試聽](../game-library/records/local-sfx-shortlist/record.json) · 筆記
 - [證據式製作與演出節奏（50ms 連續圖）](../game-library/records/mengto-method/record.json) · 筆記
 - [長短音分離、配樂避讓及雙聲角色回應](../game-library/records/music-ducking/record.json) · 筆記
@@ -41,6 +42,7 @@
 - [環繞物的觸控投影與揭獎順序核對](../game-library/records/projected-prize-controls/record.json) · 筆記
 - [放置七騎士及抽卡演出研究入口](../game-library/records/recruit/record.json) · 筆記
 - [骨架角色互動、平滑移動與聲畫同步](../game-library/records/responsive-pet-gestures/record.json) · 筆記
+- [E46 原畫、實機與戰鬥對照及三時相雲海](../game-library/records/scene-match/record.json) · 原件 · [下載](../game-library/records/scene-match/asset.png)
 - [沿用場景材質的載入動畫與目的地指示](../game-library/records/shared-load-frames/record.json) · 筆記
 - [有號遮罩分離邊光與場景景深](../game-library/records/signed-focus-mask/record.json) · 筆記
 - [骨架表面漸細毛束](../game-library/records/skinned-taper-locks/record.json) · 筆記
@@ -157,6 +159,8 @@
 - [P0 single-view reference prompts](../02_brave_guy/assets/records/brave_guy_record22_p0_3d_reference_prompts.md)
 - [brave_guy_record27_p1_3d_reference_delivery.json](../02_brave_guy/assets/records/brave_guy_record27_p1_3d_reference_delivery.json)
 - [P1 單視角建模參考暫稿：實際提示詞](../02_brave_guy/assets/records/brave_guy_record28_p1_3d_reference_prompts.md)
+- [brave_guy_sfx10_boss_defeat_ko_user.wav](../02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx10_boss_defeat_ko_user.wav)
+- [brave_guy_sfx175_victory_human_cheer_user.wav](../02_brave_guy/assets/runtime/audio/sfx/brave_guy_sfx175_victory_human_cheer_user.wav)
 - [brave_guy_reference01_braveguy_cover_back.jpg](../02_brave_guy/assets/source/pic/reference/brave_guy_reference01_braveguy_cover_back.jpg)
 - [brave_guy_reference02_braveguy_cover_front.jpg](../02_brave_guy/assets/source/pic/reference/brave_guy_reference02_braveguy_cover_front.jpg)
 - [brave_guy_reference03_braveguy_folaidi.png](../02_brave_guy/assets/source/pic/reference/brave_guy_reference03_braveguy_folaidi.png)
@@ -164,8 +168,6 @@
 - [brave_guy_reference05_braveguy_ganqiaolong_initial_mid.png](../02_brave_guy/assets/source/pic/reference/brave_guy_reference05_braveguy_ganqiaolong_initial_mid.png)
 - [brave_guy_reference06_braveguy_jiasen.png](../02_brave_guy/assets/source/pic/reference/brave_guy_reference06_braveguy_jiasen.png)
 - [brave_guy_reference07_sheet_layout_example.webp](../02_brave_guy/assets/source/pic/reference/brave_guy_reference07_sheet_layout_example.webp)
-- [brave_guy_sfx10_boss_defeat_ko_user.wav](../02_brave_guy/assets/source/sfx/brave_guy_sfx10_boss_defeat_ko_user.wav)
-- [brave_guy_sfx175_victory_human_cheer_user.wav](../02_brave_guy/assets/source/sfx/brave_guy_sfx175_victory_human_cheer_user.wav)
 
 ## 星之旅途參考資料
 
@@ -197,6 +199,17 @@
 - [26-hathor-detail.png](../04_idle_party/assets/source/pic/reference/26-hathor-detail.png)
 - [27-intro-overlay.png](../04_idle_party/assets/source/pic/reference/27-intro-overlay.png)
 - [星之旅途｜遊戲參考資料](../04_idle_party/assets/source/pic/reference/README.md)
+- [AR-070｜星之旅途戰鬥方向 A/B（代表樣，未接入）](../04_idle_party/assets/source/pic/reference/direction-02/README.md)
+- [AR-070｜B 暮色低斜後方戰鬥定案修正版](../04_idle_party/assets/source/pic/reference/direction-02/README_b_v2.md)
+- [SHA256SUMS.txt](../04_idle_party/assets/source/pic/reference/direction-02/SHA256SUMS.txt)
+- [SHA256SUMS_b_v2.txt](../04_idle_party/assets/source/pic/reference/direction-02/SHA256SUMS_b_v2.txt)
+- [b_v2_measurements.json](../04_idle_party/assets/source/pic/reference/direction-02/b_v2_measurements.json)
+- [battle_a.png](../04_idle_party/assets/source/pic/reference/direction-02/battle_a.png)
+- [battle_a_clean.png](../04_idle_party/assets/source/pic/reference/direction-02/battle_a_clean.png)
+- [battle_b.png](../04_idle_party/assets/source/pic/reference/direction-02/battle_b.png)
+- [battle_b_clean.png](../04_idle_party/assets/source/pic/reference/direction-02/battle_b_clean.png)
+- [battle_b_v2.png](../04_idle_party/assets/source/pic/reference/direction-02/battle_b_v2.png)
+- [battle_b_v2_clean.png](../04_idle_party/assets/source/pic/reference/direction-02/battle_b_v2_clean.png)
 - [idle_party_direction01_triptych.png](../04_idle_party/assets/source/pic/reference/idle_party_direction01_triptych.png)
 
 ## 無盡之戰參考資料

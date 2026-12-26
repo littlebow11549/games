@@ -1,3 +1,6 @@
+import { artOn } from '../core/config.js';
+import { silverDial } from './terrace-detail.js';
+import { grain, surface } from './terrain-art.js';
 import { installFragments } from './mirror-fragments.js';
 import { bellCasting } from './mirror-bell.js';
 import { shoreRelief } from './city-props.js';
@@ -47,16 +50,20 @@ export function returnThroughMirror(stage, hero) {
 // Enamel tiles with an inlaid astronomical dial, generated once per scene.
 function enamel(dial) {
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = dial ? 1024 : 256;
+  canvas.width = canvas.height = dial ? 1024 : surface('lake-enamel') ? 512 : 256;
   const c = canvas.getContext('2d'), n = canvas.width;
   c.translate(n/2,n/2);
   const fill = c.createLinearGradient(-n/2,-n/2,n/2,n/2);
   ['#102339','#284760','#172940','#31516b','#112032'].forEach((s,i)=>fill.addColorStop(i/4,s));
   c.fillStyle = fill;
   c.fillRect(-n/2,-n/2,n,n);
+  c.save(); c.translate(-n/2,-n/2);
+  grain(c,'lake-enamel',n,n,n,.85);
+  c.restore();
   const grid = dial ? 8 : 2;
+  if(!dial) c.scale(n/256,n/256);
   for(let i=0;i<grid;i++) for(let j=0;j<grid;j++) {
-    const x=i*128-n/2, y=j*128-n/2;
+    const x=i*128-grid*64, y=j*128-grid*64;
     c.fillStyle=(i+j)%2?'#030d1e24':'#66eaff08';
     c.fillRect(x,y,128,128);
     c.strokeStyle='#06162b'; c.lineWidth=3; c.strokeRect(x,y,128,128);
@@ -64,6 +71,7 @@ function enamel(dial) {
     c.strokeStyle='#e4b97080'; c.strokeRect(x+10,y+10,108,108);
     c.fillStyle='#dfae65'; c.fillRect(x-3,y-3,6,6);
   }
+  if(!dial) c.scale(256/n,256/n);
   if (dial) {
     function line(radius, thickness, color) {
       c.strokeStyle=color; c.lineWidth=thickness; c.beginPath(); c.arc(0,0,radius,0,TAU); c.stroke();
@@ -88,6 +96,7 @@ function enamel(dial) {
       c.strokeRect(376,376,79,79); c.strokeRect(395,395,41,41);
     }
   }
+  if(dial && artOn())silverDial(c);
   // Flecks in the enamel and a worn highlight along each brushed tile.
   let seed=689;
   const rand=()=> (seed=seed*16807%2147483647)/2147483647;

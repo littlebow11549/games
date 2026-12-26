@@ -1,3 +1,6 @@
+import { artOn } from '../core/config.js';
+import { beatenBronze } from './terrace-detail.js';
+import { grain } from './terrain-art.js';
 // Thunder tower surfaces: every floor is a drumhead. Ring-laid stone, leather skins and bronze tacks,
 // plus the brighter cloud sea whose eye tightens as the party climbs.
 import * as THREE from 'three';
@@ -19,6 +22,7 @@ function courses(c, w, h, r, base, vary = 18, step = 1.35) {
       if (r() > .9) crack(c, x + Math.cos(from) * (a + .6), z + Math.sin(from) * (a + .6), r, .5);
     }
   }
+  grain(c, 'thunder-jade', w, h, 8, .46);
 }
 /** A leather skin held by a bronze hoop and tacks, with the triple thunder swirl. */
 function skin(c, x, z, rad, tone = '#b59a72') {
@@ -26,6 +30,7 @@ function skin(c, x, z, rad, tone = '#b59a72') {
   g.addColorStop(0, '#d9c49a'); g.addColorStop(.7, tone); g.addColorStop(1, '#5d4632');
   c.fillStyle = g; c.beginPath(); c.arc(x, z, rad, 0, TAU); c.fill();
   inlay((k, col) => ring(c, x, z, rad, .09 * k, col));
+  if(artOn())beatenBronze(c,x,z,rad);
   const tacks = Math.round(rad * 9);
   for (let i = 0; i < tacks; i++) {
     const a = i / tacks * TAU, px = x + Math.cos(a) * (rad - .27), pz = z + Math.sin(a) * (rad - .27);
@@ -46,6 +51,7 @@ function planks(c, w, h, r, base, th = .42) {
     const d = r() * 24 - 12; c.fillStyle = `rgb(${base[0] + d | 0},${base[1] + d | 0},${base[2] + d | 0})`; c.fillRect(x, z, 2.57, th - .025);
     c.fillStyle = '#f6dcae2e'; c.fillRect(x, z, 2.57, .03); c.fillStyle = '#0c161a88'; c.fillRect(x, z + th - .035, 2.57, .035);
   }
+  grain(c, 'cedar', w, h, 10, .77, 'overlay');
 }
 
 const pale = [104, 130, 134], deep = [72, 106, 112], lilac = [128, 128, 160];
@@ -94,6 +100,7 @@ export const towerDecks = {
       c.fillStyle = '#d6eeff44'; c.fillRect(x + .06, z + .06, 2.08, .04);
       for (const [a, b] of [[.2, .2], [2, .2], [.2, 2], [2, 2]]) { c.fillStyle = '#152028'; c.beginPath(); c.arc(x + a, z + b, .07, 0, TAU); c.fill(); }
     }
+    grain(c, 'thunder-jade', w, h, 7, .53, 'overlay');
     for (let i = 0; i < 22; i++) { const x = r() * w, z = r() * h, s = .5 + r() * 1.4, g = c.createRadialGradient(x, z, 0, x, z, s); g.addColorStop(0, '#0b0d14bb'); g.addColorStop(1, '#0b0d1400'); c.fillStyle = g; c.fillRect(x - s, z - s, s * 2, s * 2); }
     const x = w / 2, z = h / 2;
     for (const q of [3, 6.4]) inlay((k, col) => ring(c, x, z, q, .08 * k, col));
