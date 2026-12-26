@@ -1,6 +1,6 @@
 # AR-084 魔幻卡包：GUI 全局升級
 
-- 狀態：**待製作，先交升級總覽板**
+- 狀態：**第1步三頁總覽已交待認可**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`cms_system：event/20261118_card_pack/assets/source/gui_v2/`
@@ -41,3 +41,9 @@
 - 頁面用到的共通元件：主要鍵、次要鍵、視窗底板、關閉鍵
 
 元件上**不放文字和數字**，規格照共通規則第 4 節。
+
+
+## 交付紀錄｜2026-12-26
+- CMS `art/gui-2026` 提交 [31594ac](https://github.com/mootech-asia/cms_system/commit/31594ac778ffe8a002e854db6bf5ae2e14ca7db1)：三張780×1688、總覽1500×1138、3張原生、前後對照、設計調用及QA，共10檔。
+- Homepage 保留原字標、原環形展示、左右卡包/箭頭和原兔比貼圖，4個保護區逐像素一致，中心提示移到卡包下緣。十連現有10項全保留：5×50 Points、2×3 Free Spins、1×20 Coins、2×Try Again；最高一張RARE放大，其餘9張排列，銀/藍框、原獎品SVG與星數保留，無新增紫金獎品，Collect完整。規則用星圖冊面，移除語言、日期、跑馬燈。
+- 使用 event-workflow、game-ui-art、mobile-viewport 及鎖定原素材；原生02多出的角色/Logo未採用。未改正式素材、程式、玩法，等使用者認可才拆元件並交Claude接入。
