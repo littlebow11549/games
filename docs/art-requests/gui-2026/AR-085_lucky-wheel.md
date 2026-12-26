@@ -52,8 +52,13 @@
 ## V2 補正｜2026-12-26
 - [CMS 12d213e](https://github.com/mootech-asia/cms_system/commit/12d213e00810cebf30eda29430e411b633937c2b)：三頁 `_v2.png`、總覽 `lucky-wheel_gui_board_v2.png`、前後比較 `AR085_before_after_v2.png`、`AR085_v2_README.md`。V1 保留。
 - 依 12/25 已核准契約，Shop 與上排整體同寬（718 px），高 108 px（390 px 預覽為 54 CSS px）；降低視覺亮度而不縮小。Fast 直接沿用 IMG039/040 的開關素材，Shop 沿用 IMG002，圓頭不變形。
-- 元件仍待認可。後續接入 QA 另驗日語啟動路由及按鈕語系 fallback，不修改現行程式。
+- 元件仍待認可。後續接入 QA 另驗日語啟動路由，不修改現行程式。
 
 ## V3 使用者指定橘色｜2026-12-26
 - 使用者 08:46「fast改成橘色」、08:47「其他都ok」。其餘設計方向認可，僅 Fast 改色。CMS [4934152](https://github.com/mootech-asia/cms_system/commit/4934152c527b18b002489f7891b970b3313d01fa) 新增 8 檔，V1/V2 保留。總覽 `lucky-wheel_gui_board_v3.png`；兩張無字真透明原圖 `lucky-wheel_fast_off_orange_v3.png`、`lucky-wheel_fast_on_orange_v3.png`（160×110）。
 - OFF 深橘、ON 亮橘，兩態輪廓、透明度、同寬 Shop、尺寸均不變。V2↔V3 僅 01/03 Fast 內框像素變化，02 零差異，透明度差異 0。未接入或發布。後續拆元件按 V3；實裝仍依使用者確認流程。
+
+## 接入 QA 補充（2026-12-26）
+共用 `event/shared/strings.js`、`hub-prizes.js` 已涵蓋轉盤日語控制、結果與遊戲中心獎品/規則，並非缺少整套日語翻譯。待接入許可再先直接測兩款 `from=game-center` 的 ja 模式；若通過，再評估 Game Center `stage.js` 對這兩款的針對性 ja 路由，勿將所有外部活動一併更改。CMS 獎池與遊戲中心獎池／記錄不同，不可把總覽示意值帶入正式設定。
+Fast V3 除兩張橘色圖外，需從既有 `aria-pressed` toggle 取得狀態並呈現可本地化的可見 ON/OFF cue；現行只顯示單一 Fast 字串。保持同一可聚焦鍵、原鍵尺寸與切換邏輯，檢查 320px fit、44px以上熱區及各語文字，不僅靠顏色。
+本項僅補交接規格，未修改程式、未發布。
