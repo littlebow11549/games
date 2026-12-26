@@ -1,7 +1,8 @@
+import {useNewMotion} from './motion-transition.js?v=20261226motion2';
 import * as T from '../vendor/three/three.module.min.js';
-import {loadModel,createVisual} from './visuals.js?v=20261226motion1';
+import {loadModel,createVisual} from './visuals.js?v=20261226motion2';
 import {performances} from './actor-performance.js?v=20261226duo';
-const $=id=>document.getElementById(id),query=new URLSearchParams(location.search),candidate=query.get('motion')==='new';
+const $=id=>document.getElementById(id),query=new URLSearchParams(location.search),modern=useNewMotion(location.search);
 const names={student:'學生',worker:'上班族',brave:'勇氣超人',nightmare:'惡夢超人',angel_playable:'小天使・可操作',angel:'小天使・支援',student_spirit:'學生英靈',brave_spirit:'超人英靈',ganqiao:'小幹譙',ganqiao_mid:'悶幹譙',ganqiaoFull:'幹譙龍',midKing:'特大隻悶幹譙',jiasen:'假森',jiamang:'假忙森',jiamangKing:'假忙森主管',folaidi:'佛賴弟',folaidiKing:'佛賴弟王',kaban:'加班鬼',kabanKing:'加班鬼王',qian_school:'錢大姐',qian_manager:'錢經理',lan_school:'藍教頭',lan_manager:'藍經理',hell:'地獄超人',xinji:'新雞',guan:'冠老闆',baguashe:'八卦蛇',junxiong:'俊熊・校園',junxiong_office:'俊熊・職場',incubus:'夢魘超人',incubus_final:'夢魘超人・最終型態'};
 const labels={idle:'待機',run:'跑步',backstep:'後撤',attack:'攻擊',attack1:'左拳／第一擊',attack2:'右拳／第二擊',attack3:'第三擊',skill1:'技能一',skill2:'技能二',skill3:'技能三',ult:'大招',dodge:'閃避',hit:'受擊',die:'倒下',stun:'暈眩／防禦',transform:'變身',transformArrival:'變身登場',burst:'爆發',spawn:'登場',rescue:'救援',talk:'低語',wave:'波動',finalDash:'最終衝刺',finalQuake:'最終震地',copyCast:'複製施法',chargeRush:'衝撞',gossipCast:'八卦施法',spreadCast:'散射',officeFan:'揮扇',officeSummon:'召喚',officeWhistle:'吹哨',officeHeal:'治療',officeMeeting:'會議',hellRush:'地獄衝刺',hellQuake:'地獄震地',hellFire:'地獄火焰',hellTaunt:'挑釁',hellKi:'地獄氣功',guanDive:'俯衝',guanPies:'派餅',kabanSlam:'重砸',kabanSummon:'加班召喚'};
 const shared={midKing:'ganqiao_mid',jiamangKing:'jiamang',folaidiKing:'folaidi'};
@@ -35,12 +36,12 @@ async function select(next){
   const appearance=shared[next]?{role:next,modelKind:kind,height:bossHeights[next],kingWake:next==='folaidiKing'}:null;
   visual=createVisual(kind,true,appearance);scene.add(visual.root);height=appearance?.height||cfg.height||2;role=next;$('role').value=next;
   $('action').replaceChildren();for(const key of Object.keys(visual.actions))$('action').add(new Option(labels[key]||key,key));if(visual.gaits)$('action').add(new Option('步行','walk'));cameraView();play('idle');
-  $('status').textContent=(candidate?'新版候選':'現行版')+' · '+names[next]+' · '+Object.keys(visual.actions).length+' 個狀態';
+  $('status').textContent=(modern?'正式新版':'舊版對照')+' · '+names[next]+' · '+Object.keys(visual.actions).length+' 個狀態';
  }catch(e){$('error').textContent=e.message;}finally{if(id===ticket)loading=false;}
 }
 $('role').onchange=()=>select($('role').value);$('action').onchange=()=>play($('action').value);$('view').onchange=()=>{cameraView();comparison()};$('replay').onclick=()=>play();$('pause').onclick=()=>{paused=!paused;if(visual?.current)visual.current.paused=paused;$('pause').textContent=paused?'繼續':'暫停'};
 $('time').oninput=()=>{if(!visual)return;paused=true;$('pause').textContent='繼續';visual.mixer.stopAllAction();const a=visual.current;a.reset().setEffectiveWeight(1).play();const phase=Number($('time').value)/1000;a.time=visual.gaits&&(state==='run'||state==='walk')?(clipStart+phase*a.getClip().duration)%a.getClip().duration:phase*a.getClip().duration;a.paused=true;if(visual.transition){visual.transition.duration=0;visual.transition.current=a;}visual.mixer.update(0);elapsed=Number($('time').value)/1000*duration;};
-function comparison(){const alt=new URL(location.href);alt.searchParams.set('motion',candidate?'old':'new');if(role)alt.searchParams.set('role',role);alt.searchParams.set('action',state);alt.searchParams.set('view',$('view').value);$('compare').href=alt.href;$('compare').textContent=candidate?'比較現行版':'觀看新版';}comparison();
+function comparison(){const alt=new URL(location.href);alt.searchParams.set('motion',modern?'old':'new');if(role)alt.searchParams.set('role',role);alt.searchParams.set('action',state);alt.searchParams.set('view',$('view').value);$('compare').href=alt.href;$('compare').textContent=modern?'比較舊版':'觀看新版';}comparison();
 let last=performance.now();function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(visual&&!loading&&!paused&&!document.hidden){visual.update(dt*Number($('speed').value));elapsed+=dt*Number($('speed').value);$('time').value=Math.min(1000,elapsed/duration*1000);if(elapsed>duration+.6)play();}renderer.render(scene,camera);requestAnimationFrame(frame);}requestAnimationFrame(frame);
 // Read-only automation surface for reproducible pose and transition review.
 window.motionReview={select,play,get visual(){return visual},get role(){return role},get ready(){return !!visual&&!loading},get roles(){return Object.keys(performances)},get scene(){return scene},get renderer(){return renderer},get duration(){return duration},get camera(){return camera},set paused(v){paused=v},step(dt){visual.update(dt);renderer.render(scene,camera)},seek(fraction){$('time').value=fraction*1000;$('time').oninput();renderer.render(scene,camera)}};

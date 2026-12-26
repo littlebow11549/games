@@ -1,4 +1,4 @@
-import {useNewMotion} from './motion-transition.js?v=20261226motion1';
+import {useNewMotion} from './motion-transition.js?v=20261226motion2';
 const NEW_ACTOR_MOTION=useNewMotion(location.search);
 import {useNewMaterials} from './new-view/material-mode.js';
 import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261226duo';
@@ -54,7 +54,7 @@ import * as THREE from '../vendor/three/three.module.min.js';
 import { buildWorld, ARENA_RADIUS } from './world.js?v=20261226duo';
 import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261226duo';
 import { punchTiming } from './protagonist-punch.js?v=20261226duo';
-import { createVisual, loadModel } from './visuals.js?v=20261226motion1';
+import { createVisual, loadModel } from './visuals.js?v=20261226motion2';
 import { createActorShadows } from './actor-shadows.js?v=20261226duo';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261226duo';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261226duo';

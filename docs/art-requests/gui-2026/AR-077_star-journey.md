@@ -107,3 +107,11 @@
 - 使用者提醒「這裡不是已經有一個版本設計了嗎？還有既然是優化。舊的按鈕都可以重新繪製」。移除先前 V2 重組出的拉伸皮紋；保留 V6 原五導航與 icon，其他選中狀態只更換對應底板。重新繪製動作鍵／頁籤／圓鍵，不改入口/順序/狀態或玩法。
 - 原圖 commit `e5483efeefcd532abf728eaeafd9d23440d0ac57`、`991daf30d9180766c103f00ceea389caa77d817c`；素材交付 `7659298111bd9836e61b07031539562a8f6eea00`。02–12 十一張 780×1688 `star-journey_gui_NN_controls_v7.png`、01 保留、十二頁 `star-journey_gui_board_v7.png`、狀態總表 `star-journey_gui_v7_controls_final.png`；17 張透明無字元件位於 `components/controls-v7/`（2 導覽底板、9 動作鍵、3 頁籤、3 圓鍵）。搭配原 `components/nav-v6/` 五圖示，詳細尺寸、狀態、九切及提示詞見 `AR077_GUI_README_v7_controls.md`。
 - 仍為審稿；尚未接入，不覆蓋舊版本。其他底板、裝備空格、稀有度卡框、進度條、空狀態仍待認可後交付。保留真正資料、角色、原畫、玩法、三類 DS-01 及 route；AR-101 模型仍延後。
+
+## 2026-12-26 13:44 使用者認可 V7，正式接入及上線
+
+- 依「更新上去遊戲。然後也更新遊戲設定集吧」，V7 視覺方向定案，01 登入不變，保留真正資料與官方人物、卡面、遊戲場景，不更換玩法；原 12 頁審稿圖不可當整頁背景。
+- 提交 `cc592dc3ca16bbc4c841ba579e013dbdf09ed6ea`：V7 17 原生透明控制素材及 V6 五獨立導航 icon 共22檔複製到 `04_idle_party/assets/runtime/pic/gui-v7/`，保留所有來源檔。新增 `css/gui-v7.css` 依現有 DOM 接入，五導覽 route、順序與按鍵語意不變；登入與 portrait guard 不動；JS 僅換圖路徑、cache 版本。
+- 提交 `e8e2bb1ff9a10f399d0cf895c9ba74c9d1eabea2`：角色圖鑑紙面標題對比、離線養成獨立羅盤空位紙卡、主要 mint/次要 quiet 語義細修，版本 `20261226-R6.6.2-gui7p1`。公開 [遊戲](https://littlebow11549.github.io/games/04_idle_party/?v=20261226-R6.6.2-gui7p1) HTTP 200，版本 meta 及 CSS 200 核對。無 force push；其他任務的合併亦保留此兩提交。
+- 實機 QA：Chrome 390×844、320×700、1366×900（隔離評測存檔）；主畫面、隊伍、副本、招募、商城、驛站實際導航，另 390px 每日補給、裝備、圖鑑、離線養成與限定招募切換；最終手機 UA/touch 模擬：橫向鎖定及轉直恢復、暫停/恢復均成功。無 JS 例外／HTTP 錯誤／橫向溢出；五獨立 icon 都正常載入。首版 V7 正式網域 Chrome 亦已操作七頁；p1 公開版本與 CSS 讀回確認。非實體手機／正式登入／付費交易／實際抽取測試；既有 en/ja query 未導入多語顯示，仍為 zh-Hant。
+- 完整場景 B V2 的 3D／動態重製與其他獨立元件（裝備空位、稀有度框、專用底板等）不在此次接入範圍；保留現有正式素材或 CSS 處理，不冒充重新製作。AR-101 以及 AR-070 其餘方向延後。星之旅途設定及設計規範已同步 `DESIGN_SYSTEM.md`、`UI_GUIDELINE.md`、`VISUAL_SYSTEM.md`。

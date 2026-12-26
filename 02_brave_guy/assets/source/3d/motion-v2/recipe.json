@@ -10,7 +10,6 @@
     "js/motion-polish.js",
     "js/motion-transition.js"
   ],
-  "optIn": "motion=new",
   "physicalPhoneTested": false,
   "roleData": [
     {
@@ -1669,7 +1668,9 @@
   ],
   "recipeSHA256": {
     "js/motion-polish.js": "82b24b416b46e7060829ff4fc1e3e4c1678965f18637e56dc12581e69dc6bc91",
-    "js/motion-transition.js": "c828e621237dfbd407ce63367a47e97d3cbe4c2e0c47a3259a6ee81712dea666"
+    "js/motion-transition.js": "0eda1ac81251722a5b7c0843f486bb71190658dabd4054ed5322f536b9dca786"
   },
-  "runtimeVersion": "20261226motion1"
+  "runtimeVersion": "20261226motion2",
+  "defaultEnabled": true,
+  "comparison": "motion=old"
 }
