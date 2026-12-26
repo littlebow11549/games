@@ -1,5 +1,6 @@
 // AR-103 finishes. All ornament is in object or floor space. The same rooms,
 // colliders, light-floor shapes and clock drive both variants.
+import { studioOn } from '../core/config.js';
 import * as THREE from 'three';
 import { surface } from './terrain-art.js';
 const tau = 2*Math.PI;
@@ -42,7 +43,7 @@ export function paving(c,w,h,finish,size) {
     c.fillStyle=dark?'#34384a':finish==='worn-floor'?'#c4b7a7':'#e4e2df';
     c.fillRect(x+.021,z+.021,size-.042,stride-.042);
     if(slab){
-      c.globalAlpha=dark?.58:.46;
+      c.globalAlpha=studioOn() ? (dark ? .65 : .74) : (dark?.58:.46);
       c.drawImage(slab,(k%4+.07)*n,((k>>2)+.07)*n,n*.86,n*.86,x+.021,z+.021,size-.042,stride-.042);
       c.globalAlpha=1;
     }
@@ -50,6 +51,32 @@ export function paving(c,w,h,finish,size) {
     c.fillRect(x+.03,z+.03,size-.06,.018);c.fillRect(x+.03,z+.03,.018,stride-.06);
     c.fillStyle=dark?'#69617a':'#af8652';c.fillRect(x,z,size,.014);
     c.fillStyle=dark?'#ad945f':'#bd852d';c.fillRect(x-.05,z-.05,.10,.10);
+    if (studioOn()) {
+      // Chipped edges, inlaid fastenings and long mineral inclusions. Keep
+      // the branch deterministic and clip to the original tile.
+      c.save();
+      c.beginPath();c.rect(x+.024,z+.024,size-.048,stride-.048);c.clip();
+      c.translate(x,z);
+      c.fillStyle=dark?'#100e1c96':'#65442083';
+      c.fillRect(0,0,size,.039);c.fillRect(0,0,.035,stride);
+      c.fillStyle=dark?'#ffe6bfaa':'#fff6ccf0';
+      c.fillRect(.036,stride-.061,size,.033);c.fillRect(size-.067,.04,.031,stride);
+      c.lineWidth=.019;
+      c.strokeStyle=dark?'#c7b1809e':'#f8d591db';
+      c.strokeRect(.1,.1,.11,.11);
+      for(let m=0;m<3;m++){
+        c.beginPath();
+        const x0=size*((m*9+k*3)%17)/17;
+        c.moveTo(x0,-.04);
+        for(let t=1;t<=22;t++){
+          const a=t*.42+k*4.1+m*3.55;
+          c.lineTo(x0+Math.sin(a)*.16+Math.cos(2.1*a)*.082+t*.062*(m===1?-1:1),stride*t/22);
+        }
+        c.strokeStyle=dark?'#afcde235':'#83523340'; c.lineWidth=.022; c.stroke();
+        c.translate(.023,0); c.strokeStyle='#ffffff47'; c.stroke();
+      }
+      c.restore();
+    }
     if (dark && k%3===0) {
       const a=x+size*.53,b=z+stride*.61;
       c.fillStyle='#c0ae8591';c.fillRect(a-.18,b,.36,.022);c.fillRect(a,b-.18,.022,.36);
@@ -120,8 +147,9 @@ export function skyMaterial(keep,atlas,mat,boss,night) {
 }
 
 export function polishDeck(mat,night,shadow,boss) {
+  const studio=studioOn();
   const compile=mat.onBeforeCompile;
-  mat.customProgramCacheKey=()=> 'kunlun-'+shadow+'-'+boss;
+  mat.customProgramCacheKey=()=> 'kunlun-'+shadow+'-'+boss+'-'+studio;
   mat.onBeforeCompile=s=>{
     compile(s);
     s.uniforms.dusk=night;
@@ -142,6 +170,20 @@ export function polishDeck(mat,night,shadow,boss) {
         outgoingLight+=pool*pow(clamp(grain*1.3,.01,1.),1.7)*vec3(.63,.73,1.)*dusk;
         outgoingLight+=grain*falloff*reflected*${shadow?'.24':'.56'};
         outgoingLight+=gilded*vec3(.29,.15,.04)*(.2+grain)*mix(1.,.27,dusk);
+        ${studio ? `
+        vec4 mineral=texture2D(noise,deck.xz*.77);
+        float stria=clamp(.57+(mineral.g-.5)*1.67+(fine.g-.5)*.82,.05,1.);
+        float heightMap=dot(base,vec3(.3,.5,.2));
+        float ledge=clamp((dFdx(heightMap)+dFdy(heightMap))*1.78,-.38,.47);
+        vec3 beamDir=normalize(vec3(-.20,.88,.46));
+        float sparkle=pow(max(dot(beamDir,viewRay),0.),62.);
+        float band=abs(viewRay.x+.18+(viewRay.z-.45)*.24+.065*(mineral.g-.5));
+        float moon=exp(-band*23.)*.155+sparkle*.128;
+        outgoingLight*=mix(vec3(.82,.80,.78),vec3(.98,.87,.81),${boss?'1.':'0.'})*(.84+.31*stria+ledge);
+        outgoingLight+=vec3(.53,.72,1.)*moon*(.32+.63*stria)*dusk;
+        outgoingLight+=vec3(1.,.76,.43)*sparkle*stria*.25*(1.-dusk);
+        outgoingLight*=1.-.26*gilded;
+        ` : ''}
         #include <opaque_fragment>`);
   };
 }
@@ -198,6 +240,17 @@ export function refractCrystal(mat,env,noise,boss,night) {
       aqua=mix(aqua,vec3(.04,.45,1.)*(.3+value),${boss?'.85':'.10'});
       aqua=mix(aqua,vec3(.32,.15,.96)*(.3+value),dusk*.72);
       outgoingLight=aqua*(.28+.75*facet)+.13*skyRef*skyRef+vec3(.76,1.,1.)*(bevel*1.45+caustic*(.22+spark)+spark*.73+seam+.46*ice+.35*streak);
+      ${studioOn() ? `
+      // Fractured frost planes refract differently as the octahedron turns.
+      vec2 faceUV=plane*.63+.11*ray.xy;
+      float shard=texture2D(veins,faceUV*.65).g-.5;
+      float core=plane.y+.1+.47*shard-.26*abs(plane.x)+.11*(ripple-.5);
+      float fracture=exp(-abs(core)*31.)+.48*exp(-abs(core+.2-.21*shard)*71.);
+      float lace=texture2D(veins,faceUV*2.4).b;
+      outgoingLight*=.54+.42*smoothstep(-.17,.12,core)+.18*step(.05,shard);
+      outgoingLight+=vec3(.65,1.,.96)*(fracture*(.67+.33*lace)+.56*pow(lace,24.)*smoothstep(.03,.3,core));
+      outgoingLight+=vec3(.035,.27,.19)*smoothstep(-.1,.19,shard);
+      ` : ''}
       outgoingLight+=vec3(.57,.86,.87)*(1.-smoothstep(-.94,-.14,jewel.y));
       #include <opaque_fragment>`);
   };
@@ -255,6 +308,12 @@ export function lightSilk(mat,center) {
     float dust=step(.945,texture2D(noise,q*.51+time*.002).r);
     beam+=dust+pow(.5+.5*sin(97.*u),5.)*.48;
     light=mix(light,vec3(.96,.64,.20),.42)+vec3(.09,.11,.06)*(lace*2.+glimmer+beam);
+    ${studioOn() ? `
+    float lattice=abs(fract((q.x+q.y)*.71)-.5);
+    float fret=abs(fract((radius+.14*sin(u))*.82)-.5);
+    light*=vec3(.91,.82,.7)*(.79+.32*n);
+    light+=vec3(.36,.30,.20)*(exp(-fret*43.)+.42*exp(-lattice*38.)+.8*lace);
+    ` : ''}
     float blink=`);
 }
 

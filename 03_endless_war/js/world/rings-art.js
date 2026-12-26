@@ -1,3 +1,4 @@
+import { studioOn } from '../core/config.js';
 import { surface } from './terrain-art.js';
 // Between sky and earth (5-2): two great gilt wheels in a violet dusk, the winch, the loose carriage, the gaze
 // that walks the candle gallery, two singers around a sleeping heart, a street that hangs the wrong way up,
@@ -121,10 +122,12 @@ function extras({ sys, stage, map, root, keep, mats, basic, glow, instances, set
   const rimR = data.arena.rim, rim = new THREE.Group(); rim.position.set(hx, .05, hz); root.add(rim);
   const teeth = instances(arrowGeo, basic(GOLD, .85), 24, 'RimArrows', rim);
   const flame = instances(keep(new THREE.TetrahedronGeometry(.2, 0)), basic(0xffb24a), 26, 'Embers');
+  // Build the studio sculpt with the rest of the level, before the boss enters.
+  const readyDragon = studioOn() ? zhulong(keep, creature) : null;
   let dragon = null, sway = 0;
 
   return {
-    actor(f) { if (f.id === 'beast05') { dragon = { f, ...zhulong(keep, creature) }; f.mesh.add(dragon.root); f.bar.visible = false; } },
+    actor(f) { if (f.id === 'beast05') { dragon = { f, ...(readyDragon ?? zhulong(keep, creature)) }; f.mesh.add(dragon.root); f.bar.visible = false; } },
     strike() {},
     update(dt, time, e, h, still) {
       const near = (x, z, d = 34) => Math.abs(x - h.x) < d && Math.abs(z - h.z) < d, id = stage.activeRoom?.id;
@@ -158,6 +161,7 @@ function extras({ sys, stage, map, root, keep, mats, basic, glow, instances, set
         const open = b.down ? .12 : 1 - e, heave = b.state === 'windup' ? Math.min(1, 1 - b.t / (b.w || 1)) : 0;
         body.position.y = Math.sin(time * 1.1) * .08 - (b.down ? .8 : 0); body.rotation.z = Math.sin(time * .7) * .02;
         head.position.set(Math.sin(time * .8) * .35, 7.6 + Math.sin(time * 1.2) * .15 - (b.down ? 4.8 : heave * .9), .55 + (b.state === 'recover' ? 1.3 : heave * -.5) + (b.down ? 2.2 : 0)); head.rotation.set((b.down ? -.2 : -.62) + heave * .4, Math.sin(time * .6) * .16, 0);
+        dragon.follow?.();
         for (const m of eyes) m.scale.y = Math.max(.08, open);
         for (let i = 0; i < 26; i++) { const s = (time * .35 + i / 26) % 1, a = i * 2.4 + time * .3, r = 2.6 + (i % 5) * .4; set(flame, i, b.x + Math.cos(a) * r, .4 + s * 6, b.z + Math.sin(a) * r, (1 - s) * (1 + (i % 3) * .4), undefined, undefined, a); } flame.instanceMatrix.needsUpdate = true;
       }

@@ -1,3 +1,4 @@
+import { mirrorGlaze } from './studio-light.js';
 import { artOn } from '../core/config.js';
 import { silverDial } from './terrace-detail.js';
 import { grain, surface } from './terrain-art.js';
@@ -197,6 +198,7 @@ export function installDepths(stage) {
   const dial = keep(enamel(true)), tile = keep(enamel(false));
   const floor = keep(new THREE.MeshStandardMaterial({map:dial,roughness:.46,metalness:.17}));
   const bridge = keep(new THREE.MeshStandardMaterial({map:tile,roughness:.42}));
+  mirrorGlaze(floor,abyss); mirrorGlaze(bridge,abyss);
   const rail = (x,z,w,d) => {
     if(w<=.5 && d<=.5)return;
     add(box,obsidian,x,.14,z,w,.38,d);

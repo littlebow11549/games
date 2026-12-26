@@ -1,0 +1,6 @@
+11 stages, 122 rooms + 5 alternates. Decoded PNG/JSON: {'base': 127, 'art': 127, 'studio': 127} complete triples 127/127.
+base/art: 85/127 different; three smallest RGB MAE: [(0.0, '1-1-canal'), (0.0, '1-1-loot'), (0.0, '1-1-nest')]
+art/studio: 127/127 different; three smallest RGB MAE: [(1.087, '1-1-secret'), (1.382, '1-1-loot'), (1.447, '1-2-vault')]
+base/studio: 127/127 different; three smallest RGB MAE: [(1.087, '1-1-secret'), (1.382, '1-1-loot'), (1.447, '1-2-vault')]
+NOTE: 30 tower captures omit floor in JSON. Verify floor visually.
+PASS metadata, pairing and image integrity

@@ -1,3 +1,4 @@
+import { stormHorizon } from './studio-light.js';
 import { artOn } from '../core/config.js';
 import { beatenBronze } from './terrace-detail.js';
 import { grain } from './terrain-art.js';
@@ -151,6 +152,7 @@ export function towerSky(keep, clock, noise) {
         #include <colorspace_fragment>
       }`,
   }));
+  stormHorizon(mat,keep);
   const sea = new THREE.Mesh(keep(new THREE.PlaneGeometry(300, 300).rotateX(-Math.PI / 2)), mat);
   sea.position.y = -17; sea.name = 'TowerSky';
   return { sea, update(focus, rise) { sea.position.x = focus.x; sea.position.z = focus.z; mat.uniforms.rise.value = rise; mat.uniforms.eye.value.set(45, focus.z - 34 + rise * 8); } };

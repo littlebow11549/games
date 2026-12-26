@@ -1,3 +1,4 @@
+import { stormHorizon } from './studio-light.js';
 // Moving air of the storm city: cloud sea, front, rain, gust markings and lightning.
 import * as THREE from 'three';
 
@@ -23,6 +24,7 @@ export function cloudSea(keep, clock, noise) {
         #include <colorspace_fragment>
       }`,
   }));
+  stormHorizon(mat,keep);
   const sea = new THREE.Mesh(keep(new THREE.PlaneGeometry(420, 460).rotateX(-Math.PI / 2)), mat);
   sea.position.set(60, -13, 76); sea.name = 'CloudSea';
   // Discharges inside the cloud wander from cell to cell.

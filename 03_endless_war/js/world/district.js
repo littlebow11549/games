@@ -1,3 +1,4 @@
+import { studioDistrict } from './studio-district.js';
 import * as THREE from 'three';
 import { terrainMap } from './terrain-maps.js';
 import { WORLD } from '../core/config.js';
@@ -130,6 +131,7 @@ export function bridgeEdges(map) {
 export function district(root,stage,keep,time) {
   const {map}=stage;
   if (!views[map.stage]) return;
+  studioDistrict(root,stage,keep,time);
   scenery(root,map,keep,time);
   const deck=treads(root,map,keep);
   const zone=map.stage, port=zone==='2-1',temple=zone==='2-2',reactor=zone==='1-2';

@@ -1,7 +1,7 @@
 // Material masters are independent of gameplay masks. Composite each deck once,
 // below its original inlays, tracks and room-specific warnings.
 import * as THREE from 'three';
-import { terrainOn, artOn } from '../core/config.js';
+import { terrainOn, artOn, studioOn } from '../core/config.js';
 import { project } from './maze-surfaces.js';
 
 const sky = ['jade-floor','worn-floor','night-floor','starchart','gilt-bronze','column','wall-frieze'];
@@ -21,7 +21,7 @@ export function surface(name) { return loaded.get(name); }
 export async function prepareSurfaces(id) {
   if (!terrainOn()) return;
   const token = ++generation, names = [...(surfaces[id] || [])];
-  if (artOn() && names.includes('jade-floor')) names.push('heavens');
+  if ((artOn() && names.includes('jade-floor')) || (studioOn() && id.startsWith('3-'))) names.push('heavens');
   for (const name of loaded.keys()) if (!names.includes(name)) loaded.delete(name);
   // Bound concurrent full-size decodes. Only one district's working set survives.
   const pending = names.filter(name => !loaded.has(name));

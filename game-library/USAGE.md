@@ -135,6 +135,7 @@
 | E44 | 證據式製作與演出節奏（50ms 連續圖） | - | mengto-method | 適用 | 適用 | 適用 | 適用 | 暫緩 | 記憶水晶 翻牌與配對的反應可用連續圖查先後，下次調翻牌節奏或消除動畫時先拍一組。勇氣超人 命中特效可查傷害數字是否早於接觸，尚未試拍，下次修命中或氣功彈時挑一招先試。無盡之戰 群戰與首領預警需要分清蓄力和接觸，尚未試拍，下次改首領招式時先拍一招。星之旅途 抽卡揭曉與技能特寫可查高潮佔幾格，尚未試拍，下次補角色技能或抽卡演出時先試。庭院試玩 外部試玩未評估是否能凍結時鐘，有新特效需求時再看。 [交接](../docs/handoffs/2026-12-24-library-mengto-method.md) |
 | E45 | 關卡底材分層與缺圖回退 | - | layered-terrain | 不適用 | 適用 | 評測 | 適用 | 適用 | [共用技能庫逐作紀錄](https://github.com/littlebow11549/skill-library/blob/main/notes/games/handoffs/2026-12-26-layered-terrain.md) · [EW-TEX-01](../docs/handoffs/2026-12-26-endless-war-terrain.md) |
 | E46 | 目標圖與遊戲內材質對照 | - | scene-match | 不適用 | 適用 | 評測 | 適用 | 適用 | [中樞、影廊與燭龍祭壇](../docs/handoffs/2026-12-26-endless-war-kunlun.md) 分開驗場景與戰鬥。[逐作判斷](https://github.com/littlebow11549/skill-library/blob/main/notes/games/handoffs/2026-12-26-scene-match.md) |
+| QA46 | 場景及首領模型取證 | - | scene-match-dragon | 不適用 | 適用 | 評測 | 適用 | 適用 | [E46 逐房與實戰](../docs/handoffs/2026-12-26-endless-war-all.md) 適用各作三維場景與首領，平面棋盤無需模型。 |
 
 ## 2026-12-26 勇氣超人 AR-075-M1 全16關
 採用 S05／T11／材質光影與 imagegen 原創材質。16關各自指定地板及牆面，木材／地毯／大理石／鋪石／球場／玉石／黑曜石按場景使用；標準模型表面資料、建築與室內牆面細節、有水處動水均接入候選。全16關本機手機尺寸可移動、可觸控攻擊，無缺檔／例外／shader error；原生觸控搖桿測試通過。20項相關測試通過。真機效能與使用者視覺驗收待辦。[逐關證據](../docs/handoffs/2026-12-26-brave-guy-materials-water.md)。

@@ -1,3 +1,5 @@
+import { zhulongStudio } from './zhulong-studio.js';
+import { studioOn } from '../core/config.js';
 import { surface } from './terrain-art.js';
 // Procedural stand-in for the torch dragon (no final model yet): a crimson serpent coiled on itself with a
 // pale human face, white-streaked mane and golden antlers. Silhouette follows keyart_5-2_brief.
@@ -45,6 +47,7 @@ const eyes = (keep, parent) => [-1, 1].map(s => { const m = new THREE.Mesh(keep(
 
 /** Faces +z, about 9 m tall over a 2.8 m coil. */
 export function zhulong(keep, mats) {
+  if (studioOn()) return zhulongStudio(keep);
   const root = new THREE.Group(), body = new Kit(), face = new Kit(); root.name = 'ZhulongStandIn';
   const pts = []; for (let i = 0; i <= 30; i++) { const k = i / 30, a = 2.4 - k * Math.PI * 3.4, r = 3.1 - k * 1.5; pts.push([Math.cos(a) * r, .55 + k * k * 2.6, Math.sin(a) * r]); }
   const [ex, ey, ez] = pts.at(-1); pts.push([ex * .7 + .3, ey + 1.1, ez - .7], [.5, 5.4, -1.7], [.1, 6.7, -1.5], [0, 7.5, -.4]);

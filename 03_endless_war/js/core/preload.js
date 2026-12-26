@@ -1,5 +1,5 @@
 // Keep compressed media on disk. Decode only the visible scene and its immediate neighbours.
-import { shipoOn, terrainOn, artOn } from './config.js';
+import { shipoOn, terrainOn, artOn, studioOn } from './config.js';
 let paths = [], priority = [], active = false, suffix = '', controlled = false;
 const queued = new Set(), done = new Set(), retry = new Set();
 const retained = new Map();
@@ -27,7 +27,7 @@ export function prioritize(sources) {
 // Match the selected district before the rest of the catalogue, including review shortcuts.
 export function stagePriority(id, path) {
   const zone = id[0];
-  if (path.includes('/terrain-v2/')) return zone === '5' ? 1 : 6;
+  if (path.includes('/terrain-v2/')) return (zone === '5' || (studioOn() && zone === '3')) ? 1 : 6;
   if (path.includes('/terrain-v1/')) return path.includes('/ew' + zone + '_tex_') ? 1 : 6;
   if (/\/prop_(storm|echostele)/.test(path)) return id === '3-1' ? 2 : 6;
   if (path.includes('/keyart_' + id)) return 0;

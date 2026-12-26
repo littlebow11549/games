@@ -1,3 +1,4 @@
+import { studioDeck } from './studio-light.js';
 import { artOn } from '../core/config.js';
 import { scoring, turbine } from './terrace-detail.js';
 import { surface, tile, grain } from './terrain-art.js';
@@ -341,7 +342,8 @@ export function deckMaterial(keep, room, clock, noise, paint = decks[room.id], l
   const dry = look.wet ?? (room.id === 'train' ? '0.' : room.id === 'bridge' || room.id === 'mill' ? '.4' : '1.');
   const polish = artOn() && !look.finish && (surface('sky-steel') || surface('thunder-jade') || surface('forge-plate'));
   const tint = !polish ? '' : surface('forge-plate') ? '1.,.45,.13' : '.38,.74,1.';
-  mat.customProgramCacheKey = () => 'storm-deck' + dry + tint;
+  const detail = polish ? studioDeck() : "";
+  mat.customProgramCacheKey = () => 'storm-deck' + dry + tint + detail.length;
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, { time: clock.time, flash: clock.flash, noise: { value: noise } });
     s.vertexShader = 'varying vec3 deck;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ndeck=(modelMatrix*vec4(position,1.)).xyz;');
@@ -370,6 +372,7 @@ export function deckMaterial(keep, room, clock, noise, paint = decks[room.id], l
       float gleam=.18*exp(-split*28.)+.047*exp(-split*6.);
       outgoingLight+=vec3(${tint})*gleam*max(0.,fine.r*1.3+.08-broad.g*.31);
       ` : ''}
+      ${detail}
       outgoingLight+=vec3(.30,.28,.60)*flash*(.1+.16*wet);
       #include <opaque_fragment>`);
   };

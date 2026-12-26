@@ -1,5 +1,9 @@
 # 《無盡之戰》階段性規劃（PLAN.md）
 
+- 補件。總監核定 game-scene 部門 ew-district 補前兩區、中央補後七關，game-character 部門 ew-dragon 補燭龍免點數程式造型。只在 terrain=studio 開啟，保留正式、new、art，逐房實拍四處樓層、晝夜與實戰再複核。
+### 2026-12-26　EW-TEX-ALL　全關卡實景比對
+- 中央 Codex、總監 terrain_director，release/ew-terrain。game-scene 由中央進行全 11 關同鏡實拍，game-character 由 dragon_check 核對燭龍，terrain_qa 獨立複查。沿用 S05、E45、E46、scene-review 與 threejs-materials-lighting。只驗收場景與模型現況，保持正式設定、操作與鏡頭。比較預設與 terrain=art，分開標示未改房間、原畫及實戰。
+
 ### 2026-12-26　EW-TEX-01-R2　依美術目標重做
 - 中央 Codex，terrain_director 指派 game-scene／game-engineering。game-qa 獨立複核。採 S05、E45、threejs-materials-lighting，查原稿清冊及 AR-103 三張目標。固定原地形與玩家視角。保留預設與 terrain=new，terrain=art 另驗。只加圖集和遊戲材質、分層、預載與評測直達。
 
