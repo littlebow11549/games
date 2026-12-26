@@ -149,12 +149,12 @@
 - [star-journey-reference-guide.pdf](../docs/references/game-images/star-journey-reference-guide.pdf)
 - [star-journey-reference-screenshots-2026-12-14.zip](../docs/references/game-images/star-journey-reference-screenshots-2026-12-14.zip)
 - [Tripo 多視圖製作與接入](../docs/references/tripo-workflow.md)
-- [character-clips](../game-library/sources/character-factory/character-clips.md)
-- [character-design](../game-library/sources/character-factory/character-design.md)
-- [character-engine](../game-library/sources/character-factory/character-engine.md)
 - [character-factory](../game-library/sources/character-factory/character-factory.md)
-- [character-review](../game-library/sources/character-factory/character-review.md)
+- [character-design](../game-library/sources/character-factory/character-design.md)
 - [character-rig](../game-library/sources/character-factory/character-rig.md)
+- [character-clips](../game-library/sources/character-factory/character-clips.md)
+- [character-engine](../game-library/sources/character-factory/character-engine.md)
+- [character-review](../game-library/sources/character-factory/character-review.md)
 - [character-show](../game-library/sources/character-factory/character-show.md)
 
 ## 勇氣超人參考資料

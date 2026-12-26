@@ -2467,11 +2467,11 @@
       "game": "共用"
     },
     {
-      "path": "game-library/sources/character-factory/character-clips.md",
-      "git": "90833b0b0fba53605538c24d3a54d3e25c221392",
+      "path": "game-library/sources/character-factory/character-factory.md",
+      "git": "8c78fff306a2bfac86004ae4aa55317b0a82483c",
       "game": "共用",
-      "title": "character-clips",
-      "tags": "角色動作 動畫 攻擊 行走 接地",
+      "title": "character-factory",
+      "tags": "角色 全流程 管線",
       "role": "game-character"
     },
     {
@@ -2483,6 +2483,22 @@
       "role": "game-character"
     },
     {
+      "path": "game-library/sources/character-factory/character-rig.md",
+      "git": "9b2bafe0fc8184a1d9a5dfb26b8ff639a0f27ad1",
+      "game": "共用",
+      "title": "character-rig",
+      "tags": "骨架 綁骨 變形 GLB Blender",
+      "role": "game-character"
+    },
+    {
+      "path": "game-library/sources/character-factory/character-clips.md",
+      "git": "90833b0b0fba53605538c24d3a54d3e25c221392",
+      "game": "共用",
+      "title": "character-clips",
+      "tags": "角色動作 動畫 攻擊 行走 接地",
+      "role": "game-character"
+    },
+    {
       "path": "game-library/sources/character-factory/character-engine.md",
       "git": "b8f658e13d6771ef66b2dcf45335f91f4a063bc5",
       "game": "共用",
@@ -2491,27 +2507,11 @@
       "role": "game-character"
     },
     {
-      "path": "game-library/sources/character-factory/character-factory.md",
-      "git": "8c78fff306a2bfac86004ae4aa55317b0a82483c",
-      "game": "共用",
-      "title": "character-factory",
-      "tags": "角色 全流程 管線",
-      "role": "game-character"
-    },
-    {
       "path": "game-library/sources/character-factory/character-review.md",
       "git": "006cfdf68122d948f70d54072505524cf2434c4e",
       "game": "共用",
       "title": "character-review",
       "tags": "動作驗收 檢查 鏡頭",
-      "role": "game-character"
-    },
-    {
-      "path": "game-library/sources/character-factory/character-rig.md",
-      "git": "9b2bafe0fc8184a1d9a5dfb26b8ff639a0f27ad1",
-      "game": "共用",
-      "title": "character-rig",
-      "tags": "骨架 綁骨 變形 GLB Blender",
       "role": "game-character"
     },
     {
