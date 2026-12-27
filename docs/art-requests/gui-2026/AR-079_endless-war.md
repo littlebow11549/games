@@ -1,6 +1,6 @@
 # AR-079 無盡之戰：GUI 全局升級
 
-- 狀態：**第1步十三頁升級總覽已交付待認可；元件未做**
+- 狀態：**元件 59 張已派工（AR-110，2026-12-27）**，細項見 [AR-110](../2026-12-27_all-open-work.md)
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`games：03_endless_war/assets/source/pic/gui_v2/`
