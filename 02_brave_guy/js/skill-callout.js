@@ -1,36 +1,40 @@
 // Keep the approved title copy, independent of the rasterized lettering.
 import { CHARACTER_ART as art } from './character-art-data.js?v=20261226duo';
+import { palmLabelFor } from './palm-art.js?v=20261226duo';
 import { lang, t } from './i18n.js?v=20261227rush1';
 
-export function renderNightmareCallout(el) {
-  const {action, line} = el.dataset;
+export function renderSkillCallout(el) {
+  const {action, line, character} = el.dataset;
   const grid = art.title_grid;
   const row = grid.rowsByAction.indexOf(action);
   const col = Math.max(0, grid.columnsByLanguage.indexOf(lang));
-  const copy = line ? t(line) : art.characters.nightmare.titles.labels[row][col];
-  el.classList.add('nightmare-callout');
+  const copy = line ? t(line) : action === 'pushPalm' ? palmLabelFor(lang)
+    : art.characters[character]?.titles.labels[row]?.[col];
+  if (!copy) return false;
+  el.classList.add('skill-callout');
   el.lang = lang;
   const face = document.createElement('span');
-  face.className = 'nightmare-eyes';
+  face.className = 'cast-eyes';
   face.setAttribute('aria-hidden', 'true');
   const label = document.createElement('span');
-  label.className = 'nightmare-line';
+  label.className = 'cast-line';
   label.textContent = copy;
   el.replaceChildren(face, label);
+  return true;
 }
 
 // Measure only when a cast, the HUD or the language changes. Long dialogue can take two
 // lines. Short cries use all the space left by the diagonal portrait crop.
-export function placeNightmareCallouts(layer) {
-  if (!layer.querySelector('.nightmare-callout')) return;
+export function placeSkillCallouts(layer) {
+  if (!layer.querySelector('.skill-callout')) return;
   const casts = [...layer.querySelectorAll('.skill-cast-name')];
   // Reserve a lane for each side, even when the other caster uses atlas art.
   casts.sort((a,b) => Number(a.dataset.caster === 'player') - Number(b.dataset.caster === 'player'));
-  const hud = [...document.querySelectorAll('#boss-bar:not([hidden]), #minimap, .quest, .hud-top-left, .hud-top-right')];
+  const hud = [...document.querySelectorAll('#boss-bar:not([hidden]), #minimap, .quest, #coach:not([hidden]), .hud-top-left, .hud-top-right')];
   const controls = [...document.querySelectorAll('.actions .act:not([hidden])')];
   const h = layer.clientHeight;
   for (const el of casts) {
-    if (!el.classList.contains('nightmare-callout')) el.style.removeProperty('--cast-width');
+    if (!el.classList.contains('skill-callout')) el.style.removeProperty('--cast-width');
   }
   // Include the slide-in and subpixel rounding at the radar's left edge.
   const bounds = casts.map(el => {
@@ -44,7 +48,7 @@ export function placeNightmareCallouts(layer) {
   const ceiling = Math.min(h*(casts.length>1 ? .42 : .46), ...obstacles(controls).map(r=>r.top-5));
   const available = (ceiling - floor - 4*(casts.length-1)) / casts.length;
   for (const el of casts) {
-    const label = el.querySelector('.nightmare-line');
+    const label = el.querySelector('.cast-line');
     if (label) {
       const height = Math.round(Math.min(el.offsetWidth/4, Math.max(44,available)));
       el.style.setProperty('--panel-height',height+'px');
