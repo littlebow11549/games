@@ -965,6 +965,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/horde-gates/record.json",
+      "git": "20fb5d7f51b35f31b5b692422f88531a397e0c10",
+      "id": "horde-gates",
+      "date": "2026-12-27",
+      "source": "https://github.com/littlebow11549/skill-library/blob/2715f7953127ff34da598fc8322bbc2ec8d7cb6d/notes/games/handoffs/2026-12-27-horde-gates.md",
+      "title": "分段遭遇、清場與通路驗證",
+      "tags": "關卡 狂潮 走位 導航 封鎖 首領 追擊 出怪 勇氣超人",
+      "use": "以實際導航、怪種體積、增援佇列與碰撞複驗分區戰鬥至首領入口，與 E13、E47 複測介面及演出。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/illustrated-reward-ledger/record.json",
       "git": "05da6e0e67dfe684db4d36b45be6ea1c9f0cb9cf",
       "id": "illustrated-reward-ledger",

@@ -28,6 +28,7 @@
 - [逐顆抽取、場景遮擋與分片啟動](../game-library/records/ground-marker-batch/record.json) · 筆記
 - [H5 小遊戲發行平台條件對照](../game-library/records/h5-distribution/record.json) · 筆記
 - [Hollowcore 俯視射擊與程序地圖](../game-library/records/hollowcore/record.json) · 筆記
+- [分段遭遇、清場與通路驗證](../game-library/records/horde-gates/record.json) · 筆記
 - [多語插畫視窗、圖集與批次獎品簿](../game-library/records/illustrated-reward-ledger/record.json) · 筆記
 - [鑲邊遮光修正與定鏡深度複用](../game-library/records/inlay-visibility-depth/record.json) · 筆記
 - [E47 連續中斷的骨架混合與展示時序](../game-library/records/interrupted-animation-blends/record.json) · 筆記
