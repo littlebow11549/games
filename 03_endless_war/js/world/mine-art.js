@@ -1,3 +1,4 @@
+import { withTerrainRoom, ar107FormalTerrain } from './terrain-art.js';
 import { ar107V2On, ar107Finish } from './ar107-atmosphere.js';
 import { atelier } from './atelier-industry.js';
 import { industry } from './master-industry.js';
@@ -41,7 +42,7 @@ export function installMineArt(sys) {
   const deckGeo = keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2));
   const kits = new Map(map.rooms.map(r => [r.id, new Kit()]));
   for (const r of map.rooms) {
-    const deck = new THREE.Mesh(deckGeo, deckMaterial(keep, r, clock, noise, mineDecks[r.id], { wet: '0.', warm: '#6a3410' }));
+    const deck = new THREE.Mesh(deckGeo, withTerrainRoom(ar107FormalTerrain()&&r.id==='pit',()=>deckMaterial(keep, r, clock, noise, mineDecks[r.id], { wet: '0.', warm: '#6a3410' })));
     deck.position.set(r.cx, 0, r.cz); deck.scale.set(r.w, 1, r.h); deck.receiveShadow = true; deck.name = 'Deck_' + r.id; root.add(deck);
     const kit = kits.get(r.id);
     industry(kit, r, deck, 'mine');

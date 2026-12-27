@@ -1,0 +1,71 @@
+{
+  "method": "Actual Chrome staged formal vs reviewed explicit preview, matching scene, seed and camera. No physical-phone claim.",
+  "rows": [
+    {
+      "id": "3-2",
+      "room": "summit",
+      "width": 390,
+      "checks": {
+        "camera": true,
+        "deck": true,
+        "map": true,
+        "walls": true,
+        "edges": true,
+        "hero": true,
+        "pixelIdentical": true,
+        "version": true,
+        "AR079Off": true,
+        "material": true,
+        "motion": true,
+        "noErrors": true
+      },
+      "sha256": "2559b31314a04a5862babe3f29a9db3e61566a0a46ad685aa52ce5b02272d657",
+      "draws": 26,
+      "triangles": 74859
+    },
+    {
+      "id": "4-1",
+      "room": "pit",
+      "width": 390,
+      "checks": {
+        "camera": true,
+        "deck": true,
+        "map": true,
+        "walls": true,
+        "edges": true,
+        "hero": true,
+        "pixelIdentical": true,
+        "version": true,
+        "AR079Off": true,
+        "material": true,
+        "motion": true,
+        "noErrors": true
+      },
+      "sha256": "21633944b436de90d550cb4479b3e167c8f2829eee9d21372ea7cb906e521a9f",
+      "draws": 37,
+      "triangles": 61455
+    },
+    {
+      "id": "4-2",
+      "room": "boss",
+      "width": 390,
+      "checks": {
+        "camera": true,
+        "deck": true,
+        "map": true,
+        "walls": true,
+        "edges": true,
+        "hero": true,
+        "pixelIdentical": true,
+        "version": true,
+        "AR079Off": true,
+        "material": true,
+        "motion": true,
+        "noErrors": true
+      },
+      "sha256": "fcb8d726e7981a0de3e13a9a6e78462bdaa4417cb603b21216bc853ded0dd43f",
+      "draws": 23,
+      "triangles": 56797
+    }
+  ]
+}

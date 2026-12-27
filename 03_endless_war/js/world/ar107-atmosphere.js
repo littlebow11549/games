@@ -1,9 +1,9 @@
 // AR-107 visual-only opt-in, first three representative rooms. No geometry, map or collision changes.
 import * as THREE from 'three';
-import { ar107V2On, detailTexture, enhanceV2, v2CloudShader, v2Molten, v2Mist } from './ar107-materials-v2.js';
+import { ar107V2On, detailTexture, legacySteelDetail, enhanceV2, v2CloudShader, v2Molten, v2Mist } from './ar107-materials-v2.js';
 export { ar107V2On, v2Mist } from './ar107-materials-v2.js';
 
-export const ar107On = () => typeof location !== 'undefined' && ['ar107','ar107-v2'].includes(new URLSearchParams(location.search).get('scene'));
+export const ar107On = () => typeof location !== 'undefined' && (new URLSearchParams(location.search).get('scene')==='ar107'||ar107V2On());
 export function ar107Room(stage, id) { return ar107On() && (stage.current?.id ?? stage.activeRoom?.id) === id; }
 
 const SHARED = [
@@ -92,8 +92,8 @@ function finishMaterial(mat, kind, state, clock, noise, center) {
 export function ar107Finish(stage, root, mats, clock, noise, kind, target, keep) {
   if(!ar107On()) return null;
   const state={value:0}, center=kind==='forge'?{x:stage.map.byId.boss.cx,z:stage.map.byId.boss.z0-9}:kind==='tower'?{x:stage.map.byId.summit.cx,z:stage.map.byId.summit.z0+12}:null;
-  const seen=new Set(),detail=ar107V2On()&&keep?detailTexture(keep,kind):null;
-  const add=(m,role)=>{if(!m||seen.has(m))return;seen.add(m);finishMaterial(m,kind+'-'+role,state,clock,noise,center);if(ar107V2On())enhanceV2(m,kind+'-'+role,detail);};
+  const seen=new Set(),detail=ar107V2On()&&keep?detailTexture(keep,kind):null,legacy=ar107V2On()&&keep?legacySteelDetail(keep,kind):null;
+  const add=(m,role)=>{if(!m||seen.has(m))return;seen.add(m);finishMaterial(m,kind+'-'+role,state,clock,noise,center);if(ar107V2On())enhanceV2(m,kind+'-'+role,detail,legacy);};
   for(const role of ['rock','steel','brass','wood']) add(mats[role],role);
   const deck=root.getObjectByName('Deck_'+target); if(deck) add(deck.material,'deck');
   root.traverse(o=>{

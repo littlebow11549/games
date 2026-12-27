@@ -118,7 +118,7 @@ export function initPreload(version) {
     if (!globalThis.EW_ASSETS) return;
     // The selected Tripo LOD is awaited by preparePreview. Never queue both sets for regular play.
     paths = Object.keys(globalThis.EW_ASSETS).filter(p => !p.includes('/models/tripo4/') && (shipoOn() || !p.includes('/model06')) &&
-      (artOn() || !p.includes('/terrain-v2/')) && (terrainOn() || !p.includes('/terrain-v1/')));
+      (artOn() || !p.includes('/terrain-v2/')) && (terrainOn() || !p.includes('/terrain-v1/')) && !p.includes('/terrain-ar107-v2/'));
     if (controlled) {
       try {
         const base = new URL('./', document.baseURI).href;

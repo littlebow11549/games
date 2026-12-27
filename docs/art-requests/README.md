@@ -161,7 +161,7 @@
 | AR-104 | 無盡之戰 | 3-2 雷鼓高塔及 3-1 木橋、玻璃、鋼板 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
 | AR-105 | 無盡之戰 | 4-1 礦區岩層及工業地坪 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
 | AR-106 | 無盡之戰 | 4-2 熔爐鉚接鋼板 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
-| AR-107 | 無盡之戰 | 3-2、4-1、4-2 場景目標畫面、景物設定、專屬音效 | **第 1 批 3/3 目標圖＋V2 可玩真材質與動態候選 scene=ar107-v2；待熊隊長認可，正式未變，第 2 批未做** | [需求單](2026-12-26_endless-war_3-2_4-1_4-2.md) ／ [V2 QA](../handoffs/2026-12-27-ar107-scene-preview-v2.md) | 03_endless_war/assets/source/pic/level3-4/ |
+| AR-107 | 無盡之戰 | 3-2、4-1、4-2 場景目標畫面、景物設定、專屬音效 | **第 1 批 3/3 目標圖＋V2 可玩真材質與動態候選 scene=ar107-v2；待熊隊長認可，正式未變，第 2 批未做** | [需求單](2026-12-26_endless-war_3-2_4-1_4-2.md) ／ [V2 QA](../handoffs/2026-12-27-ar107-scene-preview-v2.md) | 03_endless_war/assets/source/pic/level3-4/ | <!-- V2 formal release authorized: 20261227ar107v2 -->
 | AR-108 | 遊戲中心 | 衝啊小巴隊長封面，橫直各一張 | **已結案：使用者選回記憶水晶時期的巴哥封面，新圖不採用、原稿保留（2026-12-26）** | [需求單](2026-12-26_game-center_pug-captain.md) | `assets/source/pic/hub-stage/` |
 | AR-109 | 衝啊小巴隊長 | 關卡地圖主視覺，取代上方的 3D 小巴 | **A 已由使用者通過並上線；B、C 分層不需要，結案** | [需求單](2026-12-26_pug-crew_map-visual.md) | `01_memory_crash/crew/assets/source/pic/gui_v2/map-visual/` |
 | AR-110 | 全部 | **還沒做的美術總單**：現在就做的順序、等認可後接著做的、不要做的 | **第 1 項 AR-079 59/59；第 2 項 AR-082 11/11＋第 3 頁 V2；第 3 項 AR-107 3/3；第 4 項 AR-101 2/2；第 5 項 [點數估價](2026-12-27_points-quote.md) 910 點條件估價、實扣 0；第一批五項已交，待代表樣認可／Claude 接入。2026-12-27** | [總單](2026-12-27_all-open-work.md) | 各單內 |
@@ -173,3 +173,6 @@
 - 製作期由各部門代理撰寫需求單（編號由中央分配），中央整合時登錄到上表；付費項目須先經使用者同意（[生產線 §3.7](../GAME_DEV_PROCESS.md#37-對外需求收件與歸檔各部門)）。
 - 新增後登錄到上表。收到交付後更新狀態（已交付待檢查 → 檢查完成待驗收 → 已驗收／退回重做）。
 
+
+
+AR-107 V2 [formal release handoff](../handoffs/2026-12-27-ar107-v2-release.md).

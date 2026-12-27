@@ -1,3 +1,4 @@
+import { withTerrainRoom, ar107FormalTerrain } from './terrain-art.js';
 import { ar107On, ar107V2On, ar107Finish, ar107Clouds, v2Mist } from './ar107-atmosphere.js';
 import { atelier } from './atelier-industry.js';
 import { industry, tackDrum } from './master-industry.js';
@@ -39,7 +40,7 @@ export function installTowerArt(sys) {
 
   // ---------- drum terraces ----------
   for (const r of map.rooms) {
-    const f = floors[sys.floorOf[r.id] - 1], deck = new THREE.Mesh(deckGeo, deckMaterial(keep, r, clock, noise, towerDecks[r.id], { wet: r.id === 'balcony' || r.id === 'summit' ? '.55' : r.id === 'drumhall' ? '.2' : '0.', warm: '#274a4a' }));
+    const f = floors[sys.floorOf[r.id] - 1], deck = new THREE.Mesh(deckGeo, withTerrainRoom(ar107FormalTerrain()&&r.id==='summit',()=>deckMaterial(keep, r, clock, noise, towerDecks[r.id], { wet: r.id === 'balcony' || r.id === 'summit' ? '.55' : r.id === 'drumhall' ? '.2' : '0.', warm: '#274a4a' })));
     deck.position.set(r.cx, 0, r.cz); deck.scale.set(r.w, 1, r.h); deck.receiveShadow = true; deck.name = 'Deck_' + r.id;
     f.group.add(deck); rooms[r.id] = deck;
     drumBody(f.kit, r, sys.floorOf[r.id] === 4 ? PLUM : LACQUER);

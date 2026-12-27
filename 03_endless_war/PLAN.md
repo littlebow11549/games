@@ -913,3 +913,7 @@ Opt-in only via ?gui=ar079. Existing artwork, seven battle keys, joystick, world
 
 ## AR-107｜V2 真材質與動態場景（2026-12-27）
 依 VIS-01、三張目標與 E44/E45/E46，保留第一批原幾何，原創 3 張材質、實際 3D 物件表面紋理與動畫強化。scene=ar107-v2 + terrain=new 獨立評測（V1 scene=ar107、正式不帶 scene 都不變），原地板檔及玩法不變。9/9 同鏡位實際 Chrome、三關紅圈和 D 鍵移動過，零點，不做第二批，待熊隊長認可。詳見 [V2 預覽交接](../docs/handoffs/2026-12-27-ar107-scene-preview-v2.md)。
+
+
+## AR-107 V2 formal release
+User authorized default for three target rooms only. 20261227ar107v2; rollback scene=old or scene=ar107, AR079 opt-in preserved. [Handoff](../docs/handoffs/2026-12-27-ar107-v2-release.md).

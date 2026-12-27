@@ -2,16 +2,24 @@
 // The original terrain deck diffuse remains intact. Detail maps are original art textures, repeated
 // as microstructure, not a projected picture of the scene.
 import * as THREE from 'three';
-import { surface } from './terrain-art.js';
+import { surface, withTerrainRoom, ar107FormalTerrain } from './terrain-art.js';
 
-export const ar107V2On=()=>typeof location!=='undefined'&&new URLSearchParams(location.search).get('scene')==='ar107-v2';
+export const ar107V2On=()=>typeof location!=='undefined'&&(new URLSearchParams(location.search).get('scene')==='ar107-v2'||ar107FormalTerrain());
 
 export function detailTexture(keep,kind){
   const name={tower:'ar107-indigo',mine:'ar107-schist',forge:'ar107-iron'}[kind],fallback={tower:'thunder-jade',mine:'mine-schist',forge:'forge-plate'}[kind];
-  const image=surface(name)||surface(fallback);
+  const image=surface(name)||withTerrainRoom(ar107FormalTerrain(),()=>surface(fallback));
   if(!image)return null;
   const tex=keep(new THREE.CanvasTexture(image));tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.anisotropy=4;
   const pixels=image.getContext('2d').getImageData(0,0,image.width,image.height).data;let sum=0,sq=0,n=0;const linear=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;};for(let i=0;i<pixels.length;i+=4*19){const l=.2126*linear(pixels[i])+.7152*linear(pixels[i+1])+.0722*linear(pixels[i+2]);sum+=l;sq+=l*l;n++;}const mean=sum/n,sd=Math.sqrt(Math.max(.0001,sq/n-mean*mean));tex.userData.ar107Stats=[mean,Math.min(5,.21/Math.max(sd,.04))];return tex;
+}
+
+// Match reviewed preview steel in target room only; do not replace shared legacy materials.
+export function legacySteelDetail(keep,kind){
+  if(!ar107FormalTerrain()||!['mine','forge'].includes(kind))return null;
+  const image=withTerrainRoom(true,()=>surface('forge-plate'));if(!image)return null;
+  const c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(image,0,0,512,512,0,0,256,256);
+  const t=keep(new THREE.CanvasTexture(c));t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
 }
 
 const FRAG=[
@@ -95,13 +103,17 @@ const FINISH={
 'forge-pipe':'arV2Out=arV2Base*vec3(.88,.78,.65)*clamp(.49+2.65*arV2L,.70,1.55);arV2Height=arV2L*.65;',
 };
 
-export function enhanceV2(mat,kind,texture){
+export function enhanceV2(mat,kind,texture,legacy){
   if(!ar107V2On()||!mat||!FINISH[kind])return;
   const prev=mat.onBeforeCompile,cached=mat.customProgramCacheKey();
   mat.customProgramCacheKey=()=>cached+'|AR107-v2-pbr-'+kind;
   mat.onBeforeCompile=shader=>{
     prev.call(mat,shader);
     shader.uniforms.arV2Tex={value:texture||shader.uniforms.ar107Noise.value};
+    if(legacy&&mat.map&&kind.endsWith('steel')){
+      shader.uniforms.arV2Legacy={value:legacy};shader.fragmentShader='uniform sampler2D arV2Legacy;\n'+shader.fragmentShader.replace('#include <map_fragment>',
+        '#include <map_fragment>\n#ifdef USE_MAP\nvec3 arV2OriginalMap=texture2D(map,vMapUv).rgb;vec3 arV2ReviewedMap=texture2D(arV2Legacy,vMapUv).rgb;diffuseColor.rgb*=mix(vec3(1.),arV2ReviewedMap/max(arV2OriginalMap,vec3(.001)),ar107Mix);\n#endif');
+    }
     shader.uniforms.arV2Has={value:texture?1:0};shader.uniforms.arV2Mean={value:texture?.userData.ar107Stats[0]??.4};shader.uniforms.arV2InvDev={value:texture?.userData.ar107Stats[1]??1};
     shader.vertexShader='varying vec3 arV2Local;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\narV2Local=position;');
     const scale=kind==='mine-rock'?'.075':kind.endsWith('deck')?'.34':kind.includes('steel')?'.65':'.82';

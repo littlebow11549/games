@@ -17,14 +17,17 @@ export function texturePath(name) {
   return 'assets/runtime/pic/terrain-v1/ew' + zone + '_tex_' + name + '.webp';
 }
 const loaded = new Map();
-let generation = 0;
-export function surface(name) { return loaded.get(name); }
+let generation = 0, legacyRoomDepth = 0;
+// Formal AR107 loads approved EW-TEX-01 layers only for the three target decks.
+export const ar107FormalTerrain = () => typeof location !== 'undefined' && !new URLSearchParams(location.search).has('scene') && !new URLSearchParams(location.search).has('terrain');
+export function withTerrainRoom(on,fn){if(on)legacyRoomDepth++;try{return fn();}finally{if(on)legacyRoomDepth--;}}
+export function surface(name) { return (name.startsWith('ar107-') || terrainOn() || legacyRoomDepth>0) ? loaded.get(name) : undefined; }
 export async function prepareSurfaces(id) {
-  if (!terrainOn()) return;
-  const token = ++generation, names = [...(surfaces[id] || [])];
-  if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('scene')==='ar107-v2'){
-    const extra={'3-2':'ar107-indigo','4-1':'ar107-schist','4-2':'ar107-iron'}[id];if(extra)names.push(extra);
-  }
+  const token=++generation, extra={'3-2':'ar107-indigo','4-1':'ar107-schist','4-2':'ar107-iron'}[id];
+  const formal=ar107FormalTerrain()&&!!extra, explicit=typeof location!=='undefined'&&new URLSearchParams(location.search).get('scene')==='ar107-v2';
+  if (!terrainOn()&&!formal&&!explicit){loaded.clear();return;}
+  const names=(terrainOn()||formal)?[...(surfaces[id]||[])]:[];
+  if(extra&&(formal||explicit))names.push(extra);
   if ((artOn() && names.includes('jade-floor')) || (studioOn() && id.startsWith('3-'))) names.push('heavens');
   for (const name of loaded.keys()) if (!names.includes(name)) loaded.delete(name);
   // Bound concurrent full-size decodes. Only one district's working set survives.

@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[AR-107 V2 three-scene release and rollback](handoffs/2026-12-27-ar107-v2-release.md)
+
 [AR-107｜第二版可玩真材質與動態場景；scene=ar107-v2，保留 V1 與正式](handoffs/2026-12-27-ar107-scene-preview-v2.md)
 
 [勇氣超人｜BG-01a、BG-04 正式預設，13 王關三段、4-1 直接打王、惡夢超人三語招式框](handoffs/2026-12-27-brave-finale-nightmare.md)
