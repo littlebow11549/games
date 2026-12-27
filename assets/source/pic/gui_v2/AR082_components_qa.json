@@ -1,0 +1,312 @@
+{
+  "files": [
+    {
+      "filename": "gc_gui_empty_favorites.png",
+      "size": [
+        720,
+        480
+      ],
+      "mode": "RGBA",
+      "bbox": [
+        96,
+        18,
+        623,
+        462
+      ],
+      "transparent_margins": [
+        96,
+        18,
+        97,
+        18
+      ],
+      "sha256": "3e5df3385487655c7a77ead864148031cd5fcc7b9bba717877dd6741ffe4af19",
+      "alpha_zero_pixels": 213389
+    },
+    {
+      "filename": "gc_gui_heart_off.png",
+      "size": [
+        192,
+        192
+      ],
+      "mode": "RGBA",
+      "bbox": [
+        17,
+        18,
+        175,
+        164
+      ],
+      "transparent_margins": [
+        17,
+        18,
+        17,
+        28
+      ],
+      "sha256": "c31a7a0840ec1a640ff1fa7d7cd6fa4f7f5af0f882489b749c6a264da32478cc",
+      "alpha_zero_pixels": 30051
+    },
+    {
+      "filename": "gc_gui_heart_on.png",
+      "size": [
+        192,
+        192
+      ],
+      "mode": "RGBA",
+      "bbox": [
+        17,
+        18,
+        175,
+        164
+      ],
+      "transparent_margins": [
+        17,
+        18,
+        17,
+        28
+      ],
+      "sha256": "5cb3d6385463e828b902d46bf1062145926c3dc91ace1beb3ea8fa7316a6980a",
+      "alpha_zero_pixels": 20132
+    },
+    {
+      "filename": "gc_gui_icon_action.png",
+      "size": [
+        192,
+        192
+      ],
+      "mode": "RGBA",
+      "bbox": [
+        44,
+        14,
+        151,
+        178
+      ],
+      "transparent_margins": [
+        44,
+        14,
+        41,
+        14
+      ],
+      "sha256": "d100d9d01ec929be72bdbecbd95de1c9ce4b10c14b8652b8ec3a82fcb36c741a",
+      "alpha_zero_pixels": 31469
+    },
+    {
+      "filename": "gc_gui_icon_all.png",
+      "size": [
+        192,
+        192
+      ],
+      "mode": "RGBA",
+      "bbox": [
+        21,
+        21,
+        171,
+        171
+      ],
+      "transparent_margins": [
+        21,
+        21,
+        21,
+        21
+      ],
+      "sha256": "567db51892f09ec3ab835267cc4ed51df4b366aefb733e4e1083ec5d1b880535",
+      "alpha_zero_pixels": 25392
+    },
+    {
+      "filename": "gc_gui_icon_casual.png",
+      "size": [
+        192,
+        192
+      ],
+      "mode": "RGBA",
+      "bbox": [
+        12,
+        46,
+        180,
+        154
+      ],
+      "transparent_margins": [
+        12,
+        46,
+        12,
+        38
+      ],
+      "sha256": "ef71c565c8ba62ff4d4affc28344e06620d34696aacba75d43be4089b2106c79",
+      "alpha_zero_pixels": 29339
+    },
+    {
+      "filename": "gc_gui_icon_favorites.png",
+      "size": [
+        192,
+        192
+      ],
+      "mode": "RGBA",
+      "bbox": [
+        17,
+        18,
+        175,
+        164
+      ],
+      "transparent_margins": [
+        17,
+        18,
+        17,
+        28
+      ],
+      "sha256": "c31a7a0840ec1a640ff1fa7d7cd6fa4f7f5af0f882489b749c6a264da32478cc",
+      "alpha_zero_pixels": 30051
+    },
+    {
+      "filename": "gc_gui_icon_idle.png",
+      "size": [
+        192,
+        192
+      ],
+      "mode": "RGBA",
+      "bbox": [
+        41,
+        15,
+        151,
+        177
+      ],
+      "transparent_margins": [
+        41,
+        15,
+        41,
+        15
+      ],
+      "sha256": "d089af47400dc5e8684df25264dc7ab02033ec7ae314cf8cc39cfa43460c0acc",
+      "alpha_zero_pixels": 28170
+    },
+    {
+      "filename": "gc_gui_icon_lucky.png",
+      "size": [
+        192,
+        192
+      ],
+      "mode": "RGBA",
+      "bbox": [
+        22,
+        19,
+        170,
+        175
+      ],
+      "transparent_margins": [
+        22,
+        19,
+        22,
+        17
+      ],
+      "sha256": "74f50b7f01aa0e98f49a2467c1a9e33b22947659c6d1a5d18000bbb1d763b579",
+      "alpha_zero_pixels": 27566
+    },
+    {
+      "filename": "gc_gui_icon_memory.png",
+      "size": [
+        192,
+        192
+      ],
+      "mode": "RGBA",
+      "bbox": [
+        14,
+        11,
+        179,
+        180
+      ],
+      "transparent_margins": [
+        14,
+        11,
+        13,
+        12
+      ],
+      "sha256": "78e1dbfad23ddf9a02e3fe4f24a775de30dcf116ee2f77dfb0b690380b7de6b6",
+      "alpha_zero_pixels": 25723
+    },
+    {
+      "filename": "gc_gui_icon_puzzle.png",
+      "size": [
+        192,
+        192
+      ],
+      "mode": "RGBA",
+      "bbox": [
+        28,
+        12,
+        181,
+        169
+      ],
+      "transparent_margins": [
+        28,
+        12,
+        11,
+        23
+      ],
+      "sha256": "f52f1c6d7247d877bedfeebe6af98fac5b200413e834a468d939c35c4a32600b",
+      "alpha_zero_pixels": 29395
+    }
+  ],
+  "heart_state_bbox_exact": true,
+  "page3": {
+    "size": [
+      780,
+      1688
+    ],
+    "comparison": {
+      "changed_pixels": 144115,
+      "changed_pixels_outside_permitted": 0
+    },
+    "allowed_edit_rect": [
+      402,
+      1118,
+      744,
+      1592
+    ],
+    "title_text": "衝啊小巴隊長",
+    "official_pug_sha256": "fe7b10a4c76899cca3c1744723e63954ed7f25ecba75978eb4c12f941dff6e7d",
+    "official_logo_sha256": "fd977640dada8277320ae91f155ca950f6211abbe36c761aad3e9edc3af3f3a3",
+    "official_background_sha256": "910586ee567e919886be9a32b3de895c8207050977839129908fb7fc44683556",
+    "pug_image_pixels": [
+      294,
+      324
+    ],
+    "official_logo_pixels": [
+      244,
+      184
+    ],
+    "logo_relative_xy": [
+      47,
+      223
+    ]
+  },
+  "board": {
+    "size": [
+      1500,
+      1138
+    ],
+    "comparison": {
+      "changed_pixels": 38233,
+      "changed_pixels_outside_permitted": 0
+    },
+    "01_02_pixel_identical_to_v1": true,
+    "other_cards_unchanged": true
+  },
+  "empty_native": {
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "aee60fd7301f8f7b041fc097bc221edb37f7e1650190267d1a91f775e1b33d22",
+    "alpha_threshold_removed_1_only": true,
+    "canvas": [
+      720,
+      480
+    ],
+    "native_bbox_after_noise_filter": [
+      411,
+      173,
+      1229,
+      862
+    ]
+  },
+  "runtime_code_changed": false,
+  "live_preview": false,
+  "paid_points": 0
+}

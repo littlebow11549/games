@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[AR-110 第 2 項｜遊戲中心 GUI 11 張與第 3 頁 V2 候選交件，待 Claude 接入](handoffs/2026-12-27-ar082-components.md)
+
 [AR-110 第 1 項｜無盡之戰 GUI 59 張候選元件交付，待 Claude 接入](handoffs/2026-12-27-ar079-components.md)
 
 [勇氣超人｜BG-01～03　14 關三段狂潮、三語與掌心光波已上線，正式入口回讀成功，實體手機待驗](handoffs/2026-12-27-brave-three-rush.md)

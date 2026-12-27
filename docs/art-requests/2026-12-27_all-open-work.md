@@ -122,3 +122,5 @@
 
 ## 7. 交付進度（2026-12-27，依序續做）
 - 第 1 項 AR-079：59/59 PNG 獨立元件候選已歸檔，51 SVG 母稿、ImageGen 兩張母圖／8 個元件、README、QA、總覽一併交付。詳見 [交付清單](../../03_endless_war/assets/source/pic/gui_v2/README_AR079_components_v1.md)；未接入、未上線、零點。直接續第 2 項。
+
+- 第 2 項 AR-082：11/11 PNG 獨立元件候選（8 白分類、2 愛心、1 空狀態），10 SVG 原稿與 ImageGen 原圖／提示詞；第 3 頁末卡依指定現役小巴封面及繁中 Logo 修正，另存 03_v2、board_v2，01/02 及其餘卡片未動。見 [交件清單與 QA](../../assets/source/pic/gui_v2/README_AR082_components_v1.md)。未接入、未上線、零點。直接續第 3 項。

@@ -7,12 +7,12 @@
 
 | 正式遊戲 | 遊戲設計系統 |
 |---|---|
-| 記憶水晶 | [獨立文件](../01_memory_crash/DESIGN_SYSTEM.md) |
+| 衝啊小巴隊長 | [獨立文件](../01_memory_crash/crew/DESIGN_SYSTEM.md)（正式，沿用 memory-crash ID；記憶水晶舊作規格保留） |
 | 勇氣超人 | [獨立文件](../02_brave_guy/DESIGN_SYSTEM.md) |
 | 無盡之戰 | [獨立文件](../03_endless_war/DESIGN_SYSTEM.md) |
 | 星之旅途 | [獨立入口](../04_idle_party/DESIGN_SYSTEM.md)，保留 DS-01／UI_GUIDELINE／VISUAL_SYSTEM |
 
-**候選：** [巴哥星晶隊](../01_memory_crash/crew/DESIGN_SYSTEM.md)（九關，未取代正式入口）；不計入四款正式作品，不將其他開發原型列作正式遊戲。
+**現行入口更新（2026-12-27）**：衝啊小巴隊長已取代舊記憶水晶，正式入口為 01_memory_crash/crew，既有遊戲 ID 與收藏記錄保留；舊作與其他開發原型不重算為額外正式作品。
 
 **外部活動：** 幸運轉盤、生存轉盤、魔幻卡包、聖誕星願、狗狗波特的驚喜、喵來神掌由 [CMS 的 event 專案](https://github.com/mootech-asia/cms_system/tree/main/event) 管理活動內設計系統。Games 只維護入口、美術標準、分類與語系傳遞，不重做活動或複製玩法。活動存檔、發獎、收件及各自鎖定規格以 CMS 為準。
 
@@ -42,3 +42,9 @@
 
 ## 5. 未來閱讀規則
 開工先讀 [AGENTS](../AGENTS.md)、[遊戲收件庫](../game-library/README.md)、[共用技能庫](https://github.com/littlebow11549/skill-library/blob/main/README.md) 與對應作品本文件及權威規格；再讀畫面、程式引用和最新交接。新設計需代表樣/獨立複核，保留既定角色、素材路徑與版本；任何現行 token 或元件不一致先列差異，不為文檔改程式／強行統一。新增作時同目錄新增一份相同名 `DESIGN_SYSTEM.md`、總入口增列，標清正式／候選、動態資產及實際驗收結果。不把文件盤點當成已製作/已上線/已獲玩家認可。
+
+
+## 6. AR-082（AR-110 第 2 項）GUI 候選元件系統，2026-12-27
+- 簽名形狀：乾淨圓角、14px 圓端線條於 192px 原稿；8 分類純白 #FFFFFF，收藏 off 白色空心／on #FF3B5C 實心，同輪廓同位置，不只靠色彩區分。手機可見圖示 24px，實際觸控熱區維持現行 44～48px，程序處理焦點與 disabled。背景深藍候選 #0A101E，橘色主鍵 #FF7A1A，裝飾保持最少，遊戲主視覺優先。
+- 空最愛插畫僅圖，不含字、不含既有角色；720×480 真透明，程序排字及現有空收藏流程。第 3 頁 V2 只修正小巴卡片（現役透明 Pug/背景/繁中 Logo），V1 其他頁和卡片保持。
+- [原稿、提示詞、尺寸 QA 與總覽](../assets/source/pic/gui_v2/README_AR082_components_v1.md)。候選尚未接入；三語、320/390 真機、分類捲動、收藏互動等由 Claude 接入驗收後，熊隊長認可才正式。
