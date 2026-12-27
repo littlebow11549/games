@@ -26,6 +26,13 @@
 
 發布前再查預設分支規範、最新交接與共用技能庫 2a9f030。E48 與 E40 逐作紀錄已更新，本輪沒有新增原件、影片或做法。Node 重跑 359/359，獨立 QA 核對角色、版本與存檔隔離。Chromium 390×844 由無參數入口，以只過 1-0 的瀏覽器隔離存檔確認僅可選 1-0 與 1-1。使用三語切換和遊戲內測試函式，實測 1-1 前進觸發首段、光源距掌心中點 0.1、4-1 零狂潮無阻擋直接接單一夢魘超人。既有 18 例流程、213 項招式框與過場複驗取自相同程式版本，未以瀏覽器模擬代替實體手機。
 
+### 正式站驗證
+
+2026-12-27 [發布提交 8bc884d](https://github.com/littlebow11549/games/commit/8bc884d97b43b3466916980d54326cb0067295ec) 已同步預設分支，[GitHub Pages 52107705060](https://github.com/littlebow11549/games/actions/runs/52107705060) 成功。以 curl 回讀 18/18 項，正式入口、評測連結、程式、樣式與相關資源均符合本機內容。以下為 Chromium 390×844 觸控模擬結果，未以實體手機驗收。
+
+- [正式入口](https://littlebow11549.github.io/games/02_brave_guy/) 正常顯示續玩、依存檔逐關解鎖，三語切換成功。隔離的測試存檔只過 1-0，未出現評測捷徑。以遊戲內測試函式驗 1-1 第一段及光波、4-1 直接打王。
+- [全關卡測試](https://littlebow11549.github.io/games/02_brave_guy/?dev=all&previewStage=all&v=20261227night1) 確認 16 關可選。[4-1](https://littlebow11549.github.io/games/02_brave_guy/?dev=all&previewStage=4-1&v=20261227night1) 零狂潮、無閘門，開場後直接迎戰。[惡夢超人 1-4](https://littlebow11549.github.io/games/02_brave_guy/?dev=all&previewStage=1-4&previewCharacter=nightmare&v=20261227night1) 仍有三段，施放第一招顯示「夢的翅膀已經受了傷～」。這三個連結未改動一般進度，未見瀏覽器或 HTTP 錯誤。
+
 ## 貼到新對話
 
-以總監接手 littlebow11549/games 的 02_brave_guy。先讀預設分支規範和 docs/handoffs/2026-12-27-brave-finale-nightmare.md。依 E48、E40 真機複驗 BG-01a 最終關與 BG-04 招式框。
+接手 littlebow11549/games 的 02_brave_guy，先讀預設分支規範與 docs/handoffs/2026-12-27-brave-finale-nightmare.md。BG-01a、BG-04 已於 8bc884d 上線，依 E48、E40 真機複驗 4-1 直接打王及惡夢超人三語招式框。
