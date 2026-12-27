@@ -15,12 +15,13 @@ async function verify(page, origin) {
     __dev.skipDialog();
     return __dev.state().phase === 'playing' && !__dev.state().dialog;
   }, null, { timeout: 90000 });
-  await page.evaluate(() => __dev.walkTest());
+  // Keep the input and CSS timeline live without software WebGL stalls.
+  await page.evaluate(() => { __dev.walkTest(); __game.renderer.render=()=>{}; });
 
-  for (const [locale, name, column] of [
-    ['zh-Hant', '勇氣推掌', '0% 0%'],
-    ['en', 'Courage Palm!', '50% 0%'],
-    ['ja', '勇気の掌打！', '100% 0%'],
+  for (const [locale, name] of [
+    ['zh-Hant', '勇氣推掌'],
+    ['en', 'Courage Palm!'],
+    ['ja', '勇気の掌打！'],
   ]) {
     const button = page.getByRole('button', { name, exact: true });
     if (locale !== 'zh-Hant') {
@@ -31,15 +32,22 @@ async function verify(page, origin) {
     }
     await button.waitFor({ state: 'visible' });
     await page.keyboard.press('q');
-    const card = page.getByRole('img', { name, exact: true });
+    const card = page.locator('.skill-callout[data-character=brave][data-action=pushPalm]');
     await card.waitFor({ state: 'visible' });
     const art = await card.evaluate(el => ({
-      column: el.style.backgroundPosition,
-      start: el.parentElement.getAnimations().find(a => a.animationName === 'skill-cast-name').startTime
+      duration: el.getAnimations().find(a => a.animationName === 'comic-cast').effect.getTiming().duration,
+      name: el.querySelector('.cast-line').textContent,
+      lang: el.lang,
+      portrait: getComputedStyle(el.querySelector('.cast-eyes'),'::before').backgroundImage,
+      start: el.getAnimations().find(a => a.animationName === 'comic-cast').startTime
         ?? performance.now(),
     }));
-    assert.equal(art.column, column);
-    await card.waitFor({ state: 'detached', timeout: 5000 });
+    assert.equal(art.name, name);
+    assert.equal(art.lang, locale);
+    assert.match(art.portrait,/hero_portrait_brave\.webp/);
+    assert.equal(art.duration, 1650);
+    // Software renderers may queue several seconds of frames before animationstart.
+    await card.waitFor({ state: 'detached', timeout: 15000 });
     const elapsed = await page.evaluate(start => performance.now() - start, art.start);
     assert(elapsed >= 1100, `Premature dismissal in ${locale}: ${elapsed} ms`);
     assert.equal(await button.getAttribute('aria-disabled'), 'true');
@@ -66,7 +74,7 @@ async function verify(page, origin) {
 
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH,
-    args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+    args: ['--disable-gpu-compositing', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
     await verify(page, process.argv[2] || 'http://127.0.0.1:8765');

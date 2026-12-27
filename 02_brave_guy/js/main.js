@@ -2,11 +2,11 @@ import {COMPANION_SECONDS} from './companion-motion.js?v=20261226assist1';
 import {useNewMotion} from './motion-transition.js?v=20261226motion2';
 const NEW_ACTOR_MOTION=useNewMotion(location.search);
 import {useNewMaterials} from './new-view/material-mode.js';
-import {renderNightmareCallout,placeNightmareCallouts} from './nightmare-callout.js?v=20261227night1';
+import {renderSkillCallout,placeSkillCallouts} from './skill-callout.js?v=20261227cast1';
 import {createRushRoute,makeRushBarrier,rushWaves,useThreeRush} from './rush-route.js?v=20261227night1';
 import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261226duo';
 import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261226duo';
-import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261226duo';
+import {palmLabelFor} from './palm-art.js?v=20261226duo';
 import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261226duo';
 import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261226duo';
 import {makeEnemySeparation} from './crowd-separation.js?v=20261226duo';
@@ -693,7 +693,10 @@ function resetHero() {
   if (maze?.startAtSpawn && maze.start) hero.pos.set(maze.start.x, 0, maze.start.z); // painted maps are larger than the arena circle
   clampArena(hero.pos, HERO.radius);
   // 天下無敵從進場就使用勇氣超人；不觸發變身動畫或範圍傷害。
-  if (godMode() || guest()) {
+  const preview = DEV_ALL && new URLSearchParams(location.search);
+  const trial = preview && preview.get('previewStage')===stage().id && preview.get('previewCharacter')===hero.character;
+  if (trial) hero.qi = GAUGE.qiMax;
+  if (godMode() || guest() || trial) {
     hero.mode = 'courage';
     hero.courage = GAUGE.courageMax;
     hero.extendLeft = GAUGE.courageExtendCap;
@@ -851,7 +854,6 @@ function startStage(index, character=null) {
   $('overlay').hidden = true;
   $('hud').hidden = false;
   $('boss-bar').hidden = true;
-  $('hud').classList.toggle('nightmare-stage',st.boss==='nightmare'||hero.character==='nightmare');
   $('btn-pause').classList.remove('on');
   renderStageTitle(st);
   $('quest-wave').textContent = t(st.sub);
@@ -970,6 +972,7 @@ function popup(world, height, text, cls = '', voice = '') {
     // A new atlas shout replaces only its predecessor, not a skill title.
     layer.querySelector('.popup-announcement')?.remove();
     el.classList.add('popup-announcement');
+    el.dataset.sourceLine = text;
     el.setAttribute('aria-hidden','true');
     layer.append(el);
   } else ui.append(el);
@@ -985,14 +988,13 @@ function showSkillCastName(action, label, caster = hero, character = caster.char
   el.dataset.action = action;
   el.dataset.character = character;
   el.dataset.caster = caster === hero ? 'player' : 'boss';
-  const isPlayerPalm = action === 'pushPalm' && caster === hero;
-  // Hell and Incubus share the move set, but keep their own presentation.
-  if (character === 'nightmare' && (caster === hero || caster.kind === 'nightmare')) {
-    if (action === 'shout') el.dataset.line = label;
-    renderNightmareCallout(el);
-  } else {
-    if (!isPlayerPalm) el.setAttribute('aria-hidden', 'true');
-    const title = isPlayerPalm ? palmTitleFor(lang) : characterSkillTitle(character, action);
+  // Only the actual Nightmare boss shares the player's portrait. Hell and
+  // Incubus borrow its moves and keep the original, portrait-free title art.
+  const comic = caster === hero || caster.kind === 'nightmare';
+  if (action === 'shout') el.dataset.line = label;
+  if (!comic || !renderSkillCallout(el)) {
+    el.setAttribute('aria-hidden', 'true');
+    const title = characterSkillTitle(character, action);
     if (title) el.append(title);
     else { el.classList.add('system-lettering'); el.textContent = angelText(t(label)); }
   }
@@ -1003,7 +1005,7 @@ function showSkillCastName(action, label, caster = hero, character = caster.char
   }
   layer.querySelector(`.skill-cast-name[data-caster="${el.dataset.caster}"]`)?.remove();
   layer.append(el);
-  placeNightmareCallouts(layer);
+  placeSkillCallouts(layer);
   el.addEventListener('animationend', event => {
     if (event.target === el && !event.pseudoElement) el.remove();
   });
@@ -1208,8 +1210,18 @@ function updateCoach() {
   boolIfChanged(el, 'hidden', !line);
   if (!line) return;
   textIfChanged('coach', tr(...line));
+  positionCoach();
+}
+
+function positionCoach() {
+  const el = $('coach');
+  if (el.hidden) return;
   const q = document.querySelector('.quest').getBoundingClientRect();
-  el.style.top = `${Math.round(q.bottom + 8)}px`; el.style.left = `${Math.round(q.left)}px`;
+  const boss = $('boss-bar').getBoundingClientRect();
+  const underBoss = boss.right > q.left && boss.left < q.left + (el.offsetWidth || q.width);
+  const bottom = underBoss ? Math.max(q.bottom, boss.bottom) : q.bottom;
+  el.style.top = `${Math.round(bottom + 8)}px`;
+  el.style.left = `${Math.round(q.left)}px`;
 }
 // 計時挑戰失效時當場說明原因
 const RUN_NOTICES = {
@@ -1611,6 +1623,7 @@ function spawnBossActual() {
   audio.sfx('boss_appear'); // 守關者登場音效
   $('boss-bar').hidden = false;
   updateBossHealth();
+  positionCoach();
   $('quest-wave').textContent = tf('打倒{0}', names);
   setBgm(bossBgm());
   if (stage().boss === 'incubus') say('shield', true);
@@ -3619,7 +3632,7 @@ function watchPerformance(rawDt) {
 }
 
 let last = performance.now(), lastHud=0, staticFrame=null;
-addEventListener('resize',()=>{staticFrame=null;placeNightmareCallouts($('skill-announcements'));});
+addEventListener('resize',()=>{staticFrame=null;positionCoach();placeSkillCallouts($('skill-announcements'));});
 document.addEventListener('visibilitychange',()=>{last=performance.now();});
 function frame(now) {
   const rawDt = (now - last) / 1000;
@@ -3944,12 +3957,14 @@ function refreshLang() {
   else if (game.phase === 'over' && lastOverlay) showOverlay(lastOverlay);
   else if (game.phase === 'playing' || game.phase === 'dialog') {
     updateHud();
-    for (const el of $('skill-announcements').querySelectorAll('.nightmare-callout')) renderNightmareCallout(el);
-    placeNightmareCallouts($('skill-announcements'));
+    for (const el of $('skill-announcements').querySelectorAll('.skill-callout')) renderSkillCallout(el);
     for (const title of $('skill-announcements').querySelectorAll('.character-title-art')) {
       const { character, action } = title.dataset;
-      const next = action === 'pushPalm' ? palmTitleFor(lang) : characterSkillTitle(character, action);
+      const next = characterSkillTitle(character, action);
       if (next) title.replaceWith(next);
+    }
+    for (const el of $('skill-announcements').querySelectorAll('.popup-announcement')) {
+      setSystemArt(el, el.dataset.sourceLine);
     }
     if (!$('angel-bubble').hidden && angel.sayRaw) renderSupportLine(angel.sayRaw);
     for (const actor of [hero, ...enemies]) if (actor.sayEl) setSystemArt(actor.sayEl, actor.sayRaw);
@@ -3963,6 +3978,8 @@ function refreshLang() {
     } else if (!game.bossSpawned) {
       $('quest-wave').textContent = rushRoute ? rushObjective() : t(st.sub);
     }
+    positionCoach();
+    placeSkillCallouts($('skill-announcements'));
     if (dialog) showLine();
   }
 }
@@ -3985,7 +4002,8 @@ const QUEST_KEY = 'braveguy.quest';
   q.addEventListener('pointerdown', (e) => {
     e.preventDefault(); e.stopPropagation();
     const now = q.classList.toggle('mini');
-    placeNightmareCallouts($('skill-announcements'));
+    positionCoach();
+    placeSkillCallouts($('skill-announcements'));
     try { localStorage.setItem(QUEST_KEY, now ? 'mini' : 'full'); } catch { /* 存不了也沒關係 */ }
   });
 }
@@ -4028,7 +4046,8 @@ boot().then(()=>{
   if(DEV_ALL&&useNewMaterials(location.search)&&id){
     if(id==='all'){menuView='stages';showMenu();return;}
     const index=STAGES.findIndex(s=>s.id===id);
-    if(index>=0)startStage(index,params.get('previewCharacter')==='nightmare'?'nightmare':'brave');
+    const requested=params.get('previewCharacter');
+    if(index>=0)startStage(index,['angel','nightmare'].includes(requested)?requested:'brave');
   }
 }).catch(err=>window.__fail?.(err.message));
 

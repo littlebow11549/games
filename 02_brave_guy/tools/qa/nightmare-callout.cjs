@@ -1,18 +1,20 @@
-// Run against the game root. Exercise the real preview link, casts, localized
+// Run against the game root with an optional player ID (brave, angel or nightmare). Exercise the real preview link, casts, localized
 // layout and cleanup. Pin animations only while measuring the panels.
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 
 (async () => {
   const browser = await chromium.launch({executablePath:process.env.CHROME_PATH,
-    args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+    args:['--disable-gpu-compositing', '--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   try {
     const page = await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:844}});
     const errors = [];
     page.on('pageerror', e=>errors.push(e.message));
     page.on('response', r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
     const url = new URL(process.argv[2] || 'http://127.0.0.1:3110/02_brave_guy/');
-    url.search = '?dev=all&previewStage=1-4&previewCharacter=nightmare&lang=zh-Hant&q=0';
+    const player=process.argv[3] || 'nightmare';
+    assert(['brave','angel','nightmare'].includes(player));
+    url.search = '?dev=all&previewStage=1-4&previewCharacter='+player+'&lang=zh-Hant&q=0';
     await page.goto(url.href);
     const f = await (await page.waitForSelector('#game-frame')).contentFrame();
     await f.waitForFunction(()=>window.__dev && __game.dialog && __dev.state().stage==='1-4',null,{timeout:90000});
@@ -32,9 +34,9 @@ const {chromium} = require('playwright');
       __dev.fill();g.hero.invuln=90;
       g.step(8);
       g.updateHud();
-      if(g.hero.character!=='nightmare')throw Error('preview did not select Nightmare');
     });
-    const pin = await f.addStyleTag({content:'.nightmare-callout{animation-play-state:paused!important;animation-delay:-.4s!important}'});
+    assert.deepEqual(await f.evaluate(()=>[__game.hero.character,__game.hero.form]),[player,'brave']);
+    const pin = await f.addStyleTag({content:'.skill-callout{animation-play-state:paused!important;animation-delay:-.4s!important}'});
     for (const [width,height] of [[390,844],[320,568],[475,844],[844,390],[1366,768]]) {
       await page.setViewportSize({width,height});
       const checks=await f.evaluate(async()=>{
@@ -46,16 +48,19 @@ const {chromium} = require('playwright');
         let total=0;
         const overlap=(a,b)=>a.right>b.left && b.right>a.left && a.bottom>b.top && b.bottom>a.top;
         function check(role, action, locale) {
-          const panels=layer.querySelectorAll('.nightmare-callout[data-caster="'+role+'"]');
+          const panels=layer.querySelectorAll('.skill-callout[data-caster="'+role+'"]');
           const el=panels[0];
           if(panels.length!==1 || el.dataset.action!==action || el.lang!==locale)throw Error([role,action,locale,el?.outerHTML]);
-          const item=el.querySelector('.nightmare-line'), box=el.getBoundingClientRect();
+          const item=el.querySelector('.cast-line'), box=el.getBoundingClientRect();
           const text=item.textContent;
           const report=issue=>failures.push([issue,role,action,locale,text,Math.round(box.top),Math.round(box.bottom)]);
+          const id=role==='boss'?'nightmare':g.hero.character;
+          const portrait=getComputedStyle(el.querySelector('.cast-eyes'),'::before').backgroundImage;
+          if(el.dataset.character!==id||!portrait.includes('hero_portrait_'+id+'.webp'))report('portrait');
           if(!text || (locale==='en' ? /[一-龥]/.test(text) : !/[一-龥ぁ-ん]/.test(text)))report('translation');
           if(item.scrollWidth>item.clientWidth+1 || item.scrollHeight>item.clientHeight+1)report('overflow');
           if(box.left<0 || box.top<0 || box.right>innerWidth || box.bottom>innerHeight)report('bounds');
-          for(const node of document.querySelectorAll('#boss-bar, #minimap, .act:not([hidden]), .nightmare-callout')){
+          for(const node of document.querySelectorAll('#boss-bar, #coach, #minimap, .act:not([hidden]), .skill-callout')){
             if(node!==el && overlap(box,node.getBoundingClientRect())) report('overlap '+(node.id||node.className));
           }
           total++;
@@ -64,8 +69,16 @@ const {chromium} = require('playwright');
           document.querySelector('[data-lang-toggle] [data-lang="'+locale+'"]').click();
           await document.fonts.ready;
           const rect=sel=>document.querySelector(sel).getBoundingClientRect();
+          if(overlap(rect('#coach'),rect('#boss-bar')))failures.push(['coach overlaps boss',locale]);
+          const shout=layer.querySelector('.popup-announcement .word-art');
+          const sheet=locale==='zh-Hant'?'zh':locale;
+          if(shout?.style.backgroundImage.includes('system_') && !shout.style.backgroundImage.includes('_'+sheet+'.webp'))failures.push(['shout language',locale]);
           if(overlap(rect('.quest'),rect('#boss-bar')))failures.push(['quest overlaps boss',locale]);
-          if(layer.children.length)check('boss','shout',locale);
+          if(overlap(rect('.quest'),rect('.bars')))failures.push(['quest overlaps meters',locale]);
+          if(layer.querySelector('.skill-callout')){
+            check('boss','shout',locale);
+            check('player','ult',locale);
+          }
           for(const [i,move] of moves.entries()){
             const action=actions[i];
             boss.cast={t:0};
@@ -85,19 +98,19 @@ const {chromium} = require('playwright');
         if (innerWidth===390 || innerWidth===475) {
           const quest=document.querySelector('.quest');
           quest.dispatchEvent(new PointerEvent('pointerdown'));
-          if(quest.classList.contains('mini') || overlap(quest.getBoundingClientRect(),document.querySelector('#boss-bar').getBoundingClientRect()))failures.push(['expanded quest']);
+          if(quest.classList.contains('mini') || overlap(quest.getBoundingClientRect(),document.querySelector('#boss-bar').getBoundingClientRect()))failures.push(['expanded quest',quest.className,rect('.quest').bottom,rect('#boss-bar').top]);
           check('boss','shout','zh-Hant');check('player','ult','zh-Hant');
           quest.dispatchEvent(new PointerEvent('pointerdown'));
         }
         return {total,failures,dimensions:[innerWidth,innerHeight]};
       });
-      console.log(width,height,checks.dimensions,checks.total,checks.failures.length,JSON.stringify(checks.failures.slice(0,4)));
-      if(process.env.SHOT_DIR)await page.screenshot({path:process.env.SHOT_DIR+'/pair-'+width+'.png'});
+      console.log(player,width,height,checks.dimensions,checks.total,checks.failures.length,JSON.stringify(checks.failures.slice(0,4)));
+      if(process.env.SHOT_DIR)await page.screenshot({path:process.env.SHOT_DIR+'/pair-'+player+'-'+width+'.png'});
       if(checks.failures.length)errors.push(...checks.failures);
     }
     await page.emulateMedia({reducedMotion:'reduce'});
     await pin.evaluate(el=>el.remove());
-    await f.waitForFunction(()=>!document.querySelector('.nightmare-callout'),null,{timeout:6000});
+    await f.waitForFunction(()=>!document.querySelector('.skill-callout'),null,{timeout:6000});
     assert.deepEqual(errors.slice(0,4),[]);
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

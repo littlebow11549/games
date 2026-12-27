@@ -1,0 +1,127 @@
+/* A panel of ink and speed lines, cut from the same portrait as the roster.
+   The boss enters from the other side. Only the art is mirrored. */
+.game-art .skill-cast-name.skill-callout{
+  --cast-width:min(88vw,clamp(304px,35vw,400px),68svh);
+  --portrait:var(--ui-hero-portrait-nightmare,url('../assets/runtime/pic/ui/gui-v2/brave_guy_gui_hero_portrait_nightmare.webp'));
+  --crop:77% 51%/215% auto;
+  --base:#360752;
+  --band:#17032b;
+  --spark:#adff22;
+  --shade:#7812c9;
+  --light:#ff6aff;
+  --side:1;
+  --letter:#fff9ff;
+  --ultimate:#fffc7a;
+  --ink:polygon(0 19%,14% 14%,10% 3%,32% 11%,80% 6%,98% 1%,92% 19%,100% 17%,95% 39%,98% 38%,92% 69%,98% 73%,67% 80%,73% 84%,51% 83%,44% 100%,46% 83%,14% 89%,1% 95%,7% 77%,0 78%,5% 64%,1% 64%,8% 29%);
+  height:var(--panel-height,calc(var(--cast-width)/4));
+  filter:drop-shadow(1px 2px 0 #090412) drop-shadow(0 2px 2px #16052888);
+  animation:comic-cast 1.65s ease-out both;
+}
+.game-art .skill-callout[data-caster=boss]{--side:-1;--spark:#ff6650}
+.game-art .skill-callout[data-character=nightmare][data-action=ult]{--spark:#ffef32;--light:#ff9b17;--shade:#a62088}
+/* Brave's scarf, green aura and gold impact. Keep the ink dark under the type. */
+.game-art .skill-callout[data-character=brave]{
+  --portrait:var(--ui-hero-portrait-brave,url('../assets/runtime/pic/ui/gui-v2/brave_guy_gui_hero_portrait_brave.webp'));
+  --crop:77% 51%/212% auto;
+  --spark:#ffe731;--light:#abff36;--shade:#079239;--base:#074d2c;--band:#04271c;
+  --letter:#f8ffdf;--slash:#ec321c;
+}
+.game-art .skill-callout[data-character=brave][data-action=ult]{
+  --spark:#ffffa0;--light:#ffdb21;--shade:#ed5311;--base:#9b2405;--band:#480e06;
+  --ultimate:#fff679;--slash:#afff2d;
+}
+/* Angel's pink hair, icy magic, star and gold bells. */
+.game-art .skill-callout[data-character=angel]{
+  --portrait:var(--ui-hero-portrait-angel,url('../assets/runtime/pic/ui/gui-v2/brave_guy_gui_hero_portrait_angel.webp'));
+  --crop:48% 41%/205% auto;
+  --spark:#94faff;--light:#ffabe2;--shade:#e62d91;--base:#8d114c;--band:#520c44;
+  --letter:#fff6fa;--slash:#ffe04d;
+}
+.game-art .skill-callout[data-character=angel][data-action=ult]{
+  --spark:#ffe358;--light:#a4faff;--shade:#5280ec;--base:#7e248d;--band:#3e1356;
+  --ultimate:#fffdba;--slash:#ff6abb;
+}
+.game-art .skill-callout[data-action=shout]{animation-duration:2.1s}
+.game-art .skill-callout::before,
+.game-art .skill-callout::after{
+  content:'';position:absolute;inset:0;width:auto;height:auto;animation:none;
+  clip-path:var(--ink);background:#0b0314;z-index:-2;
+  transform:scaleX(var(--side));
+}
+.game-art .skill-callout::after{
+  z-index:-1;inset:4% 1%;
+  background:
+    linear-gradient(120deg,transparent 31%,var(--slash,#080211) 31.3% 32.5%,var(--spark) 32.8% 33.4%,transparent 33.7%),
+    linear-gradient(177deg,var(--spark) 0 16%,transparent 17% 21%,var(--band) 49%,transparent 68% 76%,var(--light) 77% 80%,var(--band) 81%),
+    radial-gradient(#15032bbf 1px,transparent 1.3px) 0 0/4px 4px,
+    linear-gradient(120deg,var(--base) 31%,var(--shade) 35%,var(--base) 63%,var(--shade) 81%,var(--light));
+}
+.cast-eyes{
+  position:absolute;inset:2% 65% 10% 2%;transform:scaleX(var(--side));
+  clip-path:polygon(1% 24%,17% 22%,8% 4%,83% 12%,100% 0,62% 89%,8% 100%,19% 77%,0 84%,22% 35%);
+  background:var(--spark);
+}
+.skill-callout[data-caster=boss] .cast-eyes{inset-inline:65% 2%}
+.cast-eyes::before{
+  content:'';position:absolute;inset:3%;
+  clip-path:polygon(0 23%,22% 21%,7% 1%,100% 8%,62% 89%,4% 100%,24% 74%,0 81%,25% 32%);
+  background:var(--portrait) var(--crop) no-repeat;
+}
+.cast-eyes::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(164deg,#fff 12%,transparent 13% 75%,var(--spark) 76% 78%,transparent 79% 82%,#110420 83%);
+}
+.game-art #skill-announcements .cast-line{
+  position:absolute;inset:18% 9% 24% 31%;
+  display:grid;align-content:center;justify-items:center;
+  font:900 18px/1.08 var(--font-display);font-weight:900!important;
+  font-style:normal!important;transform:rotate(-2deg) skewX(-12deg);
+  color:var(--letter);letter-spacing:-.035em;
+  -webkit-text-stroke:.15em #100222;paint-order:stroke fill;
+  text-shadow:.04em .08em #15041e,.07em .135em var(--shade),.09em .17em #0d0016;
+  text-wrap:balance;
+}
+.game-art #skill-announcements .skill-callout[data-caster=boss] .cast-line{inset-inline:9% 31%;transform:rotate(2deg) skewX(-12deg)}
+.game-art #skill-announcements .skill-callout:not([data-line]) .cast-line{white-space:nowrap}
+.game-art #skill-announcements .skill-callout[data-action=ult] .cast-line{color:var(--ultimate)}
+@keyframes comic-cast{
+  0%{opacity:0;transform:translate(calc(-50% - 18px * var(--side)),-100%) scale(.88)}
+  9%,82%{opacity:1;transform:translate(-50%,-100%)}
+  100%{opacity:0;transform:translate(calc(-50% + 12px * var(--side)),-100%) scale(.97)}
+}
+@media(prefers-reduced-motion:reduce){
+  .game-art .skill-callout.skill-cast-name{animation-name:comic-still}
+  @keyframes comic-still{0%,85%{opacity:1}100%{opacity:0}}
+}
+
+/* Reserve space above the actors on short phones throughout the encounter.
+   Keep the gem, lock buttons and movement controls in their original slots. */
+@media (orientation:portrait) and (max-width:600px) and (min-height:781px) {
+  .game-art #hud[data-character]:has(.quest.mini) #boss-bar{top:calc(132px + var(--safe-t));left:calc(50% - 60px);width:calc(100% - 144px)}
+  .game-art #hud[data-character]:has(.quest.mini) #boss-bar .bar{width:100%}
+}
+@media (orientation:portrait) and (max-width:600px) and (max-height:780px) {
+  /* Brave has an extra courage meter above the bond bar. */
+  .game-art #hud[data-character=brave].with-bond{--quest-offset:96px}
+  .game-art #hud[data-character] .quest.mini{margin-top:0;top:calc(var(--quest-offset,72px) + var(--safe-t))}
+  .game-art #hud[data-character] #minimap:not(.big){width:62px;height:62px;top:calc(102px + var(--safe-t))}
+  .game-art #hud[data-character]:has(.quest.mini) #boss-bar{top:calc(var(--quest-offset,72px) + 34px + var(--safe-t));left:calc(50% - 34px);width:calc(100% - 90px)}
+  .game-art #hud[data-character]:has(.quest.mini) #boss-bar .bar{width:100%}
+}
+.game-art #skill-announcements .skill-callout.compact .cast-line{inset-block:14% 22%}
+
+/* Keep the original full quest panel and boss row on pointer devices.
+   Use the final radar size immediately when rotating a phone. */
+@media (orientation:portrait) and (max-width:600px) {
+  /* The lesson returns below the meter when the last panel exits. */
+  #hud:has(#boss-bar:not([hidden])):has(.skill-callout) #coach{display:none}
+  #skill-announcements:has(.skill-callout[data-caster=boss]):has(.skill-callout[data-caster=player]) .popup-announcement{visibility:hidden}
+  .game-art #hud[data-character=brave].with-bond .bars{gap:1px}
+  .game-art #hud[data-character]:has(.quest:not(.mini)) #boss-bar{top:calc(220px + var(--safe-t))}
+  .game-art #hud[data-character] #minimap:not(.big){transition:none}
+  .game-art #hud:is([data-character=angel],[data-character=nightmare]) .quest:not(.mini){margin-top:0}
+}
+
+/* The guest's optional reply at boss entry yields to an active cast.
+   Keep dialogue, support hints, damage and the actual attack visible. */
+#hud:has(.skill-callout) #world-ui .taunt.hero{visibility:hidden}
