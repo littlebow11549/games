@@ -10,6 +10,7 @@ export const surfaces = {
   '4-2':['forge-plate'], '5-1':sky, '5-2':[...sky,'scale-red'], '6-1':['lake-enamel'],
 };
 export function texturePath(name) {
+  if (name.startsWith('ar107-')) return 'assets/runtime/pic/terrain-ar107-v2/'+name+'.webp';
   if (name === 'heavens') return 'assets/runtime/pic/terrain-v2/ew5_sky.webp';
   const zone = name === 'lake-enamel' ? 6 : sky.includes(name) || name === 'scale-red' ? 5 :
     name === 'mine-schist' || name === 'forge-plate' ? 4 : 3;
@@ -21,6 +22,9 @@ export function surface(name) { return loaded.get(name); }
 export async function prepareSurfaces(id) {
   if (!terrainOn()) return;
   const token = ++generation, names = [...(surfaces[id] || [])];
+  if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('scene')==='ar107-v2'){
+    const extra={'3-2':'ar107-indigo','4-1':'ar107-schist','4-2':'ar107-iron'}[id];if(extra)names.push(extra);
+  }
   if ((artOn() && names.includes('jade-floor')) || (studioOn() && id.startsWith('3-'))) names.push('heavens');
   for (const name of loaded.keys()) if (!names.includes(name)) loaded.delete(name);
   // Bound concurrent full-size decodes. Only one district's working set survives.

@@ -1,0 +1,312 @@
+{
+  "method": "Actual Chrome WebGL; scene=ar107 V1 vs scene=ar107-v2 with same original camera including boss-follow, staged JS/material response overrides, skip global preloader list, fixed seed. No mobile hardware FPS claim.",
+  "viewports": [
+    [
+      390,
+      693
+    ],
+    [
+      320,
+      568
+    ],
+    [
+      1280,
+      720
+    ]
+  ],
+  "pairs": [
+    {
+      "stage": "3-2",
+      "room": "summit",
+      "width": 390,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        23,
+        26
+      ],
+      "triangles": [
+        64951,
+        74859
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "V1NewMaterialRequested": false,
+      "V2MaterialRequested": true,
+      "images": [
+        "4f11987391aaf85915e261c2fa5d92693d19c3641e52ac5630aaa4c6bf9f10d5",
+        "2559b31314a04a5862babe3f29a9db3e61566a0a46ad685aa52ce5b02272d657"
+      ]
+    },
+    {
+      "stage": "3-2",
+      "room": "summit",
+      "width": 320,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        23,
+        26
+      ],
+      "triangles": [
+        64951,
+        74859
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "V1NewMaterialRequested": false,
+      "V2MaterialRequested": true,
+      "images": [
+        "9867a32ee88f487755ccf38cf662c520bdf51c2ee47d6079c9a26c30bb376501",
+        "30098a160a9ce8b3ce9d5a2122eacd2f04f2418fcae9035ad6969d0554d9a9fc"
+      ]
+    },
+    {
+      "stage": "3-2",
+      "room": "summit",
+      "width": 1280,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        23,
+        26
+      ],
+      "triangles": [
+        64951,
+        74859
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "V1NewMaterialRequested": false,
+      "V2MaterialRequested": true,
+      "images": [
+        "a28fa22c0cfb0375d5f2b093755c34e418e08e53c264e0907f930d3edb698311",
+        "e4d522ab862cb021c0073b8a766016a2a21ba5e4b7d64470d217574751c7a9d7"
+      ]
+    },
+    {
+      "stage": "4-1",
+      "room": "pit",
+      "width": 390,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        36,
+        37
+      ],
+      "triangles": [
+        54603,
+        61455
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "V1NewMaterialRequested": false,
+      "V2MaterialRequested": true,
+      "images": [
+        "6836d01f5d4fc9a3b05f12fe5048384ad87f4550072722d1611e76dd3f84fabc",
+        "21633944b436de90d550cb4479b3e167c8f2829eee9d21372ea7cb906e521a9f"
+      ]
+    },
+    {
+      "stage": "4-1",
+      "room": "pit",
+      "width": 320,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        36,
+        37
+      ],
+      "triangles": [
+        54603,
+        61455
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "V1NewMaterialRequested": false,
+      "V2MaterialRequested": true,
+      "images": [
+        "d8adca5c1e3305bc9210dcb02cf13e662b0bc950f94e646f477b7315c9a3243b",
+        "3d5f9bdae62fed0afdc1156e1444d343dc8d54468931d2a96e6b2a9b0ca50978"
+      ]
+    },
+    {
+      "stage": "4-1",
+      "room": "pit",
+      "width": 1280,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        36,
+        37
+      ],
+      "triangles": [
+        54603,
+        61455
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "V1NewMaterialRequested": false,
+      "V2MaterialRequested": true,
+      "images": [
+        "d29d37758e88f2ef4e105f62189daaaea734774c851353bd7c27316bf879506e",
+        "3e22cab8ab1018344a4a9b8d19fcb27f17e99b88f426a1712b8b30fce9638722"
+      ]
+    },
+    {
+      "stage": "4-2",
+      "room": "boss",
+      "width": 390,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        23,
+        23
+      ],
+      "triangles": [
+        46753,
+        56797
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "V1NewMaterialRequested": false,
+      "V2MaterialRequested": true,
+      "images": [
+        "f2019e4063e9fdd763fcb5943368c68843fef89d0284d2a7d45a4b8918f2a73d",
+        "fcb8d726e7981a0de3e13a9a6e78462bdaa4417cb603b21216bc853ded0dd43f"
+      ]
+    },
+    {
+      "stage": "4-2",
+      "room": "boss",
+      "width": 320,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        23,
+        23
+      ],
+      "triangles": [
+        46753,
+        56797
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "V1NewMaterialRequested": false,
+      "V2MaterialRequested": true,
+      "images": [
+        "23a6a2cd7ed2aeb25458dd3d19d6e9bab89a9e71c4fcf43b5dffc444ed5dd65c",
+        "54b684371c0cf606a039c60697db4e7d0277a648d4fd2436adfa32ec8354d79f"
+      ]
+    },
+    {
+      "stage": "4-2",
+      "room": "boss",
+      "width": 1280,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        23,
+        23
+      ],
+      "triangles": [
+        46753,
+        56797
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "V1NewMaterialRequested": false,
+      "V2MaterialRequested": true,
+      "images": [
+        "b6991cb313a7924a82322b4e2184b8d1d5180c8437c5c5cd1fcb94eae632d5e5",
+        "36d0b823d590d839d26de49857051430683cc6281a35aff37cebbc7d1d48156a"
+      ]
+    }
+  ],
+  "allAnchors": true,
+  "allNoErrors": true,
+  "allMotion": true,
+  "V1RollbackNoNewMaterial": true,
+  "V2ActualMaterial": true
+}

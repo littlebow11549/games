@@ -686,7 +686,7 @@ async function boot() {
   }
   // AR-107 scene review: opt-in evaluation saves only, use the existing normal room teleport.
   // No changes to the real map, encounter rules, stage progression or normal start.
-  if (flags.dev && q.get('scene') === 'ar107' && game.phase === 'combat' && game.stage) {
+  if (flags.dev && ['ar107','ar107-v2'].includes(q.get('scene')) && game.phase === 'combat' && game.stage) {
     const target = ({'3-2':'summit','4-1':'pit','4-2':'boss'})[game.stage.id];
     if (target && q.get('vista') === target) {
       const stage = game.stage;

@@ -1,4 +1,4 @@
-import { ar107On, ar107Finish, ar107Crucible } from './ar107-atmosphere.js';
+import { ar107On, ar107V2On, ar107Finish, ar107Crucible } from './ar107-atmosphere.js';
 import { atelier } from './atelier-industry.js';
 import { industry, fittings } from './master-industry.js';
 // Core furnace (4-2): basalt ring around the crucible, the two core pipes, molten channels with lit
@@ -329,7 +329,7 @@ export function installForgeArt(sys) {
   const mech = hunterMech(keep, cube, { shell: keep(new THREE.MeshStandardMaterial({ color: 0xa8875e, roughness: .7 })), joints: keep(new THREE.MeshStandardMaterial({ color: 0x8a2f28, roughness: .6 })), lamps: basic(0x63ffd8) }, finish);
   const orbGeo = keep(new THREE.IcosahedronGeometry(.55, 1)), orbMat = basic(0xd04bff), cageGeo = keep(new THREE.TorusGeometry(.72, .07, 6, 18)), cageMat = basic(0xffd27a);
 
-  const ar107=ar107Finish(stage,root,mats,clock,noise,'forge','boss');
+  const ar107=ar107Finish(stage,root,mats,clock,noise,'forge','boss',keep);
   return {
     actor(f) {
       if (f.id === 'enemy08') f.mesh.add(mech());
@@ -368,7 +368,7 @@ export function installForgeArt(sys) {
       veilMat.uniforms.hero.value.set(h.x, h.z); veilMat.uniforms.warn.value = c.warn; veilMat.uniforms.blow.value = c.blow;
       fill.position.set(h.x, 3.1, h.z + .5);
       const room = stage.activeRoom ?? map.byId.arena; heat.position.set(room.cx, 3.2, room.cz - 2); heat.intensity = 34 + 9 * Math.sin(time * 2.1);
-      if(ar107){const on=ar107.update();if(on)heat.intensity=9+2*Math.sin(time*2.1);g.sun?.color.setHex(on?0xe8dfdc:AIR.sun[0]);if(g.sun)g.sun.intensity=on?2.0:AIR.sun[1];if(hemi){hemi.color.setHex(on?0xb7b4c8:AIR.sky);hemi.groundColor.setHex(on?0x48302b:AIR.ground);hemi.intensity=on?.91:AIR.fill;}}
+      if(ar107){const on=ar107.update();if(on)heat.intensity=(ar107V2On()?12:9)+2*Math.sin(time*2.1);g.sun?.color.setHex(on?(ar107V2On()?0xffeadb:0xe8dfdc):AIR.sun[0]);if(g.sun)g.sun.intensity=on?(ar107V2On()?2.28:2.0):AIR.sun[1];if(hemi){hemi.color.setHex(on?(ar107V2On()?0xbcc2d2:0xb7b4c8):AIR.sky);hemi.groundColor.setHex(on?0x48302b:AIR.ground);hemi.intensity=on?(ar107V2On()?1.0:.91):AIR.fill;}}
       const work = sys.prompt; halo.visible = !!work; if (work) { const r = 1.1 + .1 * Math.cos(time * 4); halo.position.set(work.x, .1, work.z); halo.scale.set(r, 1, r); }
       shutters(); shadows.update();
     },
@@ -437,6 +437,7 @@ function decor(kits, map) {
     kit.lathe('steel', INK.dark, r.cx, -2, r.z0 - 9, [[3, 0], [6.2, 2], [6.8, 5], [6.2, 5.4], [5.6, 4.6]], 24);
     kit.hoop('brass', INK.brass, r.cx, 3, r.z0 - 9, 6.8, .3, 0, Math.PI / 2, 40);
     if(!ar107On())kit.drum('glow', 0xff8a1e, r.cx, 2.5, r.z0 - 9, 5.7, 5.7, .1, 24);
+    if(ar107V2On())ar107VesselDetails(kit,r.cx,r.z0-9);
   }
   {
     // Rest room observation window looking north over the crucible.
@@ -461,4 +462,35 @@ function decor(kits, map) {
       kit.box('steel', INK.dark, x, .75, z, .8, .9, 1.7); kit.drum('brass', INK.brass, x - s * .55, .75, z, .26, .38, .6, 8, 0, 0, Math.PI / 2); kit.box('glow', 0xff6a1e, x - s * .88, .75, z, .08, .3, .3);
     }
   }
+}
+
+// Existing crucible mouth is unchanged (6.8 outer radius, 5.7 liquid radius). Add tightly
+// attached, low-profile trim and rivets to the original vessel exterior, not its silhouette.
+function ar107VesselDetails(k,x,z){
+  // Raised double-line bronze Taotie ornaments follow the original cylindrical shell.
+  ar107Taotie(k,x,z);
+  for(const [y,q] of [[2.76,6.77],[2.98,6.75],[1.60,6.43]]){
+    k.hoop('brass',0x9f7746,x,y,z,q,.045,0,Math.PI/2,48);
+    for(let i=0;i<20;i++){const a=i*Math.PI/10,px=x+Math.cos(a)*q,pz=z+Math.sin(a)*q;k.ball('brass',0xb08b53,px,y,pz,.055);}
+  }
+}
+
+function ar107Taotie(k,x,z){
+  // Actual shell radius by height from the original lathe profile.
+  const R=y=>y<0?3+3.2*(y+2)/2:6.2+.6*y/3;
+  const at=(u,y)=>{const rad=R(y)+.032,a=u/rad;return[x+Math.sin(a)*rad,y,z+Math.cos(a)*rad];};
+  const trace=(pts,w=.095,col=0xc19754)=>{
+    for(let i=1;i<pts.length;i++)k.beam('brass',col,at(pts[i-1][0],pts[i-1][1]),at(pts[i][0],pts[i][1]),w);
+  };
+  for(const s of [-1,1]){
+    const mirror=p=>p.map(([a,b])=>[a*s,b]);
+    trace(mirror([[.12,1.72],[.44,1.86],[1.08,1.89],[1.72,1.71],[2.30,1.80],[2.43,1.53],[2.14,1.30],[1.66,1.24],[1.42,1.02],[.82,1.04],[.61,1.20],[.29,1.19]]),.12,0xcc9b58);
+    trace(mirror([[.28,1.58],[.66,1.65],[1.16,1.64],[1.70,1.47],[2.04,1.55]]),.064,0xe4ba75);
+    const eye=[];for(let i=0;i<=12;i++){const a=i*Math.PI/6;eye.push([s*(.91+Math.cos(a)*.32),1.34+Math.sin(a)*.20]);}trace(eye,.085,0xd6a963);
+    trace(mirror([[.22,1.13],[.42,.94],[.72,.96],[.78,.68],[1.18,.64],[1.46,.76],[1.75,.76],[1.81,1.04],[2.28,1.10]]),.10,0xbd8d4d);
+    trace(mirror([[.30,.86],[.24,.49],[.52,.40],[.96,.48],[1.16,.61]]),.092,0xc69a59);
+    trace(mirror([[1.51,.42],[1.80,.43],[2.03,.60],[2.27,.58]]),.07,0xae8045);
+  }
+  trace([[0,1.80],[0,1.21],[.12,.96],[0,.80],[-.12,.96],[0,1.21]],.12,0xd2a45f);
+  trace([[-.29,.62],[-.15,.56],[0,.63],[.15,.56],[.29,.62]],.10,0xe0b36c);
 }

@@ -1,7 +1,9 @@
 // AR-107 visual-only opt-in, first three representative rooms. No geometry, map or collision changes.
 import * as THREE from 'three';
+import { ar107V2On, detailTexture, enhanceV2, v2CloudShader, v2Molten, v2Mist } from './ar107-materials-v2.js';
+export { ar107V2On, v2Mist } from './ar107-materials-v2.js';
 
-export const ar107On = () => typeof location !== 'undefined' && new URLSearchParams(location.search).get('scene') === 'ar107';
+export const ar107On = () => typeof location !== 'undefined' && ['ar107','ar107-v2'].includes(new URLSearchParams(location.search).get('scene'));
 export function ar107Room(stage, id) { return ar107On() && (stage.current?.id ?? stage.activeRoom?.id) === id; }
 
 const SHARED = [
@@ -41,7 +43,7 @@ const DETAIL = {
 };
 
 function finishMaterial(mat, kind, state, clock, noise, center) {
-  if (!mat || !(kind in DETAIL)) return;
+  if (!mat || (!(kind in DETAIL)&&!ar107V2On())) return;
   const old = mat.onBeforeCompile, cache = mat.customProgramCacheKey();
   mat.customProgramCacheKey = () => cache + '|AR107-v1-' + kind;
   mat.onBeforeCompile = s => {
@@ -71,7 +73,7 @@ function finishMaterial(mat, kind, state, clock, noise, center) {
       'float arBroad=arN(ar107Pos.xz*.098+vec2(ar107Pos.y*.055));',
       'float arGrain=texture2D(ar107Noise,ar107Pos.xz*2.7+vec2(ar107Pos.y*.73)).a;',
       'vec3 arCol=diffuseColor.rgb;',
-      DETAIL[kind],extra,
+      DETAIL[kind]||'',extra,
       'diffuseColor.rgb=mix(diffuseColor.rgb,max(arCol,vec3(0.)),ar107Mix);'
     ].join('\n'));
     if(kind.endsWith('deck')) s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.86,ar107Mix);');
@@ -87,11 +89,11 @@ function finishMaterial(mat, kind, state, clock, noise, center) {
 }
 
 /** Existing scene art only: projected color/roughness and light. State is scoped to the named room. */
-export function ar107Finish(stage, root, mats, clock, noise, kind, target) {
+export function ar107Finish(stage, root, mats, clock, noise, kind, target, keep) {
   if(!ar107On()) return null;
   const state={value:0}, center=kind==='forge'?{x:stage.map.byId.boss.cx,z:stage.map.byId.boss.z0-9}:kind==='tower'?{x:stage.map.byId.summit.cx,z:stage.map.byId.summit.z0+12}:null;
-  const seen=new Set();
-  const add=(m,role)=>{if(!m||seen.has(m))return;seen.add(m);finishMaterial(m,kind+'-'+role,state,clock,noise,center);};
+  const seen=new Set(),detail=ar107V2On()&&keep?detailTexture(keep,kind):null;
+  const add=(m,role)=>{if(!m||seen.has(m))return;seen.add(m);finishMaterial(m,kind+'-'+role,state,clock,noise,center);if(ar107V2On())enhanceV2(m,kind+'-'+role,detail);};
   for(const role of ['rock','steel','brass','wood']) add(mats[role],role);
   const deck=root.getObjectByName('Deck_'+target); if(deck) add(deck.material,'deck');
   root.traverse(o=>{
@@ -117,7 +119,7 @@ export function ar107Clouds(sky, state) {
     'arCloud+=vec3(.55,.37,.94)*pow(arP*arR,4.)*(.20+flash*.45);',
     'c=mix(c,arCloud,ar107Mix);gl_FragColor=vec4(c,1.);'
   ].join('\n'));
-  m.needsUpdate=true;
+  m.needsUpdate=true;if(ar107V2On())v2CloudShader(m);
 }
 
 /** Original crucible mouth diameter/height and segments; animated volumetric-looking molten material, not a new hitbox. */
@@ -138,6 +140,7 @@ export function ar107Crucible(keep, clock, noise, r) {
       'col+=vec3(.40,.09,.006)*smoothstep(.82,.96,d);gl_FragColor=vec4(col,1.);',
       '#include <colorspace_fragment>','}'].join('\n'),
   }));
+  if(ar107V2On())v2Molten(material);
   const mesh=new THREE.Mesh(keep(new THREE.CylinderGeometry(5.7,5.7,.1,24)),material);
   mesh.position.set(x,2.5,z);mesh.name='AR107_CrucibleMolten';return mesh;
 }

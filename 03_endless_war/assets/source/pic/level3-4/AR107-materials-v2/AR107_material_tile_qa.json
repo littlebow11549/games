@@ -1,0 +1,92 @@
+[
+  {
+    "source": "AR107_tower_indigo_stone_original.png",
+    "sourceDimensions": [
+      1254,
+      1254
+    ],
+    "sourceBytes": 3449458,
+    "sourceSHA256": "eedacfcf4701283ccabf319968eaa768d59ebcfa578396021d99850c0dbcd0c6",
+    "runtime": "ar107-indigo.webp",
+    "runtimeDimensions": [
+      1024,
+      1024
+    ],
+    "runtimeBytes": 1572894,
+    "runtimeSHA256": "8398ff35c82633164da08f6ccfb0a665e5b3ac79895c82a0f14886a4557ebfa9",
+    "edgeBlendBand": 74,
+    "before": {
+      "horizontalMean": 10.658854166666666,
+      "verticalMean": 11.4609375,
+      "horizontalMax": 68,
+      "verticalMax": 72
+    },
+    "after": {
+      "horizontalMean": 0,
+      "verticalMean": 0,
+      "horizontalMax": 0,
+      "verticalMax": 0
+    },
+    "losslessDecodedEquality": true
+  },
+  {
+    "source": "AR107_mine_basalt_original.png",
+    "sourceDimensions": [
+      1254,
+      1254
+    ],
+    "sourceBytes": 3758361,
+    "sourceSHA256": "55e49c0c1aef07be81e55872fa15fed444bb08cce85add072248a66e1b08505e",
+    "runtime": "ar107-schist.webp",
+    "runtimeDimensions": [
+      1024,
+      1024
+    ],
+    "runtimeBytes": 1632386,
+    "runtimeSHA256": "920625455743a9d98dcf50f4c23dfdb4c89293398db34611cf931f91524bb017",
+    "edgeBlendBand": 74,
+    "before": {
+      "horizontalMean": 15.3134765625,
+      "verticalMean": 15.0546875,
+      "horizontalMax": 101,
+      "verticalMax": 77
+    },
+    "after": {
+      "horizontalMean": 0,
+      "verticalMean": 0,
+      "horizontalMax": 0,
+      "verticalMax": 0
+    },
+    "losslessDecodedEquality": true
+  },
+  {
+    "source": "AR107_forge_castiron_original.png",
+    "sourceDimensions": [
+      1254,
+      1254
+    ],
+    "sourceBytes": 3306001,
+    "sourceSHA256": "188fd87b2821b874fb237adf35fddad11ffba57a706aab0a4cf8e49c839ae089",
+    "runtime": "ar107-iron.webp",
+    "runtimeDimensions": [
+      1024,
+      1024
+    ],
+    "runtimeBytes": 1448540,
+    "runtimeSHA256": "52f9d785be0affc92f19a5b05be67c2d7f621caf3d3b714fd7585a93880915f5",
+    "edgeBlendBand": 74,
+    "before": {
+      "horizontalMean": 8.381510416666666,
+      "verticalMean": 8.405598958333334,
+      "horizontalMax": 63,
+      "verticalMax": 55
+    },
+    "after": {
+      "horizontalMean": 0,
+      "verticalMean": 0,
+      "horizontalMax": 0,
+      "verticalMax": 0
+    },
+    "losslessDecodedEquality": true
+  }
+]

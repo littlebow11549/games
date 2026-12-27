@@ -1,4 +1,4 @@
-import { ar107Finish } from './ar107-atmosphere.js';
+import { ar107V2On, ar107Finish } from './ar107-atmosphere.js';
 import { atelier } from './atelier-industry.js';
 import { industry } from './master-industry.js';
 // Wasteland mine (4-1): open-cut terraces at dusk, hunter camp, the excavator searchlight, lava light
@@ -80,12 +80,13 @@ export function installMineArt(sys) {
 
   // ---------- cover and set pieces ----------
   const kitAt = (x, z) => kits.get((map.rooms.find(r => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1) ?? map.rooms[0]).id);
-  for (const [x, z, q, kind] of sys.solids) prop(kitAt(x, z), x, z, q, kind);
+  const pitRoom=map.byId.pit;
+  for (const [x, z, q, kind] of sys.solids) prop(kitAt(x, z), x, z, q, kind, ar107V2On()&&x>=pitRoom.x0&&x<=pitRoom.x1&&z>=pitRoom.z0&&z<=pitRoom.z1);
   decor(kits, map);
   for (const [id, kit] of kits) root.add(kit.build(mats, keep, 'Mine_' + id, false));
 
   // Excavator on the rim north-west of the pit; its searchlight sweeps the benches.
-  const rig = new Kit(); excavator(rig); const excavatorMesh = rig.build(mats, keep, 'Excavator', false); excavatorMesh.position.set(32.6, -.8, 24.6); excavatorMesh.scale.setScalar(.55); root.add(excavatorMesh);
+  const rig = new Kit(); excavator(rig);if(ar107V2On())ar107ExcavatorDetail(rig); const excavatorMesh = rig.build(mats, keep, 'Excavator', false); excavatorMesh.position.set(32.6, -.8, 24.6); excavatorMesh.scale.setScalar(.55); root.add(excavatorMesh);
   const beamGeo = keep(new THREE.ConeGeometry(1, 1, 24, 1, true).translate(0, -.5, 0).rotateX(-Math.PI / 2));
   const beam = new THREE.Mesh(beamGeo, glow(0xfff0c4, .085)); beam.position.set(34.3, 3.6, 25.3); beam.scale.set(3.2, 3.2, 17); root.add(beam);
   const spot = new THREE.Mesh(keep(new THREE.CircleGeometry(3, 32).rotateX(-Math.PI / 2)), glow(0xffe7b0, .12)); root.add(spot);
@@ -273,7 +274,7 @@ export function installMineArt(sys) {
 
   const near = (x, z, d = 22) => Math.abs(x - g.party.active.x) < d && Math.abs(z - g.party.active.z) < d + 8;
   let flare = 0;
-  const ar107=ar107Finish(stage,root,mats,clock,noise,'mine','pit'), originalFill=fill.intensity, originalLava=lava.intensity;
+  const ar107=ar107Finish(stage,root,mats,clock,noise,'mine','pit',keep), originalFill=fill.intensity, originalLava=lava.intensity;
   const api = {
     actor(f) {
       if (f.id === 'enemy08') f.mesh.add(mech());
@@ -310,7 +311,7 @@ export function installMineArt(sys) {
       veil.visible = amount > 0; veil.position.set(h.x, .05, h.z - 6);
       veilMat.uniforms.hero.value.set(h.x, h.z); veilMat.uniforms.warn.value = w.warn; veilMat.uniforms.blow.value = w.blow;
       fill.position.set(h.x, 3.1, h.z + .5);
-      if(ar107){const on=ar107.update();fill.intensity=on?originalFill*.40:originalFill;if(on)lava.intensity=originalLava*.29;beam.material.opacity=on?.052:.085;spot.material.opacity=on?.045:.12;seamMat.color.setHex(on?0xc98bff:0xffb45a);g.sun?.color.setHex(on?0xffceab:DUSK.sun[0]);if(g.sun)g.sun.intensity=on?2.48:DUSK.sun[1];if(hemi){hemi.color.setHex(on?0xb7a8ca:DUSK.sky);hemi.groundColor.setHex(on?0x443039:DUSK.ground);hemi.intensity=on?.98:DUSK.fill;} }
+      if(ar107){const on=ar107.update();fill.intensity=on?originalFill*.40:originalFill;if(on)lava.intensity=originalLava*(ar107V2On()?.20:.29);beam.material.opacity=on?.052:.085;spot.material.opacity=on?.045:.12;seamMat.color.setHex(on?0xc98bff:0xffb45a);g.sun?.color.setHex(on?(ar107V2On()?0xffd7c0:0xffceab):DUSK.sun[0]);if(g.sun)g.sun.intensity=on?(ar107V2On()?2.85:2.48):DUSK.sun[1];if(hemi){hemi.color.setHex(on?(ar107V2On()?0xbec3dc:0xb7a8ca):DUSK.sky);hemi.groundColor.setHex(on?(ar107V2On()?0x55423d:0x443039):DUSK.ground);hemi.intensity=on?(ar107V2On()?1.25:.98):DUSK.fill;} }
       const work = sys.prompt; halo.visible = !!work; if (work) { const r = 1.2 + .1 * Math.cos(time * 4); halo.position.set(work.x, .08, work.z); halo.scale.set(r, 1, r); }
       shutters(); shadows.update();
     },
@@ -330,7 +331,7 @@ function crate(kit, x, y, z, s, ry = 0, color = INK.wood) {
 function ore(kit, x, y, z, s, seed) {
   for (let i = 0; i < 4; i++) kit.drum('glow', ORE, x + Math.sin(seed + i * 2) * s * .5, y + .2 * s + i % 2 * .12, z + Math.cos(seed + i * 2) * s * .35, .01, .12 * s, .55 * s, 5, i, .3 * Math.sin(i), .3 * Math.cos(i));
 }
-function prop(kit, x, z, r, kind) {
+function prop(kit, x, z, r, kind, ar107Detail=false) {
   if (kind === 'tent') {
     for (const s of [-1, 1]) kit.sheet(TARP, [x, 1.75, z - r], [x, 1.75, z + r], [x + s * r * 1.15, .1, z + r], [x + s * r * 1.15, .1, z - r], 4, 0, false);
     kit.beam('wood', INK.wood, [x, 1.78, z - r - .15], [x, 1.78, z + r + .15], .1);
@@ -342,8 +343,8 @@ function prop(kit, x, z, r, kind) {
     kit.box('wood', INK.wood, x, 2.65, z, r * 1.5, .12, r * 1.5);
     kit.drum('steel', INK.dark, x, 3.05, z, .34, .26, .5, 10, 0, Math.PI / 2.3); kit.ball('glow', LAMP, x, 3.02, z + .3, .2);
   } else if (kind === 'ore') { for (let i = 0; i < 6; i++) kit.ball('rock', i % 2 ? ROCKDARK : ROCK, x + Math.sin(i * 2.4) * r * .55, .25 + (i % 3) * .16, z + Math.cos(i * 2.4) * r * .5, r * (.38 + i % 3 * .08), .8); ore(kit, x, .55, z, r * .9, 1); }
-  else if (kind === 'drill') { kit.box('steel', RUST, x, .5, z, r * 1.9, .7, r * 1.1); for (const s of [-1, 1]) kit.box('steel', INK.dark, x, .2, z + s * r * .65, r * 2, .4, .26); kit.beam('brass', INK.brass, [x - r * .4, .9, z], [x + r * 1.1, 1.7, z], .24); kit.drum('steel', INK.white, x + r * 1.35, 1.35, z, .24, .02, .9, 8, 0, 0, Math.PI / 5); }
-  else if (kind === 'cart') { kit.box('steel', RUST, x, .62, z, r * 1.9, .62, r * 1.25); kit.box('brass', INK.brass, x, .95, z, r * 2, .08, r * 1.33); for (const a of [-1, 1]) for (const b of [-1, 1]) kit.drum('steel', INK.dark, x + a * r * .65, .24, z + b * r * .68, .24, .24, .14, 10, 0, Math.PI / 2); ore(kit, x, .95, z, r, 3); }
+  else if (kind === 'drill') { kit.box('steel', RUST, x, .5, z, r * 1.9, .7, r * 1.1); for (const s of [-1, 1]) kit.box('steel', INK.dark, x, .2, z + s * r * .65, r * 2, .4, .26); kit.beam('brass', INK.brass, [x - r * .4, .9, z], [x + r * 1.1, 1.7, z], .24); kit.drum('steel', INK.white, x + r * 1.35, 1.35, z, .24, .02, .9, 8, 0, 0, Math.PI / 5);if(ar107Detail)ar107DrillDetail(kit,x,z,r); }
+  else if (kind === 'cart') { kit.box('steel', RUST, x, .62, z, r * 1.9, .62, r * 1.25); kit.box('brass', INK.brass, x, .95, z, r * 2, .08, r * 1.33); for (const a of [-1, 1]) for (const b of [-1, 1]) kit.drum('steel', INK.dark, x + a * r * .65, .24, z + b * r * .68, .24, .24, .14, 10, 0, Math.PI / 2); ore(kit, x, .95, z, r, 3);if(ar107Detail)ar107CartDetail(kit,x,z,r); }
   else if (kind === 'cage') { for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; kit.box('steel', INK.gun, x + Math.cos(a) * r * .9, .9, z + Math.sin(a) * r * .9, .09, 1.8, .09); } for (const y of [.06, 1.82]) kit.hoop('steel', INK.dark, x, y, z, r * .9, .09, 0, Math.PI / 2, 20); }
   else if (kind === 'generator') { kit.box('steel', 0x8f9a70, x, .6, z, r * 1.8, 1.1, r * 1.3); for (let i = 0; i < 4; i++) kit.box('steel', INK.dark, x - r * .6 + i * r * .4, .65, z + r * .67, .12, .7, .03); kit.box('glow', INK.amber, x, 1.2, z, r, .05, r * .5); kit.drum('steel', INK.gun, x + r * .5, 1.45, z - .2, .1, .1, .7, 8); }
   else if (kind === 'rubble') { for (let i = 0; i < 7; i++) kit.ball('rock', i % 2 ? ROCKDARK : ROCK, x + Math.sin(i * 2.1) * r * .6, .2 + i % 3 * .22, z + Math.cos(i * 2.1) * r * .55, r * (.3 + i % 3 * .1), .7); kit.beam('wood', INK.wood, [x - r, .2, z + .3], [x + r * .8, 1.3, z - .4], .2); }
@@ -400,4 +401,47 @@ function decor(kits, map) {
     for (const x of [r.x1 - 2.2, r.x1 - 1.2]) crate(k, x, 0, r.z0 + .2, .6, x); }
   // Ore outcrops break the skyline beyond the far walls.
   for (const r of map.rooms) for (const s of [0, 1]) if (!['start', 'rest'].includes(r.id)) { const x = s ? r.x1 - 1.2 : r.x0 + 1.2; kits.get(r.id).ball('rock', ROCKDARK, x, -.2, r.z0 - 1.1, 1.3, .9); }
+}
+
+// Small edge wear bands and fasteners on existing bodies; exact same wheel, arm, cart footprint.
+function ar107CartDetail(k,x,z,r){
+  for(const s of [-1,1]){
+    const zz=z+s*r*.626;
+    k.box('brass',0xcd995f,x,.91,zz,r*1.84,.060,.035);
+    k.box('steel',0x44505b,x,.39,zz,r*1.84,.11,.035);
+    for(let i=-2;i<=2;i++){
+      const xx=x+i*r*.38;k.box('steel',0x77828a,xx,.63,zz,.045,.47,.033);
+      for(const yy of [.45,.82])k.ball('brass',0xbb9662,xx,yy,zz+s*.016,.031);
+    }
+    for(const a of [-1,1]){k.drum('brass',0x97744d,x+a*r*.65,.24,zz+s*.09,.12,.12,.055,14,0,Math.PI/2);k.ball('steel',0x657080,x+a*r*.65,.24,zz+s*.13,.07);}
+  }
+}
+function ar107ExcavatorDetail(k){
+  for(const s of [-1,1]){
+    const z=s*2.48;
+    for(let i=-6;i<=6;i++){const x=i*.43;k.box('steel',0x948175,x,1.30,z,.38,.08,.055);k.box('steel',0x605851,x,.10,z,.40,.10,.055);}
+    for(let i=0;i<8;i++){const x=-2.28+i*.66;k.box('steel',0x534f49,x,2.26,s*1.81,.11,1.72,.045);for(const y of [1.56,2.99])k.ball('brass',0xa48258,x,y,s*1.84,.065);}
+    k.box('brass',0xd39e5f,-.40,3.21,s*1.80,4.35,.10,.04);
+    // Upper cab trim (window stays in exact original position).
+    k.box('steel',0x343e49,-1.38,4.01,s*1.48,2.00,1.28,.035);
+    k.box('brass',0x9e8259,-1.38,4.68,s*1.49,2.04,.08,.04);
+    k.box('steel',0x64695e,-1.39,3.40,s*1.49,2.05,.06,.045);
+  }
+  for(let i=0;i<5;i++){
+    const t=(i+.5)/5,x=1.2+6.2*t,y=3.1+5.3*t;
+    k.box('steel',0x5f5c54,x,y,-.6,.36,.24,.60,0,0,.70);
+    k.ball('brass',0xc4a36a,x,y,-.28,.11);
+  }
+}
+
+function ar107DrillDetail(k,x,z,r){
+  for(const s of [-1,1]){
+    const zz=z+s*r*.55;
+    k.box('steel',0x4b4e52,x,.40,zz,r*1.82,.16,.025);
+    k.box('brass',0xb08750,x,.79,zz,r*1.83,.06,.028);
+    k.box('steel',0x676866,x,.58,zz,r*1.21,.22,.032);
+    for(let i=-2;i<=2;i++){const xx=x+i*r*.32;k.box('brass',0xa3855f,xx,.59,zz+s*.02,.032,.25,.022);k.ball('steel',0x8c8b82,xx,.42,zz+s*.025,.029);}
+    k.beam('steel',0x615b53,[x-r*.38,1.01,z+s*.105],[x+r*1.05,1.76,z+s*.105],.065);
+    k.beam('brass',0xc2995d,[x-r*.40,.93,z+s*.115],[x+r*1.07,1.70,z+s*.115],.045);
+  }
 }

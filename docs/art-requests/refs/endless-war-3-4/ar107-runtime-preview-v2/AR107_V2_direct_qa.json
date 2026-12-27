@@ -1,0 +1,188 @@
+[
+  {
+    "id": "3-2",
+    "spot": "summit",
+    "direct": {
+      "phase": "combat",
+      "room": "summit",
+      "hero": {
+        "id": "weiyan",
+        "hp": 130,
+        "x": 48,
+        "z": 20.3
+      }
+    },
+    "orig": {
+      "x": 48,
+      "z": 20.3
+    },
+    "otherState": null,
+    "outside": null,
+    "telArt": true,
+    "warning": {
+      "art": true,
+      "geometry": {
+        "shape": "circle",
+        "r": 1.8
+      },
+      "assetId": "fx_telegraph_circle",
+      "contrast": true,
+      "rim": true
+    },
+    "liveBefore": {
+      "id": "weiyan",
+      "hp": 130,
+      "x": 48,
+      "z": 20.3
+    },
+    "liveAfter": {
+      "id": "weiyan",
+      "hp": 130,
+      "x": 49.2,
+      "z": 20.3
+    },
+    "phase": "combat",
+    "room": "summit",
+    "stage": "3-2",
+    "moved": 1.2000000000000028,
+    "loads": [
+      [
+        "https://littlebow11549.github.io/games/03_endless_war/js/world/ar107-atmosphere.js",
+        200
+      ],
+      [
+        "https://littlebow11549.github.io/games/03_endless_war/js/world/ar107-atmosphere.js",
+        200
+      ],
+      [
+        "https://littlebow11549.github.io/games/03_endless_war/assets/runtime/pic/terrain-ar107-v2/ar107-indigo.webp?v=20261226t4r1",
+        200
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "id": "4-1",
+    "spot": "pit",
+    "direct": {
+      "phase": "combat",
+      "room": "pit",
+      "hero": {
+        "id": "weiyan",
+        "hp": 130,
+        "x": 26,
+        "z": 42
+      }
+    },
+    "orig": {
+      "x": 26,
+      "z": 42
+    },
+    "otherState": null,
+    "outside": null,
+    "telArt": true,
+    "warning": {
+      "art": true,
+      "geometry": {
+        "shape": "circle",
+        "r": 1.8
+      },
+      "assetId": "fx_telegraph_circle",
+      "contrast": true,
+      "rim": true
+    },
+    "liveBefore": {
+      "id": "weiyan",
+      "hp": 130,
+      "x": 26,
+      "z": 42
+    },
+    "liveAfter": {
+      "id": "weiyan",
+      "hp": 130,
+      "x": 26.7,
+      "z": 42
+    },
+    "phase": "combat",
+    "room": "pit",
+    "stage": "4-1",
+    "moved": 0.6999999999999993,
+    "loads": [
+      [
+        "https://littlebow11549.github.io/games/03_endless_war/js/world/ar107-atmosphere.js",
+        200
+      ],
+      [
+        "https://littlebow11549.github.io/games/03_endless_war/js/world/ar107-atmosphere.js",
+        200
+      ],
+      [
+        "https://littlebow11549.github.io/games/03_endless_war/assets/runtime/pic/terrain-ar107-v2/ar107-schist.webp?v=20261226t4r1",
+        200
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "id": "4-2",
+    "spot": "boss",
+    "direct": {
+      "phase": "combat",
+      "room": "boss",
+      "hero": {
+        "id": "weiyan",
+        "hp": 130,
+        "x": 50,
+        "z": 17
+      }
+    },
+    "orig": {
+      "x": 50,
+      "z": 17
+    },
+    "otherState": null,
+    "outside": null,
+    "telArt": true,
+    "warning": {
+      "art": true,
+      "geometry": {
+        "shape": "circle",
+        "r": 1.8
+      },
+      "assetId": "fx_telegraph_circle",
+      "contrast": true,
+      "rim": true
+    },
+    "liveBefore": {
+      "id": "weiyan",
+      "hp": 130,
+      "x": 50,
+      "z": 17
+    },
+    "liveAfter": {
+      "id": "weiyan",
+      "hp": 130,
+      "x": 51.2,
+      "z": 17
+    },
+    "phase": "combat",
+    "room": "boss",
+    "stage": "4-2",
+    "moved": 1.2000000000000028,
+    "loads": [
+      [
+        "https://littlebow11549.github.io/games/03_endless_war/js/world/ar107-atmosphere.js",
+        200
+      ],
+      [
+        "https://littlebow11549.github.io/games/03_endless_war/js/world/ar107-atmosphere.js",
+        200
+      ],
+      [
+        "https://littlebow11549.github.io/games/03_endless_war/assets/runtime/pic/terrain-ar107-v2/ar107-iron.webp?v=20261226t4r1",
+        200
+      ]
+    ],
+    "errors": []
+  }
+]

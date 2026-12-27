@@ -909,3 +909,7 @@ Opt-in only via ?gui=ar079. Existing artwork, seven battle keys, joystick, world
 
 ## AR-107｜第一版 3D 場景實裝預覽（2026-12-27）
 依 VIS-01、共用材質與光照技能、三張目標圖與原幾何，3-2 summit、4-1 pit、4-2 boss 作 opt-in scene=ar107&terrain=new 真實 3D 候選；正式不動，僅 dev=all 評測獨立存檔可直接指定 vista。無付費生成。320/390/桌面相同鏡位測試存證，待玩家代表樣認可後接第二批。詳見 [預覽交接](../docs/handoffs/2026-12-27-ar107-scene-preview.md)。
+
+
+## AR-107｜V2 真材質與動態場景（2026-12-27）
+依 VIS-01、三張目標與 E44/E45/E46，保留第一批原幾何，原創 3 張材質、實際 3D 物件表面紋理與動畫強化。scene=ar107-v2 + terrain=new 獨立評測（V1 scene=ar107、正式不帶 scene 都不變），原地板檔及玩法不變。9/9 同鏡位實際 Chrome、三關紅圈和 D 鍵移動過，零點，不做第二批，待熊隊長認可。詳見 [V2 預覽交接](../docs/handoffs/2026-12-27-ar107-scene-preview-v2.md)。
