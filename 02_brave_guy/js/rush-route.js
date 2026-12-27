@@ -3,7 +3,7 @@
 export const useThreeRush = search => new URLSearchParams(search).get('rush') !== 'old';
 
 // Points on the actual walkable ground (x,z), followed by the forward limit
-// of that battle. All fourteen maps run towards -Z. Crossing a depth triggers
+// of that battle. These thirteen maps run towards -Z. Crossing a depth triggers
 // the encounter on either fork, even if the player ignores the suggested path.
 const ROUTES = {
   '1-1': [[0,26,17], [-18,11,1], [0,-8,-19]],
@@ -18,20 +18,16 @@ const ROUTES = {
   '3-4': [[0,17,11], [-3,8,4], [1,0,-5]],
   '3-5': [[0,20,15], [-12,9,3], [-12,-5,-11]],
   '3-6': [[0,16,9], [2,6,1], [-2,-3,-9]],
-  '3-7': [[-7,16,8], [0,3,-7], [2,-16,-26]],
-  '4-1': [[2,12,8], [-2,6,3], [2,1,-4]]
+  '3-7': [[-7,16,8], [0,3,-7], [2,-16,-26]]
 };
 
-// Use each stage's own enemy roster. The two former duels get chapter
-// enemies too, so their models can be warmed before the stage starts.
-const DUELS = {
-  '1-4': [{ganqiao:6}, {ganqiao:8,folaidi:2}, {ganqiao:9,folaidi:2,jiasen:2}],
-  '4-1': [{kaban:6}, {kaban:7,jiamang:2}, {kaban:8,jiamang:4}]
-};
+// Only the school gate needs a roster of its own. The finale keeps its
+// authored empty wave list and enters the boss scene straight after dialogue.
+const SCHOOL_GATE = [{ganqiao:6}, {ganqiao:8,folaidi:2}, {ganqiao:9,folaidi:2,jiasen:2}];
 
 export function rushWaves(stage) {
   if (!stage.boss || !ROUTES[stage.id]) return null;
-  const groups=DUELS[stage.id] ?? stage.waves;
+  const groups=stage.id==='1-4' ? SCHOOL_GATE : stage.waves;
   const peak={};
   for (const group of groups) for (const [kind,n] of Object.entries(group)) {
     peak[kind]=Math.max(peak[kind]||0,n);
@@ -45,6 +41,7 @@ export function rushWaves(stage) {
 }
 
 export function createRushRoute(id,maze) {
+  if (!ROUTES[id]) return null;
   const stops=ROUTES[id].map(([x,z,limit])=>({
     target:maze.nearestWalkable({x,z},.65), trigger:z+.25, limit
   }));

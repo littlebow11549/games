@@ -49,7 +49,7 @@ async function check(origin,selected){
         try{await wait(from=>__game.hero.pos.distanceToSquared({x:from[0],y:from[1],z:from[2]})>.04,from);}
         finally{await page.keyboard.up('ArrowUp');}
       }
-      await frame.evaluate(()=>{__dev.jumpToBoss();__dev.skipDialog();});
+      if(id!=='4-1')await frame.evaluate(()=>{__dev.jumpToBoss();__dev.skipDialog();});
       await mode('boss');
       const keys=boss==='duo'?['xinji','baguashe']:[boss];
       for(const [i,key] of keys.entries()){

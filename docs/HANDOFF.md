@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[勇氣超人｜BG-01a、BG-04 正式預設，13 王關三段、4-1 直接打王、惡夢超人三語招式框](handoffs/2026-12-27-brave-finale-nightmare.md)
+
 [AR-107｜三關第一版可玩 3D 場景候選，scene=ar107；正式不變、待認可](handoffs/2026-12-27-ar107-scene-preview.md)
 
 [AR-082｜GUI 11 張實裝 opt-in 預覽、Chrome 複測，正式不變](handoffs/2026-12-27-ar082-preview.md)
@@ -16,7 +18,7 @@
 
 [AR-110 第 1 項｜無盡之戰 GUI 59 張候選元件交付，待 Claude 接入](handoffs/2026-12-27-ar079-components.md)
 
-[勇氣超人｜BG-01～03　14 關三段狂潮、三語與掌心光波已上線，正式入口回讀成功，實體手機待驗](handoffs/2026-12-27-brave-three-rush.md)
+[勇氣超人｜BG-01～03 舊版 14 關三段、三語與掌心光波，4-1 已由 BG-01a 更新](handoffs/2026-12-27-brave-three-rush.md)
 
 [無盡之戰｜EW-TRIPO-4 R1　造型已核准，遊戲版、骨架與動作待驗收](handoffs/2026-12-26-endless-war-tripo4-runtime.md)
 
