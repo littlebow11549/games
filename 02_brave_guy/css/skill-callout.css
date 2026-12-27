@@ -124,4 +124,5 @@
 
 /* The guest's optional reply at boss entry yields to an active cast.
    Keep dialogue, support hints, damage and the actual attack visible. */
-#hud:has(.skill-callout) #world-ui .taunt.hero{visibility:hidden}
+#hud:has(.skill-callout) #world-ui .taunt.hero,
+#hud:has(.skill-callout):has(#boss-bar:not([hidden])) #banner{visibility:hidden}

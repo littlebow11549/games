@@ -46,6 +46,7 @@ const {chromium} = require('playwright');
         const actions=['skill1','skill2','skill3','ult'];
         const failures=[];
         let total=0;
+        const rect=sel=>document.querySelector(sel).getBoundingClientRect();
         const overlap=(a,b)=>a.right>b.left && b.right>a.left && a.bottom>b.top && b.bottom>a.top;
         function check(role, action, locale) {
           const panels=layer.querySelectorAll('.skill-callout[data-caster="'+role+'"]');
@@ -58,6 +59,8 @@ const {chromium} = require('playwright');
           const portrait=getComputedStyle(el.querySelector('.cast-eyes'),'::before').backgroundImage;
           if(el.dataset.character!==id||!portrait.includes('hero_portrait_'+id+'.webp'))report('portrait');
           if(!text || (locale==='en' ? /[一-龥]/.test(text) : !/[一-龥ぁ-ん]/.test(text)))report('translation');
+          const banner=document.getElementById('banner');
+          if(getComputedStyle(banner).visibility==='visible' && Number(getComputedStyle(banner).opacity)>.05 && overlap(box,rect('#banner')))report('overlap banner');
           if(item.scrollWidth>item.clientWidth+1 || item.scrollHeight>item.clientHeight+1)report('overflow');
           if(box.left<0 || box.top<0 || box.right>innerWidth || box.bottom>innerHeight)report('bounds');
           for(const node of document.querySelectorAll('#boss-bar, #coach, #minimap, .act:not([hidden]), .skill-callout')){
@@ -68,7 +71,6 @@ const {chromium} = require('playwright');
         for(const locale of ['en','ja','zh-Hant']){
           document.querySelector('[data-lang-toggle] [data-lang="'+locale+'"]').click();
           await document.fonts.ready;
-          const rect=sel=>document.querySelector(sel).getBoundingClientRect();
           if(overlap(rect('#coach'),rect('#boss-bar')))failures.push(['coach overlaps boss',locale]);
           const shout=layer.querySelector('.popup-announcement .word-art');
           const sheet=locale==='zh-Hant'?'zh':locale;
