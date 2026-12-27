@@ -174,3 +174,6 @@
 | [game_center_icon.svg](../runtime/pic/hub/game_center_icon.svg) | 339 B |
 | [game_center_icon_48.png](../runtime/pic/hub/game_center_icon_48.png) | 1,435 B |
 | [game_center_icon_180.png](../runtime/pic/hub/game_center_icon_180.png) | 3,607 B |
+
+## AR-082 GUI 預覽（2026-12-27）
+11/11 透明獨立 PNG：8 分類、2 收藏狀態、空收藏插畫；僅 query `?gui=ar082` 實際載入。原稿及 runtime SHA256、尺寸見 [元件映射](game_center_ar082_preview_assets.json)，[QA](game_center_ar082_preview_qa.json)。舊版資產與正式狀態不變。

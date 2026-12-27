@@ -1,0 +1,930 @@
+{
+  "gate": "?gui=ar082",
+  "base": "418add070546407fbdcfcf65b593249df7d52c0d",
+  "sourceCommit": "91694b8a24d57044c7b5cea63808b501d1b69f46",
+  "browser": "Google Chrome on APHASEN; local candidate HTML/CSS/JS and exact source PNG runtime files; unchanged game artwork served from the public repository site",
+  "cases": [
+    {
+      "viewport": [
+        320,
+        700
+      ],
+      "locale": "zh-Hant",
+      "cardCount": 10,
+      "railCount": 10,
+      "filters": [
+        {
+          "key": "all",
+          "icon": 192,
+          "buttonPx": [
+            106.171875,
+            48
+          ]
+        },
+        {
+          "key": "favorites",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "lucky",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "action",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "puzzle",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "memory",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "casual",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "idle",
+          "icon": 192,
+          "buttonPx": [
+            127.09375,
+            48
+          ]
+        }
+      ],
+      "bodyOverflow": false,
+      "allTags": [
+        [
+          "memory-crash",
+          "衝啊小巴隊長",
+          "益智 · 記憶",
+          "01_memory_crash/crew/?from=game-center&lang=zh-Hant"
+        ],
+        [
+          "meow-palm",
+          "喵來神掌",
+          "動作 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261223_meow_palm/?from=game-center&lang=zh"
+        ],
+        [
+          "porter",
+          "狗狗波特的驚喜",
+          "抽獎 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261222_porters_surprise/?from=game-center&lang=zh"
+        ],
+        [
+          "star-journey",
+          "星之旅途",
+          "放置冒險",
+          "04_idle_party/"
+        ],
+        [
+          "endless-war",
+          "無盡之戰",
+          "動作",
+          "03_endless_war/?from=game-center&lang=zh-Hant"
+        ],
+        [
+          "christmas-star",
+          "聖誕星願",
+          "抽獎 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261204_christmas_star/?from=game-center&lang=zh"
+        ],
+        [
+          "card-pack",
+          "魔幻卡包",
+          "抽獎 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261118_card_pack/?from=game-center&lang=zh"
+        ],
+        [
+          "survival-spin",
+          "生存轉盤",
+          "抽獎 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261111_survival_spin/?from=game-center&lang=zh"
+        ],
+        [
+          "lucky-wheel",
+          "幸運轉盤",
+          "抽獎 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261111_lucky_wheel/?from=game-center&lang=zh"
+        ],
+        [
+          "brave-guy",
+          "勇氣超人",
+          "動作",
+          "02_brave_guy/?from=game-center&lang=zh-Hant"
+        ]
+      ],
+      "favorite": {
+        "added": "memory-crash",
+        "persistAfterReload": "memory-crash",
+        "removedCount": 0,
+        "emptyArt": [
+          720,
+          480
+        ]
+      },
+      "lastCategory": {
+        "card": "star-journey",
+        "scrollLeft": 598
+      },
+      "hero": {
+        "initial": "衝啊小巴隊長",
+        "selected": "喵來神掌",
+        "restored": "衝啊小巴隊長"
+      },
+      "newImagesLoaded": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "locale": "zh-Hant",
+      "cardCount": 10,
+      "railCount": 10,
+      "filters": [
+        {
+          "key": "all",
+          "icon": 192,
+          "buttonPx": [
+            106.171875,
+            48
+          ]
+        },
+        {
+          "key": "favorites",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "lucky",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "action",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "puzzle",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "memory",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "casual",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "idle",
+          "icon": 192,
+          "buttonPx": [
+            127.09375,
+            48
+          ]
+        }
+      ],
+      "bodyOverflow": false,
+      "allTags": [
+        [
+          "memory-crash",
+          "衝啊小巴隊長",
+          "益智 · 記憶",
+          "01_memory_crash/crew/?from=game-center&lang=zh-Hant"
+        ],
+        [
+          "meow-palm",
+          "喵來神掌",
+          "動作 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261223_meow_palm/?from=game-center&lang=zh"
+        ],
+        [
+          "porter",
+          "狗狗波特的驚喜",
+          "抽獎 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261222_porters_surprise/?from=game-center&lang=zh"
+        ],
+        [
+          "star-journey",
+          "星之旅途",
+          "放置冒險",
+          "04_idle_party/"
+        ],
+        [
+          "endless-war",
+          "無盡之戰",
+          "動作",
+          "03_endless_war/?from=game-center&lang=zh-Hant"
+        ],
+        [
+          "christmas-star",
+          "聖誕星願",
+          "抽獎 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261204_christmas_star/?from=game-center&lang=zh"
+        ],
+        [
+          "card-pack",
+          "魔幻卡包",
+          "抽獎 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261118_card_pack/?from=game-center&lang=zh"
+        ],
+        [
+          "survival-spin",
+          "生存轉盤",
+          "抽獎 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261111_survival_spin/?from=game-center&lang=zh"
+        ],
+        [
+          "lucky-wheel",
+          "幸運轉盤",
+          "抽獎 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261111_lucky_wheel/?from=game-center&lang=zh"
+        ],
+        [
+          "brave-guy",
+          "勇氣超人",
+          "動作",
+          "02_brave_guy/?from=game-center&lang=zh-Hant"
+        ]
+      ],
+      "favorite": {
+        "added": "memory-crash",
+        "persistAfterReload": "memory-crash",
+        "removedCount": 0,
+        "emptyArt": [
+          720,
+          480
+        ]
+      },
+      "lastCategory": {
+        "card": "star-journey",
+        "scrollLeft": 528
+      },
+      "hero": {
+        "initial": "衝啊小巴隊長",
+        "selected": "喵來神掌",
+        "restored": "衝啊小巴隊長"
+      },
+      "newImagesLoaded": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "locale": "en",
+      "cardCount": 10,
+      "railCount": 10,
+      "filters": [
+        {
+          "key": "all",
+          "icon": 192,
+          "buttonPx": [
+            143.984375,
+            48
+          ]
+        },
+        {
+          "key": "favorites",
+          "icon": 192,
+          "buttonPx": [
+            134.515625,
+            48
+          ]
+        },
+        {
+          "key": "lucky",
+          "icon": 192,
+          "buttonPx": [
+            149.90625,
+            48
+          ]
+        },
+        {
+          "key": "action",
+          "icon": 192,
+          "buttonPx": [
+            115.09375,
+            48
+          ]
+        },
+        {
+          "key": "puzzle",
+          "icon": 192,
+          "buttonPx": [
+            116.203125,
+            48
+          ]
+        },
+        {
+          "key": "memory",
+          "icon": 192,
+          "buttonPx": [
+            127.71875,
+            48
+          ]
+        },
+        {
+          "key": "casual",
+          "icon": 192,
+          "buttonPx": [
+            117.09375,
+            48
+          ]
+        },
+        {
+          "key": "idle",
+          "icon": 192,
+          "buttonPx": [
+            171.546875,
+            48
+          ]
+        }
+      ],
+      "bodyOverflow": false,
+      "allTags": [
+        [
+          "memory-crash",
+          "Captain Pug!",
+          "Puzzle · Memory",
+          "01_memory_crash/crew/?from=game-center&lang=en"
+        ],
+        [
+          "meow-palm",
+          "Meow Fu Master",
+          "Action · Casual",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261223_meow_palm/?from=game-center&lang=en"
+        ],
+        [
+          "porter",
+          "Porter’s Surprise",
+          "Lucky draw · Casual",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261222_porters_surprise/?from=game-center&lang=en"
+        ],
+        [
+          "star-journey",
+          "Star Journey",
+          "Idle adventure",
+          "04_idle_party/"
+        ],
+        [
+          "endless-war",
+          "Endless War",
+          "Action",
+          "03_endless_war/?from=game-center&lang=en"
+        ],
+        [
+          "christmas-star",
+          "Christmas Star",
+          "Lucky draw · Casual",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261204_christmas_star/?from=game-center&lang=en"
+        ],
+        [
+          "card-pack",
+          "Cosmic Card Pack",
+          "Lucky draw · Casual",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261118_card_pack/?from=game-center&lang=en"
+        ],
+        [
+          "survival-spin",
+          "Survival Spin",
+          "Lucky draw · Casual",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261111_survival_spin/?from=game-center&lang=en"
+        ],
+        [
+          "lucky-wheel",
+          "Lucky Wheel",
+          "Lucky draw · Casual",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261111_lucky_wheel/?from=game-center&lang=en"
+        ],
+        [
+          "brave-guy",
+          "Brave Guy",
+          "Action",
+          "02_brave_guy/?from=game-center&lang=en"
+        ]
+      ],
+      "favorite": {
+        "added": "memory-crash",
+        "persistAfterReload": "memory-crash",
+        "removedCount": 0,
+        "emptyArt": [
+          720,
+          480
+        ]
+      },
+      "lastCategory": {
+        "card": "star-journey",
+        "scrollLeft": 776
+      },
+      "hero": {
+        "initial": "Captain Pug!",
+        "selected": "Meow Fu Master",
+        "restored": "Captain Pug!"
+      },
+      "newImagesLoaded": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "locale": "ja",
+      "cardCount": 10,
+      "railCount": 10,
+      "filters": [
+        {
+          "key": "all",
+          "icon": 192,
+          "buttonPx": [
+            118.640625,
+            48
+          ]
+        },
+        {
+          "key": "favorites",
+          "icon": 192,
+          "buttonPx": [
+            141.09375,
+            48
+          ]
+        },
+        {
+          "key": "lucky",
+          "icon": 192,
+          "buttonPx": [
+            113.09375,
+            48
+          ]
+        },
+        {
+          "key": "action",
+          "icon": 192,
+          "buttonPx": [
+            140.40625,
+            48
+          ]
+        },
+        {
+          "key": "puzzle",
+          "icon": 192,
+          "buttonPx": [
+            113.09375,
+            48
+          ]
+        },
+        {
+          "key": "memory",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "casual",
+          "icon": 192,
+          "buttonPx": [
+            139.703125,
+            48
+          ]
+        },
+        {
+          "key": "idle",
+          "icon": 192,
+          "buttonPx": [
+            127.09375,
+            48
+          ]
+        }
+      ],
+      "bodyOverflow": false,
+      "allTags": [
+        [
+          "memory-crash",
+          "突撃！パグ隊長",
+          "パズル · 記憶",
+          "01_memory_crash/crew/?from=game-center&lang=ja"
+        ],
+        [
+          "meow-palm",
+          "にゃんこ神掌",
+          "アクション · カジュアル",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261223_meow_palm/?from=game-center&lang=en"
+        ],
+        [
+          "porter",
+          "ポーターのサプライズ",
+          "運試し · カジュアル",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261222_porters_surprise/?from=game-center&lang=en"
+        ],
+        [
+          "star-journey",
+          "星の旅路",
+          "放置冒険",
+          "04_idle_party/"
+        ],
+        [
+          "endless-war",
+          "終わりなき戦い",
+          "アクション",
+          "03_endless_war/?from=game-center&lang=ja"
+        ],
+        [
+          "christmas-star",
+          "クリスマススター",
+          "運試し · カジュアル",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261204_christmas_star/?from=game-center&lang=en"
+        ],
+        [
+          "card-pack",
+          "マジックカードパック",
+          "運試し · カジュアル",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261118_card_pack/?from=game-center&lang=en"
+        ],
+        [
+          "survival-spin",
+          "サバイバルスピン",
+          "運試し · カジュアル",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261111_survival_spin/?from=game-center&lang=en"
+        ],
+        [
+          "lucky-wheel",
+          "ラッキーホイール",
+          "運試し · カジュアル",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261111_lucky_wheel/?from=game-center&lang=en"
+        ],
+        [
+          "brave-guy",
+          "ブレイブガイ",
+          "アクション",
+          "02_brave_guy/?from=game-center&lang=ja"
+        ]
+      ],
+      "favorite": {
+        "added": "memory-crash",
+        "persistAfterReload": "memory-crash",
+        "removedCount": 0,
+        "emptyArt": [
+          720,
+          480
+        ]
+      },
+      "lastCategory": {
+        "card": "star-journey",
+        "scrollLeft": 692
+      },
+      "hero": {
+        "initial": "突撃！パグ隊長",
+        "selected": "にゃんこ神掌",
+        "restored": "突撃！パグ隊長"
+      },
+      "newImagesLoaded": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "locale": "zh-Hant",
+      "cardCount": 10,
+      "railCount": 10,
+      "filters": [
+        {
+          "key": "all",
+          "icon": 192,
+          "buttonPx": [
+            106.171875,
+            48
+          ]
+        },
+        {
+          "key": "favorites",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "lucky",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "action",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "puzzle",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "memory",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "casual",
+          "icon": 192,
+          "buttonPx": [
+            99.09375,
+            48
+          ]
+        },
+        {
+          "key": "idle",
+          "icon": 192,
+          "buttonPx": [
+            127.09375,
+            48
+          ]
+        }
+      ],
+      "bodyOverflow": false,
+      "allTags": [
+        [
+          "memory-crash",
+          "衝啊小巴隊長",
+          "益智 · 記憶",
+          "01_memory_crash/crew/?from=game-center&lang=zh-Hant"
+        ],
+        [
+          "meow-palm",
+          "喵來神掌",
+          "動作 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261223_meow_palm/?from=game-center&lang=zh"
+        ],
+        [
+          "porter",
+          "狗狗波特的驚喜",
+          "抽獎 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261222_porters_surprise/?from=game-center&lang=zh"
+        ],
+        [
+          "star-journey",
+          "星之旅途",
+          "放置冒險",
+          "04_idle_party/"
+        ],
+        [
+          "endless-war",
+          "無盡之戰",
+          "動作",
+          "03_endless_war/?from=game-center&lang=zh-Hant"
+        ],
+        [
+          "christmas-star",
+          "聖誕星願",
+          "抽獎 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261204_christmas_star/?from=game-center&lang=zh"
+        ],
+        [
+          "card-pack",
+          "魔幻卡包",
+          "抽獎 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261118_card_pack/?from=game-center&lang=zh"
+        ],
+        [
+          "survival-spin",
+          "生存轉盤",
+          "抽獎 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261111_survival_spin/?from=game-center&lang=zh"
+        ],
+        [
+          "lucky-wheel",
+          "幸運轉盤",
+          "抽獎 · 休閒",
+          "https://littlebow11549.github.io/mootech/cms_system/event/20261111_lucky_wheel/?from=game-center&lang=zh"
+        ],
+        [
+          "brave-guy",
+          "勇氣超人",
+          "動作",
+          "02_brave_guy/?from=game-center&lang=zh-Hant"
+        ]
+      ],
+      "favorite": {
+        "added": "memory-crash",
+        "persistAfterReload": "memory-crash",
+        "removedCount": 0,
+        "emptyArt": [
+          720,
+          480
+        ]
+      },
+      "lastCategory": {
+        "card": "star-journey",
+        "scrollLeft": 0
+      },
+      "hero": {
+        "initial": "衝啊小巴隊長",
+        "selected": "喵來神掌",
+        "restored": "衝啊小巴隊長"
+      },
+      "newImagesLoaded": true
+    }
+  ],
+  "componentUrls": [
+    "/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_all.png",
+    "/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_favorites.png",
+    "/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_lucky.png",
+    "/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_action.png",
+    "/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_puzzle.png",
+    "/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_memory.png",
+    "/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_casual.png",
+    "/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_idle.png",
+    "/assets/runtime/pic/gui/ar082-v1/gc_gui_heart_off.png",
+    "/assets/runtime/pic/gui/ar082-v1/gc_gui_empty_favorites.png",
+    "/assets/runtime/pic/gui/ar082-v1/gc_gui_heart_on.png"
+  ],
+  "errors": [],
+  "httpFailures": [],
+  "baseline": {
+    "errors": 0,
+    "http": [],
+    "defaultGate": "",
+    "defaultNewImages": 0,
+    "defaultSameCardDimensionsAndRoutes": true
+  },
+  "supplement": {
+    "mode": "supplement3",
+    "cases": [
+      {
+        "key": "all",
+        "actual": 10,
+        "active": "all",
+        "focused": "all",
+        "width": 390,
+        "rowScroll": 0
+      },
+      {
+        "key": "favorites",
+        "actual": 0,
+        "active": "favorites",
+        "focused": "favorites",
+        "width": 390,
+        "rowScroll": 106
+      },
+      {
+        "key": "lucky",
+        "actual": 5,
+        "active": "lucky",
+        "focused": "lucky",
+        "width": 390,
+        "rowScroll": 211
+      },
+      {
+        "key": "action",
+        "actual": 3,
+        "active": "action",
+        "focused": "action",
+        "width": 390,
+        "rowScroll": 316
+      },
+      {
+        "key": "puzzle",
+        "actual": 1,
+        "active": "puzzle",
+        "focused": "puzzle",
+        "width": 390,
+        "rowScroll": 421
+      },
+      {
+        "key": "memory",
+        "actual": 1,
+        "active": "memory",
+        "focused": "memory",
+        "width": 390,
+        "rowScroll": 527
+      },
+      {
+        "key": "casual",
+        "actual": 6,
+        "active": "casual",
+        "focused": "casual",
+        "width": 390,
+        "rowScroll": 528
+      },
+      {
+        "key": "idle",
+        "actual": 1,
+        "active": "idle",
+        "focused": "idle",
+        "width": 390,
+        "rowScroll": 528
+      }
+    ],
+    "errors": [],
+    "http": [],
+    "loads": [
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_favorites.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_all.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_lucky.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_action.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_puzzle.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_memory.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_casual.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_idle.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_heart_off.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_all.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_favorites.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_lucky.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_action.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_puzzle.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_memory.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_idle.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_icon_casual.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_heart_off.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_empty_favorites.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_heart_on.png",
+      "http://127.0.0.1:18742/assets/runtime/pic/gui/ar082-v1/gc_gui_empty_favorites.png"
+    ],
+    "clicks": [],
+    "afterRemove": {
+      "focus": "favorites",
+      "empty": "還沒有收藏。點選遊戲卡片上的愛心，將喜歡的遊戲加入最愛。"
+    },
+    "keyboard": {
+      "filter": "lucky",
+      "focusVisible": true,
+      "outline": "3px solid rgb(255, 255, 255)",
+      "offset": "-3px"
+    },
+    "keyActivation": {
+      "filter": "lucky",
+      "count": 5
+    },
+    "touch": "true"
+  },
+  "knownLimits": [
+    "No physical phone tested",
+    "No gameplay or prize operations performed",
+    "No formal default activation"
+  ]
+}

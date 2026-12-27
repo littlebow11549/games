@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[AR-082｜GUI 11 張實裝 opt-in 預覽、Chrome 複測，正式不變](handoffs/2026-12-27-ar082-preview.md)
+
 [AR-079｜GUI 審稿預覽實裝，?gui=ar079；正式不變](handoffs/2026-12-27-ar079-game-preview.md)
 
 [AR-110 第 5 項｜Tripo 點數估價，條件式 910 點、現餘 2,890、實扣 0；未生成、待逐項核准](art-requests/2026-12-27_points-quote.md)

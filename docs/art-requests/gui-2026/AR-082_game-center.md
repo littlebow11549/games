@@ -1,6 +1,6 @@
 # AR-082 遊戲中心：GUI 全局升級
 
-- 狀態：**元件 11/11 與第 3 頁 V2 已交付候選（AR-110 第 2 項，待 Claude 接入與熊隊長逐頁認可）**，細項見 [AR-110](../2026-12-27_all-open-work.md)
+- 狀態：**元件 11/11 與第 3 頁 V2 已接入 opt-in 預覽（AR-110 第 2 項，待熊隊長逐頁認可）**，細項見 [AR-110](../2026-12-27_all-open-work.md)
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`games：assets/source/pic/gui_v2/`
@@ -54,3 +54,6 @@
 - 11/11 真透明元件：8 種 192×192 純白分類圖示、192×192 愛心兩態（同輪廓／同邊界）、720×480 無字空收藏插圖。10 SVG 母稿與 ImageGen 原生母圖、提示詞保留。
 - 第 3 頁末卡使用現役巴哥透明前景、現有主視覺背景及核准繁中 Logo，題名修正為「衝啊小巴隊長」；分類、卡片座標與原圖比例維持。另存 [第 3 頁 V2](../../../assets/source/pic/gui_v2/game-center_gui_03_v2.png)、[總覽 V2](../../../assets/source/pic/gui_v2/game-center_gui_board_v2.png)；01/02 與其餘卡片不改。
 - [元件總覽](../../../assets/source/pic/gui_v2/AR082_components_board_v1.png)／[390px 等尺寸可讀性示意](../../../assets/source/pic/gui_v2/AR082_390px_readability.png)／[交件清單及 QA](../../../assets/source/pic/gui_v2/README_AR082_components_v1.md)。11/11 尺寸、真 alpha、透明邊驗收通過；頁面及總覽修改範圍外零像素差異。靜態概念候選，不是實機；未接程式、未上線、零點。
+
+## 實際預覽 2026-12-27
+- 依使用者交代 GPT 接入，?gui=ar082；11 張獨立 PNG、8 分類、收藏兩態、空插畫；同原圖，不改遊戲 ID／正式預設/玩法。見 [接入與 QA](../../handoffs/2026-12-27-ar082-preview.md)。

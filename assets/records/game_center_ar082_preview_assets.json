@@ -1,0 +1,84 @@
+{
+  "status": "opt-in-only",
+  "source": "assets/source/pic/gui_v2/components",
+  "runtime": "assets/runtime/pic/gui/ar082-v1",
+  "assets": [
+    {
+      "name": "gc_gui_empty_favorites.png",
+      "bytes": 242286,
+      "sha256": "3e5df3385487655c7a77ead864148031cd5fcc7b9bba717877dd6741ffe4af19",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "name": "gc_gui_heart_off.png",
+      "bytes": 4909,
+      "sha256": "c31a7a0840ec1a640ff1fa7d7cd6fa4f7f5af0f882489b749c6a264da32478cc",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "name": "gc_gui_heart_on.png",
+      "bytes": 3990,
+      "sha256": "5cb3d6385463e828b902d46bf1062145926c3dc91ace1beb3ea8fa7316a6980a",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "name": "gc_gui_icon_action.png",
+      "bytes": 2314,
+      "sha256": "d100d9d01ec929be72bdbecbd95de1c9ce4b10c14b8652b8ec3a82fcb36c741a",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "name": "gc_gui_icon_all.png",
+      "bytes": 2146,
+      "sha256": "567db51892f09ec3ab835267cc4ed51df4b366aefb733e4e1083ec5d1b880535",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "name": "gc_gui_icon_casual.png",
+      "bytes": 4296,
+      "sha256": "ef71c565c8ba62ff4d4affc28344e06620d34696aacba75d43be4089b2106c79",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "name": "gc_gui_icon_favorites.png",
+      "bytes": 4909,
+      "sha256": "c31a7a0840ec1a640ff1fa7d7cd6fa4f7f5af0f882489b749c6a264da32478cc",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "name": "gc_gui_icon_idle.png",
+      "bytes": 3768,
+      "sha256": "d089af47400dc5e8684df25264dc7ab02033ec7ae314cf8cc39cfa43460c0acc",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "name": "gc_gui_icon_lucky.png",
+      "bytes": 5791,
+      "sha256": "74f50b7f01aa0e98f49a2467c1a9e33b22947659c6d1a5d18000bbb1d763b579",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "name": "gc_gui_icon_memory.png",
+      "bytes": 2909,
+      "sha256": "78e1dbfad23ddf9a02e3fe4f24a775de30dcf116ee2f77dfb0b690380b7de6b6",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "name": "gc_gui_icon_puzzle.png",
+      "bytes": 4366,
+      "sha256": "f52f1c6d7247d877bedfeebe6af98fac5b200413e834a468d939c35c4a32600b",
+      "width": 192,
+      "height": 192
+    }
+  ]
+}

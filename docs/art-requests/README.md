@@ -135,7 +135,7 @@
 | AR-079 | 無盡之戰 | GUI 全局升級，13 頁 | **元件 59/59 已交付候選（AR-110 第 1 項，待 Claude 接入與熊隊長逐頁認可）** | [需求單](gui-2026/AR-079_endless-war.md) | `games：03_endless_war/assets/source/pic/gui_v2/` |
 | AR-080 | 衝啊小巴隊長 | GUI 全局升級，6 頁 | **五章 60 關地圖美術全部上線（2026-12-26），另含七道具、共用數字、「單獨挑戰」三顆按鈕；點擊連鎖與平衡後步數已正式上線；獨立 GUI 元件 v1（58 張）已正式上線** | [需求單](gui-2026/AR-080_pug-crew.md) | `games：01_memory_crash/crew/assets/source/pic/gui_v2/` |
 | AR-081 | 記憶水晶 | GUI 全局升級，6 頁 | **先不做：遊戲已由衝啊小巴隊長取代，總覽保留、不拆元件（2026-12-27）** | [需求單](gui-2026/AR-081_memory-crash.md) | `games：01_memory_crash/assets/source/pic/gui_v2/` |
-| AR-082 | 遊戲中心 | GUI 全局升級，3 頁 | **元件 11/11 與第 3 頁 V2 已交付候選（AR-110 第 2 項，待 Claude 接入與熊隊長逐頁認可）** | [需求單](gui-2026/AR-082_game-center.md) | `games：assets/source/pic/gui_v2/` |
+| AR-082 | 遊戲中心 | GUI 全局升級，3 頁 | **11/11 元件已接入 opt-in 預覽，三語 320/390/桌機 Chrome 通過，待熊隊長認可後正式** | [需求單](gui-2026/AR-082_game-center.md) | `games：assets/source/pic/gui_v2/` |
 | AR-083 | 聖誕星願 | GUI 全局升級，3 頁 | **已接入正式版（2026-12-26）** | [需求單](gui-2026/AR-083_christmas-star.md) | `cms_system：event/20261204_christmas_star/assets/source/gui_v2/` |
 | AR-084 | 魔幻卡包 | GUI 全局升級，3 頁 | **已接入正式版（2026-12-26）** | [需求單](gui-2026/AR-084_card-pack.md) | `cms_system：event/20261118_card_pack/assets/source/gui_v2/` |
 | AR-085 | 幸運轉盤 | GUI 全局升級，3 頁 | **已接入正式版，含 V5 圖示與按下狀態（2026-12-26）** | [需求單](gui-2026/AR-085_lucky-wheel.md) | `cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/` |

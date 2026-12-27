@@ -84,6 +84,10 @@ const SUFFIX={'zh-Hant':'zh',en:'en',ja:'ja'};
 // Newest first, by the date each game was started. New games go at the front.
 const ORDER=['memory-crash','meow-palm','porter','star-journey','endless-war','christmas-star','card-pack','survival-spin','lucky-wheel','brave-guy'];
 const FILTERS=['all','favorites','lucky','action','puzzle','memory','casual','idle'];
+// AR-082 is an evaluation-only skin. Existing URLs, ids and storage stay authoritative.
+const ar082=new URLSearchParams(location.search).get('gui')==='ar082';
+const guiArt=PIC+'gui/ar082-v1/gc_gui_';
+if(ar082)document.documentElement.dataset.gui='ar082';
 const games=ORDER.map(id=>listedGames.find(g=>g.id===id));
 games.forEach(g=>{const w=WORLD[g.id];if(!w.bg){w.bg=PIC+'stage/'+g.id+'_desktop.webp';w.portrait=PIC+'stage/'+g.id+'_mobile.webp';}});
 const $=id=>document.getElementById(id);
@@ -169,22 +173,29 @@ function toggleFavorite(g){
 }
 function matches(key){return games.filter(g=>key==='all'||(key==='favorites'?favorites.has(g.id):g.categories.includes(key)));}
 function renderGrid(){
- $('filters').replaceChildren(...FILTERS.map(key=>{
+ const filterRow=$('filters'),savedScroll=filterRow.scrollLeft;
+ filterRow.replaceChildren(...FILTERS.map(key=>{
   const b=el('button','kind',{type:'button'});b.dataset.filter=key;b.setAttribute('aria-pressed',String(key===filter));
+  if(ar082)b.append(el('img','kind-icon',{src:guiArt+'icon_'+key+'.png',alt:'',width:24,height:24}));
   b.append(el('span','',{textContent:text(key)}),el('sup','',{textContent:matches(key).length}));
-  b.addEventListener('click',()=>{filter=key;renderGrid();document.querySelector(`[data-filter="${key}"]`).focus({preventScroll:true});});return b;
+  b.addEventListener('click',()=>{filter=key;renderGrid();const active=document.querySelector(`[data-filter="${key}"]`);active.focus({preventScroll:true});if(ar082){const c=filterRow.getBoundingClientRect(),a=active.getBoundingClientRect();if(a.left<c.left+4)filterRow.scrollLeft+=a.left-c.left-4;else if(a.right>c.right-4)filterRow.scrollLeft+=a.right-c.right+4;}});return b;
  }));
+ if(ar082)filterRow.scrollLeft=savedScroll;
  const list=matches(filter);
  $('grid').className='grid'+(filter==='all'?' mosaic':' few-'+Math.min(list.length,3));
- $('empty').textContent=(list.length?'':text(filter==='favorites'?'emptyFavorites':'emptyCategory'))+(storageFailed?' '+text('storageUnavailable'):'');
+ const emptyMessage=(list.length?'':text(filter==='favorites'?'emptyFavorites':'emptyCategory'))+(storageFailed?' '+text('storageUnavailable'):'');
+ $('empty').textContent=emptyMessage;
+ if(ar082&&filter==='favorites'&&!list.length)$('empty').prepend(el('img','empty-favorites-art',{src:guiArt+'empty_favorites.png',alt:'',width:720,height:480}));
  $('grid').replaceChildren(...list.map(g=>{
   const card=el('article','game-card');card.dataset.gameId=g.id;
   const link=el('a','tile',{href:href(g),target:'_blank',rel:'noopener noreferrer'});link.setAttribute('aria-label',text('play')+' — '+text(g.id));
   const info=el('span','tile-info');info.append(el('strong','',{textContent:text(g.id)}),el('span','',{textContent:text(g.descriptionKey)}));
   link.append(art(g),el('img','tile-logo',{alt:'',src:logoSrc(g),loading:'lazy'}),info);
+  if(ar082)info.append(el('span','tile-kind',{textContent:labels(g)}));
   const fav=el('button','fav',{type:'button'}),saved=favorites.has(g.id);fav.dataset.favoriteId=g.id;fav.setAttribute('aria-pressed',String(saved));
   fav.setAttribute('aria-label',text(saved?'removeFavorite':'addFavorite')+' — '+text(g.id));
-  fav.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>';
+  if(ar082)fav.append(el('img','fav-icon',{src:guiArt+'heart_'+(saved?'on':'off')+'.png',alt:'',width:24,height:24}));
+  else fav.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>';
   fav.addEventListener('click',()=>toggleFavorite(g));card.append(link,fav);return card;
  }));
 }

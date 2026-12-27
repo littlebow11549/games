@@ -89,3 +89,37 @@ footer{padding:0 var(--edge) 40px;font-size:13px;color:var(--faint)}
 /* 小巴隊長封面：矮手機把人物縮小，頭罩不頂到頁首 */
 @media(max-width:760px){#world [data-art=memory-crash] .art-fg{width:min(108%,51svh);right:auto;left:60%;transform:translateX(-50%)}}
 @media(max-width:760px) and (max-height:620px){#world [data-art=memory-crash] .art-fg{bottom:41%}}
+
+/* AR-082 evaluation only; no rules apply to the unqualified homepage. */
+:root[data-gui=ar082]{--gui-surface:#111b2c;--gui-line:#ffffff22;--gui-muted:#ced6e3}
+[data-gui=ar082] .kinds{flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;mask:none;-webkit-mask:none;scrollbar-width:thin;scrollbar-color:#ffffff53 transparent;margin:0 0 24px;padding:4px 4px 10px}
+[data-gui=ar082] .kind{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;min-height:48px;padding:0 12px;border:1px solid var(--gui-line);border-radius:12px;color:var(--gui-muted);font-size:14px;letter-spacing:0;font-weight:650;background:#101a2acc;white-space:nowrap}
+[data-gui=ar082] .kind[aria-pressed=true]{color:white;background:#a53b08;border-color:#ff9b64;box-shadow:inset 0 0 0 1px #ff9b6420}
+[data-gui=ar082] .kind:hover:not([aria-pressed=true]){color:white;border-color:#ffffff70}
+[data-gui=ar082] .kind:focus-visible{outline-offset:-3px}
+[data-gui=ar082] .kind-icon{display:block;width:24px;height:24px;object-fit:contain;flex:none}
+[data-gui=ar082] .kind sup{margin:0;font-size:12px;line-height:1;color:inherit;vertical-align:baseline;min-width:1ch}
+[data-gui=ar082] .grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;gap:16px}
+[data-gui=ar082] .grid .game-card{grid-column:auto;order:0;min-width:0;aspect-ratio:340/528;border:1px solid var(--gui-line);background:var(--gui-surface);border-radius:14px}
+[data-gui=ar082] .tile .art{bottom:66px;height:auto}
+[data-gui=ar082] .tile .art-fg{right:4%;height:93%}
+[data-gui=ar082] .tile::after{bottom:66px;background:linear-gradient(0deg,#000a,transparent 48%)}
+[data-gui=ar082] .tile-logo{bottom:76px;left:8%;width:84%;height:28%;object-position:center bottom;transform:none}
+[data-gui=ar082] .tile-info{display:flex;flex-direction:column;justify-content:center;gap:4px;left:0;right:0;bottom:0;height:66px;padding:6px 9px;background:var(--gui-surface);border-top:1px solid var(--gui-line);opacity:1;transform:none;line-height:1.25;overflow-wrap:anywhere}
+[data-gui=ar082] .tile-info strong{position:static;clip-path:none;display:block;color:#fff;font-size:14px;font-weight:700;line-height:1.2}
+[data-gui=ar082] .tile-info>span:not(.tile-kind){display:none}
+[data-gui=ar082] .tile-kind{display:block;color:var(--gui-muted);font-size:12px;line-height:1.2}
+[data-gui=ar082] .tile:hover .tile-logo,[data-gui=ar082] .tile:focus-visible .tile-logo{transform:none}
+[data-gui=ar082] .tile:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+[data-gui=ar082] .fav{background:#080e19a9;border-radius:50%;width:48px;height:48px;top:5px;right:5px}
+[data-gui=ar082] .fav-icon{width:24px;height:24px;display:block;object-fit:contain;filter:drop-shadow(0 1px 2px #0008)}
+[data-gui=ar082] .fav:active .fav-icon{transform:scale(.85)}
+[data-gui=ar082] .fav:focus-visible{outline-offset:-2px}
+[data-gui=ar082] .empty:not(:empty){max-width:420px;text-align:center;margin:8px auto 36px;color:var(--gui-muted);font-size:14px;line-height:1.6}
+[data-gui=ar082] .empty-favorites-art{display:block;width:min(82vw,300px);height:auto;margin:0 auto 8px}
+@media(max-width:1000px){[data-gui=ar082] .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){[data-gui=ar082] .kinds{margin-inline:0;gap:6px;padding-inline:4px}
+[data-gui=ar082] .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+[data-gui=ar082] .grid .game-card{min-height:220px}
+[data-gui=ar082] .fav{width:44px;height:44px;top:4px;right:4px}
+[data-gui=ar082] .tile-info{padding-inline:8px}}
