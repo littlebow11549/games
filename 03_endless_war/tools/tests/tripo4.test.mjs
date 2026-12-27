@@ -56,3 +56,9 @@ for (const [id,bones,extras] of [
     assert.ok(tris<(lod?9000:20000));
   }
 });
+
+test('entry script cache key matches the current release',()=>{
+  const file=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
+  const version=file('js/version.js').match(/const VERSION\s*=\s*['"]([^'"]+)/)[1];
+  assert.ok(file('index.html').includes('js/version.js?v='+version+'"'));
+});
