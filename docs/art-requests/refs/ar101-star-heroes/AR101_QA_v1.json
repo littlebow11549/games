@@ -1,0 +1,181 @@
+{
+  "tool": "PIL RGB analysis, connected foreground components heuristic max-channel spread >30 or luminance <105 or >190; manual landmark visual inspection, not real geometric 3D orthography validation",
+  "body": {
+    "size": [
+      2172,
+      724
+    ],
+    "mode": "RGB",
+    "bboxes_inclusive": [
+      [
+        27,
+        23,
+        607,
+        695
+      ],
+      [
+        677,
+        20,
+        966,
+        694
+      ],
+      [
+        1049,
+        20,
+        1658,
+        695
+      ],
+      [
+        1759,
+        20,
+        2047,
+        694
+      ]
+    ],
+    "heights": [
+      673,
+      675,
+      676,
+      675
+    ],
+    "widths": [
+      581,
+      290,
+      610,
+      289
+    ],
+    "bottoms": [
+      695,
+      694,
+      695,
+      694
+    ],
+    "gaps": [
+      69,
+      82,
+      100
+    ],
+    "sha256": "e5ebc869e8bb70cac86e9842d19e8ed8e7a434afb07e2eed6ffcaf642230a67d",
+    "bytes": 1996392,
+    "head_ratio_hair_to_chin_manual": [
+      2.681,
+      2.657,
+      null,
+      2.668
+    ],
+    "chin_y_manual": [
+      273,
+      273,
+      null,
+      272
+    ],
+    "front_back_hand_finger_count_visual": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "profile_visible_finger_count_visual": [
+      5,
+      5
+    ],
+    "view_order": [
+      "front",
+      "nose_left",
+      "back",
+      "nose_right"
+    ],
+    "belt_geometry": "Front viewer-left hammer/towel, viewer-right brass tools; back viewer-right hammer/towel, viewer-left brass tools; profiles match. Small detail/strap width varies slightly."
+  },
+  "pan": {
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGB",
+    "bboxes_inclusive": [
+      [
+        148,
+        24,
+        612,
+        856
+      ],
+      [
+        850,
+        28,
+        925,
+        856
+      ],
+      [
+        1155,
+        29,
+        1621,
+        856
+      ]
+    ],
+    "heights": [
+      833,
+      829,
+      828
+    ],
+    "widths": [
+      465,
+      76,
+      467
+    ],
+    "bottoms": [
+      856,
+      856,
+      856
+    ],
+    "gaps": [
+      237,
+      229
+    ],
+    "sha256": "074fb9c96d228fdd36d30094cbc2fa9147d086a2c0bc09f1c7a15a1d8b3ac139",
+    "bytes": 1921571,
+    "view_order": [
+      "interior",
+      "edge-on",
+      "underside"
+    ],
+    "repair_plate": "front lower viewer-right and back lower viewer-left same repair site; six rivets both; visible edge on profile",
+    "rim_diameter_pixels_front_back": [
+      465,
+      467
+    ]
+  },
+  "prior_candidates": [
+    {
+      "file": "native-pan-first.png",
+      "sha256": "4f9f5ace1ec47e6471672a9f5137131251d749895bc63e309fa076c2b7289cb6",
+      "bytes": 1797236
+    },
+    {
+      "file": "native-turnaround-belt-fix.png",
+      "sha256": "7be117ea6c0e5fab4bd995ed001e93cce09f009bdb6cbee56b6afe24d8dd66ef",
+      "bytes": 1879914
+    },
+    {
+      "file": "native-turnaround-first.png",
+      "sha256": "c68fe697cecb7bc807c012b1d29e9d7f996f78a89381787eae8faaaab44812eb",
+      "bytes": 1600431
+    }
+  ],
+  "references": [
+    {
+      "file": "pot-card.webp",
+      "sha256": "1c67795a5f66e8ad9095cd9b21429141b618e932b9feb8eeedde4dd4515849da"
+    },
+    {
+      "file": "pot-back.webp",
+      "sha256": "e1117a0cc62907398e8dffb010edd6aa8947fc703c0fd149614760dd9dca9d3c"
+    },
+    {
+      "file": "battle.webp",
+      "sha256": "826881f5bd3f5187e6665a584c7277f4cffe6653cd854ea4915bd1ddc0f1ac19"
+    }
+  ],
+  "points": 0,
+  "runtime_changes": false
+}
