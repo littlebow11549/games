@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[勇氣超人｜BG-04a、BG-04b、BG-04a-1 勇氣超人與小天使招式框、兩版勇氣推掌正式預設及全關測試](handoffs/2026-12-27-brave-finale-nightmare.md#bg-04ab-live)
+[勇氣超人｜BG-04a、BG-04b、BG-04a-1 勇氣超人與小天使招式框、兩版勇氣推掌已上線 76b20bb，正式站全 16 關測試通過](handoffs/2026-12-27-brave-finale-nightmare.md#bg-04ab-live)
 
 [AR-107 V2 three-scene release and rollback](handoffs/2026-12-27-ar107-v2-release.md)
 
