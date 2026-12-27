@@ -1,14 +1,14 @@
 # 勇氣超人 BG-01～03｜三段狂潮、三語、雙掌光源
 
-版本 20261227rush1，分支 [codex/brave-three-rush](https://github.com/littlebow11549/games/tree/codex/brave-three-rush/02_brave_guy)。遊戲基準 638b1f4，已包含庫同步 3c81b01。中央與總監 Codex，獨立 game-qa 複核 review。[任務清單](../../02_brave_guy/PLAN.md) 及[逐作採用表](../../game-library/USAGE.md)。本次交付試玩版，未部署遊戲或切換正式預設。
+正式入口 [勇氣超人](https://littlebow11549.github.io/games/02_brave_guy/)，正式版 20261227rush2。試玩基準 20261227rush1，分支 [codex/brave-three-rush](https://github.com/littlebow11549/games/tree/codex/brave-three-rush/02_brave_guy)。遊戲基準 638b1f4，已包含庫同步 3c81b01。中央與總監 Codex，獨立 game-qa 複核 review。[任務清單](../../02_brave_guy/PLAN.md) 及[逐作採用表](../../game-library/USAGE.md)。玩家已確認三項修改並授權直接發布。正式分支 claude/fervent-ride-4h0vjm，整合分支 codex/brave-three-rush-live。
 
-| 工作與主責 | 進度 | 候選結果 |
+| 工作與主責 | 進度 | 正式預設 |
 |---|---|---|
-| BG-01 關卡／game-combat Codex、game-scene | ████████░░ 80% 8/10 | 14 個王關各有三場狂潮，1-0、3-0 原流程。待真機走位及玩家節奏驗收。 |
-| BG-02 多語／game-ui locale | ████████░░ 80% 8/10 | 繁中、英文、日文已接通。待真機與玩家文字驗收。 |
-| BG-03 光波／game-vfx beam | ████████░░ 80% 8/10 | 起點隨雙手。待真機及玩家演出驗收。 |
+| BG-01 關卡／game-combat Codex、game-scene | █████████░ 90% 9/10 | 14 個王關各有三場狂潮，1-0、3-0 原流程。待真機走位複測。 |
+| BG-02 多語／game-ui locale | █████████░ 90% 9/10 | 繁中、英文、日文已接通。待真機排版複測。 |
+| BG-03 光波／game-vfx beam | █████████░ 90% 9/10 | 起點隨雙手。待真機特效複測。 |
 
-各項已做範圍決議、技能前查、規劃、基準、實作、部門自檢、總監檢閱、獨立複核。真機和玩家驗收分列。無新美術、音樂、影片、模型或付費生模，使用既有角色、場景、Logo 與特效。沿用中央驗收及正式發布授權流程。
+各項已做範圍決議、技能前查、規劃、基準、實作、部門自檢、總監檢閱、獨立複核及玩家確認。實體手機仍待驗。無新美術、音樂、影片、模型或付費生模，使用既有角色、場景、Logo 與特效。沿用中央驗收及正式發布授權流程。
 
 ## 入口和重現
 
@@ -16,7 +16,7 @@
 
 - 選關 `/02_brave_guy/?dev=all&rush=3&previewStage=all`
 - 直接試玩 `/02_brave_guy/?dev=all&rush=3&previewStage=1-1`，可替換為 1-4、3-2、4-1。兩個入口的外框均在 Chromium 載入成功，16 張關卡卡片可選，1-1 出現開場對話與三道關卡邊界。
-- 一般故事存檔採 `/02_brave_guy/?rush=3` 測試。無參數保留原版關卡流程，評測模式可用 `rush=old` 對照。語系可附加 `&lang=en` 或 `&lang=ja`。遊戲中心入口的語系沿用中心控制。
+- 一般故事存檔直接用 `/02_brave_guy/`，無參數與遊戲中心預設使用三段狂潮。舊的 `rush=3` 仍相容，僅明確帶 `rush=old` 可對照原流程。語系可附加 `&lang=en` 或 `&lang=ja`。遊戲中心入口的語系沿用中心控制。
 - 由倉庫根目錄執行，瀏覽器腳本需要 Playwright 及 Chromium，若用系統瀏覽器可設定 CHROME_PATH。
 
 ```sh
@@ -46,14 +46,20 @@ node 02_brave_guy/tools/qa/walk-route.cjs http://127.0.0.1:8867
 ### BG-03
 
 - [光束定位](../../02_brave_guy/js/glow/courage-beam.js)、glow/courage-arts.js、glow/glow-fx.js、attack-art.js 與 main.js 在骨架及轉向更新後，從兩腕世界位置中點沿出招方向前移 0.10。蓄力亮點和束口一起跟隨，保留地面高度及原遠端、傷害和命中判定。無手骨時沿用替代定位。
-- [光波回歸](../../02_brave_guy/tools/courage-glow.test.mjs) 及 1-1 角色實際模型側視。每秒 60 步，取 0.20～2.05 秒 112 點，途中共轉 0.8 弧度。光點與兩手 Middle1 骨節中點平均距離由 0.646 降為 0.089 個世界單位。這是指骨代理量測，仍待玩家判斷實際亮度與位置。
+- [光波回歸](../../02_brave_guy/tools/courage-glow.test.mjs) 及 1-1 角色實際模型側視。每秒 60 步，取 0.20～2.05 秒 112 點，途中共轉 0.8 弧度。光點與兩手 Middle1 骨節中點平均距離由 0.646 降為 0.089 個世界單位。這是指骨代理量測，亮度與位置沿用玩家確認版。
 
 ## 檢查和歸檔
 
-自動測試 358/358 通過。基準 638b1f4 也能重現兩項舊測試失敗。本輪一併依現行劇情更新 progression.test.mjs 的 1-0 解鎖驗證，boss-transformation-crop.test.mjs 改讀現役三列原圖的實際尺寸及每列裁框，未改劇情或圖檔。部門閘門 03～12 自動項均通過，01、02、13、14 無自動判定，整體仍需人工驗收。未宣稱實體手機效能或玩家核准。
+自動測試 358/358 通過。基準 638b1f4 也能重現兩項舊測試失敗。本輪一併依現行劇情更新 progression.test.mjs 的 1-0 解鎖驗證，boss-transformation-crop.test.mjs 改讀現役三列原圖的實際尺寸及每列裁框，未改劇情或圖檔。部門閘門 03～12 自動項均通過，01、02、13、14 無自動判定，整體仍需人工驗收。本段為試玩版測試，後續正式授權見下。
 
 LIB-01 查閱基準共享庫 e738b60。採用 S05 同場景、G08 路線、T08 遭遇狀態、T07 文字適配、T03 骨架定位及 G07 回饋分離。既有運作方式足夠，未換引擎或新增後製。共用庫 [2715f79](https://github.com/littlebow11549/skill-library/commit/2715f7953127ff34da598fc8322bbc2ec8d7cb6d) 新收 E48 並補 E13、E47。[games 庫同步 3c81b01](https://github.com/littlebow11549/games/commit/3c81b01d218f41ed35e03fd9074f503c272b8e52) 包含收件索引、五作評估與證據。既有 AR-075-M1 敘述原文併回 T11 欄內，避免表尾段落阻斷收件與測試。兩庫均已回讀。無待補原件。
 
+## 正式發布
+
+2026-12-27 使用者確認試玩結果並指示直接更新正式版。已查預設分支規範、最新交接及共享庫 2715f79，續用 E48、E13、E47。沒有新收件。從 dbd41bf 更新外框、主入口預載及執行、關卡模組快取至 20261227rush2。無參數啟用三段狂潮，維持 braveguy.save.v1 逐關解鎖。未變更試玩版的數值、語系及雙掌光源。只有 dev=all 走評測檔。已複驗 359 項自動測試，獨立 game-qa 複核 11 組入口參數和 36 項專項測試。
+
+本機 Chromium 390×844 從無參數入口使用隔離的測試存檔，只通過 1-0 時僅能選 1-0、1-1，主按鈕顯示續玩 1-1，三語均更新。以遊戲內測試函式逐關進入，16/16 載入正確。14 王關有三段和邊界，兩個例外無封鎖，沒有評測標籤、快捷鍵按鈕或頁面例外。1-1 觸發第一波、指示及光波前移 0.10 的座標量測皆通過。這次為狀態驗證，畫面及觸控沿用同版候選證據。部門自動檢查 03～12 通過，01、02、13、14 依玩家核准、原設計、獨立 QA 和發布紀錄人工核對。
+
 ## 貼到新對話
 
-以總監接手 littlebow11549/games 的 02_brave_guy，分支 codex/brave-three-rush。先讀預設分支規範、候選 docs/handoffs/2026-12-27-brave-three-rush.md 與 02_brave_guy/PLAN.md 的 BG-01～03。依 E48、E13、E47 真機複驗 14 關三段狂潮、三語及掌心光波，保留 1-0、3-0。候選未發布，待玩家確認。
+以總監接手 littlebow11549/games 的 02_brave_guy，先讀預設分支規範、docs/handoffs/2026-12-27-brave-three-rush.md 和 PLAN.md 的 BG-01～03。確認正式版 20261227rush2，依 E48、E13、E47 用實體手機複驗三段狂潮、三語及掌心光波，保留 1-0、3-0 和原存檔。

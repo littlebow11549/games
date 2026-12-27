@@ -1,3 +1,7 @@
+// The campaign and evaluation mode share the same encounter rules.
+// An explicit comparison URL affects only the current page, never the save.
+export const useThreeRush = search => new URLSearchParams(search).get('rush') !== 'old';
+
 // Points on the actual walkable ground (x,z), followed by the forward limit
 // of that battle. All fourteen maps run towards -Z. Crossing a depth triggers
 // the encounter on either fork, even if the player ignores the suggested path.

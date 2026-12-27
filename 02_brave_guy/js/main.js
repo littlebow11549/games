@@ -2,7 +2,7 @@ import {COMPANION_SECONDS} from './companion-motion.js?v=20261226assist1';
 import {useNewMotion} from './motion-transition.js?v=20261226motion2';
 const NEW_ACTOR_MOTION=useNewMotion(location.search);
 import {useNewMaterials} from './new-view/material-mode.js';
-import {createRushRoute,makeRushBarrier,rushWaves} from './rush-route.js?v=20261227rush1';
+import {createRushRoute,makeRushBarrier,rushWaves,useThreeRush} from './rush-route.js?v=20261227rush2';
 import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261226duo';
 import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261226duo';
 import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261226duo';
@@ -202,9 +202,7 @@ const MAX_ATTACKERS = 6;      // 同時出手的小怪上限，避免被圍毆�
 // separate save so real progress is untouched, and window.__dev for QA scripts.
 const DEV_PARAM = new URLSearchParams(location.search).has('dev');
 const DEV_ALL = new URLSearchParams(location.search).get('dev') === 'all';
-// Preview in the isolated evaluation save, or ?rush=3 for the normal campaign.
-const rushMode = new URLSearchParams(location.search).get('rush');
-const threeRush = rushMode==='3' || (DEV_ALL && rushMode!=='old');
+const threeRush = useThreeRush(location.search);
 const SAVE_KEY = DEV_ALL ? 'braveguy.save.dev' : 'braveguy.save.v1';
 
 // 小天使的吐槽（節錄自 SCRIPT.md 附錄 A）

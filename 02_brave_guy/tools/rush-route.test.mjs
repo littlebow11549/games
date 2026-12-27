@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as T from '../vendor/three/three.module.min.js';
 import {STAGES} from '../js/story.js';
-import {createRushRoute,makeRushBarrier,rushWaves} from '../js/rush-route.js';
+import {createRushRoute,makeRushBarrier,rushWaves,useThreeRush} from '../js/rush-route.js';
 import {campusLayout} from '../js/stage-art/campus-route-layout.js';
 import {makeStoryMaze} from '../js/stage-art/story-maze-engine.js';
 import {forestNavigation,prepareRouteGameplay} from '../js/stage-art/route-data.js';
@@ -22,6 +22,15 @@ async function load(id){
     return {...meta,boundary:fixtureWalkBoundary(meta.boundary,props)};
   } finally { globalThis.fetch=fetch; }
 }
+
+test('three hordes are the campaign default without debug flags or changes to saves',()=>{
+  for(const query of ['', '?v=release','?from=game-center&lang=en','?lang=ja','?dev=all','?rush=3']){
+    assert.equal(useThreeRush(query),true,query);
+  }
+  assert.equal(useThreeRush('?rush=old'),false);
+  assert.equal(useThreeRush('?dev=all&rush=old'),false);
+  assert.equal(useThreeRush(''),true);
+});
 
 test('only the 14 boss stages receive three hordes, with the chapter roster and original story intact',()=>{
   const original=structuredClone(STAGES);
