@@ -1,0 +1,1877 @@
+{
+  "request": "AR-079 / AR-110 §2.1",
+  "count": 59,
+  "vector_masters": 51,
+  "imagegen_raster_assets": 8,
+  "margin_8px_pass": 59,
+  "holes_pass": 12,
+  "aligned_vector_state_groups": 8,
+  "manual_visual": "overview and 24px icon board inspected",
+  "runtime": "not integrated; Claude preview and actual mobile QA pending",
+  "files": {
+    "ew_gui_button_primary_normal.png": {
+      "dimensions": [
+        736,
+        132
+      ],
+      "nine_slice_px": [
+        52,
+        100,
+        52,
+        100
+      ],
+      "hole_rects_px": [],
+      "group": "button_primary",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        727,
+        123
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 81228,
+      "fully_transparent_px": 15868,
+      "sha256": "12f6bdd151d80829cff5c219df3c529687de365eef4798a0e0d099a3a8246328"
+    },
+    "ew_gui_button_primary_pressed.png": {
+      "dimensions": [
+        736,
+        132
+      ],
+      "nine_slice_px": [
+        52,
+        100,
+        52,
+        100
+      ],
+      "hole_rects_px": [],
+      "group": "button_primary",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        727,
+        123
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 81228,
+      "fully_transparent_px": 15868,
+      "sha256": "70462b10eb6f681da2f180827bce3b096a0cc83d3e59e8941591e40040f46383"
+    },
+    "ew_gui_button_primary_disabled.png": {
+      "dimensions": [
+        736,
+        132
+      ],
+      "nine_slice_px": [
+        52,
+        100,
+        52,
+        100
+      ],
+      "hole_rects_px": [],
+      "group": "button_primary",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        727,
+        123
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 81228,
+      "fully_transparent_px": 15868,
+      "sha256": "a45b2c41a8643772c4e64915da960089c3a7e6ab42f2d0f5f16df6590d0ffef8"
+    },
+    "ew_gui_button_secondary_normal.png": {
+      "dimensions": [
+        368,
+        112
+      ],
+      "nine_slice_px": [
+        44,
+        100,
+        44,
+        100
+      ],
+      "hole_rects_px": [],
+      "group": "button_secondary",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        359,
+        103
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 32298,
+      "fully_transparent_px": 8863,
+      "sha256": "f77ccc8e19194cf8ed33b579c34d791650e02046effb5d729f51ba0ce9fbb906"
+    },
+    "ew_gui_button_secondary_pressed.png": {
+      "dimensions": [
+        368,
+        112
+      ],
+      "nine_slice_px": [
+        44,
+        100,
+        44,
+        100
+      ],
+      "hole_rects_px": [],
+      "group": "button_secondary",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        359,
+        103
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 32298,
+      "fully_transparent_px": 8863,
+      "sha256": "f084bc12da4b04abc7a0131d805ac006051cd36f8bf8922118d2d45929345d90"
+    },
+    "ew_gui_button_secondary_disabled.png": {
+      "dimensions": [
+        368,
+        112
+      ],
+      "nine_slice_px": [
+        44,
+        100,
+        44,
+        100
+      ],
+      "hole_rects_px": [],
+      "group": "button_secondary",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        359,
+        103
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 32298,
+      "fully_transparent_px": 8863,
+      "sha256": "20182e7b7773316a4428746b9710a7a1688c9fb38e44c16a2404909713f0ec9a"
+    },
+    "ew_gui_button_tool_normal.png": {
+      "dimensions": [
+        104,
+        104
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "button_tool",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        95,
+        95
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 6835,
+      "fully_transparent_px": 3928,
+      "sha256": "91b472a57b1380dbcc5ed1de6d892854376d39769d9bd53bf3dcb6488bc3210b"
+    },
+    "ew_gui_button_tool_pressed.png": {
+      "dimensions": [
+        104,
+        104
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "button_tool",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        95,
+        95
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 6835,
+      "fully_transparent_px": 3928,
+      "sha256": "cfd249a65182baf8d98453d220a6d9dee0baae41e4d8de0f7673da1bfc0d5029"
+    },
+    "ew_gui_button_tool_disabled.png": {
+      "dimensions": [
+        104,
+        104
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "button_tool",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        95,
+        95
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 6835,
+      "fully_transparent_px": 3928,
+      "sha256": "af80bf65302308d1545e217a509aecf9bd97d040c1d3d1c987bd2798320a6566"
+    },
+    "ew_gui_icon_back.png": {
+      "dimensions": [
+        192,
+        192
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "tool_icon",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        39,
+        28,
+        163,
+        164
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        39,
+        28,
+        29,
+        28
+      ],
+      "opaque_px": 4358,
+      "fully_transparent_px": 29900,
+      "sha256": "313e6b750c5532b93dfc17072ca4031bc2309908b0052967f6cfd013aa88bcda"
+    },
+    "ew_gui_icon_settings.png": {
+      "dimensions": [
+        192,
+        192
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "tool_icon",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        31,
+        31,
+        161,
+        161
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        31,
+        31,
+        31,
+        31
+      ],
+      "opaque_px": 7912,
+      "fully_transparent_px": 28200,
+      "sha256": "70bbecaef504aea6ab8c4fcb57908600e4b281c7f6058d33fc8954891f752b1f"
+    },
+    "ew_gui_icon_music.png": {
+      "dimensions": [
+        192,
+        192
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "tool_icon",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        46,
+        32,
+        150,
+        159
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        46,
+        32,
+        42,
+        33
+      ],
+      "opaque_px": 6722,
+      "fully_transparent_px": 29721,
+      "sha256": "887a1fdc744fca5dad3db95684dbe5520a54d9182089268993238506a50b25a5"
+    },
+    "ew_gui_icon_replay.png": {
+      "dimensions": [
+        192,
+        192
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "tool_icon",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        27,
+        17,
+        161,
+        163
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        27,
+        17,
+        31,
+        29
+      ],
+      "opaque_px": 5215,
+      "fully_transparent_px": 28600,
+      "sha256": "f4a33d96e965d8bd382d8d691b4784c263f85992ed5e18604a9aafd05c216175"
+    },
+    "ew_gui_icon_pause.png": {
+      "dimensions": [
+        192,
+        192
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "tool_icon",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        55,
+        37,
+        137,
+        155
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        55,
+        37,
+        55,
+        37
+      ],
+      "opaque_px": 5876,
+      "fully_transparent_px": 30964,
+      "sha256": "117af248a0d5de84cc8dd869fec25a3e704a2b3bb37f0aff53cf015001f29833"
+    },
+    "ew_gui_icon_close.png": {
+      "dimensions": [
+        192,
+        192
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "tool_icon",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        34,
+        34,
+        158,
+        158
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        34,
+        34,
+        34,
+        34
+      ],
+      "opaque_px": 5000,
+      "fully_transparent_px": 28580,
+      "sha256": "e342714df53f89dbfda4c14f81211efb2066f3d034000373204981641f2b8aec"
+    },
+    "ew_gui_option_selected.png": {
+      "dimensions": [
+        240,
+        104
+      ],
+      "nine_slice_px": [
+        41,
+        80,
+        41,
+        80
+      ],
+      "hole_rects_px": [],
+      "group": "option",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        231,
+        95
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 18531,
+      "fully_transparent_px": 6376,
+      "sha256": "8e6d6a7d32537d437a4419a5f53675c5e6d425d327530678603131218c0ac2c1"
+    },
+    "ew_gui_option_normal.png": {
+      "dimensions": [
+        240,
+        104
+      ],
+      "nine_slice_px": [
+        41,
+        80,
+        41,
+        80
+      ],
+      "hole_rects_px": [],
+      "group": "option",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        231,
+        95
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 18531,
+      "fully_transparent_px": 6376,
+      "sha256": "29bbac403bd7fc7cb12048e48bf5d743f6777347bb48fb8452996bcf0f5d1907"
+    },
+    "ew_gui_option_disabled.png": {
+      "dimensions": [
+        240,
+        104
+      ],
+      "nine_slice_px": [
+        41,
+        80,
+        41,
+        80
+      ],
+      "hole_rects_px": [],
+      "group": "option",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        231,
+        95
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 18531,
+      "fully_transparent_px": 6376,
+      "sha256": "d0042c920ec49f0bad549ed19b998b64d060c9fa852ea92abff18b60d77833ee"
+    },
+    "ew_gui_toggle_on.png": {
+      "dimensions": [
+        144,
+        80
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "toggle",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        8,
+        8,
+        136,
+        72
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "opaque_px": 7631,
+      "fully_transparent_px": 3542,
+      "sha256": "92843c28decdd969605d0058dcfbc3248dd825f038252bdeaa4cf38ae5b3f879"
+    },
+    "ew_gui_toggle_off.png": {
+      "dimensions": [
+        144,
+        80
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "toggle",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        8,
+        8,
+        136,
+        72
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "opaque_px": 7631,
+      "fully_transparent_px": 3542,
+      "sha256": "fa51ed0db59ed1802734b3d68eaedc6a49988822bba30572e4973f30b207a8f5"
+    },
+    "ew_gui_slider_track.png": {
+      "dimensions": [
+        316,
+        28
+      ],
+      "nine_slice_px": [
+        9,
+        24,
+        9,
+        24
+      ],
+      "hole_rects_px": [],
+      "group": "slider",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        8,
+        8,
+        308,
+        20
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "opaque_px": 2948,
+      "fully_transparent_px": 5280,
+      "sha256": "539c5c49d13270ec25a61653b3927d8b05e1ece7caa6ba9efb9c4d3c36bf9704"
+    },
+    "ew_gui_slider_knob.png": {
+      "dimensions": [
+        44,
+        68
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "slider",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        8,
+        8,
+        36,
+        60
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "opaque_px": 1246,
+      "fully_transparent_px": 1612,
+      "sha256": "d2b0689b1a7eab6a996e44dd11faa6e4efcfd114e7df9ace7381c9c38cec4730"
+    },
+    "ew_gui_panel_window.png": {
+      "dimensions": [
+        784,
+        784
+      ],
+      "nine_slice_px": [
+        82,
+        94,
+        82,
+        94
+      ],
+      "hole_rects_px": [],
+      "group": "panel",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        775,
+        775
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 586132,
+      "fully_transparent_px": 28468,
+      "sha256": "e16f12d0cc8de1a5f08e616bfcef4b4008a1058594d9727ce9d4850580e8f809"
+    },
+    "ew_gui_panel_defeat.png": {
+      "dimensions": [
+        784,
+        784
+      ],
+      "nine_slice_px": [
+        82,
+        94,
+        82,
+        94
+      ],
+      "hole_rects_px": [],
+      "group": "panel",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        775,
+        775
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 586132,
+      "fully_transparent_px": 28468,
+      "sha256": "6c58372f7c49488fc67914db7a4b6564ff42ec79f8fb5b03ca304d1868fcb37b"
+    },
+    "ew_gui_panel_dialogue.png": {
+      "dimensions": [
+        784,
+        256
+      ],
+      "nine_slice_px": [
+        74,
+        94,
+        74,
+        94
+      ],
+      "hole_rects_px": [],
+      "group": "panel",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        775,
+        247
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 181684,
+      "fully_transparent_px": 18964,
+      "sha256": "10fa2a6e80f73a28c74a9f1c9adc12dc202b1781347e1e09751fc6ab08b1648a"
+    },
+    "ew_gui_banner_victory.png": {
+      "dimensions": [
+        784,
+        256
+      ],
+      "nine_slice_px": [
+        77,
+        96,
+        77,
+        96
+      ],
+      "hole_rects_px": [],
+      "group": "banner",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        775,
+        247
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 181684,
+      "fully_transparent_px": 18964,
+      "sha256": "dcf7dc6d7ccba64f3e7b93e6e45a2a355c0528398a278c21a07736387c864f5a"
+    },
+    "ew_gui_banner_defeat.png": {
+      "dimensions": [
+        784,
+        256
+      ],
+      "nine_slice_px": [
+        77,
+        96,
+        77,
+        96
+      ],
+      "hole_rects_px": [],
+      "group": "banner",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        775,
+        247
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 181684,
+      "fully_transparent_px": 18964,
+      "sha256": "4a03654dffc17a37bf007386cc0b8ca0bafec666ef2d7a9ddaa18cf65cef8f24"
+    },
+    "ew_gui_map_marker_locked.png": {
+      "dimensions": [
+        160,
+        160
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "map_marker",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        15,
+        15,
+        145,
+        145
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "opaque_px": 14656,
+      "fully_transparent_px": 10684,
+      "sha256": "28538ed5eee982a9db1b5840c951f02c734f0d87e449a27c9391fb033382adf8"
+    },
+    "ew_gui_map_marker_available.png": {
+      "dimensions": [
+        160,
+        160
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "map_marker",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        16,
+        11,
+        144,
+        149
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        16,
+        11,
+        16,
+        11
+      ],
+      "opaque_px": 8732,
+      "fully_transparent_px": 16412,
+      "sha256": "f5cc14df341237421d29cc53079aea0d58b544e61557668d7eac2160e00c772c"
+    },
+    "ew_gui_map_marker_current.png": {
+      "dimensions": [
+        160,
+        160
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "map_marker",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        151,
+        151
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 12572,
+      "fully_transparent_px": 12533,
+      "sha256": "b1b33e0ab8ee707f5fa9ee0188c7875b03d3b9bf58762709813092571b3f55ad"
+    },
+    "ew_gui_map_marker_cleared.png": {
+      "dimensions": [
+        160,
+        160
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "map_marker",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        20,
+        10,
+        140,
+        150
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        20,
+        10,
+        20,
+        10
+      ],
+      "opaque_px": 12251,
+      "fully_transparent_px": 12901,
+      "sha256": "fabcb9c81cb2d6398e0ba974d8902f4da919fc51be1f6681b735d7337dc3658d"
+    },
+    "ew_gui_map_label.png": {
+      "dimensions": [
+        256,
+        80
+      ],
+      "nine_slice_px": [
+        32,
+        85,
+        32,
+        85
+      ],
+      "hole_rects_px": [],
+      "group": "map",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        247,
+        71
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 14406,
+      "fully_transparent_px": 6031,
+      "sha256": "0ab87a953484437b1dd7bcbf256e0b78f2d2ed0fb84031246db67b6cc8597e6b"
+    },
+    "ew_gui_stage_normal_selected.png": {
+      "dimensions": [
+        368,
+        184
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [
+        [
+          25,
+          61,
+          343,
+          156
+        ]
+      ],
+      "group": "stage_normal",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        359,
+        175
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 27411,
+      "fully_transparent_px": 40213,
+      "sha256": "22d7387591414e9909ccb5f9b7ebea34b82b41f39b3915edfab02a256448a92e"
+    },
+    "ew_gui_stage_normal_available.png": {
+      "dimensions": [
+        368,
+        184
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [
+        [
+          25,
+          61,
+          343,
+          156
+        ]
+      ],
+      "group": "stage_normal",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        359,
+        175
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 27411,
+      "fully_transparent_px": 40213,
+      "sha256": "143e8703cad2f2bfe6f2b60bf334e384cff18eb58753170c13b9305be503ac35"
+    },
+    "ew_gui_stage_normal_locked.png": {
+      "dimensions": [
+        368,
+        184
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [
+        [
+          25,
+          61,
+          343,
+          156
+        ]
+      ],
+      "group": "stage_normal",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        359,
+        175
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 27411,
+      "fully_transparent_px": 40213,
+      "sha256": "228447521d190d4fdd450a9722e5708677bedc446280b4cb0b5c6a8525547a1c"
+    },
+    "ew_gui_stage_boss_selected.png": {
+      "dimensions": [
+        368,
+        184
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [
+        [
+          25,
+          61,
+          343,
+          156
+        ]
+      ],
+      "group": "stage_boss",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        359,
+        175
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 27411,
+      "fully_transparent_px": 40213,
+      "sha256": "544bc50643214a89a0652401d8fbd9e6e5213b6ba1eca4d377d1da3d7da24023"
+    },
+    "ew_gui_stage_boss_available.png": {
+      "dimensions": [
+        368,
+        184
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [
+        [
+          25,
+          61,
+          343,
+          156
+        ]
+      ],
+      "group": "stage_boss",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        359,
+        175
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 27411,
+      "fully_transparent_px": 40213,
+      "sha256": "18ac99029718177742c5ec02e55908c5acba7545cc2d4da660c6d5dbe50b050d"
+    },
+    "ew_gui_stage_boss_locked.png": {
+      "dimensions": [
+        368,
+        184
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [
+        [
+          25,
+          61,
+          343,
+          156
+        ]
+      ],
+      "group": "stage_boss",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        359,
+        175
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 27411,
+      "fully_transparent_px": 40213,
+      "sha256": "62d6aeac210b12b5716b5710c8bf4c9b776f32de9b141ac3752bbe4fbbfb19c1"
+    },
+    "ew_gui_hero_selected.png": {
+      "dimensions": [
+        224,
+        304
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [
+        [
+          29,
+          28,
+          196,
+          223
+        ]
+      ],
+      "group": "hero",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        215,
+        295
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 25872,
+      "fully_transparent_px": 42136,
+      "sha256": "b2fd03671c560d628ee31fef2710cc7cb439d3c3492d14f4bd09ada4edda8636"
+    },
+    "ew_gui_hero_available.png": {
+      "dimensions": [
+        224,
+        304
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [
+        [
+          29,
+          28,
+          196,
+          223
+        ]
+      ],
+      "group": "hero",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        215,
+        295
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 25872,
+      "fully_transparent_px": 42136,
+      "sha256": "26ea2cf9f60aabf96fa739a874cf3229cbb854054ff1a0372426576bc92f023f"
+    },
+    "ew_gui_hero_locked.png": {
+      "dimensions": [
+        224,
+        304
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [
+        [
+          29,
+          28,
+          196,
+          223
+        ]
+      ],
+      "group": "hero",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        215,
+        295
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 25872,
+      "fully_transparent_px": 42136,
+      "sha256": "6b8bb13ae280e2c9a2789794a2eec10361af3b7252e7d8bdaedf88889768948a"
+    },
+    "ew_gui_blessing_common.png": {
+      "dimensions": [
+        736,
+        336
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [
+        [
+          27,
+          27,
+          260,
+          309
+        ]
+      ],
+      "group": "blessing",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        727,
+        327
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 162139,
+      "fully_transparent_px": 85069,
+      "sha256": "9d1e9d9da8f6969a92c16b68853ade1bc7ab0bd9b0cba2e702f21c2c91d17b28"
+    },
+    "ew_gui_blessing_rare.png": {
+      "dimensions": [
+        736,
+        336
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [
+        [
+          27,
+          27,
+          260,
+          309
+        ]
+      ],
+      "group": "blessing",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        727,
+        327
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 162139,
+      "fully_transparent_px": 85069,
+      "sha256": "79b9f489d81ac0da7eab502f5b10c45e0a84eff77488bc86576cac12cf21dc6b"
+    },
+    "ew_gui_blessing_legendary.png": {
+      "dimensions": [
+        736,
+        336
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [
+        [
+          27,
+          27,
+          260,
+          309
+        ]
+      ],
+      "group": "blessing",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        727,
+        327
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 162139,
+      "fully_transparent_px": 85069,
+      "sha256": "25f8a7c881b646a1a282d5c872e146c28122820297a7306adb8475f9c9f8280f"
+    },
+    "ew_gui_hud_ally.png": {
+      "dimensions": [
+        224,
+        88
+      ],
+      "nine_slice_px": [
+        35,
+        74,
+        35,
+        74
+      ],
+      "hole_rects_px": [],
+      "group": "hud",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        215,
+        79
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 14011,
+      "fully_transparent_px": 5655,
+      "sha256": "32a585285036a4cc0943468c95592018145b28bb557029c105f0e44f9e4e1d61"
+    },
+    "ew_gui_hud_objective.png": {
+      "dimensions": [
+        528,
+        72
+      ],
+      "nine_slice_px": [
+        28,
+        100,
+        28,
+        100
+      ],
+      "hole_rects_px": [],
+      "group": "hud",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        519,
+        63
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 27258,
+      "fully_transparent_px": 10719,
+      "sha256": "55fcc6f64d06993c9afd5913413448afa47384fea95ba39a242253d03da9e892"
+    },
+    "ew_gui_hud_room.png": {
+      "dimensions": [
+        184,
+        64
+      ],
+      "nine_slice_px": [
+        11,
+        40,
+        11,
+        40
+      ],
+      "hole_rects_px": [],
+      "group": "hud",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        175,
+        55
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 7402,
+      "fully_transparent_px": 4323,
+      "sha256": "e0dfdc1d511755a3e21012d148ef8356aaec2882648a80750c634c56d59ec07b"
+    },
+    "ew_gui_hud_boss.png": {
+      "dimensions": [
+        528,
+        96
+      ],
+      "nine_slice_px": [
+        38,
+        100,
+        38,
+        100
+      ],
+      "hole_rects_px": [],
+      "group": "hud",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        519,
+        87
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 39289,
+      "fully_transparent_px": 11349,
+      "sha256": "989ee5756d4f90ec0fbe3eeb7630552da5ae735f98443875763ffe652c9c64ab"
+    },
+    "ew_gui_hud_minimap.png": {
+      "dimensions": [
+        232,
+        160
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "hud",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        223,
+        151
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 29764,
+      "fully_transparent_px": 7300,
+      "sha256": "3d8d14e17e56e755d632e15e89764ed330db2104e7abdd1be8a7f78ed5879421"
+    },
+    "ew_gui_duel_status.png": {
+      "dimensions": [
+        672,
+        104
+      ],
+      "nine_slice_px": [
+        41,
+        100,
+        41,
+        100
+      ],
+      "hole_rects_px": [],
+      "group": "duel",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        663,
+        95
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 55683,
+      "fully_transparent_px": 14152,
+      "sha256": "76b6eb40701f811273ff57a404f26bdd5b10c3e9fbe4e8c66cb571c1aea8a00a"
+    },
+    "ew_gui_duel_hint.png": {
+      "dimensions": [
+        672,
+        56
+      ],
+      "nine_slice_px": [
+        11,
+        40,
+        11,
+        40
+      ],
+      "hole_rects_px": [],
+      "group": "duel",
+      "generator": "SVG vector master / Inkscape raster",
+      "alpha_bbox": [
+        9,
+        9,
+        663,
+        47
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "opaque_px": 24686,
+      "fully_transparent_px": 12903,
+      "sha256": "60d079c719351a0b1508c4822cbc7c1a4234088eddb84ff0261db127360c6b21"
+    },
+    "ew_gui_seal_mission.png": {
+      "dimensions": [
+        320,
+        320
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "seal",
+      "generator": "GPT ImageGen, original alpha component extraction / PNG export",
+      "native": "ar079-seals-native.png",
+      "native_cell": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "native_object_bbox": [
+        41,
+        20,
+        487,
+        472
+      ],
+      "state_center": [
+        160.0,
+        160.0
+      ],
+      "alpha_bbox": [
+        10,
+        8,
+        310,
+        312
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        10,
+        8,
+        10,
+        8
+      ],
+      "opaque_px": 66122,
+      "fully_transparent_px": 33136,
+      "sha256": "f20038308616ffdc7602509572bce45157546a2d2f7865f0322ccbac5c73034d"
+    },
+    "ew_gui_seal_pause.png": {
+      "dimensions": [
+        320,
+        320
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "seal",
+      "generator": "GPT ImageGen, original alpha component extraction / PNG export",
+      "native": "ar079-seals-native.png",
+      "native_cell": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "native_object_bbox": [
+        30,
+        21,
+        479,
+        472
+      ],
+      "state_center": [
+        160.0,
+        160.0
+      ],
+      "alpha_bbox": [
+        8,
+        8,
+        311,
+        312
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        8,
+        8,
+        9,
+        8
+      ],
+      "opaque_px": 66945,
+      "fully_transparent_px": 32340,
+      "sha256": "1d918778e8865023e0c9585fb385d4912882015b5aba0099907dc2853ac262c0"
+    },
+    "ew_gui_seal_blessing.png": {
+      "dimensions": [
+        320,
+        320
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "seal",
+      "generator": "GPT ImageGen, original alpha component extraction / PNG export",
+      "native": "ar079-seals-native.png",
+      "native_cell": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "native_object_bbox": [
+        21,
+        21,
+        469,
+        472
+      ],
+      "state_center": [
+        160.0,
+        160.0
+      ],
+      "alpha_bbox": [
+        9,
+        8,
+        311,
+        312
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        8,
+        9,
+        8
+      ],
+      "opaque_px": 66573,
+      "fully_transparent_px": 32672,
+      "sha256": "6a92785699546542c2a5098677622b402af447d84085e66123184b42a129f3d9"
+    },
+    "ew_gui_seal_victory.png": {
+      "dimensions": [
+        320,
+        320
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "seal",
+      "generator": "GPT ImageGen, original alpha component extraction / PNG export",
+      "native": "ar079-seals-native.png",
+      "native_cell": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "native_object_bbox": [
+        41,
+        23,
+        488,
+        473
+      ],
+      "state_center": [
+        160.0,
+        160.0
+      ],
+      "alpha_bbox": [
+        9,
+        8,
+        311,
+        312
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        8,
+        9,
+        8
+      ],
+      "opaque_px": 66703,
+      "fully_transparent_px": 32486,
+      "sha256": "1570309fb2c0059cc23462a7fe5c6ee5bac374c64fcbddce1e09e0c843256ceb"
+    },
+    "ew_gui_seal_defeat.png": {
+      "dimensions": [
+        320,
+        320
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "seal",
+      "generator": "GPT ImageGen, original alpha component extraction / PNG export",
+      "native": "ar079-seals-native.png",
+      "native_cell": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "native_object_bbox": [
+        32,
+        23,
+        478,
+        473
+      ],
+      "state_center": [
+        160.0,
+        160.0
+      ],
+      "alpha_bbox": [
+        9,
+        8,
+        310,
+        312
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        9,
+        8,
+        10,
+        8
+      ],
+      "opaque_px": 66676,
+      "fully_transparent_px": 32583,
+      "sha256": "9499edcfe523c802db6801874aae7756c2e52431374bed9136cb1b3dee9cbbd6"
+    },
+    "ew_gui_orb_normal.png": {
+      "dimensions": [
+        168,
+        168
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "orb",
+      "generator": "GPT ImageGen, original alpha component extraction / PNG export",
+      "native": "ar079-orbs-native.png",
+      "native_cell": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "native_object_bbox": [
+        89,
+        57,
+        671,
+        645
+      ],
+      "state_center": [
+        84.0,
+        84.0
+      ],
+      "alpha_bbox": [
+        8,
+        8,
+        160,
+        160
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "opaque_px": 16815,
+      "fully_transparent_px": 10266,
+      "sha256": "1fbe4db6fda3cc7c562d5a54a375040915f1d24c82ea3f29ad2e0096cbd53fb9"
+    },
+    "ew_gui_orb_hit.png": {
+      "dimensions": [
+        168,
+        168
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "orb",
+      "generator": "GPT ImageGen, original alpha component extraction / PNG export",
+      "native": "ar079-orbs-native.png",
+      "native_cell": [
+        724,
+        0,
+        1448,
+        724
+      ],
+      "native_object_bbox": [
+        69,
+        57,
+        651,
+        644
+      ],
+      "state_center": [
+        84.0,
+        84.0
+      ],
+      "alpha_bbox": [
+        8,
+        8,
+        160,
+        160
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "opaque_px": 16829,
+      "fully_transparent_px": 10266,
+      "sha256": "34401b5202b6b131c1725b73bf7cd958471e05c61cb45c23da436f4ba8b0bd72"
+    },
+    "ew_gui_orb_miss.png": {
+      "dimensions": [
+        168,
+        168
+      ],
+      "nine_slice_px": null,
+      "hole_rects_px": [],
+      "group": "orb",
+      "generator": "GPT ImageGen, original alpha component extraction / PNG export",
+      "native": "ar079-orbs-native.png",
+      "native_cell": [
+        1448,
+        0,
+        2172,
+        724
+      ],
+      "native_object_bbox": [
+        50,
+        57,
+        634,
+        644
+      ],
+      "state_center": [
+        84.0,
+        84.0
+      ],
+      "alpha_bbox": [
+        8,
+        8,
+        160,
+        160
+      ],
+      "rgba": true,
+      "transparent_margin_px": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "opaque_px": 16881,
+      "fully_transparent_px": 10196,
+      "sha256": "1f58d34c4918dd9881480118284d9b4eb584def560dcdbe7c04a1e1bfbe4afca"
+    }
+  }
+}

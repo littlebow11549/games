@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="316" height="28" viewBox="0 0 316 28"><defs>
+ <linearGradient id="metal" x1="0" y1="0" x2="0.82" y2="1"><stop offset="0%" stop-color="#13272d"/><stop offset="16%" stop-color="#3c7978"/><stop offset="27%" stop-color="#bbf9e9"/><stop offset="54%" stop-color="#458a88"/><stop offset="75%" stop-color="#213937"/><stop offset="100%" stop-color="#83c3bc"/></linearGradient>
+ <linearGradient id="face" x1="0" y1="0" x2="0.16" y2="1"><stop offset="0%" stop-color="#223f43"/><stop offset="52%" stop-color="#112a33"/><stop offset="100%" stop-color="#081d27"/></linearGradient>
+ <linearGradient id="bevel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#93e4d5"/><stop offset="45%" stop-color="#10262d"/><stop offset="78%" stop-color="#549e98"/><stop offset="100%" stop-color="#93e4d5"/></linearGradient>
+ <linearGradient id="engrave" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0%" stop-color="#93e4d5"/><stop offset="60%" stop-color="#549e98"/><stop offset="100%" stop-color="#10262d"/></linearGradient>
+ <pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 1H7 M0 4H7" stroke="#ffffff" stroke-opacity="0.035" stroke-width=".7"/><path d="M0 0L7 7" stroke="#000000" stroke-opacity=".05" stroke-width=".6"/></pattern>
+ <clipPath id="silhouette"><path d="M12,9 H303 L307,13 V16 L304,19 H13 L9,15 V12 Z" clip-rule="evenodd"/></clipPath>
+ <clipPath id="cutouts"><path d="M12,9 H303 L307,13 V16 L304,19 H13 L9,15 V12 Z " clip-rule="evenodd"/></clipPath>
+ </defs><path d="M12,9 H303 L307,13 V16 L304,19 H13 L9,15 V12 Z" fill="url(#metal)" stroke="#0a1519" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M14 12H302 V16 H14 Z" fill="#11262b" opacity="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M14 12H301" fill="none" stroke="#79beb3" stroke-width="0.7" opacity="0.75" stroke-linejoin="round" stroke-linecap="round" /></svg>

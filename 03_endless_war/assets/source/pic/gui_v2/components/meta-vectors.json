@@ -1,0 +1,706 @@
+{
+  "ew_gui_button_primary_normal.png": {
+    "dimensions": [
+      736,
+      132
+    ],
+    "nine_slice_px": [
+      52,
+      100,
+      52,
+      100
+    ],
+    "hole_rects_px": [],
+    "group": "button_primary",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_button_primary_pressed.png": {
+    "dimensions": [
+      736,
+      132
+    ],
+    "nine_slice_px": [
+      52,
+      100,
+      52,
+      100
+    ],
+    "hole_rects_px": [],
+    "group": "button_primary",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_button_primary_disabled.png": {
+    "dimensions": [
+      736,
+      132
+    ],
+    "nine_slice_px": [
+      52,
+      100,
+      52,
+      100
+    ],
+    "hole_rects_px": [],
+    "group": "button_primary",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_button_secondary_normal.png": {
+    "dimensions": [
+      368,
+      112
+    ],
+    "nine_slice_px": [
+      44,
+      100,
+      44,
+      100
+    ],
+    "hole_rects_px": [],
+    "group": "button_secondary",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_button_secondary_pressed.png": {
+    "dimensions": [
+      368,
+      112
+    ],
+    "nine_slice_px": [
+      44,
+      100,
+      44,
+      100
+    ],
+    "hole_rects_px": [],
+    "group": "button_secondary",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_button_secondary_disabled.png": {
+    "dimensions": [
+      368,
+      112
+    ],
+    "nine_slice_px": [
+      44,
+      100,
+      44,
+      100
+    ],
+    "hole_rects_px": [],
+    "group": "button_secondary",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_button_tool_normal.png": {
+    "dimensions": [
+      104,
+      104
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "button_tool",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_button_tool_pressed.png": {
+    "dimensions": [
+      104,
+      104
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "button_tool",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_button_tool_disabled.png": {
+    "dimensions": [
+      104,
+      104
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "button_tool",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_icon_back.png": {
+    "dimensions": [
+      192,
+      192
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "tool_icon",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_icon_settings.png": {
+    "dimensions": [
+      192,
+      192
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "tool_icon",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_icon_music.png": {
+    "dimensions": [
+      192,
+      192
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "tool_icon",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_icon_replay.png": {
+    "dimensions": [
+      192,
+      192
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "tool_icon",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_icon_pause.png": {
+    "dimensions": [
+      192,
+      192
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "tool_icon",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_icon_close.png": {
+    "dimensions": [
+      192,
+      192
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "tool_icon",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_option_selected.png": {
+    "dimensions": [
+      240,
+      104
+    ],
+    "nine_slice_px": [
+      41,
+      80,
+      41,
+      80
+    ],
+    "hole_rects_px": [],
+    "group": "option",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_option_normal.png": {
+    "dimensions": [
+      240,
+      104
+    ],
+    "nine_slice_px": [
+      41,
+      80,
+      41,
+      80
+    ],
+    "hole_rects_px": [],
+    "group": "option",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_option_disabled.png": {
+    "dimensions": [
+      240,
+      104
+    ],
+    "nine_slice_px": [
+      41,
+      80,
+      41,
+      80
+    ],
+    "hole_rects_px": [],
+    "group": "option",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_toggle_on.png": {
+    "dimensions": [
+      144,
+      80
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "toggle",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_toggle_off.png": {
+    "dimensions": [
+      144,
+      80
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "toggle",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_slider_track.png": {
+    "dimensions": [
+      316,
+      28
+    ],
+    "nine_slice_px": [
+      9,
+      24,
+      9,
+      24
+    ],
+    "hole_rects_px": [],
+    "group": "slider",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_slider_knob.png": {
+    "dimensions": [
+      44,
+      68
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "slider",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_panel_window.png": {
+    "dimensions": [
+      784,
+      784
+    ],
+    "nine_slice_px": [
+      82,
+      94,
+      82,
+      94
+    ],
+    "hole_rects_px": [],
+    "group": "panel",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_panel_defeat.png": {
+    "dimensions": [
+      784,
+      784
+    ],
+    "nine_slice_px": [
+      82,
+      94,
+      82,
+      94
+    ],
+    "hole_rects_px": [],
+    "group": "panel",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_panel_dialogue.png": {
+    "dimensions": [
+      784,
+      256
+    ],
+    "nine_slice_px": [
+      74,
+      94,
+      74,
+      94
+    ],
+    "hole_rects_px": [],
+    "group": "panel",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_banner_victory.png": {
+    "dimensions": [
+      784,
+      256
+    ],
+    "nine_slice_px": [
+      77,
+      96,
+      77,
+      96
+    ],
+    "hole_rects_px": [],
+    "group": "banner",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_banner_defeat.png": {
+    "dimensions": [
+      784,
+      256
+    ],
+    "nine_slice_px": [
+      77,
+      96,
+      77,
+      96
+    ],
+    "hole_rects_px": [],
+    "group": "banner",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_map_marker_locked.png": {
+    "dimensions": [
+      160,
+      160
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "map_marker",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_map_marker_available.png": {
+    "dimensions": [
+      160,
+      160
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "map_marker",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_map_marker_current.png": {
+    "dimensions": [
+      160,
+      160
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "map_marker",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_map_marker_cleared.png": {
+    "dimensions": [
+      160,
+      160
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "map_marker",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_map_label.png": {
+    "dimensions": [
+      256,
+      80
+    ],
+    "nine_slice_px": [
+      32,
+      85,
+      32,
+      85
+    ],
+    "hole_rects_px": [],
+    "group": "map",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_stage_normal_selected.png": {
+    "dimensions": [
+      368,
+      184
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [
+      [
+        25,
+        61,
+        343,
+        156
+      ]
+    ],
+    "group": "stage_normal",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_stage_normal_available.png": {
+    "dimensions": [
+      368,
+      184
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [
+      [
+        25,
+        61,
+        343,
+        156
+      ]
+    ],
+    "group": "stage_normal",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_stage_normal_locked.png": {
+    "dimensions": [
+      368,
+      184
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [
+      [
+        25,
+        61,
+        343,
+        156
+      ]
+    ],
+    "group": "stage_normal",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_stage_boss_selected.png": {
+    "dimensions": [
+      368,
+      184
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [
+      [
+        25,
+        61,
+        343,
+        156
+      ]
+    ],
+    "group": "stage_boss",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_stage_boss_available.png": {
+    "dimensions": [
+      368,
+      184
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [
+      [
+        25,
+        61,
+        343,
+        156
+      ]
+    ],
+    "group": "stage_boss",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_stage_boss_locked.png": {
+    "dimensions": [
+      368,
+      184
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [
+      [
+        25,
+        61,
+        343,
+        156
+      ]
+    ],
+    "group": "stage_boss",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_hero_selected.png": {
+    "dimensions": [
+      224,
+      304
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [
+      [
+        29,
+        28,
+        196,
+        223
+      ]
+    ],
+    "group": "hero",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_hero_available.png": {
+    "dimensions": [
+      224,
+      304
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [
+      [
+        29,
+        28,
+        196,
+        223
+      ]
+    ],
+    "group": "hero",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_hero_locked.png": {
+    "dimensions": [
+      224,
+      304
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [
+      [
+        29,
+        28,
+        196,
+        223
+      ]
+    ],
+    "group": "hero",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_blessing_common.png": {
+    "dimensions": [
+      736,
+      336
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [
+      [
+        27,
+        27,
+        260,
+        309
+      ]
+    ],
+    "group": "blessing",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_blessing_rare.png": {
+    "dimensions": [
+      736,
+      336
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [
+      [
+        27,
+        27,
+        260,
+        309
+      ]
+    ],
+    "group": "blessing",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_blessing_legendary.png": {
+    "dimensions": [
+      736,
+      336
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [
+      [
+        27,
+        27,
+        260,
+        309
+      ]
+    ],
+    "group": "blessing",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_hud_ally.png": {
+    "dimensions": [
+      224,
+      88
+    ],
+    "nine_slice_px": [
+      35,
+      74,
+      35,
+      74
+    ],
+    "hole_rects_px": [],
+    "group": "hud",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_hud_objective.png": {
+    "dimensions": [
+      528,
+      72
+    ],
+    "nine_slice_px": [
+      28,
+      100,
+      28,
+      100
+    ],
+    "hole_rects_px": [],
+    "group": "hud",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_hud_room.png": {
+    "dimensions": [
+      184,
+      64
+    ],
+    "nine_slice_px": [
+      11,
+      40,
+      11,
+      40
+    ],
+    "hole_rects_px": [],
+    "group": "hud",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_hud_boss.png": {
+    "dimensions": [
+      528,
+      96
+    ],
+    "nine_slice_px": [
+      38,
+      100,
+      38,
+      100
+    ],
+    "hole_rects_px": [],
+    "group": "hud",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_hud_minimap.png": {
+    "dimensions": [
+      232,
+      160
+    ],
+    "nine_slice_px": null,
+    "hole_rects_px": [],
+    "group": "hud",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_duel_status.png": {
+    "dimensions": [
+      672,
+      104
+    ],
+    "nine_slice_px": [
+      41,
+      100,
+      41,
+      100
+    ],
+    "hole_rects_px": [],
+    "group": "duel",
+    "generator": "SVG vector master / Inkscape raster"
+  },
+  "ew_gui_duel_hint.png": {
+    "dimensions": [
+      672,
+      56
+    ],
+    "nine_slice_px": [
+      11,
+      40,
+      11,
+      40
+    ],
+    "hole_rects_px": [],
+    "group": "duel",
+    "generator": "SVG vector master / Inkscape raster"
+  }
+}
