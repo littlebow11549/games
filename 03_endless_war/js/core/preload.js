@@ -34,6 +34,7 @@ export function stagePriority(id, path) {
   if(path.includes('/models/tripo4/')){
     return fourKeys[id] && path.includes('/'+fourKeys[id]) ? 1 : 5;
   }
+  if (path.includes('/models/model06')) return id === '4-1' ? 1 : 3;
   const zone = id[0];
   if (path.includes('/terrain-v2/')) return (zone === '5' || (studioOn() && zone === '3')) ? 1 : 6;
   if (path.includes('/terrain-v1/')) return path.includes('/ew' + zone + '_tex_') ? 1 : 6;

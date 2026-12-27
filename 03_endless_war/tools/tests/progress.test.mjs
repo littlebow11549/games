@@ -17,7 +17,11 @@ const store = raw => ({ raw, getItem() { return this.raw ?? null; }, setItem(_, 
 test('舊存檔依過關紀錄補發合力技，組不成隊的不發', () => {
   const save = new Save(false, store(JSON.stringify({ version: 1, cleared: ['1-1', '1-2', '2-1', '2-2', '3-1', '3-2', '4-1', '4-2'] })));
   assert.deepEqual(save.data.bonds.unlocked, ['bond_weiyan_shenting']);
-  assert.deepEqual(save.syncBonds(progression, canFight).sort(), ['bond_shenting_baizhi', 'bond_weiyan_baizhi', 'bond_yueli_weiyan']);
+  const early = new Save(false, store(JSON.stringify({ version: 1, cleared: save.data.cleared.slice(0,-1) })));
+  assert.ok(!early.syncBonds(progression, canFight).includes('bond_hailan_shipo'));
+  const unavailable = new Save(false, store(JSON.stringify(save.data)));
+  assert.ok(!unavailable.syncBonds(progression, id => id !== 'bond_hailan_shipo' && canFight(id)).includes('bond_hailan_shipo'));
+  assert.deepEqual(save.syncBonds(progression, canFight).sort(), ['bond_hailan_shipo', 'bond_shenting_baizhi', 'bond_weiyan_baizhi', 'bond_yueli_weiyan']);
   assert.deepEqual(save.syncBonds(progression, canFight), []);
 });
 

@@ -2,7 +2,7 @@ import './register.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.mjs';
-globalThis.location = { search: '?shipo=new' };
+globalThis.location = { search: '' };
 const THREE = await import('three');
 const { RockGuard } = await import('../../js/combat/rock-guard.js');
 const { rockCue, guardRun } = await import('../../js/world/rock-rig.js');
@@ -74,7 +74,7 @@ test('4-1 途中加入：預設接替月璃，不換走唯一的治療；重玩�
   save.data.team = ['weiyan', 'hailan', 'baizhi'];
   assert.equal(seatFor(save, heroes, save.data.team, 'shipo', '4-1'), null);
   ASSETS.model06.status = 'placeholder';
-  assert.equal(seatFor(save, heroes, team, 'shipo', '4-1'), null, '沒開預覽就不換人');
+  assert.equal(seatFor(save, heroes, team, 'shipo', '4-1'), null, '模型不可用就不換人');
   ASSETS.model06.status = 'ready';
 });
 
@@ -99,4 +99,19 @@ test('上線模型帶齊動作片段、兩個掛盾點，面數與骨架在上�
   for (const id of ['Shield_Back', 'Shield_Arm']) assert.ok(body.nodes.some(n => n.name === id), id);
   assert.equal(body.skins[0].joints.length, 65);
   assert.ok(tris(body) <= 12000 && tris(glb('model06-shield.glb')) <= 2500);
+});
+test('石破預設啟用，保留舊版回退，4-1 優先預載角色與背盾', async () => {
+  const {shipoOn} = await import('../../js/core/config.js');
+  const {stagePriority} = await import('../../js/core/preload.js');
+  const prev=globalThis.location.search;
+  try {
+    for (const query of ['', '?lang=zh-Hant', '?shipo=new', '?quickpass=1']) {
+      globalThis.location.search=query;
+      assert.equal(shipoOn(),true);
+    }
+    globalThis.location.search='?shipo=old';
+    assert.equal(shipoOn(),false);
+  } finally { globalThis.location.search=prev; }
+  for(const name of ['model06','model06-shield'])
+    assert.equal(stagePriority('4-1','assets/runtime/models/'+name+'.glb'),1);
 });

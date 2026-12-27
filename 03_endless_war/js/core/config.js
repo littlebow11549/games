@@ -25,8 +25,8 @@ export const HERO_ORDER = ['weiyan', 'shenting', 'baizhi'];
 
 // 預警貼圖（assets/runtime/pic/fx/fx_telegraph_*）：填色用 mask 乘上 tint，所以預警紅可在這裡調（或換 mask／貼圖檔）。
 export const TELE = { tint: COLORS.warn, fillOpacity: 0.5, artOpacity: 0.92 };
-// Preview: Shi Po fights only with ?shipo=new until his in-stage look is approved.
-export const shipoOn = () => typeof location !== 'undefined' && new URLSearchParams(location.search).get('shipo') === 'new';
+// Shi Po joins at the prison rescue. The old route is a rollback only.
+export const shipoOn = () => typeof location === 'undefined' || new URLSearchParams(location.search).get('shipo') !== 'old';
 // Keep model selection independent of terrain, GUI, and campaign save selection.
 export function fourMode(){
   const q=new URLSearchParams(typeof location==='undefined'?'':location.search);

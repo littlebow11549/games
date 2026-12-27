@@ -180,7 +180,7 @@ export async function levelArt(id) {
 // spawning waves, including on retries. Failed reads must surface in Loading.
 const warmedEnemies = new Map();
 export const xiangliuArt = () => load('beast02');
-export async function prepareStageArt(id) {
+export async function prepareStageArt(id, party = []) {
   const actors = ['model01','model02','model03','enemy01','enemy02','enemy03','enemy04'];
   if (id === '1-1') actors.push('enemy06', 'prop_nestcore');
   if (id === '1-2') actors.push('enemy05', 'enemy07', 'enemy09', 'beast01');
@@ -196,7 +196,7 @@ export async function prepareStageArt(id) {
   }
   if (id==='3-1') bodies.push(moonMazeArt(),hailanPlayerArt());
   if (id==='4-1' || id==='4-2' || id==='5-1' || id==='5-2') bodies.push(moonMazeArt());
-  if (id==='4-1' && ASSETS.model06?.status==='ready') bodies.push(shipoArt());
+  if ((id==='4-1' || party.includes('shipo')) && ASSETS.model06?.status==='ready') bodies.push(shipoArt());
   if (stageAsset[id]) actors.push(stageAsset[id]);
   const surfaces = Promise.all([warmTerrain(id), id==='6-1' && prepareMirrorArt()]);
   await Promise.all([surfaces, ...actors.map(async key => {

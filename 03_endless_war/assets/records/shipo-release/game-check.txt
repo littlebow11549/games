@@ -1,0 +1,18 @@
+start weiyan:130 baizhi:95 yueli:105 | active weiyan | idle | false
+joined weiyan:130 baizhi:95 shipo:170 | active shipo | idle | true
+03-punch punch_right | 0.03 | 0 | {"hp":25.5,"sec":0.9000000000000032} | 91/105 st1 ta0.0 105/105 st1 ta0.0
+04-heavy punch_finish | 0.02 | 0 | {"hp":25.5,"sec":0.8333333333333364} | 75/105 st1 ta0.0 105/105 st1 ta0.0
+05-guard guard_hold | 0.48 | 1 | null | 105/105 st1 ta0.0 105/105 st1 ta0.0
+06-guard-run guard_run | 0.37 | 1 | null | 105/105 st1 ta0.0 105/105 st1 ta0.0
+07-guard-slam guard_bash | 0.12 | 0.8974358974358974 | null | 75/105 st1 ta0.0 105/105 st1 ta0.0
+08-quake quake | 0.13 | 0 | null | 66/105 st1 ta0.0 79/105 st1 ta0.0
+09-landing arrival | 0.18 | 1 | {"hp":25.5,"sec":1.8166666666666673} | 105/105 st1 ta1.8 105/105 st1 ta1.8
+10-roll roll | 0.14 | 0 | {"hp":25.5,"sec":1.6333333333333346} | 105/105 st1 ta0.0 105/105 st1 ta0.0
+damage from 20 {"open":17,"front":5.1,"back":17,"shotFront":0,"shotBack":17}
+11-ult hurt | 0.10 | 0 | null | 105/105 st1 ta0.0 105/105 st1 ta0.0
+ult done [{"hp":59.49999999999999,"sec":8},true,99.79166666666667,[]]
+switched weiyan:130 baizhi:95 shipo:170 | active weiyan | idle | false
+back weiyan:130 baizhi:95 shipo:170 | active shipo | idle | true
+restart weiyan:130 baizhi:95 yueli:105 | active weiyan | idle | false
+model06 requests model06.glb?v=20261227shipo1 model06-shield.glb?v=20261227shipo1
+err none

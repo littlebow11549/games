@@ -1,8 +1,8 @@
 // OUT=dir [OFF=1] [W=390 H=844] node shipo.cjs — Shi Po joins in the 4-1 holding cell, then every move once.
-// OFF=1 leaves ?shipo=new out, to confirm the released stage does not change.
+// OFF=1 checks the legacy route. The release test uses the normal URL.
 const fs=require('fs');const {L,open,enter,go}=require('./g.cjs');
 const OUT=process.env.OUT||'.',W=+(process.env.W||390),H=+(process.env.H||844),OFF=!!process.env.OFF,tag=(OFF?'-off':'')+(W===390?'':'-'+W);
-(async()=>{const b=await L.launch();const p=await open(b,{w:W,h:H,save:L.SAVE(6),q:OFF?{}:{shipo:'new'}});const F=p.F;const got=[];p.on('request',r=>/model06/.test(r.url())&&got.push(r.url().split('/').pop()));
+(async()=>{const b=await L.launch();const p=await open(b,{w:W,h:H,save:L.SAVE(6),q:OFF?{shipo:'old'}:{}});const F=p.F;const got=[];p.on('request',r=>/model06/.test(r.url())&&got.push(r.url().split('/').pop()));
 await enter(p,4,'4-1');await go(p);await p.waitForTimeout(700);
 await F.evaluate(()=>{window.__R=__G.renderer.render.bind(__G.renderer)});
 await F.evaluate(fs.readFileSync(__dirname+'/bot31.js','utf8'));
@@ -14,7 +14,13 @@ const team=()=>F.evaluate(()=>[__G.party.heroes.map(h=>h.id+':'+Math.round(h.hp)
 console.log('start',await team());
 await F.evaluate(()=>{const g=__G;g.party.place(54,20);g.camRig.snap(54,20);g.stage.current=null;g.party.iframe=99});await run(2);
 for(let i=0;i<40&&await F.evaluate(()=>!!__G.stage.sealed);i++){await F.evaluate(()=>{__G.party.iframe=99;for(const f of __G.foes)if(!f.dead){f.invuln=false;f.die()}});await run(.5)}
-console.log('joined',await team());await shot('01-join');
+console.log('joined',await team());
+await F.evaluate(off=>{
+  const h=__G.party.active, m=h.mesh;
+  if(off ? h.id==='shipo' : h.id!=='shipo'||!m.visible||!m.userData.artHero?.shell||
+    Math.hypot(m.position.x-h.x,m.position.z-h.z)>.01) throw Error('Unexpected rescue state');
+}, OFF);
+await shot('01-join');
 if(!OFF){await F.evaluate(()=>{const g=__G;window.__hold=true;const up=g.party.update.bind(g.party);g.party.update=(dt,i)=>up(dt,window.__mv?Object.create(i,{move:{get:()=>window.__mv},pressed:{value:()=>false},held:{value:()=>false}}):i);g.party.iframe=0;g.party.place(54,19);g.camRig.snap(54,19);window.__foe=(id,x,z)=>{const f=g.stage.spawnNow(id,x,z);f.room='prison';f.stun=99;return f}});
  const act=async(name,fn,sec)=>{await F.evaluate(()=>{const g=__G,P=g.party;for(const f of g.foes)if(!f.dead)f.die();P.active.cds={};P.dodgeWin=0;P.dodge=null;P.atkLock=0;P.active.combo=0;P.castLock=0;P.place(54,19);P.active.face={x:.7,z:.7};__foe('enemy07',55.4,20.6);__foe('enemy07',56.8,21.8)});await run(.05);await F.evaluate(fn);await run(sec);
   const r=await F.evaluate(()=>{const a=__G.party.active.mesh.userData.artHero;return [a?.current?.getClip().name,a?.current?.time.toFixed(2),a?.shell?.blend,JSON.stringify(__G.party.barrier),__G.foes.filter(f=>!f.dead).map(f=>Math.round(f.hp)+'/'+Math.round(f.maxHp)+' st'+(f.stun>0?1:0)+' ta'+(f.taunted??0).toFixed(1)).join(' ')].join(' | ')});console.log(name,r);await shot(name)};

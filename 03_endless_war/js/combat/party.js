@@ -54,6 +54,8 @@ export class Party {
     this.freshen(h, x, z);
     this.bf.refresh(); h.hp = h.maxHp;
     this.switchTo(i, true);
+    // A rescue can pause for dialogue before the next combat tick.
+    this.syncMesh();
     return h;
   }
 

@@ -54,7 +54,7 @@ test('4-1 接在 3-2 之後：正式關卡、劇情三人隊伍、沈霆不在�
   for (const id of ['1-1', '1-2', '2-1', '2-2', '3-1', '3-2']) save.markClear(id);
   save.data.team = ['weiyan', 'shenting', 'baizhi'];
   assert.ok(!teamFor(save, heroes, { '4-1': d }, '4-1').includes('shenting'));
-  assert.ok(!pickable(save, heroes).includes('shipo'), '石破沒有戰鬥模型，不能出擊');
+  assert.ok(!pickable(save, heroes).includes('shipo'), '救援前不可提前編入石破');
 });
 
 test('舊存檔直接進 4-1，過關紀錄與碎片保留', () => {

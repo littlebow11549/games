@@ -231,7 +231,14 @@ async function boot() {
       ...options, shownFilms:shown ? ['dock'] : [],
     });
   };
-  const prepareArt = id => Promise.all([prepareStageArt(id), flags.four?.prepareStage(id)]);
+  const prepareArt = id => {
+    const team = teamFor(save, combat.heroes.heroes, levels, id);
+    const shipo = (id === '4-1' || team.includes('shipo')) && heroReady(combat.heroes.heroes, 'shipo');
+    return Promise.all([
+      prepareStageArt(id, team), flags.four?.prepareStage(id),
+      shipo && decodeAhead(['assets/runtime/pic/portraits/avatar_shipo.webp?v=' + version]),
+    ]);
+  };
   const loadStage = async (id, resume = false) => {
     entering = true;
     preloadStage(id);
