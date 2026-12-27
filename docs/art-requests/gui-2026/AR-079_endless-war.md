@@ -54,3 +54,7 @@
 
 ## AR-110 第 1 項交付（2026-12-27）
 59/59 個獨立 2× RGBA PNG 候選已交，51 個 SVG 母稿、5 個原生徽章與 3 個玉球、原始提示詞均保留；尺寸、8 px 透明邊與 12 個插畫孔洞全數驗證，8 組向量狀態輪廓一致。見 [完整清單、9-slice、QA 與再生方式](../../../03_endless_war/assets/source/pic/gui_v2/README_AR079_components_v1.md)、[總覽](../../../03_endless_war/assets/source/pic/gui_v2/AR079_components_board_v1.png)。V1 尚未逐頁認可；不改程式、不改正式圖、不扣點。由 Claude 接入預覽後請熊隊長確認。
+
+
+## AR-079 接入候選（2026-12-27）
+GPT 直接接入 opt-in ?gui=ar079；59 元件來源與執行檔 SHA 相等、九宮格與狀態映射，13 個實機評測頁已擷取。正式預設未替換、零點。見 [實裝交接](../../handoffs/2026-12-27-ar079-game-preview.md)；熊隊長待逐頁確認，補決戰互動驗證。

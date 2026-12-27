@@ -1,0 +1,1461 @@
+[
+  {
+    "w": 390,
+    "h": 844,
+    "lang": "zh-Hant",
+    "gate": true,
+    "shots": [
+      {
+        "label": "01-title",
+        "viewport": [
+          390,
+          844
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            64,
+            64
+          ],
+          [
+            "attack",
+            64,
+            64
+          ],
+          [
+            "dodge",
+            64,
+            64
+          ],
+          [
+            "skill",
+            64,
+            64
+          ],
+          [
+            "switch",
+            64,
+            64
+          ],
+          [
+            "ult",
+            64,
+            64
+          ],
+          [
+            "bond",
+            64,
+            64
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "02-map",
+        "viewport": [
+          390,
+          844
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            64,
+            64
+          ],
+          [
+            "attack",
+            64,
+            64
+          ],
+          [
+            "dodge",
+            64,
+            64
+          ],
+          [
+            "skill",
+            64,
+            64
+          ],
+          [
+            "switch",
+            64,
+            64
+          ],
+          [
+            "ult",
+            64,
+            64
+          ],
+          [
+            "bond",
+            64,
+            64
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "03-stage",
+        "viewport": [
+          390,
+          844
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            64,
+            64
+          ],
+          [
+            "attack",
+            64,
+            64
+          ],
+          [
+            "dodge",
+            64,
+            64
+          ],
+          [
+            "skill",
+            64,
+            64
+          ],
+          [
+            "switch",
+            64,
+            64
+          ],
+          [
+            "ult",
+            64,
+            64
+          ],
+          [
+            "bond",
+            64,
+            64
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "04-team",
+        "viewport": [
+          390,
+          844
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            64,
+            64
+          ],
+          [
+            "attack",
+            64,
+            64
+          ],
+          [
+            "dodge",
+            64,
+            64
+          ],
+          [
+            "skill",
+            64,
+            64
+          ],
+          [
+            "switch",
+            64,
+            64
+          ],
+          [
+            "ult",
+            64,
+            64
+          ],
+          [
+            "bond",
+            64,
+            64
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "settings",
+        "viewport": [
+          390,
+          844
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            64,
+            64
+          ],
+          [
+            "attack",
+            64,
+            64
+          ],
+          [
+            "dodge",
+            64,
+            64
+          ],
+          [
+            "skill",
+            64,
+            64
+          ],
+          [
+            "switch",
+            64,
+            64
+          ],
+          [
+            "ult",
+            64,
+            64
+          ],
+          [
+            "bond",
+            64,
+            64
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "05-story",
+        "viewport": [
+          390,
+          844
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            64,
+            64
+          ],
+          [
+            "attack",
+            64,
+            64
+          ],
+          [
+            "dodge",
+            64,
+            64
+          ],
+          [
+            "skill",
+            64,
+            64
+          ],
+          [
+            "switch",
+            64,
+            64
+          ],
+          [
+            "ult",
+            64,
+            64
+          ],
+          [
+            "bond",
+            64,
+            64
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "06-brief",
+        "viewport": [
+          390,
+          844
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            64,
+            64
+          ],
+          [
+            "attack",
+            64,
+            64
+          ],
+          [
+            "dodge",
+            64,
+            64
+          ],
+          [
+            "skill",
+            64,
+            64
+          ],
+          [
+            "switch",
+            64,
+            64
+          ],
+          [
+            "ult",
+            64,
+            64
+          ],
+          [
+            "bond",
+            64,
+            64
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "07-combat",
+        "viewport": [
+          390,
+          844
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            64,
+            64
+          ],
+          [
+            "attack",
+            64,
+            64
+          ],
+          [
+            "dodge",
+            64,
+            64
+          ],
+          [
+            "skill",
+            64,
+            64
+          ],
+          [
+            "switch",
+            64,
+            64
+          ],
+          [
+            "ult",
+            64,
+            64
+          ],
+          [
+            "bond",
+            64,
+            64
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "08-pause",
+        "viewport": [
+          390,
+          844
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            64,
+            64
+          ],
+          [
+            "attack",
+            64,
+            64
+          ],
+          [
+            "dodge",
+            64,
+            64
+          ],
+          [
+            "skill",
+            64,
+            64
+          ],
+          [
+            "switch",
+            64,
+            64
+          ],
+          [
+            "ult",
+            64,
+            64
+          ],
+          [
+            "bond",
+            64,
+            64
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "09-blessing",
+        "viewport": [
+          390,
+          844
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            64,
+            64
+          ],
+          [
+            "attack",
+            64,
+            64
+          ],
+          [
+            "dodge",
+            64,
+            64
+          ],
+          [
+            "skill",
+            64,
+            64
+          ],
+          [
+            "switch",
+            64,
+            64
+          ],
+          [
+            "ult",
+            64,
+            64
+          ],
+          [
+            "bond",
+            64,
+            64
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "10-boss",
+        "viewport": [
+          390,
+          844
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            64,
+            64
+          ],
+          [
+            "attack",
+            64,
+            64
+          ],
+          [
+            "dodge",
+            64,
+            64
+          ],
+          [
+            "skill",
+            64,
+            64
+          ],
+          [
+            "switch",
+            64,
+            64
+          ],
+          [
+            "ult",
+            64,
+            64
+          ],
+          [
+            "bond",
+            64,
+            64
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "11-win",
+        "viewport": [
+          390,
+          844
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            64,
+            64
+          ],
+          [
+            "attack",
+            64,
+            64
+          ],
+          [
+            "dodge",
+            64,
+            64
+          ],
+          [
+            "skill",
+            64,
+            64
+          ],
+          [
+            "switch",
+            64,
+            64
+          ],
+          [
+            "ult",
+            64,
+            64
+          ],
+          [
+            "bond",
+            64,
+            64
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "12-lose",
+        "viewport": [
+          390,
+          844
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            64,
+            64
+          ],
+          [
+            "attack",
+            64,
+            64
+          ],
+          [
+            "dodge",
+            64,
+            64
+          ],
+          [
+            "skill",
+            64,
+            64
+          ],
+          [
+            "switch",
+            64,
+            64
+          ],
+          [
+            "ult",
+            64,
+            64
+          ],
+          [
+            "bond",
+            64,
+            64
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "13-duel",
+        "viewport": [
+          844,
+          390
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            76,
+            76
+          ],
+          [
+            "attack",
+            76,
+            76
+          ],
+          [
+            "dodge",
+            76,
+            76
+          ],
+          [
+            "skill",
+            76,
+            76
+          ],
+          [
+            "switch",
+            76,
+            76
+          ],
+          [
+            "ult",
+            76,
+            76
+          ],
+          [
+            "bond",
+            76,
+            76
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "13-duel-later",
+        "viewport": [
+          844,
+          390
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            76,
+            76
+          ],
+          [
+            "attack",
+            76,
+            76
+          ],
+          [
+            "dodge",
+            76,
+            76
+          ],
+          [
+            "skill",
+            76,
+            76
+          ],
+          [
+            "switch",
+            76,
+            76
+          ],
+          [
+            "ult",
+            76,
+            76
+          ],
+          [
+            "bond",
+            76,
+            76
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      }
+    ],
+    "errors": [],
+    "hits": [
+      "ew_gui_hud_ally.png",
+      "ew_gui_hud_objective.png",
+      "ew_gui_icon_pause.png",
+      "ew_gui_button_tool_normal.png",
+      "ew_gui_icon_settings.png",
+      "ew_gui_icon_replay.png",
+      "ew_gui_icon_music.png",
+      "ew_gui_button_primary_normal.png",
+      "ew_gui_button_secondary_normal.png",
+      "ew_gui_button_primary_pressed.png",
+      "ew_gui_button_secondary_pressed.png",
+      "ew_gui_icon_back.png",
+      "ew_gui_map_label.png",
+      "ew_gui_map_marker_available.png",
+      "ew_gui_map_marker_current.png",
+      "ew_gui_stage_normal_selected.png",
+      "ew_gui_stage_boss_available.png",
+      "ew_gui_hero_selected.png",
+      "ew_gui_panel_window.png",
+      "ew_gui_icon_close.png",
+      "ew_gui_hero_available.png",
+      "ew_gui_button_tool_pressed.png",
+      "ew_gui_option_selected.png",
+      "ew_gui_seal_pause.png",
+      "ew_gui_option_normal.png",
+      "ew_gui_toggle_off.png",
+      "ew_gui_slider_track.png",
+      "ew_gui_slider_knob.png",
+      "ew_gui_panel_dialogue.png",
+      "ew_gui_hud_minimap.png",
+      "ew_gui_hud_room.png",
+      "ew_gui_seal_mission.png",
+      "ew_gui_blessing_legendary.png",
+      "ew_gui_seal_blessing.png",
+      "ew_gui_blessing_common.png",
+      "ew_gui_blessing_rare.png",
+      "ew_gui_hud_boss.png",
+      "ew_gui_banner_victory.png",
+      "ew_gui_seal_victory.png",
+      "ew_gui_panel_defeat.png",
+      "ew_gui_banner_defeat.png",
+      "ew_gui_seal_defeat.png",
+      "ew_gui_duel_hint.png",
+      "ew_gui_duel_status.png",
+      "ew_gui_orb_normal.png"
+    ]
+  },
+  {
+    "w": 320,
+    "h": 568,
+    "lang": "en",
+    "gate": true,
+    "shots": [
+      {
+        "label": "01-title",
+        "viewport": [
+          320,
+          568
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            59,
+            59
+          ],
+          [
+            "attack",
+            59,
+            59
+          ],
+          [
+            "dodge",
+            59,
+            59
+          ],
+          [
+            "skill",
+            59,
+            59
+          ],
+          [
+            "switch",
+            59,
+            59
+          ],
+          [
+            "ult",
+            59,
+            59
+          ],
+          [
+            "bond",
+            59,
+            59
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "02-map",
+        "viewport": [
+          320,
+          568
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            59,
+            59
+          ],
+          [
+            "attack",
+            59,
+            59
+          ],
+          [
+            "dodge",
+            59,
+            59
+          ],
+          [
+            "skill",
+            59,
+            59
+          ],
+          [
+            "switch",
+            59,
+            59
+          ],
+          [
+            "ult",
+            59,
+            59
+          ],
+          [
+            "bond",
+            59,
+            59
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "03-stage",
+        "viewport": [
+          320,
+          568
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            59,
+            59
+          ],
+          [
+            "attack",
+            59,
+            59
+          ],
+          [
+            "dodge",
+            59,
+            59
+          ],
+          [
+            "skill",
+            59,
+            59
+          ],
+          [
+            "switch",
+            59,
+            59
+          ],
+          [
+            "ult",
+            59,
+            59
+          ],
+          [
+            "bond",
+            59,
+            59
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "04-team",
+        "viewport": [
+          320,
+          568
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            59,
+            59
+          ],
+          [
+            "attack",
+            59,
+            59
+          ],
+          [
+            "dodge",
+            59,
+            59
+          ],
+          [
+            "skill",
+            59,
+            59
+          ],
+          [
+            "switch",
+            59,
+            59
+          ],
+          [
+            "ult",
+            59,
+            59
+          ],
+          [
+            "bond",
+            59,
+            59
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "settings",
+        "viewport": [
+          320,
+          568
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            59,
+            59
+          ],
+          [
+            "attack",
+            59,
+            59
+          ],
+          [
+            "dodge",
+            59,
+            59
+          ],
+          [
+            "skill",
+            59,
+            59
+          ],
+          [
+            "switch",
+            59,
+            59
+          ],
+          [
+            "ult",
+            59,
+            59
+          ],
+          [
+            "bond",
+            59,
+            59
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      }
+    ],
+    "errors": [],
+    "hits": [
+      "ew_gui_hud_ally.png",
+      "ew_gui_hud_objective.png",
+      "ew_gui_icon_pause.png",
+      "ew_gui_button_tool_normal.png",
+      "ew_gui_icon_settings.png",
+      "ew_gui_icon_replay.png",
+      "ew_gui_icon_music.png",
+      "ew_gui_button_primary_normal.png",
+      "ew_gui_button_secondary_normal.png",
+      "ew_gui_button_primary_pressed.png",
+      "ew_gui_button_secondary_pressed.png",
+      "ew_gui_icon_back.png",
+      "ew_gui_map_marker_current.png",
+      "ew_gui_map_marker_available.png",
+      "ew_gui_map_label.png",
+      "ew_gui_stage_boss_available.png",
+      "ew_gui_stage_normal_selected.png",
+      "ew_gui_hero_selected.png",
+      "ew_gui_hero_available.png",
+      "ew_gui_panel_window.png",
+      "ew_gui_icon_close.png",
+      "ew_gui_button_tool_pressed.png",
+      "ew_gui_option_normal.png",
+      "ew_gui_option_selected.png",
+      "ew_gui_toggle_off.png",
+      "ew_gui_seal_pause.png",
+      "ew_gui_slider_track.png",
+      "ew_gui_slider_knob.png"
+    ]
+  },
+  {
+    "w": 1440,
+    "h": 900,
+    "lang": "ja",
+    "gate": true,
+    "shots": [
+      {
+        "label": "01-title",
+        "viewport": [
+          513,
+          912
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            76,
+            76
+          ],
+          [
+            "attack",
+            76,
+            76
+          ],
+          [
+            "dodge",
+            76,
+            76
+          ],
+          [
+            "skill",
+            76,
+            76
+          ],
+          [
+            "switch",
+            76,
+            76
+          ],
+          [
+            "ult",
+            76,
+            76
+          ],
+          [
+            "bond",
+            76,
+            76
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "02-map",
+        "viewport": [
+          513,
+          912
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            76,
+            76
+          ],
+          [
+            "attack",
+            76,
+            76
+          ],
+          [
+            "dodge",
+            76,
+            76
+          ],
+          [
+            "skill",
+            76,
+            76
+          ],
+          [
+            "switch",
+            76,
+            76
+          ],
+          [
+            "ult",
+            76,
+            76
+          ],
+          [
+            "bond",
+            76,
+            76
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "03-stage",
+        "viewport": [
+          513,
+          912
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            76,
+            76
+          ],
+          [
+            "attack",
+            76,
+            76
+          ],
+          [
+            "dodge",
+            76,
+            76
+          ],
+          [
+            "skill",
+            76,
+            76
+          ],
+          [
+            "switch",
+            76,
+            76
+          ],
+          [
+            "ult",
+            76,
+            76
+          ],
+          [
+            "bond",
+            76,
+            76
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "04-team",
+        "viewport": [
+          513,
+          912
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            76,
+            76
+          ],
+          [
+            "attack",
+            76,
+            76
+          ],
+          [
+            "dodge",
+            76,
+            76
+          ],
+          [
+            "skill",
+            76,
+            76
+          ],
+          [
+            "switch",
+            76,
+            76
+          ],
+          [
+            "ult",
+            76,
+            76
+          ],
+          [
+            "bond",
+            76,
+            76
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      },
+      {
+        "label": "settings",
+        "viewport": [
+          513,
+          912
+        ],
+        "gate": "1",
+        "ver": "20261226t4r1",
+        "over": 0,
+        "pad": [
+          [
+            "cycleTarget",
+            76,
+            76
+          ],
+          [
+            "attack",
+            76,
+            76
+          ],
+          [
+            "dodge",
+            76,
+            76
+          ],
+          [
+            "skill",
+            76,
+            76
+          ],
+          [
+            "switch",
+            76,
+            76
+          ],
+          [
+            "ult",
+            76,
+            76
+          ],
+          [
+            "bond",
+            76,
+            76
+          ],
+          [
+            "interact",
+            0,
+            0
+          ]
+        ],
+        "css": true
+      }
+    ],
+    "errors": [],
+    "hits": [
+      "ew_gui_hud_ally.png",
+      "ew_gui_icon_pause.png",
+      "ew_gui_hud_objective.png",
+      "ew_gui_button_tool_normal.png",
+      "ew_gui_icon_settings.png",
+      "ew_gui_icon_music.png",
+      "ew_gui_icon_replay.png",
+      "ew_gui_button_secondary_normal.png",
+      "ew_gui_button_primary_normal.png",
+      "ew_gui_button_primary_pressed.png",
+      "ew_gui_icon_back.png",
+      "ew_gui_button_secondary_pressed.png",
+      "ew_gui_map_marker_current.png",
+      "ew_gui_map_label.png",
+      "ew_gui_map_marker_available.png",
+      "ew_gui_hero_selected.png",
+      "ew_gui_stage_boss_available.png",
+      "ew_gui_stage_normal_selected.png",
+      "ew_gui_icon_close.png",
+      "ew_gui_hero_available.png",
+      "ew_gui_panel_window.png",
+      "ew_gui_button_tool_pressed.png",
+      "ew_gui_option_selected.png",
+      "ew_gui_option_normal.png",
+      "ew_gui_toggle_off.png",
+      "ew_gui_seal_pause.png",
+      "ew_gui_slider_track.png",
+      "ew_gui_slider_knob.png"
+    ]
+  }
+]

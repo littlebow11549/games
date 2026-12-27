@@ -901,3 +901,7 @@ The 2026-12-13 continuous exploration score remains available via `?music=old`. 
 熊隊長核准四本體造型，零追加扣點。中央總監 → 角色動作、美術收檔 → release/ew-four。rig_kui、rig_pao、rig_di 分別處理夔、狍鴞、帝江，中央負責小獸、共用輸出、接入與驗收。使用 74206d9 原始高模清單，先驗證分卷與內嵌貼圖，依 character-rig、character-clips、E14、E47 和 AR-039，保留原稿，離線減面、從原材質重烘和非人形權重，先驗待機與代表攻擊，再驗其餘原地動作。僅評測開關可載入。檢查嘴、接地、四肢與配件、同鏡頭比對、實際遊戲流程，未經實機認可不上正式版。
 
 R1 已接入評測。近遠各四份 GLB，詳見[遊戲比對與動作驗收](../docs/handoffs/2026-12-26-endless-war-tripo4-runtime.md)。一般入口不下載本批模型，正式啟用仍需熊隊長核准。
+
+
+## AR-079 GUI Preview (2026-12-27)
+Opt-in only via ?gui=ar079. Existing artwork, seven battle keys, joystick, world map/character art and mechanics are unchanged. Scope: UI surface mapping, semantic state labels, preserved image apertures; staging preview before visual approval. Shared skills: threejs-game-ui-designer, game-ui-art, mobile-viewport; no new model/audio/art generation.

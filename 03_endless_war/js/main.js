@@ -314,6 +314,13 @@ async function boot() {
       const ok = unlocked(id);
       b.type = 'button'; b.dataset.stage = id; b.disabled = !ok;
       b.innerHTML = `<b>${id}</b><span>${hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : levels[id].title.split('・').pop()}</span>${!ok ? `<small>${t('menu.locked')}</small>` : missing.includes(id) ? `<small class="no-shard">${t('menu.noShard')}</small>` : ''}`;
+      if (document.documentElement.dataset.guiAr079 === '1') {
+        const art = document.createElement('img');
+        art.className = 'ar079-stage-art'; art.alt = ''; art.draggable = false;
+        art.src = 'assets/runtime/pic/' + (KEYART[id] || KEYART['1-1']) + '?v=' + V;
+        b.dataset.guiStage = id.endsWith('-2') || id === '6-1' ? 'boss' : 'normal';
+        b.append(art);
+      }
       b.addEventListener('click', () => { const d = Math.sign(order.indexOf(id) - order.indexOf(picked)); picked = id; paintBrief(d); });
       box.appendChild(b);
     }
@@ -333,6 +340,13 @@ async function boot() {
   const map = mountWorldMap($('#worldmap'), {
     version: V,
     isOpen: zone => zoneStages(zone).some(unlocked),
+    markerState: zone => {
+      const ids = zoneStages(zone);
+      if (!ids.some(unlocked)) return 'locked';
+      if (ids.every(id => save.data.cleared.includes(id))) return 'cleared';
+      const next = order.find(id => unlocked(id) && !save.data.cleared.includes(id));
+      return next && zoneOf(next) === zone ? 'current' : 'available';
+    },
     shards: () => save.data.cleared.length || save.data.shards.length ? save.shardProgress(combat.progression) : null,
     onZone: zone => {
       const available = zoneStages(zone).filter(unlocked);

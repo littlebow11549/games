@@ -1,0 +1,391 @@
+/* AR-079 artwork only. The no-query game does not load this file. No controls, hit boxes, game or save logic changed. */
+
+html[data-gui-ar079="1"] #title #title-start,
+html[data-gui-ar079="1"] #menu #menu-start,
+html[data-gui-ar079="1"] #overlay .ov-actions > button:first-child,
+html[data-gui-ar079="1"] .tp-foot .tp-go,
+html[data-gui-ar079="1"] #review-confirm button[value=enter],
+html[data-gui-ar079="1"] #kj .end.on button:last-child,
+html[data-gui-ar079="1"] #kj .end.on[data-result=lose] button:first-child,
+html[data-gui-ar079="1"] .kj-pause-actions button:not(.kj-return) { background:none !important; border:12px solid transparent !important; border-image:url("../assets/runtime/pic/gui_ar079/ew_gui_button_primary_normal.png") 52 100 52 100 fill stretch !important; border-image-width:12px !important; border-radius:0 !important; clip-path:none !important; box-shadow:none !important; color:#fff6dd !important; text-shadow:0 1px 2px #071018 !important; }
+
+html[data-gui-ar079="1"] #title #title-start:active,
+html[data-gui-ar079="1"] #menu #menu-start:active,
+html[data-gui-ar079="1"] #overlay .ov-actions > button:first-child:active,
+html[data-gui-ar079="1"] .tp-foot .tp-go:active,
+html[data-gui-ar079="1"] #review-confirm button[value=enter]:active,
+html[data-gui-ar079="1"] #kj .end.on button:last-child:active,
+html[data-gui-ar079="1"] #kj .end.on[data-result=lose] button:first-child:active,
+html[data-gui-ar079="1"] .kj-pause-actions button:not(.kj-return):active { background:none !important; border:12px solid transparent !important; border-image:url("../assets/runtime/pic/gui_ar079/ew_gui_button_primary_pressed.png") 52 100 52 100 fill stretch !important; border-image-width:12px !important; border-radius:0 !important; clip-path:none !important; box-shadow:none !important; color:#f6fff3 !important; }
+
+html[data-gui-ar079="1"] #title #title-start:disabled,
+html[data-gui-ar079="1"] #menu #menu-start:disabled,
+html[data-gui-ar079="1"] #overlay .ov-actions > button:first-child:disabled,
+html[data-gui-ar079="1"] .tp-foot .tp-go:disabled,
+html[data-gui-ar079="1"] #review-confirm button[value=enter]:disabled,
+html[data-gui-ar079="1"] #kj .end.on button:last-child:disabled,
+html[data-gui-ar079="1"] #kj .end.on[data-result=lose] button:first-child:disabled,
+html[data-gui-ar079="1"] .kj-pause-actions button:not(.kj-return):disabled { background:none !important; border:12px solid transparent !important; border-image:url("../assets/runtime/pic/gui_ar079/ew_gui_button_primary_disabled.png") 52 100 52 100 fill stretch !important; border-image-width:12px !important; border-radius:0 !important; clip-path:none !important; box-shadow:none !important; color:#c2c9cc !important; }
+
+html[data-gui-ar079="1"] #team-edit,
+html[data-gui-ar079="1"] #title-replay,
+html[data-gui-ar079="1"] #opening #op-skip,
+html[data-gui-ar079="1"] #overlay .ov-actions > button:not(:first-child),
+html[data-gui-ar079="1"] .tp-foot button:not(.tp-go),
+html[data-gui-ar079="1"] #review-confirm button[value=cancel],
+html[data-gui-ar079="1"] #story .st-actions button,
+html[data-gui-ar079="1"] #story .st-skip,
+html[data-gui-ar079="1"] #story .st-map,
+html[data-gui-ar079="1"] #kj .end.on[data-result=lose] button:last-child,
+html[data-gui-ar079="1"] .kj-pause-actions .kj-return { background:none !important; border:10px solid transparent !important; border-image:url("../assets/runtime/pic/gui_ar079/ew_gui_button_secondary_normal.png") 44 100 44 100 fill stretch !important; border-image-width:10px !important; border-radius:0 !important; clip-path:none !important; box-shadow:none !important; color:#fff6dd !important; text-shadow:0 1px 2px #071018 !important; }
+
+html[data-gui-ar079="1"] #team-edit:active,
+html[data-gui-ar079="1"] #title-replay:active,
+html[data-gui-ar079="1"] #opening #op-skip:active,
+html[data-gui-ar079="1"] #overlay .ov-actions > button:not(:first-child):active,
+html[data-gui-ar079="1"] .tp-foot button:not(.tp-go):active,
+html[data-gui-ar079="1"] #review-confirm button[value=cancel]:active,
+html[data-gui-ar079="1"] #story .st-actions button:active,
+html[data-gui-ar079="1"] #story .st-skip:active,
+html[data-gui-ar079="1"] #story .st-map:active,
+html[data-gui-ar079="1"] #kj .end.on[data-result=lose] button:last-child:active,
+html[data-gui-ar079="1"] .kj-pause-actions .kj-return:active { background:none !important; border:10px solid transparent !important; border-image:url("../assets/runtime/pic/gui_ar079/ew_gui_button_secondary_pressed.png") 44 100 44 100 fill stretch !important; border-image-width:10px !important; border-radius:0 !important; clip-path:none !important; box-shadow:none !important; color:#f6fff3 !important; }
+
+html[data-gui-ar079="1"] #team-edit:disabled,
+html[data-gui-ar079="1"] #title-replay:disabled,
+html[data-gui-ar079="1"] #opening #op-skip:disabled,
+html[data-gui-ar079="1"] #overlay .ov-actions > button:not(:first-child):disabled,
+html[data-gui-ar079="1"] .tp-foot button:not(.tp-go):disabled,
+html[data-gui-ar079="1"] #review-confirm button[value=cancel]:disabled,
+html[data-gui-ar079="1"] #story .st-actions button:disabled,
+html[data-gui-ar079="1"] #story .st-skip:disabled,
+html[data-gui-ar079="1"] #story .st-map:disabled,
+html[data-gui-ar079="1"] #kj .end.on[data-result=lose] button:last-child:disabled,
+html[data-gui-ar079="1"] .kj-pause-actions .kj-return:disabled { background:none !important; border:10px solid transparent !important; border-image:url("../assets/runtime/pic/gui_ar079/ew_gui_button_secondary_disabled.png") 44 100 44 100 fill stretch !important; border-image-width:10px !important; border-radius:0 !important; clip-path:none !important; box-shadow:none !important; color:#c2c9cc !important; }
+
+html[data-gui-ar079="1"] #title #title-start[data-caption] > span { position:static !important; transform:none !important; color:#fff6dd !important; background:none !important; width:auto !important; font:900 clamp(21px,6vw,29px)/1.2 system-ui,sans-serif !important; padding:0 !important; }
+
+html[data-gui-ar079="1"] #title #title-start::before,
+html[data-gui-ar079="1"] #title #title-start::after,
+html[data-gui-ar079="1"] #menu #menu-start::before,
+html[data-gui-ar079="1"] #menu #menu-start::after { content:none !important; }
+
+html[data-gui-ar079="1"] #title #title-start,
+html[data-gui-ar079="1"] #menu #menu-start { padding:2px 14px !important; }
+
+html[data-gui-ar079="1"] #title .ew-tool,
+html[data-gui-ar079="1"] #worldmap .ew-tool,
+html[data-gui-ar079="1"] #menu .ew-tool,
+html[data-gui-ar079="1"] #hud #btn-help,
+html[data-gui-ar079="1"] #overlay .ov-close,
+html[data-gui-ar079="1"] .tp-close,
+html[data-gui-ar079="1"] .kj-pause-toggle,
+html[data-gui-ar079="1"] .kj-music-toggle { background:url("../assets/runtime/pic/gui_ar079/ew_gui_button_tool_normal.png") center/100% 100% no-repeat !important; border-color:transparent !important; border-image:none !important; box-shadow:none !important; clip-path:none !important; border-radius:0 !important;  }
+
+html[data-gui-ar079="1"] #title .ew-tool:active,
+html[data-gui-ar079="1"] #worldmap .ew-tool:active,
+html[data-gui-ar079="1"] #menu .ew-tool:active,
+html[data-gui-ar079="1"] #hud #btn-help:active,
+html[data-gui-ar079="1"] #overlay .ov-close:active,
+html[data-gui-ar079="1"] .tp-close:active,
+html[data-gui-ar079="1"] .kj-pause-toggle:active,
+html[data-gui-ar079="1"] .kj-music-toggle:active { background:url("../assets/runtime/pic/gui_ar079/ew_gui_button_tool_pressed.png") center/100% 100% no-repeat !important; border-color:transparent !important; border-image:none !important; box-shadow:none !important; clip-path:none !important; border-radius:0 !important;  }
+
+html[data-gui-ar079="1"] #title .ew-tool:disabled,
+html[data-gui-ar079="1"] #worldmap .ew-tool:disabled,
+html[data-gui-ar079="1"] #menu .ew-tool:disabled,
+html[data-gui-ar079="1"] #hud #btn-help:disabled,
+html[data-gui-ar079="1"] #overlay .ov-close:disabled,
+html[data-gui-ar079="1"] .tp-close:disabled,
+html[data-gui-ar079="1"] .kj-pause-toggle:disabled,
+html[data-gui-ar079="1"] .kj-music-toggle:disabled { background:url("../assets/runtime/pic/gui_ar079/ew_gui_button_tool_disabled.png") center/100% 100% no-repeat !important; border-color:transparent !important; border-image:none !important; box-shadow:none !important; clip-path:none !important; border-radius:0 !important;  }
+
+html[data-gui-ar079="1"] #title .ew-tool::before,
+html[data-gui-ar079="1"] #worldmap .ew-tool::before,
+html[data-gui-ar079="1"] #menu .ew-tool::before,
+html[data-gui-ar079="1"] #hud #btn-help::before,
+html[data-gui-ar079="1"] #overlay .ov-close::before,
+html[data-gui-ar079="1"] .tp-close::before,
+html[data-gui-ar079="1"] .kj-pause-toggle::before,
+html[data-gui-ar079="1"] .kj-music-toggle::before,
+html[data-gui-ar079="1"] #title .ew-tool::after,
+html[data-gui-ar079="1"] #worldmap .ew-tool::after,
+html[data-gui-ar079="1"] #menu .ew-tool::after,
+html[data-gui-ar079="1"] #hud #btn-help::after,
+html[data-gui-ar079="1"] #overlay .ov-close::after,
+html[data-gui-ar079="1"] .tp-close::after,
+html[data-gui-ar079="1"] .kj-pause-toggle::after,
+html[data-gui-ar079="1"] .kj-music-toggle::after { content:none !important; }
+
+html[data-gui-ar079="1"] #wm-back::after,
+html[data-gui-ar079="1"] #menu-back::after { content:"" !important; position:absolute !important; inset:15% !important; width:auto !important; height:auto !important; background:url("../assets/runtime/pic/gui_ar079/ew_gui_icon_back.png") center/contain no-repeat !important; box-shadow:none !important; transform:none !important; pointer-events:none; }
+
+html[data-gui-ar079="1"] #wm-back svg,
+html[data-gui-ar079="1"] #menu-back svg { opacity:0 !important; }
+
+html[data-gui-ar079="1"] #title-settings::after,
+html[data-gui-ar079="1"] #wm-gear::after,
+html[data-gui-ar079="1"] #menu-gear::after { content:"" !important; position:absolute !important; inset:15% !important; width:auto !important; height:auto !important; background:url("../assets/runtime/pic/gui_ar079/ew_gui_icon_settings.png") center/contain no-repeat !important; box-shadow:none !important; transform:none !important; pointer-events:none; }
+
+html[data-gui-ar079="1"] #title-settings svg,
+html[data-gui-ar079="1"] #wm-gear svg,
+html[data-gui-ar079="1"] #menu-gear svg { opacity:0 !important; }
+
+html[data-gui-ar079="1"] #enable-music::after,
+html[data-gui-ar079="1"] .kj-music-toggle::after { content:"" !important; position:absolute !important; inset:15% !important; width:auto !important; height:auto !important; background:url("../assets/runtime/pic/gui_ar079/ew_gui_icon_music.png") center/contain no-repeat !important; box-shadow:none !important; transform:none !important; pointer-events:none; }
+
+html[data-gui-ar079="1"] #enable-music svg,
+html[data-gui-ar079="1"] .kj-music-toggle svg { opacity:0 !important; }
+
+html[data-gui-ar079="1"] #hud #btn-help::after,
+html[data-gui-ar079="1"] .kj-pause-toggle::after { content:"" !important; position:absolute !important; inset:15% !important; width:auto !important; height:auto !important; background:url("../assets/runtime/pic/gui_ar079/ew_gui_icon_pause.png") center/contain no-repeat !important; box-shadow:none !important; transform:none !important; pointer-events:none; }
+
+html[data-gui-ar079="1"] #hud #btn-help svg,
+html[data-gui-ar079="1"] .kj-pause-toggle svg { opacity:0 !important; }
+
+html[data-gui-ar079="1"] #overlay .ov-close::after,
+html[data-gui-ar079="1"] .tp-close::after { content:"" !important; position:absolute !important; inset:15% !important; width:auto !important; height:auto !important; background:url("../assets/runtime/pic/gui_ar079/ew_gui_icon_close.png") center/contain no-repeat !important; box-shadow:none !important; transform:none !important; pointer-events:none; }
+
+html[data-gui-ar079="1"] #overlay .ov-close svg,
+html[data-gui-ar079="1"] .tp-close svg { opacity:0 !important; }
+
+html[data-gui-ar079="1"] #enable-music[aria-pressed=false]::before,
+html[data-gui-ar079="1"] .kj-music-toggle[aria-pressed=false]::before { content:"" !important; position:absolute; z-index:2; left:24%; right:24%; top:50%; height:2px; background:#ff9b85 !important; transform:rotate(-45deg); }
+
+html[data-gui-ar079="1"] #title-replay { background-image:url("../assets/runtime/pic/gui_ar079/ew_gui_icon_replay.png"),url("../assets/runtime/pic/gui_ar079/ew_gui_button_secondary_normal.png") !important; background-size:25px 25px,100% 100% !important; background-position:8px center,center !important; background-repeat:no-repeat !important; padding-inline-start:32px !important; }
+
+html[data-gui-ar079="1"] #worldmap .wm-node .wm-label { background:none !important; border:7px solid transparent !important; border-image:url("../assets/runtime/pic/gui_ar079/ew_gui_map_label.png") 32 85 32 85 fill stretch !important; border-image-width:7px !important; border-radius:0 !important; clip-path:none !important; box-shadow:none !important; color:#fff6dd !important; padding:0 3px !important; min-width:62px; }
+
+html[data-gui-ar079="1"] #worldmap .wm-node[data-gui-marker="locked"] .wm-pin::after { content:""; position:absolute; width:24px; height:24px; right:-8px; bottom:-3px; background:url("../assets/runtime/pic/gui_ar079/ew_gui_map_marker_locked.png") center/contain no-repeat; pointer-events:none; }
+
+html[data-gui-ar079="1"] #worldmap .wm-node[data-gui-marker="available"] .wm-pin::after { content:""; position:absolute; width:24px; height:24px; right:-8px; bottom:-3px; background:url("../assets/runtime/pic/gui_ar079/ew_gui_map_marker_available.png") center/contain no-repeat; pointer-events:none; }
+
+html[data-gui-ar079="1"] #worldmap .wm-node[data-gui-marker="current"] .wm-pin::after { content:""; position:absolute; width:24px; height:24px; right:-8px; bottom:-3px; background:url("../assets/runtime/pic/gui_ar079/ew_gui_map_marker_current.png") center/contain no-repeat; pointer-events:none; }
+
+html[data-gui-ar079="1"] #worldmap .wm-node[data-gui-marker="cleared"] .wm-pin::after { content:""; position:absolute; width:24px; height:24px; right:-8px; bottom:-3px; background:url("../assets/runtime/pic/gui_ar079/ew_gui_map_marker_cleared.png") center/contain no-repeat; pointer-events:none; }
+
+html[data-gui-ar079="1"] #worldmap .wm-node.open .wm-pin::before { content:none !important; }
+
+html[data-gui-ar079="1"] #menu #stage-list { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+
+html[data-gui-ar079="1"] #menu #stage-list button { position:relative; isolation:isolate; width:100%; aspect-ratio:2; min-height:72px; display:grid !important; grid-template-columns:auto minmax(0,1fr); align-content:start; align-items:center; gap:4px; padding:5px 8% 0 !important; color:#fff6dd !important; background:#101b25 !important; clip-path:none !important; border:0 !important; overflow:hidden; }
+
+html[data-gui-ar079="1"] #menu #stage-list button b,
+html[data-gui-ar079="1"] #menu #stage-list button span { z-index:2; font-size:clamp(10px,3vw,13px) !important; line-height:1.1; color:#fff6dd !important; min-width:0; overflow-wrap:anywhere; font-weight:800; }
+
+html[data-gui-ar079="1"] #menu #stage-list button small { position:absolute; z-index:3; bottom:10%; right:9%; font-size:10px; background:#101b25eb; color:#f2dec0; padding:1px 4px; }
+
+html[data-gui-ar079="1"] #menu #stage-list button .ar079-stage-art { position:absolute; z-index:-2; left:6.8%; top:33%; width:86.4%; height:52%; object-fit:cover; object-position:50% 36%; pointer-events:none; }
+
+html[data-gui-ar079="1"] #menu #stage-list button:disabled .ar079-stage-art { filter:grayscale(1) brightness(.45); }
+
+html[data-gui-ar079="1"] #menu #stage-list button[data-gui-stage="normal"].on:enabled::after { content:""; position:absolute; inset:0; background:url("../assets/runtime/pic/gui_ar079/ew_gui_stage_normal_selected.png") center/100% 100% no-repeat; pointer-events:none; z-index:-1; }
+
+html[data-gui-ar079="1"] #menu #stage-list button[data-gui-stage="normal"]:not(.on):enabled::after { content:""; position:absolute; inset:0; background:url("../assets/runtime/pic/gui_ar079/ew_gui_stage_normal_available.png") center/100% 100% no-repeat; pointer-events:none; z-index:-1; }
+
+html[data-gui-ar079="1"] #menu #stage-list button[data-gui-stage="normal"]:disabled::after { content:""; position:absolute; inset:0; background:url("../assets/runtime/pic/gui_ar079/ew_gui_stage_normal_locked.png") center/100% 100% no-repeat; pointer-events:none; z-index:-1; }
+
+html[data-gui-ar079="1"] #menu #stage-list button[data-gui-stage="boss"].on:enabled::after { content:""; position:absolute; inset:0; background:url("../assets/runtime/pic/gui_ar079/ew_gui_stage_boss_selected.png") center/100% 100% no-repeat; pointer-events:none; z-index:-1; }
+
+html[data-gui-ar079="1"] #menu #stage-list button[data-gui-stage="boss"]:not(.on):enabled::after { content:""; position:absolute; inset:0; background:url("../assets/runtime/pic/gui_ar079/ew_gui_stage_boss_available.png") center/100% 100% no-repeat; pointer-events:none; z-index:-1; }
+
+html[data-gui-ar079="1"] #menu #stage-list button[data-gui-stage="boss"]:disabled::after { content:""; position:absolute; inset:0; background:url("../assets/runtime/pic/gui_ar079/ew_gui_stage_boss_locked.png") center/100% 100% no-repeat; pointer-events:none; z-index:-1; }
+
+html[data-gui-ar079="1"] .team-pick .tp-card,
+html[data-gui-ar079="1"] #menu-party .mp { position:relative; isolation:isolate; aspect-ratio:224/304; display:flex !important; flex-direction:column; justify-content:flex-end; align-items:center; gap:1px; padding:0 4px 5% !important; border:0 !important; background:#101b25 !important; min-width:0; }
+
+html[data-gui-ar079="1"] .team-pick .tp-card img,
+html[data-gui-ar079="1"] #menu-party .mp img { position:absolute;z-index:-2;left:13%;top:9%;width:74.5% !important;height:64% !important;object-fit:cover;object-position:center 31%;aspect-ratio:auto; }
+
+html[data-gui-ar079="1"] .team-pick .tp-card b,
+html[data-gui-ar079="1"] #menu-party .mp b,
+html[data-gui-ar079="1"] .team-pick .tp-card small,
+html[data-gui-ar079="1"] #menu-party .mp small { z-index:1; font-size:clamp(10px,3.45vw,14px); line-height:1.15; color:#fff6dd; text-align:center; white-space:normal; overflow-wrap:anywhere; align-self:center; padding:0; }
+
+html[data-gui-ar079="1"] .team-pick .tp-card:not(.locked):not([aria-pressed=true])::after { content:""; position:absolute; z-index:-1; inset:0; background:url("../assets/runtime/pic/gui_ar079/ew_gui_hero_available.png") center/100% 100% no-repeat; pointer-events:none; }
+
+html[data-gui-ar079="1"] .team-pick .tp-card[aria-pressed=true]::after,
+html[data-gui-ar079="1"] #menu-party .mp::after { content:""; position:absolute; z-index:-1; inset:0; background:url("../assets/runtime/pic/gui_ar079/ew_gui_hero_selected.png") center/100% 100% no-repeat; pointer-events:none; }
+
+html[data-gui-ar079="1"] .team-pick .tp-card.locked::after { content:""; position:absolute; z-index:-1; inset:0; background:url("../assets/runtime/pic/gui_ar079/ew_gui_hero_locked.png") center/100% 100% no-repeat; pointer-events:none; }
+
+html[data-gui-ar079="1"] #overlay .ov-card,
+html[data-gui-ar079="1"] #review-confirm form,
+html[data-gui-ar079="1"] .team-pick,
+html[data-gui-ar079="1"] .kj-pause-panel .ew-modal-card { background:none !important; border:11px solid transparent !important; border-image:url("../assets/runtime/pic/gui_ar079/ew_gui_panel_window.png") 82 94 82 94 fill stretch !important; border-image-width:11px !important; border-radius:0 !important; clip-path:none !important; box-shadow:none !important; background-color:#0b1720 !important; }
+
+html[data-gui-ar079="1"] #overlay[data-kind=lose] .ov-card { background:none !important; border:11px solid transparent !important; border-image:url("../assets/runtime/pic/gui_ar079/ew_gui_panel_defeat.png") 82 94 82 94 fill stretch !important; border-image-width:11px !important; border-radius:0 !important; clip-path:none !important; box-shadow:none !important; background-color:#21181d !important; }
+
+html[data-gui-ar079="1"] #overlay:has(.brief-ex) #ov-title { background:url("../assets/runtime/pic/gui_ar079/ew_gui_seal_mission.png") right 4% center/min(30%,112px) auto no-repeat,linear-gradient(110deg,#12232f,#202c36) !important; clip-path:none !important; color:#fff6dd !important; text-shadow:0 2px 2px #050a12 !important; padding-right:31% !important; }
+
+html[data-gui-ar079="1"] #overlay:has(.settings) #ov-title,
+html[data-gui-ar079="1"] .kj-pause-panel .ew-modal-head { background:url("../assets/runtime/pic/gui_ar079/ew_gui_seal_pause.png") right 4% center/min(30%,112px) auto no-repeat,linear-gradient(110deg,#12232f,#202c36) !important; clip-path:none !important; color:#fff6dd !important; text-shadow:0 2px 2px #050a12 !important; padding-right:31% !important; }
+
+html[data-gui-ar079="1"] #overlay[data-kind=bless] #ov-title { background:url("../assets/runtime/pic/gui_ar079/ew_gui_seal_blessing.png") right 4% center/min(30%,112px) auto no-repeat,linear-gradient(110deg,#12232f,#202c36) !important; clip-path:none !important; color:#fff6dd !important; text-shadow:0 2px 2px #050a12 !important; padding-right:31% !important; }
+
+html[data-gui-ar079="1"] #overlay[data-kind=win] #ov-title { background:url("../assets/runtime/pic/gui_ar079/ew_gui_seal_victory.png") right 4% center/min(30%,112px) auto no-repeat,linear-gradient(110deg,#12232f,#202c36) !important; clip-path:none !important; color:#fff6dd !important; text-shadow:0 2px 2px #050a12 !important; padding-right:31% !important; }
+
+html[data-gui-ar079="1"] #overlay[data-kind=lose] #ov-title { background:url("../assets/runtime/pic/gui_ar079/ew_gui_seal_defeat.png") right 4% center/min(30%,112px) auto no-repeat,linear-gradient(110deg,#12232f,#202c36) !important; clip-path:none !important; color:#fff6dd !important; text-shadow:0 2px 2px #050a12 !important; padding-right:31% !important; }
+
+html[data-gui-ar079="1"] #overlay #ov-title::before,
+html[data-gui-ar079="1"] #overlay #ov-title::after,
+html[data-gui-ar079="1"] .kj-pause-panel .ew-modal-head::before,
+html[data-gui-ar079="1"] .kj-pause-panel .ew-modal-head::after { content:none !important; }
+
+html[data-gui-ar079="1"] .settings .set-row.diff button.on { background:url("../assets/runtime/pic/gui_ar079/ew_gui_option_selected.png") center/100% 100% no-repeat !important; border-color:transparent !important; border-image:none !important; box-shadow:none !important; clip-path:none !important; border-radius:0 !important; color:#fff6dd !important; }
+
+html[data-gui-ar079="1"] .settings .set-row.diff button:not(.on):enabled { background:url("../assets/runtime/pic/gui_ar079/ew_gui_option_normal.png") center/100% 100% no-repeat !important; border-color:transparent !important; border-image:none !important; box-shadow:none !important; clip-path:none !important; border-radius:0 !important; color:#fff6dd !important; }
+
+html[data-gui-ar079="1"] .settings .set-row.diff button:disabled { background:url("../assets/runtime/pic/gui_ar079/ew_gui_option_disabled.png") center/100% 100% no-repeat !important; border-color:transparent !important; border-image:none !important; box-shadow:none !important; clip-path:none !important; border-radius:0 !important; color:#fff6dd !important; }
+
+html[data-gui-ar079="1"] .settings .set-row.diff button.on::after { content:none !important; }
+
+html[data-gui-ar079="1"] .settings .opt input[type=checkbox]:checked { background:url("../assets/runtime/pic/gui_ar079/ew_gui_toggle_on.png") center/100% 100% no-repeat !important; border-color:transparent !important; border-image:none !important; box-shadow:none !important; clip-path:none !important; border-radius:0 !important; transform:none !important; }
+
+html[data-gui-ar079="1"] .settings .opt input[type=checkbox]:not(:checked) { background:url("../assets/runtime/pic/gui_ar079/ew_gui_toggle_off.png") center/100% 100% no-repeat !important; border-color:transparent !important; border-image:none !important; box-shadow:none !important; clip-path:none !important; border-radius:0 !important; transform:none !important; }
+
+html[data-gui-ar079="1"] .settings .opt input[type=checkbox]::before { content:none !important; }
+
+html[data-gui-ar079="1"] .settings .set-meter .set-slider { background:linear-gradient(to right,#94dacd var(--v),#182c35 var(--v)) center/94% 4px no-repeat,url("../assets/runtime/pic/gui_ar079/ew_gui_slider_track.png") center/100% 9px no-repeat !important; }
+
+html[data-gui-ar079="1"] .settings .set-meter .set-slider::-webkit-slider-thumb { background:url("../assets/runtime/pic/gui_ar079/ew_gui_slider_knob.png") center/100% 100% no-repeat !important; border:0 !important; width:19px !important; height:28px !important; transform:none !important; }
+
+html[data-gui-ar079="1"] .settings .set-meter .set-slider::-moz-range-thumb { background:url("../assets/runtime/pic/gui_ar079/ew_gui_slider_knob.png") center/100% 100% no-repeat !important; border:0 !important; width:19px !important; height:28px !important; transform:none !important; }
+
+html[data-gui-ar079="1"] #story:not(.kj-story) .st-cap { background:none !important; border:9px solid transparent !important; border-image:url("../assets/runtime/pic/gui_ar079/ew_gui_panel_dialogue.png") 74 94 74 94 fill stretch !important; border-image-width:9px !important; border-radius:0 !important; clip-path:none !important; box-shadow:none !important; background-color:#101d27 !important; }
+
+html[data-gui-ar079="1"] #hud #party .pm { background:url("../assets/runtime/pic/gui_ar079/ew_gui_hud_ally.png") center/100% 100% no-repeat !important; border-color:transparent !important; border-image:none !important; box-shadow:none !important; clip-path:none !important; border-radius:0 !important; padding-inline:6px !important; }
+
+html[data-gui-ar079="1"] #hud #objective { background:url("../assets/runtime/pic/gui_ar079/ew_gui_hud_objective.png") center/100% 100% no-repeat !important; border-color:transparent !important; border-image:none !important; box-shadow:none !important; clip-path:none !important; border-radius:0 !important;  }
+
+html[data-gui-ar079="1"] #hud #room-name:not(:empty) { background:url("../assets/runtime/pic/gui_ar079/ew_gui_hud_room.png") center/100% 100% no-repeat !important; border-color:transparent !important; border-image:none !important; box-shadow:none !important; clip-path:none !important; border-radius:0 !important;  }
+
+html[data-gui-ar079="1"] #hud #bossbar { background:url("../assets/runtime/pic/gui_ar079/ew_gui_hud_boss.png") center/100% 100% no-repeat !important; border-color:transparent !important; border-image:none !important; box-shadow:none !important; clip-path:none !important; border-radius:0 !important;  }
+
+html[data-gui-ar079="1"] #hud .ew-minimap { background:url("../assets/runtime/pic/gui_ar079/ew_gui_hud_minimap.png") center/100% 100% no-repeat !important; border-color:transparent !important; border-image:none !important; box-shadow:none !important; clip-path:none !important; border-radius:0 !important;  }
+
+html[data-gui-ar079="1"] #hud .ew-minimap::after { content:none !important; }
+
+html[data-gui-ar079="1"] #overlay[data-kind=bless] .boon:not(.r-rare):not(.r-legendary) { background:url("../assets/runtime/pic/gui_ar079/ew_gui_blessing_common.png") center/100% 100% no-repeat !important; clip-path:none !important; }
+
+html[data-gui-ar079="1"] #overlay[data-kind=bless] .boon.r-rare { background:url("../assets/runtime/pic/gui_ar079/ew_gui_blessing_rare.png") center/100% 100% no-repeat !important; clip-path:none !important; }
+
+html[data-gui-ar079="1"] #overlay[data-kind=bless] .boon.r-legendary { background:url("../assets/runtime/pic/gui_ar079/ew_gui_blessing_legendary.png") center/100% 100% no-repeat !important; clip-path:none !important; }
+
+html[data-gui-ar079="1"] #overlay[data-kind=bless] .boon::before,
+html[data-gui-ar079="1"] #overlay[data-kind=bless] .boon::after,
+html[data-gui-ar079="1"] #overlay[data-kind=bless] .boon-art::after { content:none !important; }
+
+html[data-gui-ar079="1"] #overlay[data-kind=bless] .boon-art { inset:8% auto 8% 3.7% !important; width:31.7% !important; clip-path:none !important; z-index:-1; }
+
+html[data-gui-ar079="1"] #overlay[data-kind=bless] .boon-body { padding:10px 12px 10px 16px; }
+
+html[data-gui-ar079="1"] #overlay[data-kind=win] #ov-title { background:url("../assets/runtime/pic/gui_ar079/ew_gui_seal_victory.png") right 5% center/min(30%,112px) auto no-repeat,url("../assets/runtime/pic/gui_ar079/ew_gui_banner_victory.png") center/100% 100% no-repeat !important; }
+
+html[data-gui-ar079="1"] #kj .end.on[data-result=win] > span { background:url("../assets/runtime/pic/gui_ar079/ew_gui_banner_victory.png") center/100% 100% no-repeat !important;padding:14px 5vw !important; }
+
+html[data-gui-ar079="1"] #overlay[data-kind=lose] #ov-title { background:url("../assets/runtime/pic/gui_ar079/ew_gui_seal_defeat.png") right 5% center/min(30%,112px) auto no-repeat,url("../assets/runtime/pic/gui_ar079/ew_gui_banner_defeat.png") center/100% 100% no-repeat !important; }
+
+html[data-gui-ar079="1"] #kj .end.on[data-result=lose] > span { background:url("../assets/runtime/pic/gui_ar079/ew_gui_banner_defeat.png") center/100% 100% no-repeat !important;padding:14px 5vw !important; }
+
+html[data-gui-ar079="1"] #kj .hud { background:url("../assets/runtime/pic/gui_ar079/ew_gui_duel_status.png") center/100% 100% no-repeat !important; }
+
+html[data-gui-ar079="1"] #kj .hint { background:url("../assets/runtime/pic/gui_ar079/ew_gui_duel_hint.png") center/100% 100% no-repeat !important; }
+
+html[data-gui-ar079="1"] #kj .tg:not(.fake) { background:url("../assets/runtime/pic/gui_ar079/ew_gui_orb_normal.png") center/76% 76% no-repeat !important;border-color:transparent !important;box-shadow:none !important; }
+
+html[data-gui-ar079="1"] #kj .tg:not(.fake)::before,
+html[data-gui-ar079="1"] #kj .tg:not(.fake)::after { content:none !important; }
+
+html[data-gui-ar079="1"] #kj .tg.gone:not(.fake) { background-image:url("../assets/runtime/pic/gui_ar079/ew_gui_orb_miss.png") !important;filter:none !important; }
+
+html[data-gui-ar079="1"] #kj .kj-orb-contact { background:url("../assets/runtime/pic/gui_ar079/ew_gui_orb_hit.png") center/72% 72% no-repeat !important; }
+
+html[data-gui-ar079="1"] button:focus-visible { outline:2px solid #b3f0de !important; outline-offset:-3px; }
+
+/* Final high-contrast and icon layering pass: fixed glyphs render on the original
+   44px hit box; use actual localized button text over the gold plate. */
+html[data-gui-ar079="1"] #title #title-start,
+html[data-gui-ar079="1"] #title #title-start > span,
+html[data-gui-ar079="1"] #menu #menu-start,
+html[data-gui-ar079="1"] #overlay .ov-actions > button:first-child:enabled,
+html[data-gui-ar079="1"] .tp-foot .tp-go:enabled,
+html[data-gui-ar079="1"] #review-confirm button[value=enter],
+html[data-gui-ar079="1"] #kj .end.on button:last-child:enabled,
+html[data-gui-ar079="1"] .kj-pause-actions button:not(.kj-return):enabled {
+ color:#20190f !important; text-shadow:none !important;
+}
+html[data-gui-ar079="1"] #title #title-start.initial-focus:focus-visible { outline:none !important; }
+html[data-gui-ar079="1"] #title #title-replay::before,
+html[data-gui-ar079="1"] #title #title-replay::after {content:none !important;}
+html[data-gui-ar079="1"] #title #title-replay {
+ background: url("../assets/runtime/pic/gui_ar079/ew_gui_icon_replay.png") 9px center/22px 22px no-repeat,
+ url("../assets/runtime/pic/gui_ar079/ew_gui_button_secondary_normal.png") center/100% 100% no-repeat !important;
+ border:0 !important; border-image:none !important; padding-inline:34px 7px !important;
+}
+html[data-gui-ar079="1"] #wm-back,
+html[data-gui-ar079="1"] #menu-back {
+ --ar079-glyph:url("../assets/runtime/pic/gui_ar079/ew_gui_icon_back.png");
+ --ar079-tool:url("../assets/runtime/pic/gui_ar079/ew_gui_button_tool_normal.png");
+ background:var(--ar079-glyph) center/72% 72% no-repeat,var(--ar079-tool) center/100% 100% no-repeat !important;
+}
+html[data-gui-ar079="1"] #wm-back::after,
+html[data-gui-ar079="1"] #menu-back::after {content:none !important;}
+html[data-gui-ar079="1"] #title-settings,
+html[data-gui-ar079="1"] #wm-gear,
+html[data-gui-ar079="1"] #menu-gear {
+ --ar079-glyph:url("../assets/runtime/pic/gui_ar079/ew_gui_icon_settings.png");
+ --ar079-tool:url("../assets/runtime/pic/gui_ar079/ew_gui_button_tool_normal.png");
+ background:var(--ar079-glyph) center/72% 72% no-repeat,var(--ar079-tool) center/100% 100% no-repeat !important;
+}
+html[data-gui-ar079="1"] #title-settings::after,
+html[data-gui-ar079="1"] #wm-gear::after,
+html[data-gui-ar079="1"] #menu-gear::after {content:none !important;}
+html[data-gui-ar079="1"] #enable-music,
+html[data-gui-ar079="1"] .kj-music-toggle {
+ --ar079-glyph:url("../assets/runtime/pic/gui_ar079/ew_gui_icon_music.png");
+ --ar079-tool:url("../assets/runtime/pic/gui_ar079/ew_gui_button_tool_normal.png");
+ background:var(--ar079-glyph) center/72% 72% no-repeat,var(--ar079-tool) center/100% 100% no-repeat !important;
+}
+html[data-gui-ar079="1"] #enable-music::after,
+html[data-gui-ar079="1"] .kj-music-toggle::after {content:none !important;}
+html[data-gui-ar079="1"] #hud #btn-help,
+html[data-gui-ar079="1"] .kj-pause-toggle {
+ --ar079-glyph:url("../assets/runtime/pic/gui_ar079/ew_gui_icon_pause.png");
+ --ar079-tool:url("../assets/runtime/pic/gui_ar079/ew_gui_button_tool_normal.png");
+ background:var(--ar079-glyph) center/72% 72% no-repeat,var(--ar079-tool) center/100% 100% no-repeat !important;
+}
+html[data-gui-ar079="1"] #hud #btn-help::after,
+html[data-gui-ar079="1"] .kj-pause-toggle::after {content:none !important;}
+html[data-gui-ar079="1"] #overlay .ov-close,
+html[data-gui-ar079="1"] .tp-close {
+ --ar079-glyph:url("../assets/runtime/pic/gui_ar079/ew_gui_icon_close.png");
+ --ar079-tool:url("../assets/runtime/pic/gui_ar079/ew_gui_button_tool_normal.png");
+ background:var(--ar079-glyph) center/72% 72% no-repeat,var(--ar079-tool) center/100% 100% no-repeat !important;
+}
+html[data-gui-ar079="1"] #overlay .ov-close::after,
+html[data-gui-ar079="1"] .tp-close::after {content:none !important;}
+html[data-gui-ar079="1"] :is(#wm-back,#menu-back,#title-settings,#wm-gear,#menu-gear,#enable-music,.kj-music-toggle,#hud #btn-help,.kj-pause-toggle,#overlay .ov-close,.tp-close):active {--ar079-tool:url("../assets/runtime/pic/gui_ar079/ew_gui_button_tool_pressed.png");}
+html[data-gui-ar079="1"] :is(#wm-back,#menu-back,#title-settings,#wm-gear,#menu-gear,#enable-music,.kj-music-toggle,#hud #btn-help,.kj-pause-toggle,#overlay .ov-close,.tp-close):disabled {--ar079-tool:url("../assets/runtime/pic/gui_ar079/ew_gui_button_tool_disabled.png");}
+html[data-gui-ar079="1"] #hud #party .pm-name {font-size:clamp(11px,3.25vw,14px);}
+html[data-gui-ar079="1"] #menu #stage-list button b {font-size:12px !important;}
+html[data-gui-ar079="1"] #menu #stage-list button span {font-size:clamp(11px,3.2vw,13px) !important;}
+html[data-gui-ar079="1"] #menu #stage-list button.on b,
+html[data-gui-ar079="1"] #menu #stage-list button.on span {color:#1a170f !important;}
+html[data-gui-ar079="1"] .team-pick .tp-card[aria-pressed=true] b,
+html[data-gui-ar079="1"] .team-pick .tp-card[aria-pressed=true] small,
+html[data-gui-ar079="1"] #menu-party .mp b,
+html[data-gui-ar079="1"] #menu-party .mp small {color:#fffdf0 !important;text-shadow:0 1px 2px #26170a;}
+
+
+/* Ensure legacy icon selector specificity cannot conceal the new glyph. */
+html[data-gui-ar079="1"] body #title #title-settings,
+html[data-gui-ar079="1"] body #worldmap #wm-gear,
+html[data-gui-ar079="1"] body #menu #menu-gear { background:var(--ar079-glyph) center/72% 72% no-repeat,var(--ar079-tool) center/100% 100% no-repeat !important; --ar079-glyph:url('../assets/runtime/pic/gui_ar079/ew_gui_icon_settings.png'); }
+html[data-gui-ar079="1"] body #worldmap #wm-back,
+html[data-gui-ar079="1"] body #menu #menu-back { background:var(--ar079-glyph) center/72% 72% no-repeat,var(--ar079-tool) center/100% 100% no-repeat !important; --ar079-glyph:url('../assets/runtime/pic/gui_ar079/ew_gui_icon_back.png'); }
+html[data-gui-ar079="1"] body #title #enable-music { background:var(--ar079-glyph) center/72% 72% no-repeat,var(--ar079-tool) center/100% 100% no-repeat !important; --ar079-glyph:url('../assets/runtime/pic/gui_ar079/ew_gui_icon_music.png'); }
+html[data-gui-ar079='1'] body #title #title-start[data-caption] > span { color:#20190f !important; text-shadow:none !important; }
+html[data-gui-ar079='1'] body #title #title-replay svg {display:none !important;}
+html[data-gui-ar079='1'] #overlay[data-kind=bless] .boon-art {z-index:0; }
+html[data-gui-ar079='1'] #overlay[data-kind=bless] .boon-body {position:relative;z-index:1;}

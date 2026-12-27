@@ -1,0 +1,533 @@
+{
+  "ew_gui_banner_defeat.png": {
+    "sha256": "4a03654dffc17a37bf007386cc0b8ca0bafec666ef2d7a9ddaa18cf65cef8f24",
+    "sourceSha256": "4a03654dffc17a37bf007386cc0b8ca0bafec666ef2d7a9ddaa18cf65cef8f24",
+    "size": [
+      784,
+      256
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_banner_victory.png": {
+    "sha256": "dcf7dc6d7ccba64f3e7b93e6e45a2a355c0528398a278c21a07736387c864f5a",
+    "sourceSha256": "dcf7dc6d7ccba64f3e7b93e6e45a2a355c0528398a278c21a07736387c864f5a",
+    "size": [
+      784,
+      256
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_blessing_common.png": {
+    "sha256": "9d1e9d9da8f6969a92c16b68853ade1bc7ab0bd9b0cba2e702f21c2c91d17b28",
+    "sourceSha256": "9d1e9d9da8f6969a92c16b68853ade1bc7ab0bd9b0cba2e702f21c2c91d17b28",
+    "size": [
+      736,
+      336
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_blessing_legendary.png": {
+    "sha256": "25f8a7c881b646a1a282d5c872e146c28122820297a7306adb8475f9c9f8280f",
+    "sourceSha256": "25f8a7c881b646a1a282d5c872e146c28122820297a7306adb8475f9c9f8280f",
+    "size": [
+      736,
+      336
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_blessing_rare.png": {
+    "sha256": "79b9f489d81ac0da7eab502f5b10c45e0a84eff77488bc86576cac12cf21dc6b",
+    "sourceSha256": "79b9f489d81ac0da7eab502f5b10c45e0a84eff77488bc86576cac12cf21dc6b",
+    "size": [
+      736,
+      336
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_button_primary_disabled.png": {
+    "sha256": "a45b2c41a8643772c4e64915da960089c3a7e6ab42f2d0f5f16df6590d0ffef8",
+    "sourceSha256": "a45b2c41a8643772c4e64915da960089c3a7e6ab42f2d0f5f16df6590d0ffef8",
+    "size": [
+      736,
+      132
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_button_primary_normal.png": {
+    "sha256": "12f6bdd151d80829cff5c219df3c529687de365eef4798a0e0d099a3a8246328",
+    "sourceSha256": "12f6bdd151d80829cff5c219df3c529687de365eef4798a0e0d099a3a8246328",
+    "size": [
+      736,
+      132
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_button_primary_pressed.png": {
+    "sha256": "70462b10eb6f681da2f180827bce3b096a0cc83d3e59e8941591e40040f46383",
+    "sourceSha256": "70462b10eb6f681da2f180827bce3b096a0cc83d3e59e8941591e40040f46383",
+    "size": [
+      736,
+      132
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_button_secondary_disabled.png": {
+    "sha256": "20182e7b7773316a4428746b9710a7a1688c9fb38e44c16a2404909713f0ec9a",
+    "sourceSha256": "20182e7b7773316a4428746b9710a7a1688c9fb38e44c16a2404909713f0ec9a",
+    "size": [
+      368,
+      112
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_button_secondary_normal.png": {
+    "sha256": "f77ccc8e19194cf8ed33b579c34d791650e02046effb5d729f51ba0ce9fbb906",
+    "sourceSha256": "f77ccc8e19194cf8ed33b579c34d791650e02046effb5d729f51ba0ce9fbb906",
+    "size": [
+      368,
+      112
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_button_secondary_pressed.png": {
+    "sha256": "f084bc12da4b04abc7a0131d805ac006051cd36f8bf8922118d2d45929345d90",
+    "sourceSha256": "f084bc12da4b04abc7a0131d805ac006051cd36f8bf8922118d2d45929345d90",
+    "size": [
+      368,
+      112
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_button_tool_disabled.png": {
+    "sha256": "af80bf65302308d1545e217a509aecf9bd97d040c1d3d1c987bd2798320a6566",
+    "sourceSha256": "af80bf65302308d1545e217a509aecf9bd97d040c1d3d1c987bd2798320a6566",
+    "size": [
+      104,
+      104
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_button_tool_normal.png": {
+    "sha256": "91b472a57b1380dbcc5ed1de6d892854376d39769d9bd53bf3dcb6488bc3210b",
+    "sourceSha256": "91b472a57b1380dbcc5ed1de6d892854376d39769d9bd53bf3dcb6488bc3210b",
+    "size": [
+      104,
+      104
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_button_tool_pressed.png": {
+    "sha256": "cfd249a65182baf8d98453d220a6d9dee0baae41e4d8de0f7673da1bfc0d5029",
+    "sourceSha256": "cfd249a65182baf8d98453d220a6d9dee0baae41e4d8de0f7673da1bfc0d5029",
+    "size": [
+      104,
+      104
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_duel_hint.png": {
+    "sha256": "60d079c719351a0b1508c4822cbc7c1a4234088eddb84ff0261db127360c6b21",
+    "sourceSha256": "60d079c719351a0b1508c4822cbc7c1a4234088eddb84ff0261db127360c6b21",
+    "size": [
+      672,
+      56
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_duel_status.png": {
+    "sha256": "76b6eb40701f811273ff57a404f26bdd5b10c3e9fbe4e8c66cb571c1aea8a00a",
+    "sourceSha256": "76b6eb40701f811273ff57a404f26bdd5b10c3e9fbe4e8c66cb571c1aea8a00a",
+    "size": [
+      672,
+      104
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_hero_available.png": {
+    "sha256": "26ea2cf9f60aabf96fa739a874cf3229cbb854054ff1a0372426576bc92f023f",
+    "sourceSha256": "26ea2cf9f60aabf96fa739a874cf3229cbb854054ff1a0372426576bc92f023f",
+    "size": [
+      224,
+      304
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_hero_locked.png": {
+    "sha256": "6b8bb13ae280e2c9a2789794a2eec10361af3b7252e7d8bdaedf88889768948a",
+    "sourceSha256": "6b8bb13ae280e2c9a2789794a2eec10361af3b7252e7d8bdaedf88889768948a",
+    "size": [
+      224,
+      304
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_hero_selected.png": {
+    "sha256": "b2fd03671c560d628ee31fef2710cc7cb439d3c3492d14f4bd09ada4edda8636",
+    "sourceSha256": "b2fd03671c560d628ee31fef2710cc7cb439d3c3492d14f4bd09ada4edda8636",
+    "size": [
+      224,
+      304
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_hud_ally.png": {
+    "sha256": "32a585285036a4cc0943468c95592018145b28bb557029c105f0e44f9e4e1d61",
+    "sourceSha256": "32a585285036a4cc0943468c95592018145b28bb557029c105f0e44f9e4e1d61",
+    "size": [
+      224,
+      88
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_hud_boss.png": {
+    "sha256": "989ee5756d4f90ec0fbe3eeb7630552da5ae735f98443875763ffe652c9c64ab",
+    "sourceSha256": "989ee5756d4f90ec0fbe3eeb7630552da5ae735f98443875763ffe652c9c64ab",
+    "size": [
+      528,
+      96
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_hud_minimap.png": {
+    "sha256": "3d8d14e17e56e755d632e15e89764ed330db2104e7abdd1be8a7f78ed5879421",
+    "sourceSha256": "3d8d14e17e56e755d632e15e89764ed330db2104e7abdd1be8a7f78ed5879421",
+    "size": [
+      232,
+      160
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_hud_objective.png": {
+    "sha256": "55fcc6f64d06993c9afd5913413448afa47384fea95ba39a242253d03da9e892",
+    "sourceSha256": "55fcc6f64d06993c9afd5913413448afa47384fea95ba39a242253d03da9e892",
+    "size": [
+      528,
+      72
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_hud_room.png": {
+    "sha256": "e0dfdc1d511755a3e21012d148ef8356aaec2882648a80750c634c56d59ec07b",
+    "sourceSha256": "e0dfdc1d511755a3e21012d148ef8356aaec2882648a80750c634c56d59ec07b",
+    "size": [
+      184,
+      64
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_icon_back.png": {
+    "sha256": "313e6b750c5532b93dfc17072ca4031bc2309908b0052967f6cfd013aa88bcda",
+    "sourceSha256": "313e6b750c5532b93dfc17072ca4031bc2309908b0052967f6cfd013aa88bcda",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_icon_close.png": {
+    "sha256": "e342714df53f89dbfda4c14f81211efb2066f3d034000373204981641f2b8aec",
+    "sourceSha256": "e342714df53f89dbfda4c14f81211efb2066f3d034000373204981641f2b8aec",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_icon_music.png": {
+    "sha256": "887a1fdc744fca5dad3db95684dbe5520a54d9182089268993238506a50b25a5",
+    "sourceSha256": "887a1fdc744fca5dad3db95684dbe5520a54d9182089268993238506a50b25a5",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_icon_pause.png": {
+    "sha256": "117af248a0d5de84cc8dd869fec25a3e704a2b3bb37f0aff53cf015001f29833",
+    "sourceSha256": "117af248a0d5de84cc8dd869fec25a3e704a2b3bb37f0aff53cf015001f29833",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_icon_replay.png": {
+    "sha256": "f4a33d96e965d8bd382d8d691b4784c263f85992ed5e18604a9aafd05c216175",
+    "sourceSha256": "f4a33d96e965d8bd382d8d691b4784c263f85992ed5e18604a9aafd05c216175",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_icon_settings.png": {
+    "sha256": "70bbecaef504aea6ab8c4fcb57908600e4b281c7f6058d33fc8954891f752b1f",
+    "sourceSha256": "70bbecaef504aea6ab8c4fcb57908600e4b281c7f6058d33fc8954891f752b1f",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_map_label.png": {
+    "sha256": "0ab87a953484437b1dd7bcbf256e0b78f2d2ed0fb84031246db67b6cc8597e6b",
+    "sourceSha256": "0ab87a953484437b1dd7bcbf256e0b78f2d2ed0fb84031246db67b6cc8597e6b",
+    "size": [
+      256,
+      80
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_map_marker_available.png": {
+    "sha256": "f5cc14df341237421d29cc53079aea0d58b544e61557668d7eac2160e00c772c",
+    "sourceSha256": "f5cc14df341237421d29cc53079aea0d58b544e61557668d7eac2160e00c772c",
+    "size": [
+      160,
+      160
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_map_marker_cleared.png": {
+    "sha256": "fabcb9c81cb2d6398e0ba974d8902f4da919fc51be1f6681b735d7337dc3658d",
+    "sourceSha256": "fabcb9c81cb2d6398e0ba974d8902f4da919fc51be1f6681b735d7337dc3658d",
+    "size": [
+      160,
+      160
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_map_marker_current.png": {
+    "sha256": "b1b33e0ab8ee707f5fa9ee0188c7875b03d3b9bf58762709813092571b3f55ad",
+    "sourceSha256": "b1b33e0ab8ee707f5fa9ee0188c7875b03d3b9bf58762709813092571b3f55ad",
+    "size": [
+      160,
+      160
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_map_marker_locked.png": {
+    "sha256": "28538ed5eee982a9db1b5840c951f02c734f0d87e449a27c9391fb033382adf8",
+    "sourceSha256": "28538ed5eee982a9db1b5840c951f02c734f0d87e449a27c9391fb033382adf8",
+    "size": [
+      160,
+      160
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_option_disabled.png": {
+    "sha256": "d0042c920ec49f0bad549ed19b998b64d060c9fa852ea92abff18b60d77833ee",
+    "sourceSha256": "d0042c920ec49f0bad549ed19b998b64d060c9fa852ea92abff18b60d77833ee",
+    "size": [
+      240,
+      104
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_option_normal.png": {
+    "sha256": "29bbac403bd7fc7cb12048e48bf5d743f6777347bb48fb8452996bcf0f5d1907",
+    "sourceSha256": "29bbac403bd7fc7cb12048e48bf5d743f6777347bb48fb8452996bcf0f5d1907",
+    "size": [
+      240,
+      104
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_option_selected.png": {
+    "sha256": "8e6d6a7d32537d437a4419a5f53675c5e6d425d327530678603131218c0ac2c1",
+    "sourceSha256": "8e6d6a7d32537d437a4419a5f53675c5e6d425d327530678603131218c0ac2c1",
+    "size": [
+      240,
+      104
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_orb_hit.png": {
+    "sha256": "34401b5202b6b131c1725b73bf7cd958471e05c61cb45c23da436f4ba8b0bd72",
+    "sourceSha256": "34401b5202b6b131c1725b73bf7cd958471e05c61cb45c23da436f4ba8b0bd72",
+    "size": [
+      168,
+      168
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_orb_miss.png": {
+    "sha256": "1f58d34c4918dd9881480118284d9b4eb584def560dcdbe7c04a1e1bfbe4afca",
+    "sourceSha256": "1f58d34c4918dd9881480118284d9b4eb584def560dcdbe7c04a1e1bfbe4afca",
+    "size": [
+      168,
+      168
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_orb_normal.png": {
+    "sha256": "1fbe4db6fda3cc7c562d5a54a375040915f1d24c82ea3f29ad2e0096cbd53fb9",
+    "sourceSha256": "1fbe4db6fda3cc7c562d5a54a375040915f1d24c82ea3f29ad2e0096cbd53fb9",
+    "size": [
+      168,
+      168
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_panel_defeat.png": {
+    "sha256": "6c58372f7c49488fc67914db7a4b6564ff42ec79f8fb5b03ca304d1868fcb37b",
+    "sourceSha256": "6c58372f7c49488fc67914db7a4b6564ff42ec79f8fb5b03ca304d1868fcb37b",
+    "size": [
+      784,
+      784
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_panel_dialogue.png": {
+    "sha256": "10fa2a6e80f73a28c74a9f1c9adc12dc202b1781347e1e09751fc6ab08b1648a",
+    "sourceSha256": "10fa2a6e80f73a28c74a9f1c9adc12dc202b1781347e1e09751fc6ab08b1648a",
+    "size": [
+      784,
+      256
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_panel_window.png": {
+    "sha256": "e16f12d0cc8de1a5f08e616bfcef4b4008a1058594d9727ce9d4850580e8f809",
+    "sourceSha256": "e16f12d0cc8de1a5f08e616bfcef4b4008a1058594d9727ce9d4850580e8f809",
+    "size": [
+      784,
+      784
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_seal_blessing.png": {
+    "sha256": "6a92785699546542c2a5098677622b402af447d84085e66123184b42a129f3d9",
+    "sourceSha256": "6a92785699546542c2a5098677622b402af447d84085e66123184b42a129f3d9",
+    "size": [
+      320,
+      320
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_seal_defeat.png": {
+    "sha256": "9499edcfe523c802db6801874aae7756c2e52431374bed9136cb1b3dee9cbbd6",
+    "sourceSha256": "9499edcfe523c802db6801874aae7756c2e52431374bed9136cb1b3dee9cbbd6",
+    "size": [
+      320,
+      320
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_seal_mission.png": {
+    "sha256": "f20038308616ffdc7602509572bce45157546a2d2f7865f0322ccbac5c73034d",
+    "sourceSha256": "f20038308616ffdc7602509572bce45157546a2d2f7865f0322ccbac5c73034d",
+    "size": [
+      320,
+      320
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_seal_pause.png": {
+    "sha256": "1d918778e8865023e0c9585fb385d4912882015b5aba0099907dc2853ac262c0",
+    "sourceSha256": "1d918778e8865023e0c9585fb385d4912882015b5aba0099907dc2853ac262c0",
+    "size": [
+      320,
+      320
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_seal_victory.png": {
+    "sha256": "1570309fb2c0059cc23462a7fe5c6ee5bac374c64fcbddce1e09e0c843256ceb",
+    "sourceSha256": "1570309fb2c0059cc23462a7fe5c6ee5bac374c64fcbddce1e09e0c843256ceb",
+    "size": [
+      320,
+      320
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_slider_knob.png": {
+    "sha256": "d2b0689b1a7eab6a996e44dd11faa6e4efcfd114e7df9ace7381c9c38cec4730",
+    "sourceSha256": "d2b0689b1a7eab6a996e44dd11faa6e4efcfd114e7df9ace7381c9c38cec4730",
+    "size": [
+      44,
+      68
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_slider_track.png": {
+    "sha256": "539c5c49d13270ec25a61653b3927d8b05e1ece7caa6ba9efb9c4d3c36bf9704",
+    "sourceSha256": "539c5c49d13270ec25a61653b3927d8b05e1ece7caa6ba9efb9c4d3c36bf9704",
+    "size": [
+      316,
+      28
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_stage_boss_available.png": {
+    "sha256": "18ac99029718177742c5ec02e55908c5acba7545cc2d4da660c6d5dbe50b050d",
+    "sourceSha256": "18ac99029718177742c5ec02e55908c5acba7545cc2d4da660c6d5dbe50b050d",
+    "size": [
+      368,
+      184
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_stage_boss_locked.png": {
+    "sha256": "62d6aeac210b12b5716b5710c8bf4c9b776f32de9b141ac3752bbe4fbbfb19c1",
+    "sourceSha256": "62d6aeac210b12b5716b5710c8bf4c9b776f32de9b141ac3752bbe4fbbfb19c1",
+    "size": [
+      368,
+      184
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_stage_boss_selected.png": {
+    "sha256": "544bc50643214a89a0652401d8fbd9e6e5213b6ba1eca4d377d1da3d7da24023",
+    "sourceSha256": "544bc50643214a89a0652401d8fbd9e6e5213b6ba1eca4d377d1da3d7da24023",
+    "size": [
+      368,
+      184
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_stage_normal_available.png": {
+    "sha256": "143e8703cad2f2bfe6f2b60bf334e384cff18eb58753170c13b9305be503ac35",
+    "sourceSha256": "143e8703cad2f2bfe6f2b60bf334e384cff18eb58753170c13b9305be503ac35",
+    "size": [
+      368,
+      184
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_stage_normal_locked.png": {
+    "sha256": "228447521d190d4fdd450a9722e5708677bedc446280b4cb0b5c6a8525547a1c",
+    "sourceSha256": "228447521d190d4fdd450a9722e5708677bedc446280b4cb0b5c6a8525547a1c",
+    "size": [
+      368,
+      184
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_stage_normal_selected.png": {
+    "sha256": "22d7387591414e9909ccb5f9b7ebea34b82b41f39b3915edfab02a256448a92e",
+    "sourceSha256": "22d7387591414e9909ccb5f9b7ebea34b82b41f39b3915edfab02a256448a92e",
+    "size": [
+      368,
+      184
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_toggle_off.png": {
+    "sha256": "fa51ed0db59ed1802734b3d68eaedc6a49988822bba30572e4973f30b207a8f5",
+    "sourceSha256": "fa51ed0db59ed1802734b3d68eaedc6a49988822bba30572e4973f30b207a8f5",
+    "size": [
+      144,
+      80
+    ],
+    "mode": "RGBA"
+  },
+  "ew_gui_toggle_on.png": {
+    "sha256": "92843c28decdd969605d0058dcfbc3248dd825f038252bdeaa4cf38ae5b3f879",
+    "sourceSha256": "92843c28decdd969605d0058dcfbc3248dd825f038252bdeaa4cf38ae5b3f879",
+    "size": [
+      144,
+      80
+    ],
+    "mode": "RGBA"
+  }
+}

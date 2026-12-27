@@ -28,7 +28,7 @@
   const jsBase = new URL('./', here);
   const root = new URL('../', jsBase);
   const imports = { three: new URL(`vendor/three/three.module.min.js?v=${VERSION}`, root).href };
-  for (const m of MODULES) { const u = new URL(m, jsBase).href; imports[u] = `${u}?v=${VERSION}`; }
+  for (const m of MODULES) { const u = new URL(m, jsBase).href; imports[u] = `${u}?v=${VERSION}${new URLSearchParams(location.search).get("gui") === "ar079" && ["main.js","ui/worldmap.js"].includes(m) ? "&ar079=preview1" : ""}`; }
   document.write(`<script type="importmap">${JSON.stringify({ imports })}<\/script>`);
   document.write(`<style id="art-vars">:root{${Object.entries(ART_CSS).map(([k, v]) => `--${k}:url("${new URL(`assets/runtime/pic/${v}.png`, root).href}?v=${VERSION}")`).join(';')}}</style>`);
   document.write(`<link rel="stylesheet" href="${new URL('css/game.css', root).href}?v=${VERSION}">`);

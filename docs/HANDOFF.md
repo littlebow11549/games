@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[AR-079｜GUI 審稿預覽實裝，?gui=ar079；正式不變](handoffs/2026-12-27-ar079-game-preview.md)
+
 [AR-110 第 5 項｜Tripo 點數估價，條件式 910 點、現餘 2,890、實扣 0；未生成、待逐項核准](art-requests/2026-12-27_points-quote.md)
 
 [AR-110 第 4 項｜星之旅途 AR-101 陶阿圓四視圖與鍋三視圖候選，待熊隊長認可](handoffs/2026-12-27-ar101-pot-turnaround.md)
