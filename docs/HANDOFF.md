@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[AR-107｜三關第一版可玩 3D 場景候選，scene=ar107；正式不變、待認可](handoffs/2026-12-27-ar107-scene-preview.md)
+
 [AR-082｜GUI 11 張實裝 opt-in 預覽、Chrome 複測，正式不變](handoffs/2026-12-27-ar082-preview.md)
 
 [AR-079｜GUI 審稿預覽實裝，?gui=ar079；正式不變](handoffs/2026-12-27-ar079-game-preview.md)

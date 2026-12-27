@@ -905,3 +905,7 @@ R1 已接入評測。近遠各四份 GLB，詳見[遊戲比對與動作驗收](.
 
 ## AR-079 GUI Preview (2026-12-27)
 Opt-in only via ?gui=ar079. Existing artwork, seven battle keys, joystick, world map/character art and mechanics are unchanged. Scope: UI surface mapping, semantic state labels, preserved image apertures; staging preview before visual approval. Shared skills: threejs-game-ui-designer, game-ui-art, mobile-viewport; no new model/audio/art generation.
+
+
+## AR-107｜第一版 3D 場景實裝預覽（2026-12-27）
+依 VIS-01、共用材質與光照技能、三張目標圖與原幾何，3-2 summit、4-1 pit、4-2 boss 作 opt-in scene=ar107&terrain=new 真實 3D 候選；正式不動，僅 dev=all 評測獨立存檔可直接指定 vista。無付費生成。320/390/桌面相同鏡位測試存證，待玩家代表樣認可後接第二批。詳見 [預覽交接](../docs/handoffs/2026-12-27-ar107-scene-preview.md)。

@@ -1,3 +1,4 @@
+import { ar107Finish } from './ar107-atmosphere.js';
 import { atelier } from './atelier-industry.js';
 import { industry } from './master-industry.js';
 // Wasteland mine (4-1): open-cut terraces at dusk, hunter camp, the excavator searchlight, lava light
@@ -272,6 +273,7 @@ export function installMineArt(sys) {
 
   const near = (x, z, d = 22) => Math.abs(x - g.party.active.x) < d && Math.abs(z - g.party.active.z) < d + 8;
   let flare = 0;
+  const ar107=ar107Finish(stage,root,mats,clock,noise,'mine','pit'), originalFill=fill.intensity, originalLava=lava.intensity;
   const api = {
     actor(f) {
       if (f.id === 'enemy08') f.mesh.add(mech());
@@ -308,6 +310,7 @@ export function installMineArt(sys) {
       veil.visible = amount > 0; veil.position.set(h.x, .05, h.z - 6);
       veilMat.uniforms.hero.value.set(h.x, h.z); veilMat.uniforms.warn.value = w.warn; veilMat.uniforms.blow.value = w.blow;
       fill.position.set(h.x, 3.1, h.z + .5);
+      if(ar107){const on=ar107.update();fill.intensity=on?originalFill*.40:originalFill;if(on)lava.intensity=originalLava*.29;beam.material.opacity=on?.052:.085;spot.material.opacity=on?.045:.12;seamMat.color.setHex(on?0xc98bff:0xffb45a);g.sun?.color.setHex(on?0xffceab:DUSK.sun[0]);if(g.sun)g.sun.intensity=on?2.48:DUSK.sun[1];if(hemi){hemi.color.setHex(on?0xb7a8ca:DUSK.sky);hemi.groundColor.setHex(on?0x443039:DUSK.ground);hemi.intensity=on?.98:DUSK.fill;} }
       const work = sys.prompt; halo.visible = !!work; if (work) { const r = 1.2 + .1 * Math.cos(time * 4); halo.position.set(work.x, .08, work.z); halo.scale.set(r, 1, r); }
       shutters(); shadows.update();
     },

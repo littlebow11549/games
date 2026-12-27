@@ -1,0 +1,328 @@
+{
+  "method": "Chrome actual WebGL public game entry, staged JS response overrides only, global preloader list suppressed; deterministic seed, dev-only capture same actual game camera and coordinates. Render duration not physical phone performance.",
+  "viewports": [
+    [
+      390,
+      693
+    ],
+    [
+      320,
+      568
+    ],
+    [
+      1280,
+      720
+    ]
+  ],
+  "pairs": [
+    {
+      "stage": "3-2",
+      "room": "summit",
+      "width": 390,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        20,
+        24
+      ],
+      "triangles": [
+        51921,
+        64953
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "baseFar": false,
+      "previewFar": true,
+      "baseMolten": false,
+      "previewMolten": false,
+      "images": [
+        "53b280b81ec44f3039d87435ac7e402f6d8dca2128173857aec5f5e1e51c0988",
+        "e612251004bf6d8e8dcdb78cf0d565a451cfc1ae12109c10a0fb7f9247dc4ecb"
+      ]
+    },
+    {
+      "stage": "3-2",
+      "room": "summit",
+      "width": 320,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        20,
+        24
+      ],
+      "triangles": [
+        51921,
+        64953
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "baseFar": false,
+      "previewFar": true,
+      "baseMolten": false,
+      "previewMolten": false,
+      "images": [
+        "0d23ce4e7c742da2cd79cd407a72a915fb8e54e238696c89c0f47720375a4c4b",
+        "4df27c67deaeb0110ae7039b4cd436ad419ca2a45e2bcc77764705377334ff3f"
+      ]
+    },
+    {
+      "stage": "3-2",
+      "room": "summit",
+      "width": 1280,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        20,
+        24
+      ],
+      "triangles": [
+        51921,
+        64953
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "baseFar": false,
+      "previewFar": true,
+      "baseMolten": false,
+      "previewMolten": false,
+      "images": [
+        "7f673d75b09259b46b472ad643b7e26165979f865f504367b31a66a3ae5aff58",
+        "6cd0ac58bb156b57825b73ebde43dd14baa1a4936670bed93df2dbaf1df267d6"
+      ]
+    },
+    {
+      "stage": "4-1",
+      "room": "pit",
+      "width": 390,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        36,
+        36
+      ],
+      "triangles": [
+        54603,
+        54603
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "baseFar": false,
+      "previewFar": false,
+      "baseMolten": false,
+      "previewMolten": false,
+      "images": [
+        "2bfe26e3c66e07be1bce0e557254036b0b357c8c8fb97424e9f31f5b2b3be231",
+        "6836d01f5d4fc9a3b05f12fe5048384ad87f4550072722d1611e76dd3f84fabc"
+      ]
+    },
+    {
+      "stage": "4-1",
+      "room": "pit",
+      "width": 320,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        36,
+        36
+      ],
+      "triangles": [
+        54603,
+        54603
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "baseFar": false,
+      "previewFar": false,
+      "baseMolten": false,
+      "previewMolten": false,
+      "images": [
+        "88dd9228478ed9d2936ca05ff6d8f8d3f4216c29346f587fd5fb30a5f8050a9d",
+        "d8adca5c1e3305bc9210dcb02cf13e662b0bc950f94e646f477b7315c9a3243b"
+      ]
+    },
+    {
+      "stage": "4-1",
+      "room": "pit",
+      "width": 1280,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        36,
+        36
+      ],
+      "triangles": [
+        54603,
+        54603
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "baseFar": false,
+      "previewFar": false,
+      "baseMolten": false,
+      "previewMolten": false,
+      "images": [
+        "63e4c421121e21784e5e931f9ef38ce62ab1fb437701d6266d43650d8d0bf03b",
+        "d29d37758e88f2ef4e105f62189daaaea734774c851353bd7c27316bf879506e"
+      ]
+    },
+    {
+      "stage": "4-2",
+      "room": "boss",
+      "width": 390,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        27,
+        28
+      ],
+      "triangles": [
+        47647,
+        47647
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "baseFar": false,
+      "previewFar": false,
+      "baseMolten": false,
+      "previewMolten": true,
+      "images": [
+        "878c9807acb500954e31891e1514f1f3da440499a66a4cfc356ccdc3a9946d08",
+        "9db9c159f409ff01866b1640e1c0dc768e3f5dfed38c9e64ab4fbdb23c087ea3"
+      ]
+    },
+    {
+      "stage": "4-2",
+      "room": "boss",
+      "width": 320,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        27,
+        28
+      ],
+      "triangles": [
+        47647,
+        47647
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "baseFar": false,
+      "previewFar": false,
+      "baseMolten": false,
+      "previewMolten": true,
+      "images": [
+        "818008268fe1fbaa71694b38fd49ef8ba89ca1fda3fab90f9e27f7bd0a512dbe",
+        "ca3a6c48fa93222e32365bc1be55df312cd0cfbe068ece1fceb577f4c8e6af5d"
+      ]
+    },
+    {
+      "stage": "4-2",
+      "room": "boss",
+      "width": 1280,
+      "anchors": {
+        "camera": true,
+        "deck": true,
+        "rooms": true,
+        "walls": true,
+        "edges": true,
+        "hero": true
+      },
+      "draws": [
+        27,
+        28
+      ],
+      "triangles": [
+        47647,
+        47647
+      ],
+      "movingFrames": [
+        true,
+        true
+      ],
+      "errors": [],
+      "baseFar": false,
+      "previewFar": false,
+      "baseMolten": false,
+      "previewMolten": true,
+      "images": [
+        "99506493fa123a8ad34c8fab3a82232825d5407dac974268939a8dc79b64871d",
+        "e523978cd1386884323db77823d0283d31cc7b392ff0c014ecebdd93ce3d20fd"
+      ]
+    }
+  ],
+  "allAnchors": true,
+  "allNoErrors": true,
+  "allMotion": true
+}

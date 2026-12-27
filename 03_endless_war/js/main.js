@@ -684,6 +684,22 @@ async function boot() {
     start.addEventListener('blur', () => start.classList.remove('initial-focus'), { once: true });
     start.focus({ preventScroll: true });
   }
+  // AR-107 scene review: opt-in evaluation saves only, use the existing normal room teleport.
+  // No changes to the real map, encounter rules, stage progression or normal start.
+  if (flags.dev && q.get('scene') === 'ar107' && game.phase === 'combat' && game.stage) {
+    const target = ({'3-2':'summit','4-1':'pit','4-2':'boss'})[game.stage.id];
+    if (target && q.get('vista') === target) {
+      const stage = game.stage;
+      if (stage.id === '4-2') stage.jumpToBoss({review:true});
+      else if (stage.teleport(target) && stage.id === '3-2') {
+        const weather = stage.tides, room = stage.map.byId[target];
+        if (weather?.floorOf?.[target]) { weather.floor = weather.floorOf[target]; weather.gauge?.floor(weather.floor,weather.floors); }
+        // Spawn south of the normal z < room.z0 + 19 story trigger; walking north still triggers it.
+        const z = Math.min(room.z1 - 1.5, room.z0 + 20.3);
+        game.party.place(room.cx,z); game.camRig.snap(room.cx,z);
+      }
+    }
+  }
   // Optional Quick Pass shortcuts. Reuse normal encounters, camera and controls.
   if (quickPass && q.get('show') === 'skills' && ['art','studio','master','atelier'].includes(q.get('terrain')) && game.phase === 'combat') {
     const scene=q.get('vista'), stage=game.stage;

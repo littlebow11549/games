@@ -1,3 +1,4 @@
+import { ar107On, ar107Finish, ar107Crucible } from './ar107-atmosphere.js';
 import { atelier } from './atelier-industry.js';
 import { industry, fittings } from './master-industry.js';
 // Core furnace (4-2): basalt ring around the crucible, the two core pipes, molten channels with lit
@@ -106,6 +107,7 @@ export function installForgeArt(sys) {
   const kitAt = (x, z) => kits.get((map.rooms.find(r => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1) ?? map.rooms[0]).id);
   for (const [x, z, q, kind] of sys.solids) prop(kitAt(x, z), x, z, q, kind);
   decor(kits, map);
+  if(ar107On())root.add(ar107Crucible(keep,clock,noise,map.byId.boss));
   for (const [id, kit] of kits) root.add(kit.build(mats, keep, 'Forge_' + id, false));
 
   // ---------- the two core pipes ----------
@@ -327,6 +329,7 @@ export function installForgeArt(sys) {
   const mech = hunterMech(keep, cube, { shell: keep(new THREE.MeshStandardMaterial({ color: 0xa8875e, roughness: .7 })), joints: keep(new THREE.MeshStandardMaterial({ color: 0x8a2f28, roughness: .6 })), lamps: basic(0x63ffd8) }, finish);
   const orbGeo = keep(new THREE.IcosahedronGeometry(.55, 1)), orbMat = basic(0xd04bff), cageGeo = keep(new THREE.TorusGeometry(.72, .07, 6, 18)), cageMat = basic(0xffd27a);
 
+  const ar107=ar107Finish(stage,root,mats,clock,noise,'forge','boss');
   return {
     actor(f) {
       if (f.id === 'enemy08') f.mesh.add(mech());
@@ -365,6 +368,7 @@ export function installForgeArt(sys) {
       veilMat.uniforms.hero.value.set(h.x, h.z); veilMat.uniforms.warn.value = c.warn; veilMat.uniforms.blow.value = c.blow;
       fill.position.set(h.x, 3.1, h.z + .5);
       const room = stage.activeRoom ?? map.byId.arena; heat.position.set(room.cx, 3.2, room.cz - 2); heat.intensity = 34 + 9 * Math.sin(time * 2.1);
+      if(ar107){const on=ar107.update();if(on)heat.intensity=9+2*Math.sin(time*2.1);g.sun?.color.setHex(on?0xe8dfdc:AIR.sun[0]);if(g.sun)g.sun.intensity=on?2.0:AIR.sun[1];if(hemi){hemi.color.setHex(on?0xb7b4c8:AIR.sky);hemi.groundColor.setHex(on?0x48302b:AIR.ground);hemi.intensity=on?.91:AIR.fill;}}
       const work = sys.prompt; halo.visible = !!work; if (work) { const r = 1.1 + .1 * Math.cos(time * 4); halo.position.set(work.x, .1, work.z); halo.scale.set(r, 1, r); }
       shutters(); shadows.update();
     },
@@ -432,7 +436,7 @@ function decor(kits, map) {
     const [kit, r] = at('boss');
     kit.lathe('steel', INK.dark, r.cx, -2, r.z0 - 9, [[3, 0], [6.2, 2], [6.8, 5], [6.2, 5.4], [5.6, 4.6]], 24);
     kit.hoop('brass', INK.brass, r.cx, 3, r.z0 - 9, 6.8, .3, 0, Math.PI / 2, 40);
-    kit.drum('glow', 0xff8a1e, r.cx, 2.5, r.z0 - 9, 5.7, 5.7, .1, 24);
+    if(!ar107On())kit.drum('glow', 0xff8a1e, r.cx, 2.5, r.z0 - 9, 5.7, 5.7, .1, 24);
   }
   {
     // Rest room observation window looking north over the crucible.

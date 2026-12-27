@@ -1,0 +1,80 @@
+{
+  "method": "actual Chrome staged route, dev-only room capture, original fx.telegraph sample for visual QA only, actual D keyboard input. Fields transcribed from prior completed console records before adding shortcut.",
+  "cases": [
+    {
+      "id": "3-2",
+      "room": "summit",
+      "heroBefore": {
+        "x": 48,
+        "z": 19
+      },
+      "heroAfter": {
+        "x": 49.3,
+        "z": 19
+      },
+      "movement": 1.3,
+      "phase": "combat",
+      "outOfRoom": "lookout",
+      "farVisibleOutside": false,
+      "warning": {
+        "shape": "circle",
+        "r": 1.8,
+        "assetId": "fx_telegraph_circle",
+        "art": true,
+        "contrast": true,
+        "rim": true
+      },
+      "errors": []
+    },
+    {
+      "id": "4-1",
+      "room": "pit",
+      "heroBefore": {
+        "x": 26,
+        "z": 42.3
+      },
+      "heroAfter": {
+        "x": 27.7,
+        "z": 42.3
+      },
+      "movement": 1.7,
+      "phase": "combat",
+      "outOfRoom": "shaft",
+      "farVisibleOutside": false,
+      "warning": {
+        "shape": "circle",
+        "r": 1.8,
+        "assetId": "fx_telegraph_circle",
+        "art": true,
+        "contrast": true,
+        "rim": true
+      },
+      "errors": []
+    },
+    {
+      "id": "4-2",
+      "room": "boss",
+      "heroBefore": {
+        "x": 50,
+        "z": 19
+      },
+      "heroAfter": {
+        "x": 51.3,
+        "z": 19
+      },
+      "movement": 1.3,
+      "phase": "combat",
+      "outOfRoom": "rest",
+      "farVisibleOutside": false,
+      "warning": {
+        "shape": "circle",
+        "r": 1.8,
+        "assetId": "fx_telegraph_circle",
+        "art": true,
+        "contrast": true,
+        "rim": true
+      },
+      "errors": []
+    }
+  ]
+}

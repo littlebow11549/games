@@ -1,3 +1,4 @@
+import { ar107On, ar107Finish, ar107Clouds } from './ar107-atmosphere.js';
 import { atelier } from './atelier-industry.js';
 import { industry, tackDrum } from './master-industry.js';
 // Thunder tower (3-2). Each floor is a terrace of war drums on concentric galleries round one drum
@@ -191,6 +192,21 @@ export function installTowerArt(sys) {
   const std = hex => keep(new THREE.MeshStandardMaterial({ color: hex, roughness: .6, metalness: .2 }));
   const mech = hunterMech(keep, cube, { shell: std(0x6b76a6), joints: std(0xd39e56), lamps: keep(new THREE.MeshBasicMaterial({ color: 0xffb94f })) }, finish);
 
+  // Distant decoration only: far outside the playable tower and below its summit.
+  const ar107 = ar107Finish(stage, root, mats, clock, noise, 'tower', 'summit');
+  let farTower;
+  if(ar107){
+    ar107Clouds(sky,ar107.state);
+    const f=new Kit(), r=map.byId.summit, x=r.cx+7, z=r.z0-26;
+    for(const [y,q] of [[-16,10],[-12,8],[-8,6]]){
+      f.lathe('rock',0x4d527b,x,y,z,[[q-1,0],[q-1,.8],[q+.3,.8],[q+.3,0],[q,-.9]],32);f.drum('rock',0x3e4668,x,y+.27,z,q-.8,q-.8,.7,36);f.lathe('wood',0x50516b,x,y-2.45,z,[[q*.43,0],[q*.51,.6],[q*.51,2.4],[q*.46,2.8]],26);for(let j=0;j<12;j++){const a=j*Math.PI/6;f.box('glow',0x4d8ec8,x+Math.cos(a)*q*.52,y-1.0,z+Math.sin(a)*q*.52,.13,1.2,.16);}
+      f.hoop('brass',0x8d704d,x,y+.85,z,q,.10,0,Math.PI/2,36);
+      f.hoop('glow',0x5a99ce,x,y+.65,z,q-.9,.06,0,Math.PI/2,36);
+      for(let i=0;i<12;i++){const a=i*Math.PI/6, px=x+Math.cos(a)*q*.83,pz=z+Math.sin(a)*q*.83;f.drum('rock',0x394361,px,y-1.3,pz,.42,.56,3.2,10);f.hoop('brass',0x795b39,px,y-.05,pz,.47,.09,0,Math.PI/2,14);f.box('glow',0x4da0e3,px,y-1.1,pz-.45,.16,1.6,.07);}
+    }
+    for(let i=0;i<15;i++){const a=-2.82+i*.10,b=a+.10,q=19,y=-12+i*.15;const p=[x+Math.cos(a)*q,y,z+Math.sin(a)*q], v=[x+Math.cos(b)*q,y+.15,z+Math.sin(b)*q];f.beam('rock',0x414868,p,v,1.1);f.beam('brass',0x8b6746,[p[0],p[1]+.4,p[2]],[v[0],v[1]+.4,v[2]],.12);if(i%3===0)f.box('rock',0x40456a,p[0],y-3,p[2],.6,6,.6);}
+    farTower=f.build(mats,keep,'AR107_DistantTower',false);farTower.visible=false;for(const mesh of farTower.children){const original=mesh.material,mat=keep(original.clone());mat.onBeforeCompile=original.onBeforeCompile;mat.customProgramCacheKey=()=>original.customProgramCacheKey()+'|AR107-far';mat.fog=false;mesh.material=mat;}root.add(farTower);
+  }
   let afterglow = 0, next = 2.5, ambient = 0, shown = 0, lifting = 0;
   const flash = v => { afterglow = Math.max(afterglow, g.reduceMotion ? v * .25 : v); };
   const light = floor => {
@@ -209,6 +225,10 @@ export function installTowerArt(sys) {
       // Sheet lightning comes more often the higher the party stands.
       if (!still && floor > 1 && (next -= dt) <= 0) { next = 9 - floor * 1.5 + (ambient++ * .618 % 1) * 3; flash(.14 + floor * .07); flashes.strike(focus.x + (ambient % 2 ? -1 : 1) * (7 + ambient * .754 % 1 * 5), focus.z - 16, 1.1); }
       if (hemi) hemi.intensity = FLOORS[floor - 1].fill + afterglow;
+      if(ar107){const on=ar107.update();farTower.visible=on;const k=FLOORS[floor-1];
+        g.sun?.color.setHex(on?0xc2c9ff:k.sun[0]);if(g.sun)g.sun.intensity=on?2.45:k.sun[1];
+        if(hemi){hemi.color.setHex(on?0x9492d9:k.sky);hemi.groundColor.setHex(on?0x382548:k.ground);hemi.intensity=on?1.02+afterglow:k.fill+afterglow;}
+      }
       const ride = sys.ride, k = ride ? ride.t / cfg.lift.ride : 0, way = ride ? (ride.up ? -1 : 1) : 0;
       // The floor being left slides away under the platform, then the next one settles into place.
       lifting = !ride || still ? 0 : k < .6 ? way * (k / .6) ** 2 * 9 : -way * (1 - (k - .6) / .4) ** 2 * 6;

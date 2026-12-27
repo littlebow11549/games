@@ -1,0 +1,149 @@
+[
+  {
+    "id": "3-2",
+    "spot": "summit",
+    "direct": {
+      "phase": "combat",
+      "room": "summit",
+      "hero": {
+        "id": "weiyan",
+        "hp": 130,
+        "x": 48,
+        "z": 20.3
+      }
+    },
+    "orig": {
+      "x": 48,
+      "z": 20.3
+    },
+    "otherState": null,
+    "outside": null,
+    "telArt": null,
+    "warning": null,
+    "liveBefore": {
+      "id": "weiyan",
+      "hp": 130,
+      "x": 48,
+      "z": 20.3
+    },
+    "liveAfter": {
+      "id": "weiyan",
+      "hp": 130,
+      "x": 49,
+      "z": 20.3
+    },
+    "phase": "combat",
+    "room": "summit",
+    "stage": "3-2",
+    "moved": 1,
+    "loads": [
+      [
+        "https://littlebow11549.github.io/games/03_endless_war/js/world/ar107-atmosphere.js",
+        200
+      ],
+      [
+        "https://littlebow11549.github.io/games/03_endless_war/js/world/ar107-atmosphere.js",
+        200
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "id": "4-1",
+    "spot": "pit",
+    "direct": {
+      "phase": "combat",
+      "room": "pit",
+      "hero": {
+        "id": "weiyan",
+        "hp": 130,
+        "x": 26,
+        "z": 42
+      }
+    },
+    "orig": {
+      "x": 26,
+      "z": 42
+    },
+    "otherState": null,
+    "outside": null,
+    "telArt": null,
+    "warning": null,
+    "liveBefore": {
+      "id": "weiyan",
+      "hp": 130,
+      "x": 26,
+      "z": 42
+    },
+    "liveAfter": {
+      "id": "weiyan",
+      "hp": 130,
+      "x": 27.5,
+      "z": 42
+    },
+    "phase": "combat",
+    "room": "pit",
+    "stage": "4-1",
+    "moved": 1.5,
+    "loads": [
+      [
+        "https://littlebow11549.github.io/games/03_endless_war/js/world/ar107-atmosphere.js",
+        200
+      ],
+      [
+        "https://littlebow11549.github.io/games/03_endless_war/js/world/ar107-atmosphere.js",
+        200
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "id": "4-2",
+    "spot": "boss",
+    "direct": {
+      "phase": "combat",
+      "room": "boss",
+      "hero": {
+        "id": "weiyan",
+        "hp": 130,
+        "x": 50,
+        "z": 17
+      }
+    },
+    "orig": {
+      "x": 50,
+      "z": 17
+    },
+    "otherState": null,
+    "outside": null,
+    "telArt": null,
+    "warning": null,
+    "liveBefore": {
+      "id": "weiyan",
+      "hp": 130,
+      "x": 50,
+      "z": 17
+    },
+    "liveAfter": {
+      "id": "weiyan",
+      "hp": 130,
+      "x": 51.3,
+      "z": 17
+    },
+    "phase": "combat",
+    "room": "boss",
+    "stage": "4-2",
+    "moved": 1.2999999999999972,
+    "loads": [
+      [
+        "https://littlebow11549.github.io/games/03_endless_war/js/world/ar107-atmosphere.js",
+        200
+      ],
+      [
+        "https://littlebow11549.github.io/games/03_endless_war/js/world/ar107-atmosphere.js",
+        200
+      ]
+    ],
+    "errors": []
+  }
+]
