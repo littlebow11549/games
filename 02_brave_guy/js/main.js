@@ -694,9 +694,12 @@ function resetHero() {
   clampArena(hero.pos, HERO.radius);
   // 天下無敵從進場就使用勇氣超人；不觸發變身動畫或範圍傷害。
   const preview = DEV_ALL && new URLSearchParams(location.search);
-  const trial = preview && preview.get('previewStage')===stage().id && preview.get('previewCharacter')===hero.character;
+  const requested = preview && preview.get('previewStage') === stage().id && preview.get('previewCharacter');
+  const trial = requested === hero.character;
+  // A matching student/worker trial can still show Palm in a completed evaluation save.
+  const palmTrial = requested === hero.base && !guest();
   if (trial) hero.qi = GAUGE.qiMax;
-  if (godMode() || guest() || trial) {
+  if ((godMode() && !palmTrial) || guest() || trial) {
     hero.mode = 'courage';
     hero.courage = GAUGE.courageMax;
     hero.extendLeft = GAUGE.courageExtendCap;
@@ -991,6 +994,8 @@ function showSkillCastName(action, label, caster = hero, character = caster.char
   // Only the actual Nightmare boss shares the player's portrait. Hell and
   // Incubus borrow its moves and keep the original, portrait-free title art.
   const comic = caster === hero || caster.kind === 'nightmare';
+  // Keep the casting form through a language change or a subsequent transformation.
+  if (action === 'pushPalm') el.dataset.form = caster.form;
   if (action === 'shout') el.dataset.line = label;
   if (!comic || !renderSkillCallout(el)) {
     el.setAttribute('aria-hidden', 'true');

@@ -30,6 +30,20 @@
   --spark:#ffffa0;--light:#ffdb21;--shade:#ed5311;--base:#9b2405;--band:#480e06;
   --ultimate:#fff679;--slash:#afff2d;
 }
+/* The pre-transformation Palm uses the current chapter's combat portrait.
+   Student: cap yellow and grass green. Worker: slate tie, white shirt, gold lanyard. */
+.game-art .skill-callout[data-action=pushPalm][data-form=student]{
+  --portrait:url('../assets/runtime/pic/ui/brave_guy_ui16_主角頭像.webp');
+  --crop:68% 29%/132% auto;
+  --spark:#fff064;--light:#afff4a;--shade:#ffbf16;--base:#d68206;--band:#683508;
+  --letter:#fffdeb;--slash:#40c541;
+}
+.game-art .skill-callout[data-action=pushPalm][data-form=worker]{
+  --portrait:url('../assets/runtime/pic/ui/brave_guy_ui39_上班族戰鬥頭像.webp');
+  --crop:62% 40%/145% auto;
+  --spark:#f2f6ff;--light:#9bc9ee;--shade:#5684ab;--base:#2c3440;--band:#111d32;
+  --letter:#f5faff;--slash:#f6c21c;
+}
 /* Angel's pink hair, icy magic, star and gold bells. */
 .game-art .skill-callout[data-character=angel]{
   --portrait:var(--ui-hero-portrait-angel,url('../assets/runtime/pic/ui/gui-v2/brave_guy_gui_hero_portrait_angel.webp'));
