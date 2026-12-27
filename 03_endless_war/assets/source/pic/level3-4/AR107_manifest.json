@@ -1,0 +1,92 @@
+{
+  "source_commit": "91694b8a24d57044c7b5cea63808b501d1b69f46",
+  "reference_path": "docs/art-requests/refs/endless-war-3-4/",
+  "tool": "GPT ImageGen scene paint-over; ImageMagick single edge-row append; Python Pillow/Numpy boards and QA only",
+  "targets": [
+    {
+      "scene": "3-2 雷神塔｜塔頂",
+      "filename": "ew3_target_3-2_summit.png",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "sha256": "3e40bb462ae58753779cd3b3f34dc0504e6ca8ec5e088aa76e8dc703314ba467",
+      "bytes": 3259787,
+      "base": "plate_3-2_summit.webp",
+      "base_sha256": "17d9eecfb4f6b89a5bc3e3777cfcad394d640b4523e7c1e9fed30e54f1c24f57",
+      "native": "native-3-2.png",
+      "native_dimensions": [
+        941,
+        1672
+      ],
+      "native_sha256": "3e40bb462ae58753779cd3b3f34dc0504e6ca8ec5e088aa76e8dc703314ba467",
+      "processing": "原生 PNG 逐位元組保留"
+    },
+    {
+      "scene": "4-1 荒原礦場｜露天礦坑",
+      "filename": "ew4_target_4-1_pit.png",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "sha256": "ab67eb166b376ed9afa98ab70e15bbe1bea128029faaf59a1b8417098e0eb68f",
+      "bytes": 2575859,
+      "base": "plate_4-1_pit.webp",
+      "base_sha256": "85f144e189971d6e559c84bba1f46cb363c88b74e650f980c299f33b9c5794ec",
+      "native": "native-4-1.png",
+      "native_dimensions": [
+        941,
+        1672
+      ],
+      "native_sha256": "ab67eb166b376ed9afa98ab70e15bbe1bea128029faaf59a1b8417098e0eb68f",
+      "processing": "原生 PNG 逐位元組保留"
+    },
+    {
+      "scene": "4-2 地心熔爐｜大坩堝",
+      "filename": "ew4_target_4-2_boss.png",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "sha256": "002132653c744b1c6128aa7b97464a078681aadb5099df28455195c7eee33841",
+      "bytes": 2473571,
+      "base": "plate_4-2_boss.webp",
+      "base_sha256": "dcedb65ff8be399fc999cc286eaf7692718a98cd0222a3d49318fc2dbe8ffe0e",
+      "native": "native-4-2-fix.png",
+      "native_dimensions": [
+        941,
+        1671
+      ],
+      "native_sha256": "20fa961ea187c0c1f6eea063b0a52c4a65d95178893e66052c83d02be614d887",
+      "processing": "保留 1671 原生列；尾列重複一次達指定 1672，逐像素檢查"
+    }
+  ],
+  "raw_archive": [
+    {
+      "file": "native/ew4_target_4-2_boss_imagegen_initial.png",
+      "sha256": "fa894123a1c6e2f176388a20c70255cfd9ffc111a4adf3fe15ac6ec0e557af10",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "bytes": 2843980
+    },
+    {
+      "file": "native/ew4_target_4-2_boss_imagegen_refined.png",
+      "sha256": "20fa961ea187c0c1f6eea063b0a52c4a65d95178893e66052c83d02be614d887",
+      "dimensions": [
+        941,
+        1671
+      ],
+      "bytes": 2587198
+    }
+  ],
+  "points_used": 0,
+  "runtime_changed": false,
+  "physical_device_tested": false,
+  "static_visual_review_width": 390,
+  "qa_scope": "color/feature samples and visual comparison, not proof of geometric mesh equality"
+}

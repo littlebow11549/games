@@ -124,3 +124,5 @@
 - 第 1 項 AR-079：59/59 PNG 獨立元件候選已歸檔，51 SVG 母稿、ImageGen 兩張母圖／8 個元件、README、QA、總覽一併交付。詳見 [交付清單](../../03_endless_war/assets/source/pic/gui_v2/README_AR079_components_v1.md)；未接入、未上線、零點。直接續第 2 項。
 
 - 第 2 項 AR-082：11/11 PNG 獨立元件候選（8 白分類、2 愛心、1 空狀態），10 SVG 原稿與 ImageGen 原圖／提示詞；第 3 頁末卡依指定現役小巴封面及繁中 Logo 修正，另存 03_v2、board_v2，01/02 及其餘卡片未動。見 [交件清單與 QA](../../assets/source/pic/gui_v2/README_AR082_components_v1.md)。未接入、未上線、零點。直接續第 3 項。
+
+- 第 3 項 AR-107：3/3 場景目標候選已交；均 941×1672，原始生成圖與精確規格及靜態 390px 對照、幾何疊圖、量測、提示詞已存於 [交付清單與 QA](../../03_endless_war/assets/source/pic/level3-4/README_AR107_batch1.md)。4-2 管口修版仍有小量圖像重繪輪廓誤差，接入鎖原精確幾何；待熊隊長認可第 1 批，未接入、未上線、零點。直接續第 4 項。

@@ -1,0 +1,398 @@
+[
+  {
+    "scene": "3-2",
+    "anchor": "left cap",
+    "method": "cyan threshold centroid, fixed ROI",
+    "roi": [
+      65,
+      519,
+      112,
+      568
+    ],
+    "refXY": [
+      90.3,
+      546.1
+    ],
+    "targetXY": [
+      89.7,
+      546.0
+    ],
+    "deltaXY": [
+      -0.6,
+      -0.1
+    ],
+    "counts": [
+      229,
+      282
+    ]
+  },
+  {
+    "scene": "3-2",
+    "anchor": "right cap",
+    "method": "cyan threshold centroid, fixed ROI",
+    "roi": [
+      825,
+      519,
+      880,
+      568
+    ],
+    "refXY": [
+      848.8,
+      546.5
+    ],
+    "targetXY": [
+      849.6,
+      546.2
+    ],
+    "deltaXY": [
+      0.8,
+      -0.3
+    ],
+    "counts": [
+      249,
+      304
+    ]
+  },
+  {
+    "scene": "3-2",
+    "anchor": "mid lower line",
+    "method": "cyan threshold centroid, fixed ROI",
+    "roi": [
+      452,
+      1460,
+      488,
+      1650
+    ],
+    "refXY": [
+      470.0,
+      1554.1
+    ],
+    "targetXY": [
+      469.9,
+      1557.0
+    ],
+    "deltaXY": [
+      -0.1,
+      2.9
+    ],
+    "counts": [
+      2117,
+      2107
+    ]
+  },
+  {
+    "scene": "3-2",
+    "anchor": "rim top",
+    "method": "cyan threshold centroid, fixed ROI",
+    "roi": [
+      360,
+      615,
+      540,
+      655
+    ],
+    "refXY": [
+      464.5,
+      642.7
+    ],
+    "targetXY": [
+      469.7,
+      642.5
+    ],
+    "deltaXY": [
+      5.2,
+      -0.2
+    ],
+    "counts": [
+      1255,
+      919
+    ]
+  },
+  {
+    "scene": "3-2",
+    "anchor": "rail",
+    "method": "cyan threshold centroid, fixed ROI",
+    "roi": [
+      320,
+      390,
+      590,
+      414
+    ],
+    "refXY": [
+      453.3,
+      399.7
+    ],
+    "targetXY": [
+      454.2,
+      400.2
+    ],
+    "deltaXY": [
+      0.9,
+      0.5
+    ],
+    "counts": [
+      4518,
+      3040
+    ]
+  },
+  {
+    "scene": "3-2",
+    "anchor": "hero ivory",
+    "method": "ivory_hero threshold centroid, fixed ROI",
+    "roi": [
+      425,
+      1296,
+      515,
+      1404
+    ],
+    "refXY": [
+      469.0,
+      1347.8
+    ],
+    "targetXY": [
+      469.4,
+      1346.5
+    ],
+    "deltaXY": [
+      0.4,
+      -1.3
+    ],
+    "counts": [
+      2466,
+      1938
+    ]
+  },
+  {
+    "scene": "4-1",
+    "anchor": "top",
+    "method": "warm-highlight row peak, fixed ROI",
+    "roi": [
+      450,
+      285,
+      600,
+      306
+    ],
+    "refY": 294,
+    "targetY": 295,
+    "deltaY": 1,
+    "scores": [
+      90.8,
+      125.6
+    ]
+  },
+  {
+    "scene": "4-1",
+    "anchor": "upper middle",
+    "method": "warm-highlight row peak, fixed ROI",
+    "roi": [
+      350,
+      391,
+      600,
+      419
+    ],
+    "refY": 405,
+    "targetY": 404,
+    "deltaY": -1,
+    "scores": [
+      81.3,
+      148.6
+    ]
+  },
+  {
+    "scene": "4-1",
+    "anchor": "route lower",
+    "method": "warm-highlight row peak, fixed ROI",
+    "roi": [
+      300,
+      1200,
+      650,
+      1242
+    ],
+    "refY": 1212,
+    "targetY": 1213,
+    "deltaY": 1,
+    "scores": [
+      144.6,
+      150.6
+    ]
+  },
+  {
+    "scene": "4-1",
+    "anchor": "route bottom",
+    "method": "warm-highlight row peak, fixed ROI",
+    "roi": [
+      300,
+      1534,
+      650,
+      1580
+    ],
+    "refY": 1549,
+    "targetY": 1554,
+    "deltaY": 5,
+    "scores": [
+      112.0,
+      137.9
+    ]
+  },
+  {
+    "scene": "4-1",
+    "anchor": "hero ivory",
+    "method": "ivory_hero threshold centroid, fixed ROI",
+    "roi": [
+      418,
+      753,
+      525,
+      916
+    ],
+    "refXY": [
+      468.7,
+      836.1
+    ],
+    "targetXY": [
+      470.9,
+      829.7
+    ],
+    "deltaXY": [
+      2.2,
+      -6.4
+    ],
+    "counts": [
+      1978,
+      2025
+    ]
+  },
+  {
+    "scene": "4-2",
+    "anchor": "stripe",
+    "method": "warm-highlight row peak, fixed ROI",
+    "roi": [
+      320,
+      626,
+      630,
+      660
+    ],
+    "refY": 642,
+    "targetY": 641,
+    "deltaY": -1,
+    "scores": [
+      80.2,
+      141.9
+    ]
+  },
+  {
+    "scene": "4-2",
+    "anchor": "outer ring upper",
+    "method": "warm-highlight row peak, fixed ROI",
+    "roi": [
+      420,
+      717,
+      520,
+      762
+    ],
+    "refY": 738,
+    "targetY": 739,
+    "deltaY": 1,
+    "scores": [
+      129.1,
+      121.1
+    ]
+  },
+  {
+    "scene": "4-2",
+    "anchor": "inner ring upper",
+    "method": "warm-highlight row peak, fixed ROI",
+    "roi": [
+      420,
+      922,
+      520,
+      962
+    ],
+    "refY": 942,
+    "targetY": 941,
+    "deltaY": -1,
+    "scores": [
+      167.3,
+      130.1
+    ]
+  },
+  {
+    "scene": "4-2",
+    "anchor": "inner ring lower",
+    "method": "warm-highlight row peak, fixed ROI",
+    "roi": [
+      420,
+      1495,
+      520,
+      1548
+    ],
+    "refY": 1521,
+    "targetY": 1516,
+    "deltaY": -5,
+    "scores": [
+      147.0,
+      114.8
+    ]
+  },
+  {
+    "scene": "4-2",
+    "anchor": "hero ivory",
+    "method": "ivory_hero threshold centroid, fixed ROI",
+    "roi": [
+      420,
+      1305,
+      522,
+      1427
+    ],
+    "refXY": [
+      470.4,
+      1365.1
+    ],
+    "targetXY": [
+      469.2,
+      1360.3
+    ],
+    "deltaXY": [
+      -1.2,
+      -4.8
+    ],
+    "counts": [
+      2050,
+      1742
+    ]
+  },
+  {
+    "scene": "4-2",
+    "anchor": "pipe mouths + lower cauldron silhouette",
+    "method": "visual estimate at full resolution; refined versus initial",
+    "refXY": {
+      "left": [
+        199,
+        378
+      ],
+      "right": [
+        744,
+        378
+      ]
+    },
+    "initialXY": {
+      "left": [
+        221,
+        327
+      ],
+      "right": [
+        722,
+        327
+      ]
+    },
+    "refinedXY": {
+      "left": [
+        207,
+        364
+      ],
+      "right": [
+        728,
+        364
+      ]
+    },
+    "note": "Refined upper ports much closer; visually estimated residual 8–16 horizontal and 14 px vertical; ornate lower cauldron shell ~30–40 px deeper than base. For visual concept only; preserve original mesh/position/collisions, exact camera and lava boundary in integration."
+  }
+]

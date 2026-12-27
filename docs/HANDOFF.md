@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[AR-110 第 3 項｜無盡之戰 AR-107 三張場景目標候選，待認可及 Claude 接入](handoffs/2026-12-27-ar107-scenes.md)
+
 [AR-110 第 2 項｜遊戲中心 GUI 11 張與第 3 頁 V2 候選交件，待 Claude 接入](handoffs/2026-12-27-ar082-components.md)
 
 [AR-110 第 1 項｜無盡之戰 GUI 59 張候選元件交付，待 Claude 接入](handoffs/2026-12-27-ar079-components.md)
