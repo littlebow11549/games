@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[勇氣超人｜BG-01～03　14 關三段狂潮、三語與掌心光波已核准轉正式，實體手機待驗](handoffs/2026-12-27-brave-three-rush.md)
+[勇氣超人｜BG-01～03　14 關三段狂潮、三語與掌心光波已上線，正式入口回讀成功，實體手機待驗](handoffs/2026-12-27-brave-three-rush.md)
 
 [無盡之戰｜EW-TRIPO-4 R1　造型已核准，遊戲版、骨架與動作待驗收](handoffs/2026-12-26-endless-war-tripo4-runtime.md)
 

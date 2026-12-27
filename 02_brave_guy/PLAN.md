@@ -69,3 +69,5 @@ BG-01～03 交付候選 20261227rush1。三項各 8/10，已完成範圍、查�
 ### BG-01～03 正式發布（2026-12-27）
 
 玩家確認 dbd41bf 試玩版並授權直接更新正式版。中央與總監 Codex，分支 codex/brave-three-rush-live，獨立 QA review。技能庫 2715f79 已查，沿用 E48、E13、E47 與 threejs-qa-release。一般入口預設三段，保留 rush=old 供臨時比對，保留解鎖、正式存檔與評測隔離。沿用試玩版配比與光源位置。先測普通存檔、三語、14 王關及兩個例外，確認自動測試通過，再發布並回讀 GitHub Pages。無新範例或素材。
+
+正式發布提交 845f29a，部署 [52060847438](https://github.com/littlebow11549/games/actions/runs/52060847438) 成功。[正式入口](https://littlebow11549.github.io/games/02_brave_guy/) 13/13 項檔案回讀吻合，線上 1-1 續玩、三語切換和光波位置通過。BG-01、BG-02、BG-03 各 9/10，玩家已核准，實體手機仍待驗。
