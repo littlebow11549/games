@@ -2,6 +2,8 @@
 
 ## EW-SHIPO.1｜2026-12-27 正式啟用
 
+[正式提交 08a94d2](https://github.com/littlebow11549/games/commit/08a94d2196959e9999edbbb6116179f944694738) 已於 2026-12-27 [部署成功](https://github.com/littlebow11549/games/actions/runs/52125757844)。公開入口版本 20261227shipo1，15 份線上檔案雜湊與本機相符。另驗 shipo=old 時救援後維持原隊伍且不下載 model06。
+
 熊隊長核准啟用石破。沿用 ea0e556 的本體、旋龜背盾、65 骨和招式。無新建模、無扣點。以下舊紀錄的候選與待實作狀態由本節取代。
 
 - [正式入口](https://littlebow11549.github.io/games/03_endless_war/?v=20261227shipo1&lang=zh-Hant) 不需預覽參數。新流程進 4-1 荒原礦場後在臨時囚禁所救援入隊，保留唯一治療。通關後開放自選編隊，舊存檔依既有通關紀錄處理，重玩時不替換有效的自選陣容。通過 4-2 自動補發海瀾與石破的「潮岩共陣」，已獲得者不重複領取。緊急回退用 shipo=old。
