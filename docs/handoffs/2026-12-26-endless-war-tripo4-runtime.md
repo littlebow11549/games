@@ -6,9 +6,11 @@
 
 ## 正式版本 20261227t4live
 
+2026-12-27　[正式提交 70f3d93](https://github.com/littlebow11549/games/commit/70f3d93c19830f2f78a18b3b5224f55b2c2b2d25) 包含 [273a314](https://github.com/littlebow11549/games/commit/273a314ef3a2a0c04847a2a14fbc0d9b500918ae) 四獸預設和入口快取更新。[Pages 部署 52121390737](https://github.com/littlebow11549/games/actions/runs/52121390737) 成功。正式站回讀入口、版本、七個模組、資源清單及四份近景 GLB，14 份 SHA-256 均與本機版本一致。正式網址含 lang=zh-Hant 時也讀取正確版本。
+
 - 以 e9aa034 的 AR-107 V2 為基準，保留場景、GUI 開關、橫直式尺寸、戰鬥與存檔。補齊既有 59 份 AR-079 預覽資產的清單雜湊，一般入口不預載這批預覽圖。選定精度的四獸由預載器先下載，按關卡優先排序，讀關時只解碼該關所需模型，失敗使用 EW-FOUR 後備。
 - 本機 Chromium 無參數啟動，透過遊戲模組測試掛載五個位置與決戰動作。正式模式只收近景，回退模式沒有四獸 GLB 請求。[入口結果](../../03_endless_war/assets/records/ew-tripo4-release/entry.jsonl) · [五處出場畫面](../../03_endless_war/assets/records/ew-tripo4-release/)。拍攝使用評測捷徑跳關，未指定 beasts。無實體手機效能測量。
-- 27 項目標測試通過，包含入口快取版本一致性。全套 594 項中 571 通過（新增快取檢查前），23 個失敗名稱和前輪相同。模型沿用 bcf57b0，舊有蒙皮及切線限制見下。未重生或扣點。
+- 27 項目標測試通過，包含入口快取版本一致性。全套 595 項中 572 通過，23 個失敗名稱和前輪相同。模型沿用 bcf57b0，舊有蒙皮及切線限制見下。未重生或扣點。
 
 ## 怎麼看
 
