@@ -1,0 +1,131 @@
+{
+  "pinned_source_commit": "e9aa0343cc5376c126f6c713e23b4272fc387766",
+  "refs": [
+    {
+      "filename": "plate_3-2_balcony.webp",
+      "repo_path": "docs/art-requests/refs/endless-war-3-4/plate_3-2_balcony.webp",
+      "sha256": "2e23c2c02edde5820e2a70c3eeb44e904cfd80c502fbbd2d5371e7cd637b4607",
+      "size_px": [
+        941,
+        1672
+      ],
+      "decoded_png_sha256": "1b4f69fde53b320623301576944cf8127ba540d62abc53f75c4ccfb50a6fe6e4"
+    },
+    {
+      "filename": "plate_3-2_drumhall.webp",
+      "repo_path": "docs/art-requests/refs/endless-war-3-4/plate_3-2_drumhall.webp",
+      "sha256": "2065ad1ffc087e9ea2086af3a02d0f323a8d53081a874b87b163d88f3089c49c",
+      "size_px": [
+        941,
+        1672
+      ],
+      "decoded_png_sha256": "6f05518e488b1ba68f1445e3444df9f7838bc53546214b1a91b2b60da8967039"
+    },
+    {
+      "filename": "plate_3-2_summit.webp",
+      "repo_path": "docs/art-requests/refs/endless-war-3-4/plate_3-2_summit.webp",
+      "sha256": "17d9eecfb4f6b89a5bc3e3777cfcad394d640b4523e7c1e9fed30e54f1c24f57",
+      "size_px": [
+        941,
+        1672
+      ],
+      "decoded_png_sha256": "317310a4026987a3c173c90f1ed59f300146e2245bdbdddc388fbbb46087e5d3"
+    },
+    {
+      "filename": "plate_4-1_lift.webp",
+      "repo_path": "docs/art-requests/refs/endless-war-3-4/plate_4-1_lift.webp",
+      "sha256": "98d6f6613f85ac259bb6d959114691570d5beb280f1e79f7ddf5e17ae04987c4",
+      "size_px": [
+        941,
+        1672
+      ],
+      "decoded_png_sha256": "fe93c20ea24062c830b30f2ae7c4e116de0c98140965950cd254deadd604d689"
+    },
+    {
+      "filename": "plate_4-1_pit.webp",
+      "repo_path": "docs/art-requests/refs/endless-war-3-4/plate_4-1_pit.webp",
+      "sha256": "85f144e189971d6e559c84bba1f46cb363c88b74e650f980c299f33b9c5794ec",
+      "size_px": [
+        941,
+        1672
+      ],
+      "decoded_png_sha256": "8ee1709bc1aca0228e843435f94cb5563a31d10a6c8bf193bd8fbeb98bdde062"
+    },
+    {
+      "filename": "plate_4-1_shaft.webp",
+      "repo_path": "docs/art-requests/refs/endless-war-3-4/plate_4-1_shaft.webp",
+      "sha256": "5a9136bb6cd018acc91461ab0cef2ef7a18bfe35de5e553dd91de1f71b90891f",
+      "size_px": [
+        941,
+        1672
+      ],
+      "decoded_png_sha256": "e1caad9b1f81b0c9ef3a7013df4b845c3b1fe294282091e690840ffbc00e7a1c"
+    },
+    {
+      "filename": "plate_4-2_arena.webp",
+      "repo_path": "docs/art-requests/refs/endless-war-3-4/plate_4-2_arena.webp",
+      "sha256": "6888c18e4fa6e09e3babe5230a2c7692e3ee3157b9db2ad02a41e71702bfc0d9",
+      "size_px": [
+        941,
+        1672
+      ],
+      "decoded_png_sha256": "1bc1b48942c67fc31f382d16b13071c2ac340145cdc5e3ce248bb20f1dfa8554"
+    },
+    {
+      "filename": "plate_4-2_boss.webp",
+      "repo_path": "docs/art-requests/refs/endless-war-3-4/plate_4-2_boss.webp",
+      "sha256": "dcedb65ff8be399fc999cc286eaf7692718a98cd0222a3d49318fc2dbe8ffe0e",
+      "size_px": [
+        941,
+        1672
+      ],
+      "decoded_png_sha256": "415c46a9e408efb1498bed21c5b1fcfb2eb913469540bb5a9809d330efe97891"
+    },
+    {
+      "filename": "plate_4-2_forge.webp",
+      "repo_path": "docs/art-requests/refs/endless-war-3-4/plate_4-2_forge.webp",
+      "sha256": "fd54697a047a222cda3f01441a1c5f0f9c9b76f4a4410479d5b63be308535c7d",
+      "size_px": [
+        941,
+        1672
+      ],
+      "decoded_png_sha256": "e8c15963fd26b0e23e905d0502d4e291459f778918f931b7dcd67b17a8f5e28f"
+    },
+    {
+      "filename": "ew3_target_3-2_summit.png",
+      "repo_path": "03_endless_war/assets/source/pic/level3-4/ew3_target_3-2_summit.png",
+      "sha256": "3e40bb462ae58753779cd3b3f34dc0504e6ca8ec5e088aa76e8dc703314ba467",
+      "size_px": [
+        941,
+        1672
+      ]
+    },
+    {
+      "filename": "ew4_target_4-1_pit.png",
+      "repo_path": "03_endless_war/assets/source/pic/level3-4/ew4_target_4-1_pit.png",
+      "sha256": "ab67eb166b376ed9afa98ab70e15bbe1bea128029faaf59a1b8417098e0eb68f",
+      "size_px": [
+        941,
+        1672
+      ]
+    },
+    {
+      "filename": "ew4_target_4-2_boss.png",
+      "repo_path": "03_endless_war/assets/source/pic/level3-4/ew4_target_4-2_boss.png",
+      "sha256": "002132653c744b1c6128aa7b97464a078681aadb5099df28455195c7eee33841",
+      "size_px": [
+        941,
+        1672
+      ]
+    },
+    {
+      "filename": "bell-taotie.png",
+      "repo_path": "03_endless_war/assets/runtime/pic/mirror/bell-taotie.png",
+      "sha256": "ac9527c7a3f561a188def700bb40220f417c8878d04ddd3f793c88f23660df7b",
+      "size_px": [
+        1254,
+        1254
+      ]
+    }
+  ]
+}

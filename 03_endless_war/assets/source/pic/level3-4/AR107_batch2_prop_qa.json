@@ -1,0 +1,248 @@
+{
+  "notes": "Contact sheet and each native image manually reviewed. RGB of rendered neutral backgrounds near #eeeeee, not mathematically uniform; edge statistics include art when within 18px of frame. Projection references are drawings, not 3D orthographic renders, so no mesh sizing/fit claimed.",
+  "items": {
+    "ew3_prop_drum_column.png": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "native_exact_bytes": true,
+      "background_edge_median_rgb": [
+        237.0,
+        237.0,
+        236.0
+      ],
+      "edge_rgb_std_dev": [
+        0.7,
+        0.6,
+        0.6
+      ],
+      "non_background_approx_margins_ltrb_px": [
+        41,
+        248,
+        42,
+        233
+      ],
+      "rows": 1,
+      "views_per_row": 3,
+      "text_visible": false,
+      "manual_notes": "one stackable barrel segment, cyan core exposed, brass rim/lacing"
+    },
+    "ew3_prop_old_bell.png": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "native_exact_bytes": true,
+      "background_edge_median_rgb": [
+        238.0,
+        238.0,
+        237.0
+      ],
+      "edge_rgb_std_dev": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "non_background_approx_margins_ltrb_px": [
+        47,
+        144,
+        35,
+        119
+      ],
+      "rows": 1,
+      "views_per_row": 3,
+      "text_visible": false,
+      "manual_notes": "timber frame, one suspended bell, two turquoise bands"
+    },
+    "ew3_prop_thunder_drum.png": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "native_exact_bytes": true,
+      "background_edge_median_rgb": [
+        238.0,
+        237.0,
+        237.0
+      ],
+      "edge_rgb_std_dev": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "non_background_approx_margins_ltrb_px": [
+        48,
+        231,
+        48,
+        245
+      ],
+      "rows": 1,
+      "views_per_row": 3,
+      "text_visible": false,
+      "manual_notes": "tan skin, dark barrel, brass rims, cross stone foot"
+    },
+    "ew4_prop_core_minecart.png": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "native_exact_bytes": true,
+      "background_edge_median_rgb": [
+        238.0,
+        237.0,
+        237.0
+      ],
+      "edge_rgb_std_dev": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "non_background_approx_margins_ltrb_px": [
+        50,
+        272,
+        35,
+        266
+      ],
+      "rows": 1,
+      "views_per_row": 3,
+      "text_visible": false,
+      "manual_notes": "one core, four wheels and brass lip"
+    },
+    "ew4_prop_crucible.png": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "native_exact_bytes": true,
+      "background_edge_median_rgb": [
+        238.0,
+        237.0,
+        237.0
+      ],
+      "edge_rgb_std_dev": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "non_background_approx_margins_ltrb_px": [
+        27,
+        310,
+        25,
+        331
+      ],
+      "rows": 1,
+      "views_per_row": 3,
+      "text_visible": false,
+      "manual_notes": "same rounded bowl+molten material, front two sockets/side one, pipe geometry separate"
+    },
+    "ew4_prop_mining_machine.png": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "native_exact_bytes": true,
+      "background_edge_median_rgb": [
+        237.0,
+        237.0,
+        237.0
+      ],
+      "edge_rgb_std_dev": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "non_background_approx_margins_ltrb_px": [
+        43,
+        319,
+        30,
+        234
+      ],
+      "rows": 1,
+      "views_per_row": 3,
+      "text_visible": false,
+      "manual_notes": "dual tracks, articulated chain-assist boom, toothed wheel, high searchlight"
+    },
+    "ew4_prop_pump_valve.png": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "native_exact_bytes": true,
+      "background_edge_median_rgb": [
+        239.0,
+        239.0,
+        239.0
+      ],
+      "edge_rgb_std_dev": [
+        0.4,
+        0.5,
+        0.5
+      ],
+      "non_background_approx_margins_ltrb_px": [
+        104,
+        33,
+        103,
+        59
+      ],
+      "rows": 2,
+      "views_per_row": 3,
+      "text_visible": false,
+      "manual_notes": "6 spokes on both, orange warm open/gray closed, visual angular state; runtime shut rotation 225\u00b0 remains authoritative"
+    },
+    "ew4_prop_restraint.png": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "native_exact_bytes": true,
+      "background_edge_median_rgb": [
+        237.0,
+        237.0,
+        237.0
+      ],
+      "edge_rgb_std_dev": [
+        0.5,
+        0.6,
+        0.6
+      ],
+      "non_background_approx_margins_ltrb_px": [
+        26,
+        57,
+        25,
+        77
+      ],
+      "rows": 2,
+      "views_per_row": 3,
+      "text_visible": false,
+      "manual_notes": "4 red-capped upright posts and two purple hoops, same plinth and 4 knocked-down posts"
+    },
+    "ew4_prop_rock_wall.png": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "native_exact_bytes": true,
+      "background_edge_median_rgb": [
+        236.0,
+        236.0,
+        236.0
+      ],
+      "edge_rgb_std_dev": [
+        13.5,
+        15.1,
+        15.4
+      ],
+      "non_background_approx_margins_ltrb_px": [
+        53,
+        31,
+        62,
+        7
+      ],
+      "rows": 3,
+      "views_per_row": 3,
+      "text_visible": false,
+      "manual_notes": "three states, 3 rows, front view shows 6 visible violet joins (source runtime 7 luminous seams, preserve runtime); bottom oblique rubble margin 7px, fully contained"
+    }
+  }
+}

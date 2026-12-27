@@ -1,0 +1,24 @@
+{
+  "source_commit": "e9aa0343cc5376c126f6c713e23b4272fc387766",
+  "plate_dimensions": [941, 1672],
+  "notes": "Static scene anchors are approximate fractions of the original high-resolution screenshots; source runtime geometry is authoritative.",
+  "scenes": {
+    "3-2_drumhall": {"anchors": ["central brass drum disc", "three-way cyan track junction", "three small thunder drums", "rear ring/platform and chains", "upper-right partial tall drum column", "hero"]},
+    "3-2_balcony": {"anchors": ["four centered posts with cyan tips", "right triple chevrons", "left and right cyan guide lanes", "same rear/side guardrail gaps", "hero", "visible sky beyond deck"]},
+    "4-1_shaft": {"anchors": ["central vertical twin rail from bottom ramp to middle back timber bay", "three timber bays and lamps", "violet crystal clusters", "rocks", "hero"], "omit": "all miner figures and their helmet lamps; retain environment lamps"},
+    "4-1_lift": {"anchors": ["diagonal crane boom and hanging left chain", "curved rail at left", "left-pointing chevrons", "upper crystal cart", "same rear walls and triangular side platform", "hero"]},
+    "4-2_arena": {"anchors": ["two long lava channel boundaries", "central narrow trapezoidal bridge and center spiral-disc", "upper-center device/cage and posts", "same hero", "same rear corners"]},
+    "4-2_forge": {"anchors": ["three horizontal grated/conveyor bands, striped borders", "three anvil-like fixtures", "central salmon danger rectangle rim", "upper-corner lava", "hero"]}
+  },
+  "prop_source_runtime": {
+    "thunder_drum": {"path":"03_endless_war/js/world/tower-art.js", "function":"thunderDrum", "spec_m":[1.5,1.3,1.5], "anchors":"tan circular drumskin, two brass rims, wood/plum barrel, eight slanted laces, cross-shaped stone foot"},
+    "drum_column": {"path":"03_endless_war/js/world/tower-art.js", "function":"column", "spec_m":[5,3,5], "anchors":"one bulging barrel; top/bottom hoops; 10 brass braces; exposed central cyan connector"},
+    "old_bell":{"path":"03_endless_war/js/world/tower-art.js", "function":"prop(kind=bell)", "spec_m":[2.7,2.8,0.28], "anchors":"two upright posts, lintel, suspended single flared bronze bell, two thin cyan stripes; pattern derived from mirror/bell-taotie.png"},
+    "cracked_rockwall":{"path":"03_endless_war/js/world/mine-art.js", "function":"addWall", "spec_m_approx":[4,2.1,0.75], "anchors":"five by three irregular blocks, 7 seams; same opening through intact/glowing/broken; rubble lies near ground"},
+    "excavator":{"path":"03_endless_war/js/world/mine-art.js", "function":"excavator", "anchors":"heavy tracked twin-base, operator cab, two-section angled arm, toothed digging wheel not shovel, chain, high spotlight; .55 runtime scale"},
+    "restraint":{"path":"03_endless_war/js/world/mine-art.js", "function":"rigs", "spec_m_approx":[2.2,1.55,2.2], "anchors":"round plinth, four diagonal posts, red caps, two purple hoops; broken same base, four posts detached, no loops"},
+    "crucible":{"path":"03_endless_war/js/world/forge-art.js", "function":"lathe", "spec_m":[13.6,5.4,13.6], "anchors":"large cast iron bowl with bronze rim, mouth 11.4m, taotie, liquid retained, input pipe independent"},
+    "pump_valve":{"path":"03_endless_war/js/world/forge-art.js", "function":"wheelGeo", "spec_m_approx":[1.22,1.01,1.22], "anchors":"horizontal ring radius .52, three crossing bars make six spokes, post height .84, center height .92; open warm orange 0 degrees, closed gray 225 degrees"},
+    "core_minecart":{"path":"03_endless_war/js/world/forge-art.js", "function":"carts", "spec_m":[1.4,1.2,1.2], "anchors":"rectangular dark iron bin, brass upper lip, violet core inside, four wheels diameter .52; no unrelated attachment"}
+  }
+}

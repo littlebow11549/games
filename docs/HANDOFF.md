@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[AR-107｜第 2 批 6 場景與 9 景物原稿 15/15 已交候選，等待本批接入驗收](handoffs/2026-12-27-ar107-batch2.md)
+
 [無盡之戰｜EW-TRIPO-4 R1　四獸 正式預設及回退方式](handoffs/2026-12-26-endless-war-tripo4-runtime.md)
 
 [勇氣超人｜BG-04a、BG-04b、BG-04a-1 勇氣超人與小天使招式框、兩版勇氣推掌已上線 76b20bb，正式站全 16 關測試通過](handoffs/2026-12-27-brave-finale-nightmare.md#bg-04ab-live)

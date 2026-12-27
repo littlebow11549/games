@@ -1,0 +1,234 @@
+{
+  "baseline_commit": "e9aa0343cc5376c126f6c713e23b4272fc387766",
+  "original_points": 0,
+  "images": [
+    {
+      "file": "ew3_target_3-2_drumhall.png",
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "sha256": "e830677dda89988c169e2de3b2e3eec46df872d4550349a98f677f8822b9b4c7",
+      "bytes": 3195637,
+      "spec_size": [
+        941,
+        1672
+      ],
+      "size_ok": true
+    },
+    {
+      "file": "ew3_target_3-2_balcony.png",
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "sha256": "26a34ea9523f39c9dc14a0c6a084d3e7ae79e84c421b31d758f2caa46cde9a7b",
+      "bytes": 3167484,
+      "spec_size": [
+        941,
+        1672
+      ],
+      "size_ok": true
+    },
+    {
+      "file": "ew4_target_4-1_shaft.png",
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "sha256": "ea8d8d3784ca2fdc60edb5b5d89ebd1febca613f047c9534c18cadef01448fba",
+      "bytes": 3298089,
+      "spec_size": [
+        941,
+        1672
+      ],
+      "size_ok": true
+    },
+    {
+      "file": "ew4_target_4-1_lift.png",
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "sha256": "d47ba8547df7388704523aa4a2a66342ae9dfd7a6fb0fc2082103fdc3dd912c5",
+      "bytes": 2604137,
+      "spec_size": [
+        941,
+        1672
+      ],
+      "size_ok": true
+    },
+    {
+      "file": "ew4_target_4-2_arena.png",
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "sha256": "bff4ec313b2b6bb5ee0e7286b3623ad64795c6ac5b03d3f81627cf1ee50f80e9",
+      "bytes": 2516795,
+      "spec_size": [
+        941,
+        1672
+      ],
+      "size_ok": true
+    },
+    {
+      "file": "ew4_target_4-2_forge.png",
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "sha256": "4372d6ecd291094480c338dc9342b5da0d994e38a3e69920f029d461ddb25387",
+      "bytes": 2722703,
+      "spec_size": [
+        941,
+        1672
+      ],
+      "size_ok": true
+    },
+    {
+      "file": "ew3_prop_thunder_drum.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "58a1151e81ea5eae65215016581713f136d2f56ebd6f55c1b03f815450e3c440",
+      "bytes": 1547602,
+      "spec_size": [
+        1536,
+        1024
+      ],
+      "size_ok": true
+    },
+    {
+      "file": "ew3_prop_drum_column.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "cceafe6ebf971e0b9db78113579ef6dc6a66edfbc15840c55b4eae4cb708d9a6",
+      "bytes": 1723098,
+      "spec_size": [
+        1536,
+        1024
+      ],
+      "size_ok": true
+    },
+    {
+      "file": "ew3_prop_old_bell.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "a3490a67680d72f711e03ccbfd6791045e1070d54d3cc28aa1e6e5c075f1e518",
+      "bytes": 2015429,
+      "spec_size": [
+        1536,
+        1024
+      ],
+      "size_ok": true
+    },
+    {
+      "file": "ew4_prop_rock_wall.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "590a05d1e8cba42f3c8ad6ffa809539ebdc4e2c0a2176bda6889a77289daec68",
+      "bytes": 2048296,
+      "spec_size": [
+        1536,
+        1024
+      ],
+      "size_ok": true
+    },
+    {
+      "file": "ew4_prop_mining_machine.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "9b72330089243262a7fa6d57f566c2939125c9ae9d69a9571bd4223a9b22da0d",
+      "bytes": 1606192,
+      "spec_size": [
+        1536,
+        1024
+      ],
+      "size_ok": true
+    },
+    {
+      "file": "ew4_prop_restraint.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "f810926f99727c4b2ff91b4593d7e135f51238aa7a2fc86aa076a0d2ad436c97",
+      "bytes": 1649482,
+      "spec_size": [
+        1536,
+        1024
+      ],
+      "size_ok": true
+    },
+    {
+      "file": "ew4_prop_crucible.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "75785d194ed4ae90dd31d51e69e0a25e2f6592d128b1dfa410fa94a06f156d8d",
+      "bytes": 1504207,
+      "spec_size": [
+        1536,
+        1024
+      ],
+      "size_ok": true
+    },
+    {
+      "file": "ew4_prop_pump_valve.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "20ce205ce1f5afdbb66fe40c87a7157650c895b92393496b1107a8820dfe2784",
+      "bytes": 1328863,
+      "spec_size": [
+        1536,
+        1024
+      ],
+      "size_ok": true
+    },
+    {
+      "file": "ew4_prop_core_minecart.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "2fd7a120d3be2bcb04acb08bb774a01af0fa274a02aaa97972f95d39ef9dc4bf",
+      "bytes": 1496890,
+      "spec_size": [
+        1536,
+        1024
+      ],
+      "size_ok": true
+    }
+  ],
+  "expected_count": 15,
+  "count": 15,
+  "runtime_changed": false
+}

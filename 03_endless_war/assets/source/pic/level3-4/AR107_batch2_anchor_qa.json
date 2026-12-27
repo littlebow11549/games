@@ -1,0 +1,385 @@
+{
+  "method": "Sample color-weighted centroids in small local 390px inspection windows then report normalized 941x1672 coordinates; altered material may shift color centroid without geometry shift. Not pixel identity, use visual overlays and runtime geometry at integration.",
+  "scenes": {
+    "3-2_balcony": [
+      {
+        "anchor": "cyan post A",
+        "source_px": [
+          469.35,
+          204.65
+        ],
+        "candidate_px": [
+          469.63,
+          204.43
+        ],
+        "delta_px": [
+          0.28,
+          -0.22
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "cyan post B",
+        "source_px": [
+          428.57,
+          404.42
+        ],
+        "candidate_px": [
+          427.2,
+          404.46
+        ],
+        "delta_px": [
+          -1.37,
+          0.04
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "cyan post C",
+        "source_px": [
+          471.04,
+          764.07
+        ],
+        "candidate_px": [
+          469.73,
+          764.63
+        ],
+        "delta_px": [
+          -1.31,
+          0.57
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "cyan post D",
+        "source_px": [
+          404.14,
+          1277.85
+        ],
+        "candidate_px": [
+          404.81,
+          1277.3
+        ],
+        "delta_px": [
+          0.67,
+          -0.54
+        ],
+        "method": "local color-weighted center"
+      }
+    ],
+    "3-2_drumhall": [
+      {
+        "anchor": "rear left cyan lamp",
+        "source_px": [
+          387.57,
+          117.75
+        ],
+        "candidate_px": [
+          388.14,
+          119.39
+        ],
+        "delta_px": [
+          0.57,
+          1.63
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "rear right cyan lamp",
+        "source_px": [
+          551.32,
+          118.2
+        ],
+        "candidate_px": [
+          551.52,
+          119.17
+        ],
+        "delta_px": [
+          0.2,
+          0.97
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "cyan track junction",
+        "source_px": [
+          487.32,
+          720.97
+        ],
+        "candidate_px": [
+          486.4,
+          721.1
+        ],
+        "delta_px": [
+          -0.92,
+          0.13
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "front right cyan track",
+        "source_px": [
+          741.11,
+          912.13
+        ],
+        "candidate_px": [
+          741.18,
+          910.79
+        ],
+        "delta_px": [
+          0.07,
+          -1.35
+        ],
+        "method": "local color-weighted center"
+      }
+    ],
+    "4-1_lift": [
+      {
+        "anchor": "upper left purple crystal",
+        "source_px": [
+          251.25,
+          374.05
+        ],
+        "candidate_px": [
+          252.96,
+          371.98
+        ],
+        "delta_px": [
+          1.71,
+          -2.07
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "upper right purple crystal",
+        "source_px": [
+          299.41,
+          362.94
+        ],
+        "candidate_px": [
+          299.86,
+          361.64
+        ],
+        "delta_px": [
+          0.45,
+          -1.3
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "mid arrow left tip",
+        "source_px": [
+          268.57,
+          692.5
+        ],
+        "candidate_px": [
+          266.46,
+          692.05
+        ],
+        "delta_px": [
+          -2.11,
+          -0.45
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "mid arrow right tip",
+        "source_px": [
+          666.03,
+          688.45
+        ],
+        "candidate_px": [
+          666.2,
+          688.65
+        ],
+        "delta_px": [
+          0.17,
+          0.2
+        ],
+        "method": "local color-weighted center"
+      }
+    ],
+    "4-2_arena": [
+      {
+        "anchor": "left lava upper inward corner",
+        "source_px": [
+          265.11,
+          344.06
+        ],
+        "candidate_px": [
+          265.17,
+          346.4
+        ],
+        "delta_px": [
+          0.06,
+          2.34
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "right lava upper inward corner",
+        "source_px": [
+          671.15,
+          345.09
+        ],
+        "candidate_px": [
+          670.74,
+          347.04
+        ],
+        "delta_px": [
+          -0.41,
+          1.94
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "left lava lower inward corner",
+        "source_px": [
+          114.28,
+          1370.97
+        ],
+        "candidate_px": [
+          112.26,
+          1369.42
+        ],
+        "delta_px": [
+          -2.01,
+          -1.56
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "right lava lower inward corner",
+        "source_px": [
+          824.73,
+          1372.53
+        ],
+        "candidate_px": [
+          826.06,
+          1370.72
+        ],
+        "delta_px": [
+          1.32,
+          -1.81
+        ],
+        "method": "local color-weighted center"
+      }
+    ],
+    "4-2_forge": [
+      {
+        "anchor": "middle right anvil cap",
+        "source_px": [
+          735.95,
+          781.13
+        ],
+        "candidate_px": [
+          736.03,
+          780.68
+        ],
+        "delta_px": [
+          0.08,
+          -0.45
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "lower left anvil cap",
+        "source_px": [
+          132.5,
+          1019.12
+        ],
+        "candidate_px": [
+          132.31,
+          1019.29
+        ],
+        "delta_px": [
+          -0.19,
+          0.17
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "upper left anvil cap",
+        "source_px": [
+          245.8,
+          301.31
+        ],
+        "candidate_px": [
+          244.36,
+          306.74
+        ],
+        "delta_px": [
+          -1.44,
+          5.44
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "middle belt cap right",
+        "source_px": [
+          853.5,
+          459.1
+        ],
+        "candidate_px": [
+          866.76,
+          455.37
+        ],
+        "delta_px": [
+          13.26,
+          -3.73
+        ],
+        "method": "local color-weighted center"
+      }
+    ],
+    "4-1_shaft": [
+      {
+        "anchor": "left bay lamp",
+        "source_px": [
+          192.44,
+          149.54
+        ],
+        "candidate_px": [
+          192.27,
+          152.2
+        ],
+        "delta_px": [
+          -0.17,
+          2.66
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "central bay lamp",
+        "source_px": [
+          469.28,
+          149.55
+        ],
+        "candidate_px": [
+          470.37,
+          154.75
+        ],
+        "delta_px": [
+          1.09,
+          5.2
+        ],
+        "method": "local color-weighted center"
+      },
+      {
+        "anchor": "right bay lamp",
+        "source_px": [
+          746.19,
+          149.57
+        ],
+        "candidate_px": [
+          744.44,
+          153.12
+        ],
+        "delta_px": [
+          -1.75,
+          3.55
+        ],
+        "method": "local color-weighted center"
+      }
+    ]
+  }
+}
