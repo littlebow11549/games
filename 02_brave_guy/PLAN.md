@@ -104,3 +104,12 @@ BG-01～03 交付候選 20261227rush1。三項各 8/10，已完成範圍、查�
 - 設計調用。共用庫 2a9f030，E40 表情文字分層與敵我同場避讓、E13 三語、T07 遊戲介面、S05 同鏡複驗，使用 threejs-game-ui-designer、scene-review 及 threejs-qa-release。沿用三位選角肖像和既有語料，無需生成新圖。核對 1-4 同鏡、手機直橫向、桌面、三語、推掌冷卻、切語、縮減動態與清場。
 
 [試玩程式 490911c](https://github.com/littlebow11549/games/commit/490911cc6cf62eb2c036bec23bb171d46524bd09)，快取 20261227cast1。更新基準至 eab39a1，未更動其他遊戲。BG-04a ████████░░ 80%（8/10），BG-04b ████████░░ 80%（8/10）。用三語實測九招、敵我同時出招、快速切語及窄螢幕教學提示避讓。待玩家確認配色及實機複測，尚未改動正式預設。[交接與入口](../docs/handoffs/2026-12-27-brave-finale-nightmare.md#bg-04ab)。
+
+### BG-04a-1 勇氣推掌雙版本（2026-12-27）
+
+玩家指定變身前兩版。中央與總監 Codex，game-ui 實裝 Codex，game-qa 獨立複核 review。沿用 codex/brave-angel-callouts，銜接 a2ea7b9。預設分支 e9aa034 於獨立工作區查閱完成，與前輪相比勇氣超人無變更。共用技能庫 2a9f030，沿用 E40 表情分層、E13 多語、T07 介面、S05 同鏡，使用 game-library、scene-review、threejs-game-ui-designer、threejs-qa-release。
+
+- 以施放當下的形態選擇肖像與配色。大學生使用 UI16 黃帽、黃衣與綠色點綴，上班族使用 UI39 職場肖像、白襯衫、灰藍領帶與黃識別證繩。沿用現役頭像及三語招式名稱，不製作額外圖集或改戰鬥參數。
+- 同鏡比對 1-1 與 3-1 推掌，檢查繁中、英文、日文、出招中切語、橫直向、冷卻與變身後的第一招。評測入口依關卡原有形態進場。待玩家驗收，正式版不變。
+
+[實裝 4ba6462](https://github.com/littlebow11549/games/commit/4ba6462b65a5b42f54077ac215e57209ae6721aa)，20261227palm2。BG-04a-1 ████████░░ 80%（8/10）。1-1、3-1 同鏡複驗，1-0、3-1 三語按鍵、切語、冷卻與變身測試通過，Node 359/359。候選分支待玩家確認與真機測試。[交接](../docs/handoffs/2026-12-27-brave-finale-nightmare.md#bg-04a-1)。

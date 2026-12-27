@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[勇氣超人｜BG-04a-1 變身前勇氣推掌，大學生與上班族雙版試玩](handoffs/2026-12-27-brave-finale-nightmare.md#bg-04a-1)
+
 [勇氣超人｜BG-04a、BG-04b 勇氣超人與小天使九招三語對話框，候選版待認可](handoffs/2026-12-27-brave-finale-nightmare.md#bg-04ab)
 
 [AR-107｜第二版可玩真材質與動態場景；scene=ar107-v2，保留 V1 與正式](handoffs/2026-12-27-ar107-scene-preview-v2.md)

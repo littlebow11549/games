@@ -50,6 +50,16 @@
 - game-qa 獨立複核 review，三語角色 90 項、預覽能量條件 144 項，回報並複查窄螢幕提示與舊語系殘影。以 1-4 相同鏡頭對照兩位角色第一招與大招，390×844、1240×720。tools/qa/nightmare-callout.cjs 指定 brave、angel、nightmare，逐人 227 項，共 681 項，實際內框 390×693、320×568、475×844、844×390、1366×768。包含雙方喊招、任務展開、切語、按鍵避讓與減少動態退場。tools/qa/courage-palm.cjs 驗 1-0 按鈕、冷卻、三語及 1.65 秒退場。
 - game-qa 承辦 locale 與 Codex 更新根目錄 tools/tests/game02-{skill-cast-names,dialogue-localization,royal-arsenal}.cjs。36 次 Q/E/R/F 實際按鍵、劇情翻譯與王之嘴炮回歸均通過。Node 359/359。總閘門 03～12 通過，01、02、13、14 仍須人工驗收。瀏覽器觸控模擬未涵蓋真機及所有手動雷達放大組合。
 
+<a id="bg-04a-1"></a>
+## BG-04a-1 變身前的勇氣推掌
+
+2026-12-27，中央、總監與 game-ui 承辦 Codex，game-qa 獨立複核 review。預設分支 e9aa034 已查，技能庫 2a9f030，沿用 E40、E13、T07、S05。沿用原有 UI16、UI39 戰鬥肖像及語料，無新收件、技能、影片或原圖。候選分支 codex/brave-angel-callouts，[實裝 4ba6462](https://github.com/littlebow11549/games/commit/4ba6462b65a5b42f54077ac215e57209ae6721aa)，快取 20261227palm2。████████░░ 80%（8/10），兩版已實裝，待玩家確認與實體手機測試。勇氣超人正式預設維持 8bc884d。
+
+- 前版推掌誤用勇氣超人肖像。js/main.js 只在出掌時保存施放者的 form，角色 ID 仍是 brave。css/skill-callout.css 以 pushPalm 與 form 分流，沿用原招式名稱、操作、傷害、冷卻。切語及變身不會重選已出現的臉。一般劇情、戰鬥喊話和助陣不變。
+- 由分支根目錄提供靜態服務。大學生版 `/02_brave_guy/?dev=all&previewStage=1-1&previewCharacter=student&v=20261227palm2`。第 1、2 章共 7 關，使用 assets/runtime/pic/ui/brave_guy_ui16_主角頭像.webp（256×256），黃帽配草綠。
+- 上班族版 `/02_brave_guy/?dev=all&previewStage=3-1&previewCharacter=worker&v=20261227palm2`。第 3、4 章共 9 關，使用 assets/runtime/pic/ui/brave_guy_ui39_上班族戰鬥頭像.webp（887×887），白襯衫、灰藍領帶色與識別證黃。僅在全開評測、指定關卡且形態符合時，允許已通關四次的測試存檔以原形試掌。無需改動存檔。
+- 對照外框 390×844、種子 19，實際遊戲 390×693，1-1 與 3-1 開場跳過後同鏡實拍。繁中、英文、日文兩版計六個組合於對話展示。tools/qa/courage-palm.cjs 透過實際 Q 鍵驗 1-0 與 3-1，含四次通關評測存檔、三語、1.65 秒、冷卻、844×390 按鍵避讓、保留招式框後變身切語、再出勇氣衝拳。上述試玩以 Chromium 複驗。Node 359 項通過。獨立 QA review 另核對兩張實圖及 96 組推掌分流、3,456 組試玩與選角條件，均通過。
+
 ## 貼到新對話
 
-接手 littlebow11549/games 的 02_brave_guy。先讀預設分支規範及 codex/brave-angel-callouts 的 docs/handoffs/2026-12-27-brave-finale-nightmare.md。依 E40、E13 驗收 BG-04a、BG-04b 九招，試玩程式 490911c，正式版仍為 8bc884d。
+接手 littlebow11549/games 的 02_brave_guy，先讀預設分支規範與 codex/brave-angel-callouts 的 docs/handoffs/2026-12-27-brave-finale-nightmare.md。驗收 BG-04a-1 大學生、上班族推掌雙版，試玩程式 4ba6462，正式版仍為 8bc884d。
