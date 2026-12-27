@@ -32,12 +32,12 @@ test('three hordes are the campaign default without debug flags or changes to sa
   assert.equal(useThreeRush(''),true);
 });
 
-test('only the 14 boss stages receive three hordes, with the chapter roster and original story intact',()=>{
+const hordeStages=STAGES.filter(s=>s.boss && s.id!=='4-1');
+test('only the 13 pre-finale boss stages receive three hordes, with the chapter roster and original story intact',()=>{
   const original=structuredClone(STAGES);
-  assert.deepEqual(STAGES.filter(s=>!rushWaves(s)).map(s=>s.id),['1-0','3-0']);
-  const stages=STAGES.filter(s=>s.boss);
-  assert.equal(stages.length,14);
-  for(const stage of stages){
+  assert.deepEqual(STAGES.filter(s=>!rushWaves(s)).map(s=>s.id),['1-0','3-0','4-1']);
+  assert.equal(hordeStages.length,13);
+  for(const stage of hordeStages){
     const waves=rushWaves(stage);
     assert.equal(waves.length,3);
     const totals=waves.map(group=>Object.values(group).reduce((a,b)=>a+b,0));
@@ -47,7 +47,24 @@ test('only the 14 boss stages receive three hordes, with the chapter roster and 
   assert.deepEqual(STAGES,original);
 });
 
-for(const {id} of STAGES.filter(s=>s.boss)){
+test('4-1 is a direct duel with no horde, gate or approach required from the arena start',async()=>{
+  const finale=STAGES.find(s=>s.id==='4-1');
+  assert.equal(finale.boss,'incubus');
+  assert.ok(finale.intro.length && finale.outro.length);
+  assert.deepEqual(finale.waves,[]);
+  assert.equal(rushWaves(finale),null);
+  const {rows,cell,boundary}=await load(finale.id);
+  const maze=makeStoryMaze(T,rows,cell,boundary);
+  try {
+    assert.equal(createRushRoute(finale.id,maze),null);
+    const at=maze.nearestWalkable({x:maze.boss.x,z:maze.boss.z+7},.5);
+    assert.ok(!maze.blocked(at,.5));
+    assert.ok(maze.lineClear(at,maze.boss,.5));
+    assert.ok(Math.hypot(at.x-maze.boss.x,at.z-maze.boss.z)>=6);
+  } finally { maze.dispose(); }
+});
+
+for(const {id} of hordeStages){
   test(id+' · actual collision, three separate stops and a final walk to the boss',async()=>{
     const {rows,cell,boundary}=await load(id);
     const maze=makeStoryMaze(T,rows,cell,boundary);

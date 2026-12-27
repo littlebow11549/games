@@ -3,8 +3,39 @@
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 
-async function verifyStage(page, id) {
+// No warp, quick-clear, time step or movement. Verify both normal reading and
+// skipping the opening, including a restart after the first duel has started.
+async function verifyFinale(page, retry) {
+  await page.waitForFunction(()=>__dev.state().stage==='4-1' && __game.game.phase==='dialog',null,{timeout:90000});
+  const start=await page.evaluate(retry=>{
+    const {game,hero,dialog,STAGES,maze,enemies,advanceDialog}=__game;
+    const p=hero.pos;
+    if(dialog.lines!==STAGES[game.stage].intro || game.bossSpawned || enemies.length ||
+        game.waves.length || game.queue.length || __dev.gates().length)
+      throw Error('4-1 should open with the original dialogue and an empty arena');
+    if(!maze.lineClear(p,maze.boss,.5) || Math.hypot(p.x-maze.boss.x,p.z-maze.boss.z)>8)
+      throw Error('4-1 should start within sight of the boss');
+    const at=p.toArray();
+    if(retry) __dev.skipDialog();
+    else for(let i=0;i<dialog.lines.length;i++)advanceDialog();
+    return at;
+  }, retry);
+  await page.waitForFunction(()=>__game.cinematics.state?.mode==='boss',null,{timeout:45000});
+  const opening=await page.evaluate(()=>[__game.game.bossSpawned,__game.enemies.length,__game.game.wave]);
+  assert.deepEqual(opening,[false,0,-1]);
+  if(retry)await page.evaluate(()=>document.querySelector('.cinema-skip').click());
+  await page.waitForFunction(()=>__game.game.phase==='playing' && __game.game.bossSpawned,null,{timeout:90000});
+  const encounter=await page.evaluate(()=>({
+    pos:__game.hero.pos.toArray(), enemies:__game.enemies.map(e=>e.kind), queue:__game.game.queue.length,
+    wave:__game.game.wave, boss:__game.game.bossKinds, awakened:__game.game.awakened
+  }));
+  assert.deepEqual(encounter,{pos:start,enemies:['incubus'],queue:0,wave:-1,boss:['incubus'],awakened:false});
+  console.log('PASS 4-1',retry?'restart':'direct duel');
+}
+
+async function verifyStage(page, id, retry=false) {
   await page.evaluate(id=>__dev.start(id),id);
+  if(id==='4-1')return verifyFinale(page,retry);
   await page.waitForFunction(()=>{
     __dev.skipDialog();
     return __dev.state().phase==='playing' && !__dev.state().dialog;
@@ -82,7 +113,9 @@ async function verifyStage(page, id) {
     await page.evaluate(()=>{__game.renderer.render=()=>{};});
     const stages=await page.evaluate(()=>__dev.stages());
     assert.equal(stages.length,16);
-    for(const id of [...stages,'1-1'])await verifyStage(page,id);
+    for(const id of stages)await verifyStage(page,id);
+    await verifyStage(page,'4-1',true);
+    await verifyStage(page,'1-1');
     assert.deepEqual(errors,[]);
   } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

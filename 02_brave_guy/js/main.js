@@ -2,7 +2,8 @@ import {COMPANION_SECONDS} from './companion-motion.js?v=20261226assist1';
 import {useNewMotion} from './motion-transition.js?v=20261226motion2';
 const NEW_ACTOR_MOTION=useNewMotion(location.search);
 import {useNewMaterials} from './new-view/material-mode.js';
-import {createRushRoute,makeRushBarrier,rushWaves,useThreeRush} from './rush-route.js?v=20261227rush2';
+import {renderNightmareCallout,placeNightmareCallouts} from './nightmare-callout.js?v=20261227night1';
+import {createRushRoute,makeRushBarrier,rushWaves,useThreeRush} from './rush-route.js?v=20261227night1';
 import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261226duo';
 import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261226duo';
 import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261226duo';
@@ -813,6 +814,8 @@ function startStage(index, character=null) {
   ({ sun } = buildWorld(scene, st.theme, Q()));
   const {rows,cell,boundary}=pack.meta;
   maze=makeStoryMaze(THREE,rows,cell,boundary);
+  // The final duel starts in front of the boss, without a corridor or a gate.
+  if(st.id==='4-1') maze.start=maze.nearestWalkable({x:maze.boss.x,z:maze.boss.z+7},HERO.radius);
   maze.arenaRadius=200;maze.startAtSpawn=true;scene.add(maze.group);
   hallArt=pack.dress(scene,sun,camera,hero,fx);
   if(rushGroups){
@@ -848,6 +851,7 @@ function startStage(index, character=null) {
   $('overlay').hidden = true;
   $('hud').hidden = false;
   $('boss-bar').hidden = true;
+  $('hud').classList.toggle('nightmare-stage',st.boss==='nightmare'||hero.character==='nightmare');
   $('btn-pause').classList.remove('on');
   renderStageTitle(st);
   $('quest-wave').textContent = t(st.sub);
@@ -856,7 +860,11 @@ function startStage(index, character=null) {
   const talk = st.intro && st.intro.length && audio.tracks.bgm_talk;
   setBgm(talk ? 'bgm_talk' : stageBgm());
   const lines=guest()?[[ROSTER[hero.character].name,ROSTER[hero.character].intro],[supportName(),'這是你的夢境重演。照原本的關卡目標突破，我會在旁邊。']]:st.intro;
-  runDialog(lines, () => { if (talk) setBgm(stageBgm()); if (index === 0&&!guest()) say('start', true); });
+  runDialog(lines, () => {
+    if (st.id === '4-1') return startBossIntro();
+    if (talk) setBgm(stageBgm());
+    if (index === 0 && !guest()) say('start', true);
+  });
 }
 const startGame = () => startStage(game.stage);
 
@@ -933,6 +941,9 @@ function screenPos(world, yOffset = 0) {
 }
 
 function popup(world, height, text, cls = '', voice = '') {
+  if (cls === 'shout' && voice === 'nightmare') {
+    return showSkillCastName('shout', text, {pos:world, kind:voice}, voice, height);
+  }
   const ui = $('world-ui');
   if (cls !== 'shout' && ui.childElementCount > 70) return; // 大量敵人時不要塞爆 DOM
   const p = screenPos(world, height);
@@ -975,10 +986,16 @@ function showSkillCastName(action, label, caster = hero, character = caster.char
   el.dataset.character = character;
   el.dataset.caster = caster === hero ? 'player' : 'boss';
   const isPlayerPalm = action === 'pushPalm' && caster === hero;
-  if (!isPlayerPalm) el.setAttribute('aria-hidden', 'true');
-  const title = isPlayerPalm ? palmTitleFor(lang) : characterSkillTitle(character, action);
-  if (title) el.append(title);
-  else { el.classList.add('system-lettering'); el.textContent = angelText(t(label)); }
+  // Hell and Incubus share the move set, but keep their own presentation.
+  if (character === 'nightmare' && (caster === hero || caster.kind === 'nightmare')) {
+    if (action === 'shout') el.dataset.line = label;
+    renderNightmareCallout(el);
+  } else {
+    if (!isPlayerPalm) el.setAttribute('aria-hidden', 'true');
+    const title = isPlayerPalm ? palmTitleFor(lang) : characterSkillTitle(character, action);
+    if (title) el.append(title);
+    else { el.classList.add('system-lettering'); el.textContent = angelText(t(label)); }
+  }
   const p = screenPos(caster.pos, height);
   if (p.visible) {
     el.style.setProperty('--cast-x', `${p.x}px`);
@@ -986,6 +1003,7 @@ function showSkillCastName(action, label, caster = hero, character = caster.char
   }
   layer.querySelector(`.skill-cast-name[data-caster="${el.dataset.caster}"]`)?.remove();
   layer.append(el);
+  placeNightmareCallouts(layer);
   el.addEventListener('animationend', event => {
     if (event.target === el && !event.pseudoElement) el.remove();
   });
@@ -3601,7 +3619,7 @@ function watchPerformance(rawDt) {
 }
 
 let last = performance.now(), lastHud=0, staticFrame=null;
-addEventListener('resize',()=>{staticFrame=null;});
+addEventListener('resize',()=>{staticFrame=null;placeNightmareCallouts($('skill-announcements'));});
 document.addEventListener('visibilitychange',()=>{last=performance.now();});
 function frame(now) {
   const rawDt = (now - last) / 1000;
@@ -3926,6 +3944,8 @@ function refreshLang() {
   else if (game.phase === 'over' && lastOverlay) showOverlay(lastOverlay);
   else if (game.phase === 'playing' || game.phase === 'dialog') {
     updateHud();
+    for (const el of $('skill-announcements').querySelectorAll('.nightmare-callout')) renderNightmareCallout(el);
+    placeNightmareCallouts($('skill-announcements'));
     for (const title of $('skill-announcements').querySelectorAll('.character-title-art')) {
       const { character, action } = title.dataset;
       const next = action === 'pushPalm' ? palmTitleFor(lang) : characterSkillTitle(character, action);
@@ -3965,6 +3985,7 @@ const QUEST_KEY = 'braveguy.quest';
   q.addEventListener('pointerdown', (e) => {
     e.preventDefault(); e.stopPropagation();
     const now = q.classList.toggle('mini');
+    placeNightmareCallouts($('skill-announcements'));
     try { localStorage.setItem(QUEST_KEY, now ? 'mini' : 'full'); } catch { /* 存不了也沒關係 */ }
   });
 }
@@ -4007,7 +4028,7 @@ boot().then(()=>{
   if(DEV_ALL&&useNewMaterials(location.search)&&id){
     if(id==='all'){menuView='stages';showMenu();return;}
     const index=STAGES.findIndex(s=>s.id===id);
-    if(index>=0)startStage(index,'brave');
+    if(index>=0)startStage(index,params.get('previewCharacter')==='nightmare'?'nightmare':'brave');
   }
 }).catch(err=>window.__fail?.(err.message));
 
