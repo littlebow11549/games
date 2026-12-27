@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[勇氣超人｜BG-01a、BG-04　4-1 直入首領、惡夢超人雙方喊招，試玩候選 09c7ff4 待驗收](handoffs/2026-12-27-brave-finale-nightmare.md)
+
 [AR-110 第 5 項｜Tripo 點數估價，條件式 910 點、現餘 2,890、實扣 0；未生成、待逐項核准](art-requests/2026-12-27_points-quote.md)
 
 [AR-110 第 4 項｜星之旅途 AR-101 陶阿圓四視圖與鍋三視圖候選，待熊隊長認可](handoffs/2026-12-27-ar101-pot-turnaround.md)
