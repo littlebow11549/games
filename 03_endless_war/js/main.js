@@ -50,7 +50,6 @@ async function boot() {
   if(fourOn()){
     try{
       flags.four=await import('./world/four.js');
-      await flags.four.preparePreview(q.get('beasts'));
     }
     catch(e){console.warn('EW-FOUR',e)}
   }
@@ -232,6 +231,7 @@ async function boot() {
       ...options, shownFilms:shown ? ['dock'] : [],
     });
   };
+  const prepareArt = id => Promise.all([prepareStageArt(id), flags.four?.prepareStage(id)]);
   const loadStage = async (id, resume = false) => {
     entering = true;
     preloadStage(id);
@@ -241,7 +241,7 @@ async function boot() {
     audio.preloadStage();
     // Start the actual model/terrain preparation while the intro plays. Report
     // failures through the existing loading screen even if they happen early.
-    const prepared = Promise.allSettled([loadMaze(id), prepareStageArt(id)]);
+    const prepared = Promise.allSettled([loadMaze(id), prepareArt(id)]);
     input.reset();
     try {
       if (!resume) await stageIntro(id);
@@ -589,7 +589,7 @@ async function boot() {
       await showLoading(root, async () => {
         await loadMaze(id);
         if (id === '6-1') await loadExtraChapter(fetchJson);
-        await prepareStageArt(id);
+        await prepareArt(id);
         picked = id;
         game.storySeen = null;
         game.startStage(id, { briefing: false });
@@ -629,7 +629,7 @@ async function boot() {
   const directStage = flags.autostart && unlocked(flags.autostart);
   const blessingPreview = quickPass && q.get('show') === 'bless';
   const chapterPreview = flags.dev && q.has('storyChapter');
-  if (directStage && levels[flags.autostart]) await prepareStageArt(flags.autostart);
+  if (directStage && levels[flags.autostart]) await prepareArt(flags.autostart);
   const standardEntry = !directStage && !chapterPreview && !quickPass && !dev;
   const mapArt = prepareMap();
   if (standardEntry) {
@@ -660,6 +660,7 @@ async function boot() {
   else if (directStage) void game.review.run(flags.autostart);
   else if (chapterPreview) void globalThis.__dev.chapterStory(q.get('storyChapter'));
   else if (quickPass && q.get('show') === 'arena' && /^(?:[1-5]-2|6-1)$/.test(q.get('chapter'))) {
+    await flags.four?.prepareStage(q.get('chapter'));
     void game.review.run(q.get('chapter'), true, q.get('form') === 'inverse' ? 'arena-inverse' : q.get('form') === 'mirror' ? 'arena-mirror' : 'arena');
   }
   else if (quickPass && q.get('show') === 'shards') void game.review.run('6-1',true);

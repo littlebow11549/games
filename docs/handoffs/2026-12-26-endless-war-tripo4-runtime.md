@@ -1,8 +1,14 @@
 # 無盡之戰｜EW-TRIPO-4 R1　四獸遊戲版
 
-熊隊長已核准高模造型。本批只開評測，保留正式入口與前版。未啟用正式模型，未新增付費任務。原始 Studio 10 件共 700 點，本次本機處理追加 0 點。
+2026-12-27　EW-TRIPO-4R.1。熊隊長指示「直接上正式」。[一般入口](https://littlebow11549.github.io/games/03_endless_war/?v=20261227t4live) 使用 R1 近景，無需評測參數。[舊版回退](https://littlebow11549.github.io/games/03_endless_war/?beasts=old) 停用新模型。前一輪程式造型及遠景仍可用評測網址查看。原始 Studio 10 件共 700 點，本次本機處理追加 0 點。
 
 [迷宮前後對照](../../03_endless_war/assets/review/ew-tripo4-r1/EW-maze.jpg) · [決戰前後對照](../../03_endless_war/assets/review/ew-tripo4-r1/EW-arena.jpg) · [雙機位六動作影片](../../game-library/records/ew-tripo4-r1-motion/asset.mp4) · [8 份 GLB](../../03_endless_war/assets/runtime/models/tripo4/) · [骨架與各動作數值](../../03_endless_war/tools/tripo4/checkrig/README.md)
+
+## 正式版本 20261227t4live
+
+- 以 e9aa034 的 AR-107 V2 為基準，保留場景、GUI 開關、橫直式尺寸、戰鬥與存檔。補齊既有 59 份 AR-079 預覽資產的清單雜湊，一般入口不預載這批預覽圖。選定精度的四獸由預載器先下載，按關卡優先排序，讀關時只解碼該關所需模型，失敗使用 EW-FOUR 後備。
+- 本機 Chromium 無參數啟動，透過遊戲模組測試掛載五個位置與決戰動作。正式模式只收近景，回退模式沒有四獸 GLB 請求。[入口結果](../../03_endless_war/assets/records/ew-tripo4-release/entry.jsonl) · [五處出場畫面](../../03_endless_war/assets/records/ew-tripo4-release/)。拍攝使用評測捷徑跳關，未指定 beasts。無實體手機效能測量。
+- 26 項目標測試通過。全套 594 項中 571 通過，23 個失敗名稱和前輪相同。模型沿用 bcf57b0，舊有蒙皮及切線限制見下。未重生或扣點。
 
 ## 怎麼看
 
@@ -23,7 +29,7 @@
 
 ## 評測與限制
 
-由倉庫根目錄啟動本機 HTTP 伺服器，使用下列路徑。改成 beasts=tripo-far 看遠景或 beasts=3d 看前版。評測入口先讀入選定精度，開啟失敗則記錄警告並使用前版。一般遊戲不載入本批模型。未更動 UI、存檔、關卡尺寸、碰撞或傷害。
+由倉庫根目錄啟動本機 HTTP 伺服器，使用下列路徑。改成 beasts=tripo-far 看遠景或 beasts=3d 看前版。正式與評測入口共用同一套模型載入流程。未更動 UI、存檔、關卡尺寸、碰撞或傷害。
 
 ```text
 /03_endless_war/?quickpass=1&terrain=atelier&beasts=tripo&show=skills&vista=boss&stage=1-1
@@ -45,4 +51,4 @@ echo '44d3dc9d93c9689fd9c9edcc61f55105cf3dd0dbf53afe9d4d640736a9752f31  demo.mp4
 
 ## 貼到新對話
 
-先更新 littlebow11549/games 預設分支，查閱 AGENTS.md、game-library/README.md、GUIDE.md、E14 與本單。四獸造型已核准，遊戲版 R1 僅在評測。請依熊隊長看過比對與影片後的意見處理，不重生、不追加點數、不覆蓋原檔，正式套用需另獲確認。延續 LIB-01 與 QA52。
+先更新 littlebow11549/games 預設分支，查閱 AGENTS.md、game-library/README.md、GUIDE.md、E14 與本單。四獸 R1 已核准作為正式預設。勿重生、追加點數或覆蓋原檔。後續依實際裝置回報處理，保留 beasts=old 回退。延續 LIB-01 與 QA52。

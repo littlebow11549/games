@@ -27,12 +27,16 @@ export const HERO_ORDER = ['weiyan', 'shenting', 'baizhi'];
 export const TELE = { tint: COLORS.warn, fillOpacity: 0.5, artOpacity: 0.92 };
 // Preview: Shi Po fights only with ?shipo=new until his in-stage look is approved.
 export const shipoOn = () => typeof location !== 'undefined' && new URLSearchParams(location.search).get('shipo') === 'new';
-// Keep the approved stage surfaces available while the new set is in review.
-export function fourOn(){
-  if(typeof location==='undefined')return false;
-  const q=new URLSearchParams(location.search);
-  return q.get('quickpass')==='1' && ['3d','tripo','tripo-far'].includes(q.get('beasts'));
+// Keep model selection independent of terrain, GUI, and campaign save selection.
+export function fourMode(){
+  const q=new URLSearchParams(typeof location==='undefined'?'':location.search);
+  const mode=q.get('beasts');
+  if(mode==='old')return 'old';
+  if(q.get('quickpass')==='1' && ['3d','tripo-far'].includes(mode))return mode;
+  return 'tripo';
 }
+export const fourOn=()=>fourMode()!=='old';
+export const fourKeys=Object.freeze({'1-1':'mini','3-2':'kui','4-2':'pao','6-1':'di'});
 const terrainMode = () => typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('terrain');
 export const terrainOn = () => ['new','art','studio','master','atelier'].includes(terrainMode());
 export const atelierOn = () => terrainMode() === 'atelier';

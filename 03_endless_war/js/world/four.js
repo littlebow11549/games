@@ -5,12 +5,24 @@ import {create as paoxiao} from './four-paoxiao.js';
 import {create as kui} from './four-kui.js';
 import {create as dijiang} from './four-dijiang.js';
 
+import {fourKeys,fourMode} from '../core/config.js';
+
 let tripo;
-export async function preparePreview(mode){
-  if(mode!=='tripo' && mode!=='tripo-far')return;
-  const module=await import('./tripo4.js');
-  await module.prepare(mode==='tripo-far');
-  tripo=module;
+const pending=new Map();
+export function prepareStage(id){
+  const key=fourKeys[id],mode=fourMode();
+  if(!key || !['tripo','tripo-far'].includes(mode))return;
+  if(!pending.has(key)){
+    const work=import('./tripo4.js').then(async module=>{
+      await module.prepare(key,mode==='tripo-far');
+      tripo=module;
+    }).catch(error=>{
+      pending.delete(key);
+      console.warn('EW-TRIPO-4',key,error);
+    });
+    pending.set(key,work);
+  }
+  return pending.get(key);
 }
 const spawn=(key,fallback)=>tripo?tripo.make(key,fallback):fallback();
 

@@ -1,16 +1,33 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {fourOn} from '../../js/core/config.js';
+import {fourOn,fourMode,fourKeys} from '../../js/core/config.js';
 import {quickPassHref} from '../../js/ui/quick-pass.js';
 
-test('Tripo previews are isolated from the normal game and survive review navigation',()=>{
+import {selectedBeast,stagePriority} from '../../js/core/preload.js';
+
+test('campaign defaults to R1 and preloads only the selected LOD',()=>{
+  globalThis.location=new URL('https://example.org/');
+  assert.equal(fourMode(),'tripo');
+  assert.deepEqual(fourKeys,{'1-1':'mini','3-2':'kui','4-2':'pao','6-1':'di'});
+  for(const [id,key] of Object.entries(fourKeys)){
+    const path='assets/runtime/models/tripo4/'+key;
+    for(const mode of ['tripo','tripo-far','3d','old']){
+      assert.equal(selectedBeast(path+'.glb',mode),mode==='tripo');
+      assert.equal(selectedBeast(path+'-far.glb',mode),mode==='tripo-far');
+      assert.ok(selectedBeast('assets/runtime/models/stage11.glb',mode));
+    }
+    assert.ok(stagePriority(id,path+'.glb')<stagePriority('2-1',path+'.glb'));
+  }
+});
+test('review alternatives stay isolated from the campaign',()=>{
   for(const mode of ['tripo','tripo-far']){
     const base='https://example.org/?beasts='+mode;
     globalThis.location=new URL(base);
-    assert.equal(fourOn(),false);
+    assert.equal(fourMode(),'tripo');
     globalThis.location=new URL(base+'&quickpass=1');
     assert.equal(fourOn(),true);
+    assert.equal(fourMode(),mode);
     assert.equal(new URL(quickPassHref(location.href,true)).searchParams.get('beasts'),mode);
     assert.equal(new URL(quickPassHref(location.href,false)).searchParams.has('beasts'),false);
   }

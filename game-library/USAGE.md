@@ -142,5 +142,5 @@
 | QA49 | 首領跨模式與倒地鏡位 | - | scene-motion-four | 不適用 | 適用 | 評測 | 適用 | 適用 | [E46 四獸](../docs/handoffs/2026-12-26-endless-war-four.md) 逐姿勢檢查可見網格及決戰鏡位，另看遊戲實景與介面。 |
 | QA50 | 非人型四視圖與可拆配件 | - | ew-tripo4-views | 適用 | 適用 | 製作 | 適用 | 暫緩 | [四獸圖面](../03_endless_war/assets/source/model/beasts/ew-tripo4-v1/comparison.jpg) 手指、尾向與附肢分離，其他作建模時套用，庭院無此批需求。 |
 | QA51 | 高模驗收時核對原檔與轉台 | - | ew-tripo4-highpoly-qa | 適用 | 適用 | 製作 | 適用 | 暫緩 | [四獸高模複核](../docs/handoffs/2026-12-26-endless-war-tripo4.md) 原件、貼圖與視圖已核。其他作有高模時沿用，庭院無此需求。 |
-| QA52 | 非人形骨架、下顎與六動作驗收 | - | ew-tripo4-r1-motion | 適用 | 適用 | 評測 | 適用 | 暫緩 | [四獸測試與比對](../docs/handoffs/2026-12-26-endless-war-tripo4-runtime.md) 近遠模型與雙機位影片。其他作遇多肢角色時採用。 |
+| QA52 | 非人形骨架、下顎與六動作驗收 | - | ew-tripo4-r1-motion | 適用 | 適用 | 實作 | 適用 | 暫緩 | [四獸測試與比對](../docs/handoffs/2026-12-26-endless-war-tripo4-runtime.md) 2026-12-27 近景模型正式預設，遠景限評測。其他作遇多肢角色時採用。 |
 | E48 | 分段遭遇、清場與通路驗證 | - | horde-gates | 不適用 | 實作 | 適用 | 適用 | 暫緩 | 記憶水晶 棋盤無走位，新增探索模式再評估。勇氣超人 [BG-01a](../docs/handoffs/2026-12-27-brave-finale-nightmare.md) 採 13 王關各三段與 4-1 直接進王，保留兩個教學劇情關，真機待驗。無盡之戰 可檢查戰區增援，分區戰鬥改版時重驗。星之旅途 可驗遠征前進觸發，路線變更時評估。庭院試玩 未設戰鬥遭遇，新增戰鬥時再評估。 [交接](../docs/handoffs/2026-12-27-library-horde-gates.md) [BG-01～03 正式](../docs/handoffs/2026-12-27-brave-three-rush.md) |

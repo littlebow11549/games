@@ -1,4 +1,4 @@
-// The preview owns only geometry and state sampling. No timers or combat events.
+// The rig owns only geometry and state sampling. No timers or combat events.
 import * as T from 'three';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
 import { clone } from '../../vendor/three/utils/SkeletonUtils.js';
@@ -8,19 +8,14 @@ const assets = new Map();
 const frame = { kui:[-.081,.569,.628], pao:[-.045,.458,.546], di:[-.023,.603,.662] };
 const clips = ['idle','move','attack','skill','hit','death'];
 
-export async function prepare(far) {
+export async function prepare(key,far) {
   const loader = new GLTFLoader();
-  for (const key of ['mini','kui','pao','di']) {
-    try {
-      const suffix = far ? '-far' : '';
-      const url = new URL('../../assets/runtime/models/tripo4/'+key+suffix+'.glb', import.meta.url);
-      const asset = await loader.loadAsync(url.href);
-      if (!clips.every(n=>asset.animations.some(a=>a.name===n))) throw Error('missing clips');
-      assets.set(key,asset);
-    } catch (e) {
-      console.warn('EW-TRIPO-4',key,e);
-    }
-  }
+  const suffix = far ? '-far' : '';
+  const url = new URL('../../assets/runtime/models/tripo4/'+key+suffix+'.glb', import.meta.url);
+  url.searchParams.set('v',globalThis.EW.VERSION);
+  const asset = await loader.loadAsync(url.href);
+  if (!clips.every(n=>asset.animations.some(a=>a.name===n))) throw Error('missing clips');
+  assets.set(key,asset);
 }
 
 // The lance remains a short lived lightning effect, separate from the animal.

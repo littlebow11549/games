@@ -917,3 +917,6 @@ Opt-in only via ?gui=ar079. Existing artwork, seven battle keys, joystick, world
 
 ## AR-107 V2 formal release
 User authorized default for three target rooms only. 20261227ar107v2; rollback scene=old or scene=ar107, AR079 opt-in preserved. [Handoff](../docs/handoffs/2026-12-27-ar107-v2-release.md).
+
+### EW-TRIPO-4R.1｜2026-12-27 四獸正式啟用
+熊隊長指示「直接上正式」。中央發布與工程執行，查庫採用 E14、QA52 的已核准 R1 及既有載入流程。保留 AR-107 V2、AR-079 開關、原遊戲判定、存檔及介面。驗收涵蓋正式入口、預載、四個模型、五處出場與回退。

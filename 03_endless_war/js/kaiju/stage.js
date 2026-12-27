@@ -100,7 +100,9 @@ export class KaijuBattle {
     this.artReady = paintArena(this.v,this.k.slug,this.form).then(async()=>{
       if(fourOn() && this.alive){
         const four=await import('../world/four.js');
-        this.model=four.arenaModel(this);
+        const chapter={kui:'3-2',paoxiao:'4-2',dijiang:'6-1'}[this.k.slug];
+        if(chapter && this.form!=='mirror')await four.prepareStage(chapter);
+        if(this.alive)this.model=four.arenaModel(this);
       }
     }).catch(e=>console.warn('EW-FOUR',e));
     if (!this.v.el.classList.contains('still')) this.moveFilms = prepareBattleFilms(this.k.slug, this.form);

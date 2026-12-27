@@ -1,5 +1,5 @@
 // Keep compressed media on disk. Decode only the visible scene and its immediate neighbours.
-import { shipoOn, terrainOn, artOn, studioOn } from './config.js';
+import { fourMode, fourKeys, shipoOn, terrainOn, artOn, studioOn } from './config.js';
 let paths = [], priority = [], active = false, suffix = '', controlled = false;
 const queued = new Set(), done = new Set(), retry = new Set();
 const retained = new Map();
@@ -25,7 +25,15 @@ export function prioritize(sources) {
 }
 
 // Match the selected district before the rest of the catalogue, including review shortcuts.
+export function selectedBeast(path,mode=fourMode()){
+  if(!path.includes('/models/tripo4/'))return true;
+  if(mode==='tripo')return !path.endsWith('-far.glb');
+  return mode==='tripo-far' && path.endsWith('-far.glb');
+}
 export function stagePriority(id, path) {
+  if(path.includes('/models/tripo4/')){
+    return fourKeys[id] && path.includes('/'+fourKeys[id]) ? 1 : 5;
+  }
   const zone = id[0];
   if (path.includes('/terrain-v2/')) return (zone === '5' || (studioOn() && zone === '3')) ? 1 : 6;
   if (path.includes('/terrain-v1/')) return path.includes('/ew' + zone + '_tex_') ? 1 : 6;
@@ -116,8 +124,11 @@ export function initPreload(version) {
     void Promise.allSettled([import('../kaiju/index.js'), import('../ui/mirror.js'), import('../ui/ending.js')]);
     await ready;
     if (!globalThis.EW_ASSETS) return;
-    // The selected Tripo LOD is awaited by preparePreview. Never queue both sets for regular play.
-    paths = Object.keys(globalThis.EW_ASSETS).filter(p => !p.includes('/models/tripo4/') && (shipoOn() || !p.includes('/model06')) &&
+    // Warm compressed GLBs. Decode the current opponent during stage preparation.
+    const mode=fourMode();
+    const guiPreview = new URLSearchParams(location.search).get('gui') === 'ar079';
+    paths = Object.keys(globalThis.EW_ASSETS).filter(p => selectedBeast(p,mode) &&
+      (guiPreview || !p.includes('/gui_ar079/')) && (shipoOn() || !p.includes('/model06')) &&
       (artOn() || !p.includes('/terrain-v2/')) && (terrainOn() || !p.includes('/terrain-v1/')) && !p.includes('/terrain-ar107-v2/'));
     if (controlled) {
       try {

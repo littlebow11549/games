@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[無盡之戰｜EW-TRIPO-4 R1　四獸 正式預設及回退方式](handoffs/2026-12-26-endless-war-tripo4-runtime.md)
+
 [勇氣超人｜BG-04a、BG-04b、BG-04a-1 勇氣超人與小天使招式框、兩版勇氣推掌已上線 76b20bb，正式站全 16 關測試通過](handoffs/2026-12-27-brave-finale-nightmare.md#bg-04ab-live)
 
 [AR-107 V2 three-scene release and rollback](handoffs/2026-12-27-ar107-v2-release.md)
@@ -25,8 +27,6 @@
 [AR-110 第 1 項｜無盡之戰 GUI 59 張候選元件交付，待 Claude 接入](handoffs/2026-12-27-ar079-components.md)
 
 [勇氣超人｜BG-01～03 舊版 14 關三段、三語與掌心光波，4-1 已由 BG-01a 更新](handoffs/2026-12-27-brave-three-rush.md)
-
-[無盡之戰｜EW-TRIPO-4 R1　造型已核准，遊戲版、骨架與動作待驗收](handoffs/2026-12-26-endless-war-tripo4-runtime.md)
 
 [無盡之戰｜EW-TRIPO-4　原始高模與扣點存檔，禁止重送](handoffs/2026-12-26-endless-war-tripo4.md)
 

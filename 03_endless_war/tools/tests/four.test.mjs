@@ -6,11 +6,11 @@ import {quickPassHref} from '../../js/ui/quick-pass.js';
 const {reserve,mazeModel,release,arenaModel}=await import('../../js/world/four.js');
 const T=await import('three');
 
-test('four dedicated meshes are opt-in only and never replace the human mirror',()=>{
-  for(const params of ['','?terrain=atelier','?beasts=3d','?quickpass=1','?quickpass=1&beasts=3d']){
+test('four dedicated meshes default on and never replace the human mirror',()=>{
+  for(const params of ['','?beasts=old','?quickpass=1&beasts=old','?terrain=atelier','?beasts=3d','?quickpass=1','?quickpass=1&beasts=3d']){
     globalThis.location=new URL('https://example.org/'+params);
-    assert.equal(fourOn(),params.includes('&'));
-    assert.equal(new URL(quickPassHref(location.href,false)).searchParams.has('beasts'),false);
+    assert.equal(fourOn(),!params.includes('beasts=old'));
+    assert.equal(new URL(quickPassHref(location.href,false)).searchParams.has('beasts'),params.includes('beasts=old'));
   }
   assert.equal(arenaModel({v:{},k:{slug:'dijiang'},form:'mirror',alive:true}),null);
   for(const id of ['1-2','2-2','3-2','5-2','6-1'])assert.equal(reserve(id),null);
