@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[勇氣超人｜BG-04a、BG-04b 勇氣超人與小天使九招三語對話框，候選版待認可](handoffs/2026-12-27-brave-finale-nightmare.md#bg-04ab)
+
 [AR-107｜第二版可玩真材質與動態場景；scene=ar107-v2，保留 V1 與正式](handoffs/2026-12-27-ar107-scene-preview-v2.md)
 
 [勇氣超人｜BG-01a、BG-04 正式預設，13 王關三段、4-1 直接打王、惡夢超人三語招式框](handoffs/2026-12-27-brave-finale-nightmare.md)
