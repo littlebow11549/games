@@ -25,3 +25,9 @@ AGENTS、VIS-01、E45/E46、threejs-materials-lighting、level-design、LIB-01�
 
 ## 貼到新對話
 請先 fetch 最新 littlebow11549/games 分支 claude/fervent-ride-4h0vjm（不可 force push）。AR-107 兩批 18 張原稿均交件，第 2 批 6 房 AR107B2 已設定正式版本 20261227ar107b2，留 prior/old/V1/V2 回退；先看本 QA，發布後複核公開站。保留石破（shipo=old 回退）、EW-TRIPO-4、玩法、相機、碰撞、預警、地形及使用者聲音。未開新音效製作且不要扣點；其餘 AR-110 的代表樣等認可。
+
+
+## 公開站複驗完成
+- 正式 runtime commit `3cb7492b8af759a785213d26e4f9813d6a99b0d9`，Pages Deploy site run 52127958813 completed/success。官方無參數入口 HTTP200，版本 20261227ar107b2。13/13 檔 SHA256 與 Git 完全一致（9 份本輪 runtime 及 4 份石破既有 runtime），[公開 SHA](../art-requests/refs/endless-war-3-4/ar107-runtime-release-b2/AR107_B2_public_sha.json)。
+- 完全不攔截網路的公開 Chrome 390 寬 8/8：六房預設 combat 進場、動態及原紅圈 asset/rim/contrast 都成功；scene=ar107-prior 及 scene=old 回退正常（old 無 AR107 材質請求），最終成功案例 0 JS/HTTP 錯誤。雷鼓大廳首次公開全預載遇舊 portrait_yueli_sad.webp 503，原檔直接重試 HTTP200、完整房間重進後成功。未修改音訊/其他資產或假裝初次沒錯。 [公開實際畫面](../art-requests/refs/endless-war-3-4/ar107-runtime-release-b2/AR107_B2_public_live_entry_390.png)／[公開 QA](../art-requests/refs/endless-war-3-4/ar107-runtime-release-b2/AR107_B2_public_qa.json)。
+- 風廊中心固定對照仍不代表正常行走；實際 dev 入場已另通過 A/W/D。另由石破部門確認同版本 4-1 正式石破本體、盾牌與動作。非實機手機 FPS 聲明。第三批音訊暫停。

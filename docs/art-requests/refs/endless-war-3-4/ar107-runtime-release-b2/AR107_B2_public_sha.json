@@ -1,0 +1,96 @@
+{
+  "commit": "3cb7492b8af759a785213d26e4f9813d6a99b0d9",
+  "rows": [
+    {
+      "f": "03_endless_war/index.html",
+      "status": 200,
+      "expected": "4281c0fd1aeec9e003d717880c6bd711729bd66cfe8227919c4b3ef13a423c06",
+      "actual": "4281c0fd1aeec9e003d717880c6bd711729bd66cfe8227919c4b3ef13a423c06",
+      "match": true
+    },
+    {
+      "f": "03_endless_war/js/main.js",
+      "status": 200,
+      "expected": "eec8218de231f69f0b8ff72854764e81ef7b7da8f7cbb368ec3414a8a3e1262c",
+      "actual": "eec8218de231f69f0b8ff72854764e81ef7b7da8f7cbb368ec3414a8a3e1262c",
+      "match": true
+    },
+    {
+      "f": "03_endless_war/js/version.js",
+      "status": 200,
+      "expected": "0f3285d5b838d98dffbe8d7fa938571797cd4e21d0d3ce55976526ce8b647a81",
+      "actual": "0f3285d5b838d98dffbe8d7fa938571797cd4e21d0d3ce55976526ce8b647a81",
+      "match": true
+    },
+    {
+      "f": "03_endless_war/js/world/ar107-atmosphere.js",
+      "status": 200,
+      "expected": "aa4dc32a135c9b6b597fdc33a76af27c2c4c517a44252ed81b3d810df18d2f75",
+      "actual": "aa4dc32a135c9b6b597fdc33a76af27c2c4c517a44252ed81b3d810df18d2f75",
+      "match": true
+    },
+    {
+      "f": "03_endless_war/js/world/ar107-materials-v2.js",
+      "status": 200,
+      "expected": "947f4415fedea1c663bfb6ae2c7a6da97d846c253a1a6b56248607ec7e6706a3",
+      "actual": "947f4415fedea1c663bfb6ae2c7a6da97d846c253a1a6b56248607ec7e6706a3",
+      "match": true
+    },
+    {
+      "f": "03_endless_war/js/world/forge-art.js",
+      "status": 200,
+      "expected": "c2ed8b7fd5d72dd7657487076f3add4d1a1cd1cc55bdc463bd46b94311e9fd57",
+      "actual": "c2ed8b7fd5d72dd7657487076f3add4d1a1cd1cc55bdc463bd46b94311e9fd57",
+      "match": true
+    },
+    {
+      "f": "03_endless_war/js/world/mine-art.js",
+      "status": 200,
+      "expected": "09b7d0a39b13e1055d061f926e6209ae1b759ba423639acbfaab3a515574e741",
+      "actual": "09b7d0a39b13e1055d061f926e6209ae1b759ba423639acbfaab3a515574e741",
+      "match": true
+    },
+    {
+      "f": "03_endless_war/js/world/terrain-art.js",
+      "status": 200,
+      "expected": "627465bd48cedd598abb445be6fd48328302946782c844c41ff1ef591d50e636",
+      "actual": "627465bd48cedd598abb445be6fd48328302946782c844c41ff1ef591d50e636",
+      "match": true
+    },
+    {
+      "f": "03_endless_war/js/world/tower-art.js",
+      "status": 200,
+      "expected": "0e7093a86d23c93862bd39ab45580e30e1720cab748afcd2fbeb98c844600b8e",
+      "actual": "0e7093a86d23c93862bd39ab45580e30e1720cab748afcd2fbeb98c844600b8e",
+      "match": true
+    },
+    {
+      "f": "03_endless_war/js/combat/party.js",
+      "status": 200,
+      "expected": "eb6e589aa6db79dd1312ea9fcf73774138d50da49f99964a32d2dc02dff6254a",
+      "actual": "eb6e589aa6db79dd1312ea9fcf73774138d50da49f99964a32d2dc02dff6254a",
+      "match": true
+    },
+    {
+      "f": "03_endless_war/js/core/config.js",
+      "status": 200,
+      "expected": "56e471da843b974732595a9c2df0b0ec4e59cf7f45322d2255881a5a6c9dc6aa",
+      "actual": "56e471da843b974732595a9c2df0b0ec4e59cf7f45322d2255881a5a6c9dc6aa",
+      "match": true
+    },
+    {
+      "f": "03_endless_war/js/core/preload.js",
+      "status": 200,
+      "expected": "839d5a1fcb790bdbae1e35aac90c10e7b2fc94a0dce22862314ae2bc2e409cbe",
+      "actual": "839d5a1fcb790bdbae1e35aac90c10e7b2fc94a0dce22862314ae2bc2e409cbe",
+      "match": true
+    },
+    {
+      "f": "03_endless_war/js/world/stage11-art.js",
+      "status": 200,
+      "expected": "4044cbbe30cc1e9c3ad8bdb12b1eb776a61b66c502b76d44c1e47a6ba919bcfe",
+      "actual": "4044cbbe30cc1e9c3ad8bdb12b1eb776a61b66c502b76d44c1e47a6ba919bcfe",
+      "match": true
+    }
+  ]
+}
