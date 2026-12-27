@@ -1,5 +1,5 @@
 import {screenSpriteMaterial} from './energy-art.js?v=20261226duo';
-import {dangerDisc,dangerLane,outwardWave,fractureMark,braveQuakeMark,fanWake,fanWind,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261226duo';
+import {dangerDisc,dangerLane,outwardWave,fractureMark,braveQuakeMark,fanWake,fanWind,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261227rush1';
 import {reserveHitSpark} from './hit-spark-budget.js?v=20261226duo';
 import {impactProfile,impactFrames,impactAngle} from './impact-art.js?v=20261226duo';
 // 場景內網格／粒子特效與面向鏡頭的8格命中火花。

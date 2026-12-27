@@ -6,12 +6,26 @@
 import {handheldViewport} from './js/orientation-gate.js?v=20261226duo';
 document.documentElement.classList.toggle('handheld',handheldViewport(window,navigator));
 const frame=document.getElementById('game-frame'),box=document.getElementById('viewport');
-const url=new URL('play.html',location.href);url.search=location.search;url.searchParams.set('v','20261226gui1');url.hash=location.hash;frame.src=url.href;
+const url=new URL('play.html',location.href);url.search=location.search;url.searchParams.set('v','20261227rush1');url.hash=location.hash;frame.src=url.href;
 // Keep desktop clicks on the empty letterbox from taking keyboard focus out of the game.
 document.addEventListener('pointerdown', event => {
   if (event.button !== 0 || ![document.body, document.documentElement, box].includes(event.target)) return;
   event.preventDefault();
   frame.contentWindow.focus();
 });
-frame.addEventListener('load',()=>{frame.contentWindow.focus();document.documentElement.lang=frame.contentDocument.documentElement.lang;document.title=frame.contentDocument.title;new MutationObserver(()=>{document.title=frame.contentDocument.title;document.documentElement.lang=frame.contentDocument.documentElement.lang}).observe(frame.contentDocument.documentElement,{attributes:true,attributeFilter:['lang']});});
+frame.addEventListener('load', () => {
+  frame.contentWindow.focus();
+  const doc = frame.contentDocument;
+  function syncLocale() {
+    document.documentElement.lang = doc.documentElement.lang;
+    document.title = frame.title = doc.title;
+    const page = new URL(location.href);
+    if (page.searchParams.has('lang') && page.searchParams.get('from') !== 'game-center') {
+      page.searchParams.set('lang', doc.documentElement.lang);
+      try { history.replaceState(history.state, '', page); } catch { /* Embedded view */ }
+    }
+  }
+  syncLocale();
+  new MutationObserver(syncLocale).observe(doc.documentElement, {attributes:true, attributeFilter:['lang']});
+});
 </script></body></html>

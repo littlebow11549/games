@@ -11,7 +11,7 @@ import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTre
 import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261226duo';
 import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226duo';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
-import {dressFx,fxSamples} from './campus-fx.js?v=20261226duo';
+import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
 import {EYE_THEMES} from './eye-themes.js?v=20261226duo';
 
 import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261226duo';

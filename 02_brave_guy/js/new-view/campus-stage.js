@@ -6,7 +6,7 @@ import {mergeGeometries} from '../../vendor/three/addons/utils/BufferGeometryUti
 import {campusLayout,mapPoint,routeRings,bellBase} from '../stage-art/campus-route-layout.js?v=20261226duo';
 import {makeCampusEncounters} from '../stage-art/route-data.js?v=20261226duo';
 import {rng,inRing,normals,strip,dark,shapeOf,cards,barkTexture,bush,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
-import {dressFx,fxSamples} from './campus-fx.js?v=20261226duo';
+import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
 import {shared,resetShared,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261226duo';
 
 import {MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261226duo';

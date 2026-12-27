@@ -1,4 +1,4 @@
-import { lang } from './i18n.js?v=20261226duo';
+import { lang } from './i18n.js?v=20261227rush1';
 import { words } from './run-records.js?v=20261226duo';
 // Asks before a cleared journey starts over from the prologue. Unlocked stages survive the restart.
 export function createJourneyRestart({ getAudio, onConfirm }) {

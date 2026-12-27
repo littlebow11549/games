@@ -329,7 +329,7 @@ export function flightCross(radius,color){
  g.add(a,b);g.name='Attack | filled projectile streak';return g;
 }
 
-export function beamInk(width,length){
+export function beamInk(width,length,lead=.9){
  const g=new THREE.Group();g.name='Attack | Courage beam';
  const mat=material(0xa5f84f,`
    float x=(art.x-.5)*2., run=art.y;
@@ -347,7 +347,7 @@ export function beamInk(width,length){
    const m=new THREE.Mesh(new THREE.PlaneGeometry(width,length),mat);
    m.rotation.x=Math.PI/2;
    m.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),i*Math.PI/3));
-   m.position.z=length/2+.9;g.add(m);
+   m.position.z=length/2+lead;g.add(m);
  }
  g.userData.mat=mat;return g;
 }

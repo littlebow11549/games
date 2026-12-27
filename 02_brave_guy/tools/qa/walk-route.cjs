@@ -5,6 +5,7 @@ const {chromium} = require('playwright');
   const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
   try {
     const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    page.setDefaultTimeout(90000); // Software WebGL may need to rebuild a map on restart.
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     const url=new URL('/02_brave_guy/play.html?dev=all&q=1',process.argv[2]||'http://127.0.0.1:8867');
@@ -23,7 +24,7 @@ const {chromium} = require('playwright');
     await page.evaluate(()=>{__dev.clearWave();__game.step(65);});
     await el.waitFor({state:'visible'});
     const signal=await el.evaluate(e=>({text:e.textContent.trim(),angle:e.firstElementChild.style.rotate}));
-    assert.equal(signal.text,'前往下一區'); // route bends around the campus garden
+    assert.equal(signal.text,'前往第 2 段'); // route bends around the campus garden
     assert.ok(Math.abs(parseFloat(signal.angle))>25,'garden requires a turn, not an arrow through it');
     const marks=await page.evaluate(()=>{
       const r=__game.hero.visual.root.parent.getObjectByName('Guide | floor chevrons');
@@ -36,12 +37,16 @@ const {chromium} = require('playwright');
     await page.locator('#pm-resume').tap();
     await el.waitFor({state:'visible'});
     if(process.env.QA_SHOT)await page.screenshot({path:process.env.QA_SHOT});
-    await go(648);
+    await page.evaluate(()=>{const p=__game.routeTarget('wave');__dev.warp(p.x,p.z);});
     await page.waitForFunction(()=>__game.game.wave===1&&__dev.state().enemies>0);
     await el.waitFor({state:'hidden'});
     await page.evaluate(()=>{__dev.clearWave();__game.step(65);});
+    await el.waitFor({state:'visible'});
+    assert.equal((await el.textContent()).trim(),'前往第 3 段');
+    assert.equal(await page.evaluate(()=>__game.game.wave),1,'must leave the second combat area');
+    await go(648);
     await page.waitForFunction(()=>__game.game.wave===2&&__dev.state().enemies>0);
-    assert.equal(await el.isHidden(),true,'same-room wave does not show a route prompt');
+    assert.equal(await el.isHidden(),true,'the third horde hides the route prompt');
     await page.evaluate(()=>{__dev.clearWave();__game.step(65);});
     await el.waitFor({state:'visible'});
     assert.equal((await el.textContent()).trim(),'往前挑戰守關者');
@@ -76,7 +81,8 @@ const {chromium} = require('playwright');
     assert(Math.abs(Math.abs(north.yaw)-Math.PI)<.12);
     await send('touchEnd',0,0);
     const stop=await get();
-    await page.waitForTimeout(350);
+    // Account for a slow GPU between touchEnd and the next animation tick.
+    await page.evaluate(()=>__game.step(21,1/60));
     const after=await get();
     assert(Math.abs(stop.z-after.z)<.03,'touch release does not coast');
     assert.match(after.clip,/idle/i);

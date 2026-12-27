@@ -7,7 +7,7 @@
 <title>勇氣超人 Brave Guy</title>
 <link rel="icon" type="image/webp" href="assets/runtime/pic/branding/brave_guy_branding03_favicon.webp">
 <link rel="apple-touch-icon" href="assets/runtime/pic/branding/brave_guy_branding05_icon_01_logo_180.png">
-<link rel="stylesheet" href="css/game.css?v=20261226duo">
+<link rel="stylesheet" href="css/game.css?v=20261227rush1">
 <link rel="stylesheet" href="css/ui-art.css?v=20261226duo">
 <link rel="stylesheet" href="css/menu-art.css?v=20261226duo">
 <link rel="stylesheet" href="css/panel-art.css?v=20261226duo">
@@ -19,10 +19,10 @@
 <link rel="stylesheet" href="css/cinematics.css?v=20261226duo">
 <link rel="stylesheet" href="css/opening.css?v=20261226duo">
 <link rel="modulepreload" href="vendor/three/three.module.min.js">
-<link rel="modulepreload" href="js/main.js?v=20261226assist1">
+<link rel="modulepreload" href="js/main.js?v=20261227rush1">
 <link rel="modulepreload" href="js/world.js?v=20261226duo">
 <link rel="modulepreload" href="js/visuals.js?v=20261226assist1">
-<link rel="modulepreload" href="js/fx.js?v=20261226duo">
+<link rel="modulepreload" href="js/fx.js?v=20261227rush1">
 <link rel="modulepreload" href="js/input.js?v=20261226duo">
 <link rel="modulepreload" href="js/audio.js?v=20261226duo">
 <link rel="modulepreload" href="js/story.js?v=20261226duo">
@@ -30,7 +30,7 @@
 <link rel="preload" href="assets/runtime/fonts/brave_guy_font03_notosanstc-black-subset.woff2?v=20261120assets" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/loading.css?v=20261226duo">
 <link rel="stylesheet" href="css/comic-polish.css?v=20261226duo">
-<link rel="stylesheet" href="css/menu-layout.css?v=20261226duo">
+<link rel="stylesheet" href="css/menu-layout.css?v=20261227rush1">
 <link rel="stylesheet" href="css/controls-layout.css?v=20261226ult">
 <link rel="stylesheet" href="css/ui-layers.css?v=20261226duo">
 <link rel="stylesheet" href="css/secret-toggle.css?v=20261226duo">
@@ -56,7 +56,7 @@
     <p id="portrait-gate-copy"></p>
   </div>
 </dialog>
-<section id="boot-scene" aria-label="Loading" role="status"><div class="boot-orbit" aria-hidden="true"></div><h1 class="boot-brand"><img id="boot-logo" src="assets/runtime/pic/branding/brave_guy_branding08_logo_01.webp" width="768" height="512" alt="勇氣超人 Brave Guy" fetchpriority="high"></h1><p id="boot-caption">準備進入內心世界…</p><div class="boot-track"><i id="boot-fill"></i></div><b id="boot-percent">0%</b><p id="boot-tip"></p><button id="boot-retry" hidden>重試 / Retry / 再試行</button></section>
+<section id="boot-scene" aria-label="Loading" role="status"><div class="boot-orbit" aria-hidden="true"></div><h1 class="boot-brand"><img id="boot-logo" src="assets/runtime/pic/branding/brave_guy_branding08_logo_01.webp" width="768" height="512" alt="勇氣超人 Brave Guy" fetchpriority="high"></h1><p id="boot-caption">準備進入內心世界…</p><div class="boot-track"><i id="boot-fill"></i></div><b id="boot-percent">0%</b><p id="boot-tip"></p><button id="boot-retry" hidden data-i18n="重試">重試</button></section>
 <canvas id="scene" tabindex="-1"></canvas>
 <div id="hit-feedback" aria-hidden="true"></div>
 
@@ -116,14 +116,14 @@
   <div id="stick-zone"><div id="stick-base"><div id="stick-knob"></div></div></div>
 
   <div class="actions">
-    <button hidden class="act skill s3" data-action="skill3" data-key="R" aria-label="氣功震地"><span data-i18n="震">震</span><em></em></button>
-    <button hidden class="act skill s2" data-action="skill2" data-key="E" aria-label="氣功彈"><span data-i18n="彈">彈</span><em></em></button>
-    <button hidden class="act skill s1" data-action="skill1" data-key="Q" aria-label="勇氣衝拳"><span data-i18n="衝">衝</span><em></em></button>
-    <button hidden class="act ult" data-action="ult" data-key="F" aria-label="超勇氣波"><span data-i18n="波">波</span><em></em></button>
+    <button hidden class="act skill s3" data-action="skill3" data-key="R" aria-label="氣功震地" data-i18n-aria="氣功震地"><span data-i18n="震">震</span><em></em></button>
+    <button hidden class="act skill s2" data-action="skill2" data-key="E" aria-label="氣功彈" data-i18n-aria="氣功彈"><span data-i18n="彈">彈</span><em></em></button>
+    <button hidden class="act skill s1" data-action="skill1" data-key="Q" aria-label="勇氣衝拳" data-i18n-aria="勇氣衝拳"><span data-i18n="衝">衝</span><em></em></button>
+    <button hidden class="act ult" data-action="ult" data-key="F" aria-label="超勇氣波" data-i18n-aria="超勇氣波"><span data-i18n="波">波</span><em></em></button>
     <button class="act lock" id="btn-lock" data-key="T" aria-label="自動鎖定" data-i18n-aria="自動鎖定" aria-pressed="false"><span data-i18n="鎖">鎖</span><svg class="lock-reticle" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="lock-base" cx="24" cy="24" r="19.6"/><circle class="lock-rim" cx="24" cy="24" r="18.1"/><circle class="lock-rail" cx="24" cy="24" r="15"/><path class="lock-fins" d="M20.2 4h7.6L26 9h-4zM44 20.2v7.6L39 26v-4zM20.2 44h7.6L26 39h-4zM4 20.2v7.6L9 26v-4z"/><circle class="lock-cross" cx="24" cy="24" r="10"/><path class="lock-cross" d="M24 10v8m0 12v8M10 24h8m12 0h8"/><circle class="lock-dot" cx="24" cy="24" r="3.25"/></svg><i class="lock-focus-ring" aria-hidden="true"></i></button>
-    <button class="act cycle-lock" id="btn-cycle-lock" data-key="Y" aria-label="切換鎖定目標"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 12a12 12 0 0 1 20 1M30 6v8h-8M30 28a12 12 0 0 1-20-1M10 34v-8h8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button hidden class="act transform" data-action="transform" data-key="空白鍵" data-i18n-key="空白鍵" aria-keyshortcuts="Space" aria-label="變身"><span data-i18n="變身">變身</span></button>
-    <button hidden class="act item" id="btn-item" data-action="item" data-key="G" aria-label="沒有道具"><span></span></button>
+    <button class="act cycle-lock" id="btn-cycle-lock" data-key="Y" aria-label="切換鎖定目標" data-i18n-aria="切換鎖定目標"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 12a12 12 0 0 1 20 1M30 6v8h-8M30 28a12 12 0 0 1-20-1M10 34v-8h8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button hidden class="act transform" data-action="transform" data-key="空白鍵" data-i18n-key="空白鍵" aria-keyshortcuts="Space" aria-label="變身" data-i18n-aria="變身"><span data-i18n="變身">變身</span></button>
+    <button hidden class="act item" id="btn-item" data-action="item" data-key="G" aria-label="沒有道具" data-i18n-aria="沒有道具"><span></span></button>
     <button class="act dodge" data-action="dodge" data-key="右鍵" data-i18n-key="右鍵" aria-label="閃避" data-i18n-aria="閃避"><span data-i18n="閃">閃</span><em></em></button>
     <button class="act attack" data-action="attack" data-key="左鍵" data-i18n-key="左鍵" aria-label="攻擊" data-i18n-aria="攻擊"><span data-i18n="拳">拳</span></button>
   </div>
@@ -170,7 +170,7 @@
   </div>
 
     <img id="ov-logo" class="logo" src="assets/runtime/pic/branding/brave_guy_branding08_logo_01.webp" width="768" height="512" alt="勇氣超人 Brave Guy">
-    <img id="ov-local-logo" class="logo" data-src="assets/runtime/pic/branding/brave_guy_branding10_logo_ja.webp" width="1536" height="1024" alt="ブレイブガイ BRAVEGUY" hidden>
+    <img id="ov-local-logo" class="logo" data-src="assets/runtime/pic/branding/brave_guy_branding10_logo_ja.webp" data-en="../assets/runtime/pic/game_center_brave_guy_logo_en_v2.webp" width="1536" height="1024" alt="ブレイブガイ BRAVEGUY" hidden>
     <div class="menu-logo-fx" aria-hidden="true"></div>
     <h1 id="ov-title" hidden></h1>
     <p id="ov-text"></p>
@@ -199,18 +199,49 @@
   var note = document.getElementById('ov-load');
   var bar = document.getElementById('loadbar'), fill = document.getElementById('loadbar-fill'), label = document.getElementById('loadbar-text');
   var pct = 0, failed = false;
-  var locale=new URLSearchParams(location.search).get('lang');try{locale=locale||localStorage.getItem('braveguy.lang');}catch(e){}
-  var language=locale==='en'?1:locale==='ja'?2:0;
-  if(language===2){
-    var bootLogo=document.getElementById('boot-logo'), titleLogo=document.getElementById('ov-local-logo');
-    bootLogo.src=titleLogo.dataset.src; bootLogo.alt=titleLogo.alt;
-    bootLogo.addEventListener('error',function(){
-      var original=document.getElementById('ov-logo');
-      bootLogo.src=original.getAttribute('src');bootLogo.alt=original.alt;
-    },{once:true});
+  // This screen is usable even if the game module fails to load.
+  var params = new URLSearchParams(location.search);
+  function localeCode(value) {
+    var base = (value || '').toLowerCase().split(/[-_]/)[0];
+    return base === 'zh' ? 'zh-Hant' : base === 'en' || base === 'ja' ? base : null;
+  }
+  var locale = localeCode(params.get('lang'));
+  try {
+    if (!locale && params.get('from') === 'game-center') locale = localeCode(localStorage.getItem('gamehub_language'));
+    locale = locale || localeCode(localStorage.getItem('braveguy.lang'));
+  } catch(e) {}
+  var language = locale === 'en' ? 1 : locale === 'ja' ? 2 : 0;
+  document.documentElement.lang = locale || 'zh-Hant';
+  document.title = ['勇氣超人 · Brave Guy','Brave Guy','ブレイブガイ · Brave Guy'][language];
+  document.getElementById('boot-retry').textContent = ['重試','Retry','再試行'][language];
+  var bootLogo = document.getElementById('boot-logo'), titleLogo = document.getElementById('ov-local-logo');
+  var original = document.getElementById('ov-logo');
+  // Use the existing bilingual logo when a localized image is unavailable.
+  function fallbackLogo(event) {
+    var img = event.target;
+    if ((img !== bootLogo && img !== titleLogo) || img.src === original.src) return false;
+    img.src = original.src;
+    img.alt = original.alt;
+    if (img === titleLogo) document.querySelector('.menu-logo-fx').style.removeProperty('--logo-mask');
+    return true;
+  }
+  if (language) {
+    bootLogo.src = language === 1 ? titleLogo.dataset.en : titleLogo.dataset.src;
+    bootLogo.alt = language === 1 ? 'Brave Guy' : titleLogo.alt;
   }
   var tips=[['20 連擊：攻擊提升 25%','20-hit combo: +25% damage','20 コンボ：攻撃力 25% アップ'],['完美閃避：3 秒反擊增傷 50%','Perfect dodge: +50% damage for 3 seconds','ジャスト回避：3 秒間ダメージ 50% アップ'],['魔王久戰會加速，抓住出招後的破綻','Bosses accelerate in long fights. Punish openings.','長期戦ではボスが加速。攻撃後の隙を狙おう。']];
-  var tipIndex=0;function tip(){document.getElementById('boot-tip').textContent=tips[tipIndex++%tips.length][language];}tip();
+  var tipIndex = 0;
+  function tip() {
+    var row = tips[tipIndex++ % tips.length];
+    document.getElementById('boot-tip').textContent = row[language];
+  }
+  tip();
+  // The same loading scene is reused for stage transitions and cinematics.
+  new MutationObserver(function () {
+    var current = document.documentElement.lang;
+    language = current === 'en' ? 1 : current === 'ja' ? 2 : 0;
+    if (window.__booted && !failed) tip();
+  }).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
   var tipTimer=setInterval(function(){if(window.__booted||failed)clearInterval(tipTimer);else tip();},4500);
   // Close this tab when the game hub opened it; if the browser keeps it open, go to the hub here instead.
   document.querySelector('.back').addEventListener('click', function (e) {
@@ -243,7 +274,7 @@
   window.__progress(3, '');
   var entry = document.createElement('script');
   entry.type = 'module';
-  entry.src = 'js/main.js?v=20261226assist1';
+  entry.src = 'js/main.js?v=20261227rush1';
   entry.onerror = function () {
     window.__fail(['遊戲程式載入失敗，請重新載入。','The game failed to load. Please retry.','ゲームを読み込めませんでした。再読み込みしてください。'][language]);
   };
@@ -282,7 +313,7 @@
     again.onclick = function (e) { e.preventDefault(); location.reload(); };
   };
   var failure = ['載入失敗：','Loading failed: ','読み込み失敗：'][language];
-  window.addEventListener('error', function (e) { if (!failed) window.__fail(failure + (e.message || (e.target && (e.target.src || e.target.href)) || '?')); }, true);
+  window.addEventListener('error', function (e) { if (fallbackLogo(e)) return; if (!failed) window.__fail(failure + (e.message || (e.target && (e.target.src || e.target.href)) || '?')); }, true);
   window.addEventListener('unhandledrejection', function (e) { if (!failed) window.__fail(failure + (e.reason && e.reason.message || e.reason)); });
   setTimeout(function () { if (!window.__booted && !failed) { clearInterval(tipTimer); document.getElementById('boot-tip').textContent = ['網路比較慢，請再等一下。','Slow connection. Please wait a little longer.','通信が遅いようです。もう少しお待ちください。'][language]; } }, 12000);
 })();

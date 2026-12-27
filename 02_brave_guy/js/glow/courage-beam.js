@@ -1,7 +1,29 @@
 // 超勇氣波的立體光束：芯、流絲外鞘、螺旋細絲三層圓管加地面氣流，全部加色混合。
 // 本地 +Z 為前方。front 為光束前端、tail 為離手後的尾端（0–1，沿長度）。
 import * as THREE from '../../vendor/three/three.module.min.js';
-import { ADD, noise } from './glow-fx.js?v=20261226duo';
+import { ADD, noise } from './glow-fx.js?v=20261227rush1';
+
+// The rig exposes wrists. Place the light just beyond the gloves, between the
+// palms. Read the current pose after movement and turning, never the hit volume.
+const rightHand = new THREE.Vector3();
+export function placeCourageBeam(beam, hero, length) {
+  const {pos, yaw, visual} = hero, at = beam.position;
+  const x = Math.sin(yaw), z = Math.cos(yaw);
+  const hands = visual.fists;
+  if (hands?.[0] && hands[1]) {
+    hands[0].getWorldPosition(at);
+    hands[1].getWorldPosition(rightHand);
+    at.lerp(rightHand, .5);
+    at.x += x * .1;
+    at.z += z * .1;
+  } else {
+    at.set(pos.x + x * .7, pos.y + 1.3, pos.z + z * .7);
+  }
+  beam.rotation.y = yaw;
+  // Keep the original far plane and ground wash as the arms move up and out.
+  beam.scale.z = 1 - ((at.x - pos.x) * x + (at.z - pos.z) * z) / length;
+  if (beam.floor) beam.floor.position.y = pos.y + .18 - at.y;
+}
 
 const VERT = /* glsl */`
   uniform float radius, len, clock, swell;
@@ -61,7 +83,7 @@ export class CourageBeam extends THREE.Group {
     const p = tube.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i), p.getZ(i), 0);
     const mat = (vertexShader, body, extra) => new THREE.ShaderMaterial({ ...ADD, side: THREE.DoubleSide, forceSinglePass: true, toneMapped: false, uniforms: { ...this.shared, ...extra }, vertexShader, fragmentShader: `${HEAD}\nvoid main() {${body}}` });
     for (const [k, r] of [['core', .8], ['sheath', 2], ['helix', 3]]) this.add(new THREE.Mesh(tube, mat(VERT, LAYERS[k], { radius: { value: r } })));
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat(FLOOR_VERT, FLOOR)); floor.position.y = -1.02; this.add(floor);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat(FLOOR_VERT, FLOOR)); floor.position.y = -1.02; this.floor = floor; this.add(floor);
     for (const m of this.children) { m.frustumCulled = false; m.renderOrder = 7; }
   }
   /** t 為施放秒數，dur 為總長；calm 時不流動、不脈動。 */

@@ -9,7 +9,7 @@ const moduleUrl=code=>'data:text/javascript;base64,'+Buffer.from(code).toString(
 const imports={
  './asset-paths.js':moduleUrl(await read('js/asset-paths.js')),
  './run-records.js?v=20261226duo':moduleUrl('export const words=(code,...options)=>options[0]'),
- './i18n.js?v=20261226duo':moduleUrl('export const lang="zh-Hant"'),
+ './i18n.js?v=20261227rush1':moduleUrl('export const lang="zh-Hant"'),
  './character-art-data.js?v=20261226duo':moduleUrl(await read('js/character-art-data.js')),
 };
 let source=await read('js/loading.js');

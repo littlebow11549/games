@@ -1,9 +1,10 @@
 // 勇氣超人招式的發光編排。座標、時間與傷害範圍都由呼叫端給，這裡只畫。
-import { GlowFx, GLOW } from './glow-fx.js?v=20261226duo';
-import { CourageBeam } from './courage-beam.js?v=20261226duo';
+import { GlowFx, GLOW } from './glow-fx.js?v=20261227rush1';
+import { CourageBeam } from './courage-beam.js?v=20261227rush1';
 
 const TAU = Math.PI * 2;
-export { glowOn } from './blend.js?v=20261226duo';
+export { placeCourageBeam } from './courage-beam.js?v=20261227rush1';
+export { glowOn } from './blend.js?v=20261227rush1';
 
 /** 招式級距：由小招到大招逐級加大。dim 壓暗、lines 速度線、boom 主爆半徑、ring 周圍連爆數、hit 命中爆光大小、most 同屏爆光上限。 */
 export const TIERS = Object.freeze({
@@ -17,7 +18,7 @@ export const TIERS = Object.freeze({
 export class CourageArts extends GlowFx {
   /** 正對前進方向的直立衝擊環。 */
   shock(pal, p, f, r, o = {}) {
-    this.add(GLOW.RING, pal, { wall: true, x: p.x, y: o.y ?? 1.2, z: p.z, dir: f, size: r, grow: o.grow ?? [.35, 1], vx: f.x * (o.speed ?? 0), vz: f.z * (o.speed ?? 0), life: o.life ?? .34, misc: [o.thick ?? .16, 0, 0, 0], at: o.at, bias: o.bias ?? 3.4 });
+    this.add(GLOW.RING, pal, { wall: true, x: p.x, y: o.y ?? 1.2, z: p.z, dir: f, size: r, grow: o.grow ?? [.35, 1], vx: f.x * (o.speed ?? 0), vz: f.z * (o.speed ?? 0), life: o.life ?? .34, misc: [o.thick ?? .16, 0, 0, 0], at: o.at, socket: o.socket, bias: o.bias ?? 3.4 });
   }
   /** 沿 f 方向的細長光針，spread 為左右散開的寬度。 */
   streaks(pal, p, f, n, len, spread, speed, o = {}) {
@@ -110,26 +111,27 @@ export class CourageArts extends GlowFx {
 
   // ---------- 超勇氣波 ----------
   beam(width, length) { return new CourageBeam(width, length); }
-  beamStart(p, f, dur) {
+  beamStart(p, f, dur, socket) {
     this.beamAt = 0;
     if (this.reduce()) return;
     this.dim(TIERS.ult.dim, dur - .1, .45);
     this.speed({ get x() { return p.x; }, get z() { return p.z; } }, 1, dur - .15, { fade: .3, tint: '#d8ff70', inner: .42, y: 1.6 });
+    const m = socket ?? { x: p.x + f.x, y: 1.25, z: p.z + f.z };
     for (let i = 0; i < 16; i++) { // 能量由四周收進掌心
-      const a = i / 16 * TAU, r = this.span(1.8, 3), x = p.x + f.x * .9, z = p.z + f.z * .9;
-      this.add(GLOW.SHARD, i % 3 ? 'ki' : 'light', { x: x + Math.cos(a) * f.z * r, y: 1.2 + Math.sin(a) * r, z: z - Math.cos(a) * f.x * r, vx: -Math.cos(a) * f.z * r * 6, vy: -Math.sin(a) * r * 6, vz: Math.cos(a) * f.x * r * 6, w: .06, h: .9, along: true, life: .16, at: this.rnd() * .05 });
+      const a = i / 16 * TAU, r = this.span(1.8, 3), x = socket?.x ?? p.x + f.x * .9, z = socket?.z ?? p.z + f.z * .9;
+      this.add(GLOW.SHARD, i % 3 ? 'ki' : 'light', { socket, x: x + Math.cos(a) * f.z * r, y: (socket?.y ?? 1.2) + Math.sin(a) * r, z: z - Math.cos(a) * f.x * r, vx: -Math.cos(a) * f.z * r * 6, vy: -Math.sin(a) * r * 6, vz: Math.cos(a) * f.x * r * 6, w: .06, h: .9, along: true, life: .16, at: this.rnd() * .05 });
     }
     this.ring('ki', p.x, p.z, 3.2, { life: .45, thick: .14 }); this.crack('ki', p.x, p.z, 2.6, { life: dur, n: 8 });
-    this.star('light', p.x + f.x, 1.25, p.z + f.z, 2.2, { life: .3, n: 13, at: .14 });
-    this.shock('ki', { x: p.x + f.x, z: p.z + f.z }, f, 3.6, { life: .4, speed: 5, at: .16 });
+    this.star('light', m.x, m.y, m.z, 2.2, { socket, life: .3, n: 13, at: .14 });
+    this.shock('ki', m, f, 3.6, { socket, y: socket?.y, life: .4, speed: 5, at: .16 });
   }
   /** 施放中每次更新呼叫；自行控制產生頻率。 */
-  beamHold(p, f, t, dur) {
+  beamHold(p, f, t, dur, socket) {
     if (this.reduce() || t < .2 || t > dur * .9 || this.clock - this.beamAt < .06) return;
     this.beamAt = this.clock; this.beats = (this.beats ?? 0) + 1;
-    const m = { x: p.x + f.x * 1.05, z: p.z + f.z * 1.05 };
-    this.star('light', m.x, 1.25, m.z, this.span(.95, 1.25), { life: .13, n: 9 });
-    if (this.beats % 3 === 0) this.shock(this.beats % 2 ? 'ki' : 'light', m, f, 2.7, { life: .55, speed: 30, thick: .07, grow: [.45, 1.25] });
+    const m = socket ?? { x: p.x + f.x * 1.05, y: 1.25, z: p.z + f.z * 1.05 };
+    this.star('light', m.x, m.y, m.z, this.span(.95, 1.25), { socket, life: .13, n: 9 });
+    if (this.beats % 3 === 0) this.shock(this.beats % 2 ? 'ki' : 'light', m, f, 2.7, { y: socket?.y, life: .55, speed: 30, thick: .07, grow: [.45, 1.25] });
     this.streaks('ki', m, f, 3, 3, 3.6, 30, { drag: .4, low: .15, high: 2.6 });
     this.streaks('light', p, { x: -f.x, z: -f.z }, 1, 1.1, 1.1, 9, { low: .1, high: 1.4 });
     // 光束掃過的地面往兩側炸開，並有電弧纏上光束。
@@ -141,10 +143,10 @@ export class CourageArts extends GlowFx {
       for (const k of [-1, 1]) { const a = Math.atan2(f.x, f.z) + k * this.span(.5, 1.25), D = R * .8; this.boom(p.x + Math.sin(a) * D, p.z + Math.cos(a) * D, 2.6 + rise * 2, .06); this.pillar('ki', p.x + Math.sin(a) * D, p.z + Math.cos(a) * D, 7 + rise * 7, .7, { at: .06, life: .5 }); }
     }
     const e = this.span(3, 10), w = this.span(-2.4, 2.4);
-    this.bolt('ki', [m.x, 1.3, m.z], [p.x + f.x * e + f.z * w, this.span(.1, 3), p.z + f.z * e - f.x * w], { w: .7, thick: .12, life: .16, n: 8 });
+    this.bolt('ki', [m.x, socket?.y ?? 1.3, m.z], [p.x + f.x * e + f.z * w, this.span(.1, 3), p.z + f.z * e - f.x * w], { w: .7, thick: .12, life: .16, n: 8 });
   }
   /** 收招：光束前方炸開，再由主角往外清場。 */
-  beamEnd(p, end, r) {
+  beamEnd(p, end, r, socket) {
     if (this.reduce()) { this.still('ki', p, 9); return; }
     this.dim(TIERS.ult.dim, .75, .7); this.speed({ x: end.x, z: end.z }, TIERS.ult.lines, .6, { fade: .4, tint: '#ffb040', inner: .34, y: 2 });
     const far = Math.hypot(end.x - p.x, end.z - p.z) || 1, f = { x: (end.x - p.x) / far, z: (end.z - p.z) / far };
@@ -155,7 +157,8 @@ export class CourageArts extends GlowFx {
     this.pillar('light', end.x, end.z, 30, 3.6, { at: .4, life: .7 }); this.pillar('ki', end.x, end.z, 34, 5.4, { at: .42, life: .8 });
     this.star('light', end.x, 2, end.z, 6, { life: .4, n: 17 }); this.ring('ki', end.x, end.z, r, { life: .6, thick: .12 });
     this.sparks('ki', end.x, 1.5, end.z, 14, 18, { scale: 1.8, up: 1.2 });
-    this.star('light', p.x, 1.2, p.z, 2.6, { life: .26, n: 11 });
+    // The brief afterglow stays at the last muzzle. The nova still spreads from the hero.
+    this.star('light', socket?.x ?? p.x, socket?.y ?? 1.2, socket?.z ?? p.z, 2.6, { socket, life: .26, n: 11 });
     for (const [i, k] of [.28, .55, 1].entries()) this.ring(i % 2 ? 'light' : 'ki', p.x, p.z, 26 * k, { life: .5 + i * .14, thick: .1 - i * .02, at: i * .07 });
     this.crack('ki', p.x, p.z, 7, { life: 1.3, n: 12 });
     for (let i = 0; i < 28; i++) { const a = i / 28 * TAU; this.streaks(i % 3 ? 'ki' : 'light', p, { x: Math.sin(a), z: Math.cos(a) }, 1, 3.4, .3, 26, { drag: 2.2, low: .3, high: 2 }); }

@@ -422,6 +422,13 @@ body.blind #scene{filter:brightness(.6) saturate(.6)}
 .quest.mini #quest-mini b{font-family:var(--font-display);color:var(--yellow)}
 .quest.mini #quest-mini i{font-style:normal;color:#ff7fb6;letter-spacing:.08em}
 
+.quest.mini #quest-mini strong{font-weight:900;color:#fff2b2}
+@media(max-width:374px){
+ .quest.mini:has(#quest-mini strong){padding-inline:6px}
+ .quest.mini #quest-mini:has(strong){font-size:11px;gap:4px}
+ .quest.mini #quest-mini:has(strong) i{letter-spacing:0}
+}
+
 /* Temporary review shortcut: below sound/pause, above the minimap. */
 #btn-quick-clear{position:absolute;right:0;top:46px;width:112px;min-height:40px;padding:6px 8px;border:2px solid #fbe156;border-radius:12px;background:linear-gradient(#fff49b,#ffc421);color:#152818;font-size:14px;font-weight:900;box-shadow:0 3px 0 #8c351b;white-space:nowrap}
 #btn-quick-clear:active{transform:translateY(2px);box-shadow:0 1px 0 #8c351b}

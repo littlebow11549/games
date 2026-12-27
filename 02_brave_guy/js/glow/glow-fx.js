@@ -428,6 +428,12 @@ export class GlowFx {
       life: o.life ?? .4, age: -(o.at ?? 0), sd: o.seed ?? this.rnd(), m: o.misc ?? [0, 0, 0, 0], bias: o.bias ?? (FLOOR_LOOK.has(type) ? .05 : .7), step: o.step ?? 0, along: !!o.along,
       on: o.on ?? null, off: o.off ?? 0, hold: o.hold ?? null, orbit: o.orbit ?? null, turn: o.turn ?? 0,
     };
+    // A socket is a live world-space point. Integrate the particle relative to it
+    // so delayed charge sparks and short flashes follow turns within their lifetime.
+    if (o.socket) {
+      e.socket = o.socket;
+      e.x -= e.socket.x; e.y -= e.socket.y; e.z -= e.socket.z;
+    }
     this.items.push(e); return e;
   }
 
@@ -465,6 +471,7 @@ export class GlowFx {
       e.x += e.vx * dt; e.y += e.vy * dt; e.z += e.vz * dt; e.rot += e.spin * dt;
       const s = e.g0 + (e.g1 - e.g0) * cubic(p * 1.6), i = n * 4;
       let { dx, dy, dz } = e, x = e.x, y = e.y, z = e.z;
+      if (e.socket) { x += e.socket.x; y += e.socket.y; z += e.socket.z; }
       if (e.along) { const v = Math.hypot(e.vx, e.vy, e.vz) || 1, l = e.h * s * (1 - p * .5); dx = e.vx / v * l; dy = e.vy / v * l; dz = e.vz / v * l; x -= dx / 2; y -= dy / 2; z -= dz / 2; }
       const look = e.hold !== null ? e.hold + .04 * Math.sin(this.clock * 21 + e.sd * 9) : e.step ? Math.min(.999, Math.floor(e.age * e.step) / e.step / e.life + .5 / e.step / e.life) : p;
       iPos.array.set([x, y, z, e.rot], i); iDir.array.set([dx, dy, dz, e.tilt], i);
@@ -510,7 +517,7 @@ export class GlowFx {
       this.add(GLOW.SMOKE, pal, { x: x + Math.sin(a) * r * .3, y: y + this.span(0, .2), z: z + Math.cos(a) * r * .3, vx: Math.sin(a) * v, vz: Math.cos(a) * v, vy: this.span(.5, 1.3), drag: 3.2, size: this.span(.5, .85) * (o.size ?? 1), grow: [.4, 1.2], life: this.span(.5, .8), at: (o.at ?? .05) + this.span(0, .06), step: 15 });
     }
   }
-  star(pal, x, y, z, size, o = {}) { this.add(GLOW.STAR, pal, { x, y, z, size, grow: [.45, 1.1], life: o.life ?? .22, misc: [o.n ?? 11, 0, 0, 0], rot: this.span(0, TAU), at: o.at, bias: 1.4 }); }
+  star(pal, x, y, z, size, o = {}) { this.add(GLOW.STAR, pal, { x, y, z, size, grow: [.45, 1.1], life: o.life ?? .22, misc: [o.n ?? 11, 0, 0, 0], rot: this.span(0, TAU), at: o.at, socket: o.socket, bias: o.socket ? .04 : 1.4 }); }
   ring(pal, x, z, r, o = {}) { this.add(GLOW.RING, pal, { x, y: .07, z, size: r / .9, life: o.life ?? .45, misc: [o.thick ?? .24, pal === 'volt' ? 1 : 0, 0, 0], at: o.at }); }
   puff(pal, x, z, r) { this.star(pal, x, .7, z, Math.min(1.6, r * .7), { life: .22 }); this.ring(pal, x, z, r, { life: .32 }); this.sparks(pal, x, .5, z, 5, 5); }
   crack(pal, x, z, r, o = {}) { this.add(GLOW.CRACK, pal, { x, y: .06, z, size: r, life: o.life ?? 1.3, misc: [o.n ?? 9, Math.min(.085, .2 / r), 0, 0], at: o.at }); }

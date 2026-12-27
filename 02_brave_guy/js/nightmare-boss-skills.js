@@ -1,4 +1,4 @@
-import { createRoyalArsenal } from './royal-arsenal.js?v=20261226duo';
+import { createRoyalArsenal } from './royal-arsenal.js?v=20261227rush1';
 import * as THREE from '../vendor/three/three.module.min.js';
 // Same four nightmare mechanics, with readable windups and dodgeable hostile shots.
 export function createNightmareBossSkills({scene,hero,fx,hurt,shot,say,announce,clamp,arena=40,arenaCenter=()=>null}){

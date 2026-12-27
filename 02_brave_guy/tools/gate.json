@@ -178,6 +178,10 @@
     {
      "id": "crowd-separation",
      "cmd": "node --test 02_brave_guy/tools/crowd-separation.test.mjs"
+    },
+    {
+     "id": "rush-route",
+     "cmd": "node --test 02_brave_guy/tools/rush-route.test.mjs"
     }
    ],
    "manual": [
@@ -200,6 +204,10 @@
     {
      "id": "boss-telegraph",
      "cmd": "node --test 02_brave_guy/tools/boss-telegraph.test.mjs"
+    },
+    {
+     "id": "courage-glow",
+     "cmd": "node --test 02_brave_guy/tools/courage-glow.test.mjs"
     }
    ],
    "manual": [
@@ -247,6 +255,10 @@
     {
      "id": "art-direction",
      "cmd": "node --test 02_brave_guy/tools/art-direction.test.mjs"
+    },
+    {
+     "id": "i18n",
+     "cmd": "node --test 02_brave_guy/tools/i18n.test.mjs"
     }
    ],
    "manual": [

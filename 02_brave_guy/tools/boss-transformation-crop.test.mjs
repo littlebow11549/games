@@ -2,17 +2,19 @@ import assert from 'node:assert/strict';
 import {createPictureFilm} from '../js/picture-film.js';
 
 import {readFileSync} from 'node:fs';
-import {routeShots} from '../js/route-cinema-art.js';
-const records=JSON.parse(readFileSync(new URL('../assets/records/brave_guy_ar028_cinema_frames.json',import.meta.url)));
+import {assetPath} from '../js/asset-paths.js';
 const atlas={};
 const sizes=new Map();
 for(const key of ['awakening_armor_a','awakening_armor_b','incubus_firststrike']){
-  atlas[key]=routeShots(key);
-  for(const url of atlas[key]){
-    const frame=records.flatMap(r=>r.frames).find(f=>url.endsWith('/'+f.file));
-    const [x,y,right,bottom]=frame.bounds;
-    sizes.set(url,[right-x,bottom-y]);
-  }
+  // These three films use the original three-panel sheets. Each panel must
+  // stay inside its row for both the blurred background and foreground.
+  const url=assetPath(`assets/runtime/pic/cinematics/${key}.webp`);
+  const sheet=readFileSync(new URL('../'+url,import.meta.url));
+  assert.equal(sheet.toString('ascii',12,16),'VP8 ');
+  const size=[26,28].map(offset=>sheet.readUInt16LE(offset)&0x3fff);
+  assert.deepEqual(size,[1024,1536]);
+  atlas[key]=Array(3).fill(url);
+  sizes.set(url,size);
 }
 const calls=[];
 const ctx=new Proxy({}, {get:(target,key)=>target[key]??((...args)=>{
@@ -33,7 +35,7 @@ for(const [w,h] of [[320,568],[390,844],[844,390],[1280,720]]){
   for(const reduced of [false,true]){
     for(const [file,rows] of Object.entries(atlas)){
       for(const [row,url] of rows.entries()){
-        const [sw,sh]=sizes.get(url);
+        const [sw,height]=sizes.get(url),sh=height/rows.length;
         calls.length=0;
         film.start();
         film.render([{file,row}],10.92,{reduced,impact:1,zoom:1.08});
@@ -41,7 +43,7 @@ for(const [w,h] of [[320,568],[390,844],[844,390],[1280,720]]){
         assert.equal(draws.length,2);
         for(const [,image,...drawing] of draws){
           assert.equal(image.url,url);
-          assert.deepEqual(drawing.slice(0,4),[0,0,sw,sh],file+' shot '+row+' leaks into adjacent panel');
+          assert.deepEqual(drawing.slice(0,4),[0,row*sh,sw,sh],file+' shot '+row+' leaks into adjacent panel');
         }
         const [,,,,,,x,y,dw,dh]=draws[1];
         assert(x>=0 && x+dw<=w && y>=header.offsetTop+header.offsetHeight && y+dh<caption.offsetTop,'sharp art fits between actual overlay controls');

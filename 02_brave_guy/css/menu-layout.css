@@ -164,9 +164,13 @@
  }
  .game-art #overlay.menu:not(.stages) .card>:is(#ov-run,#ov-opening,#ov-replay){margin:10px 0 0!important;padding:8px 12px;font-size:14px}
 }
-/* Stage cards: full names on two lines; the CLEAR stamp sits under the stage number. */
+/* Stage cards: let translated names wrap in full; the CLEAR stamp sits under the stage number. */
 .game-art #overlay.menu .card button.stage{padding-top:24px;padding-bottom:16px}
-.game-art #overlay.menu .card button.stage b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2;padding:0 0 .14em;overflow-wrap:anywhere}
+.game-art #overlay.menu .card button.stage b{white-space:normal;display:block;line-height:1.2;padding:0 0 .14em;overflow-wrap:anywhere}
 .game-art #overlay.menu .card button.stage :is(small,em){white-space:normal;line-height:1.25}
+/* Long translations make the comic frame taller. Keep the text inside its sloped edges. */
+html[data-ui=new]:lang(en) .game-art #overlay.menu .card button.stage{padding-block:26px 34px}
+html[data-ui=new]:lang(en) .game-art #overlay.menu .card button.stage b{font-size:clamp(14px,4vw,16px)}
+html[data-ui=new] .game-art #overlay.menu.stages .card button.stage :is(b,em){-webkit-text-stroke:3px #fff3de;paint-order:stroke fill}
 .game-art #overlay.menu .card button.stage.done::after{left:7px;right:auto;top:auto;bottom:12px;width:50px;box-sizing:border-box;padding:1px 0;text-align:center;letter-spacing:.04em;transform:rotate(-7deg);opacity:1}
 html:not([lang^=zh]) .game-art #overlay.menu #ov-stages h4{padding:10px 48px 22px;font-size:16px;letter-spacing:0}

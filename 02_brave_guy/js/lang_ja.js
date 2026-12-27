@@ -1,5 +1,10 @@
 // Japanese localization: full story coverage, reviewed UI / cinematic terminology.
 export default {
+  "連擊獎勵：{0}救援 +{1}": "コンボ：{0}の救援 +{1}",
+  "評測模式": "テストモード",
+  "請在遊戲中心切換語言": "ゲームセンターで言語を変更してください",
+  "切換語言": "言語切り替え",
+  "重試": "再試行",
   "未解鎖": "未解放",
   "繼續　{0}": "続ける　{0}",
   "攻擊": "攻撃",

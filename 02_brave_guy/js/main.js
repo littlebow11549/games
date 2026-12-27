@@ -2,6 +2,7 @@ import {COMPANION_SECONDS} from './companion-motion.js?v=20261226assist1';
 import {useNewMotion} from './motion-transition.js?v=20261226motion2';
 const NEW_ACTOR_MOTION=useNewMotion(location.search);
 import {useNewMaterials} from './new-view/material-mode.js';
+import {createRushRoute,makeRushBarrier,rushWaves} from './rush-route.js?v=20261227rush1';
 import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261226duo';
 import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261226duo';
 import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261226duo';
@@ -10,7 +11,7 @@ import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsC
 import {makeEnemySeparation} from './crowd-separation.js?v=20261226duo';
 import {bossHealthRows} from './boss-health.js?v=20261226duo';
 import {showSupportBubble} from './support-bubble.js?v=20261226duo';
-import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261226duo';
+import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261227rush1';
 import {createFollowCamera,stickToWorld,enableLook} from './new-view/follow-camera.js?v=20261226duo';
 import {createEdgeThreats,unseenThreats} from './new-view/edge-threats.js?v=20261226duo';
 import {makeStoryMaze} from './stage-art/story-maze-engine.js?v=20261226duo';
@@ -23,30 +24,30 @@ const musouPreview = motionRoutePreview && new URLSearchParams(location.search).
 let stagePack=null;
 async function prepareScene(id){
   const pack=id==='1-1'
-    ? await (await import('./new-view/campus-stage.js?v=20261226duo')).prepareCampusView({renderer,quality:Q()})
-    : await (await import('./new-view/eye-stage.js?v=20261226duo')).prepareEyeStage(id,{renderer,quality:Q()});
+    ? await (await import('./new-view/campus-stage.js?v=20261227rush1')).prepareCampusView({renderer,quality:Q()})
+    : await (await import('./new-view/eye-stage.js?v=20261227rush1')).prepareEyeStage(id,{renderer,quality:Q()});
   stagePack={id,pack};
 }
-import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261226duo';
-import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261226duo';
-import { angelText } from './angel-language.js?v=20261226duo';
-import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261226duo';
-import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261226duo';
+import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261227rush1';
+import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261227rush1';
+import { angelText } from './angel-language.js?v=20261227rush1';
+import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261227rush1';
+import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261227rush1';
 import { createFieldItems, ITEM_STAGES } from './field-items.js?v=20261226duo';
 import { prepareItems } from './item-models.js?v=20261226duo';
 import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261226duo';
 import { createPartnerAssist, PARTNERS, HERO_MOVES } from './partner-assist.js?v=20261226assist1';
-import { createGuestCombat } from './guest-combat.js?v=20261226duo';
+import { createGuestCombat } from './guest-combat.js?v=20261227rush1';
 import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261226duo';
-import { makeBurstAura } from './burst-aura.js?v=20261226duo';
+import { makeBurstAura } from './burst-aura.js?v=20261227rush1';
 import { findDeadEnds } from './dead-ends.js?v=20261226duo';
 import { placeSpeech } from './speech-layout.js?v=20261226duo';
 import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261226duo';
 import { createSecretToggle } from './secret-toggle.js?v=20261226duo';
-import { createJourneyRestart } from './journey-restart.js?v=20261226duo';
+import { createJourneyRestart } from './journey-restart.js?v=20261227rush1';
 import { createCoach } from './coach.js?v=20261226duo';
-import { createProgressReset } from './progress-reset.js?v=20261226duo';
-import { preloadImages, prepareGameplay, gameplayIsReady, waitForArtwork, preloadLanguage, warmCharacterTitles } from './loading.js?v=20261226duo';
+import { createProgressReset } from './progress-reset.js?v=20261227rush1';
+import { preloadImages, prepareGameplay, gameplayIsReady, waitForArtwork, preloadLanguage, warmCharacterTitles } from './loading.js?v=20261227rush1';
 // 勇氣超人 遊戲底層：關卡流程（14 關）、兩種型態、四條計量、拳頭與氣功、變身、守關者招式庫、三層死亡保險。
 // 規格見 DESIGN.md；關卡與對白在 story.js，正式介面/過場素材由美術層接入。
 import { RunRecords, formatTime, words } from './run-records.js?v=20261226duo';
@@ -60,19 +61,19 @@ import { createActorShadows } from './actor-shadows.js?v=20261226duo';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261226duo';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261226duo';
 import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261226duo';
-import {beamInk,kiOrb} from './attack-art.js?v=20261226duo';
+import {beamInk,kiOrb} from './attack-art.js?v=20261227rush1';
 import {breathShot,advanceBreath,disposeBreath} from './energy-art.js?v=20261226duo';
-import { lighten } from './glow/blend.js?v=20261226duo';
-import { ImpactFeel } from './glow/impact-feel.js?v=20261226duo';
-import { GuestArts, HOLD } from './glow/guest-arts.js?v=20261226duo';
-import { CourageArts, glowOn } from './glow/courage-arts.js?v=20261226duo';
-import { Fx } from './fx.js?v=20261226duo';
+import { lighten } from './glow/blend.js?v=20261227rush1';
+import { ImpactFeel } from './glow/impact-feel.js?v=20261227rush1';
+import { GuestArts, HOLD } from './glow/guest-arts.js?v=20261227rush1';
+import { CourageArts, glowOn, placeCourageBeam } from './glow/courage-arts.js?v=20261227rush1';
+import { Fx } from './fx.js?v=20261227rush1';
 import { revealMobHealth } from './battle-readability.js?v=20261226duo';
 import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261226duo';
-import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261226duo';
-import { createCinematics } from './cinematics.js?v=20261226duo';
+import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261227rush1';
+import { createCinematics } from './cinematics.js?v=20261227rush1';
 import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261226duo';
-import { createOpening } from './opening.js?v=20261226duo';
+import { createOpening } from './opening.js?v=20261227rush1';
 import { createMenuMotion } from './menu-motion.js?v=20261226duo';
 import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261226duo';
 import { Input, lockViewport } from './input.js?v=20261226duo';
@@ -80,7 +81,7 @@ import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261226
 import { GameAudio } from './audio.js?v=20261226duo';
 import {previewMusic} from './music-preview.js?v=20261226duo';
 import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261226duo';
-import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261226duo';
+import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261227rush1';
 import { moveEnemyStride, finishEnemyStride, turnEnemyFacing } from './enemy-stride.js?v=20261226duo';
 import { drawMinimapSprite, minimapArtReady } from './minimap-art.js?v=20261226duo';
 
@@ -201,6 +202,9 @@ const MAX_ATTACKERS = 6;      // 同時出手的小怪上限，避免被圍毆�
 // separate save so real progress is untouched, and window.__dev for QA scripts.
 const DEV_PARAM = new URLSearchParams(location.search).has('dev');
 const DEV_ALL = new URLSearchParams(location.search).get('dev') === 'all';
+// Preview in the isolated evaluation save, or ?rush=3 for the normal campaign.
+const rushMode = new URLSearchParams(location.search).get('rush');
+const threeRush = rushMode==='3' || (DEV_ALL && rushMode!=='old');
 const SAVE_KEY = DEV_ALL ? 'braveguy.save.dev' : 'braveguy.save.v1';
 
 // 小天使的吐槽（節錄自 SCRIPT.md 附錄 A）
@@ -350,7 +354,7 @@ const input = new Input(battleKeysActive);
 let audio = new GameAudio(null);
 const cinematics = createCinematics(renderer, () => audio, () => orientationGate.blocked, renderLocation);
 const menuMotion = createMenuMotion();
-const opening = createOpening(() => audio, () => orientationGate.blocked);
+const opening = createOpening(() => audio, () => orientationGate.blocked, refreshLang);
 progress(76, '讀取設定');
 
 function resize() {
@@ -391,6 +395,7 @@ const angel = { visual: null, pos: new THREE.Vector3(), sayT: 0, lastKey: '', qu
 let enemies = [];
 let shots = [];       // 飛行物（敵方彈、我方氣功彈）
 let beam = null;      // 超勇氣波的光束網格
+const beamForward = new THREE.Vector3();
 let hazards = [];     // 地面上的危險區與陷阱（火、會議、大餅）
 let ambush = null;    // 俊熊的埋伏
 let deadEnds = null;  // 死路口袋：走到盡頭俊熊才跳出來
@@ -406,10 +411,22 @@ const dist2d = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const alive = (e) => e.state !== 'dead' && e.state !== 'spawn';
 const stats = () => {const base=FORM[hero.form === 'brave' ? 'brave' : 'student'];return hero.guestBurstT>0?{...base,atk:base.atk*1.5,speed:base.speed*1.15,hurtMult:base.hurtMult*.8}:base;}; // 上班族沿用大學生的數值
 const stage = () => STAGES[game.stage];
-let hallArt = null;
+let hallArt = null, rushRoute = null, rushBarrier = null;
+function rushTitle(k) {
+  return tr('狂潮','Horde','大群')+' '+(k+1)+'/3';
+}
+function rushObjective(){
+  const done=rushRoute.progress.cleared;
+  if(done===3)return tr('前往挑戰守關者','Face the boss','ボスのもとへ');
+  const label=rushTitle(done);
+  if(game.wave<done)return tr('前往第 '+(done+1)+' 段','Reach area '+(done+1),'第'+(done+1)+'エリアへ');
+  const remaining=game.queue.length+enemies.reduce((n,e)=>n+(e.state!=='dead'?1:0),0);
+  return label+tr(' · 剩 '+remaining,' · '+remaining+' left',' · 残り'+remaining+'体');
+}
 let routeGuide = null, routeRibbon = null;
 const routeHeading = new THREE.Vector3(), routeEnd = new THREE.Vector3();
 function routeTarget(kind) {
+  if (rushRoute) return rushRoute.objective(kind==='boss'?3:game.wave+1);
   if (kind === 'boss') return maze?.boss;
   return hallArt?.objective?.(game.wave+1);
 }
@@ -428,7 +445,7 @@ function updateRouteGuide(blocked = false) {
   // "Up the screen" is away from the camera, whichever way it faces.
   const h = follow ? follow.heading : Math.PI, away = direction && direction.x*Math.sin(h)+direction.z*Math.cos(h);
   const north = direction && away > .5 && Math.abs(direction.z*Math.sin(h)-direction.x*Math.cos(h)) <= away*.7;
-  const label = kind==='boss' ? tr('往前挑戰守關者','Onward to the boss','ボスのもとへ') :
+  const label = rushRoute && kind!=='boss' ? rushObjective() : kind==='boss' ? tr('往前挑戰守關者','Onward to the boss','ボスのもとへ') :
     north ? tr('往畫面上方前進','Head up the screen','画面上へ進もう') :
     tr('前往下一區','Head to the next area','次のエリアへ');
   textIfChanged('route-guide-label',label);
@@ -448,9 +465,15 @@ const navTmp = new THREE.Vector3();
 const heroFloorAnchor = new THREE.Vector3();
 function clampArena(p, margin = 0, from) {
   const body = Math.max(0.3, margin);
+  // Limit the intended displacement before the terrain sweep, so a dash
+  // into a locked fork cannot be pushed sideways into a wall.
+  if (rushRoute && !game.walkTest) rushRoute.progress.clamp(p,body);
   if (from && maze?.constrainMove) maze.constrainMove(p, from, body);
   else if (maze) maze.collide(p, body);
-  if (!game.walkTest) hallArt?.progress?.clamp(p, body); // painted maps: red gates until the room's wave is cleared
+  if (!game.walkTest) {
+    if (rushRoute) rushRoute.progress.recover(p,body,from);
+    else hallArt?.progress?.clamp(p,body);
+  }
   const r = Math.hypot(p.x, p.z), max = (maze?.arenaRadius ?? ARENA_RADIUS) - margin;
   if (r > max) { p.x *= max / r; p.z *= max / r; }
 }
@@ -492,7 +515,8 @@ const guest = () => hero.character === 'angel' || hero.character === 'nightmare'
 const supportName = () => hero.character === 'angel' ? '主角' : hero.character === 'nightmare' ? '勇氣超人' : '小天使';
 function renderSupportLine(line) {
   const theme=hero.character==='angel'?'student':hero.character==='nightmare'?'brave':'angel';
-  showSupportBubble($('angel-bubble'),t(supportName()),line,theme);
+  angel.sayRaw = line;
+  showSupportBubble($('angel-bubble'),t(supportName()),t(line),theme);
   clearTauntsUnder(angelBox());
 }
 // Remove enemy taunts the moment a support line covers them, not a frame later.
@@ -574,12 +598,13 @@ function updateItemHud() {
   boolIfChanged(btn, 'hidden', !on); if (!bondActive()) return;
   $('bond').style.setProperty('--charge', (bond.value / BOND.full).toFixed(2)); $('bond').classList.toggle('full', bond.value >= BOND.full);
   if (!on) return;
-  if (btn.dataset.item === (kind || '')) return;
+  if (btn.dataset.item === (kind || '') && btn.lang === lang) return;
+  btn.lang = lang;
   btn.dataset.item = kind || ''; btn.firstElementChild.innerHTML = kind && itemIcons ? `<img src="${itemIcons[kind]}" alt="">` : ''; btn.classList.toggle('ready', !!kind);
   btn.setAttribute('aria-label', kind ? tf('使用道具：{0}', t(fieldItems.name)) : t('沒有道具'));
 }
 function supportSpeech(text, reply=null) {
-  renderSupportLine(t(text));
+  renderSupportLine(text);
   angel.sayT=2.5;angel.quiet=5;angel.rescueT=1.2;
   if(reply)hero.sayNext={text:reply,t:2.5};
 }
@@ -728,6 +753,7 @@ function prepareStageModel(kind) {
 }
 function disposeStageScene() {
   follow = null; edgeThreats?.dispose(); edgeThreats = null;
+  rushBarrier?.dispose(); rushBarrier = null; rushRoute = null;
   hallArt?.dispose(); hallArt = null;
   maze?.dispose(); maze = null;
   deadEnds = null;
@@ -752,7 +778,8 @@ function startStage(index, character=null) {
   if (STAGES[index].boss==='nightmare'&&!stageVisualKinds.includes('nightmare')) stageVisualKinds.push('nightmare');
   const campusModel=STAGES[index].boss==='qian'?'qian_school':STAGES[index].boss==='lan'?'lan_school':null;
   if(campusModel)stageVisualKinds.push(campusModel);
-  const st=STAGES[index];
+  const data=STAGES[index], rushGroups=threeRush && rushWaves(data);
+  const st=rushGroups?{...data,waves:rushGroups}:data;
   const bosses=(BOSS_GROUPS[st.boss]||(st.boss?[st.boss]:[])).map(key=>BOSSES[key]);
   stageVisualKinds.push(...ganqiaoStageModels(st,bosses,BOSS_FODDER_KIND[st.map]));
   if(folaidiNeeded(st,bosses))stageVisualKinds.push('folaidi');
@@ -790,11 +817,16 @@ function startStage(index, character=null) {
   maze=makeStoryMaze(THREE,rows,cell,boundary);
   maze.arenaRadius=200;maze.startAtSpawn=true;scene.add(maze.group);
   hallArt=pack.dress(scene,sun,camera,hero,fx);
+  if(rushGroups){
+    rushRoute=createRushRoute(st.id,maze);
+    Object.assign(hallArt,rushRoute);
+    rushBarrier=makeRushBarrier(THREE,scene,maze,rushRoute);
+  }
   follow=createFollowCamera(hallArt.thirdPerson);edgeThreats=createEdgeThreats($('hud'));
   deadEnds=findDeadEnds(maze);
   // 有小怪波次的關卡最後多一波「狂潮」：前面出過的怪全部再來一次，數量再多三成
   game.waves = st.waves.slice();
-  if (st.waves.length && !st.rules.tutorial && st.id !== '3-0') {
+  if (!rushGroups && st.waves.length && !st.rules.tutorial && st.id !== '3-0') {
     const rush = {};
     for (const w of st.waves) for (const [k, n] of Object.entries(w)) rush[k] = Math.max(rush[k] || 0, n);
     for (const k of Object.keys(rush)) rush[k] = Math.round(rush[k] * 1.3);
@@ -980,7 +1012,14 @@ function say(key, force = false) {
   angel.sayT = 2.8;
   angel.quiet = 5;
   const line = ANGEL[key];
-  renderSupportLine(guest()?t(key==='perfect'?'閃得漂亮，換你反擊！':key==='hurt3'?'別硬撐，我在這裡。':key==='guilt'?'不必把一切都怪在自己身上。':['shield','walk','locked'].includes(key)?t(Array.isArray(line)?line[0]:line||'一起突破這裡。'):key==='wave'?'下一批來了，我會替你留意後方。':key==='ult'?'把你的力量釋放出來吧！':'我在這裡。照自己的步調前進。'):t(Array.isArray(line) ? line[Math.floor(Math.random() * line.length)] : deviceLine(line)));
+  const hint = Array.isArray(line) ? line[0] : deviceLine(line);
+  const partner = key === 'perfect' ? '閃得漂亮，換你反擊！'
+    : key === 'hurt3' ? '別硬撐，我在這裡。'
+    : key === 'guilt' ? '不必把一切都怪在自己身上。'
+    : ['shield','walk','locked'].includes(key) ? hint || '一起突破這裡。'
+    : key === 'wave' ? '下一批來了，我會替你留意後方。'
+    : key === 'ult' ? '把你的力量釋放出來吧！' : '我在這裡。照自己的步調前進。';
+  renderSupportLine(guest() ? partner : Array.isArray(line) ? line[Math.floor(Math.random() * line.length)] : hint);
 }
 
 const ACTION_PANEL = document.querySelector('.actions');
@@ -1050,7 +1089,11 @@ function updateHud() {
   const hearts = '♥'.repeat(Math.max(0, game.rescues || 0)) || '—';
   textIfChanged('rescue-n', hearts);
   const rescueLabel=$('rescue').querySelector('span'),rescueText=tf('{0}救援',t(supportName()));if(rescueLabel.textContent!==rescueText)rescueLabel.textContent=rescueText;
-  const miniHTML = `<b>${stage().id}</b><span>✊ ${game.kills}</span><i>${hearts}</i>`;
+  const inRush=rushRoute && !game.bossSpawned && !game.walkTest;
+  if(inRush)textIfChanged('quest-wave',rushObjective());
+  const segment=inRush && rushRoute.progress.cleared<3 ? `<strong>${rushTitle(rushRoute.progress.cleared)}</strong>` : '';
+  const rescues=segment && game.rescues>=3 ? '♥×'+game.rescues : hearts;
+  const miniHTML = `<b>${stage().id}</b>${segment}<span>✊ ${game.kills}</span><i>${rescues}</i>`;
   if ($('quest-mini').innerHTML !== miniHTML) $('quest-mini').innerHTML = miniHTML; // 收合時只顯示這一行
   $('btn-lock').hidden = false;
   $('btn-cycle-lock').hidden = false;
@@ -1208,7 +1251,7 @@ function onHit(count, killed) {
     const gained = addRescues(rescueAwards);
     game.comboRescues += gained;
     if(gained>0&&guest())supportSpeech(hero.character==='angel'?'勇氣回來了，我還能再接妳一次！':'看，你也能把勇氣找回來。',hero.character==='angel'?'還行。這句是說你，別得意。':'別說得好像我剛剛很丟臉。');
-    if (gained > 0) popup(hero.pos, 4.4, tr(`連擊獎勵：${supportName()}救援 +${gained}`, `COMBO: Angel rescue +${gained}`, `コンボ：小天使の救援 +${gained}`), 'good');
+    if (gained > 0) popup(hero.pos, 4.4, tf('連擊獎勵：{0}救援 +{1}',t(supportName()),gained), 'good');
   }
   if(guest()&&!game.final&&!(hero.guestBurstT>0))hero.guilt=Math.min(hero.guiltMax,hero.guilt+count*1.5+killed*2);
   game.comboT = 2.2;
@@ -1395,10 +1438,10 @@ function spawnEnemy(kind, at, delay = 0, waveEntry = false) {
 function nextWave() {
   routeGuide = null;
   audio.sfx('wave');
-  if(hallArt?.objective)textIfChanged('quest-wave',t(stage().sub));
+  if(!rushRoute && hallArt?.objective)textIfChanged('quest-wave',t(stage().sub));
   game.wave++;
   const wave = game.waves[game.wave];
-  const rush = game.waves.length > stage().waves.length && game.wave === game.waves.length - 1;
+  const rush = rushRoute || (game.waves.length > stage().waves.length && game.wave === game.waves.length - 1);
   banner(rush ? t('狂潮來襲') : tf('第 {0} 波', game.wave + 1));
   // 怪的總數是關卡表的 crowd 倍；同時在場有上限，其餘排隊陸續補進來（清不完的感覺，但不會卡）
   const list = [];
@@ -1410,6 +1453,7 @@ function nextWave() {
   for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
   game.queue = list;
   game.queueT = 0;
+  if(rushRoute)textIfChanged('quest-wave',rushObjective());
 }
 
 // 打王時持續補一點小怪，讓玩家有東西打來集氣／集大招
@@ -1431,6 +1475,8 @@ function feedBossFodder(dt) {
 // 一般波次的危機補兵（守關者戰由 feedBossFodder 處理）
 function feedDesperation(dt) {
   if (!game.desperate || game.bossSpawned || game.phase !== 'playing') return;
+  // Once the finite horde is exhausted, low HP must never hold the gate shut.
+  if (rushRoute && !game.queue.length) return;
   const mobs = enemies.filter((e) => !e.def.boss && e.state !== 'dead').length;
   game.despT = (game.despT || 0) - dt;
   if (game.despT > 0 || mobs >= Math.min(12,hallArt?.capacity?.(game.wave)??12)) return;
@@ -1476,7 +1522,7 @@ function startBossIntro() {
   routeRibbon?.update(null,0,true);
   if (['nightmare', 'hell', 'incubus'].includes(stage().boss)) warmCharacterTitles('nightmare');
   if(guest())heroSay(hero.character==='angel'?'排場這麼大，是怕大家不知道你欠罵？':'你也要我忍一下？我已經忍夠了。',3);
-  const names=(BOSS_GROUPS[stage().boss]||[stage().boss]).map(k=>BOSSES[k]?.name||k).join('、');
+  const names=(BOSS_GROUPS[stage().boss]||[stage().boss]).map(k=>t(BOSSES[k]?.name||k)).join(t('＋'));
   const encounter=guest()?[[names,'這裡不是你該來的地方。'],[ROSTER[hero.character].name,hero.character==='angel'?'排場這麼大，是怕大家不知道你欠罵？':stage().boss==='nightmare'?'原來從外面看，我一直都是這個樣子……。':'你也要我忍一下？我已經忍夠了。'],[supportName(),hero.character==='angel'?'放心，我會接住妳。':'這次，你可以自己決定要不要忍。']]:stage().bossIntro;
   runDialog(encounter, spawnBoss);
   if (dialog) setBgm(bossBgm(true));
@@ -1826,7 +1872,7 @@ function heroSay(text, dur = 1.8) {
   setSystemArt(el, text);
   if(!el.classList.contains('has-word-art'))applyCharacterSpeech(el,hero.character||'brave');
   $('world-ui').append(el);
-  hero.sayEl = el; hero.sayT = dur;
+  hero.sayEl = el; hero.sayRaw = text; hero.sayT = dur;
 }
 
 function pickLine(pool) {
@@ -2191,6 +2237,14 @@ const SQUEEZE_RADIUS = 0.36;
 const bodyRadius = e => e.squeezed ? SQUEEZE_RADIUS : e.def.radius;
 function steerEnemy(e) {
   if (!maze) return navTmp.set(hero.pos.x - e.pos.x, 0, hero.pos.z - e.pos.z).normalize();
+  // A wide chaser can reach the last navigation cell but still cannot
+  // enter a pocket the player fits in. Use the existing narrow stride there.
+  const tightTarget = rushRoute && !game.bossSpawned && !e.def.boss && e.def.radius > .5
+    && maze.blocked(hero.pos, e.def.radius + .09);
+  if (tightTarget) {
+    e.squeezed = true;
+    e.squeezeCheckAt = game.time + .5;
+  }
   if (e.squeezed && game.time >= e.squeezeCheckAt) {
     e.squeezeCheckAt = game.time + .5;
     if (!maze.blocked(e.pos, e.def.radius + .02)) {
@@ -2699,8 +2753,12 @@ function startSkill(name, mv) {
   if (name === 'skill1') { hero.invuln = Math.max(hero.invuln, def.dur); glow?.punchStart(hero, forward(hero.yaw), 0.24); }
   if (name === 'ult') {
     hero.invuln = Math.max(hero.invuln, def.dur + 0.3);
-    beam=glow?glow.beam(def.width,def.length):beamInk(def.width,def.length);
-    if(glow)glow.beamStart(hero.pos,forward(hero.yaw),def.dur);else fx.releaseWave(hero.pos,4,0xe1ff9c,.42);
+    beam=glow?glow.beam(def.width,def.length):beamInk(def.width,def.length,0);
+    hero.visual.root.position.copy(hero.pos);
+    hero.visual.root.rotation.y = hero.yaw;
+    placeCourageBeam(beam, hero, def.length);
+    if (glow) glow.beamStart(hero.pos, forward(hero.yaw, beamForward), def.dur, beam.position);
+    else { beam.scale.x = beam.scale.y = .01; fx.releaseWave(hero.pos,4,0xe1ff9c,.42); }
     scene.add(beam);
     game.shake = 0.5;
     say('ult');
@@ -2923,9 +2981,7 @@ function updateHero(dt) {
     const f = forward(hero.yaw);
     const k = hero.t / s.dur;
     if (beam) {
-      beam.position.set(hero.pos.x, 1.2, hero.pos.z);
-      beam.rotation.y = hero.yaw;
-      if (glow) { beam.update(hero.t, s.dur, reducedBattleMotion.matches); glow.beamHold(hero.pos, f, hero.t, s.dur); }
+      if (glow) beam.update(hero.t, s.dur, reducedBattleMotion.matches);
       else {
         beam.userData.mat.uniforms.phase.value=k;
         const w = k < 0.08 ? k / 0.08 : k > 0.9 ? (1 - k) / 0.1 : 1 + Math.sin(hero.t * 50) * 0.06;
@@ -2943,10 +2999,11 @@ function updateHero(dt) {
       game.shake = Math.max(game.shake, 0.3); jolt('tick');
     }
     if (hero.t >= s.dur) {
+      const lastMuzzle = beam?.position;
       endUlt();
       const end = hero.pos.clone().addScaledVector(f, s.length * 0.5);
       areaStrike(end, s.endRadius, s.endMult, { kb: 12, launch: 10, heavy: true, power: 'ult' });
-      if(glow)glow.beamEnd(hero.pos,end,s.endRadius);else fx.releaseWave(end,s.endRadius,0xc8ff75,.5);
+      if(glow)glow.beamEnd(hero.pos,end,s.endRadius,lastMuzzle);else fx.releaseWave(end,s.endRadius,0xc8ff75,.5);
       // 收尾：以主角為中心的全場衝擊波，場上小怪基本上一次清光（守關者只是受重傷）
       areaStrike(hero.pos, ARENA_RADIUS * 2.2, s.novaMult, { kb: 16, launch: 14, stun: 1.5, heavy: true, power: 'ult' });
       if(!glow){
@@ -3207,9 +3264,13 @@ function update(dt) {
   updateHazards(dt);
   updateAmbush(dt);
   updateTaunts(dt);
-  fx.update(dt);
   hero.visual.root.position.copy(hero.pos);
   hero.visual.root.rotation.y = hero.yaw;
+  if (beam) {
+    placeCourageBeam(beam, hero, SKILLS.ult.length);
+    glow?.beamHold(hero.pos, forward(hero.yaw, beamForward), hero.t, SKILLS.ult.dur, beam.position);
+  }
+  fx.update(dt);
   if (hero.hp<hero.maxHp && !game.walkTest && hallArt?.collectForestSupplies?.(hero.pos)) {
     hero.hp=Math.min(hero.maxHp,hero.hp+Math.round(hero.maxHp*.18));
     banner(tr('找到林間補給','Forest supplies found','森の補給を発見'));
@@ -3229,11 +3290,16 @@ function update(dt) {
   }
   if (game.phase === 'playing' && !game.walkTest && !game.queue.length && enemies.every((e) => e.state === 'dead')) {
     const st = stage(), prog = hallArt?.progress;
+    if (rushRoute && !game.bossSpawned && prog.release(game.wave)){
+      game.waveTimer=0;
+      textIfChanged('quest-wave',rushObjective());
+      audio.sfx('wave');
+    }
     function seekEncounter(kind){
-      if(hallArt?.objective)textIfChanged('quest-wave',tr('前往小地圖的金色圓圈','Reach the gold ring on the minimap','ミニマップの金の輪へ'));
+      if(hallArt?.objective && !rushRoute)textIfChanged('quest-wave',tr('前往小地圖的金色圓圈','Reach the gold ring on the minimap','ミニマップの金の輪へ'));
       // First approach isn't a clear-after-fight hint. On real room transitions,
       // guide toward a walkable first leg rather than through walls.
-      const target = motionRoutePreview && game.wave>=0 ? routeTarget(kind) : null;
+      const target = motionRoutePreview && (rushRoute || game.wave>=0) ? routeTarget(kind) : null;
       if (target && maze) {
         routeEnd.set(target.x,0,target.z);
         const goal = maze.nearestWalkable?.(routeEnd,HERO.radius+.03) ?? routeEnd;
@@ -3339,7 +3405,11 @@ mini.cv.addEventListener('pointerdown', (e) => {
 function updateMinimap() {
   if (mini.skip++ % 3) return; // 每三幀畫一次就夠
   mini.cv.classList.toggle('campus-radar',!!maze?.walkCells);
-  if(maze?.walkCells){paintCampusRadar(mini,maze,hero,enemies,hazards,ambush,lockOn ? lockTargetEnemy : null,(routeGuideVisible() ? routeGuide.target : hallArt?.objective?.(game.wave+1)),follow?.heading);return;}
+  if(maze?.walkCells){
+    const goal=rushRoute ? rushRoute.objective(rushRoute.progress.cleared) : hallArt?.objective?.(game.wave+1);
+    paintCampusRadar(mini,maze,hero,enemies,hazards,ambush,lockOn ? lockTargetEnemy : null,routeGuideVisible()?routeGuide.target:goal,follow?.heading);
+    return;
+  }
   const useArt = document.body.classList.contains('game-art') && minimapArtReady();
   mini.cv.classList.toggle('art-loaded', useArt);
   const c = mini.ctx, S = mini.cv.width, R = S / 2, k = (R - (useArt ? 28 : 10)) / ARENA_RADIUS;
@@ -3566,7 +3636,8 @@ function frame(now) {
   if (game.phase !== 'loading' && (frozen || now-lastHud>=1000/30)) {updateHud();lastHud=now;}
   if (game.phase === 'playing' || game.phase === 'dialog') updateMinimap();
   hallArt?.update?.(frozen?0:dt);
-  if (hallArt?.progress && game.phase === 'playing') {
+  rushBarrier?.update(!game.walkTest);
+  if (!rushRoute && hallArt?.progress && game.phase === 'playing') {
     const opened = hallArt.progress.sync({ wave: game.wave, cleared: !game.queue.length && enemies.every(e => e.state === 'dead') });
     for (const at of opened) { popup(at, 2.4, tr('通道開啟！','Passage open!','通路が開いた！'), 'good'); audio.sfx('wave'); }
   }
@@ -3662,9 +3733,8 @@ function showMenu() {
   $('overlay').classList.remove('result');
   $('overlay').classList.add('menu');
   $('overlay').classList.toggle('stages', menuView === 'stages');
-  $('ov-logo').hidden = lang === 'ja';
-  $('ov-local-logo').hidden = lang !== 'ja';
-  if (lang === 'ja' && !$('ov-local-logo').src && $('ov-local-logo').dataset.src) $('ov-local-logo').src = $('ov-local-logo').dataset.src; // 日文才載日文 logo
+  $('ov-logo').hidden = lang !== 'zh-Hant';
+  $('ov-local-logo').hidden = lang === 'zh-Hant';
   $('ov-title').hidden = true;
   $('ov-next').hidden = true;
   $('ov-easy').hidden = true;
@@ -3821,6 +3891,7 @@ $('btn-quick-clear').addEventListener('click', () => {
     clearField();
     game.queue = []; game.queueT = 0;
     game.wave = game.waves.length - 1; game.waveTimer = 1.4;
+    rushRoute?.progress.skip();
     if (hallArt?.progress && maze?.boss) { hero.pos.set(maze.boss.x, 0, maze.boss.z + 7); clampArena(hero.pos, HERO.radius); snapStageCamera(); }
     // Preserve abilities normally restored by the skipped mid-stage event.
     if (st.mid && !game.midDone) {
@@ -3851,14 +3922,19 @@ function updatePauseGuide(){
 function refreshLang() {
   updatePauseGuide();
   preloadLanguage(lang); // 切語言後背景補載該語言字藝
-  applyStatic();
+  // setLang has already updated static labels. Restore each localized sprite once.
   decorateSystemUI();
   if (game.phase === 'ready') showMenu();
   else if (game.phase === 'over' && lastOverlay) showOverlay(lastOverlay);
   else if (game.phase === 'playing' || game.phase === 'dialog') {
     updateHud();
-    const palmTitle = $('skill-announcements').querySelector('.character-title-art[data-action="pushPalm"]');
-    if (palmTitle) palmTitle.replaceWith(palmTitleFor(lang));
+    for (const title of $('skill-announcements').querySelectorAll('.character-title-art')) {
+      const { character, action } = title.dataset;
+      const next = action === 'pushPalm' ? palmTitleFor(lang) : characterSkillTitle(character, action);
+      if (next) title.replaceWith(next);
+    }
+    if (!$('angel-bubble').hidden && angel.sayRaw) renderSupportLine(angel.sayRaw);
+    for (const actor of [hero, ...enemies]) if (actor.sayEl) setSystemArt(actor.sayEl, actor.sayRaw);
     const st = stage();
     renderStageTitle(st);
     if (game.bossKinds) {
@@ -3867,7 +3943,7 @@ function refreshLang() {
       updateBossHealth();
       $('quest-wave').textContent = tf('打倒{0}', names);
     } else if (!game.bossSpawned) {
-      $('quest-wave').textContent = t(st.sub);
+      $('quest-wave').textContent = rushRoute ? rushObjective() : t(st.sub);
     }
     if (dialog) showLine();
   }
@@ -3940,7 +4016,7 @@ boot().then(()=>{
 if (DEV_ALL) {
   runs.invalidate();
   const badge = document.createElement('div');
-  badge.id = 'dev-badge'; badge.textContent = '評測模式';
+  badge.id = 'dev-badge'; badge.dataset.i18n = '評測模式'; badge.textContent = t('評測模式');
   // Vertical tag on the left edge, clear of dialogue boxes, cutscene captions and controls.
   badge.style.cssText = 'position:fixed;left:calc(2px + env(safe-area-inset-left));top:50%;transform:translateY(-50%);writing-mode:vertical-rl;z-index:9999;padding:6px 2px;border-radius:6px;background:rgba(20,10,40,.6);color:#ffe17a;font:700 10px sans-serif;letter-spacing:2px;pointer-events:none';
   document.body.append(badge);

@@ -1,5 +1,10 @@
 // English localization.
 export default {
+  "連擊獎勵：{0}救援 +{1}": "COMBO: {0} rescue +{1}",
+  "評測模式": "Test mode",
+  "請在遊戲中心切換語言": "Change the language in Game Center",
+  "切換語言": "Change language",
+  "重試": "Retry",
   "未解鎖": "Locked",
   "攻擊": "Attack",
   "閃避": "Dodge",
@@ -433,7 +438,7 @@ export default {
   "打吧。": "Go ahead.",
   "這句你十年前講過。": "You said that line ten years ago.",
   "我知道。我想起來了。": "I know. I remembered.",
-  "客服部與匿名留言板": "Support Desk and Anonymous Board",
+  "客服部與匿名留言板": "Support Desk & Anonymous Board",
   "惡言惡語之牆": "The wall of nasty words",
   "小幹譙？你們不是只會罵人嗎？": "Lil' Cusses? Don't you only insult people?",
   "現在是我們被罵。一天兩百通。每一通都叫我們去死。原來被罵是這種感覺。": "Now WE get insulted. Two hundred calls a day. Every single one tells us to drop dead. So this is how it feels.",
