@@ -1,4 +1,4 @@
-import { withTerrainRoom, ar107FormalTerrain } from './terrain-art.js';
+import { withTerrainRoom, ar107FormalTerrain, ar107TargetRoom, ar107Batch2On } from './terrain-art.js';
 import { ar107On, ar107V2On, ar107Finish, ar107Crucible } from './ar107-atmosphere.js';
 import { atelier } from './atelier-industry.js';
 import { industry, fittings } from './master-industry.js';
@@ -24,6 +24,21 @@ const MOLTEN = `
     float crust=smoothstep(.5,.66,a*.72+b*.38);
     vec3 hot=mix(vec3(.95,.20,.02),vec3(1.,.72,.16),smoothstep(.25,.75,b));
     vec3 col=mix(hot,vec3(.20,.04,.03),crust*.9);
+    gl_FragColor=vec4(col,fade);
+  }`;
+// Arena pool detail only: flowing narrow hot veins inside the original animated hazard surface.
+const MOLTEN_B2 = `
+  varying vec3 at; uniform sampler2D noise; uniform float time,fade;
+  float f(vec2 p){return texture2D(noise,p).r*.54+texture2D(noise,p*2.13+.27).g*.28+texture2D(noise,p*4.37-.18).b*.18;}
+  void main(){
+    vec2 p=at.xz*.17+vec2(time*.027,time*.018);
+    float a=f(p*.53),b=f(p*.82+vec2(a*.44,-a*.29)),d=f(p*2.5+vec2(b*.45,a*.19));
+    float vein=pow(1.-abs(sin(b*16.+d*4.8)),4.4);
+    float crust=smoothstep(.54,.75,a*.83+d*.24);
+    vec3 hot=mix(vec3(.82,.13,.006),vec3(1.,.52,.018),smoothstep(.27,.73,d));
+    hot=mix(hot,vec3(1.,.93,.31),vein*.88);
+    vec3 col=mix(hot,vec3(.17,.025,.012),crust*.86);
+    col+=vec3(.56,.30,.018)*vein*(1.-crust*.84);
     gl_FragColor=vec4(col,fade);
   }`;
 const WORLDSPACE = `
@@ -58,14 +73,14 @@ export function installForgeArt(sys) {
     mesh.setMatrixAt(i, M.compose(P.set(x, y, z), Q.setFromEuler(E.set(rx, ry, rz, 'YXZ')), S.set(sx, sy, sz)));
   const near = (x, z, d = 24) => Math.abs(x - g.party.active.x) < d && Math.abs(z - g.party.active.z) < d + 10;
   const box = keep(new THREE.BoxGeometry(1, 1, 1)), deckGeo = keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2));
-  const molten = (fade = { value: 1 }) => keep(new THREE.ShaderMaterial({
-    uniforms: { noise: { value: noise }, time: clock.time, fade }, vertexShader: WORLDSPACE, fragmentShader: MOLTEN, transparent: true, depthWrite: false,
+  const molten = (fade = { value: 1 },detail=false) => keep(new THREE.ShaderMaterial({
+    uniforms: { noise: { value: noise }, time: clock.time, fade }, vertexShader: WORLDSPACE, fragmentShader: detail?MOLTEN_B2:MOLTEN, transparent: true, depthWrite: false,
   }));
 
   // ---------- ground, plinths and the sea of slag below ----------
   const kits = new Map(map.rooms.map(r => [r.id, new Kit()]));
   for (const r of map.rooms) {
-    const deck = new THREE.Mesh(deckGeo, withTerrainRoom(ar107FormalTerrain()&&r.id==='boss',()=>deckMaterial(keep, r, clock, noise, forgeDecks[r.id], { wet: '0.', warm: '#7a2c10' })));
+    const deck = new THREE.Mesh(deckGeo, withTerrainRoom(ar107FormalTerrain()&&ar107TargetRoom(stage.id,r.id,'boss'),()=>deckMaterial(keep, r, clock, noise, forgeDecks[r.id], { wet: '0.', warm: '#7a2c10' })));
     deck.position.set(r.cx, 0, r.cz); deck.scale.set(r.w, 1, r.h); deck.receiveShadow = true; deck.name = 'Deck_' + r.id; root.add(deck);
     const kit = kits.get(r.id);
     industry(kit, r, deck, 'forge');
@@ -106,7 +121,7 @@ export function installForgeArt(sys) {
 
   // ---------- cover and set pieces ----------
   const kitAt = (x, z) => kits.get((map.rooms.find(r => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1) ?? map.rooms[0]).id);
-  for (const [x, z, q, kind] of sys.solids) prop(kitAt(x, z), x, z, q, kind);
+  for (const [x,z,q,kind] of sys.solids)prop(kitAt(x,z),x,z,q,kind,ar107Batch2On()&&map.rooms.some(r=>['arena','forge'].includes(r.id)&&x>=r.x0&&x<=r.x1&&z>=r.z0&&z<=r.z1));
   decor(kits, map);
   if(ar107On())root.add(ar107Crucible(keep,clock,noise,map.byId.boss));
   for (const [id, kit] of kits) root.add(kit.build(mats, keep, 'Forge_' + id, false));
@@ -128,7 +143,7 @@ export function installForgeArt(sys) {
 
   // ---------- molten ground ----------
   const pools = Object.entries(sys.data.arena.pools).map(([key, [x0, z0, x1, z1]]) => {
-    const fade = { value: 1 }, mesh = new THREE.Mesh(deckGeo, molten(fade)); mesh.position.set((x0 + x1) / 2, .035, (z0 + z1) / 2); mesh.scale.set(x1 - x0, 1, z1 - z0); mesh.renderOrder = -1; root.add(mesh);
+    const fade = { value: 1 }, mesh = new THREE.Mesh(deckGeo, molten(fade,ar107Batch2On())); mesh.position.set((x0 + x1) / 2, .035, (z0 + z1) / 2); mesh.scale.set(x1 - x0, 1, z1 - z0); mesh.renderOrder = -1; root.add(mesh);
     const rim = instances(box, basic(EDGE), 4, 'PoolRim_' + key);
     [[x0, (z0 + z1) / 2, .16, z1 - z0], [x1, (z0 + z1) / 2, .16, z1 - z0], [(x0 + x1) / 2, z0, x1 - x0, .16], [(x0 + x1) / 2, z1, x1 - x0, .16]]
       .forEach(([x, z, w, d], i) => set(rim, i, x, .08, z, w, .12, d));
@@ -204,7 +219,9 @@ export function installForgeArt(sys) {
     return k;
   };
   const wheels = (list, tag) => list.map(([x, z], i) => {
-    const post = new Kit(); post.drum('steel', INK.dark, 0, .42, 0, .13, .2, .84, 8); const node = post.build(mats, keep, tag + i, false);
+    const post = new Kit(); post.drum('steel', INK.dark, 0, .42, 0, .13, .2, .84, 8);
+    if(ar107Batch2On()){for(const [y,r] of [[.10,.19],[.72,.14]])post.hoop('brass',0xbe9456,0,y,0,r,.025,0,Math.PI/2,18);post.drum('steel',0x5b5147,0,.82,0,.12,.14,.12,12);}
+    const node = post.build(mats, keep, tag + i, false);
     const k = wheelGeo(), mat = basic(0xffffff, 1, { vertexColors: true }), wheel = k.build({ glow: mat }, keep, tag + 'Wheel' + i, false);
     wheel.position.y = .92; node.add(wheel); node.position.set(x, 0, z); root.add(node); return { node, wheel, mat };
   });
@@ -213,6 +230,13 @@ export function installForgeArt(sys) {
     const k = new Kit();
     k.box('steel', IRON, 0, .72, 0, 1.3, .7, 1.1); k.box('brass', INK.brass, 0, 1.1, 0, 1.4, .1, 1.2); k.box('glow', 0xc77bff, 0, 1.18, 0, .9, .12, .7);
     for (const x of [-.5, .5]) for (const z of [-.56, .56]) k.drum('steel', INK.dark, x, .3, z, .26, .26, .12, 10, 0, Math.PI / 2);
+    if(ar107Batch2On()){
+      for(const side of [-1,1]){
+        for(const y of [.40,1.06])k.box('brass',0xb89355,0,y,side*.55,1.27,.048,.022);
+        for(const x of [-.58,0,.58]){k.box('steel',0x746453,x,.72,side*.55,.07,.62,.026);for(const y of [.47,.99])k.ball('brass',0xd2b071,x,y,side*.563,.028);}
+      }
+      for(const x of [-.5,.5])for(const z of [-.56,.56])k.drum('brass',0x80633a,x,.3,z+Math.sign(z)*.061,.105,.105,.035,10,0,Math.PI/2);
+    }
     const node = k.build(mats, keep, 'OreCart' + i, false); root.add(node); return { node, at: c.at, to: c.to, x: c.at[0] };
   });
   // Cooling water pours from a tower into the pipe.
@@ -381,7 +405,7 @@ export function installForgeArt(sys) {
   };
 }
 
-function prop(kit, x, z, r, kind) {
+function prop(kit, x, z, r, kind,detail=false) {
   fittings(kit, x, z, r, kind);
   if (kind === 'support') {
     kit.drum('rock', ROCK, x, .2, z, r, r * 1.2, .4, 8);
@@ -402,6 +426,10 @@ function prop(kit, x, z, r, kind) {
     kit.box('steel', IRON, x, .9, z, 1.55, .3, .75);
     kit.drum('steel', IRON, x + 1.0, .9, z, .02, .17, .5, 6, 0, 0, -Math.PI / 2);
     kit.box('glow', 0xffa03c, x - .2, 1.08, z, .7, .06, .3);
+    if(detail){for(const y of [.12,.29])kit.hoop('brass',0xa8783e,x,y,z,r*(y>.2?1.005:1.08),.025,0,Math.PI/2,20);
+      for(const a of [-1,1])kit.box('brass',0x8e6031,x,.80,z+a*.375,1.43,.05,.027);
+      for(const a of [-1,1])for(const q of [-.64,.64])kit.ball('steel',0xbc9773,x+q,.975,z+a*.327,.045);}
+
   } else if (kind === 'tower') {
     kit.drum('rock', ROCK, x, .3, z, r, r * 1.15, .6, 10);
     kit.lathe('steel', 0x9fb4c8, x, .6, z, [[r * .8, 0], [r * .55, 1.1], [r * .72, 2.3]], 12);

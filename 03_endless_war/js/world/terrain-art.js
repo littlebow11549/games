@@ -18,8 +18,13 @@ export function texturePath(name) {
 }
 const loaded = new Map();
 let generation = 0, legacyRoomDepth = 0;
-// Formal AR107 loads approved EW-TEX-01 layers only for the three target decks.
-export const ar107FormalTerrain = () => typeof location !== 'undefined' && !new URLSearchParams(location.search).has('scene') && !new URLSearchParams(location.search).has('terrain');
+// Formal AR107: prior release is an explicit rollback; batch 2 adds only its named decks.
+const sceneMode=()=>typeof location==='undefined'?null:new URLSearchParams(location.search).get('scene');
+export const ar107Batch2On=()=>typeof location!=='undefined'&&(sceneMode()==='ar107-batch2'||(!new URLSearchParams(location.search).has('scene')&&!new URLSearchParams(location.search).has('terrain')));
+export const ar107FormalTerrain = () => typeof location!=='undefined'&&(ar107Batch2On()||sceneMode()==='ar107-prior');
+const extraRooms={'3-2':['drumhall','balcony'],'4-1':['shaft','lift'],'4-2':['arena','forge']};
+export const ar107TargetRoom=(id,room,first)=>room===first||(ar107Batch2On()&&(extraRooms[id]||[]).includes(room));
+
 export function withTerrainRoom(on,fn){if(on)legacyRoomDepth++;try{return fn();}finally{if(on)legacyRoomDepth--;}}
 export function surface(name) { return (name.startsWith('ar107-') || terrainOn() || legacyRoomDepth>0) ? loaded.get(name) : undefined; }
 export async function prepareSurfaces(id) {

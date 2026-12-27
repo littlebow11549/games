@@ -1,4 +1,4 @@
-import { withTerrainRoom, ar107FormalTerrain } from './terrain-art.js';
+import { withTerrainRoom, ar107FormalTerrain, ar107TargetRoom, ar107Batch2On } from './terrain-art.js';
 import { ar107On, ar107V2On, ar107Finish, ar107Clouds, v2Mist } from './ar107-atmosphere.js';
 import { atelier } from './atelier-industry.js';
 import { industry, tackDrum } from './master-industry.js';
@@ -40,7 +40,7 @@ export function installTowerArt(sys) {
 
   // ---------- drum terraces ----------
   for (const r of map.rooms) {
-    const f = floors[sys.floorOf[r.id] - 1], deck = new THREE.Mesh(deckGeo, withTerrainRoom(ar107FormalTerrain()&&r.id==='summit',()=>deckMaterial(keep, r, clock, noise, towerDecks[r.id], { wet: r.id === 'balcony' || r.id === 'summit' ? '.55' : r.id === 'drumhall' ? '.2' : '0.', warm: '#274a4a' })));
+    const f = floors[sys.floorOf[r.id] - 1], deck = new THREE.Mesh(deckGeo, withTerrainRoom(ar107FormalTerrain()&&ar107TargetRoom(stage.id,r.id,'summit'),()=>deckMaterial(keep, r, clock, noise, towerDecks[r.id], { wet: r.id === 'balcony' || r.id === 'summit' ? '.55' : r.id === 'drumhall' ? '.2' : '0.', warm: '#274a4a' })));
     deck.position.set(r.cx, 0, r.cz); deck.scale.set(r.w, 1, r.h); deck.receiveShadow = true; deck.name = 'Deck_' + r.id;
     f.group.add(deck); rooms[r.id] = deck;
     drumBody(f.kit, r, sys.floorOf[r.id] === 4 ? PLUM : LACQUER);
@@ -61,7 +61,7 @@ export function installTowerArt(sys) {
         kit.box('glow', TEAL, x, y - 2.6, z, .16, 2.6, .16, a); kit.box('rock', upper ? 0xa79cc8 : 0x6f9a9e, x, y - 3.2, z, .8, 4.6, .5, a);
       }
     }
-    for (const [x, z, q, short] of COLUMNS[i]) column(kit, x, z, q, short ? 5 : 8.4, upper ? PLUM : LACQUER);
+    for (const [x, z, q, short] of COLUMNS[i]) column(kit,x,z,q,short?5:8.4,upper?PLUM:LACQUER,ar107Batch2On()&&!upper);
   });
 
   // ---------- balustrades ----------
@@ -156,10 +156,23 @@ export function installTowerArt(sys) {
   const skin = keep(new THREE.MeshStandardMaterial({ color: 0xc9ad80, roughness: .75 })), live = keep(new THREE.MeshBasicMaterial({ color: 0xbdf4ff, toneMapped: false }));
   const haloGeo = keep(new THREE.RingGeometry(1.15, 1.3, 40).rotateX(-Math.PI / 2));
   const drumParts = drumKit.build(mats, keep, 'ThunderDrum').children, drumSets = [];
+  // AR107 second batch: fine alloy trim inside the original barrel/base footprint.
+  let ar107DrumParts=[];
+  if(ar107Batch2On()){
+    const k=new Kit(),r=cfg.drum.r;
+    for(const y of [.36,1.12]){
+      k.hoop('brass',0xd0a872,0,y,0,r*(y>1?.94:.90),.034,0,Math.PI/2,28);
+      for(let j=0;j<20;j++){const a=j*Math.PI/10,q=r*(y>1?.93:.90);k.ball('brass',0xb69258,Math.cos(a)*q,y+.032,Math.sin(a)*q,.027);}
+    }
+    for(const y of [.63,.76])k.hoop('wood',0x332b34,0,y,0,r*1.051,.013,0,Math.PI/2,28);
+    ar107DrumParts=k.build(mats,keep,'AR107_B2_DrumTrim',false).children;
+  }
   floors.forEach((f, i) => {
     const list = sys.drums.filter(d => floorAt(d.z) === i); if (!list.length) return;
     const at = y => list.map(d => [d.x, y, d.z]);
     for (const part of drumParts) instances(f.group, part.geometry, part.material, at(0), 'Drum').receiveShadow = true;
+    const chosen=list.filter(d=>d.room==='drumhall');
+    if(chosen.length)for(const part of ar107DrumParts)instances(f.group,part.geometry,part.material,chosen.map(d=>[d.x,0,d.z]),'AR107_B2_DrumTrim').receiveShadow=true;
     drumSets.push({ list, dull: instances(f.group, headGeo, skin, at(1.19), 'DrumSkin'), bright: instances(f.group, headGeo, live, at(1.19), 'DrumLive'), mark: instances(f.group, haloGeo, lit, at(.06), 'DrumHalo') });
   });
   const pose = new THREE.Matrix4(), none = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -228,7 +241,7 @@ export function installTowerArt(sys) {
       // Sheet lightning comes more often the higher the party stands.
       if (!still && floor > 1 && (next -= dt) <= 0) { next = 9 - floor * 1.5 + (ambient++ * .618 % 1) * 3; flash(.14 + floor * .07); flashes.strike(focus.x + (ambient % 2 ? -1 : 1) * (7 + ambient * .754 % 1 * 5), focus.z - 16, 1.1); }
       if (hemi) hemi.intensity = FLOORS[floor - 1].fill + afterglow;
-      if(ar107){const on=ar107.update();farTower.visible=on;if(farMist)farMist.visible=on;const k=FLOORS[floor-1];
+      if(ar107){const on=ar107.update();const summit=(stage.current?.id??stage.activeRoom?.id)==='summit';farTower.visible=on&&summit;if(farMist)farMist.visible=on&&summit;const k=FLOORS[floor-1];
         g.sun?.color.setHex(on?(ar107V2On()?0xd8d9ff:0xc2c9ff):k.sun[0]);if(g.sun)g.sun.intensity=on?(ar107V2On()?2.18:2.45):k.sun[1];
         if(hemi){hemi.color.setHex(on?0x9492d9:k.sky);hemi.groundColor.setHex(on?0x382548:k.ground);hemi.intensity=on?(ar107V2On()?.92:1.02)+afterglow:k.fill+afterglow;}
       }
@@ -289,11 +302,16 @@ function drumBody(kit, r, color) {
   }
 }
 /** The drum column: stacked barrels with a live core showing between them. */
-function column(kit, x, z, r, top, color) {
+function column(kit, x, z, r, top, color,detail=false) {
   for (let y = -12; y < top; y += 3) {
     kit.lathe('wood', color, x, y, z, [[r * .86, 0], [r * 1.04, .7], [r * 1.04, 1.6], [r * .86, 2.3]], 14);
     for (const q of [0, 2.3]) kit.hoop('brass', INK.brass, x, y + q, z, r * .9, .12, 0, Math.PI / 2, 20);
     kit.drum('glow', TEAL, x, y + 2.65, z, r * .5, r * .5, .7, 10);
+    if(detail){
+      for(const q of [.1,2.2])kit.hoop('brass',0xc09350,x,y+q,z,r*.91,.045,0,Math.PI/2,28);
+      for(const q of [.73,1.48])kit.hoop('wood',0x233441,x,y+q,z,r*1.04,.018,0,Math.PI/2,28);
+      for(let j=0;j<10;j++){const a=j*Math.PI/5;kit.box('brass',0xb48b4f,x+Math.cos(a)*r*.87,y+2.28,z+Math.sin(a)*r*.87,.15,.12,.15,a);}
+    }
     for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5; kit.beam('brass', INK.cream, [x + Math.sin(a) * r * .92, y + .1, z + Math.cos(a) * r * .92], [x + Math.sin(a + .42) * r * 1.07, y + 2.2, z + Math.cos(a + .42) * r * 1.07], .07); }
   }
   kit.lathe('brass', INK.brass, x, top + .1, z, [[r * .9, 0], [r * .7, .4], [.15, .9]], 14); kit.ball('glow', 0xcfe8ff, x, top + 1.3, z, r * .22);
@@ -319,6 +337,12 @@ function prop(kit, x, z, r, kind, i) {
   else if (kind === 'bell') { // The same patterned bronze as the old bell in the mirror depths.
     for (const s of [-1, 1]) kit.box('wood', INK.wood, x + s * 1.1, 1.3, z, .2, 2.6, .2); kit.box('wood', INK.wood, x, 2.65, z, 2.7, .22, .28);
     kit.lathe('brass', 0x9fc8a8, x, .85, z, [[.72, 0], [.6, .2], [.48, .9], [.36, 1.25], [.1, 1.4]], 18); for (const [y, q] of [[1.08, .62], [1.6, .5]]) kit.hoop('glow', TEAL, x, y, z, q, .025, 0, Math.PI / 2, 24); kit.box('brass', INK.brass, x, 2.4, z, .12, .4, .12);
+    if(ar107Batch2On()){
+      for(const side of [-1,1])for(const h of [.26,1.92,2.58])kit.box('brass',0xb79458,x+side*1.1,h,z,.215,.08,.215);
+      kit.box('brass',0x9d773e,x,2.65,z,.32,.235,.29);
+      for(const [h,q] of [[.93,.69],[1.29,.56],[1.85,.41]])kit.hoop('brass',0xdfbb70,x,h,z,q,.032,0,Math.PI/2,28);
+      for(let j=0;j<12;j++){const a=j*Math.PI/6,xx=Math.cos(a),zz=Math.sin(a);kit.beam('brass',0xd2ad5b,[x+xx*.55,1.27,z+zz*.55],[x+Math.cos(a+.17)*.46,1.73,z+Math.sin(a+.17)*.46],.025);}
+    }
   }
 }
 function decor(floors, map) {

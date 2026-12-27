@@ -1,4 +1,4 @@
-import { withTerrainRoom, ar107FormalTerrain } from './terrain-art.js';
+import { withTerrainRoom, ar107FormalTerrain, ar107TargetRoom, ar107Batch2On } from './terrain-art.js';
 import { ar107V2On, ar107Finish } from './ar107-atmosphere.js';
 import { atelier } from './atelier-industry.js';
 import { industry } from './master-industry.js';
@@ -42,7 +42,7 @@ export function installMineArt(sys) {
   const deckGeo = keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2));
   const kits = new Map(map.rooms.map(r => [r.id, new Kit()]));
   for (const r of map.rooms) {
-    const deck = new THREE.Mesh(deckGeo, withTerrainRoom(ar107FormalTerrain()&&r.id==='pit',()=>deckMaterial(keep, r, clock, noise, mineDecks[r.id], { wet: '0.', warm: '#6a3410' })));
+    const deck = new THREE.Mesh(deckGeo, withTerrainRoom(ar107FormalTerrain()&&ar107TargetRoom(stage.id,r.id,'pit'),()=>deckMaterial(keep, r, clock, noise, mineDecks[r.id], { wet: '0.', warm: '#6a3410' })));
     deck.position.set(r.cx, 0, r.cz); deck.scale.set(r.w, 1, r.h); deck.receiveShadow = true; deck.name = 'Deck_' + r.id; root.add(deck);
     const kit = kits.get(r.id);
     industry(kit, r, deck, 'mine');
@@ -82,7 +82,7 @@ export function installMineArt(sys) {
   // ---------- cover and set pieces ----------
   const kitAt = (x, z) => kits.get((map.rooms.find(r => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1) ?? map.rooms[0]).id);
   const pitRoom=map.byId.pit;
-  for (const [x, z, q, kind] of sys.solids) prop(kitAt(x, z), x, z, q, kind, ar107V2On()&&x>=pitRoom.x0&&x<=pitRoom.x1&&z>=pitRoom.z0&&z<=pitRoom.z1);
+  for (const [x, z, q, kind] of sys.solids) prop(kitAt(x, z), x, z, q, kind, ar107V2On()&&map.rooms.some(r=>ar107TargetRoom(stage.id,r.id,'pit')&&x>=r.x0&&x<=r.x1&&z>=r.z0&&z<=r.z1));
   decor(kits, map);
   for (const [id, kit] of kits) root.add(kit.build(mats, keep, 'Mine_' + id, false));
 
@@ -158,6 +158,12 @@ export function installMineArt(sys) {
     for (const y of [.55, 1.05]) on.hoop('glow', ORE, x, y, z, .72, .045, 0, Math.PI / 2, 28);
     off.drum('steel', INK.dark, x, .08, z, .95, 1.1, .16, 12);
     for (let i = 0; i < 4; i++) { const a = i * 1.7; off.box('steel', INK.gun, x + Math.cos(a) * .9, .12, z + Math.sin(a) * .9, 1.1, .14, .16, a); }
+    if(ar107Batch2On()){
+      for(const [k,h,r] of [[on,.19,1.01],[off,.12,1.01]])k.hoop('brass',0xb78a46,x,h,z,r,.026,0,Math.PI/2,24);
+      for(let i=0;i<4;i++){const a=i*Math.PI/2+.78,px=x+Math.cos(a)*.72,pz=z+Math.sin(a)*.72;
+        for(const h of [.24,1.42])on.box('brass',0xb18e55,px,h,pz,.19,.055,.19);
+      }
+    }
     const a = on.build(mats, keep, 'Restraint', false), b = off.build(mats, keep, 'RestraintBroken', false);
     b.visible = false; root.add(a, b); return { on: a, off: b };
   });
@@ -276,6 +282,12 @@ export function installMineArt(sys) {
   const near = (x, z, d = 22) => Math.abs(x - g.party.active.x) < d && Math.abs(z - g.party.active.z) < d + 8;
   let flare = 0;
   const ar107=ar107Finish(stage,root,mats,clock,noise,'mine','pit',keep), originalFill=fill.intensity, originalLava=lava.intensity;
+  let dustMotes=null;
+  if(ar107Batch2On()){
+    const geo=keep(new THREE.BufferGeometry()),arr=new Float32Array(24*3);geo.setAttribute('position',new THREE.BufferAttribute(arr,3));
+    dustMotes=new THREE.Points(geo,keep(new THREE.PointsMaterial({color:0xd1a487,size:.045,transparent:true,opacity:.34,depthWrite:false})));
+    dustMotes.name='AR107_B2_DriftingDust';dustMotes.frustumCulled=false;dustMotes.visible=false;root.add(dustMotes);
+  }
   const api = {
     actor(f) {
       if (f.id === 'enemy08') f.mesh.add(mech());
@@ -312,6 +324,12 @@ export function installMineArt(sys) {
       veil.visible = amount > 0; veil.position.set(h.x, .05, h.z - 6);
       veilMat.uniforms.hero.value.set(h.x, h.z); veilMat.uniforms.warn.value = w.warn; veilMat.uniforms.blow.value = w.blow;
       fill.position.set(h.x, 3.1, h.z + .5);
+      if(dustMotes){
+        const r=stage.current??stage.activeRoom;dustMotes.visible=['shaft','lift'].includes(r?.id);
+        if(dustMotes.visible){const a=dustMotes.geometry.attributes.position;for(let j=0;j<a.count;j++){const q=j*.618033;
+          a.setXYZ(j,r.cx+Math.sin(q*6.2+time*.21)*(r.w*.47),.35+(j%7)*.27+.12*Math.sin(time*.4+j),r.z0+.65+(j%8)*.42+.18*Math.cos(time*.3+j));}
+          a.needsUpdate=true;}
+      }
       if(ar107){const on=ar107.update();fill.intensity=on?originalFill*.40:originalFill;if(on)lava.intensity=originalLava*(ar107V2On()?.20:.29);beam.material.opacity=on?.052:.085;spot.material.opacity=on?.045:.12;seamMat.color.setHex(on?0xc98bff:0xffb45a);g.sun?.color.setHex(on?(ar107V2On()?0xffd7c0:0xffceab):DUSK.sun[0]);if(g.sun)g.sun.intensity=on?(ar107V2On()?2.85:2.48):DUSK.sun[1];if(hemi){hemi.color.setHex(on?(ar107V2On()?0xbec3dc:0xb7a8ca):DUSK.sky);hemi.groundColor.setHex(on?(ar107V2On()?0x55423d:0x443039):DUSK.ground);hemi.intensity=on?(ar107V2On()?1.25:.98):DUSK.fill;} }
       const work = sys.prompt; halo.visible = !!work; if (work) { const r = 1.2 + .1 * Math.cos(time * 4); halo.position.set(work.x, .08, work.z); halo.scale.set(r, 1, r); }
       shutters(); shadows.update();
@@ -351,7 +369,12 @@ function prop(kit, x, z, r, kind, ar107Detail=false) {
   else if (kind === 'rubble') { for (let i = 0; i < 7; i++) kit.ball('rock', i % 2 ? ROCKDARK : ROCK, x + Math.sin(i * 2.1) * r * .6, .2 + i % 3 * .22, z + Math.cos(i * 2.1) * r * .55, r * (.3 + i % 3 * .1), .7); kit.beam('wood', INK.wood, [x - r, .2, z + .3], [x + r * .8, 1.3, z - .4], .2); }
   else if (kind === 'trough') { kit.box('steel', INK.gun, x, .55, z, r * 2, .2, r * 1.2); for (const s of [-1, 1]) kit.box('steel', RUST, x, .82, z + s * r * .6, r * 2, .4, .12); for (const s of [-1, 1]) kit.box('steel', INK.dark, x + s * r * .8, .25, z, .16, .5, r); ore(kit, x, .6, z, r * .8, 5); }
   else if (kind === 'rack') { for (const s of [-1, 1]) kit.box('steel', INK.dark, x + s * r, 1, z, .12, 2, .5); for (const y of [.5, 1.2, 1.9]) kit.box('steel', INK.gun, x, y, z, r * 2.1, .08, .55); crate(kit, x - .2, .55, z, .4); crate(kit, x + .25, 1.25, z, .35, .4); }
-  else if (kind === 'crane') { kit.drum('steel', INK.dark, x, .35, z, r * .8, r, .7, 8); kit.drum('steel', RUST, x, 1.6, z, .22, .3, 2.4, 8); kit.beam('steel', RUST, [x, 2.8, z], [x - 3.4, 4.2, z - 1.2], .24); chain(kit, [x - 3.4, 4.2, z - 1.2], [x - 3.4, 1.6, z - 1.2], 0, .5); }
+  else if (kind === 'crane') { kit.drum('steel', INK.dark, x, .35, z, r * .8, r, .7, 8); kit.drum('steel', RUST, x, 1.6, z, .22, .3, 2.4, 8); kit.beam('steel', RUST, [x, 2.8, z], [x - 3.4, 4.2, z - 1.2], .24); chain(kit, [x - 3.4, 4.2, z - 1.2], [x - 3.4, 1.6, z - 1.2], 0, .5);
+    if(ar107Detail&&ar107Batch2On()){
+      for(const [h,q] of [[.56,r*.84],[.75,.29],[2.67,.23]])kit.hoop('brass',0xb88752,x,h,z,q,.027,0,Math.PI/2,24);
+      for(let i=0;i<7;i++){const t=i/7;kit.ball('brass',0xba9866,x-3.4*t,2.8+1.4*t,z-1.2*t+.12,.045);}
+    }
+  }
   else if (kind === 'cage-post') { kit.drum('steel', INK.dark, x, .2, z, r * .8, r, .4, 8); for (const s of [-.3, .3]) kit.box('steel', RUST, x + s, 4.8, z, .18, 9.6, .18); for (let y = 1; y < 9.6; y += 1.4) kit.beam('steel', INK.gun, [x - .3, y, z], [x + .3, y + .7, z], .08); }
 }
 function liftCage(kit) {
@@ -385,7 +408,19 @@ function decor(kits, map) {
     const x = r.x0 + 4, z = r.z0 - 1.6; for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) k.beam('steel', INK.gun, [x + a, 0, z + b * .8], [x + a * .7, 2.6, z + b * .6], .14);
     k.box('wood', INK.wood, x, 2.65, z, 1.9, .14, 1.6); k.box('steel', INK.dark, x, 3.2, z - .7, 1.9, 1, .12); k.ball('glow', INK.red, x, 3.9, z, .18); }
   { const k = kits.get('shaft'), r = room('shaft'); // Timber sets holding the roof that did not fall.
-    for (let x = r.x0 + 2; x < r.x1; x += 4) { for (const s of [-.9, .9]) k.box('wood', INK.wood, x + s, 1.3, r.z0 - .4, .26, 2.6, .26); k.box('wood', INK.wood, x, 2.7, r.z0 - .4, 2.4, .3, .34); k.ball('glow', LAMP, x, 2.4, r.z0 - .2, .12); ore(k, x + 1.8, .1, r.z0 - .9, 1.3, x); } }
+    if(ar107Batch2On()){
+      k.box('rock',0x422e29,r.cx,2.5,r.z0-2.4,r.w+.3,5,.42);
+      // Tall fractured strata well behind the original north-wall boundary, not spherical blocks.
+      for(let j=0;j<Math.ceil(r.w/1.4);j++){const x=r.x0+.65+j*1.4;
+        const slab=new THREE.DodecahedronGeometry(1,0);slab.scale(.92+(j%3)*.12,2.6+(j%4)*.23,.72+(j%3)*.14);
+        k.add('rock',[0x4d342b,0x644031,0x73503b][j%3],slab,k.place(x,2.1+(j%2)*.32,r.z0-1.75,.42*j,0,(j%3-1)*.19));
+        if(j%2===0){const ledge=new THREE.DodecahedronGeometry(.83,0);ledge.scale(1.1,.55,.65);k.add('rock',0x624435,ledge,k.place(x,.35,r.z0-1.1,.61*j));}
+      }
+    }
+    for (let x = r.x0 + 2; x < r.x1; x += 4) { for (const s of [-.9, .9]) k.box('wood', INK.wood, x + s, 1.3, r.z0 - .4, .26, 2.6, .26); k.box('wood', INK.wood, x, 2.7, r.z0 - .4, 2.4, .3, .34); k.ball('glow', LAMP, x, 2.4, r.z0 - .2, .12); ore(k, x + 1.8, .1, r.z0 - .9, 1.3, x);
+      if(ar107Batch2On()){for(const side of [-.9,.9])for(const y of [.32,2.42])k.box('brass',0x987747,x+side,y,r.z0-.4,.275,.11,.275);
+        k.box('brass',0xb28d59,x,2.72,r.z0-.225,2.35,.055,.05);k.hoop('brass',0xa08250,x,2.4,r.z0-.18,.17,.035,0,0,16);}
+ } }
   { const k = kits.get('secret'), r = room('secret'), x = 3.5, z = r.z0 - .55; // Taotie face cut into the north rock, the fragment below its eye.
     k.box('rock', 0x9a8a70, x + 1.2, 1.5, z - .3, 6.2, 3, .6);
     for (const s of [-1, 1]) { const u = x + 1.2 + s * 1.45; k.hoop('brass', INK.brass, u, 1.8, z + .08, .62, .13, 0, 0, 20); k.ball('glow', INK.amber, u, 1.8, z + .1, .22); k.beam('brass', INK.brass, [x + 1.2 + s * .35, 2.35, z + .1], [x + 1.2 + s * 2.7, 2.9, z + .1], .2); k.beam('brass', INK.brass, [x + 1.2, .45, z + .1], [x + 1.2 + s * 2.3, .9, z + .1], .18); }

@@ -1,0 +1,134 @@
+[
+  {
+    "mode": "prior",
+    "version": "20261227ar107b2",
+    "before": {
+      "room": "balcony",
+      "phase": "combat",
+      "hero": {
+        "id": "weiyan",
+        "hp": 130,
+        "x": 69.9,
+        "z": 100.4
+      }
+    },
+    "trace": [
+      {
+        "key": "a",
+        "phase": "combat",
+        "hero": {
+          "id": "weiyan",
+          "hp": 130,
+          "x": 68.3,
+          "z": 100.4
+        }
+      },
+      {
+        "key": "w",
+        "phase": "combat",
+        "hero": {
+          "id": "weiyan",
+          "hp": 130,
+          "x": 68.3,
+          "z": 98.8
+        }
+      },
+      {
+        "key": "d",
+        "phase": "combat",
+        "hero": {
+          "id": "weiyan",
+          "hp": 130,
+          "x": 69.9,
+          "z": 98.8
+        }
+      }
+    ],
+    "after": {
+      "room": "balcony",
+      "phase": "combat",
+      "hero": {
+        "id": "weiyan",
+        "hp": 130,
+        "x": 69.9,
+        "z": 98.8
+      }
+    },
+    "displacement": 1.6000000000000085,
+    "frameIntervals": [
+      483.2999999999993,
+      249.89999999999782,
+      16.700000000000728,
+      250,
+      166.70000000000073,
+      166.59999999999854
+    ],
+    "errors": []
+  },
+  {
+    "mode": "default",
+    "version": "20261227ar107b2",
+    "before": {
+      "room": "balcony",
+      "phase": "combat",
+      "hero": {
+        "id": "weiyan",
+        "hp": 130,
+        "x": 69.9,
+        "z": 100.4
+      }
+    },
+    "trace": [
+      {
+        "key": "a",
+        "phase": "combat",
+        "hero": {
+          "id": "weiyan",
+          "hp": 130,
+          "x": 68.3,
+          "z": 100.4
+        }
+      },
+      {
+        "key": "w",
+        "phase": "combat",
+        "hero": {
+          "id": "weiyan",
+          "hp": 130,
+          "x": 68.3,
+          "z": 99.5
+        }
+      },
+      {
+        "key": "d",
+        "phase": "combat",
+        "hero": {
+          "id": "weiyan",
+          "hp": 130,
+          "x": 69.6,
+          "z": 99.5
+        }
+      }
+    ],
+    "after": {
+      "room": "balcony",
+      "phase": "combat",
+      "hero": {
+        "id": "weiyan",
+        "hp": 130,
+        "x": 69.6,
+        "z": 99.5
+      }
+    },
+    "displacement": 0.9486832980505229,
+    "frameIntervals": [
+      200.10000000000218,
+      233.29999999999927,
+      216.70000000000073,
+      199.89999999999782,
+      200,
+      216.70000000000073
+    ],
+    "errors": []
+  }
+]

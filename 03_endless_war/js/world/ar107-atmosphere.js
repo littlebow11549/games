@@ -1,5 +1,6 @@
 // AR-107 visual-only opt-in, first three representative rooms. No geometry, map or collision changes.
 import * as THREE from 'three';
+import { ar107TargetRoom } from './terrain-art.js';
 import { ar107V2On, detailTexture, legacySteelDetail, enhanceV2, v2CloudShader, v2Molten, v2Mist } from './ar107-materials-v2.js';
 export { ar107V2On, v2Mist } from './ar107-materials-v2.js';
 
@@ -50,6 +51,7 @@ function finishMaterial(mat, kind, state, clock, noise, center) {
     old.call(mat,s);
     Object.assign(s.uniforms,{ ar107Mix:state, ar107Time:clock.time, ar107Noise:{value:noise} });
     s.vertexShader = 'varying vec3 ar107Pos;\n' + s.vertexShader.replace('#include <begin_vertex>',VERTEX);
+    s.uniforms.ar107NewDeck={value:center?.batch2?1:0};s.fragmentShader='uniform float ar107NewDeck;\n'+s.fragmentShader;
     let extra = '';
     if(kind==='forge-steel' && center) {
       s.uniforms.ar107Crucible = {value:new THREE.Vector2(center.x,center.z)};
@@ -63,9 +65,9 @@ function finishMaterial(mat, kind, state, clock, noise, center) {
       s.fragmentShader='uniform vec2 ar107Crucible;\n'+s.fragmentShader;
     }
     if(kind==='tower-deck'&&center){
-      s.uniforms.ar107Drum={value:new THREE.Vector2(center.x,center.z)};
-      extra='float arDisk=1.-smoothstep(4.23,4.54,length(ar107Pos.xz-ar107Drum));float arEmblem=smoothstep(.08,.22,diffuseColor.b-diffuseColor.r);float arBronze=.76+.37*arBroad+.28*arFine+.15*arGrain;vec3 arCopper=diffuseColor.rgb*vec3(1.44,1.00,.74)*arBronze;arCol=mix(arCol,arCopper,arDisk*(1.-arEmblem));';
-      s.fragmentShader='uniform vec2 ar107Drum;\n'+s.fragmentShader;
+      s.uniforms.ar107Drum={value:new THREE.Vector2(center.x,center.z)};s.uniforms.ar107Radius={value:center.radius??4.54};s.uniforms.ar107Scroll={value:center.scroll??10.85};
+      extra='float arDisk=ar107Radius>0.0?1.-smoothstep(ar107Radius-.31,ar107Radius,length(ar107Pos.xz-ar107Drum)):0.0;float arEmblem=smoothstep(.08,.22,diffuseColor.b-diffuseColor.r);float arBronze=.76+.37*arBroad+.28*arFine+.15*arGrain;vec3 arCopper=diffuseColor.rgb*vec3(1.44,1.00,.74)*arBronze;arCol=mix(arCol,arCopper,arDisk*(1.-arEmblem));';
+      s.fragmentShader='uniform vec2 ar107Drum;uniform float ar107Radius,ar107Scroll;\n'+s.fragmentShader;
     }
     s.fragmentShader=SHARED+'\n'+s.fragmentShader.replace('#include <color_fragment>',[
       '#include <color_fragment>',
@@ -93,15 +95,26 @@ export function ar107Finish(stage, root, mats, clock, noise, kind, target, keep)
   if(!ar107On()) return null;
   const state={value:0}, center=kind==='forge'?{x:stage.map.byId.boss.cx,z:stage.map.byId.boss.z0-9}:kind==='tower'?{x:stage.map.byId.summit.cx,z:stage.map.byId.summit.z0+12}:null;
   const seen=new Set(),detail=ar107V2On()&&keep?detailTexture(keep,kind):null,legacy=ar107V2On()&&keep?legacySteelDetail(keep,kind):null;
-  const add=(m,role)=>{if(!m||seen.has(m))return;seen.add(m);finishMaterial(m,kind+'-'+role,state,clock,noise,center);if(ar107V2On())enhanceV2(m,kind+'-'+role,detail,legacy);};
+  const add=(m,role,c=center,st=state)=>{if(!m||seen.has(m))return;seen.add(m);finishMaterial(m,kind+'-'+role,st,clock,noise,c);if(ar107V2On())enhanceV2(m,kind+'-'+role,detail,legacy);};
   for(const role of ['rock','steel','brass','wood']) add(mats[role],role);
-  const deck=root.getObjectByName('Deck_'+target); if(deck) add(deck.material,'deck');
+  const decks=[];
+  for(const r of stage.map.rooms){
+    if(!ar107TargetRoom(stage.id,r.id,target))continue;
+    const deck=root.getObjectByName('Deck_'+r.id);if(!deck)continue;
+    const st={value:0},c=kind==='tower'?(r.id===target?center:r.id==='drumhall'?{x:r.cx,z:r.cz,radius:3.4,scroll:5.4,batch2:true}:{x:r.cx,z:r.cz,radius:0,scroll:999,batch2:true}):r.id===target?center:{...center,batch2:true};
+    add(deck.material,'deck',c,st);decks.push({deck,st,id:r.id});
+  }
   root.traverse(o=>{
     if(kind==='mine'&&(o.name==='Berms'||o.name.startsWith('Crack_')))add(o.material,'rock');
     if(kind==='forge'&&o.name==='Berms')add(o.material,'rock');
     if(kind==='forge'&&o.name.startsWith('Pipe_'))add(o.material,'pipe');
   });
-  return { state, update(){state.value=ar107Room(stage,target)?1:0;if(deck?.material.bumpMap)deck.material.bumpScale=state.value*.024;return state.value===1;} };
+  return { state, update(){
+    const room=stage.current?.id??stage.activeRoom?.id;
+    state.value=ar107TargetRoom(stage.id,room,target)?1:0;
+    for(const {deck,st,id} of decks){st.value=room===id?1:0;if(deck.material.bumpMap)deck.material.bumpScale=st.value*.024;}
+    return state.value===1;
+  } };
 }
 
 /** Re-light the same moving cloud mesh. No camera/window overlays or image plates. */

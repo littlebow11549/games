@@ -694,17 +694,21 @@ async function boot() {
   }
   // AR-107 scene review: opt-in evaluation saves only, use the existing normal room teleport.
   // No changes to the real map, encounter rules, stage progression or normal start.
-  if (flags.dev && ['ar107','ar107-v2'].includes(q.get('scene')) && game.phase === 'combat' && game.stage) {
-    const target = ({'3-2':'summit','4-1':'pit','4-2':'boss'})[game.stage.id];
-    if (target && q.get('vista') === target) {
+  if (flags.dev && game.phase === 'combat' && game.stage && q.has('vista')) {
+    const vista=q.get('vista'),first=({'3-2':'summit','4-1':'pit','4-2':'boss'})[game.stage.id];
+    const added=({'3-2':['drumhall','balcony'],'4-1':['shaft','lift'],'4-2':['arena','forge']})[game.stage.id]||[];
+    const mode=q.get('scene'),allowed=['ar107','ar107-v2','ar107-batch2','ar107-prior','old',null].includes(mode);
+    const target=allowed&&(vista===first||added.includes(vista))?vista:null;
+    if (target) {
       const stage = game.stage;
-      if (stage.id === '4-2') stage.jumpToBoss({review:true});
+      if (stage.id === '4-2' && target==='boss') stage.jumpToBoss({review:true});
       else if (stage.teleport(target) && stage.id === '3-2') {
         const weather = stage.tides, room = stage.map.byId[target];
         if (weather?.floorOf?.[target]) { weather.floor = weather.floorOf[target]; weather.gauge?.floor(weather.floor,weather.floors); }
         // Spawn south of the normal z < room.z0 + 19 story trigger; walking north still triggers it.
-        const z = Math.min(room.z1 - 1.5, room.z0 + 20.3);
-        game.party.place(room.cx,z); game.camRig.snap(room.cx,z);
+        const z = target==='summit'?Math.min(room.z1 - 1.5, room.z0 + 20.3):Math.min(room.z1-1.5,room.cz+2.4);
+        const x=target==='balcony'?room.cx-2.1:room.cx; // eval entry avoids the existing centerline rod.
+        game.party.place(x,z); game.camRig.snap(x,z);
       }
     }
   }

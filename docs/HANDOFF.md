@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[AR-107｜第二批六房真 3D 預設 20261227ar107b2（保留石破與第一批 V2）](handoffs/2026-12-27-ar107-batch2-release.md)
+
 [無盡之戰｜EW-SHIPO.1 石破正式啟用，4-1 救援與舊存檔編隊](handoffs/2026-12-23-endless-war-shipo-v4.md)
 
 [AR-107｜第 2 批 6 場景與 9 景物原稿 15/15 已交候選，等待本批接入驗收](handoffs/2026-12-27-ar107-batch2.md)
