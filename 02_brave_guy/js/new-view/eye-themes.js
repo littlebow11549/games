@@ -140,5 +140,12 @@ const PROPS={
 if(typeof location==='undefined'||new URLSearchParams(location.search).get('props')!=='old')for(const [id,over] of Object.entries(PROPS))Object.assign(EYE_THEMES[id],over);
 
 // AR-075 2B-1 night village layers. ?atmo=new previews them; colours stay off the red and orange of the warnings.
-const ATMO={'2-2':{atmo:{marks:{step:2.5,inset:.95},markTone:'#c2b8d0',markGain:1.25,stoneTone:'#d2d0c8',stoneGain:1.3,stoneSize:.85,smoke:[[-23.58,5.24,-9.13]],smokeTone:'#c9c4e8',smokePower:1.5,mistTone:'#a9a4d6',mistPower:.95,mistStep:7,fireflies:40,flyTone:'#ffe58c'},pools:{color:'#ffd068',power:.5,reach:4.4}}};
+const ATMO={'2-2':{
+  atmo:{marks:{step:2.5,inset:.95},markTone:'#c2b8d0',markGain:1.25,smoke:[[-23.58,5.24,-9.13]],smokeTone:'#c9c4e8',smokePower:1.5,mistTone:'#8f93d0',mistPower:.42,mistStep:7,fireflies:60,flyTone:'#ffd66a',
+    cells:[7,8,8,9,10,11,12,13,14,15],lamps:{tone:'#ffa53c',power:1.6,pane:'#ffb04a',paneGain:1.35},bloom:.9,wet:{tone:'#ffae52',power:2.5,sky:'#8a98dc',skyPower:.40,window:.55,narrow:200,fade:.085},leaf:[1.4,1.12],turf:'#7f9a72'},
+  surface:{floor:'nightCobble',tile:5,tint:'#ece2f6',roughness:.5},mark:{color:'#6a4494',trim:'#ffb98a',size:.85},hills:1.4,
+  night:{low:'#101c52',high:'#0f2160',amount:1,stars:1.1,glow:'#6d86d6',top:'#050c30',topAt:34,clouds:true,moon:[-.24,.30,-1],disc:'#fff0d0',halo:.26},
+  mood:{sunDir:dir(-.45,.62,.42),key:'#a8aef0',sky:'#444e9c',bounce:'#7a5868',hazeLow:'#141c48',hazeHigh:'#101a4a',haze:170},
+  lights:{background:'#0a1130',sun:'#dcd8ff',fill:'#7a78b8',ground:'#4a3a66',sunIntensity:1.5,fillIntensity:1.2},
+  lampPower:.75,lampTone:'#ffb04c',pools:{color:'#ffa440',power:.55,reach:4.2}}};
 if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('atmo')==='new')for(const [id,over] of Object.entries(ATMO))Object.assign(EYE_THEMES[id],over);

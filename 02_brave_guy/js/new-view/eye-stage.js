@@ -8,14 +8,14 @@ import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=
 import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226duo';
 import {traceOutline} from './outline.js?v=20261226duo';
 import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
-import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261226duo';
+import {shared,resetShared,setMood,setLamps,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261228night';
 import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226duo';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
-import {loadNightAtmo,dressNight} from './night-atmo.js?v=20261228atmo';
-import {EYE_THEMES} from './eye-themes.js?v=20261228atmo';
+import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261228night';
+import {EYE_THEMES} from './eye-themes.js?v=20261228night';
 
-import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261226duo';
+import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261228night';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
 const PI=Math.PI,DAIS=.24;
@@ -59,7 +59,7 @@ export async function prepareEyeStage(id,{renderer,quality}){
   ]);
   const bad=loads.find(l=>l.status==='rejected');
   if(bad){layers?.then(l=>l&&Object.values(l).forEach(t=>t.dispose()));for(const l of loads)if(l.status==='fulfilled'&&l.value){if(l.value.scene)freeModel(l.value);else l.value.dispose();}throw bad.reason;}
-  const detailArt=MATERIAL_DETAIL?await loadStageSurfaces(renderer,id):null;
+  const detailArt=MATERIAL_DETAIL?await loadStageSurfaces(renderer,id,theme.surface):null;
   const atmo=await layers;
   const [floorMap,foliage,horizon,grass,wallMap,brassMap,...rest]=loads.map(l=>l.value);
   const kits=Object.fromEntries((theme.campus||[]).map((f,i)=>[f,rest[i]])),gltf=new Map(glbs.map((f,i)=>[f,rest[(theme.campus||[]).length+i]]));
@@ -113,6 +113,8 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   const root=new T.Group();root.name=id+' | Eye level';
   const own=[],keep=o=>(own.push(o),o),low=quality?.shadows===false;
   new Set(Object.values(detailArt||{}).filter(t=>t?.isTexture)).forEach(keep);
+  const glow=atmo&&theme.atmo.lamps,lampsAt=glow?nightLamps(theme,props,movePorch(theme,{...data.light,...theme.lights}.practicals)):[];
+  if(glow)setLamps(low?[]:lampsAt,glow);
   const world=sun.parent,hidden=world.children.filter(o=>o.visible&&!o.isLight&&o!==sun.target);hidden.forEach(o=>o.visible=false);
   const hemi=world.children.find(o=>o.isHemisphereLight);
   const before={background:scene.background,fog:scene.fog,color:sun.color.clone(),intensity:sun.intensity,hemi:hemi?.intensity};
@@ -134,6 +136,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   const floor=makeCinematicFloor(ground,data.walkExtents,detailArt?.floor||floorMap,{...data.floor,...theme.floorStyle,...(detailArt?{tile:detailArt.profile.tile,tint:detailArt.profile.tint||'#ffffff',baseMix:0,saturation:1,roughness:detailArt.profile.roughness}:{})});keep(floor.geometry);keep(floor.material);keep(floorMap);floor.receiveShadow=true;root.add(floor);
   dressSurface(floor.material,keep,{size:1024});
   if(theme.mark)markFloor(floor.material,theme,game.encounter,game.framing,rect);
+  if(atmo&&theme.atmo.wet){const at=[];for(let k=0;k<Math.max(1,game.framing.waveCount||1);k++){const a=game.encounter.objective(k);if(a)at.push(a);}wetFloor(floor.material,low?lampsAt.slice(0,6):lampsAt,low?[]:litWindows((theme.buildings||[]).filter(b=>b[0]==='campus_wing').flatMap(b=>b[2]),at),theme.atmo.wet);}
   const kerbMap=keep(surfaceTexture('kerb',theme.kerb||'#b9a7a0')),kerbMat=keep(propMaterial(detailArt?.rock||detailArt?.floor||kerbMap));
   const profile=[[0,-.04,.60],[0,DAIS-.03,.42],[.05,DAIS,.36],[.34,DAIS,.02]];
   add(dark(mergeGeometries(rings.map(r=>strip(r.points,r.hole?-1:1,profile)))),kerbMat,'Kerb');
@@ -146,7 +149,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   let turf;
   if(outdoor&&!theme.paved){
     for(const t of[grass,horizon]){t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;keep(t);}
-    turf=keep(groundMaterial(grass,{grass:true,area:new T.Vector4(0,0,.01,.01),plazas:[new T.Vector4(),new T.Vector4()]}));
+    turf=keep(groundMaterial(grass,{grass:true,tone:atmo&&theme.atmo.turf,area:new T.Vector4(0,0,.01,.01),plazas:[new T.Vector4(),new T.Vector4()]}));
     add(mergeGeometries(topShapes),turf,'Verge');
   }else{
     const s=theme.surround,g=mergeGeometries(topShapes),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/s.tile,uv.getY(i)/s.tile);
@@ -198,7 +201,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   }
   // Planters: a painted trough and the same leaves as the campus.
   foliage.colorSpace=T.SRGBColorSpace;foliage.anisotropy=4;keep(foliage);
-  const leafMat=keep(propMaterial(foliage,{card:true})),troughs=placed.filter(isPlanter);
+  const leafMat=keep(propMaterial(foliage,{card:true,tone:atmo&&theme.atmo.leaf})),troughs=placed.filter(isPlanter);
   if(troughs.length){
     const box=keep(dark(new T.BoxGeometry(1,1,1).translate(0,.5,0))),trough=new T.InstancedMesh(box,kerbMat,troughs.length),sprigs={leaf:[],white:[],pink:[]};trough.name='Planter troughs';
     troughs.forEach((p,i)=>{
@@ -246,7 +249,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   // ---- light
   const L={...data.light,...theme.lights};
   // The old house hid its lamp under the roof; the new one is solid, so the lamp hangs at the door.
-  if(theme.porch)L.practicals=(L.practicals||[]).map(l=>Math.hypot(l.x-theme.porch.from[0],l.z-theme.porch.from[1])<1?{...l,x:theme.porch.to[0],y:theme.porch.to[1],z:theme.porch.to[2]}:l);
+  L.practicals=movePorch(theme,L.practicals);
   scene.background=new T.Color(L.background);scene.fog=theme.fog?new T.Fog(theme.fog[0],theme.fog[1],theme.fog[2]):null;
   sun.color.set(L.sun);sun.intensity=L.sunIntensity??2.2;if(hemi)hemi.intensity=theme.hemi??.55;
   root.add(new T.HemisphereLight(L.fill,L.ground||L.background,L.fillIntensity??1.7));
@@ -254,7 +257,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
     // The lamp above the vault sits inside the solid door; bring it out in front.
     if(theme.textures?.vault&&Math.hypot(l.x-1.17,l.z+24.37)<1)b.position.set(l.x-1.6,4.9,l.z+2.6);root.add(b);}
   if(theme.pools)lightPools(theme.pools,theme,placed,L.practicals||[],{root,own,keep,pivot,rect,map:atmo?.pool});
-  if(atmo)dressNight(atmo,theme.atmo,{root,own,keep,rings,solid,arenas,houses:(theme.buildings||[]).filter(b=>b[0]==='campus_wing').flatMap(b=>b[2]),DAIS,low,calm});
+  if(atmo)dressNight(atmo,theme.atmo,{lamps:lampsAt,root,own,keep,rings,solid,arenas,houses:(theme.buildings||[]).filter(b=>b[0]==='campus_wing').flatMap(b=>b[2]),DAIS,low,calm});
   scene.add(root);
   const undressFx=fx?dressFx(fx,{calm}):()=>{};
   const samples=fxSamples();samples.position.set(0,-40,0);root.add(samples);renderer.compile(root,camera,scene);samples.visible=false;
@@ -264,7 +267,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
     clock+=dt;shared.time.value=clock;shared.heroAt.value.set(hero.pos.x,1.15,hero.pos.z);
     // From behind a wall the room stays open, so tight corners never hide the fight.
     for(const s of sides){const v=s.seen(camera.position);s.mesh.visible=v;for(const [wall,o] of attached)if(wall===s.name)o.visible=v;}
-    supply?.update(clock);
+    supply?.update(clock);if(glow)shared.view.value=renderer.domElement.height;
   }
   update(0);
   const reach=outdoor?4:9;
@@ -278,6 +281,8 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
       hidden.forEach(o=>o.visible=true);scene.background=before.background;scene.fog=before.fog;sun.color.copy(before.color);sun.intensity=before.intensity;if(hemi)hemi.intensity=before.hemi;
     }};
 }
+
+const movePorch=(theme,list=[])=>theme.porch?list.map(l=>Math.hypot(l.x-theme.porch.from[0],l.z-theme.porch.from[1])<1?{...l,x:theme.porch.to[0],y:theme.porch.to[1],z:theme.porch.to[2]}:l):list;
 
 // Warm light lying on the ground under every lamp: additive discs, one draw call.
 function lightPools(o,theme,placed,practicals,{root,own,keep,pivot,rect,map}){

@@ -1,7 +1,7 @@
 // AR-075 2B-1: the painted night-village layers laid over a finished stage. Marks and the moon stone lie on the
 // paving, mist hangs behind the kerbs, smoke leaves the chimney. Nothing here collides or covers the route.
 import * as T from '../../vendor/three/three.module.min.js';
-import {shared} from './campus-material.js?v=20261226duo';
+import {shared} from './campus-material.js?v=20261228night';
 import {rng} from './stage-kit.js?v=20261226duo';
 
 const FILES={pool:'lamp_pool',mist:'mist_ground',smoke:'haze_smoke',marks:'decal_village',stone:'medallion_forest'};
@@ -33,14 +33,56 @@ export function edgeSpots(rings,solid,{step=2.6,inset=.85,clear=.55}={}){
   return out;
 }
 
-export function dressNight(maps,o,{root,own,keep,rings,solid,arenas,houses=[],DAIS,low,calm}){
+/** Every lamp of the stage as Vector4(x, y, z, reach): stone lanterns, street lamps, then the hung practicals. */
+export function nightLamps(theme,props,practicals=[]){
+  const at=[];
+  for(const p of props)if(/lantern|lamp/.test(p.glb||''))at.push([p.x,(p.y??0)+(p.h||1.4)*.8+.2,p.z,4.2]);
+  for(const [,part,list] of theme.buildings||[])if(part==='lamp')for(const [x,z] of list)at.push([x,3.5,z,6]);
+  for(const l of practicals)if(!at.some(a=>Math.hypot(a[0]-l.x,a[2]-l.z)<1.6))at.push([l.x,Math.max(1.6,l.y),l.z,5]);
+  return at.slice(0,14).map(a=>new T.Vector4(...a));
+}
+
+/** Lit rooms of the two village houses nearest each arena, as low wide glows the wet paving can mirror. */
+export function litWindows(houses,arenas){
+  const near=[...houses].sort((a,b)=>Math.min(...arenas.map(q=>Math.hypot(a[0]-q.x,a[1]-q.z)))-Math.min(...arenas.map(q=>Math.hypot(b[0]-q.x,b[1]-q.z)))).slice(0,3);
+  return near.flatMap(([x,z,yaw=0,k=1])=>[-5.2,5.2].map(u=>new T.Vector4(x+u*k*Math.cos(yaw),3.4,z-u*k*Math.sin(yaw),0)));
+}
+
+/** Rain-dark stone: warm lamps draw broken streaks toward the eye and the moonlit sky sits on the stone tops. */
+export function wetFloor(material,lamps,windows,o){
+  const lights=[...lamps.map(l=>new T.Vector4(l.x,l.y,l.z,1)),...windows.map(l=>new T.Vector4(l.x,l.y,l.z,o.window??.8))],before=material.onBeforeCompile,key=material.customProgramCacheKey?.();
+  material.onBeforeCompile=(s,r)=>{
+    before?.call(material,s,r);
+    Object.assign(s.uniforms,{wetLights:{value:lights},wetTone:{value:new T.Color(o.tone).multiplyScalar(o.power)},wetSky:{value:new T.Color(o.sky).multiplyScalar(o.skyPower)}});
+    s.vertexShader='varying vec3 wetAt;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n wetAt=(modelMatrix*vec4(transformed,1.)).xyz;');
+    s.fragmentShader=`varying vec3 wetAt;uniform vec4 wetLights[${lights.length}];uniform vec3 wetTone,wetSky;\n`+s.fragmentShader.replace('#include <opaque_fragment>',`
+ { vec3 V=normalize(wetAt-cameraPosition),N=normalize((vec4(normal,0.)*viewMatrix).xyz);
+  #ifdef USE_BUMPMAP
+  float h=texture2D(bumpMap,vBumpMapUv).x;
+  #else
+  float h=.5;
+  #endif
+  vec3 R=reflect(V,normalize(mix(vec3(0.,1.,0.),N,.55)));R.y=max(R.y,.02);
+  float top=smoothstep(.28,.62,h),flatR=max(length(R.xz),.001),eR=R.y/flatR,sum=0.;vec2 hR=R.xz/flatR;
+  for(int i=0;i<${lights.length};i++){vec3 d=wetLights[i].xyz-wetAt;float l=length(d.xz)+.001;vec2 hd=d.xz/l;float across=(hd.x*hR.y-hd.y*hR.x),up=d.y/l-eR;
+   sum+=wetLights[i].w*step(0.,dot(hd,hR))*exp(-across*across*${(o.narrow??150).toFixed(1)}-up*up*${(o.stretch??5).toFixed(1)})*exp(-l*${(o.fade??.085).toFixed(3)});}
+  float patchy=.55+.45*sin(wetAt.x*.9+sin(wetAt.z*.7)*1.7)*sin(wetAt.z*1.1+sin(wetAt.x*.6)*1.3),grazing=pow(1.-max(-V.y,0.),2.);
+  outgoingLight+=wetTone*sum*(.18+.82*top)*(.45+.55*grazing);
+  outgoingLight+=wetSky*top*patchy*(.25+1.1*grazing)*smoothstep(.30,.85,h);
+ }
+ #include <opaque_fragment>`);
+  };
+  material.customProgramCacheKey=()=>'wet-'+lights.length+'|'+(key||'');material.needsUpdate=true;
+}
+
+export function dressNight(maps,o,{root,own,keep,rings,solid,arenas,houses=[],lamps=[],DAIS,low,calm}){
   Object.values(maps).forEach(keep);
   const r=rng(2207),add=(g,m,name,order)=>{const mesh=new T.Mesh(keep(g),keep(m));mesh.name=name;mesh.renderOrder=order;root.add(mesh);return mesh;};
   const laid=(map,color,gain=1,opacity=1)=>new T.MeshStandardMaterial({map,color:new T.Color(color).multiplyScalar(gain),opacity,transparent:true,depthWrite:false,roughness:.9,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
   const boss=arenas.at(-1);
 
   // Worn marks along the kerbs, all in one mesh.
-  const pos=[],uv=[],nor=[],idx=[],CELLS=[4,5,6,7,7,8,8,9,10,11,12,13,14,15]; // no mud: at night it reads as a stain
+  const pos=[],uv=[],nor=[],idx=[],CELLS=o.cells||[4,5,6,7,7,8,8,9,10,11,12,13,14,15]; // no mud: at night it reads as a stain
   let last=-1;
   for(const [x,z,yaw] of edgeSpots(rings,solid,o.marks)){
     if(boss&&Math.hypot(x-boss.x,z-boss.z)<Math.min(boss.rx,boss.rz)*.9||r()<.28)continue;
@@ -51,8 +93,8 @@ export function dressNight(maps,o,{root,own,keep,rings,solid,arenas,houses=[],DA
   }
   if(idx.length){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);add(g,laid(maps.marks,o.markTone,o.markGain,.85),'Night marks',1).receiveShadow=true;}
 
-  // The moon stone replaces the painted ring in the last arena.
-  if(boss){const R=Math.min(boss.rx,boss.rz)*(o.stoneSize??.85)+.06;add(new T.PlaneGeometry(R*2,R*2).rotateX(-PI/2).translate(boss.x,.013,boss.z),laid(maps.stone,o.stoneTone,o.stoneGain),'Moon stone',1).receiveShadow=true;}
+  // Optional: the approved view keeps the painted ring, so the moon stone stays off unless a stage asks for it.
+  if(boss&&o.stone){const R=Math.min(boss.rx,boss.rz)*(o.stoneSize??.85)+.06;add(new T.PlaneGeometry(R*2,R*2).rotateX(-PI/2).translate(boss.x,.013,boss.z),laid(maps.stone,o.stoneTone,o.stoneGain),'Moon stone',1).receiveShadow=true;}
 
   const time=calm?{value:0}:shared.time;
   const vapour=(name,map,frag,tone,power)=>new T.ShaderMaterial({name,transparent:true,depthWrite:false,toneMapped:false,side:T.DoubleSide,
@@ -70,6 +112,12 @@ export function dressNight(maps,o,{root,own,keep,rings,solid,arenas,houses=[],DA
   houses.forEach(([x,z,yaw=0,k=1],i)=>{const u=(i%2?-5.4:5.4)*k,v=-.6*k,c=Math.cos(yaw),q=Math.sin(yaw);plumes.push([x+u*c+v*q,11.45*k,z-u*q+v*c,3.4,6.6]);});
   if(plumes.length)sheets(plumes,vapour('Chimney smoke',maps.smoke,`float v=1.-u.y,bend=sin(u.y*5.-time*.9+s.x*6.)*.055*u.y;vec2 q=vec2(clamp(u.x+bend,.02,.98)*.5,.5+clamp(v+.02*sin(time*.5),.02,.98)*.5);
  float a=mix(texture2D(map,q).r,texture2D(map,q+vec2(.5,0.)).r,.5+.5*sin(time*.35+s.y*6.))*smoothstep(0.,.10,u.y)*smoothstep(1.,.55,u.y)*smoothstep(0.,.15,u.x)*smoothstep(1.,.85,u.x);`,o.smokeTone,o.smokePower??.8),'Chimney smoke',4);
+  // A soft bloom around every flame.
+  if(o.bloom&&lamps.length){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(lamps.flatMap(l=>[l.x,l.y,l.z]),3));
+    const m=new T.ShaderMaterial({name:'Lamp bloom',transparent:true,depthWrite:false,toneMapped:false,blending:T.AdditiveBlending,uniforms:{tone:{value:new T.Color(o.lamps.tone).multiplyScalar(o.bloom)},high:shared.view},
+      vertexShader:'uniform float high;void main(){vec4 m=modelViewMatrix*vec4(position,1.);m.z+=.5;gl_Position=projectionMatrix*m;gl_PointSize=clamp(high*1.5*projectionMatrix[1][1]/max(1.,-m.z),8.,420.);}',
+      fragmentShader:'uniform vec3 tone;void main(){float r=length(gl_PointCoord*2.-1.),k=max(0.,1.-r);gl_FragColor=vec4(tone*(.55*k*k+.9*pow(k,7.)),1.);}'});
+    const p=new T.Points(keep(g),keep(m));p.name='Lamp bloom';p.frustumCulled=false;p.renderOrder=5;root.add(p);}
   if(low)return;
 
   // Mist sits on the far side of the kerbs, never on the paving where warnings are read.

@@ -6,7 +6,7 @@ export const MATERIAL_DETAIL=typeof location!=='undefined'&&useNewMaterials(loca
 
 // New source images are stored separately; these names are stable material slots.
 const asset=new URL('../../assets/runtime/stage-art/surface-v2/',import.meta.url);
-export const MATERIAL_ASSET_FILES={floor:'brave_guy_material01_forest_slate_v2.png',rock:'brave_guy_material02_moss_rock_v2.png',water:'brave_guy_material03_clear_water_v2.png',wood:'brave_guy_material04_oak_v2.png',carpet:'brave_guy_material05_carpet_v2.png',marble:'brave_guy_material06_marble_v2.png',pavers:'brave_guy_material07_pavers_v2.png',court:'brave_guy_material08_court_v2.png',jade:'brave_guy_material09_jade_v2.png',obsidian:'brave_guy_material10_obsidian_v2.png',plaster:'brave_guy_material11_plaster_v2.png',brass:'brave_guy_material12_brass_v2.png'};
+export const MATERIAL_ASSET_FILES={floor:'brave_guy_material01_forest_slate_v2.png',rock:'brave_guy_material02_moss_rock_v2.png',water:'brave_guy_material03_clear_water_v2.png',wood:'brave_guy_material04_oak_v2.png',carpet:'brave_guy_material05_carpet_v2.png',marble:'brave_guy_material06_marble_v2.png',pavers:'brave_guy_material07_pavers_v2.png',court:'brave_guy_material08_court_v2.png',jade:'brave_guy_material09_jade_v2.png',obsidian:'brave_guy_material10_obsidian_v2.png',plaster:'brave_guy_material11_plaster_v2.png',brass:'brave_guy_material12_brass_v2.png',nightCobble:'../atmo/cobble_night.webp'};
 export async function loadSurfaceArt(renderer,kinds){
  const out={},loader=new T.TextureLoader();
  const loads=await Promise.allSettled(kinds.map(async kind=>{
@@ -19,8 +19,8 @@ export async function loadSurfaceArt(renderer,kinds){
  return out;
 }
 
-export async function loadStageSurfaces(renderer,id){
- const p=MATERIAL_PROFILES[id];if(!p)throw Error('Missing material profile '+id);
+export async function loadStageSurfaces(renderer,id,over){
+ const base=MATERIAL_PROFILES[id];if(!base)throw Error('Missing material profile '+id);const p={...base,...over};
  const kinds=[p.floor,p.wall,p.trim,p.rock?'rock':null,p.water?'water':null,p.metal?'brass':null].filter(Boolean);
  const maps=await loadSurfaceArt(renderer,[...new Set(kinds)]);
  return {floor:maps[p.floor],wall:maps[p.wall],trim:maps[p.trim],rock:maps.rock,water:maps.water,metal:maps.brass,profile:p};

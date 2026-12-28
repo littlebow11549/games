@@ -73,3 +73,12 @@ test('the night-village layers stay behind ?atmo=new, ship every sheet and keep 
   const inside=edgeSpots([ring],solid,{step:2,inset:.9}),outside=edgeSpots([ring],(x,z)=>!solid(x,z),{step:4,inset:2,clear:.5});
   assert.ok(inside.length>15&&inside.every(([x,z])=>!solid(x,z)));assert.ok(outside.length>8&&outside.every(([x,z])=>solid(x,z)));
 });
+
+test('the night look stays inside its preview and leaves other stages neutral',()=>{
+  const mat=readFileSync(root+'js/new-view/campus-material.js','utf8'),themes=readFileSync(root+'js/new-view/eye-themes.js','utf8');
+  assert.match(mat,/lamps:\{value:\[\]\},lampTone:c\('#000000'\)/);assert.match(mat,/paneTone:c\('#ffffff'\)/);
+  assert.match(mat,/resetShared=\(\)=>\{setMood\(\);setLamps\(\)/);
+  assert.match(themes,/get\('atmo'\)==='new'\)for\(const \[id,over\] of Object\.entries\(ATMO\)\)/);
+  for(const key of ['clouds:true','nightCobble','wet:{'])assert.equal(themes.split(key).length,2,key);
+  assert.ok(themes.indexOf('clouds:true')>themes.indexOf('const ATMO='));
+});
