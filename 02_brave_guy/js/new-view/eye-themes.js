@@ -60,7 +60,7 @@ export const EYE_THEMES={
     lights:{background:'#27305a',sun:'#ffe9c8',fill:'#bccaff',sunIntensity:1.8,fillIntensity:1.75},decor:[{...plant,every:4},{...books,every:4,phase:2,sides:['W','E']}]},
   '3-1':{ // lobby, morning light through tall windows
     mark:{color:'#4a6590',trim:'#e6bb62',size:.80,runner:1.7,inner:1,pane:.40,paneTone:'#ffe9bd'},
-    room:{height:7.2,bay:5.2,wall:'#e3d5bf',trim:'#8d7560',accent:'#d9a441',ceiling:'#cbbba6',lamp:'#fff2cf',pattern:'stone',view:'day',art:'frame',bays:['window','lamp','window','art'],ceilingLight:.8,sill:.8},
+    room:{height:7.2,bay:5.2,wall:'#e3d5bf',trim:'#8d7560',accent:'#d9a441',ceiling:'#cbbba6',lamp:'#fff2cf',pattern:'stone',view:'street',art:'frame',bays:['window','lamp','window','art'],ceilingLight:.8,sill:.8},
     mood:indoor('#fff0cf','#c3cdf0','#d9b592','#f4dfc2','#dfe6f6',150),sunFrom:inside,kerb:'#b59a78',surround:{kind:'stone',color:'#9c8470',tile:4.4},
     lights:{background:'#d9cdb8',sun:'#fff1d2',fill:'#d4def4',ground:'#b39878',sunIntensity:2.0,fillIntensity:1.55},decor:[{...plant,every:2,gap:1.2},{...teller,every:5,phase:1,sides:['W','E']}]},
   '3-2':{ // open office at sunset

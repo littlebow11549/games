@@ -146,3 +146,9 @@ P16 辦公桌組 `office-desk.glb`（754 面，206 KB）與 P17 書櫃 `bookcase
 | P19 宿舍床 | 1-0 | `dorm-bed.glb` | 1,126 | 183 KB |
 
 P01～P21 全部完成。P14 依遊戲實際占地做成 2.1 × 1.6 公尺，不是表上的 3.6 × 5.1。走道與碰撞不變，`?props=old` 退回全部舊道具。對照圖：`docs/handoffs/brave-atmo/office-props-2.jpg`、`office-props-3.jpg`、`lair-props.jpg`。實體手機未測。
+
+### 2026-12-28 窗外景色與靠牆家具（使用者回饋「窗外背景配置不合理」）
+
+- `js/new-view/eye-view.js`：整個房間共用一張連續的窗外全景，依視線方向取景。各扇窗連成同一片城市，走動、轉身會跟著移動；夕陽與月亮全場只有一個。3-1 大廳在一樓，改成街景與路樹。
+- `js/new-view/eye-room.js` 的 `backing`：電梯、茶水間背後長出實牆，高家具（書櫃、投影牆、留言牆等）背後不再開窗、掛圖或裝壁燈。走道與碰撞不變。
+- 對照圖：`docs/handoffs/brave-atmo/window-views.jpg`。`?props=old` 只退回舊道具，窗景不退。

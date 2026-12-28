@@ -4,8 +4,8 @@ import * as T from '../../vendor/three/three.module.min.js';
 import {rng} from './stage-kit.js?v=20261226duo';
 
 const C=512,COLS=4;
-// Atlas cells. The view outside the windows is two cells wide.
-const PAINTED={rows:2,wall:[0,0,1,1],trim:[1,0,1,1],view:[2,0,2,1],art:[0,1,1,1],ceiling:[1,1,1,1],glow:[2,1,1,1],accent:[3,1,1,1],banner:[3,1,1,1]};
+// Atlas cells. The view outside the windows is not here: eye-view.js draws it.
+const PAINTED={rows:2,wall:[0,0,1,1],trim:[1,0,1,1],art:[0,1,1,1],ceiling:[1,1,1,1],glow:[2,1,1,1],accent:[3,1,1,1],banner:[3,1,1,1]};
 // With delivered textures the wall keeps its full 1024 x 1536 and brass gets a sheet of its own.
 const DELIVERED={...PAINTED,rows:5,wall:[0,2,2,3],accent:[2,2,1,1],banner:[3,2,1,1]};
 const cellsOf=p=>p.maps?DELIVERED:PAINTED;
@@ -29,31 +29,6 @@ const WALLS={
   panel(g,c){for(let x=0;x<2;x++)for(let y=0;y<2;y++){const a=x*256+18,b=y*256+18;g.strokeStyle=mix(c,'#1c1030',.5);g.lineWidth=7;g.strokeRect(a,b,220,220);g.strokeStyle=mix(c,'#ffffff',.42);g.lineWidth=3;g.strokeRect(a+7,b+7,206,206);}},
   slat(g,c){for(let x=0;x<8;x++){line(g,x*64,0,x*64,C,mix(c,'#160c28',.6),7,.8);line(g,x*64+6,0,x*64+6,C,mix(c,'#ffffff',.5),3,.45);}},
   crack(g,c,a){const r=rng(9);for(let i=0;i<5;i++){let x=r()*C,y=0;g.beginPath();g.moveTo(x,y);while(y<C){x+=r()*90-45;y+=30+r()*50;g.lineTo(x,y);}g.strokeStyle=mix(c,'#000000',.6);g.lineWidth=12;g.globalAlpha=.7;g.stroke();g.strokeStyle=a;g.lineWidth=3.5;g.globalAlpha=.95;g.stroke();}g.globalAlpha=1;},
-};
-function clouds(g,w,h,color,seed,y0,y1){
-  const r=rng(seed);g.fillStyle=color;
-  for(let i=0;i<9;i++){const x=r()*w,y=y0+r()*(y1-y0),s=24+r()*40;g.globalAlpha=.35+r()*.35;for(let k=0;k<7;k++){g.beginPath();g.ellipse(x+(k-3)*s*.62,y-Math.sin(k/6*Math.PI)*s*.6,s*.72,s*.46,0,0,7);g.fill();}}
-  g.globalAlpha=1;
-}
-function towers(g,w,h,base,color,lit,seed,{min=90,max=230,gap=6,density=.4}={}){
-  const r=rng(seed);let x=-20;
-  while(x<w){
-    const bw=44+r()*62,bh=min+r()*(max-min),y=h*base-bh;
-    g.fillStyle=mix(color,'#ffffff',r()*.10);g.fillRect(x,y,bw,h-y);g.fillStyle=mix(color,'#000000',.22);g.fillRect(x+bw*.72,y,bw*.28,h-y);
-    if(r()<.4){g.fillStyle=color;g.fillRect(x+bw*.4,y-22,5,22);}
-    if(lit)for(let a=y+12;a<h-14;a+=17)for(let b=x+7;b<x+bw-9;b+=13)if(r()<density){g.fillStyle=r()<.8?lit:'#bfe6ff';g.globalAlpha=.55+r()*.45;g.fillRect(b,a,7,9);}
-    g.globalAlpha=1;x+=bw+gap*r();
-  }
-}
-const VIEWS={
-  dusk(g,w,h){shade(g,w,h,[[0,'#3f66b4'],[.55,'#7f98cf'],[1,'#c9b4c8']]);clouds(g,w,h,'#dfe4ff',3,60,230);towers(g,w,h,1,'#6f82b4','#ffe6a8',5,{min:150,max:330,density:.3});towers(g,w,h,1.02,'#4c5f94','#ffe08e',8,{min:80,max:230,density:.6});},
-  day(g,w,h){shade(g,w,h,[[0,'#6fb4ee'],[.55,'#cfe6f6'],[1,'#fff0d6']]);clouds(g,w,h,'#ffffff',3,60,250);towers(g,w,h,1,'#a9bfd8',null,5,{min:150,max:330});towers(g,w,h,1.02,'#7f9cc0','#f4fbff',8,{min:80,max:230,density:.55});},
-  dusk(g,w,h){shade(g,w,h,[[0,'#6a62b8'],[.42,'#f08fa0'],[.72,'#ffc684'],[1,'#ffe6b0']]);clouds(g,w,h,'#ffd9c4',4,60,230);towers(g,w,h,1,'#a06a9c','#ffdf96',6,{min:130,max:300,density:.2});towers(g,w,h,1.02,'#5d467e','#ffd27a',9,{min:70,max:210,density:.45});},
-  sunset(g,w,h){shade(g,w,h,[[0,'#7a3f86'],[.35,'#ef6d62'],[.68,'#ffb04f'],[1,'#ffe59a']]);const q=g.createRadialGradient(w*.5,h*.62,6,w*.5,h*.62,190);q.addColorStop(0,'#fffbe0');q.addColorStop(.22,'#fff0a8');q.addColorStop(1,'#ffd06000');g.fillStyle=q;g.fillRect(0,0,w,h);clouds(g,w,h,'#ffb59a',7,40,200);towers(g,w,h,1.02,'#5e2f55','#ffd074',12,{min:60,max:200,density:.4});},
-  night(g,w,h){shade(g,w,h,[[0,'#141a4a'],[.55,'#33408c'],[1,'#8a6cb4']]);const r=rng(2);g.fillStyle='#fff';for(let i=0;i<70;i++){g.globalAlpha=.3+r()*.6;g.fillRect(r()*w,r()*h*.45,2.5,2.5);}g.globalAlpha=1;g.fillStyle='#fff3cf';g.beginPath();g.arc(w*.74,95,34,0,7);g.fill();towers(g,w,h,1,'#39418a','#ffd98a',6,{min:150,max:340,density:.3});towers(g,w,h,1.02,'#1e2358','#ffc861',9,{min:90,max:250,density:.5});},
-  campus(g,w,h){shade(g,w,h,[[0,'#5b5aa8'],[.45,'#e79ab4'],[.8,'#ffd2a2'],[1,'#ffe8c4']]);clouds(g,w,h,'#ffe0d6',5,50,220);const r=rng(3);for(const [c,b,s] of[['#8d79b4',.80,70],['#5f6f9a',.93,60],['#48785f',1.05,52]])for(let i=0;i<24;i++){g.fillStyle=mix(c,'#ffffff',r()*.12);g.beginPath();g.arc(i*w/22+r()*20,h*b+r()*16,s*(.6+r()*.5),0,7);g.fill();}
-    g.fillStyle='#7a4f7c';g.fillRect(w*.40,h*.36,66,h);g.beginPath();g.moveTo(w*.40-14,h*.36);g.lineTo(w*.40+33,h*.18);g.lineTo(w*.40+80,h*.36);g.fill();g.fillStyle='#ffe7a6';g.beginPath();g.arc(w*.40+33,h*.46,19,0,7);g.fill();},
-  rift(g,w,h){shade(g,w,h,[[0,'#04110f'],[.5,'#0d3a30'],[1,'#2f8a62']]);const r=rng(8);for(let i=0;i<13;i++){g.strokeStyle=i%3?'#6dffb4':'#d8ffe9';g.globalAlpha=.25+r()*.5;g.lineWidth=2+r()*7;let x=r()*w,y=0;g.beginPath();g.moveTo(x,0);while(y<h){x+=r()*70-35;y+=20+r()*40;g.lineTo(x,y);}g.stroke();}g.globalAlpha=1;},
 };
 const ARTS={
   // Boards carry shapes, never words: the game ships in three languages.
@@ -87,7 +62,6 @@ function paintAtlas(p){
   const cell=(k,draw)=>{const [x,y,w,h]=CELL[k];g.save();g.translate(x*C,y*C);g.beginPath();g.rect(0,0,w*C,h*C);g.clip();draw(w*C,h*C);g.restore();};
   cell('wall',(w,h)=>{if(p.maps){sheet(g,p.maps.wall,w,h,p.maps.wallGain);return;}brush(g,w,h,p.wall,1);WALLS[p.pattern||'plaster'](g,p.wall,p.accent);shade(g,w,h,[[0,'#1a103066'],[.16,'#1a103000'],[.72,'#1a103000'],[1,'#1a103055']]);});
   cell('trim',(w,h)=>{brush(g,w,h,p.trim,2,{vertical:true});g.strokeStyle=mix(p.trim,'#120820',.55);g.lineWidth=14;g.strokeRect(7,7,w-14,h-14);g.strokeStyle=mix(p.trim,'#ffffff',.45);g.lineWidth=5;g.strokeRect(20,20,w-40,h-40);shade(g,w,h,[[0,'#ffffff30'],[.2,'#ffffff00'],[1,'#12082044']]);});
-  cell('view',(w,h)=>VIEWS[p.view||'day'](g,w,h));
   cell('art',(w,h)=>ARTS[p.art||'frame'](g,p.wall,p.accent));
   cell('ceiling',(w,h)=>{brush(g,w,h,p.ceiling||mix(p.wall,'#1a1230',.35),3,{n:90});});
   cell('glow',(w,h)=>{const q=g.createRadialGradient(w/2,h/2,20,w/2,h/2,w*.72);q.addColorStop(0,'#fffdf2');q.addColorStop(1,p.lamp||'#ffe2a6');g.fillStyle=q;g.fillRect(0,0,w,h);});
@@ -110,8 +84,10 @@ function sheetBuilder(CELL){
   return {quad,build};
 }
 // A wall is drawn in its own frame: u runs along it, y up, d out into the room.
-function wallSide(origin,along,inward,length,p,seed){
-  const {quad,build}=sheetBuilder(cellsOf(p)),r=rng(seed),H=p.height,at=(u,y,d)=>[origin[0]+along[0]*u+inward[0]*d,y,origin[1]+along[1]*u+inward[1]*d];
+// `plain` lists stretches with furniture against them: no window, lamp or picture there.
+// `cores` are wall blocks standing out to the back of a lift or a counter.
+function wallSide(origin,along,inward,length,p,seed,{plain=[],cores=[]}={}){
+  const {quad,build}=sheetBuilder(cellsOf(p)),panes=[],r=rng(seed),H=p.height,at=(u,y,d)=>[origin[0]+along[0]*u+inward[0]*d,y,origin[1]+along[1]*u+inward[1]*d];
   const N=[inward[0],0,inward[1]],A=[along[0],0,along[1]],B=[-along[0],0,-along[1]];
   const flat=(u0,u1,y0,y1,d,cell,glow,uvs)=>quad(at(u0,y0,d),at(u1,y0,d),at(u1,y1,d),at(u0,y1,d),N,cell,glow,uvs);
   const box=(u0,u1,y0,y1,d,cell,glow=0)=>{
@@ -123,11 +99,10 @@ function wallSide(origin,along,inward,length,p,seed){
   // Around a focus (the vault) the wall is planned from its centre outwards: stone, lamp, boxes, lamp ...
   const planned=u=>{const far=Math.round(Math.abs(u-p.focus)/w);return far<1?'plain':far%2?'lamp':'lockers';};
   for(let i=0;i<n;i++){
-    const u0=i*w,u1=u0+w,kind=p.focus==null?p.bays[(i+seed)%p.bays.length]:planned(u0+w/2),a=u0+w*.13,b=u1-w*.13;
+    const u0=i*w,u1=u0+w,kind=plain.some(([m,n])=>m<u1-.3&&n>u0+.3)?'plain':p.focus==null?p.bays[(i+seed)%p.bays.length]:planned(u0+w/2),a=u0+w*.13,b=u1-w*.13;
     if(kind==='window'){
       flat(u0,u1,0,sill,0,'wall',0,[0,0,1,sill/H]);flat(u0,u1,head,H,0,'wall',0,[0,head/H,1,1]);flat(u0,a,sill,head,0,'wall',0,[0,sill/H,.13,head/H]);flat(b,u1,sill,head,0,'wall',0,[.87,sill/H,1,head/H]);
-      const span=Math.min(.46,(b-a)/(head-sill)*.5),s=((i*.31+seed*.17)%1)*(1-span);
-      flat(a,b,sill,head,-deep,'view',1,[s,0,s+span,1]);
+      panes.push(at(a,sill,-deep),at(b,sill,-deep),at(b,head,-deep),at(a,sill,-deep),at(b,head,-deep),at(a,head,-deep));
       quad(at(a,sill,-deep),at(a,sill,0),at(a,head,0),at(a,head,-deep),A,'trim',.12,[0,0,.2,1]);quad(at(b,sill,0),at(b,sill,-deep),at(b,head,-deep),at(b,head,0),B,'trim',.12,[0,0,.2,1]);
       quad(at(a,sill,0),at(b,sill,0),at(b,sill,-deep),at(a,sill,-deep),[0,1,0],'trim',.35,[0,.8,1,1]);
       const m=.055,mid=(a+b)/2,rail=sill+(head-sill)*.68;flat(mid-m,mid+m,sill,head,-deep+.07,'trim');flat(a,b,rail-m,rail+m,-deep+.075,'trim');
@@ -143,17 +118,19 @@ function wallSide(origin,along,inward,length,p,seed){
     box(u0,u1,0,p.wainscot??.95,.07,'trim');
   }
   for(let i=0;i<=n;i++){const u=Math.min(length-.24,Math.max(.24,i*w));box(u-.24,u+.24,0,H-.3,.24,'trim');box(u-.32,u+.32,0,.38,.32,'accent');box(u-.32,u+.32,H-.72,H-.46,.32,'accent');}
+  for(const [a,b,d] of cores){box(a,b,0,H,d,'wall');box(a-.07,b+.07,0,p.wainscot??.95,d+.07,'trim');box(a-.10,b+.10,H-.52,H,d+.10,'trim');}
   box(0,length,H-.42,H,.38,'trim');
   if(r()<2)box(0,length,H-.52,H-.42,.42,'accent');
-  return build();
+  const glass=panes.length?new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(panes.flat(),3)):null;
+  return {geometry:build(),glass};
 }
-export function buildRoom([x0,z0,x1,z1],p){
+export function buildRoom([x0,z0,x1,z1],p,backs={}){
   const atlas=paintAtlas(p),w=x1-x0,d=z1-z0,H=p.height;
   const sides=[
-    {name:'North',geometry:wallSide([x0,z0],[1,0],[0,1],w,p.vaultX==null?p:{...p,focus:p.vaultX-x0},3),seen:c=>c.z>z0},
-    {name:'South',geometry:wallSide([x1,z1],[-1,0],[0,-1],w,p,5),seen:c=>c.z<z1},
-    {name:'West',geometry:wallSide([x0,z1],[0,-1],[1,0],d,p,7),seen:c=>c.x>x0},
-    {name:'East',geometry:wallSide([x1,z0],[0,1],[-1,0],d,p,11),seen:c=>c.x<x1},
+    {name:'North',...wallSide([x0,z0],[1,0],[0,1],w,p.vaultX==null?p:{...p,focus:p.vaultX-x0},3,backs.North),seen:c=>c.z>z0},
+    {name:'South',...wallSide([x1,z1],[-1,0],[0,-1],w,p,5,backs.South),seen:c=>c.z<z1},
+    {name:'West',...wallSide([x0,z1],[0,-1],[1,0],d,p,7,backs.West),seen:c=>c.x>x0},
+    {name:'East',...wallSide([x1,z0],[0,1],[-1,0],d,p,11,backs.East),seen:c=>c.x<x1},
   ];
   const {quad,build}=sheetBuilder(cellsOf(p)),down=[0,-1,0];
   const panel=(a,b,c,e,y,cell,glow)=>quad([a,y,b],[c,y,b],[c,y,e],[a,y,e],down,cell,glow);
@@ -178,4 +155,21 @@ export function surfaceTexture(kind,color,accent='#ffffff'){
   else if(kind==='carpet'){g.globalAlpha=.22;g.fillStyle=mix(color,accent,.5);for(let y=0;y<8;y++)for(let x=0;x<8;x++)if((x+y)%2){g.beginPath();g.moveTo(x*64+32,y*64+8);g.lineTo(x*64+56,y*64+32);g.lineTo(x*64+32,y*64+56);g.lineTo(x*64+8,y*64+32);g.fill();}g.globalAlpha=1;}
   else if(kind==='kerb'){shade(g,C,C,[[0,mix(color,'#ffffff',.42)+'c0'],[.30,mix(color,'#ffffff',.30)+'a0'],[.36,mix(color,'#180c28',.35)+'e0'],[.42,'#00000000'],[1,mix(color,'#180c28',.55)+'d0']]);for(const x of[2,258])line(g,x,0,x,C,mix(color,'#1a1030',.55),6,.75);}
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t;
+}
+// Which stretches of wall have tall furniture in front of them. A lift needs its shaft and a counter its pipes,
+// so those two get a block of wall reaching their back; nothing is lined up inside it.
+const SHAFT=/elevator|kitchenette|pantry/,OPEN=/crystal|partition|frosted|rail|city-window|dorm-window|gate|planter/;
+export function backing(items,[x0,z0,x1,z1],taken=[]){
+  const out={North:{plain:[],cores:[]},South:{plain:[],cores:[]},West:{plain:[],cores:[]},East:{plain:[],cores:[]}};
+  for(const o of items){
+    if(o.h<1.8||OPEN.test(o.glb))continue;
+    const [side,gap]=[['North',o.z-o.hd-z0],['South',z1-o.z-o.hd],['West',o.x-o.hw-x0],['East',x1-o.x-o.hw]].sort((a,b)=>a[1]-b[1])[0];
+    if(gap>3)continue;
+    const flat=side==='North'||side==='South',mid=side==='North'?o.x-x0:side==='South'?x1-o.x:side==='West'?z1-o.z:o.z-z0,half=flat?o.hw:o.hd,shaft=SHAFT.test(o.glb),grow=shaft?.45:0;
+    out[side].plain.push([mid-half-grow,mid+half+grow]);
+    if(!shaft)continue;
+    const d=gap+(/elevator/.test(o.glb)?Math.min(.3,(flat?o.hd:o.hw)):.02);out[side].cores.push([mid-half-grow,mid+half+grow,d]);
+    taken.push(flat?{x:o.x,z:side==='North'?z0+d/2:z1-d/2,hw:half+grow,hd:d/2}:{x:side==='West'?x0+d/2:x1-d/2,z:o.z,hw:d/2,hd:half+grow});
+  }
+  return out;
 }

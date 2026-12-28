@@ -105,3 +105,12 @@ test('desk banks fill their old footprint exactly and never leave it',async()=>{
     assert.ok(Math.abs(area-w*d)<1e-6);
   }
 });
+
+test('walls behind lifts, counters and tall furniture are solid; windows elsewhere stay',async()=>{
+  const {backing}=await import('../js/new-view/eye-room.js');
+  const rect=[-10,-10,10,10],taken=[];
+  const b=backing([{glb:'eye-props/elevator.glb',x:0,z:-9.1,hw:2.7,hd:.3,h:3.2},{glb:'eye-props/kitchenette.glb',x:7,z:2,hw:.55,hd:1.5,h:2},{glb:'eye-props/bookcase.glb',x:-9.4,z:0,hw:.4,hd:1.3,h:2.4},{glb:'eye-props/office-desk.glb',x:0,z:9,hw:1.3,hd:.8,h:1.6},{glb:'eye-props/crystal-ribs.glb',x:5,z:9,hw:1,hd:1,h:3.2}],rect,taken);
+  assert.equal(b.North.cores.length,1);assert.ok(b.North.cores[0][2]>=.6&&b.North.cores[0][2]<1.2,'the shaft reaches the lift but not its doors');
+  assert.ok(Math.abs(b.East.cores[0][2]-2.47)<.01,'the wall reaches the back of the counter');assert.deepEqual(b.East.plain[0].map(v=>+v.toFixed(2)),[10.05,13.95]);
+  assert.equal(b.West.plain.length,1);assert.equal(b.West.cores.length,0);assert.equal(b.South.plain.length,0);assert.equal(taken.length,2);
+});

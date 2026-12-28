@@ -9,7 +9,8 @@ import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226duo'
 import {traceOutline} from './outline.js?v=20261226duo';
 import {canopy,rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
 import {shared,resetShared,setMood,setLamps,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261228night';
-import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226duo';
+import {backing,buildRoom,surfaceTexture} from './eye-room.js?v=20261228prop6';
+import {outlook} from './eye-view.js?v=20261228prop6';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
 import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261228night2';
@@ -176,6 +177,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
     const lifted=p.collisionPolicy!=='fixture'&&p.collisionPolicy!=='portal'&&p.collisionPolicy!=='bridge'&&solid(p.x,p.z)&&(p.y??0)<.1;
     return {...p,y:(p.y??0)+(lifted?DAIS:0)};
   });
+  const backs=theme.room?backing(placed.map(p=>({...span(p),h:p.h,glb:p.glb||''})),rect,taken):{};
   for(const item of theme.decor||[])placed.push(...lineUp(item,rect,{solid,taken}).map(p=>({...p,y:DAIS+(item.y||0)})));
   if(theme.islands)holes.forEach((h,i)=>{
     const xs=h.points.map(p=>p.x),zs=h.points.map(p=>p.y),x=(Math.min(...xs)+Math.max(...xs))/2,z=(Math.min(...zs)+Math.max(...zs))/2,W=Math.max(...xs)-Math.min(...xs),D=Math.max(...zs)-Math.min(...zs);
@@ -238,8 +240,10 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   let start=null;{const {rows,cell}=game.meta,mid=Math.floor(rows.length/2);rows.forEach((row,j)=>{const i=row.indexOf('S');if(i>=0)start={x:(i-mid)*cell,z:(j-mid)*cell};});}
   const env={detailArt,root,arenas,start,ponds,add,keep,own,rect,rings,outer,holes,solid,taken,props,theme,kits,foliage,leafMat,turf,rng,low,DAIS};
   if(theme.room){
-    const room=buildRoom(rect,wallMap?{...theme.room,maps:{wall:wallMap.image,brass:brassMap.image,wallGain:tex.wallGain,brassGain:tex.brassGain},...tex.room,vaultX:placed.find(p=>p.glb===BUILT_VAULT)?.x}:theme.room),mat=keep(propMaterial(keep(room.atlas),{detail:detailArt?.wall,trim:detailArt?.trim||detailArt?.metal}));
+    const room=buildRoom(rect,wallMap?{...theme.room,maps:{wall:wallMap.image,brass:brassMap.image,wallGain:tex.wallGain,brassGain:tex.brassGain},...tex.room,vaultX:placed.find(p=>p.glb===BUILT_VAULT)?.x}:theme.room,backs),mat=keep(propMaterial(keep(room.atlas),{detail:detailArt?.wall,trim:detailArt?.trim||detailArt?.metal}));
     sides=room.sides.map(s=>({mesh:add(s.geometry,mat,'Wall '+s.name),name:s.name,seen:s.seen}));
+    // The panes hang on their wall, so they come and go with it.
+    if(room.sides.some(s=>s.glass)){const view=outlook(theme.room.view);keep(view.map);keep(view.material);room.sides.forEach((s,i)=>{if(s.glass)add(s.glass,view.material,'Outlook '+s.name,sides[i].mesh);});}
     add(room.ceiling,mat,'Ceiling');
   }else{
     dome=new T.Mesh(keep(new T.SphereGeometry(60,48,24)),keep(skyMaterial(horizon,theme.night)));dome.name='Horizon';dome.frustumCulled=false;dome.renderOrder=-10;root.add(dome);
