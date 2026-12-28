@@ -50,4 +50,5 @@
 - [原稿、提示詞、尺寸 QA 與總覽](../assets/source/pic/gui_v2/README_AR082_components_v1.md)。候選尚未接入；三語、320/390 真機、分類捲動、收藏互動等由 Claude 接入驗收後，熊隊長認可才正式。
 
 ## 7. AR-082 opt-in 實裝（2026-12-27）
+**使用者 2026-12-28 決定不換，現行正式版維持不變。**
 候選接入 ?gui=ar082；11 張 PNG [映射](../assets/records/game_center_ar082_preview_assets.json) ／ [實裝 QA](../assets/records/game_center_ar082_preview_qa.json)。分類固定 24px 白圖示、48px 按鈕（選中橙 #A53B08、白字）、保留原類別及數量；手機橫捲且有細捲軸；收藏 44–48px 熱區、24px 空/實心圖。卡片 340:528 外形，程式排 14px 標題、12px 分類，四/三/二欄隨視口。空收藏圖 720×480 原始透明、程式排文案。預覽仍未獲熊隊長認可；正式預設不變。

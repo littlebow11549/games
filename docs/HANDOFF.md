@@ -18,9 +18,9 @@
 
 [AR-107｜三關第一版可玩 3D 場景候選，scene=ar107；正式不變、待認可](handoffs/2026-12-27-ar107-scene-preview.md)
 
-[AR-082｜GUI 11 張實裝 opt-in 預覽、Chrome 複測，正式不變](handoffs/2026-12-27-ar082-preview.md)
+[AR-082｜不換，維持現行正式版（使用者 2026-12-28）；預覽保留](handoffs/2026-12-27-ar082-preview.md)
 
-[AR-079｜GUI 審稿預覽實裝，?gui=ar079；正式不變](handoffs/2026-12-27-ar079-game-preview.md)
+[AR-079｜廢案（使用者 2026-12-28），預覽已從遊戲移除](handoffs/2026-12-27-ar079-game-preview.md)
 
 [AR-110 第 5 項｜Tripo 點數估價，條件式 910 點、現餘 2,890、實扣 0；未生成、待逐項核准](art-requests/2026-12-27_points-quote.md)
 
@@ -28,9 +28,9 @@
 
 [AR-110 第 3 項｜無盡之戰 AR-107 三張場景目標候選，待認可及 Claude 接入](handoffs/2026-12-27-ar107-scenes.md)
 
-[AR-110 第 2 項｜遊戲中心 GUI 11 張與第 3 頁 V2 候選交件，待 Claude 接入](handoffs/2026-12-27-ar082-components.md)
+[AR-110 第 2 項｜遊戲中心 GUI 11 張與第 3 頁 V2 候選交件，不採用](handoffs/2026-12-27-ar082-components.md)
 
-[AR-110 第 1 項｜無盡之戰 GUI 59 張候選元件交付，待 Claude 接入](handoffs/2026-12-27-ar079-components.md)
+[AR-110 第 1 項｜無盡之戰 GUI 59 張候選元件交付，已廢案](handoffs/2026-12-27-ar079-components.md)
 
 [勇氣超人｜BG-01～03 舊版 14 關三段、三語與掌心光波，4-1 已由 BG-01a 更新](handoffs/2026-12-27-brave-three-rush.md)
 

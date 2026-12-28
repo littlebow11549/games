@@ -132,10 +132,10 @@
 | AR-091 | 全部 | GUI 升級總表與共通規則，一款一份需求單（AR-077 到 AR-090） | **AR-077 星之旅途 V7 正式接入並已驗證上線（R6.6.2-gui7p1）；AR-078～090 共13款首輪總覽已交；AR-085 V5簡潔七圖示、AR-090 V2修正均已接入並驗證獨立公網預覽，待使用者認可；其餘逐款認可後才拆件** | [總表](gui-2026/README.md) | 各款自訂 |
 | AR-077 | 星之旅途 | GUI 全局升級，12 頁 | **V7 已認可並接入正式遊戲（R6.6.2-gui7p1）；五導覽＋17控制素材正式使用，Chrome 已驗收主要流程；其餘獨立元件／模型延後** | [需求單](gui-2026/AR-077_star-journey.md) | `games：04_idle_party/assets/source/pic/gui_v2/` |
 | AR-078 | 勇氣超人 | GUI 全局升級，8 頁 | **已接入正式版（2026-12-26；`?ui=old` 看回舊版）** | [需求單](gui-2026/AR-078_brave-guy.md) | `games：02_brave_guy/assets/source/pic/gui_v2/` |
-| AR-079 | 無盡之戰 | GUI 全局升級，13 頁 | **元件 59/59 已交付候選（AR-110 第 1 項，待 Claude 接入與熊隊長逐頁認可）** | [需求單](gui-2026/AR-079_endless-war.md) | `games：03_endless_war/assets/source/pic/gui_v2/` |
+| AR-079 | 無盡之戰 | GUI 全局升級，13 頁 | **廢案（使用者 2026-12-28 指示）：不接入、不再修改，原稿只留存檔** | [需求單](gui-2026/AR-079_endless-war.md) | `games：03_endless_war/assets/source/pic/gui_v2/` |
 | AR-080 | 衝啊小巴隊長 | GUI 全局升級，6 頁 | **五章 60 關地圖美術全部上線（2026-12-26），另含七道具、共用數字、「單獨挑戰」三顆按鈕；點擊連鎖與平衡後步數已正式上線；獨立 GUI 元件 v1（58 張）已正式上線** | [需求單](gui-2026/AR-080_pug-crew.md) | `games：01_memory_crash/crew/assets/source/pic/gui_v2/` |
 | AR-081 | 記憶水晶 | GUI 全局升級，6 頁 | **先不做：遊戲已由衝啊小巴隊長取代，總覽保留、不拆元件（2026-12-27）** | [需求單](gui-2026/AR-081_memory-crash.md) | `games：01_memory_crash/assets/source/pic/gui_v2/` |
-| AR-082 | 遊戲中心 | GUI 全局升級，3 頁 | **11/11 元件已接入 opt-in 預覽，三語 320/390/桌機 Chrome 通過，待熊隊長認可後正式** | [需求單](gui-2026/AR-082_game-center.md) | `games：assets/source/pic/gui_v2/` |
+| AR-082 | 遊戲中心 | GUI 全局升級，3 頁 | **不換：使用者 2026-12-28 決定維持現行正式版；元件與 `?gui=ar082` 預覽保留，不再推進** | [需求單](gui-2026/AR-082_game-center.md) | `games：assets/source/pic/gui_v2/` |
 | AR-083 | 聖誕星願 | GUI 全局升級，3 頁 | **已接入正式版（2026-12-26）** | [需求單](gui-2026/AR-083_christmas-star.md) | `cms_system：event/20261204_christmas_star/assets/source/gui_v2/` |
 | AR-084 | 魔幻卡包 | GUI 全局升級，3 頁 | **已接入正式版（2026-12-26）** | [需求單](gui-2026/AR-084_card-pack.md) | `cms_system：event/20261118_card_pack/assets/source/gui_v2/` |
 | AR-085 | 幸運轉盤 | GUI 全局升級，3 頁 | **已接入正式版，含 V5 圖示與按下狀態（2026-12-26）** | [需求單](gui-2026/AR-085_lucky-wheel.md) | `cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/` |

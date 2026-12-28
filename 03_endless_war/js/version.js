@@ -3,7 +3,7 @@
 // 全部使用同一個版本鍵；各模組之間的 import 一律寫不帶 ?v= 的相對路徑，由 import map 補上。
 // 新增或刪除 js 檔時必須同步更新 MODULES；tools/tests/version.test.mjs 會比對磁碟上的檔案。
 (function (g) {
-  const VERSION = '20261227ar107b2';
+  const VERSION = '20261228a';
   const MODULES = [
     'world/ar107-atmosphere.js', 'world/ar107-materials-v2.js', 'world/tripo4.js', 'world/four.js', 'world/four-mini.js', 'world/four-paoxiao.js', 'world/four-kui.js', 'world/four-dijiang.js',
     'main.js', 'ui/hex.js',
@@ -28,7 +28,7 @@
   const jsBase = new URL('./', here);
   const root = new URL('../', jsBase);
   const imports = { three: new URL(`vendor/three/three.module.min.js?v=${VERSION}`, root).href };
-  for (const m of MODULES) { const u = new URL(m, jsBase).href; imports[u] = `${u}?v=${VERSION}${new URLSearchParams(location.search).get("gui") === "ar079" && ["main.js","ui/worldmap.js"].includes(m) ? "&ar079=preview1" : ""}`; }
+  for (const m of MODULES) { const u = new URL(m, jsBase).href; imports[u] = `${u}?v=${VERSION}`; }
   document.write(`<script type="importmap">${JSON.stringify({ imports })}<\/script>`);
   document.write(`<style id="art-vars">:root{${Object.entries(ART_CSS).map(([k, v]) => `--${k}:url("${new URL(`assets/runtime/pic/${v}.png`, root).href}?v=${VERSION}")`).join(';')}}</style>`);
   document.write(`<link rel="stylesheet" href="${new URL('css/game.css', root).href}?v=${VERSION}">`);

@@ -127,9 +127,8 @@ export function initPreload(version) {
     if (!globalThis.EW_ASSETS) return;
     // Warm compressed GLBs. Decode the current opponent during stage preparation.
     const mode=fourMode();
-    const guiPreview = new URLSearchParams(location.search).get('gui') === 'ar079';
     paths = Object.keys(globalThis.EW_ASSETS).filter(p => selectedBeast(p,mode) &&
-      (guiPreview || !p.includes('/gui_ar079/')) && (shipoOn() || !p.includes('/model06')) &&
+      (shipoOn() || !p.includes('/model06')) &&
       (artOn() || !p.includes('/terrain-v2/')) && (terrainOn() || !p.includes('/terrain-v1/')) && !p.includes('/terrain-ar107-v2/'));
     if (controlled) {
       try {

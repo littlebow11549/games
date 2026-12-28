@@ -14,7 +14,7 @@ export const ZONES = [
 ];
 
 /** el：#worldmap。isOpen(zone)→bool；onZone(zone) 進入作戰簡報；onLocked(zone) 點到鎖住的區（音效等）。 */
-export function mountWorldMap(el, { version, isOpen, onZone, shards = () => null, onLocked = () => {}, markerState = () => null }) {
+export function mountWorldMap(el, { version, isOpen, onZone, shards = () => null, onLocked = () => {} }) {
   const url = (p) => `assets/runtime/pic/ui/worldmap/${p}?v=${version}`;
   const scroll = el.querySelector('.wm-scroll'), stage = el.querySelector('.wm-stage'), bg = stage.querySelector('.wm-bg');
   const nodes = stage.querySelector('.wm-nodes'), hint = el.querySelector('.wm-hint'), count = el.querySelector('.wm-count'), shardInfo = el.querySelector('.wm-shards');
@@ -33,9 +33,6 @@ export function mountWorldMap(el, { version, isOpen, onZone, shards = () => null
       if (z.hidden && !ok) continue;
       shown++; if (ok) open++;
       const b = document.createElement('button'); b.type = 'button'; b.className = `wm-node${ok ? ' open' : ' locked'}`; b.dataset.zone = String(z.zone);
-      if (document.documentElement.dataset.guiAr079 === '1') {
-        b.dataset.guiMarker = markerState(z.zone) || (ok ? 'available' : 'locked');
-      }
       b.style.left = `${(z.x / MAP_W) * 100}%`; b.style.top = `${(z.y / MAP_H) * 100}%`;
       if (!ok) b.setAttribute('aria-disabled', 'true');
       const name = t(`menu.area.${z.zone}`);

@@ -904,6 +904,7 @@ R1 已接入評測。近遠各四份 GLB，詳見[遊戲比對與動作驗收](.
 
 
 ## AR-079 GUI Preview (2026-12-27)
+**廢案（使用者 2026-12-28 指示）。** 預覽接線、樣式與執行檔副本已移除，原稿只留存檔。
 Opt-in only via ?gui=ar079. Existing artwork, seven battle keys, joystick, world map/character art and mechanics are unchanged. Scope: UI surface mapping, semantic state labels, preserved image apertures; staging preview before visual approval. Shared skills: threejs-game-ui-designer, game-ui-art, mobile-viewport; no new model/audio/art generation.
 
 
