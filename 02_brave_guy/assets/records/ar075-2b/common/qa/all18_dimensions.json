@@ -1,0 +1,366 @@
+{
+  "brave_guy_atmo_decal_village.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "598bc20775b29a465bc6aba539521d4c005f5dfbe57ca1ab7499fc9c653d46db",
+    "alpha_min": 0,
+    "transparent_fraction": 0.8093810081481934,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cell_nonzero": [
+      73399,
+      70479,
+      76355,
+      78414,
+      52842,
+      91503,
+      42530,
+      12029,
+      11263,
+      33461,
+      25385,
+      76783,
+      41671,
+      24638,
+      45017,
+      43745
+    ]
+  },
+  "brave_guy_atmo_haze_smoke.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "9823fcd61e35a5c4536b1cf1ffaf52c60aa33b337a368189eb937d10b5ed03ec",
+    "min": 0,
+    "max": 212,
+    "boundary_max": 0,
+    "horizontal_seam_max": 0
+  },
+  "brave_guy_atmo_light_lamp_pool.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "8b2d4f31441671c52aa3194f9215d1e6b4a30e3090213e43ba8851cef514258f",
+    "min": 0,
+    "max": 255,
+    "boundary_max": 0,
+    "horizontal_seam_max": 0
+  },
+  "brave_guy_atmo_medallion_forest.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "02ec34d1526982d7bbbf9975c1a499a78ad4e4551754b93412110238e6231472",
+    "alpha_min": 0,
+    "transparent_fraction": 0.2876091003417969,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "brave_guy_atmo_mist_ground.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "ceac84d1fb3c0b5782d50c1824261170b90e5cab869871606a52d04b4c143889",
+    "min": 0,
+    "max": 173,
+    "boundary_max": 120,
+    "horizontal_seam_max": 0
+  },
+  "brave_guy_atmo_beam_window.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "3a97810a69285eae1f6cae71f7acd8a5cb0e51a984202974cb1d6cb21a9fb137",
+    "min": 0,
+    "max": 255,
+    "boundary_max": 0
+  },
+  "brave_guy_atmo_decal_lobby.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "c8b50070a8ad9a94bd706c5c979565a70f55b88b6bb7b82fa4e51a0c9a598e4b",
+    "transparent_fraction": 0.8097324371337891,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cells_nonzero": [
+      95105,
+      87318,
+      80413,
+      78662,
+      38535,
+      34183,
+      25001,
+      51796,
+      21990,
+      21412,
+      20038,
+      31874,
+      98665,
+      79773,
+      15039,
+      18236
+    ],
+    "cell_boundary_max": 0
+  },
+  "brave_guy_atmo_light_window_tall.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "7248408ac20371fe6b16e7923d9477aa3f15b707eb879cad4bb40da9fb343294",
+    "min": 0,
+    "max": 238,
+    "boundary_max": 0
+  },
+  "brave_guy_atmo_medallion_office.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "a39dd96c77c1fd6d4442ec597f8fe56344afa6126d0dae143d94942e13fa5726",
+    "transparent_fraction": 0.28630948066711426,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "brave_guy_atmo_plants_office.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "0c0aeceb3a6cde315b33fea314a36fcc8cc9477c9c5f41bf14d6582c313c777f",
+    "transparent_fraction": 0.5554952621459961,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cells_nonzero": [
+      252347,
+      161566,
+      273207,
+      180203,
+      189627,
+      199020,
+      200340,
+      255205,
+      152873
+    ],
+    "cell_boundary_max": 0
+  },
+  "brave_guy_atmo_decal_school.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "b548333a32157e2cd3b8c1e335ad0885fae959469ead63f76bd0be2a4912e51d",
+    "transparent_fraction": 0.7853269577026367,
+    "cell_nonzero": [
+      81146,
+      62412,
+      55265,
+      59067,
+      36225,
+      37328,
+      12396,
+      10223,
+      101627,
+      119397,
+      54430,
+      69429,
+      43209,
+      32887,
+      78367,
+      46996
+    ],
+    "cell_boundary_max": 0
+  },
+  "brave_guy_atmo_light_fence.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "69c7edb8f14929ffe8225e14b6060a23b65aef15e54495e4b4e35654e2f1bd6b",
+    "min": 0,
+    "max": 226,
+    "boundary_max": 0,
+    "seam_lr": 0,
+    "seam_tb": 0
+  },
+  "brave_guy_atmo_light_leaves.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "b53a5a3e6178fbd2c14ff0af8697d67396980298c69e01bb0e0362cd6333d73e",
+    "min": 0,
+    "max": 224,
+    "boundary_max": 193,
+    "seam_lr": 0,
+    "seam_tb": 0
+  },
+  "brave_guy_atmo_air_particles.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "03fb27582a48455118df263672d86fe3fc010e49125a2548e97210f0bdd8e5cd",
+    "transparent_fraction": 0.7517895698547363,
+    "cell_nonzero": [
+      70493,
+      73278,
+      72487,
+      75398,
+      49902,
+      47579,
+      30323,
+      28631,
+      56509,
+      24829,
+      94828,
+      94120,
+      64766,
+      71305,
+      92954,
+      93668
+    ],
+    "cell_boundary_max": 0
+  },
+  "brave_guy_atmo_edge_grime.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "7ebeeb9778fc77075efcfaab27e73eea0a32c249155c2af84e21e79d06d3cdb9",
+    "transparent_fraction": 0.6776833534240723,
+    "seam_lr_rgba_max": 0,
+    "strip_nonzero": [
+      186077,
+      210983,
+      176175,
+      211590,
+      117949,
+      147977,
+      139975,
+      161168
+    ],
+    "strip_boundary_topbottom_max": 0
+  },
+  "brave_guy_atmo_flowers_day.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "be341d52c7fb0d2594e8840ee0283b0f3035f705f6c4215c724c54c21b49a5a0",
+    "transparent_fraction": 0.6053121089935303,
+    "cell_nonzero": [
+      179243,
+      228128,
+      238875,
+      154300,
+      178821,
+      155917,
+      178162,
+      216307,
+      125688
+    ],
+    "cell_boundary_max": 0
+  },
+  "brave_guy_atmo_hanging_school.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "3cac2fead47e85243e1f612271c5bc6dd0bba05f6c4ce3c5e41edbe9f2ca6f30",
+    "transparent_fraction": 0.7677125930786133,
+    "cell_nonzero": [
+      36000,
+      35607,
+      35965,
+      35803,
+      17314,
+      17092,
+      17129,
+      17134,
+      68426,
+      56421,
+      67282,
+      43553,
+      132911,
+      125749,
+      130309,
+      137589
+    ],
+    "cell_boundary_max": 0
+  },
+  "brave_guy_atmo_wall_outdoor.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "3335885a585696e56f4030cbaf9361bda5c6dd1518bdc81373d391effed4f9bb",
+    "transparent_fraction": 0.6290926933288574,
+    "cell_nonzero": [
+      89016,
+      44624,
+      68724,
+      34798,
+      135749,
+      116946,
+      134857,
+      122708,
+      113773,
+      54384,
+      106958,
+      66345,
+      162364,
+      159135,
+      86844,
+      58473
+    ],
+    "cell_boundary_max": 0
+  }
+}

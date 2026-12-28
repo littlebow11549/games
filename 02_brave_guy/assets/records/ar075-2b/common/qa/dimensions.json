@@ -1,0 +1,128 @@
+{
+  "brave_guy_atmo_air_particles.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "03fb27582a48455118df263672d86fe3fc010e49125a2548e97210f0bdd8e5cd",
+    "transparent_fraction": 0.7517895698547363,
+    "cell_nonzero": [
+      70493,
+      73278,
+      72487,
+      75398,
+      49902,
+      47579,
+      30323,
+      28631,
+      56509,
+      24829,
+      94828,
+      94120,
+      64766,
+      71305,
+      92954,
+      93668
+    ],
+    "cell_boundary_max": 0
+  },
+  "brave_guy_atmo_edge_grime.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "7ebeeb9778fc77075efcfaab27e73eea0a32c249155c2af84e21e79d06d3cdb9",
+    "transparent_fraction": 0.6776833534240723,
+    "seam_lr_rgba_max": 0,
+    "strip_nonzero": [
+      186077,
+      210983,
+      176175,
+      211590,
+      117949,
+      147977,
+      139975,
+      161168
+    ],
+    "strip_boundary_topbottom_max": 0
+  },
+  "brave_guy_atmo_flowers_day.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "be341d52c7fb0d2594e8840ee0283b0f3035f705f6c4215c724c54c21b49a5a0",
+    "transparent_fraction": 0.6053121089935303,
+    "cell_nonzero": [
+      179243,
+      228128,
+      238875,
+      154300,
+      178821,
+      155917,
+      178162,
+      216307,
+      125688
+    ],
+    "cell_boundary_max": 0
+  },
+  "brave_guy_atmo_hanging_school.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "3cac2fead47e85243e1f612271c5bc6dd0bba05f6c4ce3c5e41edbe9f2ca6f30",
+    "transparent_fraction": 0.7677125930786133,
+    "cell_nonzero": [
+      36000,
+      35607,
+      35965,
+      35803,
+      17314,
+      17092,
+      17129,
+      17134,
+      68426,
+      56421,
+      67282,
+      43553,
+      132911,
+      125749,
+      130309,
+      137589
+    ],
+    "cell_boundary_max": 0
+  },
+  "brave_guy_atmo_wall_outdoor.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "3335885a585696e56f4030cbaf9361bda5c6dd1518bdc81373d391effed4f9bb",
+    "transparent_fraction": 0.6290926933288574,
+    "cell_nonzero": [
+      89016,
+      44624,
+      68724,
+      34798,
+      135749,
+      116946,
+      134857,
+      122708,
+      113773,
+      54384,
+      106958,
+      66345,
+      162364,
+      159135,
+      86844,
+      58473
+    ],
+    "cell_boundary_max": 0
+  }
+}
