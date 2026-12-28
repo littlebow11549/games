@@ -159,3 +159,94 @@ test('both production and unlocked entry use the approved stride without a previ
     assert.equal(usePlayerStride(search),false,search);
   }
 });
+
+for (const role of ['nightmare', 'angel_playable']) {
+  test(role+' keeps the elbow or hem together through a complete step on each side', async () => {
+    const cfg=models[role], {scene,animations}=await loadRig(cfg.url);
+    const box=new T.Box3().setFromObject(scene), height=box.max.y-box.min.y;
+    const mesh=scene.getObjectByProperty('isSkinnedMesh',true);
+    const {index,attributes}=mesh.geometry, up=new T.Vector3(0,1,0);
+    // Measure edges in the actual problem area, including duplicated UV seams.
+    const points=Array.from({length:attributes.position.count},(_,i)=>{
+      const p=new T.Vector3().fromBufferAttribute(attributes.position,i).applyMatrix4(mesh.matrixWorld);
+      p.y-=box.min.y;
+      p.applyAxisAngle(up,cfg.rotationY||0).divideScalar(height);
+      const inside=role==='nightmare'
+        ? p.y>.59 && p.y<.7 && Math.abs(p.x)>.036 && p.z>-.005
+        : p.y>.44 && p.y<.54 && Math.abs(p.x)<.116 && p.z>-.032;
+      return inside ? p : null;
+    });
+    const edges=[], vertices=new Set();
+    for (let i=0;i<index.count;i+=3) for (let k=0;k<3;k++) {
+      const a=index.getX(i+k), b=index.getX(i+(k+1)%3);
+      if (!points[a] || !points[b]) continue;
+      vertices.add(a);
+      vertices.add(b);
+      edges.push([a,b,points[a].distanceTo(points[b])]);
+    }
+    assert.ok(vertices.size>800, 'bind pose region missing');
+    const source=T.AnimationClip.findByName(animations,cfg.clips.run);
+    const gaits=buildPlayerStride(T,scene,source,role,cfg.rotationY);
+    prepareStrideSkin(T,scene,role,box)(1);
+    const mixer=new T.AnimationMixer(scene);
+    for (const [mode,gait] of Object.entries(gaits)) {
+      mixer.clipAction(polishActorClip(T,scene,gait.clip,role,'run')).play();
+      let worst=0;
+      for (let n=0;n<36;n++) {
+        mixer.setTime(n/36);
+        scene.updateMatrixWorld(true);
+        for (const i of vertices) {
+          mesh.getVertexPosition(i,points[i]).applyMatrix4(mesh.matrixWorld).divideScalar(height);
+        }
+        for (const [a,b,rest] of edges) worst=Math.max(worst,points[a].distanceTo(points[b])-rest);
+      }
+      assert.ok(worst<(mode==='run' ? .02 : .012),mode+' maximum edge extension '+worst);
+      mixer.stopAllAction();
+    }
+  });
+
+  test(role+' blends the displayed skin on entry, interruption and return to attacks', async () => {
+    const {scene}=await loadRig(models[role].url);
+    const mesh=scene.getObjectByProperty('isSkinnedMesh',true), original=mesh.geometry;
+    const root=new T.Group(), mixer=new T.AnimationMixer(root);
+    const action=name=>mixer.clipAction(new T.AnimationClip(name,1,[]));
+    const actor=Object.assign(Object.create(GltfVisual.prototype),{
+      root,mixer,kind:role,newStride:true,actions:{idle:action('idle'),attack:action('attack')},
+      useStrideSkin:prepareStrideSkin(T,scene,role,new T.Box3().setFromObject(scene)),
+      gaits:{walk:{action:action('walk'),stride:1.5,offset:0},run:{action:action('run'),stride:3,offset:0}}
+    });
+    actor.transition=new PoseTransition(T,mixer,[...Object.values(actor.actions),
+      actor.gaits.walk.action,actor.gaits.run.action]);
+    actor.play('idle');
+    actor.playLocomotion(8.6);
+    actor.update(0);
+    assert.equal(mesh.geometry,original);
+    actor.update(.045);
+    const partial=actor.skinAmount;
+    assert.ok(partial>0 && partial<1);
+    assert.equal(mesh.geometry.morphAttributes,original.morphAttributes);
+    actor.play('attack');
+    actor.update(0);
+    assert.equal(actor.skinAmount,partial);
+    actor.update(.01);
+    const back=actor.skinAmount;
+    assert.ok(back>0 && back<partial);
+    actor.playLocomotion(1.7);
+    actor.update(0);
+    assert.equal(actor.skinAmount,back);
+    actor.update(.1);
+    assert.equal(actor.skinAmount,1);
+    actor.play('attack');
+    actor.update(.1);
+    assert.equal(mesh.geometry,original);
+    for (const t of [.01,.2,.5,.8,.99]) {
+      actor.useStrideSkin(t);
+      const w=mesh.geometry.attributes.skinWeight;
+      for (let i=0;i<w.count;i++) {
+        const {x,y,z,w:last}=new T.Vector4().fromBufferAttribute(w,i);
+        assert.ok(Math.min(x,y,z,last)>=0 && Math.abs(x+y+z+last-1)<1e-4);
+      }
+    }
+    actor.useStrideSkin.dispose();
+  });
+}

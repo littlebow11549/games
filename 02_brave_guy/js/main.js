@@ -57,7 +57,7 @@ import * as THREE from '../vendor/three/three.module.min.js';
 import { buildWorld, ARENA_RADIUS } from './world.js?v=20261226duo';
 import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261226duo';
 import { punchTiming } from './protagonist-punch.js?v=20261226duo';
-import { createVisual, loadModel } from './visuals.js?v=20261228gait2';
+import { createVisual, loadModel } from './visuals.js?v=20261228skin1';
 import { createActorShadows } from './actor-shadows.js?v=20261226duo';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261226duo';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261226duo';

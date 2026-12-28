@@ -14,14 +14,11 @@ function skinCopy(T, geometry) {
   return copy;
 }
 
-function separateSleeves(T, mesh, box, kind) {
-  const geometry = mesh.geometry;
-  const {position, skinIndex, skinWeight} = geometry.attributes;
-  if (!geometry.index || !skinIndex || !skinWeight) return geometry;
-
-  // Only join vertices below the elbows, including duplicates at UV seams.
-  const height = box.max.y - box.min.y;
-  const elbowCut = kind === 'nightmare' ? .62 : .603;
+// A height band separates touching surfaces while keeping UV seam duplicates
+// together. Use the bind pose so the result is independent of the first frame.
+function regions(T, mesh, box, top) {
+  const {position, skinIndex, skinWeight} = mesh.geometry.attributes;
+  const height = box.max.y-box.min.y;
   const parent = new Int32Array(position.count).fill(-1);
   const point = new T.Vector3(), seams = new Map();
   const root = i => {
@@ -37,14 +34,14 @@ function separateSleeves(T, mesh, box, kind) {
   for (let i = 0; i < position.count; ++i) {
     point.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
     const level = (point.y - box.min.y) / height;
-    if (level < .36 || level >= elbowCut) continue;
+    if (level < .36 || level >= top) continue;
     // A numeric seam key avoids thousands of allocations per character.
     point.multiplyScalar(1e5 / height).round();
     const key = (point.x * 131072 + point.y) * 131072 + point.z;
     parent[i] = seams.get(key) ?? i;
     seams.set(key, i);
   }
-  const indices = geometry.index.array;
+  const indices = mesh.geometry.index.array;
   for (let i = 0; i < indices.length; i += 3) {
     const a = indices[i], b = indices[i+1], c = indices[i+2];
     join(a, b);
@@ -67,7 +64,18 @@ function separateSleeves(T, mesh, box, kind) {
       group.weight += side[skinIndex.getComponent(i, k)] * skinWeight.getComponent(i, k);
     }
   }
-  const large = [...groups.values()].filter(g => g.vertices.length > 300);
+  return {large:[...groups.values()].filter(g => g.vertices.length > 300), side};
+}
+
+function separateSleeves(T, mesh, box, kind) {
+  const geometry = mesh.geometry;
+  const {position, skinIndex, skinWeight} = geometry.attributes;
+  if (!geometry.index || !skinIndex || !skinWeight) return geometry;
+
+  const height = box.max.y - box.min.y;
+  const elbowCut = kind === 'nightmare' ? .635 : .603;
+  const point = new T.Vector3();
+  const {large, side} = regions(T, mesh, box, elbowCut);
   const arms = large.filter(g => Math.abs(g.weight) > .12 * g.vertices.length);
   if (arms.length !== 2 || arms[0].weight * arms[1].weight >= 0) return geometry;
   const hands = mesh.skeleton.bones.map(b => /Hand$/.test(b.name));
@@ -81,10 +89,11 @@ function separateSleeves(T, mesh, box, kind) {
     if (arm && wrist < 0) return geometry;
     const forearm = mesh.skeleton.bones.findIndex((b, k) => /ForeArm$/i.test(b.name) && side[k] === arm);
     const upper = mesh.skeleton.bones.findIndex((b, k) => /(?:Left|Right|_)Arm$/.test(b.name) && side[k] === arm);
-    // The left glove of Nightmare has large patches with no arm weights.
-    // Blend from the relaxed wrist to the elbow using the bind pose heights.
-    const rebuild = arm && forearm >= 0 && upper >= 0 && group.vertices.some(i =>
-      [0,1,2,3].every(k => !skinWeight.getComponent(i,k) || side[skinIndex.getComponent(i,k)] !== arm));
+    // Both of Nightmare's sleeves need the same falloff. Keep the existing
+    // fallback for rigs with patches of missing arm weights.
+    const rebuild = arm && forearm >= 0 && upper >= 0 && (kind === 'nightmare' ||
+      group.vertices.some(i => [0,1,2,3].every(k =>
+        !skinWeight.getComponent(i,k) || side[skinIndex.getComponent(i,k)] !== arm)));
     const wristY = rebuild && mesh.skeleton.bones[wrist].getWorldPosition(point).y;
     const elbowY = rebuild && mesh.skeleton.bones[forearm].getWorldPosition(point).y;
     for (const i of group.vertices) {
@@ -106,8 +115,41 @@ function separateSleeves(T, mesh, box, kind) {
       }
     }
   }
+  if (kind === 'nightmare') fitElbows(T, mesh, copy, box);
   if (kind === 'angel_playable') smoothHem(T, mesh, copy, box);
   return copy;
+}
+
+// Above the armpit the sleeve and torso are one surface. Continue both
+// upper-arm weights across the seam, then taper into the shoulder cap.
+function fitElbows(T, mesh, copy, box) {
+  const {position, skinIndex, skinWeight} = copy.attributes;
+  const joints = ['Spine','Chest','LeftArm','RightArm','LeftForeArm','RightForeArm']
+    .map(name => mesh.skeleton.bones.findIndex(b => b.name === 'mixamorig'+name));
+  if (joints.includes(-1)) return;
+  const [spine,chest,left,right,foreL,foreR] = joints;
+  const height = box.max.y-box.min.y, point = new T.Vector3();
+  const smooth = T.MathUtils.smoothstep;
+  for (let i=0; i<position.count; ++i) {
+    point.fromBufferAttribute(position,i).applyMatrix4(mesh.matrixWorld);
+    const y = (point.y-box.min.y)/height;
+    if (y < .595 || y > .725 || point.z < 0) continue;
+    // The left and right sleeves on this mesh are offset from the rig centre.
+    const x = point.x/height+.032;
+    const arm = x>0 ? left : right, fore = x>0 ? foreL : foreR;
+    const along = smooth(y,.595,.635);
+    const reach = smooth(Math.abs(x),.039,.085)*(1-smooth(y,.68,.725));
+    let start = 0;
+    for (let k=0; k<4; ++k) {
+      const joint = skinIndex.getComponent(i,k);
+      if (joint===arm || joint===fore) start+=skinWeight.getComponent(i,k);
+    }
+    const sleeve = y<.635 ? T.MathUtils.lerp(Math.min(1, start), reach, along) : reach;
+    const elbow = 1-smooth(y,.561,.625);
+    const body = smooth(y,.565,.66);
+    skinIndex.setXYZW(i,arm,fore,chest,spine);
+    skinWeight.setXYZW(i,sleeve*(1-elbow),sleeve*elbow,(1-sleeve)*body,(1-sleeve)*(1-body));
+  }
 }
 
 // Angel's adjacent hem vertices jump from 100% hips to 100% thigh. Blend
@@ -120,20 +162,31 @@ function smoothHem(T, mesh, copy, box) {
   const [hips, left, right] = joints;
   const height = box.max.y - box.min.y;
   const point = new T.Vector3();
+  // The hem is a separate ring just below the waistband. The other large
+  // components here extend down into the legs or belong to the hair / arms.
+  const skirt = new Set();
+  for (const group of regions(T, mesh, box, .49).large) {
+    const above = group.vertices.every(i =>
+      point.fromBufferAttribute(position,i).applyMatrix4(mesh.matrixWorld).y > box.min.y+.435*height);
+    if (above) for (const i of group.vertices) skirt.add(i);
+  }
   const hip = mesh.skeleton.bones[hips].getWorldPosition(new T.Vector3());
   const axis = mesh.skeleton.bones[left].getWorldPosition(new T.Vector3())
     .sub(mesh.skeleton.bones[right].getWorldPosition(point)).normalize();
   for (let i = 0; i < position.count; ++i) {
     point.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
     const y = (point.y - box.min.y) / height;
-    if (y < .375 || y > .5) continue;
+    if (y < .325 || y > .52) continue;
     let mask = 0;
     for (let k = 0; k < 4; ++k) {
       if (joints.includes(skinIndex.getComponent(i,k))) mask += skinWeight.getComponent(i,k);
     }
-    if (mask < .99) continue;
-    const thigh = 1 - T.MathUtils.smoothstep(y, .39, .49);
-    const side = T.MathUtils.smoothstep(point.sub(hip).dot(axis)/height, -.04, .04);
+    if (mask < .85) continue;
+    const cloth = skirt.has(i);
+    const thigh = cloth ? .30*(1-T.MathUtils.smoothstep(y,.447,.495)) :
+      1 - T.MathUtils.smoothstep(y,.325,.506);
+    const width = cloth ? .053 : .033;
+    const side = T.MathUtils.smoothstep(point.sub(hip).dot(axis)/height, -width, width);
     skinIndex.setXYZW(i, hips, left, right, 0);
     skinWeight.setXYZW(i, 1-thigh, thigh*side, thigh*(1-side), 0);
   }
@@ -141,7 +194,7 @@ function smoothHem(T, mesh, copy, box) {
 
 // While a punch interrupts a stride, neither endpoint skin fits the blended
 // pose. Interpolate only the changed vertices over the short transition.
-function makeBlend(T, original, stride) {
+function makeBlend(T, original, stride, continuous) {
   const a = original.attributes, b = stride.attributes;
   const changed = [];
   for (let i=0; i<a.skinWeight.count; ++i) {
@@ -154,9 +207,42 @@ function makeBlend(T, original, stride) {
     }
   }
   const mixed = skinCopy(T, original);
+  if (continuous) {
+    // PoseTransition already fades these channels to zero during entry.
+    // Keep them bound on the way out so they don't pop on the last frame.
+    mixed.morphAttributes = original.morphAttributes;
+    mixed.morphTargetsRelative = original.morphTargetsRelative;
+  }
   const {skinIndex, skinWeight} = mixed.attributes;
   const weights = new Float32Array(8), bones = new Uint16Array(8);
-  return amount => {
+  // More than four distinct influences cannot be passed to the shader.
+  // Fade each endpoint down to its two strongest joints before crossing
+  // between them. Sorting the four largest every frame makes ties jump.
+  const bridges = new Map();
+  function reduce(attr, i) {
+    const [p,q] = [0,1,2,3].sort((j,k) =>
+      attr.skinWeight.getComponent(i,k) - attr.skinWeight.getComponent(i,j));
+    const wp = attr.skinWeight.getComponent(i,p), wq = attr.skinWeight.getComponent(i,q);
+    return {p,q,w:wp/(wp+wq)};
+  }
+  function onEndpoint(attr,i,pair,t) {
+    for (let k=0;k<4;k++) {
+      const w = k===pair.p ? pair.w : k===pair.q ? 1-pair.w : 0;
+      skinIndex.setComponent(i,k,attr.skinIndex.getComponent(i,k));
+      skinWeight.setComponent(i,k,T.MathUtils.lerp(attr.skinWeight.getComponent(i,k),w,t));
+    }
+  }
+  function bridge(i, t) {
+    if (!bridges.has(i)) bridges.set(i,[reduce(a,i),reduce(b,i)]);
+    const [from,to] = bridges.get(i);
+    if (t<.2) return onEndpoint(a,i,from,t*5);
+    if (t>.8) return onEndpoint(b,i,to,(1-t)*5);
+    const u = Math.min(1, (t-.2)/.6);
+    skinIndex.setXYZW(i, a.skinIndex.getComponent(i,from.p),a.skinIndex.getComponent(i,from.q),
+      b.skinIndex.getComponent(i,to.p),b.skinIndex.getComponent(i,to.q));
+    skinWeight.setXYZW(i,(1-u)*from.w,(1-u)*(1-from.w),u*to.w,u*(1-to.w));
+  }
+  function blend(amount) {
     for (const i of changed) {
       let count = 0;
       for (let k=0; k<8; ++k) {
@@ -172,6 +258,10 @@ function makeBlend(T, original, stride) {
           count++;
         }
         weights[j] += weight;
+      }
+      if (continuous && count>4) {
+        bridge(i,amount);
+        continue;
       }
       // Merge duplicates before retaining the four strongest joints per vertex.
       while (count>4) {
@@ -190,7 +280,9 @@ function makeBlend(T, original, stride) {
     }
     skinIndex.needsUpdate = skinWeight.needsUpdate = true;
     return mixed;
-  };
+  }
+  blend.dispose = () => mixed.dispose();
+  return blend;
 }
 
 export function prepareStrideSkin(T, model, kind, box) {
@@ -203,15 +295,20 @@ export function prepareStrideSkin(T, model, kind, box) {
     const stride = corrected.get(original);
     if (stride !== original) swaps.push({mesh, original, stride});
   });
-  return amount => {
+  const continuous = kind === 'nightmare' || kind === 'angel_playable';
+  const apply = amount => {
     for (const swap of swaps) {
       const {mesh, original, stride} = swap;
       if (amount <= 0) mesh.geometry = original;
       else if (amount >= 1) mesh.geometry = stride;
       else {
-        swap.blend ??= makeBlend(T, original, stride);
+        swap.blend ??= makeBlend(T, original, stride, continuous);
         mesh.geometry = swap.blend(amount);
       }
     }
   };
+  apply.dispose = () => {
+    for (const {blend} of swaps) blend?.dispose();
+  };
+  return apply;
 }

@@ -176,3 +176,21 @@ PR74合併aa88dfa07799834b750c546b0aae94b175672355；全站後續部署519167139
 ### 貼到新對話
 
 接手《勇氣超人》BG-05，五角色走跑已在 c008150 正式上線，請依動作交接複測實體手機。
+
+<a id="bg-05a"></a>
+
+## BG-05a　2026-12-28 小天使衣襬與惡夢超人手肘
+
+玩家要求與五種角色步態一起直接推正式，交付全關卡選單。中央、總監及 game-character 承辦 Codex，獨立 game-qa 複核 review。分支 codex/brave-skin-live 基於預設分支 44005b1。沿用原入口標題多語設定、走跑速度、招式判定、非玩家角色和一般存檔。快取 20261228skin1。
+
+- **實裝**　02_brave_guy/js/player-skin.js 在綁定姿勢分離小天使裙襬和大腿，腰帶固定，裙襬前緣隨左右腿漸變。惡夢超人兩側袖口、肘彎及上臂重新分配骨骼權重。js/visuals.js 在兩者起跑、急停、攻擊與重新移動時從當下比例銜接。過渡時保留原修形軌，遇四骨上限先淡出較弱權重，修正浮點加總造成的微小負值。原 GLB、出拳片段與其他角色素材不變。
+- **載入鏈**　index.html、play.html、motion-review.html、js/main.js、js/visuals.js 及 js/motion-review.js 更新快取鍵。一般入口與測試入口皆使用新版。既有舊版對照參數不變。
+- **自驗**　tools/player-stride.test.mjs 增加四項測試，走跑各 36 時點，檢查綁定姿勢選區的網格邊額外拉伸與中途反向。惡夢雙肘區跑步最大值由身高 7.985% 降至 1.718%，小天使腰及衣襬區由 3.189% 降至 1.396%。同鏡正側背面複查抬膝與擺臂。Node 測試 375/375 通過。閘門 03～12 自動檢查通過，01、02、13、14 無自動判定，保留人工紀錄。本機 Chromium 390×844 觸控模擬已驗五角色實戰走跑、停步、16 關選單及存檔隔離。
+- **獨立 QA**　實際 GLB 五種角色九組跑轉攻擊、回跑，另查兩角色急停與出拳途中改走再跑。兩角色 11 組過渡權重含 0.2、0.8 邊界均非負。100 相位量測惡夢 13242–13247 邊額外拉伸由 7.98% 降至 0.37%，小天使 11700–11716 邊由 3.73% 降至 1.16%。這是指定兩條邊的數值，整區最大值見自驗。NPC 原網格未變，學生、上班族、勇氣超人各九個過渡取樣權重與索引逐值相同。
+- **LIB-01**　查預設分支、技能庫、收件庫與既有交接。採 E30、E47、scene-review、threejs-gltf-loading、game-workflow、threejs-qa-release。更新 game-library/USAGE.md。方法已同步至 [共用技能庫 E30 c24ecaa](https://github.com/littlebow11549/skill-library/commit/c24ecaa)，檢核零錯。無新外部收件、影片、素材或缺件。
+- [正式入口](https://littlebow11549.github.io/games/02_brave_guy/?v=20261228skin1) · [全 16 關選單](https://littlebow11549.github.io/games/02_brave_guy/?dev=all&previewStage=all&v=20261228skin1) · [小天使斜前方慢動作](https://littlebow11549.github.io/games/02_brave_guy/motion-review.html?role=angel_playable&action=run&view=three&speed=0.5&v=20261228skin1) · [惡夢超人側面慢動作](https://littlebow11549.github.io/games/02_brave_guy/motion-review.html?role=nightmare&action=run&view=side&speed=0.5&v=20261228skin1)。
+- BG-05a ████████░░ 80%（8/10），程式、自測及獨立 QA 完成，待正式站驗證與實體手機複測。
+
+### 貼到新對話
+
+接手《勇氣超人》BG-05a，讀動作交接與 codex/brave-skin-live 的 20261228skin1，確認正式站部署並複測手機走跑。

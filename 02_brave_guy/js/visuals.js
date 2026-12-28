@@ -3,8 +3,8 @@ import {PoseTransition,useNewMotion} from './motion-transition.js?v=20261226moti
 import {polishActorClip,motionTransitionSeconds} from './motion-polish.js?v=20261226motion2';
 const MOTION_V2=typeof location!=='undefined'&&useNewMotion(location.search);
 import {createEnemyFooting} from './enemy-footing.js?v=20261226duo';
-import {buildPlayerStride} from './player-stride.js?v=20261228gait2';
-import {prepareStrideSkin} from './player-skin.js?v=20261228gait2';
+import {buildPlayerStride} from './player-stride.js?v=20261228skin1';
+import {prepareStrideSkin} from './player-skin.js?v=20261228skin1';
 // Keep the original comparison URL working for reviewers of the approved build.
 export function usePlayerStride(search = '') {
   return useNewMotion(search) && !['old','current'].includes(new URLSearchParams(search).get('gait'));
@@ -842,9 +842,6 @@ export class GltfVisual extends ImpactVisual {
     const mode = walkCyclesPerSecond > threshold ? 'run' : 'walk';
     const {action,stride,offset} = this.gaits[mode];
     if (this.current!==action) {
-      this.skinFrom = null;
-      this.skinAmount = 1;
-      this.useStrideSkin?.(1);
       const previous = wasRunning ? this.gaits.run : this.gaits.walk;
       const phase = this.current===previous.action ? this.current.time + previous.offset : 0;
       action.reset().setLoop(THREE.LoopRepeat,Infinity);
@@ -853,6 +850,7 @@ export class GltfVisual extends ImpactVisual {
       else if (this.current) action.crossFadeFrom(this.current,.09,false);
       this.current = action.play();
       this.state = 'run';
+      this.transitionSkin(1);
     }
     action.timeScale = speed / (stride*this.root.scale.z);
   }
@@ -912,16 +910,24 @@ export class GltfVisual extends ImpactVisual {
     else if (this.current && this.current !== next && state==='spawn')this.current.stop();
     else if (this.current && this.current !== next) next.crossFadeFrom(this.current, this.kind==='brave' && ['dodge','skill1','skill2','skill3','ult','hit','transformArrival','burst'].includes(state) ? Math.min(0.05,dur*0.2) : 0.1, false);
     next.play();
-    // Until the interrupted stride fades out, the wrists are still extended.
-    // Restoring their original skin at frame zero pulls the hands into the hips.
-    if (this.useStrideSkin && this.skinAmount) {
-      if (this.transition?.duration) this.skinFrom = this.skinAmount;
-      else {
-        this.skinAmount = 0;
-        this.useStrideSkin(0);
-      }
-    }
+    this.transitionSkin(0);
     this.current = next;
+  }
+
+  // Keep the displayed skin on interruptions, including a change of
+  // direction halfway between a punch and the first step.
+  transitionSkin(target) {
+    if (!this.useStrideSkin) return;
+    const current = this.skinAmount ?? 0;
+    const blendEntry = this.kind === 'angel_playable' || this.kind === 'nightmare';
+    if (current !== target && this.transition?.duration && (!target || blendEntry)) {
+      this.skinFrom = current;
+      this.skinTo = target;
+    } else {
+      this.skinFrom = null;
+      this.skinAmount = target;
+      if (current || target) this.useStrideSkin(target);
+    }
   }
 
   flash(compact = false) {
@@ -940,12 +946,12 @@ export class GltfVisual extends ImpactVisual {
     this.footing?.restore();
     this.transition?.update(dt);
     this.mixer.update(dt);
-    if (this.skinFrom) {
+    if (this.skinFrom != null) {
       const fade = this.transition;
       const t = fade.duration ? fade.elapsed / fade.duration : 1;
       // A stop brings the hands back beside the hips before removing the fix.
       const weight = this.state==='idle' ? THREE.MathUtils.smoothstep(t,.75,1) : t;
-      this.skinAmount = this.skinFrom * (1-weight);
+      this.skinAmount = THREE.MathUtils.lerp(this.skinFrom, this.skinTo, weight);
       this.useStrideSkin(this.skinAmount);
       if (t>=1) this.skinFrom = null;
     }
@@ -973,6 +979,7 @@ export class GltfVisual extends ImpactVisual {
   dispose() {
     this.ink?.dispose();
     this.transition?.dispose();
+    this.useStrideSkin?.dispose?.();
     this.mixer.stopAllAction();
     if(this.ownedMats){
       const model=this.mixer.getRoot();
