@@ -1,5 +1,5 @@
 // 共鳴技變身：大招放完後化為山海守護獸。普攻與技能依角色定位更換（resonance.json beastForm.kits），共鳴值條倒數剩餘時間。
-// 有模型的守護獸直接換身；其餘以守護靈原畫附身，模型到位後在 MODELS 補一行即可。
+// 六位守護獸都用模型換身；`?guardian=old` 時除畢方外退回守護靈原畫附身。
 import * as THREE from 'three';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
 import { hitShape, normalize } from './shapes.js';
@@ -7,23 +7,21 @@ import { inkPal } from './ink-fx.js';
 import { t } from '../core/i18n.js';
 
 const TAU = Math.PI * 2;
+const FIVE = { idle: 'idle', run: 'run', wave: 'wave', heavy: 'heavy', sweep: 'sweep' };
 /** height 為場上高度；mouth 為光波出口高度與前伸距離；yaw 修正模型朝向；clips 對應動作。 */
 export const MODELS = Object.freeze({
   weiyan: { file: 'model08.glb', height: 3.9, mouth: [2.3, 1.2], yaw: 0, clips: { idle: 'idle', run: 'run', wave: 'peck', heavy: 'shoot', sweep: 'slash' } },
   // 夔與燭龍沿用首領的輕量模型（AR-076，2026-12-28 換正式版）。`?guardian=old` 退回原畫附身。
   shenting: { file: 'tripo4/kui-far.glb', height: 4.2, mouth: [3.7, .7], yaw: 0, glow: .05, clips: { idle: 'idle', run: 'move', wave: 'attack', heavy: 'attack', sweep: 'skill' } },
   yueli: { file: 'ar112/zhulong-far.glb', height: 4.4, mouth: [3.6, 1], yaw: 0, glow: .26, clips: { idle: 'idle', run: 'move', wave: 'attack', heavy: 'attack', sweep: 'skill' } },
-});
-/** AR-114 三隻候選：只有 `?guardian=ar114` 才換身，一般網址仍用原畫附身。模型已是公尺比例，asIs 直接採用原尺寸與原點（文鰩離地飛行，不可貼地）。
- *  pace 為跑步動作本身的前進速度與最高播放倍率；角色跑得更快時加快步伐，但不超過 max，避免腳步糊成一片。 */
-const FIVE = { idle: 'idle', run: 'run', wave: 'wave', heavy: 'heavy', sweep: 'sweep' };
-export const PREVIEW = Object.freeze({
+  // 九尾狐、文鰩、旋龜（AR-114，2026-12-28 換正式版）。模型已是公尺比例，asIs 直接採用原尺寸與原點（文鰩離地飛行，不可貼地）。
+  // pace 為跑步動作本身的前進速度與最高播放倍率；角色跑得更快時加快步伐，但不超過 max，避免腳步糊成一片。
   baizhi: { file: 'ar114/jiuwei.glb', height: 3.903, asIs: true, mouth: [2.4, 3.2], yaw: 0, glow: .3, pace: { speed: 1.239, max: 2.3 }, clips: FIVE },
   hailan: { file: 'ar114/wenyao.glb', height: 2.871, asIs: true, mouth: [1.842, 3.527], yaw: 0, glow: .3, pace: { speed: 5, max: 1.6 }, clips: FIVE },
   shipo: { file: 'ar114/xuangui.glb', height: 3.162, asIs: true, mouth: [.776, 3.288], yaw: 0, glow: .3, pace: { speed: .6696, max: 2 }, clips: FIVE },
 });
-const mode = () => typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('guardian');
-export const guardianModel = id => id !== 'weiyan' && mode() === 'old' ? undefined : MODELS[id] ?? (mode() === 'ar114' ? PREVIEW[id] : undefined);
+const painted = () => typeof location !== 'undefined' && new URLSearchParams(location.search).get('guardian') === 'old';
+export const guardianModel = id => id !== 'weiyan' && painted() ? undefined : MODELS[id];
 const SPIRIT_VERTEX = 'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 const SPIRIT_FRAGMENT = /* glsl */`
   varying vec2 vUv; uniform sampler2D map; uniform vec3 tint; uniform float k, time;

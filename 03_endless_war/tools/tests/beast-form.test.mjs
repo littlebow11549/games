@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as THREE from '../../vendor/three/three.module.min.js';
-import { BeastForm, MODELS, PREVIEW, guardianModel } from '../../js/combat/beast-form.js';
+import { BeastForm, MODELS, guardianModel } from '../../js/combat/beast-form.js';
 
 const data = { resonance: JSON.parse(readFileSync(new URL('../../data/combat/resonance.json', import.meta.url))) };
 function world(id = 'weiyan') {
@@ -70,16 +70,15 @@ test('夔與燭龍預設用模型換身，動作片段都存在，guardian=old �
     for (const clip of Object.values(m.clips)) assert.ok(doc.animations.some(a => a.name === clip), id + clip);
     assert.ok(b.length < 2.2e6);
   }
-  assert.equal(guardianModel('baizhi'), undefined);
   globalThis.location = { search: '?guardian=old' };
   assert.equal(guardianModel('shenting'), undefined); assert.equal(guardianModel('yueli'), undefined); assert.equal(guardianModel('weiyan'), MODELS.weiyan);
   delete globalThis.location;
 });
 
-test('AR-114 三隻只在 guardian=ar114 換身，尺寸原點照模型、五段動作齊全', () => {
+test('AR-114 三隻預設換身，guardian=old 退回原畫；尺寸原點照模型、五段動作齊全', () => {
   for (const id of ['baizhi', 'hailan', 'shipo']) {
-    assert.equal(guardianModel(id), undefined);
-    globalThis.location = { search: '?guardian=ar114' }; const m = guardianModel(id); assert.equal(m, PREVIEW[id]); assert.equal(guardianModel('shenting'), MODELS.shenting); delete globalThis.location;
+    const m = guardianModel(id); assert.equal(m, MODELS[id]);
+    globalThis.location = { search: '?guardian=old' }; assert.equal(guardianModel(id), undefined); delete globalThis.location;
     const b = readFileSync(new URL('../../assets/runtime/models/' + m.file, import.meta.url)), doc = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)));
     assert.deepEqual(doc.animations.map((a) => a.name).sort(), ['heavy', 'idle', 'run', 'sweep', 'wave']);
     const p = doc.accessors[doc.meshes[0].primitives[0].attributes.POSITION];
