@@ -132,9 +132,9 @@ const TEXTURES={
 };
 if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('tex')!=='old')for(const [id,over] of Object.entries(TEXTURES))Object.assign(EYE_THEMES[id],over);
 
-// AR-071 village house and bleachers, built from the approved sheets. ?props=new previews them.
+// AR-071 village house and bleachers, built from the approved sheets. ?props=old goes back.
 const PROPS={
   '2-2':{swap:{'village-purple-house':'eye-props/village-house.glb'},porch:{from:[-24.18,-6.89],to:[-23.35,2.5,-2.3]}},
   '1-2':{swap:{'court-blue-bleacher':'eye-props/stone-bleachers.glb'}},
 };
-if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('props')==='new')for(const [id,over] of Object.entries(PROPS))Object.assign(EYE_THEMES[id],over);
+if(typeof location==='undefined'||new URLSearchParams(location.search).get('props')!=='old')for(const [id,over] of Object.entries(PROPS))Object.assign(EYE_THEMES[id],over);

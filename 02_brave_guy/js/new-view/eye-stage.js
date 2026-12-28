@@ -12,7 +12,7 @@ import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,w
 import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226duo';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
-import {EYE_THEMES} from './eye-themes.js?v=20261228props';
+import {EYE_THEMES} from './eye-themes.js?v=20261228props2';
 
 import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261226duo';
 

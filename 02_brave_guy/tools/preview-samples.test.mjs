@@ -41,10 +41,10 @@ test('the built vault door keeps the size its floor space was planned for',async
   let triangles=0;scene.traverse(o=>{if(o.isMesh){triangles+=o.geometry.attributes.position.count/3;assert.ok(o.geometry.attributes.position.array.every(Number.isFinite));}});
   assert.ok(triangles<12000,String(triangles));
 });
-test('the approved house and bleachers appear only with ?props=new, keep their footprint and stay light',async()=>{
-  globalThis.location={search:''};
+test('the approved house and bleachers are the default, ?props=old goes back, they keep their footprint and stay light',async()=>{
+  globalThis.location={search:'?props=old'};
   const off=(await import('../js/new-view/eye-themes.js?props-off')).EYE_THEMES;
-  globalThis.location={search:'?props=new'};
+  globalThis.location={search:''};
   const on=(await import('../js/new-view/eye-themes.js?props-on')).EYE_THEMES;
   delete globalThis.location;
   assert.deepEqual(Object.keys(off).filter(k=>off[k].swap),[]);
