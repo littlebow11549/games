@@ -699,10 +699,11 @@ async function boot() {
       }
     }
   }
-  // AR-112 review: go straight to the room where the new model appears.
+  // AR-111 and AR-112 review: go straight to the room where the new model appears.
   if (quickPass && q.get('show') === 'cast' && ar112Mode() && game.phase === 'combat') {
     const stage = game.stage, mine = stage.id === '4-1' && stage.tides;
-    if (['4-2','5-2'].includes(stage.id)) stage.jumpToBoss({ review:true });
+    if (q.get('room') && stage.map.byId[q.get('room')]) stage.teleport(q.get('room')); // Any room, for scenery review.
+    else if (['4-2','5-2'].includes(stage.id)) stage.jumpToBoss({ review:true });
     else if (stage.id === '5-1') stage.teleport('observatory');
     else if (mine) {
       mine.breakWall(mine.cracks.find(c => c.id === 'shaft')); mine.ambush = 'done'; mine.rescue();

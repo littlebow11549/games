@@ -1,4 +1,5 @@
 import { prepareSurfaces } from './terrain-art.js';
+import { prepareRelics } from './relic-art.js';
 // Retain native dimensions. Each lossless tile stays under the mobile transfer cap.
 import * as THREE from 'three';
 const cache = new Map();
@@ -32,7 +33,7 @@ export async function warmTerrain(id) {
   const zone=['1-1','1-2','2-1','2-2'].indexOf(id);
   if(zone>=0)keys.push('_district_'+zone,'_walk_'+zone);
   for(const key of cache.keys()) if(!keys.includes(key))cache.delete(key);
-  await Promise.all([prepareSurfaces(id), ...keys.map(request)]);
+  await Promise.all([prepareSurfaces(id), prepareRelics(id), ...keys.map(request)]);
 }
 export function terrainMap(key) {
   const map=new THREE.Texture();

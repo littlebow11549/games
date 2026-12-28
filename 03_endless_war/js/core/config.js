@@ -49,6 +49,8 @@ export const ar112File = path => {
   const mode = ar112Mode();
   return !!mode && (!path.includes('/zhulong') || path.endsWith('-far.glb') === (mode === 'far'));
 };
+// AR-111 look for 5-1 and 5-2: ?scene=ar111 previews it.
+export const relicOn = id => typeof location !== 'undefined' && new URLSearchParams(location.search).get('scene') === 'ar111' && (!id || id[0] === '5');
 const terrainMode = () => typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('terrain');
 export const terrainOn = () => ['new','art','studio','master','atelier'].includes(terrainMode());
 export const atelierOn = () => terrainMode() === 'atelier';

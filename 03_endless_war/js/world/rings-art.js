@@ -11,6 +11,7 @@ import { beastMaterials } from './forge-beasts.js';
 import { zhulong, shade } from './ring-beasts.js';
 import { zhulong as torchDragon } from './ar112.js';
 import { Kit } from './storm-props.js';
+import { relics, relicArms, relicCar, steleFrame, hangingCity } from './relic-art.js';
 
 const TAU = Math.PI * 2, HUB = [104, 80], VIOLET = 0xb48cff, EMBER = 0xff8a4a, JADE = 0x6ff0c0, MOON = 0xffe6a6;
 const LOOK = {
@@ -50,6 +51,7 @@ function decor(kits, map, rand) {
   }
   { // Windows of the hanging city, roofs pointing down.
     const [kit, r] = at('secret');
+    if (relics()) hangingCity(kit, r.cx, r.z0, rand); else
     for (let i = 0; i < 7; i++) {
       const x = r.x0 - 2.4 + i * 2.4, z = r.z0 - 2.2 - (i % 3) * 1.4, h = 3.4 + (i % 3) * 1.6, y = -h / 2 + 1.5;
       kit.box('rock', i % 2 ? STONE : DARK, x, y, z, 1.9, h, 1.8); kit.drum('rock', 0x9a3c55, x, y - h / 2 - .5, z, 1.5, .05, 1, 4, Math.PI / 4);
@@ -91,14 +93,14 @@ function extras({ sys, stage, map, root, keep, mats, basic, glow, instances, set
   marks.forEach((m, i) => { for (let k = 0; k < 6; k++) { const s = k < 3 ? -1.75 : 1.75, d = (k % 3 - 1) * .75; set(lamps, i * 6 + k, m.x + (m.across ? d : s), .75, m.z + (m.across ? s : d), 1); } });
   const planks = sys.gates.map(k => { const m = new THREE.Mesh(box, keep(new THREE.MeshStandardMaterial({ color: 0xc9b88f, roughness: .6, emissive: 0x1c1408 }))); m.scale.set(2.8, .12, 3.4); m.position.set(k.at.x, .02, k.at.z - .4); root.add(m); return m; });
   // ---------- winch arms, conduits, carriage ----------
-  const arms = new Kit(); for (let i = 0; i < 4; i++) { const a = i / 4 * TAU; arms.beam('gilt', GOLD, [0, 1.5, 0], [Math.cos(a) * 2.5, 1.5, Math.sin(a) * 2.5], .16); arms.ball('ceramic', MARBLE, Math.cos(a) * 2.5, 1.5, Math.sin(a) * 2.5, .2); }
+  const arms = new Kit(); if (relics()) relicArms(arms); else for (let i = 0; i < 4; i++) { const a = i / 4 * TAU; arms.beam('gilt', GOLD, [0, 1.5, 0], [Math.cos(a) * 2.5, 1.5, Math.sin(a) * 2.5], .16); arms.ball('ceramic', MARBLE, Math.cos(a) * 2.5, 1.5, Math.sin(a) * 2.5, .2); }
   const winch = arms.build(mats, keep, 'WinchArms', false); winch.position.set(data.winch.at[0], 0, data.winch.at[1]); root.add(winch);
   const dial = new THREE.Mesh(keep(new THREE.RingGeometry(data.winch.reach - .16, data.winch.reach, 72).rotateX(-Math.PI / 2)), basic(CYAN)); dial.position.set(winch.position.x, .07, winch.position.z); root.add(dial);
   marbleProp(one, 0, 0, .75, 'conduit'); const pipe = one.build(mats, keep, 'Conduit', false);
   const conduits = sys.solids.filter(q => q[3] === 'conduit').map(([x, z]) => { const m = pipe.clone(); m.position.set(x, 0, z); m.rotation.y = Math.atan2(x - hx, z - hz); m.rotation.order = 'YXZ'; root.add(m); return m; });
-  const cab = new Kit(); cab.box('ceramic', MARBLE, 0, 1.05, 0, 3, 1.5, 1.9); cab.box('gilt', GOLD, 0, 1.86, 0, 3.2, .16, 2.1); cab.box('steel', DARK, 0, .22, 0, 2.7, .3, 1.6);
+  const cab = new Kit(); if (relics()) relicCar(cab); else { cab.box('ceramic', MARBLE, 0, 1.05, 0, 3, 1.5, 1.9); cab.box('gilt', GOLD, 0, 1.86, 0, 3.2, .16, 2.1); cab.box('steel', DARK, 0, .22, 0, 2.7, .3, 1.6);
   for (const s of [-1, 1]) { for (let i = 0; i < 3; i++) cab.box('glow', i === 1 ? 0x8ce8ff : 0xffd9a0, -.95 + i * .95, 1.25, s * .97, .66, .55, .04); cab.box('gilt', GOLD, 0, .55, s * .98, 3, .12, .06); }
-  cab.box('glow', EMBER, -1.52, .75, 0, .04, .24, 1.2); const car = cab.build(mats, keep, 'Carriage', false); root.add(car);
+  cab.box('glow', EMBER, -1.52, .75, 0, .04, .24, 1.2); } const car = cab.build(mats, keep, 'Carriage', false); root.add(car);
   const spot = new THREE.Mesh(keep(new THREE.RingGeometry(.88, 1, 36).rotateX(-Math.PI / 2)), basic(CYAN, .85)); root.add(spot);
   // ---------- gaze ----------
   const gazeMat = keep(new THREE.ShaderMaterial({ uniforms: { time: clock.time, noise: { value: noise }, edge: { value: 0 } }, vertexShader: WORLDSPACE, fragmentShader: GAZE, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -111,12 +113,12 @@ function extras({ sys, stage, map, root, keep, mats, basic, glow, instances, set
     for (const s of [-1, 1]) k.beam('ceramic', 0xffe3d2, [s * .22, 1.25, .05], [s * .12, 1.1, .5], .1); k.ball('glow', c, 0, 1.15, .55, .12);
     const body = k.build(mats, keep, 'Singer' + i, false), halo = new THREE.Mesh(keep(new THREE.RingGeometry(.86, 1, 40).rotateX(-Math.PI / 2)), basic(c)); body.position.set(m.x, 0, m.z); body.scale.setScalar(1.15); halo.position.set(m.x, .08, m.z); root.add(body, halo); return { m, body, halo, c };
   });
-  const [dx, dz] = data.solids.find(q => q[3] === 'dais'), soulMat = keep(new THREE.MeshStandardMaterial({ color: 0xcaa8ff, emissive: 0x7a3cff, emissiveIntensity: .8, roughness: .15, flatShading: true })), soul = new THREE.Mesh(keep(new THREE.OctahedronGeometry(.62, 0)), soulMat); root.add(soul);
+  const [dx, dz] = data.solids.find(q => q[3] === 'dais'), soulMat = keep(new THREE.MeshStandardMaterial({ color: relics() ? 0x9a6cf0 : 0xcaa8ff, emissive: relics() ? 0x4c1fc4 : 0x7a3cff, emissiveIntensity: .8, roughness: .15, flatShading: true })), soul = new THREE.Mesh(keep(new THREE.OctahedronGeometry(.62, 0)), soulMat); root.add(soul);
   const waves = instances(keep(new THREE.RingGeometry(.975, 1, 72).rotateX(-Math.PI / 2)), glow(VIOLET, .55), 3, 'Pulse');
   const ghosts = [0, 1].map(() => { const m = shade(keep, creature); m.visible = false; root.add(m); return m; });
   // ---------- gravity arrows, stele glyphs, lightning bridge ----------
-  const arrowGeo = keep(new THREE.ConeGeometry(.34, .9, 3).rotateX(Math.PI / 2).scale(1, .08, 1)), arrows = instances(arrowGeo, basic(0xffffff), 12, 'GravityArrows'), glyphs = instances(box, basic(0xffffff), data.steles.at.length, 'SteleGlyphs');
-  data.steles.at.forEach(([x, z], i) => set(glyphs, i, x, 1.35, z + .34, .5, 1.1, .06, 0, -.06));
+  const arrowGeo = keep(new THREE.ConeGeometry(.34, .9, 3).rotateX(Math.PI / 2).scale(1, .08, 1)), arrows = instances(arrowGeo, basic(0xffffff), 12, 'GravityArrows'), glyphs = instances(relics() ? steleFrame(keep) : box, basic(0xffffff), data.steles.at.length, 'SteleGlyphs');
+  data.steles.at.forEach(([x, z], i) => relics() ? set(glyphs, i, x, 1.4, z + .34, 1, 1, 1, 0, -.06) : set(glyphs, i, x, 1.35, z + .34, .5, 1.1, .06, 0, -.06));
   const last = map.links.find(l => l.lock?.key === 'shenting'), path = last.path, bolts = instances(box, basic(0xd9c6ff), 48, 'LightningBridge');
   const legs = path.slice(1).map((q, i) => ({ a: path[i], b: q, len: Math.hypot(q.x - path[i].x, q.z - path[i].z) })), total = legs.reduce((s, l) => s + l.len, 0);
   const on = k => { let d = k * total; for (const l of legs) { if (d <= l.len || l === legs.at(-1)) { const s = Math.min(1, d / (l.len || 1)); return { x: l.a.x + (l.b.x - l.a.x) * s, z: l.a.z + (l.b.z - l.a.z) * s }; } d -= l.len; } };

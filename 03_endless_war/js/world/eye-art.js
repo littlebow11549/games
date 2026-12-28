@@ -5,6 +5,7 @@ import { skyMaterial, polishDeck, grounding, burnish, refractCrystal, crown, ena
 import { surface, clad, cutCrystal } from './terrain-art.js';
 // Kunlun core (5-1): marble terraces over a sea of cloud, the dragon's eye that opens and shuts below it,
 // floors made of light, gilded core guards, the mirror altar and the great crystal.
+import { relics, relicMaterials, relicProp, relicPost, relicSky, relicDeck, relicRing, gilding, finishFloor, setTwilight, resetRelics } from './relic-art.js';
 import { guard as coreModel } from './ar112.js';
 import * as THREE from 'three';
 import { contactShadows } from './contact-shadows.js';
@@ -92,6 +93,7 @@ export function installSkyArt(sys, look) {
   }
   if (surface('column')) mats.column = clad(keep, keep(mats.ceramic.clone()), 'column', 1, .5);
   if (surface('scale-red')) mats.scale = clad(keep, keep(new THREE.MeshStandardMaterial({roughness:.32, metalness:.16})), 'scale-red', 1, .125);
+  const relic = relics(); if (relic) { relicMaterials(keep, mats); setTwilight(!look.eye); resetRelics(); }
   const atlas=surface('heavens'), master=atlas && masterOn();
   const atelier=atlas && atelierOn(), court=atelier && keep(sunCourt(g));
   if(atlas){
@@ -122,7 +124,8 @@ export function installSkyArt(sys, look) {
   const kits = new Map(map.rooms.map(r => [r.id, new Kit()]));
   for (const r of map.rooms) {
     const deck = new THREE.Mesh(flat, deckMaterial(keep, r, clock, noise, look.decks[r.id], { wet: '0.', warm: '#5a4a68',
-      finish: atlas ? c => { grounding(c,r,sys.solids); if(master) threshold(c,r); if(atelier) marquetry(c,r,!look.eye); } : null }));
+      finish: atlas ? c => { grounding(c,r,sys.solids); if(master) threshold(c,r); if(atelier) marquetry(c,r,!look.eye); } : relic ? c => finishFloor(c, r, sys.solids, stream(r.x0 * 31 + r.z0 * 7 + 911)) : null }));
+    if (relic) relicDeck(deck.material, sky.night, r.id === 'shadowpath', !look.eye);
     if(atlas) polishDeck(deck.material,sky.night,r.id==='shadowpath',!look.eye);
     deck.position.set(r.cx, 0, r.cz); deck.scale.set(r.w, 1, r.h); deck.receiveShadow = true; deck.name = 'Deck_' + r.id; root.add(deck);
     const kit = kits.get(r.id);
@@ -137,6 +140,7 @@ export function installSkyArt(sys, look) {
   }
   const seaMat = keep(new THREE.ShaderMaterial({ uniforms: { noise: { value: noise }, time: clock.time, night: sky.night, lid: sky.lid, hero: { value: eyeAt } }, vertexShader: WORLDSPACE, fragmentShader: clouds(look.clouds) }));
   const env=atlas && skyMaterial(keep,atlas,seaMat,!look.eye,sky.night);
+  if (relic) relicSky(keep, seaMat, !look.eye, sky.night);
   const sea = new THREE.Mesh(flat, seaMat); sea.position.set(look.sea[0], -7, look.sea[1]); sea.scale.set(look.sea[2], 1, look.sea[3]); sea.renderOrder = -3; root.add(sea);
 
   const spans = map.links.flatMap(l => l.path.slice(1).map((q, i) => [l.path[i], q, l.i])).filter(([p, q]) => Math.hypot(q.x - p.x, q.z - p.z) > .1);
@@ -147,7 +151,7 @@ export function installSkyArt(sys, look) {
     for (const [k, s] of [-1, 1].entries()) set(trims, i * 2 + k, (p.x + q.x) / 2 - dz / len * 1.6 * s, -.04, (p.z + q.z) / 2 + dx / len * 1.6 * s, len, .18, .16, ry);
   });
   const rail = keep(new THREE.MeshStandardMaterial({ color: 0xe2b768, roughness: .4, metalness: .35, emissive: 0x33230c }));
-  if(atlas)burnish(rail);
+  if (atlas) burnish(rail); else if (relic) gilding(rail);
   lay(solid, instances(box, keep(new THREE.MeshStandardMaterial({ map: mats.rock.map, color: 0xf0eefc, roughness: .7 })), solid.length, 'Walks'), instances(box, rail, solid.length * 2, 'WalkRails'));
   const span = basic(0xffe2a0, .8);
   lay(lit, instances(box, span, lit.length, 'LightSpans'), instances(box, rail, lit.length * 2, 'LightRails'));
@@ -166,7 +170,7 @@ export function installSkyArt(sys, look) {
   const kitAt = (x, z) => kits.get((map.rooms.find(r => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1) ?? map.rooms[0]).id);
   for (const [x, z, q, kind] of sys.solids) {
     const room=kitAt(x,z);
-    look.prop(room,x,z,q,kind);
+    if (!relic || !relicProp(room, x, z, q, kind)) look.prop(room,x,z,q,kind);
     if(atelier && (kind!=='conduit'||look.eye)) detail(room,x,z,q,kind);
   }
   look.decor(kits, map, rand);
@@ -227,7 +231,7 @@ export function installSkyArt(sys, look) {
       for(const m of [jewel,band]){m.position.set(side*3.3,0,0);halos[2].add(m);}
     }
   }
-  const orrery = [1.1, 1.5].map(r => { const m = new THREE.Mesh(keep(new THREE.TorusGeometry(r, .06, 6, 36)), rail); m.position.set(59, 2, 140); if (data.altar) root.add(m); return m; });
+  const orrery = [1.1, 1.5].map(r => { const m = relic ? relicRing(mats, keep, r) : new THREE.Mesh(keep(new THREE.TorusGeometry(r, .06, 6, 36)), rail); m.position.set(59, 2, 140); if (data.altar) root.add(m); return m; });
 
   // ---------- the dark corridor ----------
   const veilMat = keep(new THREE.ShaderMaterial({
@@ -408,7 +412,8 @@ export function colonnade(kits, map, rand) {
     for (let i = 0; i <= n; i++) {
       const x = r.x0 + r.w * i / n; if (doors.some(d => Math.abs(d - x) < 2.4)) { last = null; continue; }
       const h = 2.2 + rand() * 1.6;
-      kit.drum(surface('column') ? 'column' : 'ceramic', MARBLE, x, h / 2 - .4, z, .26, .32, h, 8); kit.box('gilt', GOLD, x, h - .36, z, .8, .14, .8);
+      if (relics()) relicPost(kit, x, h, z);
+      else { kit.drum(surface('column') ? 'column' : 'ceramic', MARBLE, x, h / 2 - .4, z, .26, .32, h, 8); kit.box('gilt', GOLD, x, h - .36, z, .8, .14, .8); }
       if(masterOn() && surface('heavens')) {
         capital(kit,x,h,z);
         if(atelierOn())cornice(kit,r,x,h,z,last,i);

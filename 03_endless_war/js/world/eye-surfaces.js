@@ -1,11 +1,12 @@
 import { paving, sanctuary } from './kunlun-finish.js';
 import { chart, surface } from './terrain-art.js';
+import { pave, relics } from './relic-art.js';
 // Kunlun core surfaces: pale marble, gilt orbit inlays and cyan data channels, painted at load.
 import { line, ring, inlay, charge, crack, slabs, scroll } from './storm-surfaces.js';
 
 const TAU = Math.PI * 2;
 const marble = [186, 186, 200], worn = [164, 166, 184], lab = [158, 172, 188], cave = [74, 80, 110];
-export const floor = (c, w, h, r, base = marble, tw = 2.4) => surface('heavens') ?
+export const floor = (c, w, h, r, base = marble, tw = 2.4) => relics() ? pave(c, w, h, r, base, tw) : surface('heavens') ?
   paving(c,w,h,base[0] < 155 ? 'night-floor' : base[0] < 172 ? 'worn-floor' : 'jade-floor',tw) :
   slabs(c, w, h, r, { tw, th: tw * .75, base,
   finish: base[0] < 155 ? 'night-floor' : base[0] < 172 ? 'worn-floor' : 'jade-floor', groove: '#59608a', edge: '#fff3d588', vary: 16 });
