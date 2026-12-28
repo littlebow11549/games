@@ -35,7 +35,7 @@ import { angelText } from './angel-language.js?v=20261227rush1';
 import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261227rush1';
 import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261227rush1';
 import { createFieldItems, ITEMS, ITEM_STAGES } from './field-items.js?v=20261228item1';
-import { createItemGuide } from './item-guide.js?v=20261228item4';
+import { createItemGuide } from './item-guide.js?v=20261228uifix1';
 import { prepareItems } from './item-models.js?v=20261226duo';
 import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261226duo';
 import { createPartnerAssist, PARTNERS, HERO_MOVES } from './partner-assist.js?v=20261226assist1';
@@ -72,8 +72,8 @@ import { CourageArts, glowOn, placeCourageBeam } from './glow/courage-arts.js?v=
 import { Fx } from './fx.js?v=20261227rush1';
 import { revealMobHealth } from './battle-readability.js?v=20261226duo';
 import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261226duo';
-import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261227rush1';
-import { createCinematics } from './cinematics.js?v=20261227rush1';
+import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261228uifix1';
+import { createCinematics } from './cinematics.js?v=20261228uifix1';
 import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261226duo';
 import { createOpening } from './opening.js?v=20261227rush1';
 import { createMenuMotion } from './menu-motion.js?v=20261226duo';
@@ -1634,7 +1634,7 @@ function spawnBossActual() {
   game.bossKinds = kinds; // 記下目前守關者，供切語系時重算名牌
   game.bossActors=kinds.map((k,i)=>spawnEnemy(k,bossPosition(kinds,i)));
   const names = kinds.map((k) => t(BOSSES[k].name)).join(t('＋'));
-  banner('心魔來襲');
+  banner('危機襲來');
   audio.sfx('boss_appear'); // 守關者登場音效
   $('boss-bar').hidden = false;
   updateBossHealth();

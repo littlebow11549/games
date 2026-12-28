@@ -571,7 +571,7 @@ export default {
   "讀取設定": "Reading settings",
   "勇氣超人！": "BRAVE GUY!",
   "夠了！！": "ENOUGH!!",
-  "心魔來襲": "INNER DEMON INCOMING",
+  "危機襲來": "DANGER INCOMING",
   "好的。": "Sure.",
   "收到。": "Noted.",
   "沒問題。": "No problem.",

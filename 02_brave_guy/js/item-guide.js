@@ -48,11 +48,11 @@ function buildMark(kind, d) {
 }
 
 const FRAME = '<svg class="item-frame" viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="item-dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2" cy="2" r="1.5"/></pattern></defs><path class="k" d="M22 2h56l20 20v56L78 98H22L2 78V22z"/><path class="c" d="M24 7h52l17 17v52L76 93H24L7 76V24z"/><path class="d" d="M27 15h46l12 12v46L73 85H27L15 73V27z"/><path class="h" d="M27 15h46l12 12v14L41 85H27L15 73V27z" fill="url(#item-dots)"/><path class="z" d="M60 7l16 0 17 17v9l-9-7-3 3-9-9-2 2z"/></svg>';
-const BAG = '<svg class="item-bag" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 32h40v22H12zM8 21h48v11H8zM32 21v33M32 21c-14 0-17-13-8-13 6 0 8 8 8 13 0-5 2-13 8-13 9 0 6 13-8 13z"/></svg>';
+const BAG = '<svg class="item-bag" viewBox="0 0 64 64" aria-hidden="true"><rect x="21.3" y="7.7" width="21.4" height="12.6" rx="5"/><rect x="10.7" y="18.7" width="42.6" height="35.6" rx="7.7"/><path d="M11.3 29.3l12 8h17.4l12-8"/><rect x="27.7" y="34" width="8.6" height="8.3" rx="1.7"/></svg>';
 
 // AR-116 artwork. It is switched on only once every picture has loaded, so a missing file leaves the drawn button.
 const ART = 'assets/runtime/pic/ui/ar116-item/';
-const loadArt = () => Promise.all(['button_ready', 'button_pressed', 'button_empty', 'glyph_empty', 'drop_tag'].map((n) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `${ART}${n}_v1.png`; })));
+const loadArt = () => Promise.all(['button_ready', 'button_pressed', 'button_empty', 'glyph_empty', 'drop_tag'].map((n) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `${ART}${n}_${n==='glyph_empty'?'v2':'v1'}.png`; })));
 
 export function createItemGuide({ art = false, scene, items, specs, hero, tr, name, icons, known, learn, touch, still = () => false, say = () => {} }) {
   const say3 = (w) => tr(...w), btn = document.getElementById('btn-item'), verb = document.createElement('b'), card = document.createElement('div');

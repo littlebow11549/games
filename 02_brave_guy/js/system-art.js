@@ -4,7 +4,7 @@ import { angelText } from './angel-language.js?v=20261227rush1';
 // Native atlas windows: sources remain unmodified and retain their alpha channel.
 import { lang, t } from './i18n.js?v=20261227rush1';
 const groups = {
- combat: ['心魔來襲','狂潮來襲','心魔召喚爪牙','沒有超能力的時候','完美閃避','超勇氣波！'],
+ combat: ['危機襲來','狂潮來襲','心魔召喚爪牙','沒有超能力的時候','完美閃避','超勇氣波！'],
  outcomes: ['勇氣超人！','夠了！！','突破','倒下','醒來','暫停'],
  labels: ['連擊','第','波','還行。','目標切換','鎖定解除'],
 };
@@ -12,6 +12,8 @@ const clean = s => String(s).replace(/\s/g, '');
 export function artSprite(group, index, label = '') {
  const el = document.createElement('span'); el.className = 'word-art';
  const locale = lang === 'zh-Hant' ? 'zh' : lang;
+ // The first warning has its own v2 lettering; the other atlas cells remain untouched.
+ if(group==='combat'&&index===0){const img=document.createElement('img');img.className='word-art';img.src=assetPath(`assets/runtime/pic/titles/brave_guy_danger_incoming_${locale}_v2.webp`);img.alt=({zh:'危機襲來',en:'DANGER INCOMING',ja:'危機襲来'})[locale]||'危機襲來';img.setAttribute('role','img');img.style.aspectRatio='768 / 341';return img;}
  // Labels in the Chinese sheet have taller first and second rows.
  const rows = group === 'labels' && locale === 'zh' ? [0,370,735,1024] : [0,341,683,1024];
  const row = Math.floor(index / 2), x = index % 2 * 768, y = rows[row], h = rows[row+1]-y;

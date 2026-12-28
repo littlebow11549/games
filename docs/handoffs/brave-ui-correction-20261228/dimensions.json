@@ -1,0 +1,114 @@
+{
+  "02_brave_guy/assets/source/pic/titles/brave_guy_danger_incoming_zh_v2.png": {
+    "size": [
+      768,
+      341
+    ],
+    "mode": "RGBA",
+    "bbox": [
+      37,
+      9,
+      725,
+      337
+    ],
+    "sha256": "19ab07357053e7af12c2eb2ae6514ff5470f2c564f5b5db5ff0ce4971c43f89d"
+  },
+  "02_brave_guy/assets/runtime/pic/titles/brave_guy_danger_incoming_zh_v2.webp": {
+    "size": [
+      768,
+      341
+    ],
+    "mode": "RGBA",
+    "bbox": [
+      37,
+      9,
+      725,
+      337
+    ],
+    "sha256": "cb1df4e277aefff460edf0f53967f75a860ea6e5bfcd16c4ea513a5e42787004"
+  },
+  "02_brave_guy/assets/source/pic/titles/brave_guy_danger_incoming_en_v2.png": {
+    "size": [
+      768,
+      341
+    ],
+    "mode": "RGBA",
+    "bbox": [
+      37,
+      9,
+      724,
+      337
+    ],
+    "sha256": "e3c152e736490b128b330c90f4ac711028d8aa0853425aebca62ad9077cd3887"
+  },
+  "02_brave_guy/assets/runtime/pic/titles/brave_guy_danger_incoming_en_v2.webp": {
+    "size": [
+      768,
+      341
+    ],
+    "mode": "RGBA",
+    "bbox": [
+      37,
+      9,
+      724,
+      337
+    ],
+    "sha256": "c5130352426bdee40f283425191785ec54372a676806781386a24eadb4138c21"
+  },
+  "02_brave_guy/assets/source/pic/titles/brave_guy_danger_incoming_ja_v2.png": {
+    "size": [
+      768,
+      341
+    ],
+    "mode": "RGBA",
+    "bbox": [
+      39,
+      9,
+      723,
+      337
+    ],
+    "sha256": "c488f181e21aff42bc7f83f9b04c0fe66b85a0fc8fea001d9a6fd459d5a4862d"
+  },
+  "02_brave_guy/assets/runtime/pic/titles/brave_guy_danger_incoming_ja_v2.webp": {
+    "size": [
+      768,
+      341
+    ],
+    "mode": "RGBA",
+    "bbox": [
+      39,
+      9,
+      723,
+      337
+    ],
+    "sha256": "61faad4dca24192b70de44bb74e0c66737a973a17119534c82f9da0fdc033af3"
+  },
+  "02_brave_guy/assets/source/pic/gui_v2/components/ar116-item/brave_guy_gui_item_glyph_empty_v2.png": {
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA",
+    "bbox": [
+      28,
+      20,
+      164,
+      166
+    ],
+    "sha256": "087bad03108579dbe25cc09a20bc69e8adb13ec91cf81ce745bcaef71d34fe1b"
+  },
+  "02_brave_guy/assets/runtime/pic/ui/ar116-item/glyph_empty_v2.png": {
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA",
+    "bbox": [
+      28,
+      20,
+      164,
+      166
+    ],
+    "sha256": "087bad03108579dbe25cc09a20bc69e8adb13ec91cf81ce745bcaef71d34fe1b"
+  }
+}

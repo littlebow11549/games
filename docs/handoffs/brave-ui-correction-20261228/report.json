@@ -1,0 +1,67 @@
+{
+  "empty": {
+    "held": null,
+    "bg": "url(\"http://127.0.0.1:8125/02_brave_guy/assets/runtime/pic/ui/ar116-item/glyph_empty_v2.png\")",
+    "rect": 34
+  },
+  "card": {
+    "visible": true,
+    "text": "還沒有道具\n打倒敵人有時會掉，走過去就會撿起來。",
+    "held": null
+  },
+  "kicker": "危機襲來",
+  "banner": {
+    "alt": "危機襲來",
+    "src": "assets/runtime/pic/titles/brave_guy_danger_incoming_zh_v2.webp",
+    "width": 768,
+    "height": 341
+  },
+  "langAssets": [
+    {
+      "lang": "en",
+      "alt": "DANGER INCOMING",
+      "src": "assets/runtime/pic/titles/brave_guy_danger_incoming_en_v2.webp",
+      "width": 768,
+      "height": 341
+    },
+    {
+      "lang": "ja",
+      "alt": "危機襲来",
+      "src": "assets/runtime/pic/titles/brave_guy_danger_incoming_ja_v2.webp",
+      "width": 768,
+      "height": 341
+    },
+    {
+      "lang": "zh-Hant",
+      "alt": "危機襲來",
+      "src": "assets/runtime/pic/titles/brave_guy_danger_incoming_zh_v2.webp",
+      "width": 768,
+      "height": 341
+    }
+  ],
+  "requests": [
+    [
+      200,
+      "http://127.0.0.1:8125/02_brave_guy/assets/runtime/pic/ui/ar116-item/glyph_empty_v2.png"
+    ],
+    [
+      200,
+      "http://127.0.0.1:8125/02_brave_guy/assets/runtime/pic/ui/ar116-item/glyph_empty_v2.png"
+    ],
+    [
+      200,
+      "http://127.0.0.1:8125/02_brave_guy/assets/runtime/pic/titles/brave_guy_danger_incoming_zh_v2.webp"
+    ],
+    [
+      200,
+      "http://127.0.0.1:8125/02_brave_guy/assets/runtime/pic/titles/brave_guy_danger_incoming_en_v2.webp"
+    ],
+    [
+      200,
+      "http://127.0.0.1:8125/02_brave_guy/assets/runtime/pic/titles/brave_guy_danger_incoming_ja_v2.webp"
+    ]
+  ],
+  "errors": [],
+  "bad": [],
+  "ok": true
+}
