@@ -1,0 +1,104 @@
+[
+  {
+    "id": "P10",
+    "name": "brave_guy_eyeprop_P10_office_kitchenette.png",
+    "mother": "P10.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "b984f93aafde91152f6131cb6567b90b205a3787e120eccd6376b0657e17ee57",
+    "source_sha256": "b984f93aafde91152f6131cb6567b90b205a3787e120eccd6376b0657e17ee57",
+    "views": 4,
+    "review": "concept only; engineering dimensions in AR071 control"
+  },
+  {
+    "id": "P11",
+    "name": "brave_guy_eyeprop_P11_conference_projection.png",
+    "mother": "P11_v2.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "d635c4037dec58e015bd7056201510043aa2db54eba88586916b17ab373ad2a6",
+    "source_sha256": "d635c4037dec58e015bd7056201510043aa2db54eba88586916b17ab373ad2a6",
+    "views": 8,
+    "review": "concept only; engineering dimensions in AR071 control"
+  },
+  {
+    "id": "P12",
+    "name": "brave_guy_eyeprop_P12_comment_wall.png",
+    "mother": "P12_v2.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "33543302f06e144d71f09183bf56f9d395c755d10bb3f0fb146dbdedf176673f",
+    "source_sha256": "33543302f06e144d71f09183bf56f9d395c755d10bb3f0fb146dbdedf176673f",
+    "views": 4,
+    "review": "concept only; engineering dimensions in AR071 control"
+  },
+  {
+    "id": "P13",
+    "name": "brave_guy_eyeprop_P13_executive_desk.png",
+    "mother": "P13_v2.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "e634c14fa5387c648a355aaa171c1b6619912fc55f57adbc45ac390221eae341",
+    "source_sha256": "e634c14fa5387c648a355aaa171c1b6619912fc55f57adbc45ac390221eae341",
+    "views": 4,
+    "review": "concept only; engineering dimensions in AR071 control"
+  },
+  {
+    "id": "P14",
+    "name": "brave_guy_eyeprop_P14_frosted_partition.png",
+    "mother": "P14_v2.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "60cd6261877e4e6ede488442b000d777b9b99ce60f7641747fe64447b628e08e",
+    "source_sha256": "60cd6261877e4e6ede488442b000d777b9b99ce60f7641747fe64447b628e08e",
+    "views": 4,
+    "review": "concept only; engineering dimensions in AR071 control"
+  },
+  {
+    "id": "P15",
+    "name": "brave_guy_eyeprop_P15_crystal_ribs_obsidian_throne.png",
+    "mother": "P15_v2.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "58ec7ae50fa47114ecc3f94736bb260b7d45aeec216adb13fecea1e21db00cb5",
+    "source_sha256": "58ec7ae50fa47114ecc3f94736bb260b7d45aeec216adb13fecea1e21db00cb5",
+    "views": 8,
+    "review": "concept only; engineering dimensions in AR071 control"
+  }
+]
