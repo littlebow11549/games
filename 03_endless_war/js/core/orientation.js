@@ -103,8 +103,14 @@ export function mountH5() {
     frame.style.transform = 'translate(-50%, -50%) scale(' + size.scale + ')';
   };
   frame.addEventListener('load', () => {
-    frame.title = document.title = frame.contentDocument.title;
-    document.documentElement.lang = frame.contentDocument.documentElement.lang;
+    const inner = frame.contentDocument;
+    const syncTab = () => {
+      frame.title = document.title = inner.title;
+      document.documentElement.lang = inner.documentElement.lang;
+    };
+    syncTab();
+    // The game sets its language after its texts have loaded, and again when the player switches it.
+    new MutationObserver(syncTab).observe(inner.querySelector('title'), { childList: true });
     fit();
     frame.contentWindow.focus();
   });
