@@ -1,6 +1,6 @@
 # AR-076 無盡之戰：守護獸 3D 模型 5 隻（共鳴技變身用）
 
-- 狀態：**夔設定圖通過；九尾狐、文鰩、旋龜 3D 已發 [AR-114](2026-12-28_endless-war_guardian-models.md)（2026-12-28）**，夔與燭龍沿用現有輕量模型，已接預覽 `?guardian=3d`，待使用者認可（[對照圖](../handoffs/guardian-preview/compare.jpg)）。認可後把 `js/combat/beast-form.js` 的 PREVIEW 併入 MODELS
+- 狀態：**夔設定圖通過；九尾狐、文鰩、旋龜 3D 已發 [AR-114](2026-12-28_endless-war_guardian-models.md)（2026-12-28）**，夔與燭龍沿用現有輕量模型，使用者認可後已換正式版（2026-12-28，版本 `20261228j`，[對照圖](../handoffs/guardian-preview/compare.jpg)）；`?guardian=old` 退回原畫附身
 - 編號：原為 AR-074，因與「全角色動作與技能特效」總單撞號，改為 AR-076
 - 製作：Kevin。收檔與套進遊戲：Claude
 - 付費：不使用使用者的 Tripo 點數。需要任何付費服務時先停，由使用者決定

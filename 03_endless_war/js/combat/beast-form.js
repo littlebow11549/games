@@ -10,13 +10,12 @@ const TAU = Math.PI * 2;
 /** height 為場上高度；mouth 為光波出口高度與前伸距離；yaw 修正模型朝向；clips 對應動作。 */
 export const MODELS = Object.freeze({
   weiyan: { file: 'model08.glb', height: 3.9, mouth: [2.3, 1.2], yaw: 0, clips: { idle: 'idle', run: 'run', wave: 'peck', heavy: 'shoot', sweep: 'slash' } },
-});
-/** AR-076：夔與燭龍沿用首領的輕量模型。`?guardian=3d` 預覽，使用者認可後併入 MODELS。 */
-export const PREVIEW = Object.freeze({
+  // 夔與燭龍沿用首領的輕量模型（AR-076，2026-12-28 換正式版）。`?guardian=old` 退回原畫附身。
   shenting: { file: 'tripo4/kui-far.glb', height: 4.2, mouth: [3.7, .7], yaw: 0, glow: .05, clips: { idle: 'idle', run: 'move', wave: 'attack', heavy: 'attack', sweep: 'skill' } },
   yueli: { file: 'ar112/zhulong-far.glb', height: 4.4, mouth: [3.6, 1], yaw: 0, glow: .26, clips: { idle: 'idle', run: 'move', wave: 'attack', heavy: 'attack', sweep: 'skill' } },
 });
-export const guardianModel = id => MODELS[id] ?? (typeof location !== 'undefined' && new URLSearchParams(location.search).get('guardian') === '3d' ? PREVIEW[id] : undefined);
+const painted = () => typeof location !== 'undefined' && new URLSearchParams(location.search).get('guardian') === 'old';
+export const guardianModel = id => id !== 'weiyan' && painted() ? undefined : MODELS[id];
 const SPIRIT_VERTEX = 'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 const SPIRIT_FRAGMENT = /* glsl */`
   varying vec2 vUv; uniform sampler2D map; uniform vec3 tint; uniform float k, time;
