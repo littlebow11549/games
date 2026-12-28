@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[勇氣超人｜BG-05a 小天使衣襬、惡夢超人手肘與動作銜接修正 20261228skin1](handoffs/2026-12-26-brave-guy-motion-v2.md#bg-05a)
+[勇氣超人｜BG-05a 小天使衣襬與惡夢超人手肘修正已於 02b684d 正式上線，附全 16 關測試](handoffs/2026-12-26-brave-guy-motion-v2.md#bg-05a)
 
 [勇氣超人｜BG-05 五種角色走跑已於 c008150 正式上線，附全 16 關解鎖測試](handoffs/2026-12-26-brave-guy-motion-v2.md#bg-05-live)
 

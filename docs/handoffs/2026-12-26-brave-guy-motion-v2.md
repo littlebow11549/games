@@ -189,8 +189,11 @@ PR74合併aa88dfa07799834b750c546b0aae94b175672355；全站後續部署519167139
 - **獨立 QA**　實際 GLB 五種角色九組跑轉攻擊、回跑，另查兩角色急停與出拳途中改走再跑。兩角色 11 組過渡權重含 0.2、0.8 邊界均非負。100 相位量測惡夢 13242–13247 邊額外拉伸由 7.98% 降至 0.37%，小天使 11700–11716 邊由 3.73% 降至 1.16%。這是指定兩條邊的數值，整區最大值見自驗。NPC 原網格未變，學生、上班族、勇氣超人各九個過渡取樣權重與索引逐值相同。
 - **LIB-01**　查預設分支、技能庫、收件庫與既有交接。採 E30、E47、scene-review、threejs-gltf-loading、game-workflow、threejs-qa-release。更新 game-library/USAGE.md。方法已同步至 [共用技能庫 E30 c24ecaa](https://github.com/littlebow11549/skill-library/commit/c24ecaa)，檢核零錯。無新外部收件、影片、素材或缺件。
 - [正式入口](https://littlebow11549.github.io/games/02_brave_guy/?v=20261228skin1) · [全 16 關選單](https://littlebow11549.github.io/games/02_brave_guy/?dev=all&previewStage=all&v=20261228skin1) · [小天使斜前方慢動作](https://littlebow11549.github.io/games/02_brave_guy/motion-review.html?role=angel_playable&action=run&view=three&speed=0.5&v=20261228skin1) · [惡夢超人側面慢動作](https://littlebow11549.github.io/games/02_brave_guy/motion-review.html?role=nightmare&action=run&view=side&speed=0.5&v=20261228skin1)。
-- BG-05a ████████░░ 80%（8/10），程式、自測及獨立 QA 完成，待正式站驗證與實體手機複測。
+- **公開發布**　[02b684d](https://github.com/littlebow11549/games/commit/02b684de1dff7288630240f2be85506f415a65ba) 已推預設分支 claude/fervent-ride-4h0vjm。[Pages 部署 52219850606](https://github.com/littlebow11549/games/actions/runs/52219850606) 成功，18/18 公開入口及程式網址內容與提交一致。網站封裝超過 1 GB 及 Actions 的 Node 20 棄用警告未阻擋本次部署。
+- **正式站複驗**　Chromium 390×844 觸控模擬直接列出 16 個可用關卡。首輪切換惡夢超人時兩張圖集回應 502，一個英靈模型回應 403。重新讀取三檔及兩角動作 GLB 均與原檔一致。全新瀏覽器重測五角走跑、停步、16 關選單通過，無 HTTP 或頁面錯誤。預置只過 1-0 的一般存檔保持原值，回普通入口只有 1-0、1-1 可選。沒有逐關通關。
+- **實畫與操作**　另從正式站以 1-4 [小天使](https://littlebow11549.github.io/games/02_brave_guy/?dev=all&previewStage=1-4&previewCharacter=angel&v=20261228skin1) 及 [惡夢超人](https://littlebow11549.github.io/games/02_brave_guy/?dev=all&previewStage=1-4&previewCharacter=nightmare&v=20261228skin1) 開場，在場內關閉出怪，送出 W、J 實際按鍵事件驗證前進、攻擊、回跑及鬆手停步，WebGL 無錯誤。於碰撞前取樣回跑，避免碰牆誤判。已檢視兩角色半速頁與正式站同鏡近拍。
+- BG-05a █████████░ 90%（9/10），已上線及完成正式站複核，仍待實體 iOS／Android 驗證。
 
 ### 貼到新對話
 
-接手《勇氣超人》BG-05a，讀動作交接與 codex/brave-skin-live 的 20261228skin1，確認正式站部署並複測手機走跑。
+接手《勇氣超人》BG-05a，codex/brave-skin-live 的 02b684d 已正式上線，請依動作交接複測實體手機。
