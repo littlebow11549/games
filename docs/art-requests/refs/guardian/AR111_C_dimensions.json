@@ -1,0 +1,57 @@
+{
+  "request": "AR-111 C",
+  "count": 3,
+  "native_artworks": [
+    {
+      "file": "jiuwei/endless_war_guardian_jiuwei_turnaround_v1.png",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 2024125,
+      "sha256": "82be72b23f487f3fc4496990a77e279cbc26132a8650ce1e245c00025d0e2d9a",
+      "selected_original": "endless_war_guardian_jiuwei_turnaround_v2.png",
+      "visual_review": "白狐身型、玉綠紋飾及九條實體尾巴；無技能光效。",
+      "reference": "endless_war_spirit03_baizhi.png",
+      "reference_sha256": "ec68a6667435b8fc10fe8e23ca765422f89b1905df78736ded76ab3818324379"
+    },
+    {
+      "file": "wenyao/endless_war_guardian_wenyao_turnaround_v1.png",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1811209,
+      "sha256": "0fac66fc113235345dcf4f9d81242efcbae0a9c3cff90a77129928d0aad21da4",
+      "selected_original": "endless_war_guardian_wenyao_turnaround_v2.png",
+      "visual_review": "藍白翼魚、尖喙、側翼及叉尾；無水花光效。",
+      "reference": "endless_war_spirit05_hailan.png",
+      "reference_sha256": "f7332854b82c332d6af4f418143a56b1527a9c8031e6d58cc023abdb503fe2ee"
+    },
+    {
+      "file": "xuangui/endless_war_guardian_xuangui_turnaround_v1.png",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 2473747,
+      "sha256": "80c7137a4e1e39039f9caf61a19bc1de8223c431491dea1422caf24228c0c424",
+      "selected_original": "endless_war_guardian_xuangui_turnaround_v1.png",
+      "visual_review": "鳥喙、四肢、長尾與石破盾同系岩甲；無機械握把與光效。",
+      "reference": "endless_war_spirit06_shipo.png",
+      "reference_sha256": "612206e39cad7f851c0ca4a5ce9206b12464bb82ccacaa8da65be06f297172e5",
+      "shield_reference": "03_endless_war/assets/source/model/characters/endless_war_model06_shipo_input_shield_v4.png",
+      "shield_reference_sha256": "fa8dbf7b42e007d6ef0e90d45d9f0d8f5ed2c58b6f9cd79f7dd63e148a3371bd"
+    }
+  ],
+  "runtime_changes": false,
+  "point_cost": 0,
+  "approval": "待使用者確認；未接入遊戲",
+  "notes": "PNG native dimensions and decode verified; concept sheets, not delivered GLBs."
+}

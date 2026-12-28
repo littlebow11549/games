@@ -1,7 +1,7 @@
 # AR-111 無盡之戰：5-1、5-2 其餘場景與景物，守護獸三隻設定圖
 
 - 日期：2026-12-28。依據：使用者「無盡之戰ok。持續發出需求去製作」
-- 狀態：**A、B 組12張原稿已交；C 續製，待接入及使用者驗收**
+- 狀態：**A、B、C 組15/15 原稿已交；待接入預覽及使用者驗收**
 - 主責：Kevin（製圖）；接入：Claude；定案：使用者
 - 付費：**0 點**。不生成 3D 模型、不綁骨、不做音效
 - 交付分支：`claude/fervent-ride-4h0vjm`。先 fetch、合併最新版再推，不可 force push
@@ -81,3 +81,7 @@ Claude 檢查後接成預覽版，拍實機圖給使用者看，使用者同意�
 
 ## B 組交付｜2026-12-28
 六個景物三視設定圖（渾天儀、鏡晶、絞盤、單軌車廂、共鳴台、獸魂碑） 6/6 原稿已交，全部原生 1536×1024 PNG，0點。詳 [B README/提示詞](../../03_endless_war/assets/source/pic/level5/README_AR111_B.md)、[總覽](../../03_endless_war/assets/source/pic/level5/AR111_B_overview.png)、[規格與 SHA](../../03_endless_war/assets/source/pic/level5/AR111_B_dimensions.json)。不做模型、綁骨或正式程式，待 Claude 接入預覽後熊隊長驗收。
+
+
+## C 組交付｜2026-12-28
+三隻守護獸四視設定圖（九尾狐、文鰩、旋龜） 3/3 原稿已交，全部原生 1536×1024 PNG，0點。詳 [C README/提示詞](refs/guardian/README_AR111_C.md)、[總覽](refs/guardian/AR111_C_overview.png)、[規格與 SHA](refs/guardian/AR111_C_dimensions.json)。不做模型、綁骨或正式程式，待 Claude 接入預覽後熊隊長驗收。
