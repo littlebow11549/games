@@ -1,0 +1,56 @@
+{
+  "brave_guy_atmo_decal_school.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "b548333a32157e2cd3b8c1e335ad0885fae959469ead63f76bd0be2a4912e51d",
+    "transparent_fraction": 0.7853269577026367,
+    "cell_nonzero": [
+      81146,
+      62412,
+      55265,
+      59067,
+      36225,
+      37328,
+      12396,
+      10223,
+      101627,
+      119397,
+      54430,
+      69429,
+      43209,
+      32887,
+      78367,
+      46996
+    ],
+    "cell_boundary_max": 0
+  },
+  "brave_guy_atmo_light_fence.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "69c7edb8f14929ffe8225e14b6060a23b65aef15e54495e4b4e35654e2f1bd6b",
+    "min": 0,
+    "max": 226,
+    "boundary_max": 0,
+    "seam_lr": 0,
+    "seam_tb": 0
+  },
+  "brave_guy_atmo_light_leaves.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "b53a5a3e6178fbd2c14ff0af8697d67396980298c69e01bb0e0362cd6333d73e",
+    "min": 0,
+    "max": 224,
+    "boundary_max": 193,
+    "seam_lr": 0,
+    "seam_tb": 0
+  }
+}
