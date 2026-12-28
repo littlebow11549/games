@@ -49,8 +49,12 @@ export const ar112File = path => {
   const mode = ar112Mode();
   return !!mode && (!path.includes('/zhulong') || path.endsWith('-far.glb') === (mode === 'far'));
 };
-// AR-111 look for 5-1 and 5-2: ?scene=ar111 previews it.
-export const relicOn = id => typeof location !== 'undefined' && new URLSearchParams(location.search).get('scene') === 'ar111' && (!id || id[0] === '5');
+// AR-111 look for 5-1 and 5-2, the release since 2026-12-28. ?scene=old rolls back; ?terrain= comparisons keep their own look.
+export const relicOn = id => {
+  if (typeof location === 'undefined' || (id && id[0] !== '5')) return false;
+  const q = new URLSearchParams(location.search), scene = q.get('scene');
+  return scene === 'ar111' || (!['old', 'ar107-prior'].includes(scene) && !q.get('terrain'));
+};
 const terrainMode = () => typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('terrain');
 export const terrainOn = () => ['new','art','studio','master','atelier'].includes(terrainMode());
 export const atelierOn = () => terrainMode() === 'atelier';

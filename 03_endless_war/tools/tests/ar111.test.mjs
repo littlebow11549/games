@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = p => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
-test('the relic look is a preview of zone five and nothing else', async () => {
+test('the relic look is the release of zone five only and ?scene=old rolls it back', async () => {
   const { relicOn } = await import('../../js/core/config.js');
-  for (const [search, on] of [['', false], ['?scene=ar111', true], ['?scene=ar107-prior', false], ['?terrain=atelier', false]]) {
+  for (const [search, on] of [['', true], ['?from=game-center&lang=en', true], ['?scene=ar111', true], ['?scene=old', false], ['?scene=ar107-prior', false], ['?terrain=atelier', false]]) {
     globalThis.location = { search };
     assert.equal(relicOn(), on); assert.equal(relicOn('5-1'), on); assert.equal(relicOn('4-2'), false);
   }
