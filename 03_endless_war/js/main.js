@@ -25,7 +25,7 @@ import { guide } from './ui/guide.js';
 import { harbourFilm } from './ui/harbour.js';
 import { primeStory, playStory, operationScore, showLoading, loadStory, loadCityScript, loadExtraChapter, OPENING_SCENES, STORY_FLOW } from './ui/story.js';
 
-import {fourOn} from './core/config.js';
+import {fourOn, ar112Mode} from './core/config.js';
 const q = new URLSearchParams(location.search);
 const quickPass = q.get('quickpass') === '1';
 const dev = !quickPass && q.get('dev') === 'all';
@@ -647,7 +647,7 @@ async function boot() {
 
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (directStage) picked = flags.autostart;
-  if (directStage && levels[flags.autostart] && !flags.dev && !blessingPreview && !(quickPass && q.get('show') === 'skills')) {
+  if (directStage && levels[flags.autostart] && !flags.dev && !blessingPreview && !(quickPass && ['skills','cast'].includes(q.get('show')))) {
     await stageIntro(flags.autostart);
   }
   if (directStage && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev && !flags.quickPass });
@@ -697,6 +697,16 @@ async function boot() {
         const x=target==='balcony'?room.cx-2.1:room.cx; // eval entry avoids the existing centerline rod.
         game.party.place(x,z); game.camRig.snap(x,z);
       }
+    }
+  }
+  // AR-112 review: go straight to the room where the new model appears.
+  if (quickPass && q.get('show') === 'cast' && ar112Mode() && game.phase === 'combat') {
+    const stage = game.stage, mine = stage.id === '4-1' && stage.tides;
+    if (['4-2','5-2'].includes(stage.id)) stage.jumpToBoss({ review:true });
+    else if (stage.id === '5-1') stage.teleport('observatory');
+    else if (mine) {
+      mine.breakWall(mine.cracks.find(c => c.id === 'shaft')); mine.ambush = 'done'; mine.rescue();
+      stage.teleport('camp'); mine.resetTrail(game.party.active);
     }
   }
   // Optional Quick Pass shortcuts. Reuse normal encounters, camera and controls.
