@@ -142,6 +142,9 @@ export function studioDistrict(root,stage,keep,time) {
         vec4 trim=texture2D(plate,room/size+.5);
         mark*=gate(max(abs(uv.x),abs(uv.y)),.385,.41);
         trim*=1.-gate(max(abs(room.x/size.x),abs(room.y/size.y)),.385,.41);
+        #if AREA>0
+          mark*=.42; // Let the painted compass, turbine and shrine floors lead.
+        #endif
         vec4 inlay=mark+trim;
         float t=time*.43;
         vec2 p=world;
@@ -182,7 +185,7 @@ export function studioDistrict(root,stage,keep,time) {
           #else
             float ray=mod(p.x-p.y*.64+.35*drift,9.)-4.5;
             float web=gate(sin(3.8*p.y+2.*drift)+cos(3.2*p.x+.36*ripple+t),.03,.22);
-            glint=(.19+.15*grit)*gate(ray,.1,1.96)+.14*web;
+            glint=(.19+.15*grit)*gate(ray,.1,1.96)+.05*web;
             light=mix(vec3(.11,.86,1.),vec3(.96,1.,.64),gate(ray,.08,.46));
             shadow+=.14*(1.-gate(ray,1.,3.6));
           #endif

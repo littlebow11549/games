@@ -108,7 +108,7 @@ function furnace(k, x, z, r, y, h, color) {
 function plate(deck, r, zone, seed) {
   const image = deck.material.map.image, c = image.getContext('2d');
   const w = r.w, h = r.h, mine = zone === 'mine', hot = zone === 'forge';
-  const lamp = { sky: '#61bbff', tower: '#42fff8', mine: '#ffb159', forge: '#ff6227' }[zone];
+  const lamp = { sky: '#61bbff', tower: '#42fff8', mine: '#ffb159', forge: '#ffad62' }[zone];
   c.save();
   c.setTransform(image.width/w,0,0,image.height/h,0,0);
   for (const side of sides) {
@@ -119,7 +119,7 @@ function plate(deck, r, zone, seed) {
     for (let i = 0; i < 3; i++) {
       const z = h*(.12+i*.38), radius = Math.min(5,w*.37);
       const pool = c.createRadialGradient(x,z,.04,x,z,radius);
-      pool.addColorStop(0,lamp+'9f'); pool.addColorStop(.42,lamp+'42'); pool.addColorStop(1,lamp+'00');
+      pool.addColorStop(0,lamp+(hot?'58':'9f')); pool.addColorStop(.42,lamp+(hot?'22':'42')); pool.addColorStop(1,lamp+'00');
       c.fillStyle = pool; c.fillRect(x,z-radius,-side*radius,radius*2);
     }
   }

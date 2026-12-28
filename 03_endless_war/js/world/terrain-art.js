@@ -20,7 +20,7 @@ const loaded = new Map();
 let generation = 0, legacyRoomDepth = 0;
 // Formal AR107: prior release is an explicit rollback; batch 2 adds only its named decks.
 const sceneMode=()=>typeof location==='undefined'?null:new URLSearchParams(location.search).get('scene');
-export const ar107Batch2On=()=>typeof location!=='undefined'&&(sceneMode()==='ar107-batch2'||(!new URLSearchParams(location.search).has('scene')&&!new URLSearchParams(location.search).has('terrain')));
+export const ar107Batch2On=()=>typeof location!=='undefined'&&(sceneMode()==='ar107-batch2'||(!new URLSearchParams(location.search).has('scene')&&[null,'old'].includes(new URLSearchParams(location.search).get('terrain'))));
 export const ar107FormalTerrain = () => typeof location!=='undefined'&&(ar107Batch2On()||sceneMode()==='ar107-prior');
 const extraRooms={'3-2':['drumhall','balcony'],'4-1':['shaft','lift'],'4-2':['arena','forge']};
 export const ar107TargetRoom=(id,room,first)=>room===first||(ar107Batch2On()&&(extraRooms[id]||[]).includes(room));

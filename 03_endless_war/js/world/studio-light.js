@@ -51,7 +51,7 @@ export function studioDeck() {
       float rivet=smoothstep(.033,.14,level);
       float pocket=footing*(1.-.82*rivet);
       float grate=pow(abs(sin(deck.x*4.2+.17*fine.g)),12.);
-      vec3 hot=vec3(${mine?'1.,.55,.18':'1.,.25,.036'});
+      vec3 hot=vec3(${mine?'1.,.55,.18':'1.,.5,.16'});
       outgoingLight+=hot*(edgeHeat*(.036+.12*stipple)+crack*pocket*${mine?'.24':'.41'}+stipple*stipple*.011+${mine?'0.':'grate*pocket*.034'});
       outgoingLight*=.84+.32*smoothstep(.27,.73,fine.r+stipple*.07);
     `}

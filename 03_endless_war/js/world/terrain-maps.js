@@ -1,4 +1,5 @@
 import { prepareSurfaces } from './terrain-art.js';
+import { enterZone } from '../core/config.js';
 import { prepareRelics } from './relic-art.js';
 // Retain native dimensions. Each lossless tile stays under the mobile transfer cap.
 import * as THREE from 'three';
@@ -26,6 +27,7 @@ function request(key) {
   return cache.get(key);
 }
 export async function warmTerrain(id) {
+  enterZone(id);
   const keys={
     '1-1':['_sea','11_station'], '1-2':['_sea','12_reactor'],
     '2-1':['_sea','21_port'], '2-2':['_sea','22_station','22_tidal_court']
