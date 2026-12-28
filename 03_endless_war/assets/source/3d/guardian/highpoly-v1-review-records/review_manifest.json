@@ -1,0 +1,147 @@
+{
+  "request": "AR-114 highpoly QA",
+  "files": [
+    {
+      "path": "QA_README.md",
+      "bytes": 1697,
+      "sha256": "e0f746ee692aa093fbf75fa22fbeba67ff91f98173fd8c6078ba759cac07f381"
+    },
+    {
+      "path": "board_ar114.py",
+      "bytes": 2874,
+      "sha256": "55054f4bac53cf12bc83d1594bafe6e7801ca409953107915e30dd7b7bc9a5b8"
+    },
+    {
+      "path": "jiuwei/AR114_jiuwei_highpoly_review.png",
+      "bytes": 974598,
+      "sha256": "c43cba201051f499b2be0479231d89733f24aa9fd5d53ba3ca0385a633824f8d"
+    },
+    {
+      "path": "jiuwei/AR114_jiuwei_turntable_v2.mp4",
+      "bytes": 443895,
+      "sha256": "e955afc8e6dde336e7a0c68033667fbae86859e0ff3e6ceb5091d2a7c0c4aef4"
+    },
+    {
+      "path": "jiuwei/back.png",
+      "bytes": 360230,
+      "sha256": "3f7d570e019cf604247d50333087698aa8a30a44b55f9eff9cd669522d21010d"
+    },
+    {
+      "path": "jiuwei/front.png",
+      "bytes": 362158,
+      "sha256": "a265be888c0f90ad1e81e42347986d34650d2545dc6d5fb9ff8d7635bc5c3565"
+    },
+    {
+      "path": "jiuwei/game.png",
+      "bytes": 393818,
+      "sha256": "a6921c0e59b5d212d85382a189fb13ff8ebf6b62a437e0032f00a5a5e858ee11"
+    },
+    {
+      "path": "jiuwei/metadata.json",
+      "bytes": 368,
+      "sha256": "5eb3d63617fc97a2d0ce5e71c7a8b340590ce01d679aec7877fc88638405e601"
+    },
+    {
+      "path": "jiuwei/right.png",
+      "bytes": 402838,
+      "sha256": "be9b8dd81926ed11b351917d24e658f2c07e608f23a63ced271a5483d2c88370"
+    },
+    {
+      "path": "jiuwei/top.png",
+      "bytes": 366528,
+      "sha256": "79599e06cc45e8b8e3863e15872b0cecd85875f0b2dd373ba42c3f6a83bac0d2"
+    },
+    {
+      "path": "render_stills2.py",
+      "bytes": 3512,
+      "sha256": "4496e75121ae6af5a31858c78936d5317b147ad8c80df0a2453c337d36878ad9"
+    },
+    {
+      "path": "render_turn_clean.py",
+      "bytes": 3425,
+      "sha256": "97d2e77d75b95186edb52fcb7759e745bc945d3297bebd9f85635e6d75f861f4"
+    },
+    {
+      "path": "wenyao/AR114_wenyao_highpoly_review.png",
+      "bytes": 818764,
+      "sha256": "47b8d3e11815d7416627fbd849aa70d61a45047cfce273d0575a7e3aca425984"
+    },
+    {
+      "path": "wenyao/AR114_wenyao_turntable_v2.mp4",
+      "bytes": 314790,
+      "sha256": "dc33fbdb84f5afee967f8c11dc96dcf13a2d3ba4d435631bd90d808091b25061"
+    },
+    {
+      "path": "wenyao/back.png",
+      "bytes": 307563,
+      "sha256": "aba2a173c34f1da6ca33d4493a21bd4033aaedea6fb1765de40fffe22779d100"
+    },
+    {
+      "path": "wenyao/front.png",
+      "bytes": 301682,
+      "sha256": "403b5cbe9ba6a9c195e663959cf3a8be4f966e044794943754b6905813ba0e67"
+    },
+    {
+      "path": "wenyao/game.png",
+      "bytes": 327648,
+      "sha256": "169793182e666af13a0759f5e124ab1cabec5f3ac69def8e5ca22159dccd91cf"
+    },
+    {
+      "path": "wenyao/metadata.json",
+      "bytes": 369,
+      "sha256": "e249ccd845f8bbc0355438dfdb3c15051a0abef4677a1fb86208a5d07fc43c59"
+    },
+    {
+      "path": "wenyao/right.png",
+      "bytes": 320655,
+      "sha256": "6bd847f0bdc46ea5ee56ab1a4555fc618518f18cb31501a580cb1a7e1b5cd1d9"
+    },
+    {
+      "path": "wenyao/top.png",
+      "bytes": 324942,
+      "sha256": "fd53a4e253d67ac596477c0939e117ad791ceccc2580e6c9a03b7463ce77d9d9"
+    },
+    {
+      "path": "xuangui/AR114_xuangui_highpoly_review.png",
+      "bytes": 1044178,
+      "sha256": "b91e70faede1cfb25a0ba6cd2eb94dbe791fe8c7931adc7d8cd1064261b96445"
+    },
+    {
+      "path": "xuangui/AR114_xuangui_turntable_v2.mp4",
+      "bytes": 404948,
+      "sha256": "d503e36e43d56d4f054e7203c199257df2beae1f4c8171b4032f37559fd5173e"
+    },
+    {
+      "path": "xuangui/back.png",
+      "bytes": 317404,
+      "sha256": "02af06ed98f2961957c0926e0503db8cd28076d3217f6d41f9f7616dcb22e2c3"
+    },
+    {
+      "path": "xuangui/front.png",
+      "bytes": 319822,
+      "sha256": "42dba352d9b598ec569beb35c3783c879035d5b9b9f262585401ffbeb207173f"
+    },
+    {
+      "path": "xuangui/game.png",
+      "bytes": 418041,
+      "sha256": "709d40197bc5bd52bb8c2e0afa8e85cfba2114f538685bcdf1fd172b02eb714c"
+    },
+    {
+      "path": "xuangui/metadata.json",
+      "bytes": 371,
+      "sha256": "763eef3895f385483283c14875e55632914bdca2a9a02219fb864cb3bf2d7c42"
+    },
+    {
+      "path": "xuangui/right.png",
+      "bytes": 358517,
+      "sha256": "ed8b8a36c21d3b053d4b7449f2d07fea6cd06709e450152a6621f551687c97d2"
+    },
+    {
+      "path": "xuangui/top.png",
+      "bytes": 438412,
+      "sha256": "0748a78f0602195498fbc7ca4cb9af38d055a47bf24f41a7b2510479cd2d8f30"
+    }
+  ],
+  "approval": "wenyao and xuangui approved; jiuwei repair 10th tail then rig; additional credits 0",
+  "source_commit": "1f1830ccfa904557f5c7a4902f15ec0ec20e3064"
+}

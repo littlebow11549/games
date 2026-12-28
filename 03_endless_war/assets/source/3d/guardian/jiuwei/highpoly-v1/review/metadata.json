@@ -1,0 +1,26 @@
+{
+  "source": "AR114_jiuwei_H35_4K_original.glb",
+  "bounds": [
+    [
+      -0.307954341173172,
+      -0.5,
+      0.0
+    ],
+    [
+      0.307954341173172,
+      0.5,
+      0.5897156000137329
+    ]
+  ],
+  "mesh_count": 1,
+  "render_engine": "CYCLES",
+  "mode": "still",
+  "views": [
+    "front",
+    "back",
+    "right",
+    "top",
+    "game"
+  ],
+  "turn_frames": 0
+}
