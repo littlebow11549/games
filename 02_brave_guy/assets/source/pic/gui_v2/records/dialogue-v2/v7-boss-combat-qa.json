@@ -1,0 +1,26 @@
+{
+  "errs": [],
+  "bad": [],
+  "coach": {
+    "color": "rgb(242, 247, 230)",
+    "asset": "url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/bubble_hint.png\")",
+    "shown": false
+  },
+  "state": {
+    "phase": "playing",
+    "stage": "1-2",
+    "enemies": 1,
+    "fighting": 0,
+    "time": 0.18,
+    "dialog": false
+  },
+  "shout": {
+    "text": "這個場子我罩的！",
+    "asset": "url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/impact_burst.png\")",
+    "voice": "qian",
+    "x": 82.74883270263672,
+    "y": 252.1333770751953,
+    "w": 224.5023193359375,
+    "h": 78.02949523925781
+  }
+}

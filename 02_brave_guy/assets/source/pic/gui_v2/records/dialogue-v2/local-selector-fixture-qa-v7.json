@@ -1,0 +1,402 @@
+{
+  "scope": "isolated synthetic selector fixture; not live game action",
+  "res": [
+    {
+      "label": "D01 hero",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/frame_story_hero.png\")"
+    },
+    {
+      "label": "D01 angel",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/frame_story_angel.png\")"
+    },
+    {
+      "label": "D01 boss",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/frame_story_enemy.png\")"
+    },
+    {
+      "label": "D02 narration",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/frame_narration.png\")"
+    },
+    {
+      "label": "D03 transform",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/frame_story_hero.png\")"
+    },
+    {
+      "label": "D04 opening",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/frame_story_hero.png\")"
+    },
+    {
+      "label": "D04 angel opening",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/frame_story_angel.png\")"
+    },
+    {
+      "label": "D05 cinema",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/frame_story_enemy.png\")"
+    },
+    {
+      "label": "D06 cinema impact",
+      "pass": true,
+      "actual": "url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/impact_burst.png\") none"
+    },
+    {
+      "label": "D07 boss shout",
+      "pass": true,
+      "actual": "url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/impact_burst.png\") none"
+    },
+    {
+      "label": "D08 angel",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/bubble_angel.png\")"
+    },
+    {
+      "label": "D08 nightmare",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/bubble_nightmare.png\")"
+    },
+    {
+      "label": "D09 enemy",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/bubble_enemy.png\")"
+    },
+    {
+      "label": "D10 scared",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/bubble_scared.png\")"
+    },
+    {
+      "label": "D11 student",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/bubble_guest.png\")"
+    },
+    {
+      "label": "D11 brave",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/bubble_brave_support.png\")"
+    },
+    {
+      "label": "D12 menu",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/bubble_menu.png\")"
+    },
+    {
+      "label": "D13 coach",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/bubble_hint.png\")"
+    },
+    {
+      "label": "D13 route",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/bubble_hint.png\")"
+    },
+    {
+      "label": "D14 backup",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/bubble_hero.png\")"
+    },
+    {
+      "label": "D15 pause",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/panel_pause.png\")"
+    },
+    {
+      "label": "D16 defeat",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/panel_result_lose.png\")"
+    },
+    {
+      "label": "D16 victory",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/panel_result_win.png\")"
+    },
+    {
+      "label": "D17 roster",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/panel_roster.png\")"
+    },
+    {
+      "label": "D18 unlock",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/panel_unlock.png\")"
+    },
+    {
+      "label": "D19 secret",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/panel_secret.png\")"
+    },
+    {
+      "label": "D20 restart",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/panel_restart.png\")"
+    },
+    {
+      "label": "D21 reset",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/panel_reset.png\")"
+    },
+    {
+      "label": "D21 reset header",
+      "pass": true,
+      "actual": "url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/header_danger.png\") none"
+    },
+    {
+      "label": "D21 reset error",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/tile_danger.png\")"
+    },
+    {
+      "label": "D22 portrait",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/panel_orientation.png\")"
+    },
+    {
+      "label": "D23 I05",
+      "pass": true,
+      "actual": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/brave_guy_gui_item_card_v1.png\")"
+    }
+  ],
+  "asset": [
+    {
+      "name": "frame_story_hero.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "frame_story_angel.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "frame_story_enemy.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "frame_story_guest.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "frame_narration.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "nameplate_hero.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "nameplate_angel.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "nameplate_enemy.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "nameplate_guest.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "nameplate_system.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "bubble_hero.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "bubble_angel.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "bubble_guest.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "bubble_enemy.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "bubble_nightmare.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "bubble_brave_support.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "bubble_scared.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "bubble_menu.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "bubble_hint.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "bubble_urgency.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "tail_hero.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "tail_angel.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "tail_guest.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "tail_enemy.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "tail_system.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "tail_neutral.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "tail_danger.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "impact_burst.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "panel_pause.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "panel_result_win.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "panel_result_lose.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "panel_roster.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "panel_unlock.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "panel_secret.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "panel_restart.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "panel_reset.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "panel_orientation.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "header_system.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "header_hero.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "header_angel.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "header_defeat.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "header_danger.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "header_guest.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "tile_hero.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "tile_system.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "tile_danger.png",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "brave_guy_gui_item_card_v1.png",
+      "status": 200,
+      "match": true
+    }
+  ]
+}
