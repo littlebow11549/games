@@ -142,3 +142,20 @@ PR74合併aa88dfa07799834b750c546b0aae94b175672355；全站後續部署519167139
 
 ### 貼到新對話
 接手勇氣超人AR-074-BG1-P，使用者已授權夥伴四招骨架正式預設。讀本交接最新章節與record67。保留小天使、主角精靈、勇氣精靈既有造型及原傷害時序，companion-motion為真rig關節軌，快取assist1。正式入口不用候選參數；後續只補真機iOS／Android效能與玩家視覺回饋，不要把已交付四招說成未接骨架。
+
+<a id="bg-05"></a>
+
+## BG-05　2026-12-28 可操作角色步態試玩
+
+玩家反映走路姿勢不自然，先處理大學生、上班族、勇氣超人、小天使與惡夢超人五種可操作型態。沿用現役模型和招式。中央、總監及 game-character 由 Codex 負責，game-qa 由 review 獨立複核。基準 8c26345，交付 [codex/brave-gait 的 fe5c380](https://github.com/littlebow11549/games/commit/fe5c380bbe91cf87ded24b68f48464f061d701c8)，版本 20261228gait1。共用紀錄同步預設分支，遊戲程式只在試玩分支。未發布。
+
+- **操作入口**　從試玩分支以 HTTP 提供專案根目錄。[步行](../../02_brave_guy/motion-review.html?gait=next&role=brave&action=walk&view=side&v=20261228gait1)、[跑步](../../02_brave_guy/motion-review.html?gait=next&role=brave&action=run&view=side&v=20261228gait1)、[1-1 全開試玩](../../02_brave_guy/?dev=all&gait=next&previewStage=1-1&previewCharacter=brave&v=20261228gait1)。檢視器可選角色、角度、慢速和逐格，右上角用 gait=current 對照既有步態。遊戲輕推搖桿步行、推到底跑步。移除 gait=next 即回原設定。請勿把這組參數直接加到未部署的正式站當作驗收。
+- **實裝**　主角初始及延遲載入都標為玩家，另存步態快取。依碰撞後位移與骨架腿長調整步頻，縮步、平衡肩胯、調整支撐膝和抬腳，行走時頭部起伏從腿長的 16～23% 降至 8.6～10.5%。勇氣超人跑步髖部到頭部的前傾由 31～32° 收到約 12°。四套會拉扯衣袖的模型在走跑使用獨立蒙皮，停步及攻擊期間逐步回復。共用敵人、招式判定、移速、存檔、關卡與 GLB 原檔均維持原狀。
+- **驗證**　試玩分支跑 `node --test --test-concurrency=3 02_brave_guy/tools/*.test.mjs` 共 370/370 通過。新增 [11 項測試](https://github.com/littlebow11549/games/blob/fe5c380bbe91cf87ded24b68f48464f061d701c8/02_brave_guy/tools/player-stride.test.mjs)，涵蓋五骨架雙腳支撐、重心、膝角、手腳反相、蒙皮還原與中斷。總閘門 03～12 自動檢查通過，01、02、13、14 無自動檢查，未報全閘通過。Chromium 390×844 模擬，五角走跑、急停、出招、回跑及無參數對照完成。1-1 固定種子 19 和 60 Hz 前進，勇氣超人第 14 與 22 幀 z 分別為 36.9933 與 35.8467，與原版相同。同鏡側面圖在對話提供。
+- **獨立複核**　五角色九組跑轉攻擊，過渡首幀頂點位移為零，出拳完成再跑最大位移約身高 0.3%。急停和攻擊恢復原蒙皮均經過修正。細看小天使衣襬與惡夢超人手肘仍有少量頂點跳動，留待實機複驗。不可將頭部起伏或骨架漂移量視作每個鞋底頂點的離地量。
+- **LIB-01**　已查共用庫與遊戲收件庫，採 E30、E47、threejs-gltf-loading、game-feel、scene-review、threejs-qa-release。新方法已補入 [E30 共用技能庫 df0dbd5](https://github.com/littlebow11549/skill-library/commit/df0dbd5)，採用證據更新於 game-library/USAGE.md。未收新外部範例、影片、圖檔、模型或音樂。
+- **進度**　BG-05 ████████░░ 80%（8/10）。已完成舊版取樣、五骨架步態、擺臂與重心、蒙皮、動作過渡、同鏡對照、實戰與自測、獨立複核。待玩家驗收及實體手機複驗，尚未變更正式預設。
+
+### 貼到新對話
+
+接手《勇氣超人》BG-05，讀動作交接與 codex/brave-gait 的 fe5c380。五種角色步態已可試玩，待玩家驗收與手機實測，正式版維持原設定。
