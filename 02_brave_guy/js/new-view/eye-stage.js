@@ -8,21 +8,22 @@ import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=
 import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226duo';
 import {traceOutline} from './outline.js?v=20261226duo';
 import {canopy,rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
-import {shared,resetShared,setMood,setLamps,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261228court1';
-import {backing,buildRoom,surfaceTexture} from './eye-room.js?v=20261228court1';
-import {outlook} from './eye-view.js?v=20261228court1';
+import {shared,resetShared,setMood,setLamps,setDusk,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261228dusk1';
+import {backing,buildRoom,surfaceTexture} from './eye-room.js?v=20261228dusk1';
+import {outlook} from './eye-view.js?v=20261228dusk1';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
-import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261228court1';
-import {EYE_THEMES} from './eye-themes.js?v=20261228court1';
+import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261228dusk1';
+import {EYE_THEMES} from './eye-themes.js?v=20261228dusk1';
 
-import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261228court1';
-import {loadSceneArt,selectPropArt} from './scene-art-v2.js?v=20261228court1';
-import {dressSceneAtmosphere} from './scene-atmosphere-v2.js?v=20261228court1';
+import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261228dusk1';
+import {loadSceneArt,selectPropArt} from './scene-art-v2.js?v=20261228dusk1';
+import {dressSceneAtmosphere} from './scene-atmosphere-v2.js?v=20261228dusk1';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
 const PI=Math.PI,DAIS=.24;
-import {loadTreasury,dressTreasury,mirrorFloor,haloMaterial,calmBrass,brassTrim,buildCounter,buildStrongbox,BUILT_COUNTER,BUILT_STRONGBOX} from './treasury.js?v=20261228court1';
+import {loadTreasury,dressTreasury,mirrorFloor,haloMaterial,calmBrass,brassTrim,buildCounter,buildStrongbox,BUILT_COUNTER,BUILT_STRONGBOX} from './treasury.js?v=20261228dusk1';
+import {duskFloor,fallenLeaves} from './dusk.js?v=20261228dusk1';
 const BUILT_VAULT='built/vault-door',BUILT=new Set([BUILT_VAULT,BUILT_COUNTER,BUILT_STRONGBOX]);
 const isTree=p=>/campus-cherry/.test(p.glb),isPlanter=p=>/planter/.test(p.glb);
 
@@ -74,7 +75,7 @@ export async function prepareEyeStage(id,{renderer,quality}){
   const detailArt=MATERIAL_DETAIL?await loadStageSurfaces(renderer,id,theme.surface):null;
   const got=await layers,atmo=theme.atmo?got:null,gilt=theme.treasury?got:null;
   // The treasury brings its own stone, kerb and light; from the shared set it only takes what hangs in the room.
-  const sceneArt=theme.room&&renderer.capabilities.maxTextureSize<4096?null:await loadSceneArt(renderer,id,theme.treasury?.sceneArt);
+  const sceneArt=theme.room&&renderer.capabilities.maxTextureSize<4096?null:await loadSceneArt(renderer,id,theme.treasury?.sceneArt,theme.sceneSwap);
   const [floorMap,foliage,horizon,grass,wallMap,brassMap,...rest]=loads.map(l=>l.value);
   const kits=Object.fromEntries((theme.campus||[]).map((f,i)=>[f,rest[i]])),gltf=new Map(glbs.map((f,i)=>[f,rest[(theme.campus||[]).length+i]]));
   let used=false;
@@ -122,7 +123,7 @@ export function lineUp(item,rect,{solid,taken}){
 const span=p=>{const c=Math.abs(Math.cos(p.yaw||0)),s=Math.abs(Math.sin(p.yaw||0));return {x:p.x,z:p.z,hw:(p.w*c+p.d*s)/2,hd:(p.w*s+p.d*c)/2};};
 
 function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx,renderer,quality,floorMap,foliage,horizon,grass,wallMap,brassMap,kits,gltf,detailArt,atmo,sceneArt,gilt}){
-  const tex=theme.textures;resetShared();setMood(theme.mood);shared.seeThrough.value=1;
+  const tex=theme.textures;resetShared();setMood(theme.mood);setDusk(theme.dusk);if(theme.dusk?.pane)shared.paneTone.value.set(theme.dusk.pane).multiplyScalar(theme.dusk.paneGain??1);shared.seeThrough.value=1;
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;shared.wind.value=calm?.25:1;
   const root=new T.Group();root.name=id+' | Eye level';
   const own=[],keep=o=>(own.push(o),o),low=quality?.shadows===false;
@@ -157,6 +158,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   const floor=makeCinematicFloor(ground,data.walkExtents,sceneArt?.floor||detailArt?.floor||floorMap,{...data.floor,...theme.floorStyle,...(sceneArt?.floor?{tile:sceneArt.profile.tile,tint:theme.paving||'#ffffff',baseMix:0,saturation:1,roughness:detailArt?.profile.roughness??.82}:detailArt?{tile:detailArt.profile.tile,tint:detailArt.profile.tint||'#ffffff',baseMix:0,saturation:1,roughness:detailArt.profile.roughness,...theme.surface?.grade}:{})});keep(floor.geometry);keep(floor.material);keep(floorMap);floor.receiveShadow=true;root.add(floor);
   if(!sceneArt?.floor||id==='3-6')dressSurface(floor.material,keep,{size:1024});
   if(theme.mark)markFloor(floor.material,theme,game.encounter,game.framing,rect);
+  if(theme.dusk)duskFloor(floor.material,theme.dusk.floor,shared.time);
   if(atmo&&theme.atmo.wet){const at=[];for(let k=0;k<Math.max(1,game.framing.waveCount||1);k++){const a=game.encounter.objective(k);if(a)at.push(a);}wetFloor(floor.material,low?lampsAt.slice(0,6):lampsAt,low?[]:litWindows((theme.buildings||[]).filter(b=>b[0]==='campus_wing').flatMap(b=>b[2]),at),theme.atmo.wet);}
   const vaultAt=props.find(p=>p.glb===BUILT_VAULT);
   if(theme.treasury){
@@ -191,7 +193,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
 
   if(theme.court){
     const [cx,cz,w,d]=theme.court,m=new T.MeshStandardMaterial({map:keep(courtTexture(w,d,sceneArt?.court?.image||detailArt?.floor?.image,sceneArt?.court?6:4,theme.courtTone)),roughness:.8,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});keep(m);
-    dressSurface(m,keep);
+    dressSurface(m,keep);if(theme.dusk)duskFloor(m,theme.dusk.floor,shared.time);
     const g=new T.PlaneGeometry(w,d).rotateX(-PI/2).translate(cx,.012,cz);add(g,m,'Painted court').receiveShadow=true;
   }
 
@@ -303,6 +305,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
     if(theme.textures?.vault&&Math.hypot(l.x-1.17,l.z+24.37)<1)b.position.set(l.x-1.6,4.9,l.z+2.6);root.add(b);}
   if(theme.pools)lightPools(theme.pools,theme,placed,L.practicals||[],{root,own,keep,pivot,rect,map:atmo?.pool});
   if(atmo)dressNight(atmo,theme.atmo,{lamps:lampsAt,root,own,keep,rings,solid,arenas,houses:(theme.buildings||[]).filter(b=>b[0]==='campus_wing').flatMap(b=>b[2]),DAIS,low,calm});
+  if(theme.dusk)fallenLeaves({root,keep,own,solid,rect,rng:rng(77),count:low?30:80});
   const atmosphere=dressSceneAtmosphere(sceneArt,{id,root,keep,own,rings,solid,arenas,rect,theme,low,calm,DAIS,floor,sides,start,atmo,practicals:L.practicals,placed});
   if(theme.treasury){
     const free=(theme.treasury.pots||[]).flatMap(q=>lineUp(q,rect,{solid,taken})).map((p,i)=>({...p,s:p.h*(.92+.16*((i*7%5)/4))}));
@@ -450,6 +453,8 @@ function dressYard({sceneArt,detailArt,root,arenas,start,ponds,add,keep,own,rect
       left-=l;
     }
   }
+  // A clipped hedge between the boundary wall and the houses, out of reach.
+  if(theme.hedgeRow){const [z,a,b]=theme.hedgeRow;for(let x=a;x<=b;x+=1.7)beds.leaf.push([x+(r()-.5)*.6,z+(r()-.5)*.8,r()*6.28,1.9+r()*.5,DAIS+.35]);}
   for(const k of Object.keys(beds))put('Shrubs '+k,keep(bush(k,k.length*7)),leaf,beds[k]);
   const g=rng((theme.seed||41)+9);if(theme.tufts!==0)for(let i=0,q=0;i<7000&&q<(low?500:theme.tufts??1200);i++){const x=x0+g()*(x1-x0),z=z0+g()*(z1-z0);if(!clear(x,z,.3))continue;q++;tufts.push([x,z,0,.24+g()*.28,DAIS-.03]);}
   put('Grass tufts',keep(cards([{at:new T.Vector3(),n:new T.Vector3(0,1,0),size:1,cell:'grass',sway:.16,occ:.9}])),blade,tufts);

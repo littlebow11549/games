@@ -43,6 +43,10 @@ test('the golden-hour court is the default and ?atmo=old goes back',async()=>{
   // Layout is untouched, and the far trees stand behind the buildings, outside the walk area.
   for(const k of['court','margin','buildings','swap'])assert.deepEqual(on['1-2'][k],off['1-2'][k]);
   assert.ok(on['1-2'].backTrees[1]<-70);
+  assert.equal(off['1-2'].dusk,undefined);assert.deepEqual(Object.keys(on).filter(id=>on[id].dusk),['1-2']);
+  // One sun: the disc in the sky, the glare on the houses and the glint on the ground agree.
+  assert.deepEqual(on['1-2'].dusk.sun,on['1-2'].night.authored.moon);assert.deepEqual(on['1-2'].dusk.floor.sun,on['1-2'].dusk.sun);
+  assert.ok(statSync(`${root}assets/runtime/stage-art/scene-art-v2/textures/${on['1-2'].sceneSwap.sky}.webp`).size<4e5);
   // Only this stage asks for a graded painted sky.
   assert.deepEqual(Object.keys(on).filter(id=>on[id].night?.authored),['1-2']);
 });

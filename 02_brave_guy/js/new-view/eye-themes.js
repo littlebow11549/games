@@ -188,11 +188,13 @@ if(typeof location==='undefined'||new URLSearchParams(location.search).get('atmo
 
 // AR-075 2B-3 court at golden hour, after the approved entry and boss views. ?atmo=old goes back.
 const court=()=>({
-  skip:[...EYE_THEMES['1-2'].skip,'court-floodlight'],
-  night:{...EYE_THEMES['1-2'].night,authored:{amount:1,top:'#7f7ad0',topMix:.95,topAt:17,moon:[-.062,.105,-1],disc:'#ffae5e',halo:.66,turn:.04}},
-  mood:{...EYE_THEMES['1-2'].mood,key:'#ffc684',sky:'#8178bc',bounce:'#b07a78',hazeLow:'#e89a62',hazeHigh:'#c08aa0',haze:430},
-  lights:{...EYE_THEMES['1-2'].lights,sun:'#ffc88c',fill:'#9088d0',ground:'#70546c',sunIntensity:2.7,fillIntensity:1.0},
-  paving:'#c8c2e6',courtTone:['#4e4b70','#ac6440'],backTrees:[-90,-76,46],windowGlow:2.2,mark:{...EYE_THEMES['1-2'].mark,color:'#665a96'},
+  skip:[...EYE_THEMES['1-2'].skip,'court-floodlight'],sceneSwap:{sky:'sky_1-2_dusk'},
+  night:{...EYE_THEMES['1-2'].night,authored:{amount:1,moon:[-.080,.088,-1],disc:'#ffa84a',halo:.30}},
+  mood:{...EYE_THEMES['1-2'].mood,key:'#ffae6a',sky:'#7c74a0',bounce:'#8c6058',hazeLow:'#e89a62',hazeHigh:'#c08aa0',haze:430},
+  dusk:{sun:[-.080,.088,-1],tone:'#ffb050',shade:'#a87870',mist:'#c08474',glare:.13,rim:.42,contrast:.85,leaf:1.5,far:[90,230,.34,7],pane:'#ffd45a',paneGain:1.25,
+    floor:{sun:[-.080,.088,-1],from:[-.70,.50,.55],warm:'#fff0e6',cool:'#a29cd2',glint:'#ffbe88',glintPower:.42,narrow:70}},
+  lights:{...EYE_THEMES['1-2'].lights,sun:'#ffbe84',fill:'#8a84d6',ground:'#70546c',sunIntensity:2.6,fillIntensity:1.05},
+  paving:'#c2c8ff',courtTone:['#56568c','#b0643f'],windowGlow:2.6,backTrees:[-92,-76,46],hedgeRow:[-59,-40,40],mark:{...EYE_THEMES['1-2'].mark,color:'#66589c'},
 });
 if(typeof location==='undefined'||new URLSearchParams(location.search).get('atmo')!=='old')Object.assign(EYE_THEMES['1-2'],court());
 

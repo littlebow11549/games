@@ -8,10 +8,10 @@ const ATMO=new Set(['decal','medallion','light','beam','gloss','wallDecal','wall
 const LINEAR=new Set(['gloss','light','beam','wallGlow','wallDecalGlow','decalGlow','medallionGlow','lampPool','mist','haze']);
 const CLAMP=new Set(['view','art','foliage','decal','medallion','wallDecal','hanging','light','beam','wallDecalGlow','decalGlow','medallionGlow','edgeGrime','wallOutdoor','flowers','plants','particles','hangingSchool','lampPool','mist','haze']);
 const MATERIALS={brass:'mat_brass_v2',metal:'mat_metal',wood:'mat_wood',fabric:'mat_fabric',stone:'mat_stone',plaster:'mat_plaster',barkDark:'mat_bark_dark',glass:'mat_glass',screen:'mat_screen',books:'mat_books',canvas:'mat_canvas',rooftile:'mat_rooftile'};
-export async function loadSceneArt(renderer,id,only){
+export async function loadSceneArt(renderer,id,only,swap){
  if(!SCENE_ART_V2)return null;
  const s=STAGE_SLOTS[id];if(!s)throw Error('Unknown scene art slot '+id);
- const plan={...s};delete plan.tile;
+ const plan={...s,...swap};delete plan.tile;
  if(s.trim){for(const type of ['pillar','wainscot','cornice'])plan[type]='trim_'+s.trim+'_'+type;delete plan.trim;plan.lightPanel='light_panel';}
  // Procedural shared models only: use named material semantics, not arbitrary embedded UV atlases.
  const mkeys=id.startsWith('3-')||id==='4-1'||id==='1-0'?['brass','metal','wood','fabric','stone','plaster','glass','screen','books',...(id==='4-1'?['barkDark']:[])]:['brass','metal','wood','fabric','stone','plaster',...(id==='2-2'?['canvas','rooftile']:[])];
