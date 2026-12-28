@@ -37,7 +37,15 @@ export function seatFor(save, heroes, team, id, stage) {
   return ['yueli', ...[...team].reverse()].find(x => team.includes(x) && free(x)) ?? null;
 }
 
+/** Review links (?quickpass=1&show=cast&hero=<id>) may seat one extra hero; ordinary play never sets this. */
+let guest = null;
+export const seatGuest = id => { guest = id; };
+
 export function teamFor(save, heroes, levels, id) {
+  const team = pickedTeam(save, heroes, levels, id);
+  return !guest || team.includes(guest) || !heroReady(heroes, guest) ? team : [...team.slice(0, -1), guest];
+}
+function pickedTeam(save, heroes, levels, id) {
   const usual = defaultTeam(levels, id), out = absent(levels, id);
   if (!canPick(save) || !validTeam(save.data.team, pickable(save, heroes))) return usual;
   const team = [...save.data.team];

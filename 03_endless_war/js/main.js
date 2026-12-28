@@ -1,4 +1,4 @@
-import { canPick, heroReady, teamFor } from './core/team.js';
+import { canPick, heroReady, seatGuest, teamFor } from './core/team.js';
 import { openTeamPicker } from './ui/team-picker.js';
 import { decodeAhead, initPreload, preloadStage } from './core/preload.js';
 import { mountHex } from './ui/hex.js';
@@ -28,6 +28,7 @@ import { primeStory, playStory, operationScore, showLoading, loadStory, loadCity
 import {fourOn, ar112Mode} from './core/config.js';
 const q = new URLSearchParams(location.search);
 const quickPass = q.get('quickpass') === '1';
+if (quickPass && q.get('show') === 'cast') seatGuest(q.get('hero'));
 const dev = !quickPass && q.get('dev') === 'all';
 const requestedStage = q.get('stage');
 const flags = {

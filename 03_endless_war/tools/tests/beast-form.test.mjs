@@ -93,3 +93,11 @@ test('跑步動作跟著移動速度加快，但不超過上限', () => {
   const body = { actions: { idle: act('idle'), run: act('run') }, mixer: { update() {} }, pace: { speed: 5, max: 1.6 } }, f = Object.create(BeastForm.prototype);
   for (const [v, want] of [[6, 1.2], [20, 1.6], [1, .8]]) { f.hero = { vx: v, vz: 0 }; f.animate(body, .016); assert.ok(Math.abs(body.actions.run.timeScale - want) < 1e-9); }
 });
+
+test('試玩連結可指定角色入隊；沒指定時隊伍不變', async () => {
+  const { seatGuest, teamFor, defaultTeam } = await import('../../js/core/team.js');
+  const heroes = JSON.parse(readFileSync(new URL('../../data/combat/heroes.json', import.meta.url))).heroes, save = { data: { cleared: [], team: [] }, canEnter: () => true }, usual = [...defaultTeam({}, '1-1')];
+  assert.deepEqual(teamFor(save, heroes, {}, '1-1'), usual);
+  seatGuest('shipo'); assert.deepEqual(teamFor(save, heroes, {}, '1-1'), [usual[0], usual[1], 'shipo']);
+  seatGuest('nobody'); assert.deepEqual(teamFor(save, heroes, {}, '1-1'), usual); seatGuest(null);
+});
