@@ -27,6 +27,11 @@
     'stage_thumb_2-1', 'stage_thumb_1-0', 'stage_thumb_4-1', 'stage_thumb_3-6',
   ];
   var root = document.documentElement;
+  // AR-115 默契量表：?bond=new 才套用，認可後改成預設
+  if (new URLSearchParams(location.search).get('bond') === 'new') {
+    root.dataset.bond = 'new';
+    NAMES.push('meter_bond_frame', 'meter_bond_fill', 'meter_bond_fill_full', 'meter_bond_track_mask');
+  }
 
   function load(el, attr, src) {
     return new Promise(function (resolve, reject) { el.onload = resolve; el.onerror = reject; el[attr] = src; });
@@ -38,7 +43,7 @@
   });
   var link = document.createElement('link');
   link.rel = 'stylesheet';
-  waits.push(load(link, 'href', 'css/ui-comic.css?v=20261228bar'));
+  waits.push(load(link, 'href', 'css/ui-comic.css?v=20261228night2'));
   document.head.append(link);
 
   // 選關卡片的縮圖跟著原本的關號走，關卡清單本身不改。

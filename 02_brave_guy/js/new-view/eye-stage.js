@@ -12,8 +12,8 @@ import {shared,resetShared,setMood,setLamps,SUN,propMaterial,groundMaterial,skyM
 import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226duo';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
-import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261228night';
-import {EYE_THEMES} from './eye-themes.js?v=20261228night';
+import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261228night2';
+import {EYE_THEMES} from './eye-themes.js?v=20261228night2';
 
 import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261228night';
 
@@ -46,7 +46,7 @@ export async function prepareEyeStage(id,{renderer,quality}){
   const meta={...game.meta,boundary:fixtureWalkBoundary(ground,data.props)};
   const decor=theme.decor||[],glbs=[...new Set([...props.filter(p=>!isTree(p)),...decor,...(theme.islands||[])].filter(p=>!isPlanter(p)&&p.glb!==BUILT_VAULT).map(p=>p.glb))];
   const outdoor=!theme.room,tex=theme.textures,sheet=f=>textures.loadAsync(new URL('eye-textures/'+f,art).href);
-  const layers=theme.atmo?loadNightAtmo(art):null;
+  const layers=theme.atmo?loadNightAtmo(art,theme.atmo):null;
   const loads=await Promise.allSettled([
     tex?sheet(tex.floor):textures.loadAsync(new URL(data.floor.map,cinema).href),
     textures.loadAsync(new URL('foliage.webp',campus).href),

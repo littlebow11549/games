@@ -7,8 +7,8 @@ import {rng} from './stage-kit.js?v=20261226duo';
 const FILES={pool:'lamp_pool',mist:'mist_ground',smoke:'haze_smoke',marks:'decal_village',stone:'medallion_forest'};
 const PI=Math.PI,COLOURS=new Set(['marks','stone']);
 
-export async function loadNightAtmo(art){
-  const loader=new T.TextureLoader(),names=Object.keys(FILES),got=await Promise.allSettled(names.map(k=>loader.loadAsync(new URL('atmo/'+FILES[k]+'.webp',art).href)));
+export async function loadNightAtmo(art,o={}){
+  const loader=new T.TextureLoader(),names=Object.keys(FILES).filter(k=>k!=='stone'||o.stone),got=await Promise.allSettled(names.map(k=>loader.loadAsync(new URL('atmo/'+FILES[k]+'.webp',art).href)));
   // The stage is complete without these layers, so a missing file never blocks it.
   if(got.some(l=>l.status==='rejected')){for(const l of got)l.value?.dispose();console.warn('Night layers unavailable');return null;}
   return Object.fromEntries(names.map((k,i)=>{const t=got[i].value;if(COLOURS.has(k)){t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;}if(k==='mist')t.wrapS=T.RepeatWrapping;return [k,t];}));

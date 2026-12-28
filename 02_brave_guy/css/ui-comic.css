@@ -42,6 +42,16 @@ html[data-ui=new] .game-art .bars .bar.meter-exploding:not(.bond){animation:mete
 @keyframes meter-full-shape{from{filter:var(--tint,brightness(1)) drop-shadow(0 0 1px var(--neon))}to{filter:var(--tint,brightness(1)) drop-shadow(0 0 4px var(--neon))}}
 @keyframes meter-explode-shape{0%{filter:var(--tint,brightness(1)) brightness(3);transform:scale(1.03)}15%{transform:translateX(-5px)}30%{transform:translateX(5px);filter:var(--tint,brightness(1)) drop-shadow(0 0 9px #efa2ff)}45%{transform:translateX(-3px)}100%{transform:none;filter:var(--tint,brightness(1))}}
 @media(prefers-reduced-motion:reduce){html[data-ui=new] .game-art .bars .bar:not(.bond),html[data-ui=new] .game-art .bars .bar.meter-exploding:not(.bond){animation:none!important;box-shadow:none}}
+/* AR-115 默契：與上面三條同一套外框，填色限制在空槽內 */
+html[data-ui=new][data-bond=new] .game-art :is(.bars,#boss-bar) .bar.bond{--neon:#ff8fc8;--from:10%;--to:95.5%;width:51%;min-width:72px;height:20px;clip-path:none;overflow:visible;padding:0;border:0;box-shadow:none;background:var(--ui-meter-bond-frame) center/100% 100% no-repeat}
+html[data-ui=new][data-bond=new] .game-art :is(.bars,#boss-bar) .bar.bond::before{display:none}
+html[data-ui=new][data-bond=new] .game-art :is(.bars,#boss-bar) .bar.bond i{clip-path:inset(0 calc(100% - var(--from) - (var(--to) - var(--from))*var(--charge,0)) 0 0)}
+html[data-ui=new][data-bond=new] .game-art :is(.bars,#boss-bar) .bar.bond i::before{clip-path:none;background:var(--ui-meter-bond-fill) center/100% 100% no-repeat;-webkit-mask:var(--ui-meter-bond-track-mask) center/100% 100% no-repeat;mask:var(--ui-meter-bond-track-mask) center/100% 100% no-repeat}
+html[data-ui=new][data-bond=new] .game-art :is(.bars,#boss-bar) .bar.bond.full{animation:meter-full-shape 1.3s ease-in-out infinite alternate}
+html[data-ui=new][data-bond=new] .game-art :is(.bars,#boss-bar) .bar.bond.full i::before{background-image:var(--ui-meter-bond-fill-full)}
+html[data-ui=new][data-bond=new] .game-art :is(.bars,#boss-bar) .bar.bond.full::after{inset:0;width:auto;border-radius:0;-webkit-mask:var(--ui-meter-bond-track-mask) center/100% 100% no-repeat;mask:var(--ui-meter-bond-track-mask) center/100% 100% no-repeat}
+html[data-ui=new][data-bond=new] .game-art :is(.bars,#boss-bar) .bar.bond.full b{color:#fff}
+@media(prefers-reduced-motion:reduce){html[data-ui=new][data-bond=new] .game-art :is(.bars,#boss-bar) .bar.bond.full{animation:none}}
 html[data-ui=new] .game-art .bars{gap:2px;padding-top:0}
 html[data-ui=new] .game-art .bars .bar:not(.bond){height:20px;--from:6%;--to:94.5%}
 html[data-ui=new] .game-art .bars .bar b{font-size:12px;line-height:1;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 3px #000}

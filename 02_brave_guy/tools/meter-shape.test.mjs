@@ -14,3 +14,11 @@ test('comic meters glow along their own outline, never as a rectangle',async()=>
 test('the bond fill is scaled once, so half charge draws half the bar',async()=>{
  assert.match(await css('field-items.css'),/\.bar\.bond i\{width:100%\}/);
 });
+
+test('the bond gauge art is a preview that shares one canvas and keeps its fill inside the slot',async()=>{
+ const js=await readFile(new URL('../js/ui-comic.js',import.meta.url),'utf8'),s=await css('ui-comic.css');
+ assert.match(js,/get\('bond'\) === 'new'/);
+ const rules=s.split('\n').filter(l=>l.includes('.bar.bond'));
+ assert.ok(rules.length>6);for(const l of rules)assert.match(l,/data-bond=new/);
+ assert.match(s,/\.bar\.bond i::before\{[^}]*mask:var\(--ui-meter-bond-track-mask\)/);
+});
