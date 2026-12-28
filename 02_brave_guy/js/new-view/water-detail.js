@@ -30,6 +30,9 @@ void main(){
  base=mix(deep*1.05,deep*.34,depth);
  #endif
  float value=dot(detail,vec3(.2126,.7152,.0722));
+ #if defined(POOL)&&defined(DUSK)
+ detail=deep*(.35+2.4*value); // night ponds keep the stage's own water colour
+ #endif
  // Source is actual native material detail, not a magnified low-resolution normal mask.
  vec3 body=mix(base,base*.48+detail*.63,waterReady*.80);
  float caustic=pow(max(0.,sin(p.x*7.+sin(p.y*5.-t))*sin(p.y*8.+sin(p.x*4.+t*.7))),7.);

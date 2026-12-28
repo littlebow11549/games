@@ -32,6 +32,17 @@ test('the vault room is dressed by default, ?tex=old goes back, and its sheets e
   const {wall,floor,brass}=on['3-6'].textures;
   for(const f of[wall,floor,brass])assert.ok(existsSync(root+'assets/runtime/stage-art/eye-textures/'+f),f);
 });
+test('the open-air stages change light and colour only, and never use a warning colour',async()=>{
+  const {YARD_LOOKS}=await import('../js/new-view/yard-looks.js');const fs=await import('node:fs');
+  assert.deepEqual(Object.keys(YARD_LOOKS).sort(),['1-1','1-3','1-4','2-1','2-2']);
+  const allowed=['sky','sceneSwap','night','paving','pavingGain','turf','mood','dusk','lights','backTrees','kerbGain','propGain','windowGlow','lampPower','lampTone','pools','water','cherry','atmo'];
+  const red=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return r>200&&g<120&&b<110;};
+  for(const [id,l] of Object.entries(YARD_LOOKS)){
+    assert.deepEqual(Object.keys(l).filter(k=>!allowed.includes(k)),[],id);
+    for(const h of JSON.stringify(l).match(/#[0-9a-f]{6}/g))assert.ok(!red(h),id+' uses a warning colour '+h);
+    const sky=l.sky||l.sceneSwap.sky;assert.ok(fs.existsSync(new URL('../assets/runtime/stage-art/scene-art-v2/textures/'+sky+'.webp',import.meta.url)),sky);
+  }
+});
 test('every room but the treasury has its own light, and only light',async()=>{
   const {ROOM_LOOKS}=await import('../js/new-view/room-looks.js');
   assert.deepEqual(Object.keys(ROOM_LOOKS).sort(),['1-0','3-0','3-1','3-2','3-3','3-4','3-5','3-7','4-1']);
@@ -55,12 +66,16 @@ test('the golden-hour court is the default and ?atmo=old goes back',async()=>{
   // Layout is untouched, and the far trees stand behind the buildings, outside the walk area.
   for(const k of['court','margin','buildings','swap'])assert.deepEqual(on['1-2'][k],off['1-2'][k]);
   assert.ok(on['1-2'].backTrees[1]<-70);
-  assert.equal(off['1-2'].dusk,undefined);assert.deepEqual(Object.keys(on).filter(id=>on[id].dusk),['1-2']);
+  assert.equal(off['1-2'].dusk,undefined);assert.deepEqual(Object.keys(off).filter(id=>off[id].dusk),[]);
+  // The open-air stages share this light; rooms never do. (1-1 has its own builder.)
+  const yards=['1-2','1-3','1-4','2-1','2-2'];assert.deepEqual(Object.keys(on).filter(id=>on[id].dusk).sort(),yards);
+  for(const id of yards)for(const k of['court','margin','buildings','fence','swap','props','islands','decor','trees','treeGap','treeRoom','treeSize','pond','sunFrom','porch'])assert.deepEqual(on[id][k],off[id][k],id+' '+k);
   // One sun: the disc in the sky, the glare on the houses and the glint on the ground agree.
   assert.deepEqual(on['1-2'].dusk.sun,on['1-2'].night.authored.moon);assert.deepEqual(on['1-2'].dusk.floor.sun,on['1-2'].dusk.sun);
   assert.ok(statSync(`${root}assets/runtime/stage-art/scene-art-v2/textures/${on['1-2'].sceneSwap.sky}.webp`).size<4e5);
-  // Only this stage asks for a graded painted sky.
-  assert.deepEqual(Object.keys(on).filter(id=>on[id].night?.authored),['1-2']);
+  // The sun of the court and the moon of the three night stages; wherever a disc is painted, the glint on the ground answers it.
+  const discs=Object.keys(on).filter(id=>on[id].night?.authored).sort();assert.deepEqual(discs,['1-2','1-4','2-1','2-2']);
+  for(const id of discs){assert.deepEqual(on[id].dusk.sun,on[id].night.authored.moon,id);assert.deepEqual(on[id].dusk.floor.sun,on[id].dusk.sun,id);}
 });
 test('the treasury dressing is the default, ?atmo=old goes back, it has no windows and stays light',async()=>{
   globalThis.location={search:'?atmo=old'};

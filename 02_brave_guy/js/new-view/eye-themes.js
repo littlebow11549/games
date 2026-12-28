@@ -1,5 +1,6 @@
 import {useNewMaterials} from './material-mode.js';
-import {ROOM_LOOKS} from './room-looks.js?v=20261228light1';
+import {ROOM_LOOKS} from './room-looks.js?v=20261228light2';
+import {YARD_LOOKS} from './yard-looks.js?v=20261228light2';
 // Look of each eye-level stage. Sizes are metres; decor stands on the raised ground only,
 // so nothing here can change where the hero walks. Floor marks avoid red and orange:
 // those hues belong to attack warnings.
@@ -220,4 +221,7 @@ if(EYE_THEMES['3-6'].textures&&!['atmo','props'].some(k=>new URLSearchParams(loc
 // Room light after the approved pictures. ?atmo=old goes back.
 if(typeof location==='undefined'||new URLSearchParams(location.search).get('atmo')!=='old')for(const [id,look] of Object.entries(ROOM_LOOKS)){
   const t=EYE_THEMES[id];t.look=look;t.mood={...t.mood,...look.mood};t.lights={...t.lights,...look.lights};t.room={...t.room,...look.shell};if(look.mark)t.mark={...t.mark,...look.mark};
+}
+if(typeof location==='undefined'||new URLSearchParams(location.search).get('atmo')!=='old')for(const [id,over] of Object.entries(YARD_LOOKS))if(id!=='1-1'){
+  const t=EYE_THEMES[id];EYE_THEMES[id]={...t,...over,mood:{...t.mood,...over.mood},lights:{...t.lights,...over.lights},atmo:t.atmo&&{...t.atmo,...over.atmo}};
 }

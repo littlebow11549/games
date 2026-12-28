@@ -2,7 +2,7 @@
 // see-through zone between camera and hero live here, so every prop answers to the same sun.
 import * as T from '../../vendor/three/three.module.min.js';
 
-import {MATERIAL_DETAIL} from './surface-detail.js?v=20261228light1';
+import {MATERIAL_DETAIL} from './surface-detail.js?v=20261228light2';
 import {WATER_DETAIL} from './water-detail.js';
 
 export const SUN=new T.Vector3(-.62,.56,.60).normalize();
@@ -21,11 +21,20 @@ export const shared={
 let lampCount=0;
 // Golden hour (one stage): far surfaces face away from a low sun, so they fall into warm shade, catch a rim of
 // light on the sun's side and swim in its glare. Compiled in only where a stage asks for it.
-let dusk=null;const duskUniforms={duskSun:{value:new T.Vector3(0,.1,-1)},duskTone:c('#ffb45e'),duskShade:c('#ffffff'),duskMist:c('#e2a07c'),duskSet:{value:new T.Vector4()},duskFar:{value:new T.Vector4()}};
+let dusk=null;const duskUniforms={duskSun:{value:new T.Vector3(0,.1,-1)},duskTone:c('#ffb45e'),duskShade:c('#ffffff'),duskMist:c('#e2a07c'),duskSet:{value:new T.Vector4()},duskFar:{value:new T.Vector4()},duskLeaf:c('#ffffff'),duskTurf:{value:new T.Vector4(1,1,1,.58)},duskRays:{value:0}};
+const RAYS=`
+// Shafts fanning out from the moon: the same pattern on the sky and on everything far away, so they read as one.
+float moonRays(vec3 n,vec3 s,float t){
+ vec3 r=normalize(cross(s,vec3(0.,1.,0.))),u=cross(r,s);vec2 q=vec2(dot(n,r),dot(n,u));float l=length(q),a=atan(q.x,-q.y);
+ float k=pow(.5+.5*sin(a*13.+1.1),3.)*.7+pow(.5+.5*sin(a*29.+t*.07+2.),4.)*.45+pow(.5+.5*sin(a*7.-.6),2.)*.30;
+ return k*step(0.,dot(n,s))*exp(-l*2.3)*smoothstep(.05,.13,l)*smoothstep(1.15,.35,abs(a-.42));
+}
+`;
 export function setDusk(o){
   dusk=o||null;if(!o)return;
   duskUniforms.duskSun.value.set(...o.sun).normalize();duskUniforms.duskTone.value.set(o.tone);duskUniforms.duskShade.value.set(o.shade);duskUniforms.duskMist.value.set(o.mist);
   duskUniforms.duskSet.value.set(o.glare,o.rim,o.contrast,o.leaf);duskUniforms.duskFar.value.set(...o.far);
+  const turf=toneOf(o.turf);duskUniforms.duskLeaf.value.copy(toneOf(o.leaves));duskUniforms.duskTurf.value.set(turf.r,turf.g,turf.b,o.turfFar??.58);duskUniforms.duskRays.value=o.rays??0;
 }
 // Rooms with a look of their own: walls, ceiling and kerb each sink to their tone, corners darken, light bleeds round
 // every ceiling panel. Compiled in only where a stage asks for it.
@@ -101,7 +110,7 @@ void main(){
  gl_Position=projectionMatrix*viewMatrix*w;
 }`;
 
-const light=`
+const light=RAYS+`
 varying vec2 vUv;varying vec3 vW,vN;varying float vGlow,vOcc;varying vec3 vTint;
 uniform sampler2D map,sunMap;uniform mat4 sunMatrix;uniform float time,sunReady,seeThrough;
 uniform float hazeReach;
@@ -122,7 +131,7 @@ float sunlight(vec3 w,float spread){
  return s0*.25;
 }
 #ifdef DUSK
-uniform vec3 duskSun,duskTone,duskShade,duskMist;uniform vec4 duskSet,duskFar;
+uniform vec3 duskSun,duskTone,duskShade,duskMist,duskLeaf;uniform vec4 duskSet,duskFar,duskTurf;uniform float duskRays;
 // glare, rim, contrast, leaf | far start, far end, far strength, shade depth
 vec3 duskLight(vec3 col,vec3 albedo,vec3 N,float sun,float leafy){
  vec3 V=normalize(vW-cameraPosition);vec2 S=normalize(duskSun.xz);
@@ -151,6 +160,7 @@ vec3 haze(vec3 col){
  float a=acos(clamp(dot(d/l,duskSun),-1.,1.)),deep=smoothstep(duskFar.x,duskFar.y,l);
  vec3 mist=mix(duskMist,duskTone,exp(-a*3.2));
  col=mix(col,mist,deep*duskFar.z*(.55+.45*exp(-a*2.4)));
+ col+=duskTone*duskRays*moonRays(d/l,duskSun,time)*smoothstep(9.,46.,l);
  return col+duskTone*duskSet.x*(exp(-a*5.)*.75+exp(-a*13.)*.9)*smoothstep(18.,75.,l);
  #endif
  float f=1.-exp(-pow(l/hazeReach,1.5));
@@ -164,6 +174,9 @@ void clearSight(){
 `;
 const prop=light+`
 uniform vec3 paneTone;
+#ifdef GAIN
+uniform vec3 gain;
+#endif
 #ifdef LAMPS
 uniform vec3 lampTone;varying float vLamp;
 #endif
@@ -179,6 +192,9 @@ float region(vec2 p,vec4 r){return step(r.x,p.x)*step(r.y,p.y)*step(p.x,r.z)*ste
 #endif
 void main(){
  vec4 t=texture2D(map,vUv);
+ #ifdef GAIN
+ t.rgb*=gain;
+ #endif
  #ifdef WALL_DETAIL
  float wall=region(vUv,wallRegion),trim=region(vUv,trimRegion),ceiling=region(vUv,ceilingRegion);
  vec3 Nw=abs(normalize(vN));vec2 detailUv=Nw.y>.7?vW.xz*.48:(Nw.x>Nw.z?vW.zy*.48:vW.xy*.48);
@@ -217,7 +233,7 @@ void main(){
  float back=pow(max(0.,dot(normalize(vW-cameraPosition),sunDir)),3.);
  lit+=t.rgb*vTint*key*back*.35*(1.-sun);
  #ifdef DUSK
- lit=duskLight(lit*mix(.50,1.12,vOcc)*duskSet.w,t.rgb,N,sun,1.);
+ lit=duskLight(lit*mix(.50,1.12,vOcc)*duskSet.w,t.rgb,N,sun,1.)*duskLeaf;
  #endif
  #ifdef ROOM
  lit*=roomLeaf*mix(.55,1.1,vOcc);
@@ -265,6 +281,7 @@ uniform vec3 turfTone;
 #endif
 vec4 grad(sampler2D m,vec2 uv,vec2 k){return textureGrad(m,uv,dFdx(vW.xz)*k,dFdy(vW.xz)*k);}
 #ifndef GRASS
+float laid=1.; // 0 on the chequered lane, which keeps its own colours
 vec3 paving(){
  vec2 w=vW.xz;vec3 col;
  for(int i=0;i<2;i++){
@@ -291,6 +308,7 @@ vec3 paving(){
  if(lane>.5&&abs(x)<2.2){
   float e=abs(x);
   if(e>1.62){col=grad(map,vec2(w.y*.21,(e-1.62)/3.5),vec2(.21)).rgb*.96;return col*(1.-.45*(1.-smoothstep(0.,.05,e-1.62)));}
+  laid=0.;
   #ifdef AUTHORED_CHECKER
   return grad(checker,vec2(x+1.62,w.y)/2.4,vec2(.416667)).rgb;
   #else
@@ -317,6 +335,9 @@ void main(){
  #endif
  #else
  vec3 col=paving();
+ #ifdef TURF_TONE
+ col*=mix(vec3(1.),turfTone,laid);
+ #endif
  float broad=texture2D(soil,vW.xz*.031).b;
  col*=mix(.90,1.05,broad);
  #endif
@@ -330,25 +351,25 @@ void main(){
  #endif
  vec3 lit=col*(sky*.74+key*sun*.74);
  #ifdef DUSK
- lit*=mix(duskShade,vec3(1.),sun*.6)*mix(.86,.50,smoothstep(20.,60.,distance(vW,cameraPosition)));
+ lit*=mix(duskShade,vec3(1.),sun*.6)*duskTurf.rgb*.86*mix(1.,duskTurf.w,smoothstep(20.,60.,distance(vW,cameraPosition)));
  #endif
  gl_FragColor=vec4(haze(lit),1.);
  #include <colorspace_fragment>
 }`;
 
 const base=()=>({...shared,...(dusk?duskUniforms:{}),...(room?roomUniforms:{})});
-export function propMaterial(map,{card=false,upright=false,side,detail,trim,tone,wallGlow}={}){
-  const defines=MATERIAL_DETAIL&&!card?{SURFACE_DETAIL:''}:{};if(detail)defines.WALL_DETAIL='';if(wallGlow)defines.WALL_GLOW='';if(card)defines.CARD='';if(upright)defines.UPRIGHT='';if(lampCount)defines.LAMPS=lampCount;if(card&&tone)defines.LEAF_TONE='';if(dusk)defines.DUSK='';if(room)defines.ROOM='';
+export function propMaterial(map,{card=false,upright=false,side,detail,trim,tone,wallGlow,gain}={}){
+  const defines=MATERIAL_DETAIL&&!card?{SURFACE_DETAIL:''}:{};if(detail)defines.WALL_DETAIL='';if(wallGlow)defines.WALL_GLOW='';if(gain)defines.GAIN='';if(card)defines.CARD='';if(upright)defines.UPRIGHT='';if(lampCount)defines.LAMPS=lampCount;if(card&&tone)defines.LEAF_TONE='';if(dusk)defines.DUSK='';if(room)defines.ROOM='';
   return new T.ShaderMaterial({name:card?'Campus foliage':'Campus prop',defines,vertexShader:vertex,fragmentShader:prop,
-    uniforms:{...base(),...(tone?{leafTone:{value:new T.Vector2(tone[0],tone[1])},bloomTone:{value:new T.Vector3(...(tone[2]||[.50,.74,.66]))}}:{}),map:{value:map},wallGlow:{value:wallGlow||blank},glowRegion:{value:map?.userData.wallRegion||new T.Vector4(0,0,1,1)},wallDetail:{value:detail||blank},trimDetail:{value:trim||detail||blank},wallRegion:{value:map?.userData.wallRegion||new T.Vector4(0,0,1,1)},trimRegion:{value:map?.userData.trimRegion||new T.Vector4(0,0,0,0)},ceilingRegion:{value:map?.userData.ceilingRegion||new T.Vector4(0,0,0,0)}},side:side??(card?T.DoubleSide:T.FrontSide),toneMapped:false});
+    uniforms:{...base(),...(tone?{leafTone:{value:new T.Vector2(tone[0],tone[1])},bloomTone:{value:new T.Vector3(...(tone[2]||[.50,.74,.66]))}}:{}),map:{value:map},...(gain?{gain:{value:toneOf(gain)}}:{}),wallGlow:{value:wallGlow||blank},glowRegion:{value:map?.userData.wallRegion||new T.Vector4(0,0,1,1)},wallDetail:{value:detail||blank},trimDetail:{value:trim||detail||blank},wallRegion:{value:map?.userData.wallRegion||new T.Vector4(0,0,1,1)},trimRegion:{value:map?.userData.trimRegion||new T.Vector4(0,0,0,0)},ceilingRegion:{value:map?.userData.ceilingRegion||new T.Vector4(0,0,0,0)}},side:side??(card?T.DoubleSide:T.FrontSide),toneMapped:false});
 }
 export function groundMaterial(map,{grass=false,checker=blank,soil=blank,area,plazas,tone,authoredGrass=false,authoredChecker=false}){
   return new T.ShaderMaterial({name:grass?'Campus grass':'Campus paving',defines:{...(grass?{GRASS:''}:{}),...(authoredGrass?{AUTHORED_GRASS:''}:{}),...(authoredChecker?{AUTHORED_CHECKER:''}:{}),...(MATERIAL_DETAIL?{SURFACE_DETAIL:''}:{}),...(tone?{TURF_TONE:''}:{}),...(dusk?{DUSK:''}:{})},vertexShader:vertex,fragmentShader:ground,
-    uniforms:{...base(),...(tone?{turfTone:c(tone)}:{}),map:{value:map},checker:{value:checker},soil:{value:soil},area:{value:area},plaza:{value:plazas}},toneMapped:false});
+    uniforms:{...base(),...(tone?{turfTone:{value:toneOf(tone)}}:{}),map:{value:map},checker:{value:checker},soil:{value:soil},area:{value:area},plaza:{value:plazas}},toneMapped:false});
 }
 // `pool` is standing water: ripples in world space, no banks, the deep tone given by the stage.
 export function waterMaterial(pool,shore,waterArt){
-  if(MATERIAL_DETAIL||waterArt)return new T.ShaderMaterial({name:pool?'Detailed pond':'Detailed stream',defines:pool?{POOL:''}:{},vertexShader:vertex,toneMapped:false,uniforms:{...base(),map:{value:blank},deep:{value:new T.Color(pool||'#0b4b54')},waterArt:{value:waterArt||blank},waterReady:{value:waterArt?1:0},shoreMap:{value:shore?.map||blank},shoreArea:{value:shore?.area||new T.Vector4(0,0,1,1)}},fragmentShader:light+WATER_DETAIL});
+  if(MATERIAL_DETAIL||waterArt)return new T.ShaderMaterial({name:pool?'Detailed pond':'Detailed stream',defines:{...(pool?{POOL:''}:{}),...(dusk?{DUSK:''}:{})},vertexShader:vertex,toneMapped:false,uniforms:{...base(),map:{value:blank},deep:{value:new T.Color(pool||'#0b4b54')},waterArt:{value:waterArt||blank},waterReady:{value:waterArt?1:0},shoreMap:{value:shore?.map||blank},shoreArea:{value:shore?.area||new T.Vector4(0,0,1,1)}},fragmentShader:light+WATER_DETAIL});
   return new T.ShaderMaterial({name:pool?'Still water':'Campus stream',defines:pool?{POOL:''}:{},vertexShader:vertex,toneMapped:false,uniforms:{...base(),map:{value:blank},deep:{value:new T.Color(pool||'#000')}},fragmentShader:light+`
   uniform vec3 deep;
   float cell(vec2 p){vec2 i=floor(p),f=fract(p);float m=1.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 o=vec2(float(x),float(y)),h=fract(sin(vec2(dot(i+o,vec2(127.1,311.7)),dot(i+o,vec2(269.5,183.3))))*43758.5);m=min(m,length(o+.5+.42*sin(time*.9+6.28*h)-f));}return m;}
@@ -378,11 +399,11 @@ export function waterMaterial(pool,shore,waterArt){
 export function skyMaterial(map,night,authored=false){
   const n=authored?night?.authored||{}:night||{};
   // Equirectangular strip, -5 to 51.25 degrees; the zenith continues its top colour.
-  return new T.ShaderMaterial({name:'Campus horizon',defines:authored?{AUTHORED_SKY:''}:n.clouds?{CLOUDS:''}:{},depthWrite:false,depthTest:true,side:T.BackSide,toneMapped:false,uniforms:{map:{value:map},time:shared.time,low:c(n.low??'#000000'),high:c(n.high??'#ffffff'),glow:c(n.glow??'#000000'),amount:{value:n.amount??0},stars:{value:n.stars??0},top:c(n.top??'#000000'),topMix:{value:n.top?n.topMix??1:0},topAt:{value:n.topAt??34},disc:c(n.disc??'#fff2d6'),halo:{value:n.halo??.30},turn:{value:n.turn??0},moon:{value:n.moon?new T.Vector3(...n.moon).normalize():new T.Vector3(0,-1,0)}},
+  return new T.ShaderMaterial({name:'Campus horizon',defines:authored?{AUTHORED_SKY:'',...(n.size?{MOON:''}:{})}:n.clouds?{CLOUDS:''}:{},depthWrite:false,depthTest:true,side:T.BackSide,toneMapped:false,uniforms:{map:{value:map},time:shared.time,low:c(n.low??'#000000'),high:c(n.high??'#ffffff'),glow:c(n.glow??'#000000'),amount:{value:n.amount??0},stars:{value:n.stars??0},top:c(n.top??'#000000'),topMix:{value:n.top?n.topMix??1:0},topAt:{value:n.topAt??34},disc:c(n.disc??'#fff2d6'),halo:{value:n.halo??.30},turn:{value:n.turn??0},size:{value:n.size??0},rays:{value:n.rays??0},rayTone:c(n.rayTone??'#ffffff'),moon:{value:n.moon?new T.Vector3(...n.moon).normalize():new T.Vector3(0,-1,0)}},
     vertexShader:'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
-    fragmentShader:`varying vec3 d;uniform sampler2D map;uniform float time,amount,stars,topMix,topAt,halo,turn;uniform vec3 low,high,glow,moon,top,disc;
+    fragmentShader:RAYS+`varying vec3 d;uniform sampler2D map;uniform float size,rays;uniform vec3 rayTone;uniform float time,amount,stars,topMix,topAt,halo,turn;uniform vec3 low,high,glow,moon,top,disc;
     float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-    #ifdef CLOUDS
+    #if defined(CLOUDS)||defined(MOON)
     float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y);}
     float fbm(vec2 p){return .5*vn(p)+.25*vn(p*2.1+7.)+.125*vn(p*4.3+3.)+.075*vn(p*8.9);}
     #endif
@@ -391,6 +412,17 @@ export function skyMaterial(map,night,authored=false){
      dx.x-=floor(dx.x+.5);dy.x-=floor(dy.x+.5);
      vec3 c=textureGrad(map,vec2(u+turn,v),dx,dy).rgb;
      #ifdef AUTHORED_SKY
+     #ifdef MOON
+     { // A full moon with seas over the painted night; size is its half width in radians.
+      float a=acos(clamp(dot(n,moon),-1.,1.));vec3 r=normalize(cross(moon,vec3(0.,1.,0.))),u2=cross(r,moon);vec2 f=vec2(dot(n,r),dot(n,u2))/size;
+      c+=mix(rayTone,disc,.25)*(exp(-a*6.)*halo+exp(-a*17.)*halo*2.2)+rayTone*rays*moonRays(n,moon,time);
+      float seas=smoothstep(.40,.66,fbm(f*1.5+4.)),pits=smoothstep(.55,.75,fbm(f*4.2+9.));
+      vec3 face=disc*(1.-.26*seas-.10*pits)*(1.-.18*dot(f,f));c=mix(c,face,smoothstep(size*1.02,size*.98,a));
+      gl_FragColor=vec4(c,1.);
+      #include <colorspace_fragment>
+      return;
+     }
+     #endif
      // Optional low sun over the painted sky: a white-hot disc in a wide soft halo.
      if(moon.y>.01&&amount>0.){float a=acos(clamp(dot(n,moon),-1.,1.));
       c+=disc*(exp(-a*13.)*halo*.7+exp(-a*42.)*halo*3.4);c=mix(c,vec3(1.,.96,.80),smoothstep(.021,.012,a));}

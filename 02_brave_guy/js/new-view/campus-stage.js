@@ -7,15 +7,17 @@ import {campusLayout,mapPoint,routeRings,bellBase} from '../stage-art/campus-rou
 import {makeCampusEncounters} from '../stage-art/route-data.js?v=20261226duo';
 import {rng,inRing,normals,strip,dark,shapeOf,cards,barkTexture,bush,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
-import {shared,resetShared,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261228light1';
+import {YARD_LOOKS} from './yard-looks.js?v=20261228light2';
+import {shared,resetShared,setMood,setDusk,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261228light2';
 
-import {MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261228light1';
-import {loadSceneArt} from './scene-art-v2.js?v=20261228light1';
-import {dressCampusAtmosphere} from './scene-atmosphere-v2.js?v=20261228light1';
+import {MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261228light2';
+import {loadSceneArt} from './scene-art-v2.js?v=20261228light2';
+import {dressCampusAtmosphere} from './scene-atmosphere-v2.js?v=20261228light2';
 
 const base=new URL('../../assets/runtime/stage-art/campus-view/',import.meta.url);
 const url=f=>new URL(f,base).href;
 const PI=Math.PI;
+const LOOK=new URLSearchParams(location.search).get('atmo')==='old'?null:YARD_LOOKS['1-1'];
 
 // ---- placement ------------------------------------------------------------
 // [x, z, yaw, scale]; props face +z at yaw 0.
@@ -67,13 +69,13 @@ export async function prepareCampusView({renderer,quality}){
     tex('horizon.webp'),tex('foliage.webp',false),tex('ground_paver.webp'),tex('ground_checker.webp'),tex('ground_grass.webp'),
     ...['campus_clock_tower.glb','campus_wing.glb','campus_greenhouse.glb','campus_kit.glb'].map(f=>gl.loadAsync(url(f)))]);
   const detailArt=MATERIAL_DETAIL?await loadStageSurfaces(renderer,'1-1'):null;
-  const sceneArt=await loadSceneArt(renderer,'1-1');
+  const sceneArt=await loadSceneArt(renderer,'1-1',null,LOOK&&{sky:LOOK.sky});
   let used=false;
   return {meta:campusLayout(),get available(){return !used;},dress(scene,sun,camera,hero,fx){used=true;return dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,checker,grass,tower,wing,green,kit,detailArt,sceneArt});}};
 }
 
 function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,checker,grass,tower,wing,green,kit,detailArt,sceneArt}){
-  resetShared();
+  resetShared();if(LOOK){setMood(LOOK.mood);setDusk(LOOK.dusk);}
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   shared.wind.value=calm?.25:1;
   const root=new T.Group();root.name='1-1 | Campus at eye level';
@@ -131,7 +133,7 @@ function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,
 
   // ---- ground
   const soil=keep(soilTexture()),areaU=new T.Vector4(AREA.x0,AREA.z0,1/AREA.w,1/AREA.d);
-  const paving=keep(groundMaterial(paver,{checker,authoredChecker:!!sceneArt?.checker,soil,area:areaU,plazas:PLAZAS})),turf=keep(groundMaterial(grass,{grass:true,authoredGrass:!!sceneArt?.grass,soil,area:areaU,plazas:PLAZAS}));
+  const paving=keep(groundMaterial(paver,{tone:LOOK?.paving,checker,authoredChecker:!!sceneArt?.checker,soil,area:areaU,plazas:PLAZAS})),turf=keep(groundMaterial(grass,{grass:true,authoredGrass:!!sceneArt?.grass,soil,area:areaU,plazas:PLAZAS}));
   const add=(g,m,name,parent=fixed)=>{const o=new T.Mesh(keep(g),m);o.name=name;parent.add(o);return o;};
   add(shapeOf(routeRings[0],[routeRings[1]]),paving,'Paving');
   const curb=keep(propMaterial(paver));
@@ -186,7 +188,7 @@ function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,
   const minute=new T.Mesh(hand(.13,1.55,.4),ink),hour=new T.Mesh(hand(.19,1.0,.3),ink);hands.add(hour,minute);hands.position.set(0,13.6,TOWER_Z+3.4+.24);minute.position.z=.03;root.add(hands);
   const alarms=[[-12.1,-15.2,.95,1.15],[-10.4,27.2,2.1,.95],[11.0,-54.4,-1.0,1.1]].map(([x,z,yaw,s])=>{const m=new T.Mesh(pieces.alarm,mats.kit);m.position.set(x,.12,z);m.rotation.y=yaw;m.scale.setScalar(s);m.userData.yaw=yaw;fixed.add(m);return m;});
   const petals=petalField(calm);root.add(petals.mesh);own.push(petals);
-  const dome=new T.Mesh(keep(new T.SphereGeometry(60,48,24)),keep(skyMaterial(horizon)));dome.name='Horizon';dome.frustumCulled=false;dome.renderOrder=-10;root.add(dome);
+  const dome=new T.Mesh(keep(new T.SphereGeometry(60,48,24)),keep(skyMaterial(LOOK&&sceneArt?.sky||horizon,null,!!(LOOK&&sceneArt?.sky))));dome.name='Horizon';dome.frustumCulled=false;dome.renderOrder=-10;root.add(dome);
   // Actors keep their own moving shadow on top of the static sun map.
   const catcher=new T.Mesh(keep(new T.CircleGeometry(17,40).rotateX(-PI/2)),keep(new T.ShadowMaterial({color:0x3c2146,opacity:.40,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-1})));catcher.receiveShadow=true;catcher.name='Actor shadow catcher';root.add(catcher);
   scene.add(root);
@@ -203,7 +205,7 @@ function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,
     shared.sunMatrix.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);shared.sunMap.value=target.depthTexture;shared.sunReady.value=1;shared.seeThrough.value=1;
   }
   own.push(target,target.depthTexture);
-  const atmosphere=dressCampusAtmosphere(sceneArt,{root,keep,own,routeRings,onPath,arenas:[{x:-.2,z:24.2,rx:7.3,rz:7.3},{x:-.1,z:-11.6,rx:9.9,rz:9.9}],paving,low:quality?.shadows===false,calm});
+  const atmosphere=dressCampusAtmosphere(sceneArt,{look:LOOK,root,keep,own,routeRings,onPath,arenas:[{x:-.2,z:24.2,rx:7.3,rz:7.3},{x:-.1,z:-11.6,rx:9.9,rz:9.9}],paving,low:quality?.shadows===false,calm});
   sun.color.set('#ffe0b0');sun.intensity=2.2;
   const undressFx=fx?dressFx(fx,{calm}):()=>{};
   // Kept for the whole stage: their programs stay compiled while the short-lived effects come and go.

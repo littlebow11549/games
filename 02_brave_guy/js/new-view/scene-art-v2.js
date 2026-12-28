@@ -16,7 +16,7 @@ export async function loadSceneArt(renderer,id,only,swap){
  // Procedural shared models only: use named material semantics, not arbitrary embedded UV atlases.
  const mkeys=id.startsWith('3-')||id==='4-1'||id==='1-0'?['brass','metal','wood','fabric','stone','plaster','glass','screen','books',...(id==='4-1'?['barkDark']:[])]:['brass','metal','wood','fabric','stone','plaster',...(id==='2-2'?['canvas','rooftile']:[])];
  for(const k of mkeys)plan['mat_'+k]=MATERIALS[k];
- const loader=new T.TextureLoader(),maps={},list=Object.entries(plan).filter(([slot])=>!only||only.includes(slot));
+ const loader=new T.TextureLoader(),maps={},list=Object.entries(plan).filter(([slot,name])=>name&&(!only||only.includes(slot)));
  const loads=await Promise.allSettled(list.map(async ([slot,name])=>{
   const t=await loader.loadAsync(new URL((ATMO.has(slot)?'atmo/':'textures/')+name+'.webp',BASE).href);
   if(!LINEAR.has(slot))t.colorSpace=T.SRGBColorSpace;
