@@ -159,3 +159,20 @@ PR74合併aa88dfa07799834b750c546b0aae94b175672355；全站後續部署519167139
 ### 貼到新對話
 
 接手《勇氣超人》BG-05，讀動作交接與 codex/brave-gait 的 fe5c380。五種角色步態已可試玩，待玩家驗收與手機實測，正式版維持原設定。
+
+<a id="bg-05-live"></a>
+
+## BG-05　2026-12-28 核准五角色步態正式發布
+
+玩家已認可試玩版，指定五角色走路及跑步直接推正式，並交付全關卡測試。中央與總監、game-character 為 Codex，game-qa 獨立複核 review。由預設分支 b44dda6 套入核准版 fe5c380，發布分支 codex/brave-gait-live，正式程式 [c008150](https://github.com/littlebow11549/games/commit/c008150685c176abe2df33963a0f021d8e40aa11)，快取版本 20261228gait2。
+
+- 一般入口與全開入口都使用新步態。大學生、上班族、勇氣超人、小天使及惡夢超人的 player-stride.js 與 player-skin.js 和核准版本逐位元相同。舊對照用 `?gait=old`，保留先前的 `?gait=current` 對照連結和 `?motion=old`。原移速、命中時序、存檔、關卡及敵人不變。
+- [正式遊戲](https://littlebow11549.github.io/games/02_brave_guy/?v=20261228gait2) · [全 16 關選關](https://littlebow11549.github.io/games/02_brave_guy/?dev=all&previewStage=all&v=20261228gait2) · [步行](https://littlebow11549.github.io/games/02_brave_guy/motion-review.html?role=brave&action=walk&view=side&v=20261228gait2) · [跑步](https://littlebow11549.github.io/games/02_brave_guy/motion-review.html?role=brave&action=run&view=side&v=20261228gait2)。
+- 本機 371/371 Node 測試、閘門 03～12 全通過。01、02、13、14 無自動判定，使用核准紀錄、同版對照、部門與獨立複驗及部署回讀。獨立 QA 在六種入口載入五套真實 GLB 共 30/30，含走跑、急停、攻擊及共用骨架隔離。瀏覽器測試先等變身爆發動作結束，再驗移動與停步。技能庫 df0dbd5，沿用 E30、E47 與 threejs-qa-release，無新外部收件及技能。
+- [GitHub Pages 52216805089](https://github.com/littlebow11549/games/actions/runs/52216805089) 部署成功。18/18 公開網址內容與本地逐位元相符。GitHub 提示網站封裝大於 1 GB、現用 Actions 版本的 Node 20 已棄用，本次部署未受阻。
+- 正式站 Chromium 390×844 觸控模擬，直接進選單 16 關全啟用。截圖後暫停重繪，分別於 1-1、3-1、1-4 測五種角色的實際動作、倍率及停步。一般存檔預置只過 1-0，測完原值未變，回一般入口只有 1-0、1-1 可選。另啟正式站 WebGL 於 1-1 送出前進輸入，勇氣超人跑步實畫與第 14、22 幀座標符合核准版本。
+- BG-05 █████████░ 90%（9/10），玩家已驗收並已正式發布，尚待實體手機複測。保留已知的惡夢超人手肘、小天使衣襬過渡輕微變形觀察項。
+
+### 貼到新對話
+
+接手《勇氣超人》BG-05，五角色走跑已在 c008150 正式上線，請依動作交接複測實體手機。
