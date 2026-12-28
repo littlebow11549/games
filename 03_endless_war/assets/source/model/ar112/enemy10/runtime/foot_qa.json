@@ -1,0 +1,121 @@
+{
+  "attack": {
+    "hip_horizontal_drift_xz_m": 0.0,
+    "feet": [
+      {
+        "contact_samples": 31,
+        "sideways_x_range_m": 0.0,
+        "support_y_travel_m": 0.0,
+        "ankle_z_range_m": 3e-05
+      },
+      {
+        "contact_samples": 31,
+        "sideways_x_range_m": 2e-05,
+        "support_y_travel_m": 1e-05,
+        "ankle_z_range_m": 0.00016
+      }
+    ]
+  },
+  "death": {
+    "hip_horizontal_drift_xz_m": 0.0,
+    "feet": [
+      {
+        "contact_samples": 56,
+        "sideways_x_range_m": 0.0,
+        "support_y_travel_m": 0.18,
+        "ankle_z_range_m": 3e-05
+      },
+      {
+        "contact_samples": 56,
+        "sideways_x_range_m": 2e-05,
+        "support_y_travel_m": 0.24001,
+        "ankle_z_range_m": 0.00016
+      }
+    ]
+  },
+  "guard": {
+    "hip_horizontal_drift_xz_m": 0.0,
+    "feet": [
+      {
+        "contact_samples": 30,
+        "sideways_x_range_m": 0.0,
+        "support_y_travel_m": 0.0,
+        "ankle_z_range_m": 0.0
+      },
+      {
+        "contact_samples": 30,
+        "sideways_x_range_m": 1e-05,
+        "support_y_travel_m": 1e-05,
+        "ankle_z_range_m": 0.00011
+      }
+    ]
+  },
+  "hit": {
+    "hip_horizontal_drift_xz_m": 0.0,
+    "feet": [
+      {
+        "contact_samples": 17,
+        "sideways_x_range_m": 0.0,
+        "support_y_travel_m": 0.0,
+        "ankle_z_range_m": 3e-05
+      },
+      {
+        "contact_samples": 17,
+        "sideways_x_range_m": 2e-05,
+        "support_y_travel_m": 1e-05,
+        "ankle_z_range_m": 0.00016
+      }
+    ]
+  },
+  "idle": {
+    "hip_horizontal_drift_xz_m": 0.0,
+    "feet": [
+      {
+        "contact_samples": 59,
+        "sideways_x_range_m": 0.0,
+        "support_y_travel_m": 0.0,
+        "ankle_z_range_m": 3e-05
+      },
+      {
+        "contact_samples": 59,
+        "sideways_x_range_m": 2e-05,
+        "support_y_travel_m": 1e-05,
+        "ankle_z_range_m": 0.00016
+      }
+    ]
+  },
+  "move": {
+    "hip_horizontal_drift_xz_m": 0.0,
+    "feet": [
+      {
+        "contact_samples": 16,
+        "sideways_x_range_m": 0.0,
+        "support_y_travel_m": 0.43936,
+        "ankle_z_range_m": 0.14918
+      },
+      {
+        "contact_samples": 15,
+        "sideways_x_range_m": 0.0,
+        "support_y_travel_m": 0.416,
+        "ankle_z_range_m": 0.14991
+      }
+    ]
+  },
+  "skill": {
+    "hip_horizontal_drift_xz_m": 0.0,
+    "feet": [
+      {
+        "contact_samples": 49,
+        "sideways_x_range_m": 0.0,
+        "support_y_travel_m": 0.0,
+        "ankle_z_range_m": 3e-05
+      },
+      {
+        "contact_samples": 49,
+        "sideways_x_range_m": 2e-05,
+        "support_y_travel_m": 1e-05,
+        "ankle_z_range_m": 0.00016
+      }
+    ]
+  }
+}

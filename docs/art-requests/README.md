@@ -166,7 +166,7 @@
 | AR-109 | 衝啊小巴隊長 | 關卡地圖主視覺，取代上方的 3D 小巴 | **A 已由使用者通過並上線；B、C 分層不需要，結案** | [需求單](2026-12-26_pug-crew_map-visual.md) | `01_memory_crash/crew/assets/source/pic/gui_v2/map-visual/` |
 | AR-110 | 全部 | **還沒做的美術總單**：現在就做的順序、等認可後接著做的、不要做的 | **第 1 項 AR-079 59/59；第 2 項 AR-082 11/11＋第 3 頁 V2；第 3 項 AR-107 3/3；第 4 項 AR-101 2/2；第 5 項 [點數估價](2026-12-27_points-quote.md) 910 點條件估價、實扣 0；第一批五項已交，待代表樣認可／Claude 接入。2026-12-27** | [總單](2026-12-27_all-open-work.md) | 各單內 |
 | AR-111 | 無盡之戰 | 5-1、5-2 其餘場景 6 張、景物 6 件，守護獸三隻四視圖 | **全部15/15 原稿已交；待接入預覽及認可（2026-12-28）** | [需求單](2026-12-28_endless-war_next-batch.md) | `03_endless_war/assets/source/pic/level5/`、`docs/art-requests/refs/guardian/` |
-| AR-112 | 無盡之戰 | 燭龍、嚴烈、礦工、核心守衛 3D 模型 | **四款原始高模、原畫對照與360° 已交，實扣280/340點；待使用者外形認可，未綁骨或接入遊戲（2026-12-28）** | [需求單](2026-12-28_endless-war_four-models.md) | `03_endless_war/assets/source/model/ar112/` |
+| AR-112 | 無盡之戰 | 燭龍、嚴烈、礦工、核心守衛 3D 模型 | **四款外形已認可；遊戲用低模、骨架與28段動作候選已交，實扣340/340點，待 Claude 預覽接入與熊隊長實機認可；正式遊戲未改（2026-12-28）** | [需求單](2026-12-28_endless-war_four-models.md) | `03_endless_war/assets/source/model/ar112/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。

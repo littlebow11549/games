@@ -1,0 +1,14 @@
+{
+  "alignment_m": {
+    "median": 0.0019005247158929706,
+    "p95": 0.005634495639242232,
+    "max": 0.009560649283230305
+  },
+  "yaw": 0,
+  "vertices": 1416,
+  "triangles": 2900,
+  "bones": 65,
+  "max_influences": 4,
+  "unweighted": 0,
+  "miner12_triangle_budget": 34800
+}

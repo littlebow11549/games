@@ -1,0 +1,24 @@
+{
+  "min": [
+    -2.8387508392333984,
+    -2.6989994049072266,
+    0.00010590878810035065
+  ],
+  "max": [
+    2.837520122528076,
+    2.6969075202941895,
+    9.011956214904785
+  ],
+  "bones": 16,
+  "actions": [
+    "attack_AR112_Zhulong_rig",
+    "close_eyes_AR112_Zhulong_rig",
+    "death_AR112_Zhulong_rig",
+    "hit_AR112_Zhulong_rig",
+    "idle_AR112_Zhulong_rig",
+    "move_AR112_Zhulong_rig",
+    "open_eyes_AR112_Zhulong_rig",
+    "recover_AR112_Zhulong_rig",
+    "skill_AR112_Zhulong_rig"
+  ]
+}

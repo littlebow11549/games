@@ -1,0 +1,21 @@
+{
+  "min": [
+    -0.3753664493560791,
+    -0.16582410037517548,
+    1.0432650299208035e-07
+  ],
+  "max": [
+    0.3753664493560791,
+    0.16582420468330383,
+    1.7499998807907104
+  ],
+  "bones": 65,
+  "actions": [
+    "crouch_npc_miner01_Rig",
+    "enter_cage_npc_miner01_Rig",
+    "hit_npc_miner01_Rig",
+    "idle_npc_miner01_Rig",
+    "move_npc_miner01_Rig",
+    "stand_up_npc_miner01_Rig"
+  ]
+}

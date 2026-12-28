@@ -3,4 +3,6 @@ AR-112,beast05,https://studio.tripo3d.ai/zh/workspace/generate/17b531c2-c168-44c
 AR-112,model10,https://studio.tripo3d.ai/zh/workspace/generate/3c2041e4-529e-427a-8116-5b25528f09a5,"H3.5 Ultra 4K PBR De-light private multi-view; high-poly target 5000000",2820,2750,70,original_exported_visual_check_pass
 AR-112,npc_miner01,https://studio.tripo3d.ai/zh/workspace/generate/dff51e78-f2b4-45a5-8025-4d9ae6b56145,"H3.5 Ultra 4K PBR De-light private multi-view; high-poly target 5000000",2750,2680,70,original_exported_visual_check_pass
 AR-112,enemy10,https://studio.tripo3d.ai/zh/workspace/generate/1a229aca-dd04-4f1e-9730-27ec420c80fb,"H3.5 Ultra 4K PBR De-light private multi-view; high-poly target 5000000",2680,2610,70,original_exported_visual_check_pass
-
+AR-112,model10,https://studio.tripo3d.ai/zh/workspace/rigging/8be7a695-edc6-441b-b0f6-d4ff6e71a534,"Humanoid Mixamo; Blender welded 25000-tri rig input; original UV; one paid rig",2610,2590,20,rig_exported_weight_transfer_pass
+AR-112,npc_miner01,https://studio.tripo3d.ai/zh/workspace/rigging/cc127ecf-2847-4cbf-afe4-f36c28e118fd,"Humanoid Mixamo; Blender welded 25000-tri rig input; original UV; one paid rig",2590,2570,20,rig_exported_weight_transfer_pass
+AR-112,enemy10,https://studio.tripo3d.ai/zh/workspace/rigging/56d54a42-20fc-40fe-a60c-f39933b0b4de,"Humanoid Mixamo; Blender welded 25000-tri rig input; original UV; one paid rig",2570,2550,20,rig_exported_weight_transfer_pass

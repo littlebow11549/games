@@ -1,0 +1,85 @@
+{
+  "AR112_model10_game.glb": {
+    "sha256": "9ab9a8453c15735e0dc45120040442cfd8da9109e0ef8a65a0e10b55de2af601",
+    "bytes": 3731720,
+    "triangles_by_mesh": [
+      {
+        "mesh": "meshes[0]",
+        "triangles": 7900
+      }
+    ],
+    "triangles_total": 7900,
+    "joints": [
+      67
+    ],
+    "textures": [
+      {
+        "name": "AR112_model10_H35_4K_original_normal",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_model10_H35_4K_original_basecolor",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_model10_H35_4K_original_rm",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      }
+    ],
+    "weight_vertices": 7694,
+    "weight_sum_min": 0.9999998211860657,
+    "weight_sum_max": 1.0000001192092896,
+    "max_influences": 4,
+    "unweighted": 0,
+    "animations": {
+      "command": {
+        "duration_s": 2.125,
+        "channels": 201
+      },
+      "idle": {
+        "duration_s": 2.4583,
+        "channels": 201
+      },
+      "kneel": {
+        "duration_s": 2.4583,
+        "channels": 201
+      },
+      "move": {
+        "duration_s": 0.9583,
+        "channels": 201
+      },
+      "stop": {
+        "duration_s": 1.8333,
+        "channels": 201
+      },
+      "take_core": {
+        "duration_s": 2.4583,
+        "channels": 201
+      }
+    },
+    "special_nodes": [
+      "coat_L",
+      "coat_R"
+    ],
+    "materials": [
+      {
+        "name": "tripo_material_946af53c-b68f-47ee-8278-62110d7dcb57",
+        "alphaMode": null,
+        "emissiveFactor": null
+      }
+    ],
+    "variant_names": []
+  }
+}

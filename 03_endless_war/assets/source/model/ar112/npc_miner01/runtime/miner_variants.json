@@ -1,0 +1,42 @@
+{
+  "base": "AR112_npc_miner01_game_variants.glb",
+  "atlas": "one original 1024 atlas, PBR maps shared",
+  "material_slot": "Miner_Uniform_shared_atlas",
+  "engine_fallback": "clone only uniform material and multiply baseColorFactor; preserve same atlas & geometry; no beam baked",
+  "variants": [
+    {
+      "name": "原始橘色",
+      "height_m": 1.75,
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "material": 2
+    },
+    {
+      "name": "暖銅紅",
+      "height_m": 1.82,
+      "baseColorFactor": [
+        0.92,
+        0.66,
+        0.62,
+        1
+      ],
+      "material": 3
+    },
+    {
+      "name": "古金橙",
+      "height_m": 1.67,
+      "baseColorFactor": [
+        0.76,
+        0.94,
+        0.72,
+        1
+      ],
+      "material": 4
+    }
+  ],
+  "instance_count": 12
+}

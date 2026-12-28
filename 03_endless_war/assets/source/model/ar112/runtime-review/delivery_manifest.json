@@ -1,0 +1,602 @@
+[
+  {
+    "path": "03_endless_war/assets/source/model/ar112/_runtime_authoring/ar112_glb_qa.py",
+    "bytes": 3197,
+    "sha256": "243215d034f9859b53474fd0c5f7387e6a7033d8ab3abee242df69285eda7c91"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/_runtime_authoring/ar112_import_qa.py",
+    "bytes": 2798,
+    "sha256": "36fbc80c174c97c98c07d772110d3d75da039e436f4f227081c319e9d457b5f2"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/_runtime_authoring/foot_qa.py",
+    "bytes": 1046,
+    "sha256": "9c58f0f58d32c9ec8a73bc14db6fa89e14cda21775caeb2fa69bbaa0c9d69f53"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/_runtime_authoring/human_animate.py",
+    "bytes": 15884,
+    "sha256": "6343e0c9b82c73fb077c05c909a3771b4c49f65059380f61fe41834d7d394ded"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/_runtime_authoring/pose_bounds.py",
+    "bytes": 618,
+    "sha256": "cbca4b4f2a634ad00591bddfab518799e3cd13abb5c65fd5c5b909b418894ba6"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/_runtime_authoring/render_humans.py",
+    "bytes": 2736,
+    "sha256": "d8975f029355d2a5e43cd751e267f79d42d235e908808c6720634274c80fa073"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/_runtime_authoring/transfer.py",
+    "bytes": 4919,
+    "sha256": "6fcb24433b7742fb09ab260ab36afba53a2a5fe2c2313c62bfeda3f61021a859"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/_runtime_authoring/weld_reduce_export.py",
+    "bytes": 1204,
+    "sha256": "e54288c26d7221f5b3e238f1a5970c370d2768ab9f3b9ee86114d5a5dc828d1c"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/AR112_beast05_far.glb",
+    "bytes": 4268096,
+    "sha256": "81a8a27155e530261d3213d6587ece15d09b950e9e7e70143cd21a4eb65aaf31"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/AR112_beast05_near.glb",
+    "bytes": 11588204,
+    "sha256": "12f1d98b1b3b74eb64749a993dfcee5aada0d1f7e1cd2f2be285193d26bd5b2c"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/README.md",
+    "bytes": 734,
+    "sha256": "7f23af36084b34135e66496eb9a940216316847cc25c7c94ec809adda9050d92"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/authoring/export.py",
+    "bytes": 1883,
+    "sha256": "b35839946e8d3a0080db75e46331cca0136da6b9d834cc249c077ad4714dfccc"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/authoring/motion_render.py",
+    "bytes": 2040,
+    "sha256": "8449592dd2af197d542dbd5eaf9259a47ca81c2301d4f29cf03f80bad9e4a114"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/authoring/preview_rig.py",
+    "bytes": 2914,
+    "sha256": "da85be34459dd53cc5b3e9bb13f1d0e63077b6759f6f4b4e85cbf369dcfe3b50"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/authoring/reduce_weld.py",
+    "bytes": 1119,
+    "sha256": "bfe09b510ea1a5b09ee23134169191b237ab223e50c90df55f7652d54d128ca0"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/authoring/rig.py",
+    "bytes": 13153,
+    "sha256": "d9ecf0719621f7b927f74e106b3a9f15571628eb49d6c36a4fa8a4acd1713fd9"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/authoring/zhulong_rig_far.blend",
+    "bytes": 5901304,
+    "sha256": "d38433511231528bd918e9ba343fd2c5bbbc23d27c3c33453a5458a30c2ebed9"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/authoring/zhulong_rig_near.blend",
+    "bytes": 14032060,
+    "sha256": "0a1fb864ccb58c32c8b0aeaed81fae7c49d3a8c800a382ed29d729a1088bf2a9"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/glb_qa.json",
+    "bytes": 6437,
+    "sha256": "1cbb20ff64ca0a950ad720be61f11c09c8cf9495e231f051bbf1c8a4d162f5a8"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/motion_qa.json",
+    "bytes": 1493,
+    "sha256": "050b6e130286716e7b4172de7aaa21dd1db6163f5e313dfea226f6966576c9bd"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/motions/attack.mp4",
+    "bytes": 103579,
+    "sha256": "53f8337c6f6d85fead5b5dc7a2f2f850fc0840a4600c5b3f95e86e65e74fbecb"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/motions/close_eyes.mp4",
+    "bytes": 72005,
+    "sha256": "43e49fb098699093fbaa42e8be76104b9baa0234376c7986d7f4f85bab3f187f"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/motions/death.mp4",
+    "bytes": 163532,
+    "sha256": "1d2ab5eeba440274343032cbe00cc98914e3e219cfccc3094ee82f60784f3132"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/motions/hit.mp4",
+    "bytes": 53201,
+    "sha256": "19270102ec3e1191edea625b08ef544ff69581790ae50e574005ab8dae2d0259"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/motions/idle.mp4",
+    "bytes": 161046,
+    "sha256": "313d677d657fe20668a25d6623ae9d7bd729aeb54b7b3bc4a23521c12691693d"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/motions/move.mp4",
+    "bytes": 104994,
+    "sha256": "b5dbcedf5581ac143bf9f714b1813e7dfebb6ac0f76c77c5d6f858c3c401ee4c"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/motions/open_eyes.mp4",
+    "bytes": 71745,
+    "sha256": "ae122c8bbb1ed10b6379db80bf756ab396d51f93e55b8817dd0485a81c262d84"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/motions/recover.mp4",
+    "bytes": 103425,
+    "sha256": "46b3155bba950be35dd2a5bee9229d8e6dcd0899ca35ea7bb9b98e3d38344020"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/motions/skill.mp4",
+    "bytes": 155140,
+    "sha256": "a31d11c7c2387531934d0381d0e13e4e543037b09607af4124c0c242fdbad442"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/review/AR112_beast05_motion_review.mp4",
+    "bytes": 949364,
+    "sha256": "f8139b5578cf8fcc486237ef0ae09a625d249bb8796a74c6b81865c509b3dcc8"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/review/attack-face.png",
+    "bytes": 461353,
+    "sha256": "769f30223be176a574f2ffec409a47c74884eab591df1eb3194e41c3a08b010a"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/review/back.png",
+    "bytes": 287830,
+    "sha256": "0053a7b42da6a80b953f222d83e39dd89552041577cce4e7df29d3f156c9e475"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/review/eye-closed.png",
+    "bytes": 452763,
+    "sha256": "ff83924f04c62ca653fe658a51753708a661382aca4969942972bdbc8aed2d9f"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/review/eye-open.png",
+    "bytes": 451989,
+    "sha256": "89e5a4be63b193fca1da33e3b482d862e91bcaaf0db7642610c3c6f9a5c2f0cc"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/review/front.png",
+    "bytes": 307421,
+    "sha256": "15f5d8d812295172ffe5ee3de948f93c9d79efc5374d61245948da70cf49cc15"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/review/game.png",
+    "bytes": 302604,
+    "sha256": "080e3c951e65eab9cc52cd329c835164ceb304f6999f40137d00e884cbe7ccb4"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/review/idle-game.png",
+    "bytes": 228378,
+    "sha256": "68e8d0249941ad0739578861356ee6bde5d7a6bfc71f0c7eb0325cfca05c98a8"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/review/reimport_qa.json",
+    "bytes": 501,
+    "sha256": "1d7a600fe868c3c10d13ebc9a49ddd57477f9a0d5b5296e8dad17f2f21bc962f"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/review/side.png",
+    "bytes": 305952,
+    "sha256": "518300a3373f6e45396bd585317f948a6a09188413d622ade6182a6cb9483461"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/beast05/runtime/review/video_qa.json",
+    "bytes": 2320,
+    "sha256": "daa255a07afb02feacc3a176eb24d8f624483736660b093a1b12d2d606289a5a"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/rigging/AR112_enemy10_TripoRig.glb",
+    "bytes": 1423648,
+    "sha256": "2ddca718a6c9b1356499783cc29ceee097322b7439336b768c2cacf258675b63"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/rigging/enemy10_weld_riginput.glb",
+    "bytes": 3360576,
+    "sha256": "36cc689d4216012c6de85cd18822985e35ed38497c5b0a4f79de730c5cd5dc64"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/AR112_enemy10_game.glb",
+    "bytes": 3276564,
+    "sha256": "55fa4443f18149e1d90ec0beaf7fe35dec6ccdf6cbc3e1aeb25858cc1f78f98a"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/README.md",
+    "bytes": 746,
+    "sha256": "6c6049679e288ddb5e692f693955df93a36292e77b80ae308be5f277efda0995"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/attachment_floor_qa.json",
+    "bytes": 1877,
+    "sha256": "9b8b7c9f702640686e141885fc7fa78be7fd124fb9493b76f38d9a75c03cf775"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/authoring/AR112_enemy10_game.blend",
+    "bytes": 13850281,
+    "sha256": "0f240e9e1178a7def39e6526d4879b4464ba6bb2609b122c657aa470d29e630d"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/foot_qa.json",
+    "bytes": 2685,
+    "sha256": "a36d0dba30b85efdc4931079ffa11cd5e29b35dbaaeb9af6c5aed6f83d268eb7"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/glb_qa.json",
+    "bytes": 2559,
+    "sha256": "e8b0a775b5a04c13ffd6d46af9a85dd90374ea3c85d66cd67a50ab0fc0a87193"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/motion_qa.json",
+    "bytes": 1366,
+    "sha256": "622e94839f6a6498f195c6d33dd46c726d84b58ad9d0231d6cba9571e3641fa2"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/motions/attack.mp4",
+    "bytes": 88728,
+    "sha256": "80f6f112e111318303ccd0631b40864f64e90d9c95f3274436f3081d2e1a7baa"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/motions/death.mp4",
+    "bytes": 195433,
+    "sha256": "63fccdfb1d9198a091f97abf0f9c305152d94564cfa9817fbf7d871342f53c9b"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/motions/guard.mp4",
+    "bytes": 93314,
+    "sha256": "ee36e44eacdb57c7eba6f11215e2abc3c92aaf78921121de6792edc18f9ac250"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/motions/hit.mp4",
+    "bytes": 47638,
+    "sha256": "c12e8ce3a8d372719138a008476d2a4098595dfb241483505ca5df2ec47ec733"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/motions/idle.mp4",
+    "bytes": 108124,
+    "sha256": "b5e63bd54c6a389d60ce77aec40654882344fe92de572951ab384aee75c0b840"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/motions/move.mp4",
+    "bytes": 94633,
+    "sha256": "807ba43094fe00bfd69cae5e7be8a1fe3b8e3739bdc2f3d6da030a4035c9299a"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/motions/skill.mp4",
+    "bytes": 132135,
+    "sha256": "b8aa1faa7bd016545679ca86af2e6ccfe5ac3067fdcaf23c641b07e33ba435b7"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/review/AR112_enemy10_motion_review.mp4",
+    "bytes": 728917,
+    "sha256": "6e043a8726777d9086f01d3e2b27e7f97d73f8b7cf4311aa75966ee351203d3a"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/review/back.png",
+    "bytes": 263211,
+    "sha256": "a1060ae58dba7e71422d9e94718280081360f6ee4cb06175e049623f93e59d1a"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/review/front.png",
+    "bytes": 285227,
+    "sha256": "24bbcca5789e7aa7e352a59fca2e42eaa6ca6135716fb4653027ad321a1acc0b"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/review/game.png",
+    "bytes": 252399,
+    "sha256": "7971260f06c502d0f4f27892c1eb32ac5a41e0e2bcead1a69c17d4b0f1b7db74"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/review/reimport_qa.json",
+    "bytes": 388,
+    "sha256": "6fef1537d682e6569e32cc7639f56e7c9aff68d4362bd400d3aaae4701225326"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/review/side.png",
+    "bytes": 231132,
+    "sha256": "b4801c3aa798450c686adcc0efb0eee6601b8da20babdb1e794081d68a046b27"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/review/video_qa.json",
+    "bytes": 1797,
+    "sha256": "350a42cc1697fb03d00868cfd59afedcd2722535c015f7bdf8c30c3c72caee4c"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/enemy10/runtime/rig_transfer_qa.json",
+    "bytes": 273,
+    "sha256": "b957f7e4b0157ad96395bb71f72a6a251f93db9ac75feca56d0baddbcf897892"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/rigging/AR112_model10_TripoRig.glb",
+    "bytes": 1551828,
+    "sha256": "1dd4378e402df6a34b7366e2385e6fa7c56b344910bf41519c8e7c0f8b6712ff"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/rigging/model10_weld_riginput.glb",
+    "bytes": 3663508,
+    "sha256": "e11114bdcdef85359890fa26e29edf619f62449461b50d142cfbabf2d5d35b51"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/AR112_model10_game.glb",
+    "bytes": 3731720,
+    "sha256": "9ab9a8453c15735e0dc45120040442cfd8da9109e0ef8a65a0e10b55de2af601"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/README.md",
+    "bytes": 716,
+    "sha256": "c8372fcfbf1ae9aad6f809d8c2af55ce6203924393bb4861fbff5eb2e8e305d5"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/authoring/AR112_model10_game.blend",
+    "bytes": 15490917,
+    "sha256": "64fb6efd25ca61b66f2bbbb22da09e00f7db8cb0a385d292bbd74c4af9fb08d7"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/foot_qa.json",
+    "bytes": 2280,
+    "sha256": "d741b20f21e950f4dd7ca878759f93591f606bd07e3159fbaa4239a5faf8746b"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/glb_qa.json",
+    "bytes": 1724,
+    "sha256": "b5c5a80a53c1eaca36fdc811dbbea49b34db2d0b7b49fd372c7305d6193b6785"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/motion_qa.json",
+    "bytes": 1221,
+    "sha256": "fad9ba921a7c9c8edf107d3ba4f19f07c137f9d7a420f93e37373f4ad3c62bc8"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/motions/command.mp4",
+    "bytes": 108294,
+    "sha256": "11333c3297cfce7b99d4000517bb627c50dca6ccb30d1dbc19e8ddf00e37f46d"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/motions/idle.mp4",
+    "bytes": 90966,
+    "sha256": "b1465823d4ca4cb5bda71e4b7a2b01458c2623ac264a6a1b4ed0bf3921b91446"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/motions/kneel.mp4",
+    "bytes": 182721,
+    "sha256": "69cda093a10b2301bd30ace91554d64932c2b8ce1a972e90d2999dc53e7e0229"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/motions/move.mp4",
+    "bytes": 85110,
+    "sha256": "404ed0c3d93a6006fa4b7d20b51da884614e3c10bbe3c5cee110ecf1ba643d4a"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/motions/stop.mp4",
+    "bytes": 82501,
+    "sha256": "8fc32ed30d0fcd49cb44ef0ca5ae163310748a5b904d64eb1e5191c41205b461"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/motions/take_core.mp4",
+    "bytes": 119456,
+    "sha256": "e8b71f2429f5a7e7e5fd8473de6c146cc57b7e54bd8edff26a9ac728090c52af"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/review/AR112_model10_motion_review.mp4",
+    "bytes": 638208,
+    "sha256": "217503c0ea9c7e1908396e134b9c4da038cb91fc035db4c1ecf311575895742b"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/review/back.png",
+    "bytes": 244711,
+    "sha256": "0baa7deda08348a3f3be62ca586f63ed3eb03d8eaa18e3b72dab3f8f21efeb8b"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/review/edge_stretch_sample.log",
+    "bytes": 3887,
+    "sha256": "f690c989e7fb1a91efdd215b42902ebc8ac3fe20c93a0e60cd4203ebef4e7976"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/review/front.png",
+    "bytes": 256037,
+    "sha256": "8babcc1ff61a405b51150118370b606e7d72be7fd75cac9653134e33c3d0056f"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/review/game.png",
+    "bytes": 230066,
+    "sha256": "878dc3f20278aa2da56f8c6debf96e7b2d9295155b3a27130aabc6dcec75764c"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/review/reimport_qa.json",
+    "bytes": 371,
+    "sha256": "a931ac57fd0ab25fb23b89680b9d3a5336d52b4ab201f83e3d56cdb3933bde07"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/review/side.png",
+    "bytes": 226769,
+    "sha256": "f0145e1446bfc24bb224f6e2e123b4f9e98b4b8d25fe27be9793271713569375"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/review/video_qa.json",
+    "bytes": 1547,
+    "sha256": "5d6217e36cdb1263ec062dc590dcc2206dd22aee052ad2ffa76ba8fc722b2132"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/model10/runtime/rig_transfer_qa.json",
+    "bytes": 272,
+    "sha256": "a5c887214a99bd02f8812ce964a3af137a07b216175fb071b6ef3310dd963230"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/rigging/AR112_npc_miner01_TripoRig.glb",
+    "bytes": 1508620,
+    "sha256": "90569f10eda24928d5a6205b706fdea287523682fc29e5390444e2b987c2e270"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/rigging/npc_miner01_weld_riginput.glb",
+    "bytes": 3754036,
+    "sha256": "c3b8cfd0278883ba44449d3676e655215ebbe5e9b54c026b7e7ea4ec8163049c"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/AR112_npc_miner01_game.glb",
+    "bytes": 3609128,
+    "sha256": "8df2aeac1fc39069c2387e9e8f6e1b201cbd92cd618ccbd5ca3db57a25d689e6"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/AR112_npc_miner01_game_variants.glb",
+    "bytes": 3609812,
+    "sha256": "e0ab1f1469e0077b05b1f0dfaae69ecfe0d7a62f58774339df0fd76ca811f957"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/README.md",
+    "bytes": 720,
+    "sha256": "d1913d60f9d88b395a00de85aaf1baf472f30138dc80c1206954a06bc0196164"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/authoring/AR112_npc_miner01_game.blend",
+    "bytes": 11870027,
+    "sha256": "e0c7e39795e1cea3d77f0971e20a2d8b697171b690f7682b8e2ec1eb1c38a8f8"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/authoring/miner_variants.py",
+    "bytes": 1977,
+    "sha256": "654e5ed3e89574481d4923bc33d2ad8ccd2c7c915ed2d66d0afc10c2c2a1ec8a"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/foot_qa.json",
+    "bytes": 2273,
+    "sha256": "0e842eb0b30194186539495b4c3814d020c665f0bdf7706d0bdc63176cb5b8bb"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/glb_qa.json",
+    "bytes": 4439,
+    "sha256": "0043df85c7a21b777e245872078f5a44880cc1932d56c8dbffd4e50200b86878"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/miner_variants.json",
+    "bytes": 837,
+    "sha256": "078825ceab130c080be4b8bb735eab99119ce2816914fc1a4346d75ad1ee8906"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/motion_qa.json",
+    "bytes": 1197,
+    "sha256": "44f21c6faea3aecbbaa02fe940f56cab861ad90bb019ec1aef0f269828a12f36"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/motions/crouch.mp4",
+    "bytes": 98869,
+    "sha256": "e2838ee42a47865782a1ca6d4fec208a2c5c0fcfc2745d7dfa8ffdd3d26c38b3"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/motions/enter_cage.mp4",
+    "bytes": 126913,
+    "sha256": "b1dcd363e12f09bac04ada59aa5e7fa232d7308a27108b164103f77a47c385ed"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/motions/hit.mp4",
+    "bytes": 44136,
+    "sha256": "9fbf3e996524d40413d4036ad39ffb146e1aa2021f4dc491ca7ac4f2c162c914"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/motions/idle.mp4",
+    "bytes": 83928,
+    "sha256": "d1257c35d14c5234aeb7ec0dcb8e23f79ca1de70e380701390b1a0b314b2d85f"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/motions/move.mp4",
+    "bytes": 68952,
+    "sha256": "30318a563ceaeb6a7d5be187fd97d69ac28dde40f6c4df847cc9854e2a396926"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/motions/stand_up.mp4",
+    "bytes": 100799,
+    "sha256": "d214f3f63e851ee769881b2a053bd6d29f2d95218c1b05838966c78216cdde7d"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/review/AR112_npc_miner01_motion_review.mp4",
+    "bytes": 503219,
+    "sha256": "460a28b06b590afd18855d02b592bb5a01759ed6c22374e66dfcbf2124a5a71a"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/review/back.png",
+    "bytes": 240193,
+    "sha256": "309bd99531fc9c9e2f85b1dd5ceb41c86194d05f4b4579e2e0215c5f62a9fde4"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/review/front.png",
+    "bytes": 254451,
+    "sha256": "28bdef8a293fe61d255351e25e35e9ff827d7cae8a293f45c9059e4775804d34"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/review/game.png",
+    "bytes": 228576,
+    "sha256": "9a612f6ac5c664e549463c96790eab7b4d3544f55eba3849a02e73b6b0188c75"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/review/miner_variant_1.png",
+    "bytes": 156026,
+    "sha256": "67bacc29cfb6367bed7237f6b3b68ac981ccee339eba215d08dbfbe31363f462"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/review/miner_variant_2.png",
+    "bytes": 155980,
+    "sha256": "9479710371151f3d15c31ab659959a0844e2fc718f9fbc7026ac2dfde19860a0"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/review/miner_variant_3.png",
+    "bytes": 155777,
+    "sha256": "27c9e9bb80224a4cb92a6bc99c883fb9a69d027434878f9bd81c9b6c14931932"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/review/reimport_qa.json",
+    "bytes": 397,
+    "sha256": "9cc33ece0744511f1f2dc2a3f69ebab46cb0cedc31ba8026637492401491eef6"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/review/side.png",
+    "bytes": 221772,
+    "sha256": "3f5260fbfb1c7366420be690dbe3042c037c3e2a3e3899180503d2e18c5c617d"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/review/video_qa.json",
+    "bytes": 1548,
+    "sha256": "aa38b0795880069391e6e795e89332e98b0cd185f96781fc07212be00e5592ed"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/npc_miner01/runtime/rig_transfer_qa.json",
+    "bytes": 274,
+    "sha256": "9602c4ae986444f18ba1984a9601df0728b8de6f5f5461cdcb0fa60eb0f12816"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/runtime-review/AR112_runtime_details.png",
+    "bytes": 486848,
+    "sha256": "03c93b34ff11c72a1ae6a94e00b502888e1f449de03f03e1971a28b522317863"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/runtime-review/AR112_runtime_review.png",
+    "bytes": 462896,
+    "sha256": "853f686db33fdd517901a1bcf1b39c6bfdbfa09f192e033008226cb5c3679131"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/runtime-review/all_glb_qa.json",
+    "bytes": 15153,
+    "sha256": "e8d8c3a717439c0d4e4493b9970fa31f3da1eda6fcd552dcbb018ea3536ca26f"
+  },
+  {
+    "path": "03_endless_war/assets/source/model/ar112/runtime-review/video_qa.json",
+    "bytes": 8126,
+    "sha256": "955328c6797d18aea53e868c63458d119a07d60fba835708991f62aefd209535"
+  },
+  {
+    "path": "docs/handoffs/2026-12-28-ar112-runtime-v1.md",
+    "bytes": 4749,
+    "sha256": "c4d0c1406272069baf67cf10d68a5989f3183fff6f5357328d0a5edf8b346d8a"
+  }
+]

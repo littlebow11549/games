@@ -1,0 +1,21 @@
+{
+  "min": [
+    -0.4772562086582184,
+    -0.20083771646022797,
+    -1.062485125657986e-06
+  ],
+  "max": [
+    0.47725600004196167,
+    0.20083697140216827,
+    1.849999189376831
+  ],
+  "bones": 67,
+  "actions": [
+    "command_model10_Rig",
+    "idle_model10_Rig",
+    "kneel_model10_Rig",
+    "move_model10_Rig",
+    "stop_model10_Rig",
+    "take_core_model10_Rig"
+  ]
+}

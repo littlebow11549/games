@@ -1,0 +1,104 @@
+{
+  "command": {
+    "hip_horizontal_drift_xz_m": 0.0,
+    "feet": [
+      {
+        "contact_samples": 51,
+        "sideways_x_range_m": 1e-05,
+        "support_y_travel_m": 0.0,
+        "ankle_z_range_m": 0.0
+      },
+      {
+        "contact_samples": 51,
+        "sideways_x_range_m": 0.0,
+        "support_y_travel_m": 0.0,
+        "ankle_z_range_m": 0.0
+      }
+    ]
+  },
+  "idle": {
+    "hip_horizontal_drift_xz_m": 0.0,
+    "feet": [
+      {
+        "contact_samples": 59,
+        "sideways_x_range_m": 1e-05,
+        "support_y_travel_m": 0.0,
+        "ankle_z_range_m": 0.0
+      },
+      {
+        "contact_samples": 59,
+        "sideways_x_range_m": 0.0,
+        "support_y_travel_m": 0.0,
+        "ankle_z_range_m": 0.0
+      }
+    ]
+  },
+  "kneel": {
+    "hip_horizontal_drift_xz_m": 0.0,
+    "feet": [
+      {
+        "contact_samples": 59,
+        "sideways_x_range_m": 1e-05,
+        "support_y_travel_m": 0.1665,
+        "ankle_z_range_m": 0.0
+      },
+      {
+        "contact_samples": 59,
+        "sideways_x_range_m": 1e-05,
+        "support_y_travel_m": 0.222,
+        "ankle_z_range_m": 1e-05
+      }
+    ]
+  },
+  "move": {
+    "hip_horizontal_drift_xz_m": 0.0,
+    "feet": [
+      {
+        "contact_samples": 14,
+        "sideways_x_range_m": 1e-05,
+        "support_y_travel_m": 0.40363,
+        "ankle_z_range_m": 0.13874
+      },
+      {
+        "contact_samples": 14,
+        "sideways_x_range_m": 0.0,
+        "support_y_travel_m": 0.40363,
+        "ankle_z_range_m": 0.13874
+      }
+    ]
+  },
+  "stop": {
+    "hip_horizontal_drift_xz_m": 0.0,
+    "feet": [
+      {
+        "contact_samples": 44,
+        "sideways_x_range_m": 1e-05,
+        "support_y_travel_m": 0.0,
+        "ankle_z_range_m": 0.0
+      },
+      {
+        "contact_samples": 44,
+        "sideways_x_range_m": 0.0,
+        "support_y_travel_m": 0.0,
+        "ankle_z_range_m": 0.0
+      }
+    ]
+  },
+  "take_core": {
+    "hip_horizontal_drift_xz_m": 0.0,
+    "feet": [
+      {
+        "contact_samples": 59,
+        "sideways_x_range_m": 1e-05,
+        "support_y_travel_m": 0.0,
+        "ankle_z_range_m": 0.0
+      },
+      {
+        "contact_samples": 59,
+        "sideways_x_range_m": 0.0,
+        "support_y_travel_m": 0.0,
+        "ankle_z_range_m": 0.0
+      }
+    ]
+  }
+}

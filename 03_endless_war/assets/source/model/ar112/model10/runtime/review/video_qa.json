@@ -1,0 +1,92 @@
+{
+  "idle": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 400,
+        "height": 400,
+        "r_frame_rate": "12/1",
+        "nb_frames": "30"
+      }
+    ],
+    "format": {
+      "duration": "2.500000"
+    }
+  },
+  "move": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 400,
+        "height": 400,
+        "r_frame_rate": "12/1",
+        "nb_frames": "12"
+      }
+    ],
+    "format": {
+      "duration": "1.000000"
+    }
+  },
+  "command": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 400,
+        "height": 400,
+        "r_frame_rate": "12/1",
+        "nb_frames": "26"
+      }
+    ],
+    "format": {
+      "duration": "2.166667"
+    }
+  },
+  "stop": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 400,
+        "height": 400,
+        "r_frame_rate": "12/1",
+        "nb_frames": "22"
+      }
+    ],
+    "format": {
+      "duration": "1.833333"
+    }
+  },
+  "take_core": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 400,
+        "height": 400,
+        "r_frame_rate": "12/1",
+        "nb_frames": "30"
+      }
+    ],
+    "format": {
+      "duration": "2.500000"
+    }
+  },
+  "kneel": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 400,
+        "height": 400,
+        "r_frame_rate": "12/1",
+        "nb_frames": "30"
+      }
+    ],
+    "format": {
+      "duration": "2.500000"
+    }
+  }
+}

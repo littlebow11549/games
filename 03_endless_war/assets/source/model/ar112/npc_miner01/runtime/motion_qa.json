@@ -1,0 +1,51 @@
+{
+  "idle": {
+    "fps": 24,
+    "frames": 54,
+    "duration": 2.2083333333333335,
+    "floor_min": -4.657777026295662e-07,
+    "floor_max_of_minima": -1.8623541109263897e-07
+  },
+  "move": {
+    "fps": 24,
+    "frames": 21,
+    "duration": 0.8333333333333334,
+    "floor_min": -2.1426239982247353e-07,
+    "floor_max_of_minima": 0.005900082644075155
+  },
+  "crouch": {
+    "fps": 24,
+    "frames": 31,
+    "duration": 1.25,
+    "floor_min": -4.460744094103575e-07,
+    "floor_max_of_minima": 2.735760062932968e-07
+  },
+  "stand_up": {
+    "fps": 24,
+    "frames": 31,
+    "duration": 1.25,
+    "floor_min": -3.708992153406143e-07,
+    "floor_max_of_minima": 2.1429150365293026e-07
+  },
+  "hit": {
+    "fps": 24,
+    "frames": 18,
+    "duration": 0.7083333333333334,
+    "floor_min": -4.0617305785417557e-07,
+    "floor_max_of_minima": -2.2401218302547932e-07
+  },
+  "enter_cage": {
+    "fps": 24,
+    "frames": 47,
+    "duration": 1.9166666666666667,
+    "floor_min": -3.4310505725443363e-07,
+    "floor_max_of_minima": 0.007085248827934265
+  },
+  "_asset": {
+    "body_triangles": 2900,
+    "bones": 65,
+    "12_miners_total_tris": 34800,
+    "shield_triangles": 0,
+    "lamp_anchor": true
+  }
+}

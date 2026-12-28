@@ -1,0 +1,208 @@
+{
+  "AR112_npc_miner01_game.glb": {
+    "sha256": "8df2aeac1fc39069c2387e9e8f6e1b201cbd92cd618ccbd5ca3db57a25d689e6",
+    "bytes": 3609128,
+    "triangles_by_mesh": [
+      {
+        "mesh": "meshes[0]",
+        "triangles": 2900
+      }
+    ],
+    "triangles_total": 2900,
+    "joints": [
+      65
+    ],
+    "textures": [
+      {
+        "name": "AR112_npc_miner01_H35_4K_original_normal",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_npc_miner01_H35_4K_original_basecolor",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_npc_miner01_H35_4K_original_rm",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      }
+    ],
+    "weight_vertices": 3470,
+    "weight_sum_min": 0.9999998211860657,
+    "weight_sum_max": 1.0000001192092896,
+    "max_influences": 4,
+    "unweighted": 0,
+    "animations": {
+      "crouch": {
+        "duration_s": 1.2917,
+        "channels": 195
+      },
+      "enter_cage": {
+        "duration_s": 1.9583,
+        "channels": 195
+      },
+      "hit": {
+        "duration_s": 0.75,
+        "channels": 195
+      },
+      "idle": {
+        "duration_s": 2.25,
+        "channels": 195
+      },
+      "move": {
+        "duration_s": 0.875,
+        "channels": 195
+      },
+      "stand_up": {
+        "duration_s": 1.2917,
+        "channels": 195
+      }
+    },
+    "special_nodes": [
+      "miner_headlamp_anchor"
+    ],
+    "materials": [
+      {
+        "name": "tripo_material_8825e86f-5f61-4840-b66d-6b183ef92136",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Miner_Headlamp_Emission",
+        "alphaMode": null,
+        "emissiveFactor": [
+          0.2199999988079071,
+          0.1297999935269356,
+          0.030799999964237212
+        ]
+      },
+      {
+        "name": "Miner_Uniform_shared_atlas",
+        "alphaMode": null,
+        "emissiveFactor": null
+      }
+    ],
+    "variant_names": []
+  },
+  "AR112_npc_miner01_game_variants.glb": {
+    "sha256": "e0ab1f1469e0077b05b1f0dfaae69ecfe0d7a62f58774339df0fd76ca811f957",
+    "bytes": 3609812,
+    "triangles_by_mesh": [
+      {
+        "mesh": "meshes[0]",
+        "triangles": 2900
+      }
+    ],
+    "triangles_total": 2900,
+    "joints": [
+      65
+    ],
+    "textures": [
+      {
+        "name": "AR112_npc_miner01_H35_4K_original_normal",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_npc_miner01_H35_4K_original_basecolor",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_npc_miner01_H35_4K_original_rm",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      }
+    ],
+    "weight_vertices": 3470,
+    "weight_sum_min": 0.9999998211860657,
+    "weight_sum_max": 1.0000001192092896,
+    "max_influences": 4,
+    "unweighted": 0,
+    "animations": {
+      "crouch": {
+        "duration_s": 1.2917,
+        "channels": 195
+      },
+      "enter_cage": {
+        "duration_s": 1.9583,
+        "channels": 195
+      },
+      "hit": {
+        "duration_s": 0.75,
+        "channels": 195
+      },
+      "idle": {
+        "duration_s": 2.25,
+        "channels": 195
+      },
+      "move": {
+        "duration_s": 0.875,
+        "channels": 195
+      },
+      "stand_up": {
+        "duration_s": 1.2917,
+        "channels": 195
+      }
+    },
+    "special_nodes": [
+      "miner_headlamp_anchor"
+    ],
+    "materials": [
+      {
+        "name": "tripo_material_8825e86f-5f61-4840-b66d-6b183ef92136",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Miner_Headlamp_Emission",
+        "alphaMode": null,
+        "emissiveFactor": [
+          0.2199999988079071,
+          0.1297999935269356,
+          0.030799999964237212
+        ]
+      },
+      {
+        "name": "Miner_Uniform_shared_atlas",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Miner_Uniform_2",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Miner_Uniform_3",
+        "alphaMode": null,
+        "emissiveFactor": null
+      }
+    ],
+    "variant_names": [
+      "原始橘色",
+      "暖銅紅",
+      "古金橙"
+    ]
+  }
+}

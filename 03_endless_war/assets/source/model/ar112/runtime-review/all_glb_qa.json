@@ -1,0 +1,713 @@
+{
+  "AR112_beast05_near.glb": {
+    "sha256": "12f1d98b1b3b74eb64749a993dfcee5aada0d1f7e1cd2f2be285193d26bd5b2c",
+    "bytes": 11588204,
+    "triangles_by_mesh": [
+      {
+        "mesh": "meshes[0]",
+        "triangles": 19550
+      },
+      {
+        "mesh": "Zhulong_eyelid_L",
+        "triangles": 140
+      },
+      {
+        "mesh": "Zhulong_eyelid_R",
+        "triangles": 140
+      },
+      {
+        "mesh": "Zhulong_lash_L",
+        "triangles": 24
+      },
+      {
+        "mesh": "Zhulong_lash_R",
+        "triangles": 24
+      },
+      {
+        "mesh": "Zhulong_physical_mouth_cavity",
+        "triangles": 36
+      }
+    ],
+    "triangles_total": 19914,
+    "joints": [
+      16
+    ],
+    "textures": [
+      {
+        "name": "AR112_beast05_H35_4K_original_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_beast05_H35_4K_original_basecolor",
+        "size": [
+          2048,
+          2048
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_beast05_H35_4K_original_rm",
+        "size": [
+          2048,
+          2048
+        ],
+        "format": "PNG"
+      }
+    ],
+    "weight_vertices": 18521,
+    "weight_sum_min": 0.9999998807907104,
+    "weight_sum_max": 1.0000001192092896,
+    "max_influences": 4,
+    "unweighted": 0,
+    "animations": {
+      "attack": {
+        "duration_s": 1.625,
+        "channels": 48
+      },
+      "close_eyes": {
+        "duration_s": 0.4583,
+        "channels": 48
+      },
+      "death": {
+        "duration_s": 2.5417,
+        "channels": 48
+      },
+      "hit": {
+        "duration_s": 0.7083,
+        "channels": 48
+      },
+      "idle": {
+        "duration_s": 3.2083,
+        "channels": 48
+      },
+      "move": {
+        "duration_s": 1.2083,
+        "channels": 48
+      },
+      "open_eyes": {
+        "duration_s": 0.4583,
+        "channels": 48
+      },
+      "recover": {
+        "duration_s": 1.2917,
+        "channels": 48
+      },
+      "skill": {
+        "duration_s": 2.125,
+        "channels": 48
+      }
+    },
+    "special_nodes": [
+      "jaw",
+      "eyelid_L",
+      "eyelid_R",
+      "Zhulong_eyelid_L",
+      "Zhulong_eyelid_R"
+    ],
+    "materials": [
+      {
+        "name": "tripo_material_8357edce-f77c-4f9e-89e5-b863f1c00e79",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Zhulong_Day_Emissive",
+        "alphaMode": null,
+        "emissiveFactor": [
+          0.009000000491738325,
+          0.0017500000335276128,
+          0.0007499999944120643
+        ]
+      },
+      {
+        "name": "Zhulong_Night_Emissive",
+        "alphaMode": null,
+        "emissiveFactor": [
+          0.006300000277161599,
+          0.0012250000104308129,
+          0.0005249999905005097
+        ]
+      },
+      {
+        "name": "Zhulong_eyelid_original_skin",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Zhulong_eyelid_lash",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Zhulong_mouth_interior",
+        "alphaMode": null,
+        "emissiveFactor": null
+      }
+    ],
+    "variant_names": []
+  },
+  "AR112_beast05_far.glb": {
+    "sha256": "81a8a27155e530261d3213d6587ece15d09b950e9e7e70143cd21a4eb65aaf31",
+    "bytes": 4268096,
+    "triangles_by_mesh": [
+      {
+        "mesh": "meshes[0]",
+        "triangles": 8050
+      },
+      {
+        "mesh": "Zhulong_eyelid_L",
+        "triangles": 140
+      },
+      {
+        "mesh": "Zhulong_eyelid_R",
+        "triangles": 140
+      },
+      {
+        "mesh": "Zhulong_lash_L",
+        "triangles": 24
+      },
+      {
+        "mesh": "Zhulong_lash_R",
+        "triangles": 24
+      },
+      {
+        "mesh": "Zhulong_physical_mouth_cavity",
+        "triangles": 36
+      }
+    ],
+    "triangles_total": 8414,
+    "joints": [
+      16
+    ],
+    "textures": [
+      {
+        "name": "AR112_beast05_H35_4K_original_normal",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_beast05_H35_4K_original_basecolor",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_beast05_H35_4K_original_rm",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      }
+    ],
+    "weight_vertices": 9689,
+    "weight_sum_min": 0.9999998807907104,
+    "weight_sum_max": 1.0000001192092896,
+    "max_influences": 4,
+    "unweighted": 0,
+    "animations": {
+      "attack": {
+        "duration_s": 1.625,
+        "channels": 48
+      },
+      "close_eyes": {
+        "duration_s": 0.4583,
+        "channels": 48
+      },
+      "death": {
+        "duration_s": 2.5417,
+        "channels": 48
+      },
+      "hit": {
+        "duration_s": 0.7083,
+        "channels": 48
+      },
+      "idle": {
+        "duration_s": 3.2083,
+        "channels": 48
+      },
+      "move": {
+        "duration_s": 1.2083,
+        "channels": 48
+      },
+      "open_eyes": {
+        "duration_s": 0.4583,
+        "channels": 48
+      },
+      "recover": {
+        "duration_s": 1.2917,
+        "channels": 48
+      },
+      "skill": {
+        "duration_s": 2.125,
+        "channels": 48
+      }
+    },
+    "special_nodes": [
+      "jaw",
+      "eyelid_L",
+      "eyelid_R",
+      "Zhulong_eyelid_L",
+      "Zhulong_eyelid_R"
+    ],
+    "materials": [
+      {
+        "name": "tripo_material_8357edce-f77c-4f9e-89e5-b863f1c00e79",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Zhulong_Day_Emissive",
+        "alphaMode": null,
+        "emissiveFactor": [
+          0.009000000491738325,
+          0.0017500000335276128,
+          0.0007499999944120643
+        ]
+      },
+      {
+        "name": "Zhulong_Night_Emissive",
+        "alphaMode": null,
+        "emissiveFactor": [
+          0.006300000277161599,
+          0.0012250000104308129,
+          0.0005249999905005097
+        ]
+      },
+      {
+        "name": "Zhulong_eyelid_original_skin",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Zhulong_eyelid_lash",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Zhulong_mouth_interior",
+        "alphaMode": null,
+        "emissiveFactor": null
+      }
+    ],
+    "variant_names": []
+  },
+  "AR112_model10_game.glb": {
+    "sha256": "9ab9a8453c15735e0dc45120040442cfd8da9109e0ef8a65a0e10b55de2af601",
+    "bytes": 3731720,
+    "triangles_by_mesh": [
+      {
+        "mesh": "meshes[0]",
+        "triangles": 7900
+      }
+    ],
+    "triangles_total": 7900,
+    "joints": [
+      67
+    ],
+    "textures": [
+      {
+        "name": "AR112_model10_H35_4K_original_normal",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_model10_H35_4K_original_basecolor",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_model10_H35_4K_original_rm",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      }
+    ],
+    "weight_vertices": 7694,
+    "weight_sum_min": 0.9999998211860657,
+    "weight_sum_max": 1.0000001192092896,
+    "max_influences": 4,
+    "unweighted": 0,
+    "animations": {
+      "command": {
+        "duration_s": 2.125,
+        "channels": 201
+      },
+      "idle": {
+        "duration_s": 2.4583,
+        "channels": 201
+      },
+      "kneel": {
+        "duration_s": 2.4583,
+        "channels": 201
+      },
+      "move": {
+        "duration_s": 0.9583,
+        "channels": 201
+      },
+      "stop": {
+        "duration_s": 1.8333,
+        "channels": 201
+      },
+      "take_core": {
+        "duration_s": 2.4583,
+        "channels": 201
+      }
+    },
+    "special_nodes": [
+      "coat_L",
+      "coat_R"
+    ],
+    "materials": [
+      {
+        "name": "tripo_material_946af53c-b68f-47ee-8278-62110d7dcb57",
+        "alphaMode": null,
+        "emissiveFactor": null
+      }
+    ],
+    "variant_names": []
+  },
+  "AR112_npc_miner01_game.glb": {
+    "sha256": "8df2aeac1fc39069c2387e9e8f6e1b201cbd92cd618ccbd5ca3db57a25d689e6",
+    "bytes": 3609128,
+    "triangles_by_mesh": [
+      {
+        "mesh": "meshes[0]",
+        "triangles": 2900
+      }
+    ],
+    "triangles_total": 2900,
+    "joints": [
+      65
+    ],
+    "textures": [
+      {
+        "name": "AR112_npc_miner01_H35_4K_original_normal",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_npc_miner01_H35_4K_original_basecolor",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_npc_miner01_H35_4K_original_rm",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      }
+    ],
+    "weight_vertices": 3470,
+    "weight_sum_min": 0.9999998211860657,
+    "weight_sum_max": 1.0000001192092896,
+    "max_influences": 4,
+    "unweighted": 0,
+    "animations": {
+      "crouch": {
+        "duration_s": 1.2917,
+        "channels": 195
+      },
+      "enter_cage": {
+        "duration_s": 1.9583,
+        "channels": 195
+      },
+      "hit": {
+        "duration_s": 0.75,
+        "channels": 195
+      },
+      "idle": {
+        "duration_s": 2.25,
+        "channels": 195
+      },
+      "move": {
+        "duration_s": 0.875,
+        "channels": 195
+      },
+      "stand_up": {
+        "duration_s": 1.2917,
+        "channels": 195
+      }
+    },
+    "special_nodes": [
+      "miner_headlamp_anchor"
+    ],
+    "materials": [
+      {
+        "name": "tripo_material_8825e86f-5f61-4840-b66d-6b183ef92136",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Miner_Headlamp_Emission",
+        "alphaMode": null,
+        "emissiveFactor": [
+          0.2199999988079071,
+          0.1297999935269356,
+          0.030799999964237212
+        ]
+      },
+      {
+        "name": "Miner_Uniform_shared_atlas",
+        "alphaMode": null,
+        "emissiveFactor": null
+      }
+    ],
+    "variant_names": []
+  },
+  "AR112_enemy10_game.glb": {
+    "sha256": "55fa4443f18149e1d90ec0beaf7fe35dec6ccdf6cbc3e1aeb25858cc1f78f98a",
+    "bytes": 3276564,
+    "triangles_by_mesh": [
+      {
+        "mesh": "meshes[0]",
+        "triangles": 2900
+      },
+      {
+        "mesh": "AR112_Guard_ShieldMesh",
+        "triangles": 106
+      },
+      {
+        "mesh": "CoreWeakpoint_Mesh",
+        "triangles": 38
+      }
+    ],
+    "triangles_total": 3044,
+    "joints": [
+      66
+    ],
+    "textures": [
+      {
+        "name": "AR112_enemy10_H35_4K_original_normal",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_enemy10_H35_4K_original_basecolor",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_enemy10_H35_4K_original_rm",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      }
+    ],
+    "weight_vertices": 3000,
+    "weight_sum_min": 0.9999998211860657,
+    "weight_sum_max": 1.0000001192092896,
+    "max_influences": 4,
+    "unweighted": 0,
+    "animations": {
+      "attack": {
+        "duration_s": 1.2917,
+        "channels": 198
+      },
+      "death": {
+        "duration_s": 2.3333,
+        "channels": 198
+      },
+      "guard": {
+        "duration_s": 1.25,
+        "channels": 198
+      },
+      "hit": {
+        "duration_s": 0.7083,
+        "channels": 198
+      },
+      "idle": {
+        "duration_s": 2.4583,
+        "channels": 198
+      },
+      "move": {
+        "duration_s": 1.0833,
+        "channels": 198
+      },
+      "skill": {
+        "duration_s": 2.0417,
+        "channels": 198
+      }
+    },
+    "special_nodes": [
+      "guard_shield",
+      "shield_mount",
+      "guard_core_weakpoint"
+    ],
+    "materials": [
+      {
+        "name": "tripo_material_2e0da231-f11d-4056-9c8f-0b3aa7bc00c9",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Shield_SilverFrame",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Shield_TransparentCyan",
+        "alphaMode": "BLEND",
+        "emissiveFactor": null
+      },
+      {
+        "name": "Shield_CyanTrim",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Core_Weakpoint_Cyan",
+        "alphaMode": null,
+        "emissiveFactor": [
+          0.017499999962747093,
+          0.15749999314546592,
+          0.20299999070167551
+        ]
+      }
+    ],
+    "variant_names": []
+  },
+  "AR112_npc_miner01_game_variants.glb": {
+    "sha256": "e0ab1f1469e0077b05b1f0dfaae69ecfe0d7a62f58774339df0fd76ca811f957",
+    "bytes": 3609812,
+    "triangles_by_mesh": [
+      {
+        "mesh": "meshes[0]",
+        "triangles": 2900
+      }
+    ],
+    "triangles_total": 2900,
+    "joints": [
+      65
+    ],
+    "textures": [
+      {
+        "name": "AR112_npc_miner01_H35_4K_original_normal",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_npc_miner01_H35_4K_original_basecolor",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_npc_miner01_H35_4K_original_rm",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      }
+    ],
+    "weight_vertices": 3470,
+    "weight_sum_min": 0.9999998211860657,
+    "weight_sum_max": 1.0000001192092896,
+    "max_influences": 4,
+    "unweighted": 0,
+    "animations": {
+      "crouch": {
+        "duration_s": 1.2917,
+        "channels": 195
+      },
+      "enter_cage": {
+        "duration_s": 1.9583,
+        "channels": 195
+      },
+      "hit": {
+        "duration_s": 0.75,
+        "channels": 195
+      },
+      "idle": {
+        "duration_s": 2.25,
+        "channels": 195
+      },
+      "move": {
+        "duration_s": 0.875,
+        "channels": 195
+      },
+      "stand_up": {
+        "duration_s": 1.2917,
+        "channels": 195
+      }
+    },
+    "special_nodes": [
+      "miner_headlamp_anchor"
+    ],
+    "materials": [
+      {
+        "name": "tripo_material_8825e86f-5f61-4840-b66d-6b183ef92136",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Miner_Headlamp_Emission",
+        "alphaMode": null,
+        "emissiveFactor": [
+          0.2199999988079071,
+          0.1297999935269356,
+          0.030799999964237212
+        ]
+      },
+      {
+        "name": "Miner_Uniform_shared_atlas",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Miner_Uniform_2",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Miner_Uniform_3",
+        "alphaMode": null,
+        "emissiveFactor": null
+      }
+    ],
+    "variant_names": [
+      "原始橘色",
+      "暖銅紅",
+      "古金橙"
+    ]
+  }
+}

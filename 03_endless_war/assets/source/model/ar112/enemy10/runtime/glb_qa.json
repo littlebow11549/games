@@ -1,0 +1,122 @@
+{
+  "AR112_enemy10_game.glb": {
+    "sha256": "55fa4443f18149e1d90ec0beaf7fe35dec6ccdf6cbc3e1aeb25858cc1f78f98a",
+    "bytes": 3276564,
+    "triangles_by_mesh": [
+      {
+        "mesh": "meshes[0]",
+        "triangles": 2900
+      },
+      {
+        "mesh": "AR112_Guard_ShieldMesh",
+        "triangles": 106
+      },
+      {
+        "mesh": "CoreWeakpoint_Mesh",
+        "triangles": 38
+      }
+    ],
+    "triangles_total": 3044,
+    "joints": [
+      66
+    ],
+    "textures": [
+      {
+        "name": "AR112_enemy10_H35_4K_original_normal",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_enemy10_H35_4K_original_basecolor",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      },
+      {
+        "name": "AR112_enemy10_H35_4K_original_rm",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "PNG"
+      }
+    ],
+    "weight_vertices": 3000,
+    "weight_sum_min": 0.9999998211860657,
+    "weight_sum_max": 1.0000001192092896,
+    "max_influences": 4,
+    "unweighted": 0,
+    "animations": {
+      "attack": {
+        "duration_s": 1.2917,
+        "channels": 198
+      },
+      "death": {
+        "duration_s": 2.3333,
+        "channels": 198
+      },
+      "guard": {
+        "duration_s": 1.25,
+        "channels": 198
+      },
+      "hit": {
+        "duration_s": 0.7083,
+        "channels": 198
+      },
+      "idle": {
+        "duration_s": 2.4583,
+        "channels": 198
+      },
+      "move": {
+        "duration_s": 1.0833,
+        "channels": 198
+      },
+      "skill": {
+        "duration_s": 2.0417,
+        "channels": 198
+      }
+    },
+    "special_nodes": [
+      "guard_shield",
+      "shield_mount",
+      "guard_core_weakpoint"
+    ],
+    "materials": [
+      {
+        "name": "tripo_material_2e0da231-f11d-4056-9c8f-0b3aa7bc00c9",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Shield_SilverFrame",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Shield_TransparentCyan",
+        "alphaMode": "BLEND",
+        "emissiveFactor": null
+      },
+      {
+        "name": "Shield_CyanTrim",
+        "alphaMode": null,
+        "emissiveFactor": null
+      },
+      {
+        "name": "Core_Weakpoint_Cyan",
+        "alphaMode": null,
+        "emissiveFactor": [
+          0.017499999962747093,
+          0.15749999314546592,
+          0.20299999070167551
+        ]
+      }
+    ],
+    "variant_names": []
+  }
+}

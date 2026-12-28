@@ -1,0 +1,74 @@
+{
+  "attack": {
+    "start": 1,
+    "end": 39,
+    "duration_s": 1.5833333333333333,
+    "lowest_z": 0.0001,
+    "highest_z": 9.1256,
+    "root_translation_max": 0.0
+  },
+  "close_eyes": {
+    "start": 1,
+    "end": 11,
+    "duration_s": 0.4166666666666667,
+    "lowest_z": 0.0001,
+    "highest_z": 8.8623,
+    "root_translation_max": 0.0
+  },
+  "death": {
+    "start": 1,
+    "end": 61,
+    "duration_s": 2.5,
+    "lowest_z": 0.0001,
+    "highest_z": 9.6734,
+    "root_translation_max": 0.0
+  },
+  "hit": {
+    "start": 1,
+    "end": 17,
+    "duration_s": 0.6666666666666666,
+    "lowest_z": 0.0001,
+    "highest_z": 8.8623,
+    "root_translation_max": 0.0
+  },
+  "idle": {
+    "start": 1,
+    "end": 77,
+    "duration_s": 3.1666666666666665,
+    "lowest_z": 0.0001,
+    "highest_z": 8.9249,
+    "root_translation_max": 0.0
+  },
+  "move": {
+    "start": 1,
+    "end": 29,
+    "duration_s": 1.1666666666666667,
+    "lowest_z": 0.0001,
+    "highest_z": 8.8753,
+    "root_translation_max": 0.0
+  },
+  "open_eyes": {
+    "start": 1,
+    "end": 11,
+    "duration_s": 0.4166666666666667,
+    "lowest_z": 0.0001,
+    "highest_z": 8.8623,
+    "root_translation_max": 0.0
+  },
+  "recover": {
+    "start": 1,
+    "end": 31,
+    "duration_s": 1.25,
+    "lowest_z": 0.0001,
+    "highest_z": 9.4653,
+    "root_translation_max": 0.0
+  },
+  "skill": {
+    "start": 1,
+    "end": 51,
+    "duration_s": 2.0833333333333335,
+    "lowest_z": 0.0001,
+    "highest_z": 9.1439,
+    "root_translation_max": 0.0
+  }
+}

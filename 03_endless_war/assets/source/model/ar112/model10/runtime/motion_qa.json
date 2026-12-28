@@ -1,0 +1,51 @@
+{
+  "idle": {
+    "fps": 24,
+    "frames": 59,
+    "duration": 2.4166666666666665,
+    "floor_min": 1.3842363841831684e-06,
+    "floor_max_of_minima": 3.3337855711579323e-06
+  },
+  "move": {
+    "fps": 24,
+    "frames": 23,
+    "duration": 0.9166666666666666,
+    "floor_min": -2.6426278054714203e-08,
+    "floor_max_of_minima": 0.00022448616800829768
+  },
+  "command": {
+    "fps": 24,
+    "frames": 51,
+    "duration": 2.0833333333333335,
+    "floor_min": 1.5416298992931843e-06,
+    "floor_max_of_minima": 3.1771487556397915e-06
+  },
+  "stop": {
+    "fps": 24,
+    "frames": 44,
+    "duration": 1.7916666666666667,
+    "floor_min": 1.524284016340971e-06,
+    "floor_max_of_minima": 3.356020897626877e-06
+  },
+  "take_core": {
+    "fps": 24,
+    "frames": 59,
+    "duration": 2.4166666666666665,
+    "floor_min": 1.3842363841831684e-06,
+    "floor_max_of_minima": 3.3337855711579323e-06
+  },
+  "kneel": {
+    "fps": 24,
+    "frames": 59,
+    "duration": 2.4166666666666665,
+    "floor_min": 2.2293534129858017e-07,
+    "floor_max_of_minima": 6.606453098356724e-06
+  },
+  "_asset": {
+    "body_triangles": 7900,
+    "bones": 67,
+    "12_miners_total_tris": null,
+    "shield_triangles": 0,
+    "lamp_anchor": false
+  }
+}

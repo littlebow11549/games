@@ -1,0 +1,22 @@
+{
+  "min": [
+    -0.9882058501243591,
+    -0.17751377820968628,
+    -3.7679271258639346e-07
+  ],
+  "max": [
+    1.058719277381897,
+    0.1775156706571579,
+    1.999999761581421
+  ],
+  "bones": 66,
+  "actions": [
+    "attack_enemy10_Rig",
+    "death_enemy10_Rig",
+    "guard_enemy10_Rig",
+    "hit_enemy10_Rig",
+    "idle_enemy10_Rig",
+    "move_enemy10_Rig",
+    "skill_enemy10_Rig"
+  ]
+}

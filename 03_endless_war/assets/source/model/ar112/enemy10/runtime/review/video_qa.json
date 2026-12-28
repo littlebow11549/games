@@ -1,0 +1,107 @@
+{
+  "idle": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 400,
+        "height": 400,
+        "r_frame_rate": "12/1",
+        "nb_frames": "30"
+      }
+    ],
+    "format": {
+      "duration": "2.500000"
+    }
+  },
+  "move": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 400,
+        "height": 400,
+        "r_frame_rate": "12/1",
+        "nb_frames": "13"
+      }
+    ],
+    "format": {
+      "duration": "1.083333"
+    }
+  },
+  "guard": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 400,
+        "height": 400,
+        "r_frame_rate": "12/1",
+        "nb_frames": "15"
+      }
+    ],
+    "format": {
+      "duration": "1.250000"
+    }
+  },
+  "attack": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 400,
+        "height": 400,
+        "r_frame_rate": "12/1",
+        "nb_frames": "16"
+      }
+    ],
+    "format": {
+      "duration": "1.333333"
+    }
+  },
+  "skill": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 400,
+        "height": 400,
+        "r_frame_rate": "12/1",
+        "nb_frames": "25"
+      }
+    ],
+    "format": {
+      "duration": "2.083333"
+    }
+  },
+  "hit": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 400,
+        "height": 400,
+        "r_frame_rate": "12/1",
+        "nb_frames": "9"
+      }
+    ],
+    "format": {
+      "duration": "0.750000"
+    }
+  },
+  "death": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 400,
+        "height": 400,
+        "r_frame_rate": "12/1",
+        "nb_frames": "28"
+      }
+    ],
+    "format": {
+      "duration": "2.333333"
+    }
+  }
+}

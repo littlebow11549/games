@@ -1,0 +1,58 @@
+{
+  "idle": {
+    "fps": 24,
+    "frames": 59,
+    "duration": 2.4166666666666665,
+    "floor_min": -1.9813887774944305e-07,
+    "floor_max_of_minima": 0.00015579932369291782
+  },
+  "move": {
+    "fps": 24,
+    "frames": 26,
+    "duration": 1.0416666666666667,
+    "floor_min": -1.1422671377658844e-06,
+    "floor_max_of_minima": 0.0005487676244229078
+  },
+  "guard": {
+    "fps": 24,
+    "frames": 30,
+    "duration": 1.2083333333333333,
+    "floor_min": -1.9813887774944305e-07,
+    "floor_max_of_minima": 0.0001097985077649355
+  },
+  "attack": {
+    "fps": 24,
+    "frames": 31,
+    "duration": 1.25,
+    "floor_min": -1.6787089407444e-07,
+    "floor_max_of_minima": 0.00015579932369291782
+  },
+  "skill": {
+    "fps": 24,
+    "frames": 49,
+    "duration": 2.0,
+    "floor_min": -2.1606683731079102e-07,
+    "floor_max_of_minima": 0.00015579932369291782
+  },
+  "hit": {
+    "fps": 24,
+    "frames": 17,
+    "duration": 0.6666666666666666,
+    "floor_min": -2.1606683731079102e-07,
+    "floor_max_of_minima": 0.00015579932369291782
+  },
+  "death": {
+    "fps": 24,
+    "frames": 56,
+    "duration": 2.2916666666666665,
+    "floor_min": 7.75093212723732e-07,
+    "floor_max_of_minima": 0.0001626939047127962
+  },
+  "_asset": {
+    "body_triangles": 2900,
+    "bones": 66,
+    "12_miners_total_tris": null,
+    "shield_triangles": 106,
+    "lamp_anchor": false
+  }
+}
