@@ -57,7 +57,7 @@ import * as THREE from '../vendor/three/three.module.min.js';
 import { buildWorld, ARENA_RADIUS } from './world.js?v=20261226duo';
 import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261226duo';
 import { punchTiming } from './protagonist-punch.js?v=20261226duo';
-import { createVisual, loadModel } from './visuals.js?v=20261226assist1';
+import { createVisual, loadModel } from './visuals.js?v=20261228gait2';
 import { createActorShadows } from './actor-shadows.js?v=20261226duo';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261226duo';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261226duo';
@@ -672,7 +672,7 @@ function resetHero() {
   $('portrait').classList.remove('hurt');
   $('hit-feedback').classList.remove('hit');
   if (!hero.vis.student) {
-    for (const k of ['student', 'worker', 'brave', 'angel', 'nightmare']) { hero.vis[k] = createVisual(k === 'angel' ? 'angel_playable' : k); scene.add(hero.vis[k].root); }
+    for (const k of ['student', 'worker', 'brave', 'angel', 'nightmare']) { hero.vis[k] = createVisual(k === 'angel' ? 'angel_playable' : k, true, {player:true}); scene.add(hero.vis[k].root); }
     angel.vis={angel:createVisual('angel'),student:createVisual('student_spirit'),brave:createVisual('brave_spirit')};
     for(const v of Object.values(angel.vis))scene.add(v.root);
     angel.visual=angel.vis.angel;
@@ -748,7 +748,7 @@ function prepareStageModel(kind) {
     const key=spiritSlot||slot;
     const previous=prevGroup?.[key];
     if (!ok || !previous) return;
-    const next=createVisual(kind);
+    const next=createVisual(kind,true,spiritSlot ? null : {player:true});
     next.root.visible=false;
     scene.remove(previous.root);previous.dispose();
     prevGroup[key]=next;scene.add(next.root);
