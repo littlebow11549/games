@@ -1,6 +1,6 @@
 # AR-115 勇氣超人：默契量表
 
-- 日期：2026-12-28。狀態：**待製作**
+- 日期：2026-12-28。狀態：**美術原稿已交付，待預覽接入**
 - 主責：④ 美術（Kevin／Codex）；審查：總監；接入：Claude
 - 付費：無
 - 交付位置：`games：02_brave_guy/assets/source/pic/gui_v2/components/ar115-bond/`
@@ -51,3 +51,7 @@
 
 ## 貼到新對話
 請接手 AR-115《勇氣超人》默契量表。先 fetch 並合併 `claude/fervent-ride-4h0vjm` 最新版，不可 force push。讀 `docs/art-requests/2026-12-28_brave-guy-bond-meter.md` 與現況圖，並對照 `02_brave_guy/assets/source/pic/gui_v2/components/ar078-v1/meter_*`。製作 B01～B04 四張 PNG，風格與血量、勇氣、罪惡感同一套，主色粉紅。畫布 240×62，不帶文字與方形底。附合成示意與檢查紀錄。只交原稿，不改遊戲程式與正式檔，不扣點。
+
+
+## 2026-12-28 美術交付
+B01–B04 四張 240×62 RGBA 原稿完成；0 點。原稿由 Inkscape 直接畫短版，框與填色同畫布，未修改正式檔或程式。遮罩使用透明外部、白色不透明軌道（alpha），與 AR-078 相容。完整 SVG、兩張 390×844 日夜靜態示意（空／半／滿）、72×20 縮圖、總覽與 QA 位於 `02_brave_guy/assets/source/pic/gui_v2/records/ar115/`；已驗四圖尺寸與 10px 透明邊、填色兩狀態 alpha 輪廓一致、灰階對比。待 Claude 預覽接入及總監實機驗收。交接 [AR-115](../handoffs/2026-12-28-ar115-bond-meter.md)。

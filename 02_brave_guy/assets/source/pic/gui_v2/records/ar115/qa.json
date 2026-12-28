@@ -1,0 +1,58 @@
+{
+  "dimensions": "240x62 RGBA",
+  "frame_alpha_bbox": [
+    10,
+    10,
+    230,
+    52
+  ],
+  "transparent_border_px": 10,
+  "mask_channel": "alpha; opaque white track, transparent black RGB outside",
+  "fill_alpha_identical": true,
+  "mask_coverage_frame_and_fills": true,
+  "half_clip_x": 126,
+  "half_alpha_area_fraction": 0.5279457394275019,
+  "central_grayscale": {
+    "empty": 30.2,
+    "normal": 133.5,
+    "full": 193.1
+  },
+  "components": {
+    "meter_bond_fill.png": {
+      "sha256": "62347d7818d8745e611b480e7c8977da2b3cb7f619d8d8a3b315658fead1a8d7",
+      "bbox": [
+        15,
+        16,
+        225,
+        46
+      ]
+    },
+    "meter_bond_frame.png": {
+      "sha256": "155a8a4c37d391d19a1544f3418ac84596fc9a3ab5481073c86bb96b99901d09",
+      "bbox": [
+        10,
+        10,
+        230,
+        52
+      ]
+    },
+    "meter_bond_track_mask.png": {
+      "sha256": "c925287b673f09b95b1cca44f5215ad2eee6ef1284e0d8b77b0367ce4d36a330",
+      "bbox": [
+        32,
+        22,
+        220,
+        42
+      ]
+    },
+    "meter_bond_fill_full.png": {
+      "sha256": "832b5617bf7f37b11d7d90c9411ce2219a68efcd1cfc53d9088057679c0600e2",
+      "bbox": [
+        15,
+        16,
+        225,
+        46
+      ]
+    }
+  }
+}
