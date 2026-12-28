@@ -21,3 +21,6 @@
 - 五種道具本身的圖不用畫，按鍵直接用遊戲裡的 3D 模型拍照。
 - 附一張 390×844 的示意：有道具、沒道具、說明卡打開，日景與夜景各一。
 - 0 點，不需生成 3D。原稿放 `02_brave_guy/assets/source/pic/gui_v2/components/ar116-item/`，不改正式檔、不動玩法。
+
+## 2026-12-28 I05 已交
+I05 640×480，14px 真透明邊、64px 九宮格、無字無指向箭頭，由對話框 V7 同批完成。PNG 在指定 ar116-item 目錄，[QA 與日夜示意](../../02_brave_guy/assets/source/pic/gui_v2/records/ar116-item/)；I01–I04、I06 五張仍待製作。
