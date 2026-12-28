@@ -1,4 +1,5 @@
 import {useNewMaterials} from './material-mode.js';
+import {ROOM_LOOKS} from './room-looks.js?v=20261228light1';
 // Look of each eye-level stage. Sizes are metres; decor stands on the raised ground only,
 // so nothing here can change where the hero walks. Floor marks avoid red and orange:
 // those hues belong to attack warnings.
@@ -215,3 +216,8 @@ const treasury=()=>({
     scatter:[[-2.25,20.9,12,.42],[2.3,20.6,13,.42],[2.5,17.2,12,.36],[-2.0,-20.6,13,.42],[4.2,-20.2,12,.44],[1.0,-18.9,4,1.3,1.57],[.2,-20.4,6,1.2,1.4],[2.2,-20.0,5,1.2,1.7]]},
 });
 if(EYE_THEMES['3-6'].textures&&!['atmo','props'].some(k=>new URLSearchParams(location.search).get(k)==='old'))Object.assign(EYE_THEMES['3-6'],treasury());
+
+// Room light after the approved pictures. ?atmo=old goes back.
+if(typeof location==='undefined'||new URLSearchParams(location.search).get('atmo')!=='old')for(const [id,look] of Object.entries(ROOM_LOOKS)){
+  const t=EYE_THEMES[id];t.look=look;t.mood={...t.mood,...look.mood};t.lights={...t.lights,...look.lights};t.room={...t.room,...look.shell};if(look.mark)t.mark={...t.mark,...look.mark};
+}

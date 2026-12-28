@@ -8,22 +8,23 @@ import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=
 import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226duo';
 import {traceOutline} from './outline.js?v=20261226duo';
 import {canopy,rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
-import {shared,resetShared,setMood,setLamps,setDusk,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261228dusk1';
-import {backing,buildRoom,surfaceTexture} from './eye-room.js?v=20261228dusk1';
-import {outlook} from './eye-view.js?v=20261228dusk1';
+import {shared,resetShared,setMood,setLamps,setDusk,setRoom,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261228light1';
+import {backing,buildRoom,surfaceTexture} from './eye-room.js?v=20261228light1';
+import {outlook} from './eye-view.js?v=20261228light1';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
-import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261228dusk1';
-import {EYE_THEMES} from './eye-themes.js?v=20261228dusk1';
+import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261228light1';
+import {EYE_THEMES} from './eye-themes.js?v=20261228light1';
 
-import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261228dusk1';
-import {loadSceneArt,selectPropArt} from './scene-art-v2.js?v=20261228dusk1';
-import {dressSceneAtmosphere} from './scene-atmosphere-v2.js?v=20261228dusk1';
+import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261228light1';
+import {loadSceneArt,selectPropArt} from './scene-art-v2.js?v=20261228light1';
+import {dressSceneAtmosphere} from './scene-atmosphere-v2.js?v=20261228light1';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
 const PI=Math.PI,DAIS=.24;
-import {loadTreasury,dressTreasury,mirrorFloor,haloMaterial,calmBrass,brassTrim,buildCounter,buildStrongbox,BUILT_COUNTER,BUILT_STRONGBOX} from './treasury.js?v=20261228dusk1';
-import {duskFloor,fallenLeaves} from './dusk.js?v=20261228dusk1';
+import {loadTreasury,dressTreasury,mirrorFloor,haloMaterial,calmBrass,brassTrim,buildCounter,buildStrongbox,BUILT_COUNTER,BUILT_STRONGBOX} from './treasury.js?v=20261228light1';
+import {litFloor,sunShafts,backWash,beamCone,lampCells} from './room-light.js?v=20261228light1';
+import {duskFloor,fallenLeaves} from './dusk.js?v=20261228light1';
 const BUILT_VAULT='built/vault-door',BUILT=new Set([BUILT_VAULT,BUILT_COUNTER,BUILT_STRONGBOX]);
 const isTree=p=>/campus-cherry/.test(p.glb),isPlanter=p=>/planter/.test(p.glb);
 
@@ -151,6 +152,8 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
     for(const p of props)if(!isTree(p)&&p.collisionPolicy!=='visual-only'){const s=span(p);grow(s.x-s.hw,s.z-s.hd);grow(s.x+s.hw,s.z+s.hd);}
     const m=theme.margin??(outdoor?6:.6);return [r[0]-m,r[1]-m,r[2]+m,r[3]+m];
   })();
+  // The bright end of a hall is its north wall.
+  const look=theme.look&&{...theme.look,floor:{...theme.look.floor,back:theme.look.floor.back&&{...theme.look.floor.back,z:rect[1]+.4}}};if(look){setRoom(look.room,{height:theme.room.height,grid:lampCells(rect)});if(look.panel)shared.paneTone.value.set(look.panel).multiplyScalar(look.panelGain??1);}
   const add=(g,m,name,parent=root)=>{const o=new T.Mesh(keep(g),m);o.name=name;parent.add(o);return o;};
   const far=outdoor?0:13,frame=[[rect[0]-far,rect[1]-far],[rect[2]+far,rect[1]-far],[rect[2]+far,rect[3]+far],[rect[0]-far,rect[3]+far]].map(([x,y])=>({x,y}));
 
@@ -158,6 +161,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   const floor=makeCinematicFloor(ground,data.walkExtents,sceneArt?.floor||detailArt?.floor||floorMap,{...data.floor,...theme.floorStyle,...(sceneArt?.floor?{tile:sceneArt.profile.tile,tint:theme.paving||'#ffffff',baseMix:0,saturation:1,roughness:detailArt?.profile.roughness??.82}:detailArt?{tile:detailArt.profile.tile,tint:detailArt.profile.tint||'#ffffff',baseMix:0,saturation:1,roughness:detailArt.profile.roughness,...theme.surface?.grade}:{})});keep(floor.geometry);keep(floor.material);keep(floorMap);floor.receiveShadow=true;root.add(floor);
   if(!sceneArt?.floor||id==='3-6')dressSurface(floor.material,keep,{size:1024});
   if(theme.mark)markFloor(floor.material,theme,game.encounter,game.framing,rect);
+  if(look)litFloor(floor.material,look.floor,{rect,height:theme.room.height,low});
   if(theme.dusk)duskFloor(floor.material,theme.dusk.floor,shared.time);
   if(atmo&&theme.atmo.wet){const at=[];for(let k=0;k<Math.max(1,game.framing.waveCount||1);k++){const a=game.encounter.objective(k);if(a)at.push(a);}wetFloor(floor.material,low?lampsAt.slice(0,6):lampsAt,low?[]:litWindows((theme.buildings||[]).filter(b=>b[0]==='campus_wing').flatMap(b=>b[2]),at),theme.atmo.wet);}
   const vaultAt=props.find(p=>p.glb===BUILT_VAULT);
@@ -187,7 +191,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
     add(mergeGeometries(topShapes),turf,'Verge');
   }else{
     const s=theme.surround,g=mergeGeometries(topShapes),uv=g.attributes.uv,tile=sceneArt?.surround?({surround_plank:4,surround_stone:4.4,surround_carpet:3}[sceneArt.profile.surround]??s.tile):s.tile;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/tile,uv.getY(i)/tile);
-    const m=new T.MeshStandardMaterial({map:sceneArt?.surround||(s.from?detailArt?.[s.from]:detailArt?.floor)||keep(surfaceTexture(s.kind,s.color,s.accent)),color:sceneArt?.surround?new T.Color('#ffffff').lerp(new T.Color(s.color),.35):s.tint??0xffffff,roughness:detailArt?.profile.roughness??.85});if(!sceneArt?.surround)dressSurface(m,keep);seeThrough(m);keep(m);add(g,m,'Raised surround').receiveShadow=true;
+    const m=new T.MeshStandardMaterial({map:sceneArt?.surround||(s.from?detailArt?.[s.from]:detailArt?.floor)||keep(surfaceTexture(s.kind,s.color,s.accent)),color:look?.surround||sceneArt?.surround?new T.Color(look?.surround||'#ffffff').lerp(new T.Color(s.color),look?.surround?0:.35):s.tint??0xffffff,roughness:detailArt?.profile.roughness??.85});if(!sceneArt?.surround)dressSurface(m,keep);if(look)litFloor(m,{...look.floor,...look.around},{rect,height:theme.room.height,low});seeThrough(m);keep(m);add(g,m,'Raised surround').receiveShadow=true;
     if(horizon){horizon.colorSpace=T.SRGBColorSpace;horizon.wrapS=T.RepeatWrapping;keep(horizon);}if(grass)keep(grass);
   }
 
@@ -272,14 +276,16 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   let start=null;{const {rows,cell}=game.meta,mid=Math.floor(rows.length/2);rows.forEach((row,j)=>{const i=row.indexOf('S');if(i>=0)start={x:(i-mid)*cell,z:(j-mid)*cell};});}
   const env={sceneArt,detailArt,root,arenas,start,ponds,add,keep,own,rect,rings,outer,holes,solid,taken,props,theme,kits,foliage,leafMat,turf,rng,low,DAIS};
   if(theme.room){
-    const baseRoom=wallMap?{...theme.room,maps:{wall:wallMap.image,brass:brassMap.image,wallGain:tex.wallGain,brassGain:tex.brassGain},...tex.room,vaultX:placed.find(p=>p.glb===BUILT_VAULT)?.x}:theme.room;
+    const baseRoom=wallMap?{...theme.room,maps:{wall:wallMap.image,brass:brassMap.image,wallGain:tex.wallGain,brassGain:tex.brassGain},...tex.room,vaultX:placed.find(p=>p.glb===BUILT_VAULT)?.x}:{...theme.room};
+    if(look?.sconce)baseRoom.halo=true;
     const room=buildRoom(rect,roomArt?{...baseRoom,...(id==='3-6'?{bays:['lamp','lockers','banner','lockers'],art:'lockers'}:{}),sceneArt:roomArt}:baseRoom,backs),
       mat=keep(propMaterial(keep(room.atlas),{detail:sceneArt||theme.treasury&&roomArt?null:detailArt?.wall,trim:sceneArt||theme.treasury&&roomArt?null:detailArt?.trim||detailArt?.metal,wallGlow:sceneArt?.wallGlow}));
     sides=room.sides.map(s=>({mesh:add(s.geometry,mat,'Wall '+s.name),name:s.name,seen:s.seen}));
     // The panes hang on their wall, so they come and go with it.
-    if(room.sides.some(s=>s.glass)){const view=outlook(theme.room.view,sceneArt?.view);if(view.map!==sceneArt?.view)keep(view.map);keep(view.material);room.sides.forEach((s,i)=>{if(s.glass)add(s.glass,view.material,'Outlook '+s.name,sides[i].mesh);});}
-    if(room.sides.some(s=>s.halo)){const m=keep(haloMaterial(theme.treasury));room.sides.forEach((s,i)=>{if(s.halo)add(s.halo,m,'Sconce light '+s.name,sides[i].mesh).renderOrder=2;});}
+    if(room.sides.some(s=>s.glass)){const view=outlook(theme.room.view,look?.painted===false?null:sceneArt?.view,look?.view);if(view.map!==sceneArt?.view)keep(view.map);keep(view.material);room.sides.forEach((s,i)=>{if(s.glass)add(s.glass,view.material,'Outlook '+s.name,sides[i].mesh);});}
+    if(room.sides.some(s=>s.halo)){const m=keep(haloMaterial(theme.treasury||{lamp:look.sconceTone||look.lamp,sconce:look.sconce}));room.sides.forEach((s,i)=>{if(s.halo)add(s.halo,m,'Sconce light '+s.name,sides[i].mesh).renderOrder=2;});}
     add(room.ceiling,mat,'Ceiling');
+    if(look){backWash(look.floor,{rect,height:theme.room.height,add,keep,wall:sides[0].mesh});if(!low){sunShafts(look.floor,{rect,height:theme.room.height,add,keep});beamCone(look.floor,{height:theme.room.height,add,keep});}}
   }else{
     dome=new T.Mesh(keep(new T.SphereGeometry(60,48,24)),keep(skyMaterial(horizon,theme.night,!!sceneArt?.sky)));dome.name='Horizon';dome.frustumCulled=false;dome.renderOrder=-10;root.add(dome);
     dressYard(env);

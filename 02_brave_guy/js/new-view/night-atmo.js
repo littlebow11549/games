@@ -1,7 +1,7 @@
 // AR-075 2B-1: the painted night-village layers laid over a finished stage. Marks and the moon stone lie on the
 // paving, mist hangs behind the kerbs, smoke leaves the chimney. Nothing here collides or covers the route.
 import * as T from '../../vendor/three/three.module.min.js';
-import {shared} from './campus-material.js?v=20261228dusk1';
+import {shared} from './campus-material.js?v=20261228light1';
 import {rng} from './stage-kit.js?v=20261226duo';
 
 const FILES={pool:'lamp_pool',mist:'mist_ground',smoke:'haze_smoke',marks:'decal_village',stone:'medallion_forest'};

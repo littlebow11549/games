@@ -32,6 +32,18 @@ test('the vault room is dressed by default, ?tex=old goes back, and its sheets e
   const {wall,floor,brass}=on['3-6'].textures;
   for(const f of[wall,floor,brass])assert.ok(existsSync(root+'assets/runtime/stage-art/eye-textures/'+f),f);
 });
+test('every room but the treasury has its own light, and only light',async()=>{
+  const {ROOM_LOOKS}=await import('../js/new-view/room-looks.js');
+  assert.deepEqual(Object.keys(ROOM_LOOKS).sort(),['1-0','3-0','3-1','3-2','3-3','3-4','3-5','3-7','4-1']);
+  const red=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return r>200&&g<120&&b<110;};
+  for(const [id,l] of Object.entries(ROOM_LOOKS)){
+    // Light, colour and the painted view: nothing here may move a wall, a prop or the walk.
+    assert.deepEqual(Object.keys(l).filter(k=>!['room','floor','around','lamp','sconce','sconceTone','view','painted','panel','panelGain','mood','lights','shell','mark'].includes(k)),[],id);
+    assert.deepEqual(Object.keys(l.shell||{}).filter(k=>!['ceilingLight','lamp','view'].includes(k)),[],id);
+    assert.deepEqual(Object.keys(l.mark||{}).filter(k=>!['color','trim','glow','pane'].includes(k)),[],id);
+    for(const h of JSON.stringify([l.floor,l.around,l.mark]).match(/#[0-9a-f]{6}/g))assert.ok(!red(h),id+' uses a warning colour '+h);
+  }
+});
 test('the golden-hour court is the default and ?atmo=old goes back',async()=>{
   globalThis.location={search:'?atmo=old'};
   const off=(await import('../js/new-view/eye-themes.js?court-off')).EYE_THEMES;

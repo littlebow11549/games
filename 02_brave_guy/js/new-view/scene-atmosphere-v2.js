@@ -348,7 +348,7 @@ export function dressSceneAtmosphere(sceneArt,options={}){
  const ctx={...options,rings:options.rings||[],arenas:options.arenas||[]};
  const r=rng([...id].reduce((n,c)=>Math.imul(n,31)+c.charCodeAt(0),8275)),time={value:0};
  if(!options.theme?.dusk)lightProjection(options.floor?.material,sceneArt.light,ctx,st,id,time);
- floorMarks(sceneArt,ctx,st,r);medallions(sceneArt,ctx);
+ floorMarks(sceneArt,ctx,st,r);if(!options.theme?.look)medallions(sceneArt,ctx);
  wallDressing(sceneArt,ctx,st,r);beamDressing(sceneArt,ctx,st,id,time,r);
  grimeDressing(sceneArt,ctx,id,r);plantedDressing(sceneArt,ctx,id,r);outsideWallDressing(sceneArt,ctx,r);airDressing(sceneArt,ctx,id,time,r);peripheralMist(sceneArt,ctx,id,time,r);lampPoolDressing(sceneArt,ctx,st);
  return{update(clock){time.value=ctx.calm?0:clock;}};

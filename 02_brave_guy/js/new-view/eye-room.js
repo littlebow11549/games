@@ -131,7 +131,7 @@ function wallSide(origin,along,inward,length,p,seed,{plain=[],cores=[]}={}){
       if(kind==='art')box(u0+w*.2,u1-w*.2,1.45,Math.min(H-1.0,1.45+w*.6),.09,'art',.10);
       else if(kind==='lockers'){box(u0+w*.09,u1-w*.09,1.12,H-1.12,.14,'accent');flat(u0+w*.12,u1-w*.12,1.24,H-1.24,.15,p.sceneArt?'lockers':'art',.06);}
       else if(kind==='shelf')box(u0+w*.1,u1-w*.1,.1,Math.min(H-.7,3.6),.42,'art');
-      else if(kind==='lamp'){const c=(u0+u1)/2;if(p.gilt)for(const [x,y] of[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]])sconces.push(at(c+x*2.1,H*.52+y*3.1,.16));box(c-.12,c+.12,H*.42,H*.62,.20,'glow',1);box(c-.20,c+.20,H*.40,H*.42,.26,'accent');box(c-.20,c+.20,H*.62,H*.64,.26,'accent');}
+      else if(kind==='lamp'){const c=(u0+u1)/2;if(p.gilt||p.halo)for(const [x,y] of[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]])sconces.push(at(c+x*2.1,H*.52+y*3.1,.16));box(c-.12,c+.12,H*.42,H*.62,.20,'glow',1);box(c-.20,c+.20,H*.40,H*.42,.26,'accent');box(c-.20,c+.20,H*.62,H*.64,.26,'accent');}
       else if(kind==='banner')box(u0+w*.3,u1-w*.3,H*.34,H-.7,.07,'banner');
     }
     if(p.gilt){box(u0,u1,0,.90,.07,'wall');box(u0,u1,.90,.98,.10,'accent');box(u0,u1,0,.14,.10,'accent');}else box(u0,u1,0,p.wainscot??.95,.07,p.sceneArt?'wainscot':'trim');

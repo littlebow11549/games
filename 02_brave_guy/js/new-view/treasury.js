@@ -3,9 +3,9 @@
 // Nothing here collides, moves the route or uses the red and orange of the warnings.
 import * as T from '../../vendor/three/three.module.min.js';
 import {mergeGeometries} from '../../vendor/three/addons/utils/BufferGeometryUtils.js';
-import {shared} from './campus-material.js?v=20261228dusk1';
+import {shared} from './campus-material.js?v=20261228light1';
 import {rng} from './stage-kit.js?v=20261226duo';
-import {edgeSpots} from './night-atmo.js?v=20261228dusk1';
+import {edgeSpots} from './night-atmo.js?v=20261228light1';
 
 const PI=Math.PI,FILES={marks:'decal_lobby',plants:'plants_office'};
 export const BUILT_COUNTER='built/teller-counter',BUILT_STRONGBOX='built/strongbox';

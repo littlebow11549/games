@@ -2,7 +2,7 @@
 // see-through zone between camera and hero live here, so every prop answers to the same sun.
 import * as T from '../../vendor/three/three.module.min.js';
 
-import {MATERIAL_DETAIL} from './surface-detail.js?v=20261228dusk1';
+import {MATERIAL_DETAIL} from './surface-detail.js?v=20261228light1';
 import {WATER_DETAIL} from './water-detail.js';
 
 export const SUN=new T.Vector3(-.62,.56,.60).normalize();
@@ -27,6 +27,16 @@ export function setDusk(o){
   duskUniforms.duskSun.value.set(...o.sun).normalize();duskUniforms.duskTone.value.set(o.tone);duskUniforms.duskShade.value.set(o.shade);duskUniforms.duskMist.value.set(o.mist);
   duskUniforms.duskSet.value.set(o.glare,o.rim,o.contrast,o.leaf);duskUniforms.duskFar.value.set(...o.far);
 }
+// Rooms with a look of their own: walls, ceiling and kerb each sink to their tone, corners darken, light bleeds round
+// every ceiling panel. Compiled in only where a stage asks for it.
+let room=null;const roomUniforms={roomWall:c('#ffffff'),roomCeil:c('#ffffff'),roomKerb:c('#ffffff'),roomLeaf:c('#ffffff'),roomLamp:c('#000000'),roomSet:{value:new T.Vector4()},roomFlat:{value:new T.Vector2()},roomGrid:{value:new T.Vector4(0,0,1,1)}};
+/** A tone is a colour, or [colour, gain] where a dark painted sheet has to come up. */
+export const toneOf=v=>Array.isArray(v)?new T.Color(v[0]).multiplyScalar(v[1]):new T.Color(v||'#ffffff');
+export function setRoom(o,{height=6,grid}={}){
+  room=o||null;if(!o)return;
+  for(const [k,v] of [['roomWall',o.wall],['roomCeil',o.ceiling],['roomKerb',o.kerb],['roomLeaf',o.leaf]])roomUniforms[k].value.copy(toneOf(v));
+  roomUniforms.roomLamp.value.set(o.lamp||'#ffe2b0').multiplyScalar(o.bleed??.5);roomUniforms.roomSet.value.set(o.contrast??.5,height,o.low??.55,o.high??.70);roomUniforms.roomFlat.value.set(...(o.flat||[0,0]));if(grid)roomUniforms.roomGrid.value.copy(grid);
+}
 /** Set before any material is built; `list` holds Vector4(x, y, z, reach). An empty list restores plain daylight. */
 export function setLamps(list=[],{tone='#000000',power=1,pane='#ffffff',paneGain=1}={}){
   lampCount=list.length;shared.lamps.value=list;shared.lampTone.value.set(tone).multiplyScalar(power);shared.paneTone.value.set(pane).multiplyScalar(paneGain);
@@ -38,7 +48,7 @@ export function setMood(mood={}){
   shared.sunDir.value=m.sunDir;shared.hazeReach.value=m.haze;
   for(const k of['key','sky','bounce','hazeLow','hazeHigh'])shared[k].value.set(m[k]);
 }
-export const resetShared=()=>{setMood();setLamps();setDusk();shared.sunMap.value=blank;shared.sunReady.value=0;shared.seeThrough.value=0;};
+export const resetShared=()=>{setMood();setLamps();setDusk();setRoom();shared.sunMap.value=blank;shared.sunReady.value=0;shared.seeThrough.value=0;};
 export const blankTexture=blank;
 
 const vertex=`
@@ -124,6 +134,17 @@ vec3 duskLight(vec3 col,vec3 albedo,vec3 N,float sun,float leafy){
  return col;
 }
 #endif
+#ifdef ROOM
+uniform vec3 roomWall,roomCeil,roomKerb,roomLeaf,roomLamp;uniform vec2 roomFlat;uniform vec4 roomSet,roomGrid; // contrast, height, dark at the foot, dark at the top
+vec3 roomLight(vec3 col,vec3 albedo,vec3 N){
+ float y=vW.y,H=roomSet.y,over=step(N.y,-.5)*step(H-1.,y),top=max(over,smoothstep(H-.75,H-.50,y));
+ col*=mix(mix(roomKerb,roomWall,smoothstep(.26,.40,y)),roomCeil,top);
+ col*=mix(roomSet.z,1.,smoothstep(0.,2.0,y))*mix(1.,roomSet.w,smoothstep(H-2.8,H-.6,y)*(1.-over));
+ // Light bleeds across the coffers next to each lit panel, less and less with distance from it.
+ vec2 q=floor((vW.xz-roomGrid.xy)/roomGrid.zw);float near=0.;for(int a=-1;a<2;a++)for(int b=-1;b<2;b++){vec2 i=q+vec2(float(a),float(b));if(mod(i.x+i.y+40.,2.)>.5)continue;vec2 d=roomGrid.xy+(i+.5)*roomGrid.zw-vW.xz;near+=exp(-dot(d,d)*.32);}
+ return col+albedo*roomLamp*near*mix(.10*smoothstep(H-4.,H-1.,y),1.,over);
+}
+#endif
 vec3 haze(vec3 col){
  vec3 d=vW-cameraPosition;float l=length(d);
  #ifdef DUSK
@@ -172,6 +193,11 @@ void main(){
  #ifdef DUSK
  if(vGlow<.05){float y=dot(t.rgb,vec3(.2126,.7152,.0722));t.rgb*=mix(1.,clamp(pow(y/.34,.9),.35,1.55),duskSet.z);}
  #endif
+ #ifdef ROOM
+ #ifndef CARD
+ if(vGlow<.05){float y=dot(t.rgb,vec3(.2126,.7152,.0722));t.rgb*=mix(1.,clamp(pow(y/.30,.8),.40,1.5),roomSet.x);y=dot(t.rgb,vec3(.2126,.7152,.0722));t.rgb=mix(t.rgb,vec3(y),vW.y>roomSet.y-.8?roomFlat.y:roomFlat.x);}
+ #endif
+ #endif
  clearSight();
  #ifdef CARD
  // Leaves right at the lens fade out whole instead of filling the screen with dots.
@@ -193,6 +219,9 @@ void main(){
  #ifdef DUSK
  lit=duskLight(lit*mix(.50,1.12,vOcc)*duskSet.w,t.rgb,N,sun,1.);
  #endif
+ #ifdef ROOM
+ lit*=roomLeaf*mix(.55,1.1,vOcc);
+ #endif
  #else
  if(!gl_FrontFacing)N=-N;
  #ifdef SURFACE_DETAIL
@@ -209,7 +238,14 @@ void main(){
  #ifdef DUSK
  lit=duskLight(lit,t.rgb*vTint,N,sun,0.);
  #endif
+ #ifdef ROOM
+ lit=roomLight(lit,t.rgb*vTint,N);
+ #endif
+ #ifdef ROOM
+ lit=mix(lit,t.rgb*1.06*mix(vec3(1.),paneTone,step(N.y,-.5)),clamp(vGlow,0.,1.));
+ #else
  lit=mix(lit,t.rgb*1.06*paneTone,clamp(vGlow,0.,1.));
+ #endif
  #ifdef WALL_GLOW
  vec2 uvGlow=(vUv-glowRegion.xy)/(glowRegion.zw-glowRegion.xy);
  float inWall=step(0.,uvGlow.x)*step(0.,uvGlow.y)*step(uvGlow.x,1.)*step(uvGlow.y,1.);
@@ -300,9 +336,9 @@ void main(){
  #include <colorspace_fragment>
 }`;
 
-const base=()=>({...shared,...(dusk?duskUniforms:{})});
+const base=()=>({...shared,...(dusk?duskUniforms:{}),...(room?roomUniforms:{})});
 export function propMaterial(map,{card=false,upright=false,side,detail,trim,tone,wallGlow}={}){
-  const defines=MATERIAL_DETAIL&&!card?{SURFACE_DETAIL:''}:{};if(detail)defines.WALL_DETAIL='';if(wallGlow)defines.WALL_GLOW='';if(card)defines.CARD='';if(upright)defines.UPRIGHT='';if(lampCount)defines.LAMPS=lampCount;if(card&&tone)defines.LEAF_TONE='';if(dusk)defines.DUSK='';
+  const defines=MATERIAL_DETAIL&&!card?{SURFACE_DETAIL:''}:{};if(detail)defines.WALL_DETAIL='';if(wallGlow)defines.WALL_GLOW='';if(card)defines.CARD='';if(upright)defines.UPRIGHT='';if(lampCount)defines.LAMPS=lampCount;if(card&&tone)defines.LEAF_TONE='';if(dusk)defines.DUSK='';if(room)defines.ROOM='';
   return new T.ShaderMaterial({name:card?'Campus foliage':'Campus prop',defines,vertexShader:vertex,fragmentShader:prop,
     uniforms:{...base(),...(tone?{leafTone:{value:new T.Vector2(tone[0],tone[1])},bloomTone:{value:new T.Vector3(...(tone[2]||[.50,.74,.66]))}}:{}),map:{value:map},wallGlow:{value:wallGlow||blank},glowRegion:{value:map?.userData.wallRegion||new T.Vector4(0,0,1,1)},wallDetail:{value:detail||blank},trimDetail:{value:trim||detail||blank},wallRegion:{value:map?.userData.wallRegion||new T.Vector4(0,0,1,1)},trimRegion:{value:map?.userData.trimRegion||new T.Vector4(0,0,0,0)},ceilingRegion:{value:map?.userData.ceilingRegion||new T.Vector4(0,0,0,0)}},side:side??(card?T.DoubleSide:T.FrontSide),toneMapped:false});
 }
