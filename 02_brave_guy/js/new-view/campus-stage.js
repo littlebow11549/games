@@ -7,9 +7,11 @@ import {campusLayout,mapPoint,routeRings,bellBase} from '../stage-art/campus-rou
 import {makeCampusEncounters} from '../stage-art/route-data.js?v=20261226duo';
 import {rng,inRing,normals,strip,dark,shapeOf,cards,barkTexture,bush,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
-import {shared,resetShared,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261228night';
+import {shared,resetShared,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261228sceneart2';
 
 import {MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261228night';
+import {loadSceneArt} from './scene-art-v2.js?v=20261228sceneart2';
+import {dressCampusAtmosphere} from './scene-atmosphere-v2.js?v=20261228sceneart2';
 
 const base=new URL('../../assets/runtime/stage-art/campus-view/',import.meta.url);
 const url=f=>new URL(f,base).href;
@@ -65,11 +67,12 @@ export async function prepareCampusView({renderer,quality}){
     tex('horizon.webp'),tex('foliage.webp',false),tex('ground_paver.webp'),tex('ground_checker.webp'),tex('ground_grass.webp'),
     ...['campus_clock_tower.glb','campus_wing.glb','campus_greenhouse.glb','campus_kit.glb'].map(f=>gl.loadAsync(url(f)))]);
   const detailArt=MATERIAL_DETAIL?await loadStageSurfaces(renderer,'1-1'):null;
+  const sceneArt=await loadSceneArt(renderer,'1-1');
   let used=false;
-  return {meta:campusLayout(),get available(){return !used;},dress(scene,sun,camera,hero,fx){used=true;return dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,checker,grass,tower,wing,green,kit,detailArt});}};
+  return {meta:campusLayout(),get available(){return !used;},dress(scene,sun,camera,hero,fx){used=true;return dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,checker,grass,tower,wing,green,kit,detailArt,sceneArt});}};
 }
 
-function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,checker,grass,tower,wing,green,kit,detailArt}){
+function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,checker,grass,tower,wing,green,kit,detailArt,sceneArt}){
   resetShared();
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   shared.wind.value=calm?.25:1;
@@ -77,6 +80,8 @@ function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,
   const fixed=new T.Group();root.add(fixed);
   const own=[horizon,foliage,paver,checker,grass],keep=o=>(own.push(o),o);
   new Set(Object.values(detailArt||{}).filter(t=>t?.isTexture)).forEach(keep);
+  new Set(Object.values(sceneArt||{}).filter(t=>t?.isTexture)).forEach(keep);
+  checker=sceneArt?.checker||checker;grass=sceneArt?.grass||grass;
   paver=detailArt?.floor||paver;
   const hidden=sun.parent.children.filter(o=>o.visible&&!o.isLight&&o!==sun.target);hidden.forEach(o=>o.visible=false);
   const before={background:scene.background,fog:scene.fog,color:sun.color.clone(),intensity:sun.intensity};
@@ -126,7 +131,7 @@ function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,
 
   // ---- ground
   const soil=keep(soilTexture()),areaU=new T.Vector4(AREA.x0,AREA.z0,1/AREA.w,1/AREA.d);
-  const paving=keep(groundMaterial(paver,{checker,soil,area:areaU,plazas:PLAZAS})),turf=keep(groundMaterial(grass,{grass:true,soil,area:areaU,plazas:PLAZAS}));
+  const paving=keep(groundMaterial(paver,{checker,authoredChecker:!!sceneArt?.checker,soil,area:areaU,plazas:PLAZAS})),turf=keep(groundMaterial(grass,{grass:true,authoredGrass:!!sceneArt?.grass,soil,area:areaU,plazas:PLAZAS}));
   const add=(g,m,name,parent=fixed)=>{const o=new T.Mesh(keep(g),m);o.name=name;parent.add(o);return o;};
   add(shapeOf(routeRings[0],[routeRings[1]]),paving,'Paving');
   const curb=keep(propMaterial(paver));
@@ -142,10 +147,10 @@ function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,
     let h=-.35+near*.49+far*5.5+.18*near*Math.sin(x*.31)*Math.cos(z*.27);if(path>1)h-=1.05*(1-T.MathUtils.smoothstep(st,1.5,3.0));return h;};
   for(let i=0;i<tp.count;i++)tp.setY(i,lift(tp.getX(i),tp.getZ(i)));terrain.computeVertexNormals();
   add(terrain,turf,'Lawn');
-  add(ribbon(streamLine,2.5,-.32),keep(waterMaterial(null,null,detailArt?.water)),'Stream',root);
+  add(ribbon(streamLine,2.5,-.32),keep(waterMaterial(null,null,sceneArt?.water||detailArt?.water)),'Stream',root);
 
   // ---- trees, shrubs, grass
-  const leafMat=keep(propMaterial(foliage,{card:true})),blade=keep(propMaterial(foliage,{card:true,upright:true})),bark=keep(barkTexture()),barkMat=keep(propMaterial(bark));
+  const leafMat=keep(propMaterial(foliage,{card:true})),blade=keep(propMaterial(foliage,{card:true,upright:true})),bark=sceneArt?.bark||keep(barkTexture()),barkMat=keep(propMaterial(bark));
   const r=rng(41),turn=l=>l.map(([x,z,s])=>[x,z,r()*6.28,s,.05]);
   const ct=turn(CHERRIES),gt=turn(GREENS);
   const cherry=cherryTree(),green_=greenTree();
@@ -198,6 +203,7 @@ function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,
     shared.sunMatrix.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);shared.sunMap.value=target.depthTexture;shared.sunReady.value=1;shared.seeThrough.value=1;
   }
   own.push(target,target.depthTexture);
+  const atmosphere=dressCampusAtmosphere(sceneArt,{root,keep,own,routeRings,onPath,arenas:[{x:-.2,z:24.2,rx:7.3,rz:7.3},{x:-.1,z:-11.6,rx:9.9,rz:9.9}],paving,low:quality?.shadows===false,calm});
   sun.color.set('#ffe0b0');sun.intensity=2.2;
   const undressFx=fx?dressFx(fx,{calm}):()=>{};
   // Kept for the whole stage: their programs stay compiled while the short-lived effects come and go.
@@ -205,7 +211,7 @@ function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,
 
   let clock=0,gone=false;
   function update(dt){
-    clock+=dt;shared.time.value=clock;
+    clock+=dt;shared.time.value=clock;atmosphere?.update(clock);
     shared.heroAt.value.set(hero.pos.x,1.15,hero.pos.z);
     catcher.position.set(hero.pos.x,.03,hero.pos.z);
     // The deadline runs too fast: a minute every two seconds.

@@ -1,0 +1,99 @@
+[
+  {
+    "id": "3-6",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-6",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.53,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.26948636153674,
+        "wx": 0,
+        "wz": 27.75,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "qianBiz",
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Sunny Campus | maze collision anchor",
+        "3-6 | Eye level",
+        "Rush | locked passage"
+      ],
+      "render": {
+        "frame": 29,
+        "calls": 38,
+        "triangles": 117987,
+        "points": 42,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-6",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 1.28,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.4877336906812,
+        "wx": 1.5,
+        "wz": -7.25,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 1
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "floor_3-6_v2.webp",
+      "wall_3-6_v2.webp",
+      "ceiling_coffer.webp",
+      "ceiling_beam_3-6.webp",
+      "banner_treasury.webp",
+      "surround_stone.webp",
+      "kerb_stone.webp",
+      "medallion_office.webp",
+      "decal_lobby.webp",
+      "light_window_tall.webp",
+      "edge_grime.webp",
+      "plants_office.webp",
+      "beam_window.webp",
+      "air_particles.webp",
+      "trim_stone_pillar.webp",
+      "trim_stone_wainscot.webp",
+      "trim_stone_cornice.webp",
+      "light_panel.webp",
+      "mat_brass_v2.webp",
+      "mat_wood.webp",
+      "mat_metal.webp",
+      "mat_fabric.webp",
+      "mat_stone.webp",
+      "mat_plaster.webp",
+      "mat_screen.webp",
+      "mat_glass.webp",
+      "mat_books.webp"
+    ],
+    "ok": true
+  }
+]

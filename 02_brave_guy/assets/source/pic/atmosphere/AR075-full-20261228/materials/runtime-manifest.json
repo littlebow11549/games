@@ -1,0 +1,509 @@
+{
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/beam_forest.webp": {
+    "source": "brave_guy_atmo_beam_forest.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "36738bea5a13498e83f52acae9c589573b138e963a01c58642f3ccfe1617417f",
+    "bytes": 62180
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/decal_forest.webp": {
+    "source": "brave_guy_atmo_decal_forest.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "ca9babee2315a495911239873eeb9ec1e8d644524263ce48c40c7373b55c31a6",
+    "bytes": 835294
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/decal_office.webp": {
+    "source": "brave_guy_atmo_decal_office.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "574b72e2244b6d4d04ab65465847bd2f8d9a9d7d3c5299b8f880e847660fa024",
+    "bytes": 501098
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/decal_rift.webp": {
+    "source": "brave_guy_atmo_decal_rift.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "0400c196f042638e1fb5f398fd8bfac3fde40eedfc60e6464dd8ae994dba711a",
+    "bytes": 540364
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/decal_rift_glow.webp": {
+    "source": "brave_guy_atmo_decal_rift_glow.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "abb61dd60aeedabd50bfdcb12b5b4e35b09055b218ac69a814605e24e4e8b67c",
+    "bytes": 29870
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/floor_2-1_gloss.webp": {
+    "source": "brave_guy_atmo_floor_2-1_gloss.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "f316df6d8b94740f25959ad3bd1da4bbd91d8e26cd2f55115cd6c2112859c4a3",
+    "bytes": 766008
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/floor_2-2_gloss.webp": {
+    "source": "brave_guy_atmo_floor_2-2_gloss.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "676311c65c164836c9f83ac634d21850447d7717356064da4f4d4ae28cbe1637",
+    "bytes": 726786
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/floor_3-1_gloss.webp": {
+    "source": "brave_guy_atmo_floor_3-1_gloss.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "0c241aad860304f09032265e698e8ed09cda75381b5a8de357fb4c0bfa808b93",
+    "bytes": 723182
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/floor_3-5_gloss.webp": {
+    "source": "brave_guy_atmo_floor_3-5_gloss.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "ae919aec798a1af439f18010e82a8b1ce2836dfc56620ca2877d04586d887cd4",
+    "bytes": 758168
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/floor_4-1_gloss.webp": {
+    "source": "brave_guy_atmo_floor_4-1_gloss.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "ea5aa845e0dd2d1eaeea7329defa360811671f46faebcba3cc54fa15a03ac720",
+    "bytes": 616546
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/hanging_office.webp": {
+    "source": "brave_guy_atmo_hanging_office.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "3ca1b7f33ea675011e9e4c98f4c69324689df82abd0f6ad2b3fbf5506dd83ae7",
+    "bytes": 577384
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/light_blinds.webp": {
+    "source": "brave_guy_atmo_light_blinds.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "4d0d61c2861f1142deeaf82e429b19f5c285a21958865cdda183361f411c234b",
+    "bytes": 95022
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/light_moon_canopy.webp": {
+    "source": "brave_guy_atmo_light_moon_canopy.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "2d3dce6ccb35daa6b4762b2db0f98acb8f5255cdbd91d23f370f33c09932c07d",
+    "bytes": 44566
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/light_rift.webp": {
+    "source": "brave_guy_atmo_light_rift.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "6ffdc63ada9d0dee4e18ff5664883f53d42d4d72db50effdce2094b2061e5741",
+    "bytes": 35070
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/light_sunset_window.webp": {
+    "source": "brave_guy_atmo_light_sunset_window.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "cca64f2718394cb14fba57347a584421d88a51532a50c0278fd1a3ae2583dae0",
+    "bytes": 74430
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/medallion_rift.webp": {
+    "source": "brave_guy_atmo_medallion_rift.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "a82d80374804ebdce666a2c0b0fd2daeb612387ba664ee60af1cdb27059aeac7",
+    "bytes": 921792
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/medallion_rift_glow.webp": {
+    "source": "brave_guy_atmo_medallion_rift_glow.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "1b6b137b892e258ed0e82dc3a4df4e0350b5a5016722a32b96ab1adc895dc9d6",
+    "bytes": 36838
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/medallion_school.webp": {
+    "source": "brave_guy_atmo_medallion_school.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "d169616566ae72f616966986025d020fbec7cdb74a38634e2655be00055291a8",
+    "bytes": 1024244
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/wall_office.webp": {
+    "source": "brave_guy_atmo_wall_office.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "7cb77524bf4a3436254df3c374acbeeb3a09b5a59e5d0d8948caeaa67bf775be",
+    "bytes": 1017784
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/wall_rift.webp": {
+    "source": "brave_guy_atmo_wall_rift.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "fb2c9f2d2fc96613dfaa7e9f99b93e6c234dbdb94a9fbe52d3b84c31930f8885",
+    "bytes": 400232
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/wall_rift_glow.webp": {
+    "source": "brave_guy_atmo_wall_rift_glow.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "53c0950162208c4ad9e6746221882ce5f4e411ac4ad6ebb384b0e1083e9224cc",
+    "bytes": 20424
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/decal_village.webp": {
+    "source": "brave_guy_atmo_decal_village.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "64de07260c812a410ef244e12110e6f85d7bd72f487183c49d27141047f51294",
+    "bytes": 441780
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/haze_smoke.webp": {
+    "source": "brave_guy_atmo_haze_smoke.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "610203ef5d07c9536b0ea4f3bf70fb3f22d033c08bd45e11ce4336d611e7a617",
+    "bytes": 87614
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/light_lamp_pool.webp": {
+    "source": "brave_guy_atmo_light_lamp_pool.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "0d55ab9c929fb2e0ded09b03697d92fdf0432af4a587514823816045cf3b509c",
+    "bytes": 32430
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/medallion_forest.webp": {
+    "source": "brave_guy_atmo_medallion_forest.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "caaec7fe9be108f8186998f70b6a13eaf28e84622092657690b02173ad85bf47",
+    "bytes": 999308
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/mist_ground.webp": {
+    "source": "brave_guy_atmo_mist_ground.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "116dc5513aee5daa24f19d71ecda584891dfa41134dc5202d055b33cdcc12fb7",
+    "bytes": 53772
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/beam_window.webp": {
+    "source": "brave_guy_atmo_beam_window.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "b1b73d13251234ebf83d92a1ee8e300fbe29cadc26115aaa5c54d0d7badd0bb9",
+    "bytes": 45692
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/decal_lobby.webp": {
+    "source": "brave_guy_atmo_decal_lobby.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "4b08e718678ba23cc84dc69f326024867017934cd5155df9adcde241e14fe3ad",
+    "bytes": 537444
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/light_window_tall.webp": {
+    "source": "brave_guy_atmo_light_window_tall.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "144de02902e0fe1dcfd2bddfa4900a8adf91deec0fb08615aff02ffd92e2bd4c",
+    "bytes": 21276
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/medallion_office.webp": {
+    "source": "brave_guy_atmo_medallion_office.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "b1bd7c17063456ac72e30508e391fd5d47ad3da1f6d43da097bac0efe77b47ca",
+    "bytes": 1115526
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/plants_office.webp": {
+    "source": "brave_guy_atmo_plants_office.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "81a7cb0b10ef3f1674edb768d20037ea2be0f7ddfd32278be3ccacca451bb28a",
+    "bytes": 909552
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/decal_school.webp": {
+    "source": "brave_guy_atmo_decal_school.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "ff40052d1c69b7133ba734210f704098ba70af7973264c4fbe578c9df9a98365",
+    "bytes": 512886
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/light_fence.webp": {
+    "source": "brave_guy_atmo_light_fence.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "44000d63f7b84d9b4f77c22bc2f1bc6a9d0a0366e69d4034feb1e38b0aaa86bf",
+    "bytes": 126742
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/light_leaves.webp": {
+    "source": "brave_guy_atmo_light_leaves.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "2666b5f2bdd94cae4f29bca93432769a64205b0dab68724c67d8d266a4d0002c",
+    "bytes": 113934
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/air_particles.webp": {
+    "source": "brave_guy_atmo_air_particles.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "ae87922edafbd36096d491e4612fc4e9d39a34fed303618039e56bd35e5f91f8",
+    "bytes": 388470
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/edge_grime.webp": {
+    "source": "brave_guy_atmo_edge_grime.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "62dd7149db265f6e4fc4406ff683dfa98c5b08f342cd067f1b6f2196dde8c3f7",
+    "bytes": 783202
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/flowers_day.webp": {
+    "source": "brave_guy_atmo_flowers_day.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "c1d8a6c6eaef90fabcdfaa416e54419eb8aea88f6464da72038c86af7e3ff0a2",
+    "bytes": 1028636
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/hanging_school.webp": {
+    "source": "brave_guy_atmo_hanging_school.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "2093f5fdc4ee896c0bbb3b33a8b3c5f50c5ebdec9f8c615723daad04f9fe876e",
+    "bytes": 477838
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/wall_outdoor.webp": {
+    "source": "brave_guy_atmo_wall_outdoor.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "2599e26612729daac76d49c17e2be5602c134ac6c8079162e0e3a0dfc8debc94",
+    "bytes": 798452
+  }
+}

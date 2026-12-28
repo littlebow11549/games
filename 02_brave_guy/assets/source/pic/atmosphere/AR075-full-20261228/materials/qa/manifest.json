@@ -1,0 +1,298 @@
+{
+  "brave_guy_atmo_beam_forest.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "76ce51a00e4219773e366fa66d4549fa5b8ea91069b6286c95f4d7d89861c664",
+    "min": 0,
+    "max": 255,
+    "seam_x": 0,
+    "seam_y": 0
+  },
+  "brave_guy_atmo_decal_forest.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "389ff4da755bc28d0f06f57f6f1276893ed8079f826485b420f7e1cf63721344",
+    "min": 0,
+    "max": 255,
+    "alpha_fraction": 0.6669859886169434,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "brave_guy_atmo_decal_office.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "00ae2dca7dfde7922f358cbdf80aa91e7addaf9024d9fb76fbf0468c038f3346",
+    "min": 0,
+    "max": 255,
+    "alpha_fraction": 0.7653107643127441,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "brave_guy_atmo_decal_rift.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "c0741a55d068b7c0ae131d5b07ce739a3881afdf8cfcc0326313881c0c4b7a33",
+    "min": 0,
+    "max": 255,
+    "alpha_fraction": 0.7575879096984863,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "brave_guy_atmo_decal_rift_glow.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB",
+    "sha256": "2fedae9f77b49f21fb6fba2d1eb88060e7a1d0c2ba46bd99ed237968b612a05b",
+    "min": 0,
+    "max": 235
+  },
+  "brave_guy_atmo_floor_2-1_gloss.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "fa3ad71eb2071dbfa67f3bbf56d7a3fc26979c693a99abe0c15ceb3b2bd98a2c",
+    "min": 7,
+    "max": 151,
+    "seam_x": 0,
+    "seam_y": 0,
+    "aligned_to": "brave_guy_eyetex_floor_2-1.png",
+    "albedo_sha256": "583ca1bb44aa79b505e71b36c501ec7b3dbbe3d32dfeacd08740ca94cea038de"
+  },
+  "brave_guy_atmo_floor_2-2_gloss.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "143b831350dbb775d6a300d9901c2c680c2bd4af9eed25230c2fd57c036ba3fb",
+    "min": 7,
+    "max": 151,
+    "seam_x": 0,
+    "seam_y": 0,
+    "aligned_to": "brave_guy_eyetex_floor_2-2_v2.png",
+    "albedo_sha256": "6821a06bed21e070a40e9670043db34ffe211a5b4a292391ab1eb0ebba9ec83f"
+  },
+  "brave_guy_atmo_floor_3-1_gloss.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "c5678c8a5d6bc3c3a590299d5a1c1bc6d2993dbf4ad52b69b68967b2eac2f955",
+    "min": 9,
+    "max": 196,
+    "seam_x": 0,
+    "seam_y": 0,
+    "aligned_to": "brave_guy_eyetex_floor_3-1.png",
+    "albedo_sha256": "9d7d931cc43e56f620d76cdb4a66c847053b3e270150c57a2dc502b5cca234f9"
+  },
+  "brave_guy_atmo_floor_3-5_gloss.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "d0ae06fe95f0a0f9e991b6df46f442e981d498cf4731e8326e74d4da183cab28",
+    "min": 11,
+    "max": 196,
+    "seam_x": 0,
+    "seam_y": 0,
+    "aligned_to": "brave_guy_eyetex_floor_3-5.png",
+    "albedo_sha256": "a286a07dafe85e51bca8de8207a9b65d67905586a7cbf718490ed6f38a0a6e54"
+  },
+  "brave_guy_atmo_floor_4-1_gloss.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "11aea4c4302758a15da88abc0b25874a65364e9f213d10eade7c13efa8df27c1",
+    "min": 8,
+    "max": 177,
+    "seam_x": 0,
+    "seam_y": 0,
+    "aligned_to": "brave_guy_eyetex_floor_4-1.png",
+    "albedo_sha256": "ca8d5ac87b00f4f3a86b13d36f4fb6b38053ee3016ac40fbcc8fd12a0b007bba"
+  },
+  "brave_guy_atmo_hanging_office.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "205274dc441af57cb2b1fc27bb3da0e1eb9ec019e0620078e4cebb647147d15a",
+    "min": 0,
+    "max": 255,
+    "alpha_fraction": 0.7261285781860352,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "brave_guy_atmo_light_blinds.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "81acae3964ba691fba607137404eb9415efce50ba146eaddebf03207d8e204ef",
+    "min": 0,
+    "max": 255,
+    "seam_x": 0,
+    "seam_y": 0
+  },
+  "brave_guy_atmo_light_moon_canopy.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "dc47f343bc9c24fe2747bb6cc36f2eb0c26f15e7f007c387327918914d471e20",
+    "min": 0,
+    "max": 246,
+    "seam_x": 0,
+    "seam_y": 0
+  },
+  "brave_guy_atmo_light_rift.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "c1d402fcf81817aa93b2e57b77d50ddbdf5af9652e6985d31e2b696811e5a36e",
+    "min": 0,
+    "max": 255,
+    "seam_x": 0,
+    "seam_y": 0
+  },
+  "brave_guy_atmo_light_sunset_window.png": {
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L",
+    "sha256": "98faf2b4f922135faba775c3d3a5a63476dc5ffa890b0673656b31138eda7108",
+    "min": 0,
+    "max": 255,
+    "seam_x": 0,
+    "seam_y": 0
+  },
+  "brave_guy_atmo_medallion_rift.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "6d53551ff38bd4a9177580a782f2be617d2fb7ab94f4d210c3c25cf684b3ad86",
+    "min": 0,
+    "max": 255,
+    "alpha_fraction": 0.3195326328277588,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "brave_guy_atmo_medallion_rift_glow.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB",
+    "sha256": "dd0f0580ef0bf506948b3c67e4ab34eec0574088d5c33797691cf3da52842972",
+    "min": 0,
+    "max": 235
+  },
+  "brave_guy_atmo_medallion_school.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "99b2aa2f2d056397a6e4dd475403cc956613713eb3c14ef770a343ca4e017918",
+    "min": 0,
+    "max": 255,
+    "alpha_fraction": 0.3213164806365967,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "brave_guy_atmo_wall_office.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "e90186561099f7d3dd5b07c9e6b8fd58a79898ddb3567bd55c3ec11a667d908a",
+    "min": 0,
+    "max": 255,
+    "alpha_fraction": 0.39720964431762695,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "brave_guy_atmo_wall_rift.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGBA",
+    "sha256": "b8be26bcd3c9a60644c93ebcb592e3f2213bb7f243d639d2fab85c924da30b34",
+    "min": 0,
+    "max": 255,
+    "alpha_fraction": 0.8244109153747559,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "brave_guy_atmo_wall_rift_glow.png": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB",
+    "sha256": "eb44281300987d5de4fdbd6b4f2b9ebeb1ea121f2f378f6ae32670e36e4a68c0",
+    "min": 0,
+    "max": 235
+  }
+}

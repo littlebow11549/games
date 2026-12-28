@@ -1,0 +1,1263 @@
+[
+  {
+    "id": "1-0",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "1-0",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.33,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.2694863615369,
+        "wx": 0,
+        "wz": 10.8,
+        "hp": 1200,
+        "form": "student",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": null,
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Sunny Campus | maze collision anchor",
+        "1-0 | Eye level"
+      ],
+      "render": {
+        "frame": 13,
+        "calls": 53,
+        "triangles": 88420,
+        "points": 21,
+        "lines": 0
+      }
+    },
+    "boss": null,
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "floor_1-0.webp",
+      "wall_1-0.webp",
+      "art_dorm.webp",
+      "ceiling_wood.webp",
+      "surround_plank.webp",
+      "view_campus.webp",
+      "kerb_wood.webp",
+      "decal_school.webp",
+      "medallion_school.webp",
+      "light_window_tall.webp",
+      "plants_office.webp",
+      "edge_grime.webp",
+      "air_particles.webp",
+      "trim_painted_pillar.webp",
+      "trim_painted_wainscot.webp",
+      "trim_painted_cornice.webp",
+      "light_panel.webp",
+      "mat_brass_v2.webp",
+      "mat_metal.webp",
+      "mat_wood.webp",
+      "mat_fabric.webp",
+      "mat_stone.webp",
+      "mat_plaster.webp",
+      "mat_glass.webp",
+      "mat_screen.webp",
+      "mat_books.webp"
+    ],
+    "ok": true
+  },
+  {
+    "id": "1-1",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "1-1",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.48,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 495.5089666467477,
+        "wx": 0,
+        "wz": 39,
+        "hp": 1200,
+        "form": "student",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "folaidiKing",
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Sunny Campus | maze collision anchor",
+        "1-1 | Campus at eye level",
+        "Rush | locked passage"
+      ],
+      "render": {
+        "frame": 52,
+        "calls": 52,
+        "triangles": 139011,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "1-1",
+        "enemies": 1,
+        "fighting": 0,
+        "time": 1.07,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 484.51250632723514,
+        "wx": 0,
+        "wz": -40,
+        "hp": 1200,
+        "form": "student",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 0
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "ground_checker_v2.webp",
+      "bark_common.webp",
+      "water_ripple.webp",
+      "ground_grass_v2.webp",
+      "wall_outdoor.webp",
+      "light_leaves.webp",
+      "flowers_day.webp",
+      "hanging_school.webp"
+    ],
+    "ok": true
+  },
+  {
+    "id": "1-2",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "1-2",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.7,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.2694863615368,
+        "wx": 0,
+        "wz": 42.23076923076923,
+        "hp": 1200,
+        "form": "student",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "qian",
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Sunny Campus | maze collision anchor",
+        "1-2 | Eye level",
+        "Rush | locked passage"
+      ],
+      "render": {
+        "frame": 136,
+        "calls": 47,
+        "triangles": 185461,
+        "points": 42,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "1-2",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 1.47,
+        "dialog": false
+      },
+      "hero": {
+        "x": 194.99999999999997,
+        "y": 493.46686866765776,
+        "wx": 1.1730769230769231,
+        "wz": -19.980769230769234,
+        "hp": 1200,
+        "form": "student",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 1
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "air_particles.webp",
+      "floor_1-2_v2.webp",
+      "sky_1-2.webp",
+      "kerb_stone.webp",
+      "light_fence.webp",
+      "court_surface.webp"
+    ],
+    "ok": true
+  },
+  {
+    "id": "1-3",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "1-3",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.7,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.26948636153674,
+        "wx": 1.0384615384615385,
+        "wz": 37.38461538461539,
+        "hp": 1200,
+        "form": "student",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "lan",
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Guide | floor chevrons",
+        "Sunny Campus | maze collision anchor",
+        "1-3 | Eye level",
+        "Rush | locked passage"
+      ],
+      "render": {
+        "frame": 233,
+        "calls": 41,
+        "triangles": 151966,
+        "points": 42,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "1-3",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 1.45,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 494.98172792764524,
+        "wx": 0,
+        "wz": -14.80769230769231,
+        "hp": 1200,
+        "form": "student",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 1
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "medallion_school.webp",
+      "light_leaves.webp",
+      "floor_1-3.webp"
+    ],
+    "ok": true
+  },
+  {
+    "id": "1-4",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "1-4",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.67,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.2694863615369,
+        "wx": -0.6730769230769231,
+        "wz": 19.51923076923077,
+        "hp": 1200,
+        "form": "student",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "nightmare",
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Guide | floor chevrons",
+        "Sunny Campus | maze collision anchor",
+        "1-4 | Eye level",
+        "Rush | locked passage"
+      ],
+      "render": {
+        "frame": 327,
+        "calls": 47,
+        "triangles": 125199,
+        "points": 42,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "1-4",
+        "enemies": 1,
+        "fighting": 0,
+        "time": 1.3,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.2694863615368,
+        "wx": 0.6730769230769231,
+        "wz": -3.0961538461538467,
+        "hp": 1200,
+        "form": "student",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 0
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "sky_1-4.webp",
+      "floor_1-4.webp",
+      "light_moon_canopy.webp",
+      "light_lamp_pool.webp"
+    ],
+    "ok": true
+  },
+  {
+    "id": "2-1",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "2-1",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.7,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.269486361537,
+        "wx": 0,
+        "wz": 56.153846153846146,
+        "hp": 1200,
+        "form": "student",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "midKing",
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Guide | floor chevrons",
+        "Sunny Campus | maze collision anchor",
+        "2-1 | Eye level",
+        "Rush | locked passage"
+      ],
+      "render": {
+        "frame": 412,
+        "calls": 29,
+        "triangles": 197016,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "2-1",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 1.42,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 497.03947828003794,
+        "wx": 1.4038461538461537,
+        "wz": -35.11538461538461,
+        "hp": 1200,
+        "form": "student",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 1
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "floor_2-1.webp",
+      "sky_2-1.webp",
+      "water_ripple.webp",
+      "decal_forest.webp",
+      "bark_forest.webp",
+      "foliage_night.webp",
+      "medallion_forest.webp",
+      "beam_forest.webp",
+      "mist_ground.webp",
+      "floor_2-1_gloss.webp"
+    ],
+    "ok": true
+  },
+  {
+    "id": "2-2",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "2-2",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.68,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.26948636153674,
+        "wx": 2.3846153846153846,
+        "wz": 38.15384615384615,
+        "hp": 1200,
+        "form": "student",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "hell",
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Guide | floor chevrons",
+        "Sunny Campus | maze collision anchor",
+        "2-2 | Eye level",
+        "Rush | locked passage"
+      ],
+      "render": {
+        "frame": 506,
+        "calls": 36,
+        "triangles": 169082,
+        "points": 8,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "2-2",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 1.38,
+        "dialog": false
+      },
+      "hero": {
+        "x": 194.99999999999997,
+        "y": 493.7825972762666,
+        "wx": 2.3846153846153846,
+        "wz": -20.423076923076923,
+        "hp": 1200,
+        "form": "student",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 1
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "light_lamp_pool.webp",
+      "sky_2-2_v2.webp",
+      "bark_common.webp",
+      "decal_village.webp",
+      "floor_2-2_v2.webp",
+      "mat_canvas.webp",
+      "floor_2-2_gloss.webp",
+      "mat_rooftile.webp"
+    ],
+    "ok": true
+  },
+  {
+    "id": "3-0",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-0",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.73,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.2694863615368,
+        "wx": 0,
+        "wz": 5.8500000000000005,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": null,
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Guide | floor chevrons",
+        "Sunny Campus | maze collision anchor",
+        "3-0 | Eye level"
+      ],
+      "render": {
+        "frame": 597,
+        "calls": 27,
+        "triangles": 54347,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "boss": null,
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "floor_3-0.webp",
+      "wall_3-0.webp",
+      "ceiling_tile.webp",
+      "view_night.webp",
+      "surround_carpet.webp",
+      "art_chart_a.webp",
+      "kerb_wood.webp",
+      "decal_office.webp",
+      "wall_office.webp",
+      "light_blinds.webp",
+      "edge_grime.webp",
+      "hanging_office.webp",
+      "medallion_office.webp",
+      "plants_office.webp",
+      "air_particles.webp",
+      "trim_painted_pillar.webp",
+      "trim_painted_cornice.webp",
+      "trim_painted_wainscot.webp",
+      "light_panel.webp",
+      "mat_glass.webp",
+      "mat_screen.webp",
+      "mat_books.webp"
+    ],
+    "ok": true
+  },
+  {
+    "id": "3-1",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-1",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.67,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.2694863615368,
+        "wx": 0,
+        "wz": 22.653846153846153,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "kabanKing",
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Guide | floor chevrons",
+        "Sunny Campus | maze collision anchor",
+        "3-1 | Eye level",
+        "Rush | locked passage"
+      ],
+      "render": {
+        "frame": 647,
+        "calls": 34,
+        "triangles": 72276,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-1",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 1.43,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 497.9336188066273,
+        "wx": 0.5961538461538461,
+        "wz": 11.173076923076923,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 1
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "floor_3-1.webp",
+      "view_day.webp",
+      "art_lobby.webp",
+      "wall_3-1.webp",
+      "surround_stone.webp",
+      "ceiling_coffer.webp",
+      "kerb_stone.webp",
+      "beam_window.webp",
+      "floor_3-1_gloss.webp",
+      "trim_stone_pillar.webp",
+      "decal_lobby.webp",
+      "light_window_tall.webp",
+      "trim_stone_wainscot.webp",
+      "trim_stone_cornice.webp"
+    ],
+    "ok": true
+  },
+  {
+    "id": "3-2",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-2",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.67,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.2694863615368,
+        "wx": 0,
+        "wz": 17.346153846153847,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "duo",
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Guide | floor chevrons",
+        "Sunny Campus | maze collision anchor",
+        "3-2 | Eye level",
+        "Rush | locked passage"
+      ],
+      "render": {
+        "frame": 739,
+        "calls": 39,
+        "triangles": 85630,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-2",
+        "enemies": 2,
+        "fighting": 2,
+        "time": 1.43,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 492.9395975766262,
+        "wx": 0.7884615384615384,
+        "wz": -11.923076923076923,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 2
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "ceiling_tile.webp",
+      "decal_office.webp",
+      "hanging_office.webp",
+      "light_blinds.webp",
+      "trim_painted_pillar.webp",
+      "trim_painted_wainscot.webp",
+      "trim_painted_cornice.webp",
+      "floor_3-2.webp",
+      "art_chart_b.webp",
+      "wall_3-2.webp",
+      "view_dusk.webp"
+    ],
+    "ok": true
+  },
+  {
+    "id": "3-3",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-3",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.67,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.2694863615368,
+        "wx": 0.5769230769230769,
+        "wz": 6.9230769230769225,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "lanMgr",
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Guide | floor chevrons",
+        "Sunny Campus | maze collision anchor",
+        "3-3 | Eye level",
+        "Rush | locked passage"
+      ],
+      "render": {
+        "frame": 832,
+        "calls": 40,
+        "triangles": 61577,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-3",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 1.47,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 494.78958947819996,
+        "wx": 0.5769230769230769,
+        "wz": 0.07692307692307754,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 1
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "view_night.webp",
+      "art_chart_a.webp",
+      "surround_carpet.webp",
+      "kerb_wood.webp",
+      "floor_3-3.webp",
+      "wall_3-3.webp"
+    ],
+    "ok": true
+  },
+  {
+    "id": "3-4",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-4",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.68,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.2694863615368,
+        "wx": 0,
+        "wz": 20.26923076923077,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "ganqiaoFull",
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Guide | floor chevrons",
+        "Sunny Campus | maze collision anchor",
+        "3-4 | Eye level",
+        "Rush | locked passage"
+      ],
+      "render": {
+        "frame": 933,
+        "calls": 32,
+        "triangles": 87480,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-4",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 1.48,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 498.5244652342229,
+        "wx": 0.6538461538461539,
+        "wz": -3.4615384615384617,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 1
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "wall_3-4.webp",
+      "floor_3-4.webp",
+      "art_notes.webp"
+    ],
+    "ok": true
+  },
+  {
+    "id": "3-5",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-5",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.68,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.2694863615368,
+        "wx": 0,
+        "wz": 21.923076923076923,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "guan",
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Guide | floor chevrons",
+        "Sunny Campus | maze collision anchor",
+        "3-5 | Eye level",
+        "Rush | locked passage"
+      ],
+      "render": {
+        "frame": 1031,
+        "calls": 34,
+        "triangles": 80783,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-5",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 1.42,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 495.94809857991993,
+        "wx": 0,
+        "wz": -9.076923076923077,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 1
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "floor_3-5.webp",
+      "view_sunset.webp",
+      "art_shelf.webp",
+      "wall_3-5.webp",
+      "ceiling_wood.webp",
+      "surround_plank.webp",
+      "beam_window.webp",
+      "light_sunset_window.webp",
+      "trim_walnut_pillar.webp",
+      "floor_3-5_gloss.webp",
+      "trim_walnut_wainscot.webp",
+      "trim_walnut_cornice.webp"
+    ],
+    "ok": true
+  },
+  {
+    "id": "3-6",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-6",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.68,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.26948636153674,
+        "wx": 0,
+        "wz": 27.75,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "qianBiz",
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Guide | floor chevrons",
+        "Sunny Campus | maze collision anchor",
+        "3-6 | Eye level",
+        "Rush | locked passage"
+      ],
+      "render": {
+        "frame": 1128,
+        "calls": 37,
+        "triangles": 117879,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-6",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 1.47,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.4449922912158,
+        "wx": 1.5,
+        "wz": -7.25,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 1
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "floor_3-6_v2.webp",
+      "wall_3-6_v2.webp",
+      "banner_treasury.webp",
+      "ceiling_coffer.webp",
+      "ceiling_beam_3-6.webp",
+      "kerb_stone.webp",
+      "decal_lobby.webp",
+      "surround_stone.webp",
+      "trim_stone_pillar.webp",
+      "trim_stone_wainscot.webp",
+      "trim_stone_cornice.webp"
+    ],
+    "ok": true
+  },
+  {
+    "id": "3-7",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-7",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.73,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.2694863615368,
+        "wx": 0,
+        "wz": 26.76923076923077,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "jiamangKing",
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Guide | floor chevrons",
+        "Sunny Campus | maze collision anchor",
+        "3-7 | Eye level",
+        "Rush | locked passage"
+      ],
+      "render": {
+        "frame": 1229,
+        "calls": 36,
+        "triangles": 152917,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-7",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 1.4,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 494.8712273164367,
+        "wx": 0,
+        "wz": -28.692307692307693,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 1
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "floor_3-7.webp",
+      "ceiling_tile.webp",
+      "art_chart_b.webp",
+      "decal_office.webp",
+      "view_day.webp",
+      "wall_3-7.webp",
+      "wall_office.webp",
+      "trim_painted_pillar.webp",
+      "hanging_office.webp",
+      "trim_painted_wainscot.webp",
+      "trim_painted_cornice.webp"
+    ],
+    "ok": true
+  },
+  {
+    "id": "4-1",
+    "mode": "new",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "4-1",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 0.65,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 494.1436181978175,
+        "wx": 0,
+        "wz": -0.8461538461538458,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "incubus",
+      "bossSpawned": true,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Guide | floor chevrons",
+        "Sunny Campus | maze collision anchor",
+        "4-1 | Eye level"
+      ],
+      "render": {
+        "frame": 1316,
+        "calls": 35,
+        "triangles": 115092,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "4-1",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 1.37,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 495.4034043103179,
+        "wx": 0,
+        "wz": -0.8461538461538458,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 1
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [
+      "wall_4-1.webp",
+      "floor_4-1.webp",
+      "wall_4-1_glow.webp",
+      "ceiling_obsidian.webp",
+      "view_rift.webp",
+      "decal_rift_glow.webp",
+      "decal_rift.webp",
+      "wall_rift_glow.webp",
+      "wall_rift.webp",
+      "medallion_rift.webp",
+      "medallion_rift_glow.webp",
+      "light_rift.webp",
+      "floor_4-1_gloss.webp",
+      "haze_smoke.webp",
+      "trim_obsidian_pillar.webp",
+      "trim_obsidian_wainscot.webp",
+      "trim_obsidian_cornice.webp",
+      "mat_bark_dark.webp"
+    ],
+    "ok": true
+  }
+]

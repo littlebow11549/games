@@ -1,0 +1,158 @@
+{
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/banner_treasury.webp": {
+    "source": "brave_guy_eyetex_banner_treasury.png",
+    "source_size": [
+      1024,
+      2048
+    ],
+    "runtime_size": [
+      1024,
+      2048
+    ],
+    "sha256": "c107da0cbb712b753867cc553565a943fb32c3753af9ec492c0e59892c96a2e8",
+    "bytes": 2240802
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/ceiling_beam_3-6.webp": {
+    "source": "brave_guy_eyetex_ceiling_beam_3-6.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "95c23f06bc35a9958531db5f7703c03f3baf2393dca87ea2ddabef5b688725d9",
+    "bytes": 943076
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/ceiling_coffer.webp": {
+    "source": "brave_guy_eyetex_ceiling_coffer.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "9217f5f00c58cafb4f044cf367a66fd15050df7d989e6e365ca3d435afe815db",
+    "bytes": 318172
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/kerb_stone.webp": {
+    "source": "brave_guy_eyetex_kerb_stone.png",
+    "source_size": [
+      1536,
+      512
+    ],
+    "runtime_size": [
+      1536,
+      512
+    ],
+    "sha256": "04b170d5d0ba07a5fb4c875afff4b8ea3146e0a021bb18541fe1f7c8295a0384",
+    "bytes": 391768
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/light_panel.webp": {
+    "source": "brave_guy_eyetex_light_panel.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "ef4ddbf23092b8b9178201bdffaebb803344b8e3f648f4177e5e5f932118f48f",
+    "bytes": 726618
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_metal.webp": {
+    "source": "brave_guy_eyetex_mat_metal.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      512,
+      512
+    ],
+    "sha256": "20d0affc529749ba0e04469983d019ffcb630f47448a7d5bec0088ef7dbc8a8d",
+    "bytes": 165544
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_wood.webp": {
+    "source": "brave_guy_eyetex_mat_wood.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      512,
+      512
+    ],
+    "sha256": "e7f6009667f8627cf80ee81cc17b6090a080bfb8fec808e2ecc415856b2406ad",
+    "bytes": 224992
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/surround_stone.webp": {
+    "source": "brave_guy_eyetex_surround_stone.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "112226d5f48bd0a89fcfe9c08a7e61bf86a615ef8413bbbb545e74dc34f206ab",
+    "bytes": 361832
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_stone_cornice.webp": {
+    "source": "brave_guy_eyetex_trim_stone_cornice.png",
+    "source_size": [
+      1536,
+      256
+    ],
+    "runtime_size": [
+      1536,
+      256
+    ],
+    "sha256": "222588079f57e35e3d52a67c0c1a018b70ff982f79a00222bcd3ae58c3bc6a08",
+    "bytes": 179626
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_stone_pillar.webp": {
+    "source": "brave_guy_eyetex_trim_stone_pillar.png",
+    "source_size": [
+      512,
+      1536
+    ],
+    "runtime_size": [
+      512,
+      1536
+    ],
+    "sha256": "cbd6249ae832c4a8254a6f4ef003d74d66f4d7b0a16e8061fc3d9a83db6a00e1",
+    "bytes": 357462
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_stone_wainscot.webp": {
+    "source": "brave_guy_eyetex_trim_stone_wainscot.png",
+    "source_size": [
+      1536,
+      512
+    ],
+    "runtime_size": [
+      1536,
+      512
+    ],
+    "sha256": "425d3bfac5cd056d6a78392fc6d9886e036fdb8aef7c61e48d71dbbd9c86dc38",
+    "bytes": 376876
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/view_day.webp": {
+    "source": "brave_guy_eyetex_view_day.png",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "runtime_size": [
+      1536,
+      1024
+    ],
+    "sha256": "acdbaebf32eb7641dde9790937d6c76705f3b3654ec4eea21608838f5d5203c6",
+    "bytes": 2142542
+  }
+}

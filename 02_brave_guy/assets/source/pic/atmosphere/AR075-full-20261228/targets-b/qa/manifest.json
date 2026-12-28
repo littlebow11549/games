@@ -1,0 +1,268 @@
+[
+  {
+    "filename": "brave_guy_atmo_3-1_boss.png",
+    "reference": "plate_3-1_boss.webp",
+    "reference_sha256": "86c78ee344d542fad0dfa724c0b388122fe346eb7797fe815a2e640b157bdf3e",
+    "native": "3-1_boss.png",
+    "native_sha256": "2f59df52b176f5d3577a7e2846ca9680860c7df16d92e9011113ea38cb09b5e4",
+    "native_dimensions": [
+      940,
+      1672
+    ],
+    "target_dimensions": [
+      941,
+      1672
+    ],
+    "normalization": "repeat rightmost 1-pixel column; exclude last native row only if 1673; no scaling",
+    "sha256": "b8d9b54e4995ccf410f82e8f8a8c64062b5ec5c6204bb97b2f4178e7003e1c8f",
+    "color_mode": "RGB",
+    "visual_check": "before/after paired: recognisable camera angle, avatar placement, floor motif and walkable geometry; finer texture and lighting changed; minute generative deviations possible; target not runtime QA"
+  },
+  {
+    "filename": "brave_guy_atmo_3-1_entry.png",
+    "reference": "plate_3-1_entry.webp",
+    "reference_sha256": "40817174f956de2f5d734874b885f7bd33f5cfd123a31aa0fb38e19ea1304e45",
+    "native": "3-1_entry.png",
+    "native_sha256": "14e75c37bcacf69355471259bb1db545db588b6157ddcdf1f4c213bd58344982",
+    "native_dimensions": [
+      940,
+      1672
+    ],
+    "target_dimensions": [
+      941,
+      1672
+    ],
+    "normalization": "repeat rightmost 1-pixel column; exclude last native row only if 1673; no scaling",
+    "sha256": "c100ec02a5a4559571ff9d562b9b5880b197add10341de6b944bea0bec106d60",
+    "color_mode": "RGB",
+    "visual_check": "before/after paired: recognisable camera angle, avatar placement, floor motif and walkable geometry; finer texture and lighting changed; minute generative deviations possible; target not runtime QA"
+  },
+  {
+    "filename": "brave_guy_atmo_3-2_boss.png",
+    "reference": "plate_3-2_boss.webp",
+    "reference_sha256": "51f0667e7ab56495d022e134bdedc085dc68c966131e101cfb2d14448da89bb3",
+    "native": "3-2_boss.png",
+    "native_sha256": "600a5c773685d97adc2bb69c4330338efedd447ec9c43d9dadf7424dcaa9ce85",
+    "native_dimensions": [
+      940,
+      1672
+    ],
+    "target_dimensions": [
+      941,
+      1672
+    ],
+    "normalization": "repeat rightmost 1-pixel column; exclude last native row only if 1673; no scaling",
+    "sha256": "c73b3b92f9e91137228d44a44b2e8659dca6d940a36cb53077622ca49ccba36c",
+    "color_mode": "RGB",
+    "visual_check": "before/after paired: recognisable camera angle, avatar placement, floor motif and walkable geometry; finer texture and lighting changed; minute generative deviations possible; target not runtime QA"
+  },
+  {
+    "filename": "brave_guy_atmo_3-2_entry.png",
+    "reference": "plate_3-2_entry.webp",
+    "reference_sha256": "f08bda1e6bf1d9d0ebd8cbb25dc9f3d0555f029bad10d5678801bed69dee820c",
+    "native": "3-2_entry.png",
+    "native_sha256": "a6c08a97de785dc7fe06322e0f80b976c3cb7989cc34714f2c07a2162dcaf668",
+    "native_dimensions": [
+      940,
+      1673
+    ],
+    "target_dimensions": [
+      941,
+      1672
+    ],
+    "normalization": "repeat rightmost 1-pixel column; exclude last native row only if 1673; no scaling",
+    "sha256": "4557ab7341d7a604902bee677e513fe34de0a1790d99023e631c75c184deb6eb",
+    "color_mode": "RGB",
+    "visual_check": "before/after paired: recognisable camera angle, avatar placement, floor motif and walkable geometry; finer texture and lighting changed; minute generative deviations possible; target not runtime QA"
+  },
+  {
+    "filename": "brave_guy_atmo_3-3_boss.png",
+    "reference": "plate_3-3_boss.webp",
+    "reference_sha256": "81b14a3518c5d7716ea20aec38df6be4679b477d894b8b9cba60f9df6cf02f0d",
+    "native": "3-3_boss.png",
+    "native_sha256": "3facffe4747fec08186afefcfe95cd74a2c3163598de84865d459f10294c1f44",
+    "native_dimensions": [
+      940,
+      1672
+    ],
+    "target_dimensions": [
+      941,
+      1672
+    ],
+    "normalization": "repeat rightmost 1-pixel column; exclude last native row only if 1673; no scaling",
+    "sha256": "78c0dcb64fabc6af16dc59a216cac80159ad4a7c79c54daa083c3032119f20e5",
+    "color_mode": "RGB",
+    "visual_check": "before/after paired: recognisable camera angle, avatar placement, floor motif and walkable geometry; finer texture and lighting changed; minute generative deviations possible; target not runtime QA"
+  },
+  {
+    "filename": "brave_guy_atmo_3-3_entry.png",
+    "reference": "plate_3-3_entry.webp",
+    "reference_sha256": "e580e5079606b47f46df4a02020a49c445da910ab63bd71e33062cb9fb7ef23f",
+    "native": "3-3_entry.png",
+    "native_sha256": "f5f84e3e1a7aeeb6f7eb327fe96750f447fdfb1768e7b201e7fac8b24bae8ed6",
+    "native_dimensions": [
+      940,
+      1672
+    ],
+    "target_dimensions": [
+      941,
+      1672
+    ],
+    "normalization": "repeat rightmost 1-pixel column; exclude last native row only if 1673; no scaling",
+    "sha256": "7dc643bea73beb53ad43066a8dc227fe5e27498ddb6e6a90f7d4b4c836b37928",
+    "color_mode": "RGB",
+    "visual_check": "before/after paired: recognisable camera angle, avatar placement, floor motif and walkable geometry; finer texture and lighting changed; minute generative deviations possible; target not runtime QA"
+  },
+  {
+    "filename": "brave_guy_atmo_3-4_boss.png",
+    "reference": "plate_3-4_boss.webp",
+    "reference_sha256": "f0ae7cd167a375007992a3c358668f01bc7b00cbc75d547a07a51f84cb63f5de",
+    "native": "3-4_boss.png",
+    "native_sha256": "3d56c47b05dbf831f3e763d56c1ac89598d2b72118598da8aa741ba6fd5219e1",
+    "native_dimensions": [
+      940,
+      1672
+    ],
+    "target_dimensions": [
+      941,
+      1672
+    ],
+    "normalization": "repeat rightmost 1-pixel column; exclude last native row only if 1673; no scaling",
+    "sha256": "6a184011ed0197e79248492f3237df433f3eab4e0dc1ad991dbe1b15bfdf42f1",
+    "color_mode": "RGB",
+    "visual_check": "before/after paired: recognisable camera angle, avatar placement, floor motif and walkable geometry; finer texture and lighting changed; minute generative deviations possible; target not runtime QA"
+  },
+  {
+    "filename": "brave_guy_atmo_3-4_entry.png",
+    "reference": "plate_3-4_entry.webp",
+    "reference_sha256": "b5cac78ebe4b7bfeb71c071cdee4aa4023c170f122167b1750d869eb1dc9d090",
+    "native": "3-4_entry.png",
+    "native_sha256": "3f47d1f55f925c6532ae0ced91c703790362b0ca726c8809bd722a13acf3e806",
+    "native_dimensions": [
+      940,
+      1672
+    ],
+    "target_dimensions": [
+      941,
+      1672
+    ],
+    "normalization": "repeat rightmost 1-pixel column; exclude last native row only if 1673; no scaling",
+    "sha256": "02b2d71ed2da49cc810783ca2476fbbb53319c2f9138042b970a6f2e2188006a",
+    "color_mode": "RGB",
+    "visual_check": "before/after paired: recognisable camera angle, avatar placement, floor motif and walkable geometry; finer texture and lighting changed; minute generative deviations possible; target not runtime QA"
+  },
+  {
+    "filename": "brave_guy_atmo_3-5_boss.png",
+    "reference": "plate_3-5_boss.webp",
+    "reference_sha256": "5ebb1c3c2ba923b16e4ff46b90d695bf2905090072e4bc92f83c915c50f36dd9",
+    "native": "3-5_boss.png",
+    "native_sha256": "b3798bcae0448853b58d229cd9ab66b060276593020aec8e16d1e9ff1ebbdf1a",
+    "native_dimensions": [
+      940,
+      1673
+    ],
+    "target_dimensions": [
+      941,
+      1672
+    ],
+    "normalization": "repeat rightmost 1-pixel column; exclude last native row only if 1673; no scaling",
+    "sha256": "b5756b05d793cdd7078b01df7dc0be41a24dfd1f8a35b2f19c7e9556e00bc734",
+    "color_mode": "RGB",
+    "visual_check": "before/after paired: recognisable camera angle, avatar placement, floor motif and walkable geometry; finer texture and lighting changed; minute generative deviations possible; target not runtime QA"
+  },
+  {
+    "filename": "brave_guy_atmo_3-5_entry.png",
+    "reference": "plate_3-5_entry.webp",
+    "reference_sha256": "496bfc786d9f3ddf06a7d65a07f5903039fd29478a3bf68c3e6a901f9bfcb79d",
+    "native": "3-5_entry.png",
+    "native_sha256": "bdbdb7ebd1a8792ba8322dfe168d3e90c2b4b7f320af54ff7b875aeedb04a85d",
+    "native_dimensions": [
+      940,
+      1673
+    ],
+    "target_dimensions": [
+      941,
+      1672
+    ],
+    "normalization": "repeat rightmost 1-pixel column; exclude last native row only if 1673; no scaling",
+    "sha256": "38941e5f432bcc86906222750a7e625ccddd58a5b8207a4d2af5ff1d3109543d",
+    "color_mode": "RGB",
+    "visual_check": "before/after paired: recognisable camera angle, avatar placement, floor motif and walkable geometry; finer texture and lighting changed; minute generative deviations possible; target not runtime QA"
+  },
+  {
+    "filename": "brave_guy_atmo_3-7_boss.png",
+    "reference": "plate_3-7_boss.webp",
+    "reference_sha256": "f89f6b7585780cfb80c0875a061523c28e71bc4698b6394955a13a2337bbbe6c",
+    "native": "3-7_boss.png",
+    "native_sha256": "a0276527a593935997b5396fdad0d56840179db0e46d80487811eb653dea061b",
+    "native_dimensions": [
+      940,
+      1672
+    ],
+    "target_dimensions": [
+      941,
+      1672
+    ],
+    "normalization": "repeat rightmost 1-pixel column; exclude last native row only if 1673; no scaling",
+    "sha256": "4501e92f04c4243b18ba1a366c6ae449601eb4a166c509a5482c3de6908df06a",
+    "color_mode": "RGB",
+    "visual_check": "before/after paired: recognisable camera angle, avatar placement, floor motif and walkable geometry; finer texture and lighting changed; minute generative deviations possible; target not runtime QA"
+  },
+  {
+    "filename": "brave_guy_atmo_3-7_entry.png",
+    "reference": "plate_3-7_entry.webp",
+    "reference_sha256": "c0a7cfbc277c487a54be6cf6feff5ef7114ecbfe6dae4b3480727dcf6f2beab8",
+    "native": "3-7_entry.png",
+    "native_sha256": "c0d28565db87a06a4f79e60aba8a46ce64ae7283b7c831059b50e38cf15e601a",
+    "native_dimensions": [
+      940,
+      1672
+    ],
+    "target_dimensions": [
+      941,
+      1672
+    ],
+    "normalization": "repeat rightmost 1-pixel column; exclude last native row only if 1673; no scaling",
+    "sha256": "4f22e655b4ace3cc6669a8a38b8409fcb98b32962e7f205458ca2bbd540d2ad7",
+    "color_mode": "RGB",
+    "visual_check": "before/after paired: recognisable camera angle, avatar placement, floor motif and walkable geometry; finer texture and lighting changed; minute generative deviations possible; target not runtime QA"
+  },
+  {
+    "filename": "brave_guy_atmo_4-1_boss.png",
+    "reference": "plate_4-1_boss.webp",
+    "reference_sha256": "33da12f00a052c9d3b0ad2bc6e33d2c6896324776d96bf08117453326eb9cd1b",
+    "native": "4-1_boss.png",
+    "native_sha256": "c4e27ff4c50021972fbc44b7318afd7724cab5cbc8e9f872a6e55f9828463dc5",
+    "native_dimensions": [
+      940,
+      1672
+    ],
+    "target_dimensions": [
+      941,
+      1672
+    ],
+    "normalization": "repeat rightmost 1-pixel column; exclude last native row only if 1673; no scaling",
+    "sha256": "1c6c6e18e8d5651dbe65f15b010868b741df67ab34bfdff9e6d7921486bf3138",
+    "color_mode": "RGB",
+    "visual_check": "before/after paired: recognisable camera angle, avatar placement, floor motif and walkable geometry; finer texture and lighting changed; minute generative deviations possible; target not runtime QA"
+  },
+  {
+    "filename": "brave_guy_atmo_4-1_entry.png",
+    "reference": "plate_4-1_entry.webp",
+    "reference_sha256": "1af49cd7c1218f6eaa8ed608b70afb008feecf1045729dece151dbcef669e822",
+    "native": "4-1_entry.png",
+    "native_sha256": "21dcede1a34fc0c445bcf8f639f76c8e566fed2040c795aa950846e6c31ea63a",
+    "native_dimensions": [
+      940,
+      1673
+    ],
+    "target_dimensions": [
+      941,
+      1672
+    ],
+    "normalization": "repeat rightmost 1-pixel column; exclude last native row only if 1673; no scaling",
+    "sha256": "62db3fa9fa35f647ae75e4058f9aecd9eaa0f61642baa4ece2b81f2d7a978e66",
+    "color_mode": "RGB",
+    "visual_check": "before/after paired: recognisable camera angle, avatar placement, floor motif and walkable geometry; finer texture and lighting changed; minute generative deviations possible; target not runtime QA"
+  }
+]
