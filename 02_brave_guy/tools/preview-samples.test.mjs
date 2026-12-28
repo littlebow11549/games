@@ -41,3 +41,21 @@ test('the built vault door keeps the size its floor space was planned for',async
   let triangles=0;scene.traverse(o=>{if(o.isMesh){triangles+=o.geometry.attributes.position.count/3;assert.ok(o.geometry.attributes.position.array.every(Number.isFinite));}});
   assert.ok(triangles<12000,String(triangles));
 });
+test('the approved house and bleachers appear only with ?props=new, keep their footprint and stay light',async()=>{
+  globalThis.location={search:''};
+  const off=(await import('../js/new-view/eye-themes.js?props-off')).EYE_THEMES;
+  globalThis.location={search:'?props=new'};
+  const on=(await import('../js/new-view/eye-themes.js?props-on')).EYE_THEMES;
+  delete globalThis.location;
+  assert.deepEqual(Object.keys(off).filter(k=>off[k].swap),[]);
+  assert.deepEqual(Object.keys(on).filter(k=>on[k].swap).sort(),['1-2','2-2']);
+  const plan={'eye-props/village-house.glb':[4.5,5,6.5,8000,620e3],'eye-props/stone-bleachers.glb':[10,2.75,4.6,6000,620e3]};
+  for(const id of['1-2','2-2'])for(const [old,file] of Object.entries(on[id].swap)){
+    const scene=JSON.parse(readFileSync(`${root}assets/runtime/stage-art/cinematic/${id}/scene.json`,'utf8'));
+    assert.ok(scene.props.some(p=>p.glb.includes(old)),old);
+    const b=readFileSync(root+'assets/runtime/stage-art/'+file),doc=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString()),prim=doc.meshes[0].primitives[0];
+    const {min,max}=doc.accessors[prim.attributes.POSITION],[w,h,d,tris,bytes]=plan[file];
+    [w,h,d].forEach((v,i)=>assert.ok(Math.abs(max[i]-min[i]-v)<=v*.07,file+' axis '+i));
+    assert.ok(Math.abs(min[1])<.01);assert.ok(doc.accessors[prim.indices].count/3<=tris);assert.ok(b.length<=bytes);
+  }
+});

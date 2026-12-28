@@ -131,3 +131,10 @@ const TEXTURES={
   '3-6':{textures:{wall:'brave_guy_eyetex_wall_3-6_v2.webp',floor:'brave_guy_eyetex_floor_3-6_v2.webp',brass:'brave_guy_eyetex_mat_brass_v2.webp',wallGain:.85,brassGain:.25,vault:{steel:'#237a59',gold:1.12,lift:.12},room:{art:'lockers',bays:['lamp','lockers','banner','lockers']}},floorStyle:{tile:5,base:'#857a6c',baseMix:.5,saturation:.8}},
 };
 if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('tex')!=='old')for(const [id,over] of Object.entries(TEXTURES))Object.assign(EYE_THEMES[id],over);
+
+// AR-071 village house and bleachers, built from the approved sheets. ?props=new previews them.
+const PROPS={
+  '2-2':{swap:{'village-purple-house':'eye-props/village-house.glb'},porch:{from:[-24.18,-6.89],to:[-23.35,2.5,-2.3]}},
+  '1-2':{swap:{'court-blue-bleacher':'eye-props/stone-bleachers.glb'}},
+};
+if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('props')==='new')for(const [id,over] of Object.entries(PROPS))Object.assign(EYE_THEMES[id],over);

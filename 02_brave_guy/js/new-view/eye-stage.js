@@ -12,7 +12,7 @@ import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,w
 import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226duo';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
-import {EYE_THEMES} from './eye-themes.js?v=20261226duo';
+import {EYE_THEMES} from './eye-themes.js?v=20261228props';
 
 import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261226duo';
 
@@ -37,7 +37,9 @@ export async function prepareEyeStage(id,{renderer,quality}){
   const ground=game.meta.boundary;
   // Dark window panels that once hid behind the high camera become hedges at eye level.
   const hedge=p=>(theme.hedge||[]).some(k=>p.glb.includes(k))?{...p,glb:'shared/campus-planter-53b66df1.glb',h:1.1}:p;
-  const drawn=p=>theme.textures?.vault&&p.glb.includes('round-vault')?{...p,glb:BUILT_VAULT}:p;
+  // Approved AR-071 models take the place of the older ones: same spot, same footprint.
+  const swaps=Object.entries(theme.swap||{});
+  const drawn=p=>{if(theme.textures?.vault&&p.glb.includes('round-vault'))return {...p,glb:BUILT_VAULT};const s=swaps.find(([k])=>p.glb.includes(k));return s?{...p,glb:s[1]}:p;};
   const props=[...data.props.filter(p=>!(theme.skip||[]).some(k=>p.id===k||p.glb.includes(k))).map(hedge).map(drawn),...(theme.props||[])];
   // Collision keeps answering to the original fixtures, whatever is drawn.
   const meta={...game.meta,boundary:fixtureWalkBoundary(ground,data.props)};
@@ -51,7 +53,7 @@ export async function prepareEyeStage(id,{renderer,quality}){
     tex?sheet(tex.wall):null,
     tex?sheet(tex.brass):null,
     ...(theme.campus||[]).map(f=>models.loadAsync(new URL(f+'.glb',campus).href)),
-    ...glbs.map(f=>models.loadAsync(new URL(f,f.startsWith('night-tripo/')?art:cinema).href)),
+    ...glbs.map(f=>models.loadAsync(new URL(f,/^(night-tripo|eye-props)\//.test(f)?art:cinema).href)),
   ]);
   const bad=loads.find(l=>l.status==='rejected');
   if(bad){for(const l of loads)if(l.status==='fulfilled'&&l.value){if(l.value.scene)freeModel(l.value);else l.value.dispose();}throw bad.reason;}
@@ -184,7 +186,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
     shift.makeTranslation(-mid.x,-box.min.y,-mid.z);
     source.traverse(o=>{
       if(!o.isMesh)return;
-      for(const m of[].concat(o.material)){if(!m.userData.eye){m.userData.eye=true;if(brassMap&&m.name==='bronze'){m.map?.dispose();m.map=brassMap;}m.metalness=0;m.metalnessMap=null;m.roughness=Math.max(.7,m.roughness);if(/rock|stone|slate/i.test(file))dressSurface(m,keep,{rock:true,albedo:detailArt?.rock});else if(m.map&&!m.transparent)dressSurface(m,keep,{size:256});seeThrough(m);const lift=Object.entries(theme.lift||{}).find(([k])=>file.includes(k))?.[1]??theme.modelLift;if(lift){m.emissiveMap=m.map;m.emissive=new T.Color(lift);m.emissiveIntensity=1;}}}
+      for(const m of[].concat(o.material)){if(!m.userData.eye){m.userData.eye=true;if(m.userData.gain)m.color.multiplyScalar(m.userData.gain);if(brassMap&&m.name==='bronze'){m.map?.dispose();m.map=brassMap;}m.metalness=0;m.metalnessMap=null;m.roughness=Math.max(.7,m.roughness);if(/rock|stone|slate/i.test(file))dressSurface(m,keep,{rock:true,albedo:detailArt?.rock});else if(m.map&&!m.transparent)dressSurface(m,keep,{size:256});seeThrough(m);const lift=Object.entries(theme.lift||{}).find(([k])=>file.includes(k))?.[1]??theme.modelLift;if(lift){m.emissiveMap=m.map;m.emissive=new T.Color(lift);m.emissiveIntensity=1;}}}
       const batch=new T.InstancedMesh(o.geometry,o.material,list.length);batch.name='Model / '+file.split('/').pop();
       list.forEach((p,i)=>{pivot.position.set(p.x,p.y,p.z);pivot.rotation.set(0,p.yaw||0,0);pivot.scale.set(p.w/size.x,p.h/size.y,p.d/size.z);pivot.updateMatrix();batch.setMatrixAt(i,part.multiplyMatrices(pivot.matrix,shift).multiply(o.matrixWorld));});
       batch.castShadow=!low;batch.receiveShadow=true;batch.computeBoundingSphere();root.add(batch);own.push(batch);if(wall)attached.push([wall,batch]);
@@ -240,6 +242,8 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
 
   // ---- light
   const L={...data.light,...theme.lights};
+  // The old house hid its lamp under the roof; the new one is solid, so the lamp hangs at the door.
+  if(theme.porch)L.practicals=(L.practicals||[]).map(l=>Math.hypot(l.x-theme.porch.from[0],l.z-theme.porch.from[1])<1?{...l,x:theme.porch.to[0],y:theme.porch.to[1],z:theme.porch.to[2]}:l);
   scene.background=new T.Color(L.background);scene.fog=theme.fog?new T.Fog(theme.fog[0],theme.fog[1],theme.fog[2]):null;
   sun.color.set(L.sun);sun.intensity=L.sunIntensity??2.2;if(hemi)hemi.intensity=theme.hemi??.55;
   root.add(new T.HemisphereLight(L.fill,L.ground||L.background,L.fillIntensity??1.7));
