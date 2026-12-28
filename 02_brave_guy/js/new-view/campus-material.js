@@ -2,7 +2,7 @@
 // see-through zone between camera and hero live here, so every prop answers to the same sun.
 import * as T from '../../vendor/three/three.module.min.js';
 
-import {MATERIAL_DETAIL} from './surface-detail.js?v=20261228hall1';
+import {MATERIAL_DETAIL} from './surface-detail.js?v=20261228court1';
 import {WATER_DETAIL} from './water-detail.js';
 
 export const SUN=new T.Vector3(-.62,.56,.60).normalize();
@@ -301,11 +301,11 @@ export function waterMaterial(pool,shore,waterArt){
 }
 // `night` recolours the same painted sky: {low, high, amount, stars, glow, moon}.
 export function skyMaterial(map,night,authored=false){
-  const n=night||{};
+  const n=authored?night?.authored||{}:night||{};
   // Equirectangular strip, -5 to 51.25 degrees; the zenith continues its top colour.
-  return new T.ShaderMaterial({name:'Campus horizon',defines:authored?{AUTHORED_SKY:''}:n.clouds?{CLOUDS:''}:{},depthWrite:false,depthTest:true,side:T.BackSide,toneMapped:false,uniforms:{map:{value:map},time:shared.time,low:c(n.low??'#000000'),high:c(n.high??'#ffffff'),glow:c(n.glow??'#000000'),amount:{value:n.amount??0},stars:{value:n.stars??0},top:c(n.top??'#000000'),topMix:{value:n.top?n.topMix??1:0},topAt:{value:n.topAt??34},disc:c(n.disc??'#fff2d6'),halo:{value:n.halo??.30},moon:{value:n.moon?new T.Vector3(...n.moon).normalize():new T.Vector3(0,-1,0)}},
+  return new T.ShaderMaterial({name:'Campus horizon',defines:authored?{AUTHORED_SKY:''}:n.clouds?{CLOUDS:''}:{},depthWrite:false,depthTest:true,side:T.BackSide,toneMapped:false,uniforms:{map:{value:map},time:shared.time,low:c(n.low??'#000000'),high:c(n.high??'#ffffff'),glow:c(n.glow??'#000000'),amount:{value:n.amount??0},stars:{value:n.stars??0},top:c(n.top??'#000000'),topMix:{value:n.top?n.topMix??1:0},topAt:{value:n.topAt??34},disc:c(n.disc??'#fff2d6'),halo:{value:n.halo??.30},turn:{value:n.turn??0},moon:{value:n.moon?new T.Vector3(...n.moon).normalize():new T.Vector3(0,-1,0)}},
     vertexShader:'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
-    fragmentShader:`varying vec3 d;uniform sampler2D map;uniform float time,amount,stars,topMix,topAt,halo;uniform vec3 low,high,glow,moon,top,disc;
+    fragmentShader:`varying vec3 d;uniform sampler2D map;uniform float time,amount,stars,topMix,topAt,halo,turn;uniform vec3 low,high,glow,moon,top,disc;
     float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     #ifdef CLOUDS
     float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y);}
@@ -314,8 +314,12 @@ export function skyMaterial(map,night,authored=false){
     void main(){vec3 n=normalize(d);float lat=degrees(asin(n.y)),v=clamp((lat+5.)/56.25,.004,.996);
      float u=atan(n.x,-n.z)/6.2831853+.5;vec2 dx=vec2(dFdx(u),dFdx(v)),dy=vec2(dFdy(u),dFdy(v));
      dx.x-=floor(dx.x+.5);dy.x-=floor(dy.x+.5);
-     vec3 c=textureGrad(map,vec2(u,v),dx,dy).rgb;
+     vec3 c=textureGrad(map,vec2(u+turn,v),dx,dy).rgb;
      #ifdef AUTHORED_SKY
+     // Optional low sun over the painted sky; amount deepens the paint towards the zenith.
+     if(moon.y>.01&&amount>0.){float w=dot(n,moon),a=acos(clamp(w,-1.,1.));float lit=smoothstep(.20,.36,c.g-.55*c.b),bank=smoothstep(.012,.075,dot(textureLod(map,vec2(u+turn,v),6.).rgb-c,vec3(.3,.5,.2)));c=mix(c,mix(top*dot(c,vec3(.8,1.4,.8)),c*vec3(1.08,1.12,1.05),lit),smoothstep(6.,topAt,lat)*amount*topMix);
+      c=mix(c,disc*vec3(1.,1.12,1.5)*(.78+.9*dot(c,vec3(.3))),bank*.8*smoothstep(3.,9.,lat)*amount);
+      c=mix(c,c*vec3(1.12,.86,.62),exp(-a*2.6)*amount);c+=disc*(exp(-a*7.)*halo+smoothstep(.019,.008,a)*.8);}
      gl_FragColor=vec4(c,1.);
      #include <colorspace_fragment>
      return;

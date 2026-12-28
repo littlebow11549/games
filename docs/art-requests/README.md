@@ -144,7 +144,7 @@
 | AR-088 | 喵來神掌 | GUI 全局升級，5 頁 | **已接入正式版（2026-12-26）** | [需求單](gui-2026/AR-088_meow-palm.md) | `cms_system：event/20261223_meow_palm/source/images/meow_palm_SRC069_gui_v2/` |
 | AR-089 | 沙漠寶箱 | GUI 全局升級，3 頁 | **已接入正式版（2026-12-26）** | [需求單](gui-2026/AR-089_desert-genie.md) | `cms_system：event/20261118_blind_box/assets/source/gui_v2/` |
 | AR-090 | 甜點王國 | GUI 全局升級，3 頁 | **已接入正式版，含 600×900 獎卡框（2026-12-26）** | [需求單](gui-2026/AR-090_sweet-kingdom.md) | `cms_system：event/20261202_sweet_kingdom/assets/source/gui_v2/` |
-| AR-075 | 勇氣超人 | 16 關場景貼圖增強與氛圍升級：32 張目標畫面、36 張氛圍素材，參考波特與喵來神掌 | **全16關：32/32目標圖、36/36氛圍素材及3裂光圖齊，正式接入 V2；Chrome 16進場+14實際Boss通過，0點，保留舊版**；3-6 財務部另照目標圖重做，[對照與差距](../handoffs/2026-12-28-brave-3-6-treasury.md) | [需求單](2026-12-25_brave-guy-atmosphere.md) | `02_brave_guy/assets/source/pic/atmosphere/` |
+| AR-075 | 勇氣超人 | 16 關場景貼圖增強與氛圍升級：32 張目標畫面、36 張氛圍素材，參考波特與喵來神掌 | **全16關：32/32目標圖、36/36氛圍素材及3裂光圖齊，正式接入 V2；Chrome 16進場+14實際Boss通過，0點，保留舊版**；3-6 財務部另照目標圖重做，[對照與差距](../handoffs/2026-12-28-brave-3-6-treasury.md)；1-2 籃球場另調夕陽與地面，[對照與差距](../handoffs/2026-12-28-brave-1-2-court.md) | [需求單](2026-12-25_brave-guy-atmosphere.md) | `02_brave_guy/assets/source/pic/atmosphere/` |
 | AR-073 | 無盡之戰 | 六位角色的守護獸魔法陣，每組外環與獸紋各 1 張，共 12 張，黑底灰階 | **C1 第3版（特效組程式繪製）已上線；C2～C6 同樣由特效組繪製，已設為正式預設。不需再製圖** | [2026-12-25_war-magic-circles.md](2026-12-25_war-magic-circles.md) | `03_endless_war/assets/source/pic/magic-circles/` |
 | AR-074 | 全部遊戲 | 全角色動作與技能特效重製：先做小巴隊長、勇氣超人、衛焰、霓嵐四個代表樣 | **小巴三段代表動作檢查完成待使用者驗收，待機幅度建議加大，眼皮待精修；不做其餘直到代表樣通過** | [總單](2026-12-25_motion-and-skill-fx.md) | 見單內第 7 節 |
 | AR-092 | 全部 | 音訊統合總表（第二版）：Suno 與使用者提供的保留，其餘重做 | **第二版；AR-093 全款候選已生成，其餘各款依序另報點數** | [總表](audio-2026/README.md) | 各單自訂 |
