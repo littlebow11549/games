@@ -1,0 +1,35 @@
+[
+  {
+    "mode": "old",
+    "w": 320,
+    "h": 568,
+    "errors": [],
+    "bad": [],
+    "info": {
+      "version": "?dialogue=old&v=20261228prop5-dlg7",
+      "ui": "new",
+      "dialogue": null,
+      "loaded": true,
+      "menu": "none"
+    },
+    "rollback": true,
+    "assets": 0
+  },
+  {
+    "mode": "formal",
+    "w": 390,
+    "h": 844,
+    "errors": [],
+    "bad": [],
+    "info": {
+      "version": "?v=20261228prop5-dlg7",
+      "ui": "new",
+      "dialogue": "true",
+      "loaded": true,
+      "src": "https://littlebow11549.github.io/games/02_brave_guy/js/dialogue-v2.js?v=20261228dlg7formal",
+      "menu": "url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/bubble_menu.png\")"
+    },
+    "pass": true,
+    "assets": 47
+  }
+]

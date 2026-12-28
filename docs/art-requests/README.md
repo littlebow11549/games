@@ -170,7 +170,7 @@
 | AR-113 | 無盡之戰 | 礦工與核心守衛跑步動作（AR-112 補件，0 點） | **已由 Claude 完成並上線（2026-12-28）** | [需求單](2026-12-28_endless-war_run-cycles.md) | `03_endless_war/assets/source/model/ar112/` |
 | AR-114 | 無盡之戰 | 守護獸 3D 模型三隻：九尾狐、旋龜、文鰩 | **三款 2026-12-28 換正式版（`?guardian=old` 退回原畫）** | [需求單](2026-12-28_endless-war_guardian-models.md) | `03_endless_war/assets/source/3d/guardian/` |
 | AR-115 | 勇氣超人 | 默契量表：外框、填色、全滿填色、遮罩共 4 張，對齊血量、勇氣、罪惡感 | **已交並上線（2026-12-28；`?bond=old` 退回）** | [需求單](2026-12-28_brave-guy-bond-meter.md) | `02_brave_guy/assets/source/pic/gui_v2/components/ar115-bond/` |
-| AR-116 | 勇氣超人 | 道具介面：道具鍵三態、空袋圖示、說明卡框、掉落名牌共 6 張 | **I05 說明卡已交；其餘 5 張待製作**（版面照現在的正式版） | [需求單](2026-12-28_brave-guy-item-ui.md) | `02_brave_guy/assets/source/pic/gui_v2/components/ar116-item/` |
+| AR-116 | 勇氣超人 | 道具介面：道具鍵三態、空袋圖示、說明卡框、掉落名牌共 6 張 | **6/6 原稿交齊（I05 已正式；其餘五張待接入預覽）**（版面照現在的正式版） | [需求單](2026-12-28_brave-guy-item-ui.md) | `02_brave_guy/assets/source/pic/gui_v2/components/ar116-item/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。
