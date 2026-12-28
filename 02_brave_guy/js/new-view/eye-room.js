@@ -171,5 +171,7 @@ export function backing(items,[x0,z0,x1,z1],taken=[]){
     const d=gap+(/elevator/.test(o.glb)?Math.min(.3,(flat?o.hd:o.hw)):.02);out[side].cores.push([mid-half-grow,mid+half+grow,d]);
     taken.push(flat?{x:o.x,z:side==='North'?z0+d/2:z1-d/2,hw:half+grow,hd:d/2}:{x:side==='West'?x0+d/2:x1-d/2,z:o.z,hw:d/2,hd:half+grow});
   }
+  // Neighbouring blocks become one, so two lifts share a shaft.
+  for(const s of Object.values(out))s.cores=s.cores.sort((a,b)=>a[0]-b[0]).reduce((l,c)=>{const p=l.at(-1);if(p&&c[0]<=p[1]+.01){p[1]=Math.max(p[1],c[1]);p[2]=Math.max(p[2],c[2]);}else l.push([...c]);return l;},[]);
   return out;
 }

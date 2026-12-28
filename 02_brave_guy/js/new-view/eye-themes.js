@@ -141,6 +141,8 @@ const PROPS={
 };
 if(typeof location==='undefined'||new URLSearchParams(location.search).get('props')!=='old')for(const [id,over] of Object.entries(PROPS))Object.assign(EYE_THEMES[id],over);
 // Second set, released 2026-12-28 as well. Built from the table above, so it is applied after it.
+// Balcony rails and loose window frames make no sense indoors; flowers stand there instead.
+const PLANTER={glb:plant.glb,h:1.15};
 const MORE_PROPS={
   '2-1':{props:[
       ...EYE_THEMES['2-1'].props.map(p=>({...p,glb:'eye-props/forest-arch.glb'})),
@@ -149,24 +151,26 @@ const MORE_PROPS={
     islands:['a','b','c'].map(k=>({glb:`eye-props/forest-rock-${k}.glb`,w:4.2,d:2.2,h:2,min:3.2}))},
   '1-3':{swap:{'1-3-tripo-dais':'eye-props/assembly-stage.glb'}},
   '1-4':{swap:{'1-4-tripo-mirror':'eye-props/gate-mirror.glb'}},
-  '1-0':{swap:{'cloud-bed':'eye-props/dorm-bed.glb'}},
+  '1-0':{skip:['dorm-rail'],swap:{'cloud-bed':'eye-props/dorm-bed.glb'}},
   // The counter stands against the east wall and the south lift looks back into the room, so both are turned.
-  '3-0':{swap:{south_elevator_facade:{glb:'eye-props/elevator.glb',yaw:Math.PI}}},
+  '3-0':{swap:{south_elevator_facade:{glb:'eye-props/elevator.glb',yaw:Math.PI},'camera-set-0-2':PLANTER}},
   '3-2':{swap:{'pantry-counter':{glb:'eye-props/kitchenette.glb',w:3.1,d:1.1,yaw:-Math.PI/2}}},
   '3-3':{swap:{'3-3-tripo-meeting-table':'eye-props/meeting-table.glb','office-projector-wall':'eye-props/projection-screen.glb'},
     islands:EYE_THEMES['3-3'].islands.map(o=>/meeting-table/.test(o.glb)?{...o,glb:'eye-props/meeting-table.glb'}:o)},
-  '3-4':{swap:{'message-wall':'eye-props/message-wall.glb'}},
-  '3-5':{swap:{'executive-desk-perch':'eye-props/executive-desk.glb'}},
+  '3-4':{swap:{'transition-left':PLANTER,'message-wall':'eye-props/message-wall.glb','office-terrace-rail':PLANTER}},
+  '3-5':{skip:[...EYE_THEMES['3-5'].skip,'terrace-rail'],swap:{'executive-desk-perch':'eye-props/executive-desk.glb'}},
   '3-7':{swap:{'frosted-bay':'eye-props/frosted-bay.glb','north-alcove-divider-W':'eye-props/frosted-bay.glb','north-alcove-divider-E':'eye-props/frosted-bay.glb'}},
   '4-1':{swap:{'crystal-rib':'eye-props/crystal-ribs.glb','finale-obsidian-throne':'eye-props/obsidian-throne.glb'},decor:EYE_THEMES['4-1'].decor.map(d=>/crystal-rib/.test(d.glb)?{...d,glb:'eye-props/crystal-ribs.glb',h:3.2}:d)},
-  '3-1':{swap:{elevator:'eye-props/elevator.glb'},decor:EYE_THEMES['3-1'].decor.map(d=>/gold-teller/.test(d.glb)?{...d,glb:'eye-props/lobby-desk.glb',w:2.6,d:1.1,h:1}:d)},
+  // Two lifts side by side: one door five metres wide read as a garage.
+  '3-1':{swap:{elevator:{glb:'eye-props/elevator.glb',unit:[2.7,.5],h:3.7},'office-terrace-rail':PLANTER},decor:EYE_THEMES['3-1'].decor.map(d=>/gold-teller/.test(d.glb)?{...d,glb:'eye-props/lobby-desk.glb',w:2.6,d:1.1,h:1}:d)},
 };
 // Desks and bookcases are shared by many stages: fixed ones are swapped, those lined up along the walls change model.
-const DESK={glb:'eye-props/office-desk.glb',unit:[2.6,1.6]},CASE='eye-props/bookcase.glb';
+const DESK={glb:'eye-props/office-desk.glb',unit:[2.6,1.6]},CASE='eye-props/bookcase.glb',COUNTER={glb:'eye-props/lobby-desk.glb',unit:[2.6,1.1],h:1.1},BAY={glb:'eye-props/frosted-bay.glb',unit:[2.1,1.3],h:1.75};
 for(const [id,t] of Object.entries(EYE_THEMES)){
-  const over=MORE_PROPS[id]??={},swap={...(PROPS[id]?.swap||{}),...(over.swap||{})},line=list=>list?.map(d=>/office-desk-bank/.test(d.glb)?{...d,glb:DESK.glb}:/office-library/.test(d.glb)?{...d,glb:CASE}:d);
+  const over=MORE_PROPS[id]??={},swap={...(PROPS[id]?.swap||{}),...(over.swap||{})},line=list=>list?.map(d=>/office-desk-bank/.test(d.glb)?{...d,glb:DESK.glb}:/office-library|glass-partition/.test(d.glb)?{...d,glb:CASE}:/gold-teller/.test(d.glb)&&id!=='3-6'?{...d,glb:COUNTER.glb,w:d.min?d.w:2.6,d:1.1,h:1.1}:d);
   if(/^3-/.test(id))swap['office-desk-bank']=DESK;
   if(/^3-[1-7]/.test(id))swap['office-library']={glb:CASE,unit:[2.6,.75],deep:.95};
+  if(/^3-[1-57]/.test(id)){swap['office-gold-teller']=COUNTER;swap['office-glass-partition']=BAY;}
   Object.assign(over,{swap},(over.decor||t.decor)&&{decor:line(over.decor||t.decor)},(over.islands||t.islands)&&{islands:line(over.islands||t.islands)});
 }
 if(typeof location==='undefined'||new URLSearchParams(location.search).get('props')!=='old')for(const [id,over] of Object.entries(MORE_PROPS))Object.assign(EYE_THEMES[id],over);

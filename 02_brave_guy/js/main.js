@@ -26,7 +26,7 @@ let stagePack=null;
 async function prepareScene(id){
   const pack=id==='1-1'
     ? await (await import('./new-view/campus-stage.js?v=20261228night')).prepareCampusView({renderer,quality:Q()})
-    : await (await import('./new-view/eye-stage.js?v=20261228prop6')).prepareEyeStage(id,{renderer,quality:Q()});
+    : await (await import('./new-view/eye-stage.js?v=20261228prop7')).prepareEyeStage(id,{renderer,quality:Q()});
   stagePack={id,pack};
 }
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261227rush1';
@@ -35,7 +35,7 @@ import { angelText } from './angel-language.js?v=20261227rush1';
 import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261227rush1';
 import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261227rush1';
 import { createFieldItems, ITEMS, ITEM_STAGES } from './field-items.js?v=20261228item1';
-import { createItemGuide } from './item-guide.js?v=20261228item3';
+import { createItemGuide } from './item-guide.js?v=20261228item4';
 import { prepareItems } from './item-models.js?v=20261226duo';
 import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261226duo';
 import { createPartnerAssist, PARTNERS, HERO_MOVES } from './partner-assist.js?v=20261226assist1';
@@ -547,7 +547,7 @@ const fieldItems = ITEMS_ON ? createFieldItems({ scene, hero, fx, sfx: name => a
   ready: () => Boolean(itemIcons), notice: name => itemGuide ? itemGuide.picked() : popup(hero.pos, 3, tf('撿到：{0}', t(name)), 'good'),
   full: () => itemGuide?.full(), tag: ITEM_UI ? () => itemGuide.tag() : null }) : null;
 // 道具說明卡、用途字、落點範圍：正式外觀；?itemui=old 看回舊版
-const itemGuide = ITEM_UI && fieldItems ? createItemGuide({ art: new URLSearchParams(location.search).get('itemart') === 'new', scene, hero, items: fieldItems, specs: ITEMS, tr, name: () => t(fieldItems.name || ''), icons: () => itemIcons,
+const itemGuide = ITEM_UI && fieldItems ? createItemGuide({ art: new URLSearchParams(location.search).get('itemart') !== 'old', scene, hero, items: fieldItems, specs: ITEMS, tr, name: () => t(fieldItems.name || ''), icons: () => itemIcons,
   known: id => save.tips.includes(id), learn: id => { if (!save.tips.includes(id)) { save.tips.push(id); writeSave(); } },
   touch: () => touchUi, still: () => reducedBattleMotion.matches, say: text => popup(hero.pos, 2.8, text, 'good item-word') }) : null;
 const plainForm = () => hero.form === 'brave' ? 1 : 1.9; // 平常型態的拳頭很弱，道具與助陣不能跟著變弱

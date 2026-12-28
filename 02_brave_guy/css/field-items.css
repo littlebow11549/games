@@ -44,7 +44,7 @@ html[data-item-ui=new] .game-art .act.item::after{bottom:auto;top:-13px;z-index:
 @media(prefers-reduced-motion:reduce){.act.item.ready .item-frame,.act.item.nudge{animation:none!important}}
 @media(orientation:landscape) and (max-height:460px){html[data-item-ui=new] .game-art .act.item{right:246px;bottom:112px;width:64px;height:64px}html[data-item-ui=new] .game-art .act.item img{width:50px;height:50px}}
 
-/* AR-116 artwork, preview only: ?itemart=new. The label sits on the painted strip at the foot of the button. */
+/* AR-116 artwork (default; ?itemart=old goes back). The label sits on the painted strip at the foot of the button. */
 html[data-item-art=new] .game-art .act.item .item-frame{inset:-3.5%;width:107%;height:107%;background:url(../assets/runtime/pic/ui/ar116-item/button_empty_v1.png) center/100% 100% no-repeat}
 html[data-item-art=new] .game-art .act.item .item-frame>*{display:none}
 html[data-item-art=new] .game-art .act.item.ready .item-frame{background-image:url(../assets/runtime/pic/ui/ar116-item/button_ready_v1.png)}
