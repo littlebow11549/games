@@ -59,3 +59,17 @@ test('the approved house and bleachers are the default, ?props=old goes back, th
     assert.ok(Math.abs(min[1])<.01);assert.ok(doc.accessors[prim.indices].count/3<=tris);assert.ok(b.length<=bytes);
   }
 });
+test('the night-village layers stay behind ?atmo=new, ship every sheet and keep marks on the paving',async()=>{
+  globalThis.location={search:''};
+  const off=(await import('../js/new-view/eye-themes.js?atmo-off')).EYE_THEMES;
+  globalThis.location={search:'?atmo=new'};
+  const on=(await import('../js/new-view/eye-themes.js?atmo-on')).EYE_THEMES;
+  delete globalThis.location;
+  assert.deepEqual(Object.keys(off).filter(k=>off[k].atmo),[]);assert.deepEqual(Object.keys(on).filter(k=>on[k].atmo),['2-2']);
+  let total=0;for(const f of['lamp_pool','mist_ground','haze_smoke','decal_village','medallion_forest'])total+=statSync(`${root}assets/runtime/stage-art/atmo/${f}.webp`).size;
+  assert.ok(total<400e3);
+  const src=readFileSync(root+'js/new-view/night-atmo.js','utf8'),body=src.match(/export function edgeSpots[\s\S]*?\n}\n/)[0].replace('export ','');
+  const edgeSpots=new Function(body+'return edgeSpots;')(),solid=(x,z)=>Math.abs(x)>5||Math.abs(z)>8,ring={points:[{x:-5,y:-8},{x:5,y:-8},{x:5,y:8},{x:-5,y:8}]};
+  const inside=edgeSpots([ring],solid,{step:2,inset:.9}),outside=edgeSpots([ring],(x,z)=>!solid(x,z),{step:4,inset:2,clear:.5});
+  assert.ok(inside.length>15&&inside.every(([x,z])=>!solid(x,z)));assert.ok(outside.length>8&&outside.every(([x,z])=>solid(x,z)));
+});

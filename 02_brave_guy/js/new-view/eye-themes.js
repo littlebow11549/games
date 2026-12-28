@@ -138,3 +138,7 @@ const PROPS={
   '1-2':{swap:{'court-blue-bleacher':'eye-props/stone-bleachers.glb'}},
 };
 if(typeof location==='undefined'||new URLSearchParams(location.search).get('props')!=='old')for(const [id,over] of Object.entries(PROPS))Object.assign(EYE_THEMES[id],over);
+
+// AR-075 2B-1 night village layers. ?atmo=new previews them; colours stay off the red and orange of the warnings.
+const ATMO={'2-2':{atmo:{marks:{step:2.5,inset:.95},markTone:'#c2b8d0',markGain:1.25,stoneTone:'#d2d0c8',stoneGain:1.3,stoneSize:.85,smoke:[[-23.58,5.24,-9.13]],smokeTone:'#c9c4e8',smokePower:1.5,mistTone:'#a9a4d6',mistPower:.95,mistStep:7,fireflies:40,flyTone:'#ffe58c'},pools:{color:'#ffd068',power:.5,reach:4.4}}};
+if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('atmo')==='new')for(const [id,over] of Object.entries(ATMO))Object.assign(EYE_THEMES[id],over);

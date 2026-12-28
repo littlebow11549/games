@@ -12,7 +12,8 @@ import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,w
 import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226duo';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
-import {EYE_THEMES} from './eye-themes.js?v=20261228props2';
+import {loadNightAtmo,dressNight} from './night-atmo.js?v=20261228atmo';
+import {EYE_THEMES} from './eye-themes.js?v=20261228atmo';
 
 import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261226duo';
 
@@ -45,6 +46,7 @@ export async function prepareEyeStage(id,{renderer,quality}){
   const meta={...game.meta,boundary:fixtureWalkBoundary(ground,data.props)};
   const decor=theme.decor||[],glbs=[...new Set([...props.filter(p=>!isTree(p)),...decor,...(theme.islands||[])].filter(p=>!isPlanter(p)&&p.glb!==BUILT_VAULT).map(p=>p.glb))];
   const outdoor=!theme.room,tex=theme.textures,sheet=f=>textures.loadAsync(new URL('eye-textures/'+f,art).href);
+  const layers=theme.atmo?loadNightAtmo(art):null;
   const loads=await Promise.allSettled([
     tex?sheet(tex.floor):textures.loadAsync(new URL(data.floor.map,cinema).href),
     textures.loadAsync(new URL('foliage.webp',campus).href),
@@ -56,13 +58,14 @@ export async function prepareEyeStage(id,{renderer,quality}){
     ...glbs.map(f=>models.loadAsync(new URL(f,/^(night-tripo|eye-props)\//.test(f)?art:cinema).href)),
   ]);
   const bad=loads.find(l=>l.status==='rejected');
-  if(bad){for(const l of loads)if(l.status==='fulfilled'&&l.value){if(l.value.scene)freeModel(l.value);else l.value.dispose();}throw bad.reason;}
+  if(bad){layers?.then(l=>l&&Object.values(l).forEach(t=>t.dispose()));for(const l of loads)if(l.status==='fulfilled'&&l.value){if(l.value.scene)freeModel(l.value);else l.value.dispose();}throw bad.reason;}
   const detailArt=MATERIAL_DETAIL?await loadStageSurfaces(renderer,id):null;
+  const atmo=await layers;
   const [floorMap,foliage,horizon,grass,wallMap,brassMap,...rest]=loads.map(l=>l.value);
   const kits=Object.fromEntries((theme.campus||[]).map((f,i)=>[f,rest[i]])),gltf=new Map(glbs.map((f,i)=>[f,rest[(theme.campus||[]).length+i]]));
   let used=false;
   return {meta,get available(){return !used;},dress(world,sun,camera,hero,fx){
-    used=true;return dress({id,theme,data,props,game,ground,outdoor,scene:world,sun,camera,hero,fx,renderer,quality,floorMap,foliage,horizon,grass,wallMap,brassMap,kits,gltf,detailArt});
+    used=true;return dress({id,theme,data,props,game,ground,outdoor,scene:world,sun,camera,hero,fx,renderer,quality,floorMap,foliage,horizon,grass,wallMap,brassMap,kits,gltf,detailArt,atmo});
   }};
 }
 function freeModel(m){m.scene.traverse(o=>{if(!o.isMesh)return;o.geometry.dispose();for(const mat of[].concat(o.material)){for(const v of Object.values(mat))if(v?.isTexture)v.dispose();mat.dispose();}});}
@@ -104,7 +107,7 @@ export function lineUp(item,rect,{solid,taken}){
 }
 const span=p=>{const c=Math.abs(Math.cos(p.yaw||0)),s=Math.abs(Math.sin(p.yaw||0));return {x:p.x,z:p.z,hw:(p.w*c+p.d*s)/2,hd:(p.w*s+p.d*c)/2};};
 
-function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx,renderer,quality,floorMap,foliage,horizon,grass,wallMap,brassMap,kits,gltf,detailArt}){
+function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx,renderer,quality,floorMap,foliage,horizon,grass,wallMap,brassMap,kits,gltf,detailArt,atmo}){
   const tex=theme.textures;resetShared();setMood(theme.mood);shared.seeThrough.value=1;
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;shared.wind.value=calm?.25:1;
   const root=new T.Group();root.name=id+' | Eye level';
@@ -250,7 +253,8 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   for(const l of (L.practicals||[]).slice(0,low?1:3)){const b=new T.PointLight(theme.lampTone??l.color,l.intensity*(theme.lampPower??1),l.reach*1.25,2);b.position.set(l.x,l.y+DAIS,l.z);
     // The lamp above the vault sits inside the solid door; bring it out in front.
     if(theme.textures?.vault&&Math.hypot(l.x-1.17,l.z+24.37)<1)b.position.set(l.x-1.6,4.9,l.z+2.6);root.add(b);}
-  if(theme.pools)lightPools(theme.pools,theme,placed,L.practicals||[],{root,own,keep,pivot,rect});
+  if(theme.pools)lightPools(theme.pools,theme,placed,L.practicals||[],{root,own,keep,pivot,rect,map:atmo?.pool});
+  if(atmo)dressNight(atmo,theme.atmo,{root,own,keep,rings,solid,arenas,houses:(theme.buildings||[]).filter(b=>b[0]==='campus_wing').flatMap(b=>b[2]),DAIS,low,calm});
   scene.add(root);
   const undressFx=fx?dressFx(fx,{calm}):()=>{};
   const samples=fxSamples();samples.position.set(0,-40,0);root.add(samples);renderer.compile(root,camera,scene);samples.visible=false;
@@ -276,16 +280,16 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
 }
 
 // Warm light lying on the ground under every lamp: additive discs, one draw call.
-function lightPools(o,theme,placed,practicals,{root,own,keep,pivot,rect}){
+function lightPools(o,theme,placed,practicals,{root,own,keep,pivot,rect,map}){
   const at=[];
   for(const [,part,list] of theme.buildings||[])if(part==='lamp')for(const [x,z] of list)at.push([x,z,1]);
   for(const p of placed)if(/lantern|lamp/.test(p.glb||''))at.push([p.x,p.z,1]);
   for(const l of practicals)at.push([l.x,l.z,1]);
   if(o.vault)for(const p of placed)if(/vault/.test(p.glb||''))for(const k of[2,1.5,1.1])at.push([p.x,p.z+(p.z<(rect[1]+rect[3])/2?2.2:-2.2),k]);
   if(!at.length)return;
-  const m=keep(new T.ShaderMaterial({name:'Lamp pools',transparent:true,depthWrite:false,toneMapped:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,uniforms:{tone:{value:new T.Color(o.color)},power:{value:o.power}},
+  const m=keep(new T.ShaderMaterial({name:'Lamp pools',transparent:true,depthWrite:false,toneMapped:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,uniforms:{tone:{value:new T.Color(o.color)},power:{value:o.power},...(map?{map:{value:map}}:{})},
     vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}',
-    fragmentShader:'varying vec2 u;uniform vec3 tone;uniform float power;void main(){float r=length(u),k=pow(max(0.,1.-r),2.1),rays=.88+.12*cos(atan(u.y,u.x)*4.);gl_FragColor=vec4(tone*k*power*rays,1.);}'}));
+    fragmentShader:map?'varying vec2 u;uniform vec3 tone;uniform float power;uniform sampler2D map;void main(){float k=texture2D(map,u*.5+.5).r*smoothstep(1.,.8,length(u));gl_FragColor=vec4(tone*k*power,1.);}':'varying vec2 u;uniform vec3 tone;uniform float power;void main(){float r=length(u),k=pow(max(0.,1.-r),2.1),rays=.88+.12*cos(atan(u.y,u.x)*4.);gl_FragColor=vec4(tone*k*power*rays,1.);}'}));
   const batch=new T.InstancedMesh(keep(new T.PlaneGeometry(2,2).rotateX(-PI/2)),m,at.length);batch.name='Lamp pools';
   at.forEach(([x,z,k],i)=>{pivot.position.set(x,.022,z);pivot.rotation.set(0,i,0);pivot.scale.set(o.reach*k,1,o.reach*k);pivot.updateMatrix();batch.setMatrixAt(i,pivot.matrix);});
   batch.renderOrder=2;batch.computeBoundingSphere();root.add(batch);own.push(batch);
