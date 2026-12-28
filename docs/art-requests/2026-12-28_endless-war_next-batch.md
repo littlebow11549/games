@@ -1,7 +1,7 @@
 # AR-111 無盡之戰：5-1、5-2 其餘場景與景物，守護獸三隻設定圖
 
 - 日期：2026-12-28。依據：使用者「無盡之戰ok。持續發出需求去製作」
-- 狀態：**A 組六張原稿已交；B、C 續製，待接入及使用者驗收**
+- 狀態：**A、B 組12張原稿已交；C 續製，待接入及使用者驗收**
 - 主責：Kevin（製圖）；接入：Claude；定案：使用者
 - 付費：**0 點**。不生成 3D 模型、不綁骨、不做音效
 - 交付分支：`claude/fervent-ride-4h0vjm`。先 fetch、合併最新版再推，不可 force push
@@ -77,3 +77,7 @@ Claude 檢查後接成預覽版，拍實機圖給使用者看，使用者同意�
 
 ## A 組交付｜2026-12-28
 六個目標畫面 6/6 已交原稿，全部原生 941×1672 PNG、無 UI/字、零點，未改 runtime 或正式遊戲。共鳴台原程式六支錐晶，原底圖受遮擋；依要求移除守衛及歌者。六張同鏡底圖疊圖及 390px 並排可對照走道、柱、光橋和主角位置；材質重繪有局部像素差，Claude 不可依圖重定碰撞。詳 [A 組 README／工具提示詞](../../03_endless_war/assets/source/pic/level5/README_AR111_A.md)、[總覽](../../03_endless_war/assets/source/pic/level5/AR111_A_overview.png)、[疊圖](../../03_endless_war/assets/source/pic/level5/AR111_A_overlay_390.png)。B/C 照序另批，待各組接入預覽、使用者認可。
+
+
+## B 組交付｜2026-12-28
+六個景物三視設定圖（渾天儀、鏡晶、絞盤、單軌車廂、共鳴台、獸魂碑） 6/6 原稿已交，全部原生 1536×1024 PNG，0點。詳 [B README/提示詞](../../03_endless_war/assets/source/pic/level5/README_AR111_B.md)、[總覽](../../03_endless_war/assets/source/pic/level5/AR111_B_overview.png)、[規格與 SHA](../../03_endless_war/assets/source/pic/level5/AR111_B_dimensions.json)。不做模型、綁骨或正式程式，待 Claude 接入預覽後熊隊長驗收。

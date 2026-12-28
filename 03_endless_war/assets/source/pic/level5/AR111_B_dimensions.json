@@ -1,0 +1,94 @@
+{
+  "request": "AR-111 B",
+  "count": 6,
+  "native_artworks": [
+    {
+      "file": "ew5_prop_armillary.png",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1628950,
+      "sha256": "b3a0348b46b5b62cc052b264165ea6bea76735cb41179835e7ea8f682e2ad004",
+      "visual_review": "圓石底座、環形黃銅天儀及球芯。",
+      "reference": "AR111_B_live_refs/ar111_ref_armillary.png",
+      "reference_sha256": "b124f98f1a187aade3cca764bf8743e218660208cb32ad87647efdf2a1865f48"
+    },
+    {
+      "file": "ew5_prop_mirror-crystal.png",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1698252,
+      "sha256": "70776138feba3fdcdc38f03f79702348e59393da0b77a15f182a07086e5520f1",
+      "visual_review": "原地低岩基座及六支高低錯落的鏡面錐晶。",
+      "reference": "AR111_B_live_refs/ar111_ref_mirror-crystal.png",
+      "reference_sha256": "9db40c70668150307752d063814362e607513867fb5573e51e7b942d1da296d1"
+    },
+    {
+      "file": "ew5_prop_winch.png",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1023009,
+      "sha256": "96ea19da2e3ec953ae1fd9f9ba60d45becf0337c220cf46a5974d72e9e9cb8f2",
+      "visual_review": "圓形台座、紫色球芯及四端操作臂。",
+      "reference": "AR111_B_live_refs/ar111_ref_winch.png",
+      "reference_sha256": "e96080d5cb143e6351d1c803d9d8fc4cde4219ffc422e43c891fdfbf59930ec3"
+    },
+    {
+      "file": "ew5_prop_monorail-car.png",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1444763,
+      "sha256": "ec9b1d6af23a44353aa05bdf42de884eeaac2fe52833bf40115d367c65fb4752",
+      "visual_review": "短矩形車身、金屬屋頂、三格側窗及低底盤。",
+      "reference": "AR111_B_live_refs/ar111_ref_monorail-car.png",
+      "reference_sha256": "ea0ccd57f9c1eaf8cc557d294d99486320df4012a1b1bd764de6c25b997fb1ea"
+    },
+    {
+      "file": "ew5_prop_resonance-dais.png",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1751899,
+      "sha256": "01abaff1a8e147d8b458cbe2d671f01cceed005cb166f4ea3a57fa4bbc810f60",
+      "visual_review": "三層圓盤、六支錐晶及中心八面體。",
+      "reference": "AR111_B_live_refs/ar111_ref_resonance-dais.png",
+      "reference_sha256": "e2a48c0bebdf993a8ef728a1b99aaf06c320457871aff622a6858528dd04a915"
+    },
+    {
+      "file": "ew5_prop_beast-stele.png",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1410921,
+      "sha256": "71ae325977ad9025b82829331c3ff1e00594db0dfa883d3a3dbff29dc72b50c8",
+      "visual_review": "共用石碑輪廓、五個獨立獸紋；僅美術提案，非新增遊戲機制。",
+      "reference": "AR111_B_live_refs/ar111_ref_beast-stele.png",
+      "reference_sha256": "dfb392d776e98fa7be6662d81b13d57885b7e9e6ea911520f6c2317276d9f5d6"
+    }
+  ],
+  "runtime_changes": false,
+  "point_cost": 0,
+  "approval": "待使用者確認；未接入遊戲",
+  "notes": "PNG native dimensions and decode verified; concept sheets, not delivered GLBs."
+}
