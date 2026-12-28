@@ -158,9 +158,9 @@
 | AR-100 | 生存轉盤 | 守衛 3D 角色：模型、骨架、10 段動作 | **已接入正式版（2026-12-26）** | [需求單](2026-12-25_survival-guard-3d.md) | 見單內第 6 節 |
 | AR-101 | 星之旅途 | 首發四人 Q 版 3D 角色：陶阿圓、貝恩霍夫、岑向野、溫小扣 | **陶阿圓 2/2 設定圖已交候選（AR-110 第 4 項，待認可；Tripo 扣點未核准）** | [需求單](2026-12-25_star-journey-heroes-3d.md) | 見單內第 6 節 |
 | AR-103 | 無盡之戰 | 5-1、5-2 場景目標畫面、材質、景物設定，燭龍與核心守衛四視圖，專屬音效清單 | **第 1 批 5 張使用者已通過（2026-12-28）；其餘 6 場景＋6 景物已發 AR-111；燭龍與核心守衛 3D 已發 AR-112；貼圖用 EW-TEX-01；音效排後** | [需求單](2026-12-26_endless-war_5-1-5-2.md) | `03_endless_war/assets/source/pic/level5/` |
-| AR-104 | 無盡之戰 | 3-2 雷鼓高塔及 3-1 木橋、玻璃、鋼板 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
-| AR-105 | 無盡之戰 | 4-1 礦區岩層及工業地坪 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
-| AR-106 | 無盡之戰 | 4-2 熔爐鉚接鋼板 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
+| AR-104 | 無盡之戰 | 3-2 雷鼓高塔及 3-1 木橋、玻璃、鋼板 | **已換正式版（2026-12-28），見[交接](../handoffs/2026-12-28-endless-war-terrain-release.md)** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
+| AR-105 | 無盡之戰 | 4-1 礦區岩層及工業地坪 | **已換正式版（2026-12-28），見[交接](../handoffs/2026-12-28-endless-war-terrain-release.md)** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
+| AR-106 | 無盡之戰 | 4-2 熔爐鉚接鋼板 | **已換正式版（2026-12-28），見[交接](../handoffs/2026-12-28-endless-war-terrain-release.md)** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
 | AR-107 | 無盡之戰 | 3-2、4-1、4-2 場景目標畫面、景物設定、專屬音效 | **第 1 批 V2 正式；第 2 批 15/15 原稿認可、六房 3D 正式預設 20261227ar107b2，公開 8/8 複驗通過；音效暫停、0 點** | [需求單](2026-12-26_endless-war_3-2_4-1_4-2.md) ／ [V2 QA](../handoffs/2026-12-27-ar107-scene-preview-v2.md) | 03_endless_war/assets/source/pic/level3-4/ | <!-- V2 formal release authorized: 20261227ar107v2 -->
 | AR-108 | 遊戲中心 | 衝啊小巴隊長封面，橫直各一張 | **已結案：使用者選回記憶水晶時期的巴哥封面，新圖不採用、原稿保留（2026-12-26）** | [需求單](2026-12-26_game-center_pug-captain.md) | `assets/source/pic/hub-stage/` |
 | AR-109 | 衝啊小巴隊長 | 關卡地圖主視覺，取代上方的 3D 小巴 | **A 已由使用者通過並上線；B、C 分層不需要，結案** | [需求單](2026-12-26_pug-crew_map-visual.md) | `01_memory_crash/crew/assets/source/pic/gui_v2/map-visual/` |

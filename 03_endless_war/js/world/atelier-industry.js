@@ -249,18 +249,19 @@ function exposure(r,deck,sys,beams,zone,fx) {
     const a=Math.max(.32,q);
     wash(x+.52*a,z-.61*a,1.39*a,2.47*a,'#080b1ac7',.73);
     wash(x,z,1.43*a,1.15*a,'#030311cc');
-    wash(x-.45*a,z+.91*a,1.29*a,.71*a,warm?'#ff661072':'#3ebefc7c');
+    wash(x-.45*a,z+.91*a,1.29*a,.71*a,zone==='forge'?'#ffa04a4a':warm?'#ff661072':'#3ebefc7c');
   }
   for (const [x,z,height,aimX,aimZ,tone,tint] of beams) {
     wash(x,z,2.5,4.7,'#0b0618ae');
-    wash(aimX,aimZ,3.6,4.5,tone+'95',.23);
-    wash(aimX,aimZ,1.85,2,tone+'66');
+    // Red on the forge floor belongs to enemy warnings: amber light, and less of it.
+    wash(aimX,aimZ,3.6,4.5,tone+(zone==='forge'?'48':'95'),.23);
+    wash(aimX,aimZ,1.85,2,tone+(zone==='forge'?'30':'66'));
     fx.ribbon([x,height,z],[aimX,.052,aimZ],.38,2.59,tint,0);
     fx.halo(x,height,z+.15,1.68,tint);
   }
   for (const s of signs) {
     const x=r.cx+s*Math.min(6.7,r.w*.412);
-    wash(x,r.cz,2.86,Math.min(10,r.h*.48),warm?'#ff671874':'#359bff70');
+    wash(x,r.cz,2.86,Math.min(10,r.h*.48),zone==='forge'?'#ffa04a34':warm?'#ff671874':'#359bff70');
   }
   c.restore();
 }
@@ -301,7 +302,7 @@ export function atelier(k,r,deck,zone,sys,mats,keep,clock) {
     const charge=tower||['weather','bridge','echo','track','platform'].includes(r.id);
     if(!warm) station(k,fx,x,z,s,h,tower,charge);
     else works(k,fx,x,z,s,h,hot,r.id==='shaft');
-    const hue=hot ? ['#ff6717',copper] : mine ? ['#ffb759',amber] :
+    const hue=hot ? ['#ffa650',copper] : mine ? ['#ffb759',amber] :
       tower ? ['#73feec',0x6effde] : ['#83c9ff',ice];
     beams.push([x,h*(warm ? .89:.81),z+(warm ? .94:.76),r.cx+s*depth*.63,r.z0+r.h*.44,...hue]);
   }

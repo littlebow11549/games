@@ -53,9 +53,23 @@ export const ar112File = path => {
 export const relicOn = id => {
   if (typeof location === 'undefined' || (id && id[0] !== '5')) return false;
   const q = new URLSearchParams(location.search), scene = q.get('scene');
-  return scene === 'ar111' || (!['old', 'ar107-prior'].includes(scene) && !q.get('terrain'));
+  return scene === 'ar111' || (!['old', 'ar107-prior'].includes(scene) && [null, 'old'].includes(q.get('terrain')));
 };
-const terrainMode = () => typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('terrain');
+// Finished terrain for zones 1-4 and 6, the release since 2026-12-28. Zone 5 has its own AR-111 look.
+// ?terrain=old rolls back this layer only; ?scene=... comparisons never get it. The stage loader names the zone.
+let zone = '';
+export const enterZone = id => { zone = id ? id[0] : ''; };
+const terrainMode = () => {
+  if (typeof location === 'undefined') return null;
+  const q = new URLSearchParams(location.search);
+  return q.get('terrain') ?? (q.has('scene') || !zone || zone === '5' ? null : 'atelier');
+};
+/** Which terrain-v1 plates to fetch ahead: the release needs all but zone 5; comparisons need every one. */
+export const terrainFile = path => {
+  if (!path.includes('/terrain-v1/') || terrainOn()) return true;
+  const q = new URLSearchParams(typeof location === 'undefined' ? '' : location.search);
+  return !q.has('scene') && !q.has('terrain') && !path.includes('/ew5_');
+};
 export const terrainOn = () => ['new','art','studio','master','atelier'].includes(terrainMode());
 export const atelierOn = () => terrainMode() === 'atelier';
 export const masterOn = () => terrainMode() === 'master' || atelierOn();

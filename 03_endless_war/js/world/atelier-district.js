@@ -138,8 +138,8 @@ function castSheet(keep,count){
               dark=vec3(.008,.019,.079);
             #else
               float heat=ridge(length(p)-3.3,1.16);
-              hue=mix(vec3(1.,.144,.009),vec3(1.,.62,.086),min(1.,sunPatch));
-              gleam=heat*(.19+.081*roll)+contact*(.34+.14*roll)+.39*sunPatch;
+              hue=mix(vec3(1.,.3,.05),vec3(1.,.74,.36),min(1.,sunPatch));
+              gleam=heat*(.05+.02*roll)+contact*(.12+.05*roll)+.25*sunPatch; // The turbine stays visible.
               dark=vec3(.011,.014,.036);
             #endif
             shade+=.32*block+.17*(1.-raking);
@@ -161,7 +161,7 @@ function castSheet(keep,count){
             float c=sin(2.81*water.x-2.32*water.y+.17*t);
             float web=ridge(min(abs(a-b)+max(0.,c-a),min(abs(b-c)+max(0.,a-b),abs(c-a)+max(0.,b-c))),.23);
             float curtain=.5+.5*sin(5.8*q+.46*roll+.7*t+1.43*sin(2.66*q-.67*t));
-            float caustic=web*(.23+.17*dust)*(.57+.43*raking);
+            float caustic=web*(.08+.06*dust)*(.35+.65*raking); // Keep the room's own floor art readable.
             hue=mix(vec3(.024,.53,.88),vec3(.49,1.,.93),min(1.,web+bar+.58*curtain));
             gleam=caustic+(.24+.33*curtain)*lit*(.62+.39*top)+contact*.12;
             shade+=.15*(1.-raking);

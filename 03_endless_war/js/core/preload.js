@@ -1,5 +1,5 @@
 // Keep compressed media on disk. Decode only the visible scene and its immediate neighbours.
-import { ar112Cast, ar112File, relicOn, fourMode, fourKeys, shipoOn, terrainOn, artOn, studioOn } from './config.js';
+import { ar112Cast, ar112File, relicOn, fourMode, fourKeys, shipoOn, artOn, studioOn, terrainFile } from './config.js';
 let paths = [], priority = [], active = false, suffix = '', controlled = false;
 const queued = new Set(), done = new Set(), retry = new Set();
 const retained = new Map();
@@ -131,7 +131,7 @@ export function initPreload(version) {
     const mode=fourMode();
     paths = Object.keys(globalThis.EW_ASSETS).filter(p => selectedBeast(p,mode) && ar112File(p) &&
       (shipoOn() || !p.includes('/model06')) &&
-      (artOn() || !p.includes('/terrain-v2/') || (relicOn() && p.endsWith('/ew5_sky.webp'))) && (relicOn() || !p.includes('/pic/ar111/')) && (terrainOn() || !p.includes('/terrain-v1/')) && !p.includes('/terrain-ar107-v2/'));
+      (artOn() || !p.includes('/terrain-v2/') || (relicOn() && p.endsWith('/ew5_sky.webp'))) && (relicOn() || !p.includes('/pic/ar111/')) && terrainFile(p) && !p.includes('/terrain-ar107-v2/'));
     if (controlled) {
       try {
         const base = new URL('./', document.baseURI).href;
