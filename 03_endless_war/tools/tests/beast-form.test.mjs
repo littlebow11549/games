@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as THREE from '../../vendor/three/three.module.min.js';
-import { BeastForm, MODELS, guardianModel } from '../../js/combat/beast-form.js';
+import { BeastForm, MODELS, PREVIEW, guardianModel } from '../../js/combat/beast-form.js';
 
 const data = { resonance: JSON.parse(readFileSync(new URL('../../data/combat/resonance.json', import.meta.url))) };
 function world(id = 'weiyan') {
@@ -74,4 +74,22 @@ test('夔與燭龍預設用模型換身，動作片段都存在，guardian=old �
   globalThis.location = { search: '?guardian=old' };
   assert.equal(guardianModel('shenting'), undefined); assert.equal(guardianModel('yueli'), undefined); assert.equal(guardianModel('weiyan'), MODELS.weiyan);
   delete globalThis.location;
+});
+
+test('AR-114 三隻只在 guardian=ar114 換身，尺寸原點照模型、五段動作齊全', () => {
+  for (const id of ['baizhi', 'hailan', 'shipo']) {
+    assert.equal(guardianModel(id), undefined);
+    globalThis.location = { search: '?guardian=ar114' }; const m = guardianModel(id); assert.equal(m, PREVIEW[id]); assert.equal(guardianModel('shenting'), MODELS.shenting); delete globalThis.location;
+    const b = readFileSync(new URL('../../assets/runtime/models/' + m.file, import.meta.url)), doc = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)));
+    assert.deepEqual(doc.animations.map((a) => a.name).sort(), ['heavy', 'idle', 'run', 'sweep', 'wave']);
+    const p = doc.accessors[doc.meshes[0].primitives[0].attributes.POSITION];
+    assert.ok(m.asIs && Math.abs(p.max[1] - m.height) < .02, id + ' 高度'); assert.ok(p.max[0] - p.min[0] < 6.1 && p.max[2] - p.min[2] < 7.1, id + ' 體型');
+    assert.ok(id === 'hailan' ? p.min[1] > .5 : Math.abs(p.min[1]) < .02, id + ' 原點'); assert.ok(b.length < 2e6);
+  }
+});
+
+test('跑步動作跟著移動速度加快，但不超過上限', () => {
+  const act = (name) => ({ name, timeScale: 1, reset() { return this; }, setEffectiveWeight() { return this; }, fadeIn() { return this; }, fadeOut() {}, play() { return this; }, getClip: () => ({ duration: .7 }) });
+  const body = { actions: { idle: act('idle'), run: act('run') }, mixer: { update() {} }, pace: { speed: 5, max: 1.6 } }, f = Object.create(BeastForm.prototype);
+  for (const [v, want] of [[6, 1.2], [20, 1.6], [1, .8]]) { f.hero = { vx: v, vz: 0 }; f.animate(body, .016); assert.ok(Math.abs(body.actions.run.timeScale - want) < 1e-9); }
 });

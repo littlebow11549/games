@@ -14,8 +14,16 @@ export const MODELS = Object.freeze({
   shenting: { file: 'tripo4/kui-far.glb', height: 4.2, mouth: [3.7, .7], yaw: 0, glow: .05, clips: { idle: 'idle', run: 'move', wave: 'attack', heavy: 'attack', sweep: 'skill' } },
   yueli: { file: 'ar112/zhulong-far.glb', height: 4.4, mouth: [3.6, 1], yaw: 0, glow: .26, clips: { idle: 'idle', run: 'move', wave: 'attack', heavy: 'attack', sweep: 'skill' } },
 });
-const painted = () => typeof location !== 'undefined' && new URLSearchParams(location.search).get('guardian') === 'old';
-export const guardianModel = id => id !== 'weiyan' && painted() ? undefined : MODELS[id];
+/** AR-114 三隻候選：只有 `?guardian=ar114` 才換身，一般網址仍用原畫附身。模型已是公尺比例，asIs 直接採用原尺寸與原點（文鰩離地飛行，不可貼地）。
+ *  pace 為跑步動作本身的前進速度與最高播放倍率；角色跑得更快時加快步伐，但不超過 max，避免腳步糊成一片。 */
+const FIVE = { idle: 'idle', run: 'run', wave: 'wave', heavy: 'heavy', sweep: 'sweep' };
+export const PREVIEW = Object.freeze({
+  baizhi: { file: 'ar114/jiuwei.glb', height: 3.903, asIs: true, mouth: [2.4, 3.2], yaw: 0, glow: .3, pace: { speed: 1.239, max: 2.3 }, clips: FIVE },
+  hailan: { file: 'ar114/wenyao.glb', height: 2.871, asIs: true, mouth: [1.842, 3.527], yaw: 0, glow: .3, pace: { speed: 5, max: 1.6 }, clips: FIVE },
+  shipo: { file: 'ar114/xuangui.glb', height: 3.162, asIs: true, mouth: [.776, 3.288], yaw: 0, glow: .3, pace: { speed: .6696, max: 2 }, clips: FIVE },
+});
+const mode = () => typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('guardian');
+export const guardianModel = id => id !== 'weiyan' && mode() === 'old' ? undefined : MODELS[id] ?? (mode() === 'ar114' ? PREVIEW[id] : undefined);
 const SPIRIT_VERTEX = 'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 const SPIRIT_FRAGMENT = /* glsl */`
   varying vec2 vUv; uniform sampler2D map; uniform vec3 tint; uniform float k, time;
@@ -44,13 +52,15 @@ export class BeastForm {
     this.bodies.set(id, body); body.root.visible = false; this.g.scene.add(body.root);
     const fail = (e) => { console.warn('Beast form art fallback: ' + id, e); };
     if (m) this.loadModel('assets/runtime/models/' + m.file + v).then((data) => {
-      const model = data.scene; model.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(model, true), size = box.getSize(new THREE.Vector3()), s = m.height / Math.max(.01, size.y);
-      model.scale.multiplyScalar(s); model.position.y -= box.min.y * s; model.rotation.y = m.yaw;
+      const model = data.scene; model.updateMatrixWorld(true); model.rotation.y = m.yaw;
+      if (!m.asIs) {
+        const box = new THREE.Box3().setFromObject(model, true), size = box.getSize(new THREE.Vector3()), s = m.height / Math.max(.01, size.y);
+        model.scale.multiplyScalar(s); model.position.y -= box.min.y * s;
+      }
       model.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.castShadow = true; for (const x of [o.material].flat()) if (x.map && x.emissive && !/Emissive/.test(x.name)) { x.emissive.set(0xffffff); x.emissiveMap = x.map; x.emissiveIntensity = m.glow ?? .42; } });
       body.root.add(model); body.mixer = new THREE.AnimationMixer(model);
       body.actions = Object.fromEntries(Object.entries(m.clips).map(([k, name]) => { const c = data.animations.find((a) => a.name === name); return [k, c && body.mixer.clipAction(c)]; }));
-      body.ready = true;
+      body.pace = m.pace; body.ready = true;
     }).catch(fail);
     else this.loadArt('assets/runtime/pic/ui/ult-gallery/spirit_' + id + '.webp' + v).then((map) => {
       map.colorSpace = THREE.SRGBColorSpace;
@@ -204,6 +214,7 @@ export class BeastForm {
       if (body.last && body.last !== next) body.last.fadeOut(.08);
       body.last = next; body.now = want;
     }
+    if (body.pace && body.now === 'run') body.last.timeScale = Math.min(body.pace.max, Math.max(.8, Math.hypot(h.vx, h.vz) / body.pace.speed));
     body.mixer.update(dt);
   }
 
