@@ -45,7 +45,7 @@ export function createDropClock(first = DROP.first) {
 const flat = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const SAFE = 0x5ff2e0; // player-side cyan; red and orange stay reserved for attack warnings
 
-export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constrain, open, aim, notice, ready = () => true, random = Math.random }) {
+export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constrain, open, aim, notice, full = () => {}, tag = null, ready = () => true, random = Math.random }) {
   let puddle = null, theme = 'campus', set = null, held = null, clock = null, bag = null;
   const drops = [], live = [];
   const free = (root) => { scene.remove(root); root.traverse((o) => { if (o.userData.shared) return; o.geometry?.dispose(); for (const m of [].concat(o.material || [])) { if (m.map !== puddle) m.map?.dispose(); m.dispose(); } }); };
@@ -59,7 +59,7 @@ export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constr
     const p = new THREE.Vector3(at.x, 0, at.z); constrain(p, .6, hero.pos);
     const root = new THREE.Group(), model = itemModel(kind, theme); model.position.y = .85; root.add(model);
     const ring = new THREE.Mesh(new THREE.RingGeometry(.62, .78, 36), new THREE.MeshBasicMaterial({ color: SAFE, transparent: true, opacity: .95, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.y = .05;
-    const pad = disc(.62, SAFE, .22); pad.position.y = .045; root.add(ring, pad);
+    const pad = disc(.62, SAFE, .22); pad.position.y = .045; root.add(ring, pad); if (tag) root.add(tag(kind));
     drops.push({ kind, pos: p, t: 0, root: place(root, p, 0), model }); fx.ring(p, .2, 1.8, SAFE, .5); sfx('pickup_drop');
   }
 
@@ -121,6 +121,8 @@ export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constr
     start(stage) { this.clear(); theme = ITEM_STAGES[stage] || 'campus'; set = ITEM_SETS[ITEM_STAGES[stage]] || null; if (set) puddle = puddleTexture(theme); held = null; clock = createDropClock(FIRST[stage]); bag = createBag(random); },
     clear() { drain(drops, (d) => free(d.root)); drain(live, finish); },
     give(kind) { if (set) held = kind; }, drop,
+    /** Where the carried item would go if used now: the same walk the item itself takes. */
+    spot(ahead) { if (!set || !held) return null; const yaw = aim(); return { yaw, at: reach(hero.pos, yaw, ahead) }; },
     onKill(e) { if (set && ready() && !e.def.boss && clock.kill(drops.length)) drop(e.pos); },
     use() { if (!set || !held) return false; const kind = held; held = null; USE[kind](aim()); sfx('item_throw'); return kind; },
     /** Where this enemy should go instead of the hero. */
@@ -131,7 +133,7 @@ export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constr
       if (bossFight && clock.boss(dt, drops.length)) drop(reach(hero.pos, random() * Math.PI * 2, 4, .8));
       for (let i = drops.length - 1; i >= 0; i--) {
         const d = drops[i]; d.t += dt; d.model.rotation.y = d.t * 2.2; d.model.position.y = .85 + Math.sin(d.t * 4) * .12; d.root.visible = d.t < DROP.life - 3 || Math.floor(d.t * 7) % 2 === 0;
-        const taken = !held && flat(d.pos, hero.pos) <= DROP.reach; if (taken) { held = d.kind; fx.ring(hero.pos, .3, 2.2, SAFE, .4); sfx('pickup'); notice(set[held]); }
+        const near = flat(d.pos, hero.pos) <= DROP.reach, taken = !held && near; if (near && held) full(); if (taken) { held = d.kind; fx.ring(hero.pos, .3, 2.2, SAFE, .4); sfx('pickup'); notice(set[held]); }
         if (taken || d.t >= DROP.life) { free(d.root); drops.splice(i, 1); }
       }
       for (let i = live.length - 1; i >= 0; i--) { const c = live[i]; if (!c) continue; c.t += dt; if (TICK[c.kind](c, dt)) { const at = live.indexOf(c); if (at >= 0) live.splice(at, 1); finish(c); } }

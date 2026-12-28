@@ -34,7 +34,8 @@ import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile
 import { angelText } from './angel-language.js?v=20261227rush1';
 import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261227rush1';
 import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261227rush1';
-import { createFieldItems, ITEM_STAGES } from './field-items.js?v=20261226duo';
+import { createFieldItems, ITEMS, ITEM_STAGES } from './field-items.js?v=20261228item1';
+import { createItemGuide } from './item-guide.js?v=20261228item1';
 import { prepareItems } from './item-models.js?v=20261226duo';
 import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261226duo';
 import { createPartnerAssist, PARTNERS, HERO_MOVES } from './partner-assist.js?v=20261226assist1';
@@ -535,6 +536,7 @@ const guestCombat = createGuestCombat({scene,hero,enemies:()=>enemies,fx,audio:{
 let hitSource = null; // 'item'：道具打中；'assist'：夥伴打中。用來決定默契怎麼加
 function asSource(source, run) { const was = hitSource; hitSource = source; try { return run(); } finally { hitSource = was; } }
 const ITEMS_ON = new URLSearchParams(location.search).get('items') !== 'old';
+const ITEM_UI = new URLSearchParams(location.search).get('itemui') === 'new';
 const ITEM_SOUND = { pickup_drop: 'combo_10', pickup: 'ui_confirm', item_throw: 'swing', bomb_tick: 'guilt_tick', ball_bounce: 'guard' };
 const bond = createBond();
 let itemIcons = null; // 模型與按鍵圖準備好之後才開始掉道具
@@ -542,7 +544,12 @@ const fieldItems = ITEMS_ON ? createFieldItems({ scene, hero, fx, sfx: name => a
   targets: () => enemies.filter(e => alive(e) && !e.fly), constrain: clampArena, aim: aimYaw,
   open: (a, b) => !maze || maze.lineClear(a, b, .2),
   strike: (list, mult, o) => asSource('item', () => tally(list.map(e => damageEnemy(e, mult * plainForm(), { ...o, src: 'item', power: 'skill' })), o.heavy, o.quiet)),
-  ready: () => Boolean(itemIcons), notice: name => popup(hero.pos, 3, tf('撿到：{0}', t(name)), 'good') }) : null;
+  ready: () => Boolean(itemIcons), notice: name => itemGuide ? itemGuide.picked() : popup(hero.pos, 3, tf('撿到：{0}', t(name)), 'good'),
+  full: () => itemGuide?.full(), tag: ITEM_UI ? () => itemGuide.tag() : null }) : null;
+// 道具說明卡、用途字、落點範圍：?itemui=new 才套用，認可後改成預設
+const itemGuide = ITEM_UI && fieldItems ? createItemGuide({ scene, hero, items: fieldItems, specs: ITEMS, tr, name: () => t(fieldItems.name || ''), icons: () => itemIcons,
+  known: id => save.tips.includes(id), learn: id => { if (!save.tips.includes(id)) { save.tips.push(id); writeSave(); } },
+  touch: () => touchUi, still: () => reducedBattleMotion.matches, say: text => popup(hero.pos, 2.8, text, 'good item-word') }) : null;
 const plainForm = () => hero.form === 'brave' ? 1 : 1.9; // 平常型態的拳頭很弱，道具與助陣不能跟著變弱
 const itemsActive = () => Boolean(fieldItems?.active) && !guest();
 const bondActive = () => ITEMS_ON && Boolean(ITEM_STAGES[stage().id]);
@@ -563,8 +570,8 @@ function startItems(id) {
 }
 function useItem() {
   if (!itemsActive() || hero.state === 'dead' || hero.state === 'transforming' || game.phase !== 'playing') return;
-  if (!fieldItems.held) { popup(hero.pos, 2.6, t('（沒有道具）'), 'guard'); return; }
-  fieldItems.use();
+  if (!fieldItems.held) { if (itemGuide) itemGuide.empty(); else popup(hero.pos, 2.6, t('（沒有道具）'), 'guard'); return; }
+  const kind = fieldItems.use(); if (kind) itemGuide?.used(kind);
 }
 // 默契滿了，夥伴看情況出一招；威力是親自操作時的一半
 function updateItems(dt) {
@@ -592,14 +599,17 @@ function updateItems(dt) {
   popup(hero.pos, 4.2, tf('小天使助陣：{0}', angelText(t(name))), 'good');
   supportSpeech({ skill1: '看不下去了，閃邊。', skill2: '圍這麼近，當我是空氣嗎？', skill3: '站我後面。只有這一次。', ult: '打得還行。剩下的我收。' }[move]);
 }
+let itemHudAt = 0;
 function updateItemHud() {
   const on = itemsActive(), btn = $('btn-item'), kind = on ? fieldItems.held : null;
-  boolIfChanged(btn, 'hidden', !on); if (!bondActive()) return;
+  boolIfChanged(btn, 'hidden', !on);
+  if (itemGuide) { const now = performance.now(); itemGuide.update(Math.min(.1, (now - itemHudAt) / 1000), on, game.phase === 'playing' && !game.dialog && hero.state !== 'dead', lang); itemHudAt = now; }
+  if (!bondActive()) return;
   $('bond').style.setProperty('--charge', (bond.value / BOND.full).toFixed(2)); $('bond').classList.toggle('full', bond.value >= BOND.full);
   if (!on) return;
   if (btn.dataset.item === (kind || '') && btn.lang === lang) return;
   btn.lang = lang;
-  btn.dataset.item = kind || ''; btn.firstElementChild.innerHTML = kind && itemIcons ? `<img src="${itemIcons[kind]}" alt="">` : ''; btn.classList.toggle('ready', !!kind);
+  btn.dataset.item = kind || ''; if (!itemGuide) btn.firstElementChild.innerHTML = kind && itemIcons ? `<img src="${itemIcons[kind]}" alt="">` : ''; btn.classList.toggle('ready', !!kind);
   btn.setAttribute('aria-label', kind ? tf('使用道具：{0}', t(fieldItems.name)) : t('沒有道具'));
 }
 function supportSpeech(text, reply=null) {

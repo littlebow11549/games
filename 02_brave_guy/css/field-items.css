@@ -13,3 +13,33 @@
 .game-art .act.item.ready{animation:item-ready .8s infinite alternate}
 @keyframes item-ready{to{box-shadow:0 0 14px #5ff2e0}}
 @media(prefers-reduced-motion:reduce){.game-art .act.item.ready{animation:none;box-shadow:0 0 10px #5ff2e0}}
+
+/* Item guide (?itemui=new): same eight-sided comic frame as the other buttons, the word says what it does. */
+html[data-item-ui=new] .game-art .act.item{right:164px;bottom:184px;width:72px;height:72px;border:0;outline:0;border-radius:0;background:none!important;box-shadow:none;filter:drop-shadow(0 3px 2px #0007)}
+html[data-item-ui=new] .game-art .act.item:not(.ready){opacity:1}
+html[data-item-ui=new] .game-art .act.item.ready{animation:none}
+.item-frame{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.item-frame .k{fill:#0b0f12}.item-frame .c{fill:#4a6163}.item-frame .d{fill:#17272b}.item-frame .z{fill:#6d8688}.item-frame #item-dots circle{fill:#0b0f1266}
+.act.item.ready .item-frame .c{fill:#35e0cd}.act.item.ready .item-frame .d{fill:#0f5058}.act.item.ready .item-frame .z{fill:#eafffb}
+.act.item.ready .item-frame{animation:item-glow .8s infinite alternate}
+@keyframes item-glow{from{filter:drop-shadow(0 0 1px #5ff2e0)}to{filter:drop-shadow(0 0 8px #5ff2e0) brightness(1.12)}}
+html[data-item-ui=new] .game-art #hud .act.item>span{position:absolute;inset:0;width:auto;height:auto}
+html[data-item-ui=new] .game-art .act.item img{width:58px;height:58px;margin-top:-9px}
+.item-bag{width:34px;height:34px;margin-top:-10px;fill:none;stroke:#b9cccb;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.game-art .act.item .item-verb{position:absolute;left:50%;bottom:-3px;z-index:3;transform:translateX(-50%);min-width:44px;padding:2px 7px 3px;box-sizing:border-box;background:#0b0f12;color:#c8d6d5;border:2px solid #4a6163;clip-path:none;font:900 14px/1.15 var(--font-body);white-space:nowrap;text-align:center;-webkit-text-stroke:0;text-shadow:none}
+.game-art .act.item.ready .item-verb{background:#35e0cd;color:#06211f;border-color:#0b0f12}
+.game-art .act.item:active .item-frame{transform:scale(.94)}
+.act.item.nudge{animation:item-nudge .35s 2!important}
+@keyframes item-nudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+html[data-item-ui=new] .game-art .act.item::after{bottom:auto;top:-13px;z-index:3}
+#world-ui .dmg.item-word{font-size:24px;color:#7ff5e6;-webkit-text-stroke:0;text-shadow:0 0 3px #06211f,0 2px 0 #06211f,2px 0 0 #06211f,-2px 0 0 #06211f,0 -2px 0 #06211f;animation-duration:1.3s;animation-timing-function:cubic-bezier(.1,.7,.6,1)}
+#item-card{position:absolute;z-index:4;box-sizing:border-box;padding:8px 11px 9px;background:#0e2327f2;border:3px solid #0b0f12;outline:2px solid #35e0cd;outline-offset:-5px;border-radius:4px;color:#f2fffd;font:700 14px/1.4 var(--font-body);pointer-events:none;overflow-wrap:anywhere}
+#item-card[hidden],#item-card.away{display:none}
+#item-card b{display:block;color:#7ff5e6;font-size:16px;line-height:1.25}
+#item-card span{display:block;margin-top:2px}
+#item-card em{display:inline-block;margin-top:5px;padding:1px 7px 2px;background:#35e0cd;color:#06211f;font-style:normal;font-weight:900}
+#item-card em[hidden]{display:none}
+#item-card::after{content:"";position:absolute;right:-11px;top:min(var(--tip,50%),calc(100% - 12px));margin-top:-9px;border:9px solid transparent;border-right:0;border-left:11px solid #35e0cd}
+#item-card.above::after{right:auto;top:auto;left:var(--tip,50%);bottom:-11px;margin:0 0 0 -9px;border:9px solid transparent;border-bottom:0;border-top:11px solid #35e0cd}
+@media(prefers-reduced-motion:reduce){.act.item.ready .item-frame,.act.item.nudge{animation:none!important}}
+@media(orientation:landscape) and (max-height:460px){html[data-item-ui=new] .game-art .act.item{right:246px;bottom:112px;width:64px;height:64px}html[data-item-ui=new] .game-art .act.item img{width:50px;height:50px}}

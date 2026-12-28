@@ -1,0 +1,105 @@
+// Tells the player what the carried item is, what the button will do and where it will land.
+// Looks and words only: ranges are read from ITEMS, so the ground mark always equals the real hit area.
+import * as THREE from '../vendor/three/three.module.min.js';
+
+// verb: the word on the button. how: one line on the card. [zh, en, ja]
+export const GUIDE = Object.freeze({
+  toss: { verb: ['撒出去', 'Throw', 'ばらまく'], how: ['往前撒成一片，打中前方的敵人。', 'Scatters forward and hits enemies in front.', '前方に広がって、敵に当たる。'], used: ['撒出去！', 'Throw!', 'ばらまけ！'] },
+  bomb: { verb: ['丟炸彈', 'Bomb', '爆弾'], how: ['丟到前面，一秒後爆炸，炸飛圈內的敵人。', 'Lands ahead and blows up a second later.', '前に投げると、1秒後に爆発する。'], used: ['快閃，要炸了！', 'Fire in the hole!', '爆発するぞ！'] },
+  roll: { verb: ['滾出去', 'Roll', 'ころがす'], how: ['沿直線滾出去撞人，碰到牆會彈回來。', 'Rolls straight through enemies and bounces off walls.', 'まっすぐ転がって体当たり。壁で跳ね返る。'], used: ['滾出去！', 'Roll out!', 'ころがれ！'] },
+  slip: { verb: ['灑地上', 'Spill', 'こぼす'], how: ['灑在前面的地上，踩到的敵人會滑倒。', 'Spills on the floor. Enemies slip on it.', '床にこぼす。踏んだ敵は転ぶ。'], used: ['小心地滑！', 'Wet floor!', '足もと注意！'] },
+  decoy: { verb: ['當誘餌', 'Decoy', 'おとり'], how: ['放在前面引開敵人，四秒後爆開。', 'Draws enemies away, then bursts after 4 seconds.', '敵を引きつけ、4秒後に破裂する。'], used: ['換你顧著！', 'Hold them off!', 'あとは任せた！'] },
+});
+const WORDS = {
+  item: ['道具', 'Item', 'アイテム'],
+  tap: ['點這顆使用', 'Tap to use', 'タップで使う'], key: ['按 G 使用', 'Press G to use', 'Gキーで使う'],
+  none: ['還沒有道具', 'No item yet', 'アイテムなし'],
+  find: ['打倒敵人有時會掉，走過去就會撿起來。', 'Enemies sometimes drop one. Walk over it to pick it up.', '敵がときどき落とす。近づくと拾える。'],
+  full: ['先用掉手上的道具', 'Use the one you have first', '先に手持ちを使おう'],
+};
+const CYAN = 0x5ff2e0, HOLD = 4, REMIND = 2.5;
+/** The marked area per kind, in metres. */
+export function markOf(kind, d) {
+  if (kind === 'toss') return { shape: 'fan', radius: d.range, spread: d.spread };
+  if (kind === 'roll') return { shape: 'lane', width: d.width * 2, length: 9, from: .8 };
+  return { shape: 'circle', radius: kind === 'slip' ? d.radius * .85 : d.radius, ahead: d.ahead };
+}
+
+const paint = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const mat = (o) => new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, ...o });
+const flat = (geo, m, y) => { const x = new THREE.Mesh(geo, m); x.rotation.x = -Math.PI / 2; x.position.y = y; x.renderOrder = 2; return x; };
+
+/** Ground mark for one kind; local +z is where the hero aims. */
+function buildMark(kind, d) {
+  const root = new THREE.Group(), m = markOf(kind, d), fill = mat({ opacity: .16 }), ink = mat({ color: 0x0b2a2c, opacity: .55 }), rim = mat({ opacity: .95 });
+  if (m.shape === 'fan') {
+    const a = -Math.PI / 2 - m.spread / 2, ring = (r0, r1) => new THREE.RingGeometry(r0, r1, 40, 1, a, m.spread);
+    root.add(flat(ring(.7, m.radius), fill, .05), flat(ring(m.radius - .26, m.radius + .06), ink, .055), flat(ring(m.radius - .2, m.radius), rim, .06));
+    for (const s of [-1, 1]) { const e = flat(new THREE.PlaneGeometry(.12, m.radius - .7), rim, .06), g = new THREE.Group(); e.position.z = (m.radius + .7) / 2; g.rotation.y = s * m.spread / 2; g.add(e); root.add(g); }
+  } else if (m.shape === 'lane') {
+    const map = paint(64, 128, (g) => { g.strokeStyle = '#fff'; g.lineWidth = 13; g.lineJoin = 'miter'; g.beginPath(); g.moveTo(10, 82); g.lineTo(32, 48); g.lineTo(54, 82); g.stroke(); }); map.wrapT = THREE.RepeatWrapping;
+    const lane = new THREE.Group(), bed = flat(new THREE.PlaneGeometry(m.width, 1), fill, .05), arrows = flat(new THREE.PlaneGeometry(m.width, 1), mat({ map, opacity: .95 }), .06); bed.rotation.z = arrows.rotation.z = Math.PI;
+    lane.add(bed, arrows); for (const s of [-1, 1]) { const e = flat(new THREE.PlaneGeometry(.1, 1), rim, .06); e.position.x = s * m.width / 2; lane.add(e); }
+    for (const c of lane.children) c.position.z = .5; lane.position.z = m.from; root.add(lane); root.userData = { lane, map };
+  } else {
+    root.add(flat(new THREE.CircleGeometry(m.radius, 48), fill, .05), flat(new THREE.RingGeometry(m.radius - .24, m.radius + .05, 56), ink, .055), flat(new THREE.RingGeometry(m.radius - .18, m.radius, 56), rim, .06));
+  }
+  root.userData.fill = fill; root.userData.rim = rim; return root;
+}
+
+const FRAME = '<svg class="item-frame" viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="item-dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2" cy="2" r="1.5"/></pattern></defs><path class="k" d="M22 2h56l20 20v56L78 98H22L2 78V22z"/><path class="c" d="M24 7h52l17 17v52L76 93H24L7 76V24z"/><path class="d" d="M27 15h46l12 12v46L73 85H27L15 73V27z"/><path class="h" d="M27 15h46l12 12v14L41 85H27L15 73V27z" fill="url(#item-dots)"/><path class="z" d="M60 7l16 0 17 17v9l-9-7-3 3-9-9-2 2z"/></svg>';
+const BAG = '<svg class="item-bag" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 32h40v22H12zM8 21h48v11H8zM32 21v33M32 21c-14 0-17-13-8-13 6 0 8 8 8 13 0-5 2-13 8-13 9 0 6 13-8 13z"/></svg>';
+
+export function createItemGuide({ scene, items, specs, hero, tr, name, icons, known, learn, touch, still = () => false, say = () => {} }) {
+  const say3 = (w) => tr(...w), btn = document.getElementById('btn-item'), verb = document.createElement('b'), card = document.createElement('div');
+  document.documentElement.dataset.itemUi = 'new';
+  verb.className = 'item-verb'; btn.insertAdjacentHTML('afterbegin', FRAME); btn.append(verb);
+  card.id = 'item-card'; card.hidden = true; card.setAttribute('role', 'status'); card.innerHTML = '<b></b><span></span><em></em>'; document.getElementById('hud').append(card);
+  let left = 0, held = null, shown = '', mark = null, markKind = null, since = 0, clock = 0, reminded = -9, tagArt = null, tagWord = '';
+  const set = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+  function show(title, body, foot, seconds) { set(card.children[0], title); set(card.children[1], body); set(card.children[2], foot); card.children[2].hidden = !foot; card.hidden = false; left = seconds; place(); }
+  // The card sits beside its button, clear of the stick; a narrow phone puts it on top instead.
+  function place() {
+    const b = btn.getBoundingClientRect(), room = b.left - 20, above = room < 112 || (innerWidth > innerHeight && innerHeight <= 460), stick = document.getElementById('stick-base')?.getBoundingClientRect();
+    card.classList.toggle('above', above); card.style.width = `${Math.round(above ? Math.min(210, innerWidth - 24) : Math.min(196, room))}px`;
+    if (above) { const w = card.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, innerWidth > innerHeight ? b.right - w : b.left + b.width / 2 - w / 2)); card.style.left = `${Math.round(x)}px`; card.style.top = `${Math.round(b.top - card.offsetHeight - 12)}px`; card.style.setProperty('--tip', `${Math.round(b.left + b.width / 2 - x)}px`); }
+    else { card.style.left = `${Math.round(b.left - 12 - card.offsetWidth)}px`; const floor = stick?.height && stick.right > 8 && b.left > stick.left ? stick.top - 10 : innerHeight - 8, y = Math.max(8, Math.min(floor - card.offsetHeight, b.top + b.height / 2 - card.offsetHeight / 2)); card.style.top = `${Math.round(y)}px`; card.style.setProperty('--tip', `${Math.round(b.top + b.height / 2 - y)}px`); }
+  }
+  const lesson = () => { const g = GUIDE[held]; if (g) show(name(), say3(g.how), say3(touch() ? WORDS.tap : WORDS.key), known('item') ? HOLD : 9); };
+  function ground(on) {
+    if (mark && (!on || markKind !== held)) { scene.remove(mark); mark.traverse((o) => { o.geometry?.dispose(); if (o.material) { o.material.map?.dispose(); o.material.dispose(); } }); mark = null; }
+    if (!on) return;
+    if (!mark) { mark = buildMark(markKind = held, specs[held]); scene.add(mark); since = clock; }
+    const d = markOf(held, specs[held]), spot = items.spot(d.ahead ?? (d.length ? d.from + d.length : 0)); if (!spot) return;
+    if (d.shape === 'circle') mark.position.set(spot.at.x, 0, spot.at.z); else { mark.position.set(hero.pos.x, 0, hero.pos.z); mark.rotation.y = spot.yaw; }
+    const u = mark.userData; if (u.lane) { const l = Math.max(.6, Math.hypot(spot.at.x - hero.pos.x, spot.at.z - hero.pos.z) - d.from); u.lane.scale.z = l; u.map.repeat.y = l / 1.5; if (!still()) u.map.offset.y = -(clock * 1.4 % 1); }
+    const fresh = Math.max(0, 1 - (clock - since) / 1.6), beat = still() ? 0 : .5 + .5 * Math.sin(clock * 7); // bright on pickup, then calm
+    u.fill.opacity = .13 + .2 * fresh * beat; u.rim.opacity = .7 + .3 * fresh;
+  }
+  return {
+    picked() { held = items.held; lesson(); },
+    empty() { show(say3(WORDS.none), say3(WORDS.find), '', 3); },
+    full() { if (clock - reminded < REMIND) return; reminded = clock; if (GUIDE[held]) show(say3(WORDS.full), say3(GUIDE[held].how), say3(touch() ? WORDS.tap : WORDS.key), 2.5); btn.classList.remove('nudge'); void btn.offsetWidth; btn.classList.add('nudge'); },
+    used(kind) { learn('item'); card.hidden = true; say(say3(GUIDE[kind].used)); },
+    /** Floating "Item" plate for a drop, so it reads as something to pick up. */
+    tag() {
+      const word = say3(WORDS.item);
+      if (tagWord !== word) { tagArt?.map.dispose(); tagArt?.dispose(); tagWord = word; tagArt = new THREE.SpriteMaterial({ depthTest: false, transparent: true, toneMapped: false, map: paint(256, 128, (g) => {
+        g.font = '900 50px "Noto Sans TC","Noto Sans JP",sans-serif'; const w = Math.min(236, g.measureText(word).width + 44), x = 128 - w / 2; g.lineJoin = 'round';
+        g.beginPath(); g.moveTo(x + 14, 8); g.lineTo(x + w, 8); g.lineTo(x + w - 14, 82); g.lineTo(146, 82); g.lineTo(128, 116); g.lineTo(110, 82); g.lineTo(x, 82); g.closePath();
+        g.fillStyle = '#0b2a2c'; g.strokeStyle = '#111'; g.lineWidth = 14; g.stroke(); g.fill(); g.strokeStyle = '#5ff2e0'; g.lineWidth = 6; g.stroke(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(word, 128, 47, 216); }) }); }
+      const s = new THREE.Sprite(tagArt); s.scale.set(1.5, .75, 1); s.position.y = 2.15; s.renderOrder = 6; s.userData.shared = true; return s;
+    },
+    /** Every frame from the HUD. `on`: this stage has items; `play`: the player is in control. */
+    update(dt, on, play, lang) {
+      clock += dt; const was = held; held = on ? items.held : null;
+      if (!held && was && left > HOLD) card.hidden = true;
+      if (!card.hidden) { left -= dt; if (left <= 0 || !on) card.hidden = true; }
+      card.classList.toggle('away', !play); ground(!!held && play);
+      const key = `${held}|${lang}|${!!icons()}`; if (key === shown) return; const turned = shown.split('|')[1] !== lang; shown = key;
+      set(verb, say3(held ? GUIDE[held].verb : WORDS.item));
+      btn.querySelector('span').innerHTML = held && icons() ? `<img src="${icons()[held]}" alt="">` : BAG;
+      if (turned && held && !card.hidden) lesson();
+    },
+  };
+}
