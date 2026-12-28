@@ -1,0 +1,124 @@
+{
+  "request": "AR-111 A",
+  "count": 6,
+  "native_artworks": [
+    {
+      "file": "ew5_target_5-1_observatory.png",
+      "plate": "plate_5-1_observatory.webp",
+      "native_size": [
+        941,
+        1672
+      ],
+      "plate_size": [
+        941,
+        1672
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 2427148,
+      "sha256": "39d3f2d689ecb2f36790937385da3cfca1e1df2fa4b1aeb68f2f05f491a4c422",
+      "plate_sha256": "16722a182e7acc8bf6826648eb2a6212da4c110905e081a95bac135451f4737e",
+      "visual_review": "中軸渾天儀台、兩道青線、金圈、四塊透光橋板、主角腳點和後欄杆對照一致。",
+      "method": "manual same-screen comparison and 42% plate opacity overlay; conceptual paintover only, not runtime geometry or exact pixel registration"
+    },
+    {
+      "file": "ew5_target_5-1_lightbridge.png",
+      "plate": "plate_5-1_lightbridge.webp",
+      "native_size": [
+        941,
+        1672
+      ],
+      "plate_size": [
+        941,
+        1672
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 2259435,
+      "sha256": "d70b21763c5607a6ab381bce8870e528a0d237f0ffa008fbe10359171467371e",
+      "plate_sha256": "89c917da0468667b03abffc1016070eff21f10ed8fc6229075b96508b786e615",
+      "visual_review": "兩大透光橋矩形邊界、中央與右側柱、左側青線、地面兩個方迴紋和主角對照一致。",
+      "method": "manual same-screen comparison and 42% plate opacity overlay; conceptual paintover only, not runtime geometry or exact pixel registration"
+    },
+    {
+      "file": "ew5_target_5-1_eyealtar.png",
+      "plate": "plate_5-1_eyealtar.webp",
+      "native_size": [
+        941,
+        1672
+      ],
+      "plate_size": [
+        941,
+        1672
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 2676876,
+      "sha256": "7b64bf36a82d923ab6473c66318ea64e23001e4e2ccd6f0a149eb3fab96da498",
+      "plate_sha256": "02af7ef792d8f266d4f004421265b959d95bb16e1a48488bc6766fa2a76cb812",
+      "visual_review": "眼形地紋、直瞳圓盤壇、上下兩橋板、左右柱及底部門洞、主角皆保留；紋飾嵌入表面。",
+      "method": "manual same-screen comparison and 42% plate opacity overlay; conceptual paintover only, not runtime geometry or exact pixel registration"
+    },
+    {
+      "file": "ew5_target_5-2_midW.png",
+      "plate": "plate_5-2_midW.webp",
+      "native_size": [
+        941,
+        1672
+      ],
+      "plate_size": [
+        941,
+        1672
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 2878434,
+      "sha256": "9a646c80bd8fe17507de54d18e9b45fd8faa747baaad3dbb015d82fc10175634",
+      "plate_sha256": "aa5129fcf4acc433ccd1734e90969e759b5fb1b75666639b79e851f34ebcf5dd",
+      "visual_review": "五座完整柱及一座前景裁切柱、六個中軸金圈、平台側邊與主角腳點保留。",
+      "method": "manual same-screen comparison and 42% plate opacity overlay; conceptual paintover only, not runtime geometry or exact pixel registration"
+    },
+    {
+      "file": "ew5_target_5-2_midE.png",
+      "plate": "plate_5-2_midE.webp",
+      "native_size": [
+        941,
+        1672
+      ],
+      "plate_size": [
+        941,
+        1672
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 2420617,
+      "sha256": "b105765a57b6b07fb09a4b807ff707b41a8388ec322ed10164218b05ac9a7b0d",
+      "plate_sha256": "3a911f0e2099f53b726b7879bab0d2d7c82061a1e5b3d33e5ec1ecf52cabb528",
+      "visual_review": "共鳴台三層圓盤、中央紫色八面體、六支錐晶依現行程式實際數量；已移除左兩守衛與前兩歌者及歌者腳圈，保留環形區域及主角。",
+      "method": "manual same-screen comparison and 42% plate opacity overlay; conceptual paintover only, not runtime geometry or exact pixel registration"
+    },
+    {
+      "file": "ew5_target_5-2_secret.png",
+      "plate": "plate_5-2_secret.webp",
+      "native_size": [
+        941,
+        1672
+      ],
+      "plate_size": [
+        941,
+        1672
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 2510612,
+      "sha256": "56e63e6b64fc63a4a83eba3f12a4eae69b532c9074ae3915857336c9e982648b",
+      "plate_sha256": "87283fb2b6fc4b0685d420ee339074a3e2fcc08803b54e7cb8b3cf0e79df3a79",
+      "visual_review": "前方平台與橋、後欄杆、藍色碎片及主角保留，倒懸城市仅位於後側遠景。",
+      "method": "manual same-screen comparison and 42% plate opacity overlay; conceptual paintover only, not runtime geometry or exact pixel registration"
+    }
+  ],
+  "runtime_changes": false,
+  "point_cost": 0,
+  "approval": "pending Claude integration and user review",
+  "notes": "尺寸與解碼通過；叠圖為目視概念設計驗收，不是程式幾何淨變。"
+}
