@@ -536,7 +536,7 @@ const guestCombat = createGuestCombat({scene,hero,enemies:()=>enemies,fx,audio:{
 let hitSource = null; // 'item'：道具打中；'assist'：夥伴打中。用來決定默契怎麼加
 function asSource(source, run) { const was = hitSource; hitSource = source; try { return run(); } finally { hitSource = was; } }
 const ITEMS_ON = new URLSearchParams(location.search).get('items') !== 'old';
-const ITEM_UI = new URLSearchParams(location.search).get('itemui') === 'new';
+const ITEM_UI = new URLSearchParams(location.search).get('itemui') !== 'old';
 const ITEM_SOUND = { pickup_drop: 'combo_10', pickup: 'ui_confirm', item_throw: 'swing', bomb_tick: 'guilt_tick', ball_bounce: 'guard' };
 const bond = createBond();
 let itemIcons = null; // 模型與按鍵圖準備好之後才開始掉道具
@@ -546,7 +546,7 @@ const fieldItems = ITEMS_ON ? createFieldItems({ scene, hero, fx, sfx: name => a
   strike: (list, mult, o) => asSource('item', () => tally(list.map(e => damageEnemy(e, mult * plainForm(), { ...o, src: 'item', power: 'skill' })), o.heavy, o.quiet)),
   ready: () => Boolean(itemIcons), notice: name => itemGuide ? itemGuide.picked() : popup(hero.pos, 3, tf('撿到：{0}', t(name)), 'good'),
   full: () => itemGuide?.full(), tag: ITEM_UI ? () => itemGuide.tag() : null }) : null;
-// 道具說明卡、用途字、落點範圍：?itemui=new 才套用，認可後改成預設
+// 道具說明卡、用途字、落點範圍：正式外觀；?itemui=old 看回舊版
 const itemGuide = ITEM_UI && fieldItems ? createItemGuide({ scene, hero, items: fieldItems, specs: ITEMS, tr, name: () => t(fieldItems.name || ''), icons: () => itemIcons,
   known: id => save.tips.includes(id), learn: id => { if (!save.tips.includes(id)) { save.tips.push(id); writeSave(); } },
   touch: () => touchUi, still: () => reducedBattleMotion.matches, say: text => popup(hero.pos, 2.8, text, 'good item-word') }) : null;
