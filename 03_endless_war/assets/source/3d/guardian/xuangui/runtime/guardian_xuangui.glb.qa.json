@@ -1,0 +1,149 @@
+{
+  "original_sha256": "209ee757c3b20a0a6da7f8c478ebad754fd7c023748568c297757ef930c50bb6",
+  "candidate_sha256": "e0022f749d47ef46aeb58e2bd0055fd2db166c13c3b91ee05ffbbd09ef89acee",
+  "bytes": 1230332,
+  "triangles": 11932,
+  "meshes": 1,
+  "primitives": 1,
+  "materials": 1,
+  "textures": [
+    {
+      "mime": "image/jpeg",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 529797
+    }
+  ],
+  "skins": 1,
+  "joints": 26,
+  "joint_names": [
+    "root",
+    "shell",
+    "neck",
+    "head",
+    "jaw",
+    "tail01",
+    "tail02",
+    "tail03",
+    "tail04",
+    "tail05",
+    "tail06",
+    "tail07",
+    "tail08",
+    "tail09",
+    "fore_L_upper",
+    "fore_L_lower",
+    "fore_L_foot",
+    "hind_L_upper",
+    "hind_L_lower",
+    "hind_L_foot",
+    "fore_R_upper",
+    "fore_R_lower",
+    "fore_R_foot",
+    "hind_R_upper",
+    "hind_R_lower",
+    "hind_R_foot"
+  ],
+  "weight_sum_range": [
+    0.9999998807907104,
+    1.0000001192092896
+  ],
+  "unweighted_count": 0,
+  "max_influences": 4,
+  "bounds_y_up": {
+    "min": [
+      -1.9348392486572266,
+      -0.008574249222874641,
+      -3.493712902069092
+    ],
+    "max": [
+      1.9313324689865112,
+      3.1532909870147705,
+      3.5016682147979736
+    ],
+    "dimensions": [
+      3.8661718368530273,
+      3.161865234375,
+      6.9953813552856445
+    ]
+  },
+  "geometric_weld_count": 5888,
+  "geometry_boundary_edges": 4,
+  "geometry_nonmanifold_edges": 60,
+  "animations": {
+    "heavy": {
+      "seconds": 0.6000000238418579,
+      "key_counts": [
+        2,
+        15
+      ],
+      "duration_requested": 0.6,
+      "endpoint_exact": true
+    },
+    "idle": {
+      "seconds": 2.0,
+      "key_counts": [
+        2,
+        49
+      ],
+      "duration_requested": 2.0,
+      "endpoint_exact": true
+    },
+    "run": {
+      "seconds": 0.699999988079071,
+      "key_counts": [
+        2,
+        18
+      ],
+      "duration_requested": 0.7,
+      "endpoint_exact": true
+    },
+    "sweep": {
+      "seconds": 0.800000011920929,
+      "key_counts": [
+        2,
+        20
+      ],
+      "duration_requested": 0.8,
+      "endpoint_exact": true
+    },
+    "wave": {
+      "seconds": 0.4000000059604645,
+      "key_counts": [
+        2,
+        11
+      ],
+      "duration_requested": 0.4,
+      "endpoint_exact": true
+    }
+  },
+  "root_track_max_displacement": [
+    [
+      "heavy",
+      0.0
+    ],
+    [
+      "idle",
+      0.0
+    ],
+    [
+      "run",
+      0.0
+    ],
+    [
+      "sweep",
+      0.0
+    ],
+    [
+      "wave",
+      0.0
+    ]
+  ],
+  "scale_policy": "Uniform 6.99x, preserves approved morphology and <=7m length. Original ratio implies shell-body height ~2.25m, shorter than 2.8m target; no nonuniform stretch.",
+  "clip_policy": "Author in 24fps grid with exact first and last pose, rescale time accessor to precise requested duration (max ~0.017s correction); GLB sampled ~24fps.",
+  "run_stride_design_world_m": 0.4770952380952381,
+  "run_speed_design_mps": 0.6815646258503402,
+  "stance_ratio": 0.63
+}

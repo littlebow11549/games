@@ -1,0 +1,502 @@
+{
+  "request": "AR-114 candidate runtime V1",
+  "files": [
+    {
+      "path": "2026-12-28-ar114-runtime-v1.md",
+      "bytes": 5891,
+      "sha256": "3d239c2eb19615abf44f3a02063bcef714bb057403ea58f684628831b2ed99e4"
+    },
+    {
+      "path": "AR114_guardian_runtime_overview.png",
+      "bytes": 758943,
+      "sha256": "e24a7e329f2c56f0cfd73ebdba26f180a3db7dc34e37cca537494014c20b7e0d"
+    },
+    {
+      "path": "E51_draft.md",
+      "bytes": 4924,
+      "sha256": "cc2b379073602499b692a097bb5854ca65558bd7f80fbc2b880b2b3c4ed39b4b"
+    },
+    {
+      "path": "central-qa/central_verify.json",
+      "bytes": 9238,
+      "sha256": "a26bc24dfd9cf0aa1d80917adb18c678ed4752945a2b66cf1fbe080fc2d4eddc"
+    },
+    {
+      "path": "central-qa/edge_regions.json",
+      "bytes": 1753,
+      "sha256": "e5c12ceac22843525f98e62f963e2becc12c4e2e17f09c723553e1b0e9da4295"
+    },
+    {
+      "path": "central-qa/overview.py",
+      "bytes": 2314,
+      "sha256": "5416fb7fed7cfba5e9ac381203424da92a29bab41ed5913ea3416d13e8d0c88a"
+    },
+    {
+      "path": "central-qa/verify_glb.py",
+      "bytes": 4646,
+      "sha256": "ab99648cb35029b34f14d11c35d6ded69a9c66f902384e96f75dbc687c8e87e7"
+    },
+    {
+      "path": "central-qa/xuangui_sweep_peak.png",
+      "bytes": 193635,
+      "sha256": "12685e5894158788baf8bc3fdcdaa673a1409dc0fc3380140d3a3e9f680be67d"
+    },
+    {
+      "path": "jiuwei/runtime/README.md",
+      "bytes": 3692,
+      "sha256": "a2e1d05dd8e35ad530f0b547ea342c23c1b4f85c59cbb75148a4c2928d6924bc"
+    },
+    {
+      "path": "jiuwei/runtime/exported_metadata.json",
+      "bytes": 1180,
+      "sha256": "2861a5aaccf6eaf1853b397a424d9d9c246ba172bcb0f81815c66dc5e3d40313"
+    },
+    {
+      "path": "jiuwei/runtime/fox_repaired40k.blend",
+      "bytes": 7203509,
+      "sha256": "df50a0750c3a87a0335adf8033c81f4ebe474a7cfbbd43b67b10fd67f099f69f"
+    },
+    {
+      "path": "jiuwei/runtime/guardian_jiuwei.blend",
+      "bytes": 6579725,
+      "sha256": "d6cdfb8bf181f1105d370fe65ae17d17adfa065da80adf1241d21553bf6b39f4"
+    },
+    {
+      "path": "jiuwei/runtime/guardian_jiuwei.glb",
+      "bytes": 1036988,
+      "sha256": "3fdc40f991db0ff8305ac45da8747c8c3c200ea2a1b7d561b63758798b38866d"
+    },
+    {
+      "path": "jiuwei/runtime/guardian_jiuwei_actions.mp4",
+      "bytes": 268133,
+      "sha256": "f327b684df8bb83cb1cf047abbbf9d6cff12344769a27df5f41a9e7eb704c886"
+    },
+    {
+      "path": "jiuwei/runtime/guardian_jiuwei_basecolor_1024.jpg",
+      "bytes": 215207,
+      "sha256": "b403fb273b4c1451a2393f8d720afc433d0fc7fd70d621053eb06c2d3ed07314"
+    },
+    {
+      "path": "jiuwei/runtime/motion_proof/heavy_mouth.png",
+      "bytes": 530854,
+      "sha256": "4aa3f20ae512ec5ba73b8d3db32290e36d571a7a1d26ab35529251250017bad7"
+    },
+    {
+      "path": "jiuwei/runtime/motion_proof/heavy_rear.png",
+      "bytes": 268481,
+      "sha256": "f6bc05afde4bb3fa115525e6e7bbb412d0b6dccf4c7a7e908a2479b57bf44251"
+    },
+    {
+      "path": "jiuwei/runtime/motion_proof/idle_mouth.png",
+      "bytes": 521058,
+      "sha256": "574ba9bb7fb0f6255f6ff00eb4988136a8b3bf725c9561c9feedd8c38c1eaac3"
+    },
+    {
+      "path": "jiuwei/runtime/motion_proof/idle_rear.png",
+      "bytes": 269258,
+      "sha256": "4dc4fc720a03b90164157587d1b73ed195604a96096ef9157ffea31faa768ffb"
+    },
+    {
+      "path": "jiuwei/runtime/motion_proof/run_rear.png",
+      "bytes": 263058,
+      "sha256": "b77f501a5f12267603b67082010e0d91d897efb8df60e4f582d08ea0dfdfe1e0"
+    },
+    {
+      "path": "jiuwei/runtime/motion_proof/sweep_rear.png",
+      "bytes": 276348,
+      "sha256": "836ad2f742462139a435381533a947d94b3c1d7e222307b2ceea06650db958bd"
+    },
+    {
+      "path": "jiuwei/runtime/motion_proof/wave_rear.png",
+      "bytes": 271969,
+      "sha256": "8ace5ac916f12e26a3351a0a6055faf1d489dd2d006f6357b998f1e3e1521dd1"
+    },
+    {
+      "path": "jiuwei/runtime/nine_tail_proof.png",
+      "bytes": 437321,
+      "sha256": "2afe39d3246d1ffd6f229e7e0f60d2442a2d9c3e074f261f6d381e74fe945636"
+    },
+    {
+      "path": "jiuwei/runtime/pose_qa.json",
+      "bytes": 16265,
+      "sha256": "f10fb35922aa9282810fba55e1ca7b21df9709b7f4ae25c31d0e3d44efc3059f"
+    },
+    {
+      "path": "jiuwei/runtime/preview_exported.py",
+      "bytes": 4433,
+      "sha256": "fae4ce7a39fe4bd2798cf89309d020fa2fe4cc4800b4af7ecf7bef8c7fe6ed00"
+    },
+    {
+      "path": "jiuwei/runtime/proof_board.py",
+      "bytes": 2368,
+      "sha256": "3b5c5473a0a075c7bcf0c98e0a481d24fa134c84665b93fc84c42d8bc7f68cbd"
+    },
+    {
+      "path": "jiuwei/runtime/qa_manifest.json",
+      "bytes": 23769,
+      "sha256": "2476387e7041ebaaa893c4f15e308c1269be3e01a8e2370df105ec99dec4d76f"
+    },
+    {
+      "path": "jiuwei/runtime/qa_pose.py",
+      "bytes": 2385,
+      "sha256": "3476d6d9c84c51b19d42a84a76ee4f998736e096859a7725916e35229f5977ca"
+    },
+    {
+      "path": "jiuwei/runtime/reduce_fox.py",
+      "bytes": 1122,
+      "sha256": "b4c8e360dd134be9be2ee86aebb07b3551909b4ad28eb0a39660c229e967ff26"
+    },
+    {
+      "path": "jiuwei/runtime/render_motion_proof.py",
+      "bytes": 4173,
+      "sha256": "9070f97500fe7456c6068495bafaa941ef10ba2b0b7e0380b3a61cce5ffc7d7f"
+    },
+    {
+      "path": "jiuwei/runtime/repair.py",
+      "bytes": 3413,
+      "sha256": "6b3701aba79a7283b89a498e81adeb145733c2189b2ba0de9d14ff616011a8eb"
+    },
+    {
+      "path": "jiuwei/runtime/retime_glb.py",
+      "bytes": 1119,
+      "sha256": "7ea103001b9e55ece07716b59d80afad77dd3fc0088c38f5e787a51c0ef5c70f"
+    },
+    {
+      "path": "jiuwei/runtime/rig_fox.py",
+      "bytes": 18933,
+      "sha256": "d02d1a4f5193942b408e08c29fdea5d313d1ea2396d63bb40d88c7635f676911"
+    },
+    {
+      "path": "jiuwei/runtime/sections.py",
+      "bytes": 1153,
+      "sha256": "b7e17b54f0355a05a7a7bcff6104f50c8467f63d68295b980d1acceaea13b5f9"
+    },
+    {
+      "path": "jiuwei/runtime/sections_after.txt",
+      "bytes": 3133,
+      "sha256": "1ada992a35498636ea094b652f615ee24200ea9ac69b44714aab8a31912a9a0d"
+    },
+    {
+      "path": "jiuwei/runtime/sections_before.txt",
+      "bytes": 3550,
+      "sha256": "74f2566858bce42ee42b24e5547732cc76eabbc261a8cffb83ad7565d80f6bfb"
+    },
+    {
+      "path": "jiuwei/runtime/stills_final/back.png",
+      "bytes": 337570,
+      "sha256": "190c83675b09e5a07516d605f3c3052fec2f05d4cca5fadba792f0a653a4b5b4"
+    },
+    {
+      "path": "jiuwei/runtime/stills_final/front.png",
+      "bytes": 336501,
+      "sha256": "772714d3162a7bfbf51a0ad26a174d00e6187fcec8563d2f6d900b5138c2f7a3"
+    },
+    {
+      "path": "jiuwei/runtime/stills_final/game.png",
+      "bytes": 376050,
+      "sha256": "823e1fc5f6d8fa3f2319c79a32106807f8589ab39c6ad70812cf7d7d5c37a6a4"
+    },
+    {
+      "path": "jiuwei/runtime/stills_final/right.png",
+      "bytes": 373768,
+      "sha256": "f0032fe3ad778b552f3ffe37472f8a51ac25c2e111aa8f3cfad3ecead627f69f"
+    },
+    {
+      "path": "jiuwei/runtime/stills_final/top.png",
+      "bytes": 346645,
+      "sha256": "82cd975c47ef3a8baacfb4394d8ce490df8c58a51500106498ab28d4bbf30015"
+    },
+    {
+      "path": "jiuwei/runtime/verify_final.py",
+      "bytes": 3594,
+      "sha256": "31f98aea40b0635bf2f4aaa39afe1e8ba8a8c99695feacb83dd639a1652abb4e"
+    },
+    {
+      "path": "jiuwei/runtime/videos/heavy.mp4",
+      "bytes": 41429,
+      "sha256": "4d623204b62e803f01c9a4db4fb277728f308689694518a9453809912703434e"
+    },
+    {
+      "path": "jiuwei/runtime/videos/idle.mp4",
+      "bytes": 104590,
+      "sha256": "e7273faf55ac8887334a5ff07e585ca975f44e86974358434d77e44ce7ab1e45"
+    },
+    {
+      "path": "jiuwei/runtime/videos/run.mp4",
+      "bytes": 52990,
+      "sha256": "5975694ef4dec82592f998e776fd78dd4bd1b19c732f052eee4bfbe30a21e471"
+    },
+    {
+      "path": "jiuwei/runtime/videos/sweep.mp4",
+      "bytes": 55190,
+      "sha256": "94973fcfaaa00bf2dc518915098cb4487aa0799a02058e01b37682329af0f091"
+    },
+    {
+      "path": "jiuwei/runtime/videos/wave.mp4",
+      "bytes": 23886,
+      "sha256": "0c978cb53a8ac01a5550aab94168dfa911992b07bd780c5a38e01c8489e98c88"
+    },
+    {
+      "path": "wenyao/runtime/README.md",
+      "bytes": 3301,
+      "sha256": "428ec4e99915fbae210dcf8f138c75f6aee3065e5a9f2ba388a642fc2f4de3f3"
+    },
+    {
+      "path": "wenyao/runtime/Wenyao_color_1024.jpg",
+      "bytes": 136122,
+      "sha256": "fb14b4fb20be476089b0e71dc53671c960b62aaf73450f703b91e293d78e2360"
+    },
+    {
+      "path": "wenyao/runtime/Wenyao_motion_reel.mp4",
+      "bytes": 267823,
+      "sha256": "2feb535ceebaa11bc562154b9334da2c93d9157b38438e56ebc783471a7893a2"
+    },
+    {
+      "path": "wenyao/runtime/Wenyao_review_board.jpg",
+      "bytes": 315816,
+      "sha256": "8c4577ce81d375217ae5284d9042bc0679824bf8e64b71aec3d4a4d5bf8422d9"
+    },
+    {
+      "path": "wenyao/runtime/blender_qa.json",
+      "bytes": 2431,
+      "sha256": "e66cc299f1123d725ad8b9dd72ac6eb7e9d75fd0087ab9dd32f0fa8fa0aac591"
+    },
+    {
+      "path": "wenyao/runtime/clips/heavy.mp4",
+      "bytes": 43988,
+      "sha256": "fc5e6ed085a6bb447e7d3c4d72a59bf1ebb63d78907a7f6adf0ba214d6c648dd"
+    },
+    {
+      "path": "wenyao/runtime/clips/idle.mp4",
+      "bytes": 95994,
+      "sha256": "7155e4260b1e7c952ead148f61ad33f8b99189349905eaa3d091376afdcac034"
+    },
+    {
+      "path": "wenyao/runtime/clips/run.mp4",
+      "bytes": 49885,
+      "sha256": "3dfff6a2484e94143e9e14ca591cfe5868d382812117a16ca7aed0a06e6a7625"
+    },
+    {
+      "path": "wenyao/runtime/clips/sweep.mp4",
+      "bytes": 51408,
+      "sha256": "9195bfef509e11e38d65285eb8628483f8401798702f58d1a313cdd28376afcf"
+    },
+    {
+      "path": "wenyao/runtime/clips/wave.mp4",
+      "bytes": 29841,
+      "sha256": "ae4ffa02d682d257d2ddbd38fca92c25f7fb4368c052e43a492e4ee563af3fde"
+    },
+    {
+      "path": "wenyao/runtime/guardian_wenyao.blend",
+      "bytes": 5019592,
+      "sha256": "5124fe9be248816c16486c2dd2d6b3e5dce254d53a2ccd1ae97b82a17fe7fcbb"
+    },
+    {
+      "path": "wenyao/runtime/guardian_wenyao.glb",
+      "bytes": 785804,
+      "sha256": "35f7493ad142aa5cf17bad960bafefda770be079bf52bdb115281f61f5f44cd9"
+    },
+    {
+      "path": "wenyao/runtime/guardian_wenyao.glb.qa.json",
+      "bytes": 7198,
+      "sha256": "b04899fe8aea3be184e159077bbbb6fb929f7373610279a5cc361ddd73fa7d8f"
+    },
+    {
+      "path": "wenyao/runtime/reduce_wenyao.py",
+      "bytes": 1817,
+      "sha256": "9690d47ba8f7fde9afa1dee7e530ba8a224fd7848f33fbb1a9e9063600387e9e"
+    },
+    {
+      "path": "wenyao/runtime/render_wenyao.py",
+      "bytes": 3501,
+      "sha256": "f5385407e8b224731fe5a60c81b1b75d6b25a090bc75502cc7bbfae72beb4319"
+    },
+    {
+      "path": "wenyao/runtime/rig_wenyao.py",
+      "bytes": 14678,
+      "sha256": "e4bbf0b95ed0805eeefc0b476b9731dcae2cb8d043dcf2dd67a80e53f80a50d5"
+    },
+    {
+      "path": "wenyao/runtime/stills/back.png",
+      "bytes": 244132,
+      "sha256": "76ae91a9e6cf2121b3ea4000d948e2f4c420d7b104b8a3dc4a27f73c54416374"
+    },
+    {
+      "path": "wenyao/runtime/stills/front.png",
+      "bytes": 238675,
+      "sha256": "a37e3384779932d32486fd293bfcf4244cb599054fbf8d8d1395e21f18f67667"
+    },
+    {
+      "path": "wenyao/runtime/stills/game55.png",
+      "bytes": 263305,
+      "sha256": "c9e711a018732053576658a478e107e7342746cc38bb13485433a2a558a2f59f"
+    },
+    {
+      "path": "wenyao/runtime/stills/heavy_game.png",
+      "bytes": 256068,
+      "sha256": "c3cb51993a9541f975069b73419c7f45a951ee83aa908697dd3e62a9c3979b31"
+    },
+    {
+      "path": "wenyao/runtime/stills/jaw_heavy.png",
+      "bytes": 304322,
+      "sha256": "90525e33f29e4b5b2b51384f1633e9a517a46ff74c831aaab060e00e42680a3f"
+    },
+    {
+      "path": "wenyao/runtime/stills/jaw_idle.png",
+      "bytes": 300087,
+      "sha256": "cca19856584220a0fcf1112e4f600cba5e2f7713674cbbbfe56a61b90002593a"
+    },
+    {
+      "path": "wenyao/runtime/stills/left.png",
+      "bytes": 256858,
+      "sha256": "49e3e3a9ba79832e6a700829b0b5f786f0a0009a87c53bb519d19917569f3b5f"
+    },
+    {
+      "path": "wenyao/runtime/stills/run_game.png",
+      "bytes": 262430,
+      "sha256": "cb53af73aba365308bef6303b74348a0200056a19f4562fdef0ed7e12a34fcff"
+    },
+    {
+      "path": "wenyao/runtime/stills/sweep_game.png",
+      "bytes": 261215,
+      "sha256": "7ba9c506df1379ce049251b5c4bde11ca3c6a3f3dffaa9b4328adb30f821128c"
+    },
+    {
+      "path": "wenyao/runtime/stills/top.png",
+      "bytes": 262673,
+      "sha256": "5131a6d3362de1228e35cf9bff5cb49499a0fa674291cc750fb0c70b13b15065"
+    },
+    {
+      "path": "wenyao/runtime/stills/wave_game.png",
+      "bytes": 256818,
+      "sha256": "ace170b0be6497fbe9dd2c037552b650f8779c7ea55ddf7dcf0e6e4aae7208e7"
+    },
+    {
+      "path": "wenyao/runtime/validate_glb.py",
+      "bytes": 5529,
+      "sha256": "55282b0e05bba6fe681b0cc4583cec5b8ead50f292f962df8fda31333c2357c5"
+    },
+    {
+      "path": "xuangui/runtime/AR114_xuangui_guardian.blend",
+      "bytes": 4816460,
+      "sha256": "caab8a0d7a901967d7d6e9797236fa0c4cfe33816a9360fc0395648b3a8330e6"
+    },
+    {
+      "path": "xuangui/runtime/README.md",
+      "bytes": 3472,
+      "sha256": "a88ba8ca9a29a8c22b45df33d4c14f958781c293454ad76368691d702bb62307"
+    },
+    {
+      "path": "xuangui/runtime/assemble_reel.py",
+      "bytes": 1659,
+      "sha256": "6226aefd6ab94ace80f7fb8baaf8eb4f2b6ad1348020a805bb4fbd51b43ff528"
+    },
+    {
+      "path": "xuangui/runtime/fix_export.py",
+      "bytes": 945,
+      "sha256": "e9600204fbc35dd5c43038f51ab917e4d512c2d99b0ce2c3a2cfa37fff595717"
+    },
+    {
+      "path": "xuangui/runtime/guardian_xuangui.glb",
+      "bytes": 1230332,
+      "sha256": "e0022f749d47ef46aeb58e2bd0055fd2db166c13c3b91ee05ffbbd09ef89acee"
+    },
+    {
+      "path": "xuangui/runtime/guardian_xuangui.glb.qa.json",
+      "bytes": 2999,
+      "sha256": "621f9e4c58d84f55f2a365d025fa746f564d19a42c9b5a47053374b5bb8a24ba"
+    },
+    {
+      "path": "xuangui/runtime/preview_xuangui.py",
+      "bytes": 9116,
+      "sha256": "937057657f2d87385cd8111946796a4ea26e2180b22b3979638550222a0dc964"
+    },
+    {
+      "path": "xuangui/runtime/reduce_weld.py",
+      "bytes": 1119,
+      "sha256": "bfe09b510ea1a5b09ee23134169191b237ab223e50c90df55f7652d54d128ca0"
+    },
+    {
+      "path": "xuangui/runtime/review/back.png",
+      "bytes": 581231,
+      "sha256": "33e394809d4ce0c774f50b78b0e943ff12e9fad23af68dbb276fd7132688e2f7"
+    },
+    {
+      "path": "xuangui/runtime/review/front.png",
+      "bytes": 586416,
+      "sha256": "045304086d0d843717b6032666d9909a2a08fd6bbcc817136244a2eead071099"
+    },
+    {
+      "path": "xuangui/runtime/review/game55.png",
+      "bytes": 714602,
+      "sha256": "6d8a3dc3a0d3015abc5a13c49f8e0e6a478ae5d39cbc285991b47bf2a77c0efb"
+    },
+    {
+      "path": "xuangui/runtime/review/heavy.mp4",
+      "bytes": 131966,
+      "sha256": "1894424a2223c212bd5e464b20695cc9c19b3f9bd0b965ac3c531122b1cb9a2e"
+    },
+    {
+      "path": "xuangui/runtime/review/idle.mp4",
+      "bytes": 195927,
+      "sha256": "d96eb65bfd8e590c6979c793ac94bc94904fde7b9ab7b2359de3b7736ae0d230"
+    },
+    {
+      "path": "xuangui/runtime/review/jaw_open.png",
+      "bytes": 536879,
+      "sha256": "c2d2bf8d4f454eaa300ad74054ebee8149ad1e8d9caab25b0a3b2a24cc2b0dd1"
+    },
+    {
+      "path": "xuangui/runtime/review/motion_qa.json",
+      "bytes": 45665,
+      "sha256": "8bd46a4f252c7b758e746ee1a30aefee44940cdd32d2657d88a5d0cd3e3aee2c"
+    },
+    {
+      "path": "xuangui/runtime/review/motion_reel.mp4",
+      "bytes": 678029,
+      "sha256": "a2bd0958a339cc6e5e307d5e809c63c0178084062cea97788589ce6ad0c96ef2"
+    },
+    {
+      "path": "xuangui/runtime/review/run.mp4",
+      "bytes": 119046,
+      "sha256": "c6b40602c25164593165d75eaef74743da9f5c67a0c5afdf04712f04009c3530"
+    },
+    {
+      "path": "xuangui/runtime/review/side.png",
+      "bytes": 629435,
+      "sha256": "886414f7668b87f318cd20cb00f50d61cf636eb5740f558af7c04f7323c6b176"
+    },
+    {
+      "path": "xuangui/runtime/review/sweep.mp4",
+      "bytes": 157027,
+      "sha256": "d1b1fa050af9ed75c7e94779bb8e5bb1ef9cd8988abaa86e2d0867655c09a906"
+    },
+    {
+      "path": "xuangui/runtime/review/top.png",
+      "bytes": 735331,
+      "sha256": "8d065eb627536e149c6d0d4d3e8c25660070e9e1434298f5430b5e659c4a25c5"
+    },
+    {
+      "path": "xuangui/runtime/review/wave.mp4",
+      "bytes": 77309,
+      "sha256": "03990d1c63fba8ced4064f9c66b706bb4a0715ad263390a1332f7623b4a8a317"
+    },
+    {
+      "path": "xuangui/runtime/rig_xuangui.py",
+      "bytes": 19471,
+      "sha256": "5fb1cabef4c8681c775d8c0ff25f64710092c98dd278e0f4346952a7714a24e9"
+    },
+    {
+      "path": "xuangui/runtime/verify_glb.py",
+      "bytes": 5348,
+      "sha256": "653a347c1efb8a14df1437e4cbe9536e92ec7b960a80f52fc827606725ac2e8c"
+    },
+    {
+      "path": "xuangui/runtime/xuangui_atlas_1024.jpg",
+      "bytes": 529797,
+      "sha256": "a08ded7603f4fc1b4b31c1ed8e8f05af5a75648373e0e8de69bfa105ba24a629"
+    }
+  ],
+  "status": "Source delivery only, offline QA; pending real preview integration",
+  "additional_credits": 0
+}

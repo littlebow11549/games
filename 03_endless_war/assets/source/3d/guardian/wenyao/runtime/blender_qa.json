@@ -1,0 +1,84 @@
+{
+  "source_sha256": "b6712f76b0ad3b44f1c00df51bb5de5f206e0a95f87bb9d26149f4d3c3aab4ad",
+  "body_center_m": 1.8,
+  "span_m": 6,
+  "normalized_source_scale": 7.069936420414408,
+  "offset_y_m": 0.5839709356887219,
+  "mouth_cut_edges": 46,
+  "upper_lip_vertices": 47,
+  "lower_lip_vertices": 47,
+  "joint_weighted_vertex_count": {
+    "root": 0,
+    "body01": 1820,
+    "body02": 1211,
+    "body03": 520,
+    "body04": 410,
+    "head": 1459,
+    "jaw": 97,
+    "tail_base": 277,
+    "tail_upper": 153,
+    "tail_lower": 141,
+    "chest_fin01_L": 795,
+    "chest_fin02_L": 857,
+    "chest_fin03_L": 525,
+    "pelvic_fin_L": 273,
+    "rear_pelvic_L": 245,
+    "chest_fin01_R": 746,
+    "chest_fin02_R": 826,
+    "chest_fin03_R": 534,
+    "pelvic_fin_R": 283,
+    "rear_pelvic_R": 219
+  },
+  "source_animation_qa": {
+    "idle": {
+      "duration_s": 2.0,
+      "authored_end_frame": 49,
+      "min_y_m": 0.5062434077262878,
+      "max_y_m": 3.2831997871398926,
+      "max_root_translation_m": 0,
+      "max_edge_stretch_p95": 1.0521249771118164,
+      "max_edge_stretch_gt5mm": 2.0639898777008057,
+      "start_end_max_delta_m": 0.0
+    },
+    "run": {
+      "duration_s": 0.7,
+      "authored_end_frame": 18,
+      "min_y_m": 0.49642059206962585,
+      "max_y_m": 4.195620536804199,
+      "max_root_translation_m": 0,
+      "max_edge_stretch_p95": 1.091506838798523,
+      "max_edge_stretch_gt5mm": 2.7080929279327393,
+      "start_end_max_delta_m": 0.0
+    },
+    "wave": {
+      "duration_s": 0.4,
+      "authored_end_frame": 11,
+      "min_y_m": 0.43285462260246277,
+      "max_y_m": 3.574522018432617,
+      "max_root_translation_m": 0,
+      "max_edge_stretch_p95": 1.0712542533874512,
+      "max_edge_stretch_gt5mm": 2.311088800430298,
+      "start_end_max_delta_m": 0.0
+    },
+    "heavy": {
+      "duration_s": 0.6,
+      "authored_end_frame": 16,
+      "min_y_m": 0.3898998498916626,
+      "max_y_m": 4.0553507804870605,
+      "max_root_translation_m": 0,
+      "max_edge_stretch_p95": 1.0979794263839722,
+      "max_edge_stretch_gt5mm": 2.896070957183838,
+      "start_end_max_delta_m": 0.0
+    },
+    "sweep": {
+      "duration_s": 0.8,
+      "authored_end_frame": 21,
+      "min_y_m": 0.5252035856246948,
+      "max_y_m": 3.7104594707489014,
+      "max_root_translation_m": 0,
+      "max_edge_stretch_p95": 1.1192437410354614,
+      "max_edge_stretch_gt5mm": 3.22137188911438,
+      "start_end_max_delta_m": 0.0
+    }
+  }
+}

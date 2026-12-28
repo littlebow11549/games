@@ -1,0 +1,273 @@
+{
+  "source_sha256": "b6712f76b0ad3b44f1c00df51bb5de5f206e0a95f87bb9d26149f4d3c3aab4ad",
+  "body_center_m": 1.8,
+  "span_m": 6,
+  "normalized_source_scale": 7.069936420414408,
+  "offset_y_m": 0.5839709356887219,
+  "mouth_cut_edges": 46,
+  "upper_lip_vertices": 47,
+  "lower_lip_vertices": 47,
+  "joint_weighted_vertex_count": {
+    "root": 0,
+    "body01": 1820,
+    "body02": 1211,
+    "body03": 520,
+    "body04": 410,
+    "head": 1459,
+    "jaw": 97,
+    "tail_base": 277,
+    "tail_upper": 153,
+    "tail_lower": 141,
+    "chest_fin01_L": 795,
+    "chest_fin02_L": 857,
+    "chest_fin03_L": 525,
+    "pelvic_fin_L": 273,
+    "rear_pelvic_L": 245,
+    "chest_fin01_R": 746,
+    "chest_fin02_R": 826,
+    "chest_fin03_R": 534,
+    "pelvic_fin_R": 283,
+    "rear_pelvic_R": 219
+  },
+  "source_animation_qa": {
+    "idle": {
+      "duration_s": 2.0,
+      "authored_end_frame": 49,
+      "min_y_m": 0.5062434077262878,
+      "max_y_m": 3.2831997871398926,
+      "max_root_translation_m": 0,
+      "max_edge_stretch_p95": 1.0521249771118164,
+      "max_edge_stretch_gt5mm": 2.0639898777008057,
+      "start_end_max_delta_m": 0.0
+    },
+    "run": {
+      "duration_s": 0.7,
+      "authored_end_frame": 18,
+      "min_y_m": 0.49642059206962585,
+      "max_y_m": 4.195620536804199,
+      "max_root_translation_m": 0,
+      "max_edge_stretch_p95": 1.091506838798523,
+      "max_edge_stretch_gt5mm": 2.7080929279327393,
+      "start_end_max_delta_m": 0.0
+    },
+    "wave": {
+      "duration_s": 0.4,
+      "authored_end_frame": 11,
+      "min_y_m": 0.43285462260246277,
+      "max_y_m": 3.574522018432617,
+      "max_root_translation_m": 0,
+      "max_edge_stretch_p95": 1.0712542533874512,
+      "max_edge_stretch_gt5mm": 2.311088800430298,
+      "start_end_max_delta_m": 0.0
+    },
+    "heavy": {
+      "duration_s": 0.6,
+      "authored_end_frame": 16,
+      "min_y_m": 0.3898998498916626,
+      "max_y_m": 4.0553507804870605,
+      "max_root_translation_m": 0,
+      "max_edge_stretch_p95": 1.0979794263839722,
+      "max_edge_stretch_gt5mm": 2.896070957183838,
+      "start_end_max_delta_m": 0.0
+    },
+    "sweep": {
+      "duration_s": 0.8,
+      "authored_end_frame": 21,
+      "min_y_m": 0.5252035856246948,
+      "max_y_m": 3.7104594707489014,
+      "max_root_translation_m": 0,
+      "max_edge_stretch_p95": 1.1192437410354614,
+      "max_edge_stretch_gt5mm": 3.22137188911438,
+      "start_end_max_delta_m": 0.0
+    }
+  },
+  "file": "guardian_wenyao.glb",
+  "bytes": 785804,
+  "sha256": "35f7493ad142aa5cf17bad960bafefda770be079bf52bdb115281f61f5f44cd9",
+  "triangles": 10988,
+  "mesh_count": 1,
+  "materials": 1,
+  "texture_size": [
+    1024,
+    1024
+  ],
+  "texture_count": 1,
+  "texture_mime": "image/jpeg",
+  "bone_count": 20,
+  "bone_names": [
+    "root",
+    "body01",
+    "body02",
+    "body03",
+    "body04",
+    "tail_base",
+    "tail_upper",
+    "tail_lower",
+    "rear_pelvic_L",
+    "rear_pelvic_R",
+    "head",
+    "jaw",
+    "chest_fin01_L",
+    "chest_fin02_L",
+    "chest_fin03_L",
+    "pelvic_fin_L",
+    "chest_fin01_R",
+    "chest_fin02_R",
+    "chest_fin03_R",
+    "pelvic_fin_R"
+  ],
+  "bbox_gltf_m": [
+    [
+      -3.002088785171509,
+      0.5816469192504883,
+      -3.532575845718384
+    ],
+    [
+      3.0016846656799316,
+      2.8711254596710205,
+      3.537073850631714
+    ]
+  ],
+  "ground_origin_m": [
+    0,
+    0,
+    0
+  ],
+  "nominal_body_center_y_m": 1.8,
+  "rest_mouth_tip_gltf_m": [
+    -0.0037478122394531965,
+    1.8419818878173828,
+    3.526870012283325
+  ],
+  "flying_clearance_y_m": 0.5816469192504883,
+  "geometric_edge_incidence": {
+    "1": 4,
+    "2": 16388,
+    "4": 46
+  },
+  "skin_max_weight_sum_error": 1.7881393432617188e-07,
+  "unweighted_vertices": 0,
+  "max_influences": 4,
+  "clips": {
+    "heavy": {
+      "duration_s": 0.6,
+      "sample_counts": [
+        16
+      ],
+      "sample_rate_hz": 24,
+      "root_translation_change_m": 0.0,
+      "channels": 60
+    },
+    "idle": {
+      "duration_s": 2.0,
+      "sample_counts": [
+        49
+      ],
+      "sample_rate_hz": 24,
+      "root_translation_change_m": 0.0,
+      "channels": 60
+    },
+    "run": {
+      "duration_s": 0.7,
+      "sample_counts": [
+        18
+      ],
+      "sample_rate_hz": 24,
+      "root_translation_change_m": 0.0,
+      "channels": 60
+    },
+    "sweep": {
+      "duration_s": 0.8,
+      "sample_counts": [
+        21
+      ],
+      "sample_rate_hz": 24,
+      "root_translation_change_m": 0.0,
+      "channels": 60
+    },
+    "wave": {
+      "duration_s": 0.4,
+      "sample_counts": [
+        11
+      ],
+      "sample_rate_hz": 24,
+      "root_translation_change_m": 0.0,
+      "channels": 60
+    }
+  },
+  "movement_guidance": "Swim-in-place, no foot lock. Keep root horizontally fixed. Suggested forward game speed 5.0 m/s (0.7s \u00d7 5 = 3.5m per cycle); tune to actual game without changing clip duration.",
+  "notes": [
+    "Unchanged approved shape (retopology only); source original color map preserved. One basecolor; no normal/metallic map because brief allows one atlas. Fin underside and mouth cavity have physical geometry. GLB sampling retains every 1/24 second except final fractional endpoint where required."
+  ],
+  "topology_qa": {
+    "reduced_before_jaw": {
+      "2": 16800
+    },
+    "export_rest_welded_anomalies_all_mouth": {
+      "1": {
+        "count": 4,
+        "bbox_xyz_m": [
+          [
+            -0.232755,
+            1.693951,
+            2.439128
+          ],
+          [
+            0.233742,
+            1.714806,
+            2.500982
+          ]
+        ]
+      },
+      "4": {
+        "count": 46,
+        "bbox_xyz_m": [
+          [
+            -0.232755,
+            1.71371,
+            2.491848
+          ],
+          [
+            0.233742,
+            1.837076,
+            3.519894
+          ]
+        ]
+      }
+    },
+    "explanation": "46 four-face edges are coincident upper/lower lips with capped inner surfaces in closed/rest state, exactly matching 46 deliberately cut physical jaw edges. Four one-face boundary edges are short open hinge-termination edges of lip caps; reduced source had zero open/nonmanifold edges. Rendered jaw opening shows a dark inner surface and no visible exterior body holes; no claim of globally watertight mesh."
+  },
+  "render_qa": {
+    "source": "actual final GLB re-imported Blender 4.3.2",
+    "stills_file_names": [
+      "front.png",
+      "left.png",
+      "back.png",
+      "top.png",
+      "game55.png",
+      "run_game.png",
+      "wave_game.png",
+      "heavy_game.png",
+      "sweep_game.png",
+      "jaw_idle.png",
+      "jaw_heavy.png"
+    ],
+    "motion_reel": "Wenyao_motion_reel.mp4",
+    "dimensions": [
+      384,
+      384
+    ],
+    "decoded_frames": 122,
+    "fps": 24,
+    "unique_preview_samples_12Hz": {
+      "idle": 25,
+      "run": 10,
+      "wave": 6,
+      "heavy": 9,
+      "sweep": 11
+    },
+    "video_duration_s": 5.083333,
+    "ffmpeg_decode_pass": true,
+    "review": "Visible chest fins, rear fins and split tail from 55\u00b0 and different motion peaks; no visible exterior holes in reviewed stills. Physical opening demonstrated by jaw close-up. Small internal hinge termination remains. No in-game runtime/device test."
+  }
+}

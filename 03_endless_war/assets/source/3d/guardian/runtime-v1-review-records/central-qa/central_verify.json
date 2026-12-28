@@ -1,0 +1,402 @@
+[
+  {
+    "file": "jiuwei/runtime/guardian_jiuwei.glb",
+    "sha256": "3fdc40f991db0ff8305ac45da8747c8c3c200ea2a1b7d561b63758798b38866d",
+    "bytes": 1036988,
+    "triangles": 11716,
+    "vertices": 9727,
+    "bounds_local": [
+      [
+        [
+          -2.03011155128479,
+          -0.0009378453250974417,
+          -3.3090660572052
+        ],
+        [
+          2.0385866165161133,
+          3.9026126861572266,
+          3.304500102996826
+        ]
+      ]
+    ],
+    "meshes": 1,
+    "skins": 1,
+    "materials": 1,
+    "images": [
+      {
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 215207,
+        "sha256": "b403fb273b4c1451a2393f8d720afc433d0fc7fd70d621053eb06c2d3ed07314"
+      }
+    ],
+    "bones": [
+      "root",
+      "pelvis",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "jaw",
+      "fore_L_upper",
+      "fore_L_lower",
+      "fore_L_toe",
+      "fore_R_upper",
+      "fore_R_lower",
+      "fore_R_toe",
+      "hind_L_upper",
+      "hind_L_lower",
+      "hind_L_hock",
+      "hind_L_toe",
+      "hind_R_upper",
+      "hind_R_lower",
+      "hind_R_hock",
+      "hind_R_toe",
+      "T01_Llow_01",
+      "T01_Llow_02",
+      "T01_Llow_03",
+      "T02_Lmidlower_01",
+      "T02_Lmidlower_02",
+      "T02_Lmidlower_03",
+      "T03_Lmidupper_01",
+      "T03_Lmidupper_02",
+      "T03_Lmidupper_03",
+      "T04_Lhigh_01",
+      "T04_Lhigh_02",
+      "T04_Lhigh_03",
+      "T05_center_01",
+      "T05_center_02",
+      "T05_center_03",
+      "T06_Rhigh_01",
+      "T06_Rhigh_02",
+      "T06_Rhigh_03",
+      "T07_Rmidupper_01",
+      "T07_Rmidupper_02",
+      "T07_Rmidupper_03",
+      "T08_Rmidlower_01",
+      "T08_Rmidlower_02",
+      "T08_Rmidlower_03",
+      "T09_Rlow_01",
+      "T09_Rlow_02",
+      "T09_Rlow_03"
+    ],
+    "bone_count": 48,
+    "skinned_nodes": [
+      "Guardian_jiuwei"
+    ],
+    "weight_errors": 0,
+    "maximum_weight_error": 1.1920928955078125e-07,
+    "max_influences": 4,
+    "invalid_joints": 0,
+    "nonfinite_positions": 0,
+    "geometry_edges": [
+      {
+        "geometric_boundary_edges": 4,
+        "geometric_nonmanifold_edges": 41,
+        "degenerate_triangles": 0
+      }
+    ],
+    "clips": {
+      "heavy": {
+        "duration": 0.6000000238418579,
+        "input_min": 0.0,
+        "max_samples": 15,
+        "channels": 144,
+        "min_intervals": 0.04285711050033569
+      },
+      "idle": {
+        "duration": 2.0,
+        "input_min": 0.0,
+        "max_samples": 49,
+        "channels": 144,
+        "min_intervals": 0.041666626930236816
+      },
+      "run": {
+        "duration": 0.699999988079071,
+        "input_min": 0.0,
+        "max_samples": 18,
+        "channels": 144,
+        "min_intervals": 0.041176408529281616
+      },
+      "sweep": {
+        "duration": 0.800000011920929,
+        "input_min": 0.0,
+        "max_samples": 20,
+        "channels": 144,
+        "min_intervals": 0.04210519790649414
+      },
+      "wave": {
+        "duration": 0.4000000059604645,
+        "input_min": 0.0,
+        "max_samples": 11,
+        "channels": 144,
+        "min_intervals": 0.03999997675418854
+      }
+    },
+    "checks": {
+      "triangle_budget": true,
+      "one_mesh": true,
+      "single_skin": true,
+      "one_image_1024": true,
+      "bytes_2MB": true,
+      "normalized_weights": true,
+      "finite_positions": true,
+      "five_named_clips": true,
+      "timings": true
+    },
+    "passes_all_structural": true
+  },
+  {
+    "file": "wenyao/runtime/guardian_wenyao.glb",
+    "sha256": "35f7493ad142aa5cf17bad960bafefda770be079bf52bdb115281f61f5f44cd9",
+    "bytes": 785804,
+    "triangles": 10988,
+    "vertices": 8026,
+    "bounds_local": [
+      [
+        [
+          -3.002088785171509,
+          0.5816469192504883,
+          -3.532575845718384
+        ],
+        [
+          3.0016846656799316,
+          2.8711254596710205,
+          3.537073850631714
+        ]
+      ]
+    ],
+    "meshes": 1,
+    "skins": 1,
+    "materials": 1,
+    "images": [
+      {
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 136122,
+        "sha256": "fb14b4fb20be476089b0e71dc53671c960b62aaf73450f703b91e293d78e2360"
+      }
+    ],
+    "bones": [
+      "root",
+      "body01",
+      "body02",
+      "body03",
+      "body04",
+      "tail_base",
+      "tail_upper",
+      "tail_lower",
+      "rear_pelvic_L",
+      "rear_pelvic_R",
+      "head",
+      "jaw",
+      "chest_fin01_L",
+      "chest_fin02_L",
+      "chest_fin03_L",
+      "pelvic_fin_L",
+      "chest_fin01_R",
+      "chest_fin02_R",
+      "chest_fin03_R",
+      "pelvic_fin_R"
+    ],
+    "bone_count": 20,
+    "skinned_nodes": [
+      "Wenyao_body"
+    ],
+    "weight_errors": 0,
+    "maximum_weight_error": 1.7881393432617188e-07,
+    "max_influences": 4,
+    "invalid_joints": 0,
+    "nonfinite_positions": 0,
+    "geometry_edges": [
+      {
+        "geometric_boundary_edges": 4,
+        "geometric_nonmanifold_edges": 46,
+        "degenerate_triangles": 0
+      }
+    ],
+    "clips": {
+      "heavy": {
+        "duration": 0.6000000238418579,
+        "input_min": 0.0,
+        "max_samples": 16,
+        "channels": 60,
+        "min_intervals": 0.016666710376739502
+      },
+      "idle": {
+        "duration": 2.0,
+        "input_min": 0.0,
+        "max_samples": 49,
+        "channels": 60,
+        "min_intervals": 0.041666626930236816
+      },
+      "run": {
+        "duration": 0.699999988079071,
+        "input_min": 0.0,
+        "max_samples": 18,
+        "channels": 60,
+        "min_intervals": 0.03333330154418945
+      },
+      "sweep": {
+        "duration": 0.800000011920929,
+        "input_min": 0.0,
+        "max_samples": 21,
+        "channels": 60,
+        "min_intervals": 0.008333325386047363
+      },
+      "wave": {
+        "duration": 0.4000000059604645,
+        "input_min": 0.0,
+        "max_samples": 11,
+        "channels": 60,
+        "min_intervals": 0.025000005960464478
+      }
+    },
+    "checks": {
+      "triangle_budget": true,
+      "one_mesh": true,
+      "single_skin": true,
+      "one_image_1024": true,
+      "bytes_2MB": true,
+      "normalized_weights": true,
+      "finite_positions": true,
+      "five_named_clips": true,
+      "timings": true
+    },
+    "passes_all_structural": true
+  },
+  {
+    "file": "xuangui/runtime/guardian_xuangui.glb",
+    "sha256": "e0022f749d47ef46aeb58e2bd0055fd2db166c13c3b91ee05ffbbd09ef89acee",
+    "bytes": 1230332,
+    "triangles": 11932,
+    "vertices": 9246,
+    "bounds_local": [
+      [
+        [
+          -1.9348392486572266,
+          -0.008574249222874641,
+          -3.493712902069092
+        ],
+        [
+          1.9313324689865112,
+          3.1532909870147705,
+          3.5016682147979736
+        ]
+      ]
+    ],
+    "meshes": 1,
+    "skins": 1,
+    "materials": 1,
+    "images": [
+      {
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 529797,
+        "sha256": "a08ded7603f4fc1b4b31c1ed8e8f05af5a75648373e0e8de69bfa105ba24a629"
+      }
+    ],
+    "bones": [
+      "root",
+      "shell",
+      "neck",
+      "head",
+      "jaw",
+      "tail01",
+      "tail02",
+      "tail03",
+      "tail04",
+      "tail05",
+      "tail06",
+      "tail07",
+      "tail08",
+      "tail09",
+      "fore_L_upper",
+      "fore_L_lower",
+      "fore_L_foot",
+      "hind_L_upper",
+      "hind_L_lower",
+      "hind_L_foot",
+      "fore_R_upper",
+      "fore_R_lower",
+      "fore_R_foot",
+      "hind_R_upper",
+      "hind_R_lower",
+      "hind_R_foot"
+    ],
+    "bone_count": 26,
+    "skinned_nodes": [
+      "Xuanguí_guardian_single_mesh"
+    ],
+    "weight_errors": 0,
+    "maximum_weight_error": 1.1920928955078125e-07,
+    "max_influences": 4,
+    "invalid_joints": 0,
+    "nonfinite_positions": 0,
+    "geometry_edges": [
+      {
+        "geometric_boundary_edges": 4,
+        "geometric_nonmanifold_edges": 60,
+        "degenerate_triangles": 0
+      }
+    ],
+    "clips": {
+      "heavy": {
+        "duration": 0.6000000238418579,
+        "input_min": 0.0,
+        "max_samples": 15,
+        "channels": 78,
+        "min_intervals": 0.04285711050033569
+      },
+      "idle": {
+        "duration": 2.0,
+        "input_min": 0.0,
+        "max_samples": 49,
+        "channels": 78,
+        "min_intervals": 0.041666626930236816
+      },
+      "run": {
+        "duration": 0.699999988079071,
+        "input_min": 0.0,
+        "max_samples": 18,
+        "channels": 78,
+        "min_intervals": 0.041176408529281616
+      },
+      "sweep": {
+        "duration": 0.800000011920929,
+        "input_min": 0.0,
+        "max_samples": 20,
+        "channels": 78,
+        "min_intervals": 0.04210519790649414
+      },
+      "wave": {
+        "duration": 0.4000000059604645,
+        "input_min": 0.0,
+        "max_samples": 11,
+        "channels": 78,
+        "min_intervals": 0.03999997675418854
+      }
+    },
+    "checks": {
+      "triangle_budget": true,
+      "one_mesh": true,
+      "single_skin": true,
+      "one_image_1024": true,
+      "bytes_2MB": true,
+      "normalized_weights": true,
+      "finite_positions": true,
+      "five_named_clips": true,
+      "timings": true
+    },
+    "passes_all_structural": true
+  }
+]

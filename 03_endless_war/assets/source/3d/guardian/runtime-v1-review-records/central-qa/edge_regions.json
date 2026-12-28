@@ -1,0 +1,98 @@
+{
+  "geometry_open_nonmanifold_edge_regions": {
+    "jiuwei": {
+      "counts": [
+        4,
+        41
+      ],
+      "bbox_open_m": [
+        [
+          0.081223,
+          2.407262,
+          2.764384
+        ],
+        [
+          0.235794,
+          2.499849,
+          2.956454
+        ]
+      ],
+      "bbox_nonmanifold_m": [
+        [
+          0.072691,
+          2.41515,
+          2.900504
+        ],
+        [
+          0.248172,
+          2.468282,
+          3.232582
+        ]
+      ],
+      "region": "mouth only"
+    },
+    "wenyao": {
+      "counts": [
+        4,
+        46
+      ],
+      "bbox_open_m": [
+        [
+          -0.232755,
+          1.693951,
+          2.439128
+        ],
+        [
+          0.233742,
+          1.714806,
+          2.500982
+        ]
+      ],
+      "bbox_nonmanifold_m": [
+        [
+          -0.232755,
+          1.71371,
+          2.491848
+        ],
+        [
+          0.233742,
+          1.837076,
+          3.519894
+        ]
+      ],
+      "region": "mouth only"
+    },
+    "xuangui": {
+      "counts": [
+        4,
+        60
+      ],
+      "bbox_open_m": [
+        [
+          -0.1496,
+          0.971658,
+          2.973503
+        ],
+        [
+          0.283632,
+          1.012173,
+          3.053836
+        ]
+      ],
+      "bbox_nonmanifold_m": [
+        [
+          -0.1496,
+          0.749924,
+          2.973503
+        ],
+        [
+          0.283632,
+          1.012173,
+          3.498001
+        ]
+      ],
+      "region": "mouth only"
+    }
+  },
+  "caveat": "Geometric edge counts after round(pos*1e6); intentional overlapping lips / interior mouth are not water-tight. No other regional edge counted. Direct image board and actual preview MP4 visual evidence; not real game."
+}
