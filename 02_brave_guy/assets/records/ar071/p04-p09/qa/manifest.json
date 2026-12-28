@@ -1,0 +1,104 @@
+[
+  {
+    "id": "P04",
+    "name": "brave_guy_eyeprop_P04_basketball_hoop.png",
+    "mother": "P04_v3.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "6539376e846bc49e4eed415c5ad9ec7e92060d94f38c634ebd990c7d9e1c4be4",
+    "source_sha256": "6539376e846bc49e4eed415c5ad9ec7e92060d94f38c634ebd990c7d9e1c4be4",
+    "views": 4,
+    "review": "concept only; engineering dimensions in AR071 control"
+  },
+  {
+    "id": "P05",
+    "name": "brave_guy_eyeprop_P05_assembly_stage.png",
+    "mother": "P05_v3.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "85c547a6f9c2d88c0ec209f2af2f1563682f63408f5f819de4b079b18cc718a7",
+    "source_sha256": "85c547a6f9c2d88c0ec209f2af2f1563682f63408f5f819de4b079b18cc718a7",
+    "views": 4,
+    "review": "concept only; engineering dimensions in AR071 control"
+  },
+  {
+    "id": "P06",
+    "name": "brave_guy_eyeprop_P06_cracked_gate_mirror.png",
+    "mother": "P06.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "4a95c9d993ca8c0f5f6343377563426c329f9c4782eaf2e88460ff8014adeaa2",
+    "source_sha256": "4a95c9d993ca8c0f5f6343377563426c329f9c4782eaf2e88460ff8014adeaa2",
+    "views": 4,
+    "review": "concept only; engineering dimensions in AR071 control"
+  },
+  {
+    "id": "P07",
+    "name": "brave_guy_eyeprop_P07_ancient_hollow_tree.png",
+    "mother": "P07_v2.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "cdfa751cbbc008240f3caecb00d1c179fbab4005e02b657481eaa15c71bcdb35",
+    "source_sha256": "cdfa751cbbc008240f3caecb00d1c179fbab4005e02b657481eaa15c71bcdb35",
+    "views": 4,
+    "review": "concept only; engineering dimensions in AR071 control"
+  },
+  {
+    "id": "P08",
+    "name": "brave_guy_eyeprop_P08_well_market_stall.png",
+    "mother": "P08_v2.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "c47715023fbadd856262fc1f38a91aa2ad7f32e2cfd62b84f84863cd6d925671",
+    "source_sha256": "c47715023fbadd856262fc1f38a91aa2ad7f32e2cfd62b84f84863cd6d925671",
+    "views": 8,
+    "review": "concept only; engineering dimensions in AR071 control"
+  },
+  {
+    "id": "P09",
+    "name": "brave_guy_eyeprop_P09_timeclock_reception.png",
+    "mother": "P09_v2.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "2a7d0542112a1c3c3ac00883580da460c080b54790c8c6a6fe866cf3c9ce32dd",
+    "source_sha256": "2a7d0542112a1c3c3ac00883580da460c080b54790c8c6a6fe866cf3c9ce32dd",
+    "views": 8,
+    "review": "concept only; engineering dimensions in AR071 control"
+  }
+]
