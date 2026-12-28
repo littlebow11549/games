@@ -3,6 +3,9 @@ import {PoseTransition,useNewMotion} from './motion-transition.js?v=20261226moti
 import {polishActorClip,motionTransitionSeconds} from './motion-polish.js?v=20261226motion2';
 const MOTION_V2=typeof location!=='undefined'&&useNewMotion(location.search);
 import {createEnemyFooting} from './enemy-footing.js?v=20261226duo';
+import {buildPlayerStride} from './player-stride.js?v=20261228gait1';
+import {prepareStrideSkin} from './player-skin.js?v=20261228gait1';
+const GAIT_PREVIEW = MOTION_V2 && new URLSearchParams(location.search).get('gait') === 'next';
 import {buildPlayerGait} from './player-gait.js?v=20261226duo';
 import {performances,performanceClip} from './actor-performance.js?v=20261226duo';
 import {ActorInk} from './actor-ink.js?v=20261226duo';
@@ -703,6 +706,8 @@ export class GltfVisual extends ImpactVisual {
     const model = SkeletonUtils.clone(scene);
     model.updateMatrixWorld(true); // 骨架世界矩陣要先更新，否則蒙皮模型的包圍盒會算錯
     const box = bounds || new THREE.Box3().setFromObject(model);
+    this.newStride = GAIT_PREVIEW && appearance?.player;
+    if (this.newStride) this.useStrideSkin = prepareStrideSkin(THREE, model, kind, box);
     const size = box.getSize(new THREE.Vector3());
     const scale = (appearance?.height || cfg.height || 1.5) / (size.y || 1);
     model.scale.setScalar(scale);
@@ -756,10 +761,12 @@ export class GltfVisual extends ImpactVisual {
     }
     if (['student','worker','brave','nightmare','angel_playable'].includes(kind) && !appearance?.role) {
       const source = THREE.AnimationClip.findByName(clips,cfg.clips.run);
-      const gaitKey=MOTION_V2?'playerGait/motion-v2':'playerGait';
+      const gaitKey=this.newStride?'playerGait/stride':MOTION_V2?'playerGait/motion-v2':'playerGait';
       if (source && !motion.has(gaitKey)) {
         const idle = THREE.AnimationClip.findByName(clips,cfg.clips.idle);
-        const baked=buildPlayerGait(THREE,scene,source,kind,cfg.rotationY,idle);
+        const baked=this.newStride
+          ? buildPlayerStride(THREE,scene,source,kind,cfg.rotationY)
+          : buildPlayerGait(THREE,scene,source,kind,cfg.rotationY,idle);
         if(MOTION_V2&&baked)for(const gait of Object.values(baked))gait.clip=polishActorClip(THREE,scene,gait.clip,role,'run');
         motion.set(gaitKey,baked);
       }
@@ -827,9 +834,13 @@ export class GltfVisual extends ImpactVisual {
     if (this.reactionLeft>0 && this.state==='hit') return;
     const wasRunning = this.current===this.gaits.run.action;
     const walkCyclesPerSecond = speed / (this.gaits.walk.stride * this.root.scale.z);
-    const mode = walkCyclesPerSecond > (wasRunning ? 1.88 : 1.94) ? 'run' : 'walk';
+    const threshold = this.newStride ? (wasRunning ? 2.10 : 2.20) : (wasRunning ? 1.88 : 1.94);
+    const mode = walkCyclesPerSecond > threshold ? 'run' : 'walk';
     const {action,stride,offset} = this.gaits[mode];
     if (this.current!==action) {
+      this.skinFrom = null;
+      this.skinAmount = 1;
+      this.useStrideSkin?.(1);
       const previous = wasRunning ? this.gaits.run : this.gaits.walk;
       const phase = this.current===previous.action ? this.current.time + previous.offset : 0;
       action.reset().setLoop(THREE.LoopRepeat,Infinity);
@@ -897,6 +908,15 @@ export class GltfVisual extends ImpactVisual {
     else if (this.current && this.current !== next && state==='spawn')this.current.stop();
     else if (this.current && this.current !== next) next.crossFadeFrom(this.current, this.kind==='brave' && ['dodge','skill1','skill2','skill3','ult','hit','transformArrival','burst'].includes(state) ? Math.min(0.05,dur*0.2) : 0.1, false);
     next.play();
+    // Until the interrupted stride fades out, the wrists are still extended.
+    // Restoring their original skin at frame zero pulls the hands into the hips.
+    if (this.useStrideSkin && this.skinAmount) {
+      if (this.transition?.duration) this.skinFrom = this.skinAmount;
+      else {
+        this.skinAmount = 0;
+        this.useStrideSkin(0);
+      }
+    }
     this.current = next;
   }
 
@@ -916,6 +936,15 @@ export class GltfVisual extends ImpactVisual {
     this.footing?.restore();
     this.transition?.update(dt);
     this.mixer.update(dt);
+    if (this.skinFrom) {
+      const fade = this.transition;
+      const t = fade.duration ? fade.elapsed / fade.duration : 1;
+      // A stop brings the hands back beside the hips before removing the fix.
+      const weight = this.state==='idle' ? THREE.MathUtils.smoothstep(t,.75,1) : t;
+      this.skinAmount = this.skinFrom * (1-weight);
+      this.useStrideSkin(this.skinAmount);
+      if (t>=1) this.skinFrom = null;
+    }
     if(this.current){
       const punch=this.glove&&(this.state==='attack1'||this.state==='attack2');
       if(this.glove){
