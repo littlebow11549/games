@@ -1156,3 +1156,5 @@
 - 2026-12-28：[AR-115 勇氣超人默契量表](handoffs/2026-12-28-ar115-bond-meter.md) B01–B04 原稿及日夜示意完成，0 點；待 Claude 預覽接入，不改正式版。
 
 - 2026-12-28：[勇氣超人全對話框 V2](handoffs/2026-12-28-brave-dialogue-v2.md) 46 張原稿、SVG、盤點與 opt-in 視覺預覽；不改正式預設。
+
+- 2026-12-28：[AR-116 道具 GUI 6/6 原稿及 QA](handoffs/2026-12-28-brave-ar116-item-art.md)，I05 已正式，其餘五件待 Claude 接預覽。

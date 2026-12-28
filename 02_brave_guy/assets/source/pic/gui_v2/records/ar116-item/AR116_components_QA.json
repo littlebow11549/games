@@ -1,0 +1,93 @@
+{
+  "new_png": 5,
+  "previous_I05": 1,
+  "all_state_alpha_identical": true,
+  "transparent_margin_min_px": 12,
+  "components": {
+    "brave_guy_gui_item_button_ready_v1": {
+      "size": [
+        384,
+        384
+      ],
+      "alpha_bbox": [
+        13,
+        13,
+        371,
+        371
+      ],
+      "sha256": "bceec52dd44074b972f87547a21e890200d88e87c9d59ace97f10250bc575f12",
+      "purpose": "ready；圖示區 [89,61,295,269]、底部 y278–368 文字區，外形同尺寸"
+    },
+    "brave_guy_gui_item_button_pressed_v1": {
+      "size": [
+        384,
+        384
+      ],
+      "alpha_bbox": [
+        13,
+        13,
+        371,
+        371
+      ],
+      "sha256": "d2b50b6af3b8dee58c3df3b28c2842bb85039b538c3109f81b44ecc357bd5a29",
+      "purpose": "pressed；圖示區 [89,61,295,269]、底部 y278–368 文字區，外形同尺寸"
+    },
+    "brave_guy_gui_item_button_empty_v1": {
+      "size": [
+        384,
+        384
+      ],
+      "alpha_bbox": [
+        13,
+        13,
+        371,
+        371
+      ],
+      "sha256": "a83827d354137d9a1a0b55c95b3d36cac5f93e457bda74ee9f16058bba336c28",
+      "purpose": "empty；圖示區 [89,61,295,269]、底部 y278–368 文字區，外形同尺寸"
+    },
+    "brave_guy_gui_item_glyph_empty_v1": {
+      "size": [
+        192,
+        192
+      ],
+      "alpha_bbox": [
+        20,
+        13,
+        172,
+        171
+      ],
+      "sha256": "34d8bdade36bbea365133329c1ebd74132b768ed5fe1c6f9b7be52f76ec704c0",
+      "purpose": "I04 空道具禮物盒；單色線條"
+    },
+    "brave_guy_gui_item_drop_tag_v1": {
+      "size": [
+        384,
+        192
+      ],
+      "alpha_bbox": [
+        12,
+        16,
+        371,
+        180
+      ],
+      "sha256": "e7ced74c6781fd44b432aa0e15bec18f59dc94f9ec78d6a40837054b5b8d666f",
+      "purpose": "I06 地面名牌（中央無字、下箭頭一體）"
+    },
+    "brave_guy_gui_item_card_v1": {
+      "size": [
+        640,
+        480
+      ],
+      "alpha_bbox": [
+        14,
+        14,
+        626,
+        466
+      ],
+      "9_slice": 64,
+      "sha256": "34036f79f9ff9dd58a4ec78ff419cb98ab837b9e7184dd5a772210b01bbe1b8f",
+      "status": "I05 source QA only; separate from remaining AR-116 5 items"
+    }
+  }
+}
