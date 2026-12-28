@@ -5,6 +5,7 @@ import { industry } from './master-industry.js';
 // Wasteland mine (4-1): open-cut terraces at dusk, hunter camp, the excavator searchlight, lava light
 // below the pit, the lift lighthouse, cracked walls that leak light, the miners and the sandstorm.
 import * as THREE from 'three';
+import { miners as minerModels } from './ar112.js';
 import { mergeGeometries } from '../../vendor/three/utils/BufferGeometryUtils.js';
 import { contactShadows } from './contact-shadows.js';
 import { installShutters } from './city-layer.js';
@@ -201,8 +202,8 @@ export function installMineArt(sys) {
   barBack.renderOrder = 8; barFill.renderOrder = 9;
   const green = new THREE.Color(0x86e39a), red = new THREE.Color(0xff6b4a), gold = new THREE.Color(0xf0b83c);
   const marks = instances(keep(new THREE.RingGeometry(.4, .52, 20).rotateX(-Math.PI / 2)), basic(0xc6a6ff, .9), n, 'MinerMarks');
-  const faces = sys.miners.map(() => Math.PI);
-  const drawMiners = time => {
+  const faces = sys.miners.map(() => Math.PI), crew = minerModels(sys.miners, root, keep), barY = crew ? 2.12 : 1.55;
+  const drawMiners = (time, step) => {
     const hero = g.party.active;
     const reveal = sys.lookAt > .7 ? Math.max(0, 1 - Math.max(0, sys.lookAt - 3.4) / 1.5) : 0;
     rays.material.opacity = .075 + .17 * reveal;
@@ -221,10 +222,11 @@ export function installMineArt(sys) {
       const hx = m.x + (down ? Math.sin(a) * 1 : 0), hz = m.z + (down ? Math.cos(a) * 1 : 0);
       set(heads, i, hx, top, hz, 1, 1, 1, a);
       const lit = !down && (sys.following || sys.done.shaftOpen);
-      set(rays, i, hx + Math.sin(a) * .22, top + .12, hz + Math.cos(a) * .22, lit ? 1 : 0, lit ? 1 : 0, lit ? 1 + reveal * 1.8 : 0, a, .22);
+      const lamp = crew?.lampOf(i);
+      set(rays, i, lamp ? lamp.x : hx + Math.sin(a) * .22, lamp ? lamp.y : top + .12, lamp ? lamp.z : hz + Math.cos(a) * .22, lit ? 1 : 0, lit ? 1 : 0, lit ? 1 + reveal * 1.8 : 0, a, .22);
       const show = (sys.following && (down || m.hp < m.maxHp || stage.sealed)) || sys.marked.has(m.group), k = Math.max(.001, m.hp / m.maxHp);
-      set(barBack, i, m.x, 1.55, m.z, show ? .66 : 0, 1, show ? .13 : 0);
-      set(barFill, i, m.x - .3 * (1 - k), 1.56, m.z, show ? .6 * k : 0, 1, show ? .08 : 0);
+      set(barBack, i, m.x, barY, m.z, show ? .66 : 0, 1, show ? .13 : 0);
+      set(barFill, i, m.x - .3 * (1 - k), barY + .01, m.z, show ? .6 * k : 0, 1, show ? .08 : 0);
       barFill.setColorAt(i, m.flash > 0 ? gold : k < .4 ? red : green);
       const ring = down ? 1 + .12 * Math.sin(time * 6) : sys.marked.has(m.group) && !sys.following ? 1 : 0;
       set(marks, i, m.x, .06, m.z, ring);
@@ -233,7 +235,11 @@ export function installMineArt(sys) {
     for (const mesh of [bodies, heads, rays, barBack, barFill, marks]) mesh.instanceMatrix.needsUpdate = true;
     // Instanced layers cost a draw even when every copy is scaled away, so whole layers are switched off.
     const close = sys.miners.some(m => Math.abs(m.x - hero.x) < 20 && Math.abs(m.z - hero.z) < 30);
-    bodies.visible = heads.visible = close;
+    bodies.visible = heads.visible = close && !crew;
+    if (crew) {
+      crew.draw(step, faces, { following: sys.following, looking: sys.lookAt > .7, home: !!sys.done.lift }, close);
+      crew.lamps(sys.following || sys.done.shaftOpen ? .9 + reveal : .15);
+    }
     rays.visible = close && (sys.following || !!sys.done.shaftOpen);
     barBack.visible = barFill.visible = close && anyBar;
     marks.visible = close && anyMark;
@@ -316,7 +322,7 @@ export function installMineArt(sys) {
       }
       rigs.forEach((r, i) => { const f = sys.restraints[i], broken = stage.rooms.prison.cleared || !!f?.dead; const here = near(...sys.data.restraints[i]); r.on.visible = here && !broken; r.off.visible = here && broken; });
       for (const f of sys.restraints) if (!f.dead) for (const c of f.mesh.children) if (c !== f.bar) c.visible = false;
-      drawMiners(time); dropping(); settle(dt);
+      drawMiners(time, dt); dropping(); settle(dt);
       belt.visible = beltBed.visible = near((bx0 + bx1) / 2, (bz0 + bz1) / 2, 26);
       excavatorMesh.visible = beam.visible = spot.visible = near(28, 34, 26);
       falling.visible = sys.strikes.length > 0;
@@ -335,6 +341,7 @@ export function installMineArt(sys) {
       shutters(); shadows.update();
     },
     dispose() {
+      crew?.free();
       root.removeFromParent(); for (const o of owned) o.dispose();
       if (before.fog != null) g.scene.fog.color.setHex(before.fog); if (before.bg != null) g.scene.background.setHex(before.bg);
       if (g.sun) { g.sun.color.setHex(before.sun[0]); g.sun.intensity = before.sun[1]; } if (hemi) { hemi.color.setHex(before.hemi[0]); hemi.groundColor.setHex(before.hemi[1]); hemi.intensity = before.hemi[2]; }

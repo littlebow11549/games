@@ -9,6 +9,7 @@ import { Input, keyCodeOf, systemKey, lockTouchZoom } from './core/input.js';
 import { Save } from './core/save.js';
 import { Game } from './core/game.js';
 import { prepareStageArt } from './world/stage11-art.js';
+import { prepare as prepareAr112 } from './world/ar112.js';
 import { installDev } from './core/dev.js';
 import { OrientationGate, isHandheld, deviceLandscape, mountH5 } from './core/orientation.js';
 import { loadLang, applyDom, t, hasKey } from './core/i18n.js';
@@ -235,7 +236,7 @@ async function boot() {
     const team = teamFor(save, combat.heroes.heroes, levels, id);
     const shipo = (id === '4-1' || team.includes('shipo')) && heroReady(combat.heroes.heroes, 'shipo');
     return Promise.all([
-      prepareStageArt(id, team), flags.four?.prepareStage(id),
+      prepareStageArt(id, team), flags.four?.prepareStage(id), prepareAr112(id),
       shipo && decodeAhead(['assets/runtime/pic/portraits/avatar_shipo.webp?v=' + version]),
     ]);
   };

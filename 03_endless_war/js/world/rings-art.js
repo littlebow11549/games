@@ -9,6 +9,7 @@ import { installSkyArt, prop as marbleProp, colonnade, MARBLE, SHADE, STONE, GOL
 import { ringDecks } from './ring-surfaces.js';
 import { beastMaterials } from './forge-beasts.js';
 import { zhulong, shade } from './ring-beasts.js';
+import { zhulong as torchDragon } from './ar112.js';
 import { Kit } from './storm-props.js';
 
 const TAU = Math.PI * 2, HUB = [104, 80], VIOLET = 0xb48cff, EMBER = 0xff8a4a, JADE = 0x6ff0c0, MOON = 0xffe6a6;
@@ -124,9 +125,9 @@ function extras({ sys, stage, map, root, keep, mats, basic, glow, instances, set
   const teeth = instances(arrowGeo, basic(GOLD, .85), 24, 'RimArrows', rim);
   const flame = instances(keep(new THREE.TetrahedronGeometry(.2, 0)), basic(0xffb24a), 26, 'Embers');
   // Build the studio sculpt with the rest of the level, before the boss enters.
-  const readyDragon = masterOn() ? zhulongMaster(keep, atelierOn()) : studioOn() ? zhulong(keep, creature) : null;
+  const model = torchDragon(), readyDragon = model ?? (masterOn() ? zhulongMaster(keep, atelierOn()) : studioOn() ? zhulong(keep, creature) : null);
   const atelier=atelierOn() && surface('heavens');
-  if (atelier) {
+  if (atelier && !model) {
     // Warm reflected light from the well keeps the expression legible
     // against the sunset. No extra point light or shadow pass.
     const face=readyDragon.head.getObjectByName('Face');
@@ -137,6 +138,7 @@ function extras({ sys, stage, map, root, keep, mats, basic, glow, instances, set
   return {
     actor(f) { if (f.id === 'beast05') { dragon = { f, ...(readyDragon ?? zhulong(keep, creature)) }; f.mesh.add(dragon.root); f.bar.visible = false; } },
     strike() {},
+    dispose() { model?.rig.free(); },
     update(dt, time, e, h, still) {
       const near = (x, z, d = 34) => Math.abs(x - h.x) < d && Math.abs(z - h.z) < d, id = stage.activeRoom?.id;
       wheels.forEach(q => { const push = q.dir > 0 && sys.inside && stage.sealed === 'outerN' ? .012 : .0025; if (!still) q.turn += dt * push * q.dir; q.spin.rotation.y = q.turn; });

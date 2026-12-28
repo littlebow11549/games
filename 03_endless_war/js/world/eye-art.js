@@ -5,6 +5,7 @@ import { skyMaterial, polishDeck, grounding, burnish, refractCrystal, crown, ena
 import { surface, clad, cutCrystal } from './terrain-art.js';
 // Kunlun core (5-1): marble terraces over a sea of cloud, the dragon's eye that opens and shuts below it,
 // floors made of light, gilded core guards, the mirror altar and the great crystal.
+import { guard as coreModel } from './ar112.js';
 import * as THREE from 'three';
 import { contactShadows } from './contact-shadows.js';
 import { installShutters } from './city-layer.js';
@@ -247,7 +248,7 @@ export function installSkyArt(sys, look) {
   const guard = coreGuard(mats, keep), spikeKit = new Kit();
   for (let i = 0; i < 5; i++) { const a = i * 2.4; spikeKit.drum('steel', i % 2 ? 0xb01c38 : 0x7a1230, Math.cos(a) * .2, .5, Math.sin(a) * .2, .01, .11, 1 + (i % 3) * .2, 5, 0, Math.sin(a) * .35, -Math.cos(a) * .35); }
   spikeKit.hoop('glow', RED, 0, .08, 0, .42, .045, 0, Math.PI / 2, 18);
-  const thorn = spikeKit.build(mats, keep, 'SpikeMarker', false), guards = [];
+  const thorn = spikeKit.build(mats, keep, 'SpikeMarker', false), guards = [], models = [];
   let wave = 0;
   const more = look.extras?.({ sys, stage, map, root, keep, mats, basic, glow, instances, set, box, flat, clock, rail, noise, gem, gemMat, halos, WORLDSPACE });
 
@@ -256,7 +257,7 @@ export function installSkyArt(sys, look) {
       if (f.id === 'enemy08') f.mesh.add(mech());
       if (f.id === 'prop_spike') { f.mesh.add(thorn.clone()); f.bar.visible = false; }
       more?.actor?.(f);
-      if (f.id === 'enemy10') { const body = guard(); f.mesh.add(body.root); guards.push({ f, ...body }); }
+      if (f.id === 'enemy10') { const model = coreModel(f, stage); if (model) { models.push(model); return; } const body = guard(); f.mesh.add(body.root); guards.push({ f, ...body }); }
     },
     turned() { wave = 1; },
     strike(x, z) { more?.strike?.(x, z); },
@@ -295,6 +296,7 @@ export function installSkyArt(sys, look) {
       veilMat.uniforms.dark.value += (dark - veilMat.uniforms.dark.value) * Math.min(1, dt * 4); veil.visible = veilMat.uniforms.dark.value > .02; veil.position.set(h.x, .05, h.z - 5);
       let d = 0; if (veil.visible) for (const f of g.foes) if (!f.dead && !f.def.isProp && f.room === look.dark && d < 24) f.def.isBoss ? set(embers, d++, f.x + f.face.x * 1.6, 4.1, f.z + f.face.z * 1.6, 3.2 + .4 * Math.sin(time * 5)) : set(embers, d++, f.x, f.def.height * .62, f.z, .8 + f.radius * .6);
       embers.count = d; embers.visible = d > 0; embers.instanceMatrix.needsUpdate = true;
+      for (let i = models.length; i--;) if (!models[i].tick(dt, still)) models.splice(i, 1);
       for (let i = guards.length; i--;) {
         const q = guards[i], open = q.f.open();
         if (q.f.dead) { guards.splice(i, 1); continue; }
@@ -308,6 +310,7 @@ export function installSkyArt(sys, look) {
       more?.update(dt, time, e, h, still); shutters(); shadows.update();
     },
     dispose() {
+      more?.dispose?.(); models.forEach(m => m.free());
       root.removeFromParent(); for (const o of owned) o.dispose();
       if (before.fog != null) g.scene.fog.color.setHex(before.fog); if (before.bg != null) g.scene.background.setHex(before.bg);
       if (g.sun) { g.sun.color.setHex(before.sun[0]); g.sun.intensity = before.sun[1]; } if (hemi) { hemi.color.setHex(before.hemi[0]); hemi.groundColor.setHex(before.hemi[1]); hemi.intensity = before.hemi[2]; }

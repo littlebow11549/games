@@ -37,6 +37,11 @@ export function fourMode(){
 }
 export const fourOn=()=>fourMode()!=='old';
 export const fourKeys=Object.freeze({'1-1':'mini','3-2':'kui','4-2':'pao','6-1':'di'});
+// AR-112 models: ?ar112=1 previews them (far = the lighter dragon). Without it the stand-ins stay.
+export const ar112Mode = () => {
+  const mode = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('ar112');
+  return mode === 'far' ? 'far' : mode === '1' ? 'near' : null;
+};
 const terrainMode = () => typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('terrain');
 export const terrainOn = () => ['new','art','studio','master','atelier'].includes(terrainMode());
 export const atelierOn = () => terrainMode() === 'atelier';

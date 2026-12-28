@@ -13,6 +13,7 @@ import { deckMaterial, hullMaterials, noiseMap, stream } from './storm-surfaces.
 import { Kit, INK } from './storm-props.js';
 import { forgeDecks } from './forge-surfaces.js';
 import { beastMaterials, paoxiao, yanlie } from './forge-beasts.js';
+import { yanlie as yanlieModel } from './ar112.js';
 
 const ROCK = 0xa9746a, ROCKDARK = 0x6e4648, DEEP = 0x46303a, IRON = 0x8d7f8a, EDGE = 0xfff0c2, PIPE = 0xff3b2e, WATER = 0x8fe4ff;
 const AIR = { fog: 0x2c1418, sun: [0xffc9a8, 1.9], sky: 0xd4a7b4, ground: 0x5a2418, fill: 1.2 };
@@ -298,7 +299,7 @@ export function installForgeArt(sys) {
   };
 
   let maw = null;
-  const figure = yanlie(keep, creature); figure.scale.setScalar(2); figure.visible = false; root.add(figure);
+  const actor = yanlieModel(root), figure = actor ? actor.root : yanlie(keep, creature); if (!actor) figure.scale.setScalar(2); figure.visible = false; root.add(figure);
   const climbers = instances(box, glow(0xff6a14, .95), 48, 'LavaClimb'); climbers.visible = false;
   // The beast core he swallows: carried from his hand up to his mouth before the lava starts to climb.
   const swallowed = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(.42, 1)), glow(0xd66bff, 1)); swallowed.visible = false; root.add(swallowed);
@@ -318,6 +319,7 @@ export function installForgeArt(sys) {
     flash.visible = !!m && k > .6 && k < .92 && !!live;
     if (live) maw.root.scale.setScalar(m ? (k < .66 ? .001 : .35 + .7 * Math.min(1, (k - .66) / .3)) : 1.05);
     if (m && live) {
+      const bow = actor && figure.visible ? 1 - .19 * actor.draw(k) : 1;
       figure.position.set(b.x, 0, b.z); figure.rotation.y = Math.sin(time * 18) * .05 * k;
       const lift = Math.min(1, k / .22);
       swallowed.position.set(b.x + 1.9 * (1 - lift), 2.6 + lift * 3.2, b.z + .5 + Math.sin(lift * Math.PI) * .9);
@@ -329,7 +331,7 @@ export function installForgeArt(sys) {
         const f = (i - 12) / 36, y = .3 + f * 5.6, legs = y < 2.6, lit = f < rise;
         const x = legs ? (i % 2 ? .6 : -.6) + Math.sin(i * 7.3) * .3 : Math.sin(i * 2.4) * (y > 5 ? .45 : 1.1);
         const front = legs ? .56 : y > 5 ? .66 : .7, fat = lit && rise - f < .12 ? 1.8 : 1;
-        set(climbers, i, b.x + x, y, b.z + front, lit ? .09 * fat : .001, lit ? .55 * fat : .001, .08, 0, 0, Math.sin(i * 4.1) * .8);
+        set(climbers, i, b.x + x, y * bow, b.z + front, lit ? .09 * fat : .001, lit ? .55 * fat : .001, .08, 0, 0, Math.sin(i * 4.1) * .8);
       }
       climbers.instanceMatrix.needsUpdate = true;
       flash.position.set(b.x, 2.6, b.z); const f = Math.sin(Math.max(0, Math.min(1, (k - .6) / .32)) * Math.PI); flash.scale.set(3 * f, 4 * f, 3 * f);
@@ -398,7 +400,7 @@ export function installForgeArt(sys) {
       shutters(); shadows.update();
     },
     dispose() {
-      root.removeFromParent(); for (const o of owned) o.dispose();
+      actor?.free(); root.removeFromParent(); for (const o of owned) o.dispose();
       if (before.fog != null) g.scene.fog.color.setHex(before.fog); if (before.bg != null) g.scene.background.setHex(before.bg);
       if (g.sun) { g.sun.color.setHex(before.sun[0]); g.sun.intensity = before.sun[1]; } if (hemi) { hemi.color.setHex(before.hemi[0]); hemi.groundColor.setHex(before.hemi[1]); hemi.intensity = before.hemi[2]; }
     },
