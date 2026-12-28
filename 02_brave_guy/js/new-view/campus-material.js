@@ -317,7 +317,9 @@ export function skyMaterial(map,night,authored=false){
      vec3 c=textureGrad(map,vec2(u+turn,v),dx,dy).rgb;
      #ifdef AUTHORED_SKY
      // Optional low sun over the painted sky; amount deepens the paint towards the zenith.
-     if(moon.y>.01&&amount>0.){float w=dot(n,moon),a=acos(clamp(w,-1.,1.));float lit=smoothstep(.20,.36,c.g-.55*c.b),bank=smoothstep(.012,.075,dot(textureLod(map,vec2(u+turn,v),6.).rgb-c,vec3(.3,.5,.2)));c=mix(c,mix(top*dot(c,vec3(.8,1.4,.8)),c*vec3(1.08,1.12,1.05),lit),smoothstep(6.,topAt,lat)*amount*topMix);
+     if(moon.y>.01&&amount>0.){float w=dot(n,moon),a=acos(clamp(w,-1.,1.));float lit=smoothstep(.20,.36,c.g-.55*c.b),bank=0.;vec3 wide=vec3(0.),near=vec3(0.);
+      for(int i=0;i<4;i++){float t=float(i)*1.5708+.6;vec2 q=vec2(cos(t),sin(t));wide+=textureLod(map,vec2(u+turn+q.x*.030,clamp(v+q.y*.10,.01,.99)),5.).rgb*.25;near+=textureLod(map,vec2(u+turn,v)+q*vec2(.0008,.005),2.).rgb*.25;}
+      bank=smoothstep(.0,.13,dot(wide-near,vec3(.3,.5,.2)));c=mix(c,mix(top*dot(c,vec3(.8,1.4,.8)),c*vec3(1.08,1.12,1.05),lit),smoothstep(6.,topAt,lat)*amount*topMix);
       c=mix(c,disc*vec3(1.,1.12,1.5)*(.78+.9*dot(c,vec3(.3))),bank*.8*smoothstep(3.,9.,lat)*amount);
       c=mix(c,c*vec3(1.12,.86,.62),exp(-a*2.6)*amount);c+=disc*(exp(-a*7.)*halo+smoothstep(.019,.008,a)*.8);}
      gl_FragColor=vec4(c,1.);

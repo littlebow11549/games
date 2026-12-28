@@ -188,7 +188,8 @@ if(typeof location==='undefined'||new URLSearchParams(location.search).get('atmo
 
 // AR-075 2B-3 court at golden hour, after the approved entry and boss views. ?atmo=old goes back.
 const court=()=>({
-  night:{...EYE_THEMES['1-2'].night,authored:{amount:1,top:'#7f7ad0',topMix:.95,topAt:17,moon:[-.062,.105,-1],disc:'#ffae5e',halo:.66,turn:-.34}},
+  skip:[...EYE_THEMES['1-2'].skip,'court-floodlight'],
+  night:{...EYE_THEMES['1-2'].night,authored:{amount:1,top:'#7f7ad0',topMix:.95,topAt:17,moon:[-.062,.105,-1],disc:'#ffae5e',halo:.66,turn:.04}},
   mood:{...EYE_THEMES['1-2'].mood,key:'#ffc684',sky:'#8178bc',bounce:'#b07a78',hazeLow:'#e89a62',hazeHigh:'#c08aa0',haze:430},
   lights:{...EYE_THEMES['1-2'].lights,sun:'#ffc88c',fill:'#9088d0',ground:'#70546c',sunIntensity:2.7,fillIntensity:1.0},
   paving:'#c8c2e6',courtTone:['#4e4b70','#ac6440'],backTrees:[-90,-76,46],windowGlow:2.2,mark:{...EYE_THEMES['1-2'].mark,color:'#665a96'},
