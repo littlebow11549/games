@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[勇氣超人｜BG-05 五種可操作角色走跑與急停，fe5c380 試玩，正式版維持原設定](handoffs/2026-12-26-brave-guy-motion-v2.md#bg-05)
+
 [AR-107｜第二批六房真 3D 預設 20261227ar107b2（保留石破與第一批 V2）](handoffs/2026-12-27-ar107-batch2-release.md)
 
 [無盡之戰｜EW-SHIPO.1 石破正式啟用，4-1 救援與舊存檔編隊](handoffs/2026-12-23-endless-war-shipo-v4.md)
