@@ -1,0 +1,676 @@
+[
+  {
+    "id": "T01",
+    "name": "brave_guy_eyetex_wall_1-0.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "description": "宿舍：紫灰壁紙，細星月壓紋，上段灰泥，手刷痕",
+    "section": "A",
+    "native": "T01.png",
+    "native_size": [
+      1024,
+      1536
+    ],
+    "native_sha256": "79c2be23cb4311e5507c714ee9ee1abc69f92f07cd90e9a2fcefd8cc683ff0ee",
+    "sha256": "dbf8c5d86ad914ad783ff9ae51fdd93b2a68a42085333ffba9c37cc707b83722",
+    "file": "textures/brave_guy_eyetex_wall_1-0.png",
+    "wrap_x": true,
+    "wrap_y": false,
+    "RGB_mean": [
+      200.24,
+      172.37,
+      209.05
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": null
+  },
+  {
+    "id": "T07",
+    "name": "brave_guy_eyetex_wall_3-5.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "description": "老闆辦公室：胡桃木雕花壁板，木紋清楚，金色細框",
+    "section": "A",
+    "native": "T07.png",
+    "native_size": [
+      1024,
+      1536
+    ],
+    "native_sha256": "8dabf7d8ac278894667cfe7e526e7c807c63d330e4faf473a43eef3b77640c08",
+    "sha256": "f2f4899b5bc31320a0d87c6e3d38998a730ac26c0847e79f8326bb94a6c48c78",
+    "file": "textures/brave_guy_eyetex_wall_3-5.png",
+    "wrap_x": true,
+    "wrap_y": false,
+    "RGB_mean": [
+      131.03,
+      63.3,
+      46.74
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": null
+  },
+  {
+    "id": "T10",
+    "name": "brave_guy_eyetex_wall_4-1.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "description": "董事長室：黑曜石面，斷口有層次。裂縫發光另交同名 `_glow`（黑底、只畫綠光）",
+    "section": "A",
+    "native": "T10.png",
+    "native_size": [
+      1024,
+      1536
+    ],
+    "native_sha256": "1be94480f2400769c4b58df5b06b6ab00d6918abb852c6fcc25b5fcc99d53534",
+    "sha256": "19140a53ac52ebac2c5be686bf1e6ab6675d747a6e11266f51f24ee463121ff9",
+    "file": "textures/brave_guy_eyetex_wall_4-1.png",
+    "wrap_x": true,
+    "wrap_y": false,
+    "RGB_mean": [
+      40.16,
+      73.81,
+      73.76
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": null
+  },
+  {
+    "id": "T13",
+    "name": "brave_guy_eyetex_view_sunset.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "description": "橘金夕陽，太陽在畫面正中，逆光樓影",
+    "section": "B",
+    "native": "T13.png",
+    "native_size": [
+      1536,
+      1024
+    ],
+    "native_sha256": "5d78f8b89669ffee7fade10263b31b091e20240c58a74fcccaa45d2c8091579e",
+    "sha256": "6e9efa0065b8ef725681160cffc29e62b23f6eed7b92a1efe46f9e7594678def",
+    "file": "textures/brave_guy_eyetex_view_sunset.png",
+    "wrap_x": false,
+    "wrap_y": false,
+    "RGB_mean": [
+      155.77,
+      85.73,
+      55.88
+    ],
+    "edge_x_max": null,
+    "edge_y_max": null
+  },
+  {
+    "id": "T15",
+    "name": "brave_guy_eyetex_view_campus.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "description": "從宿舍看黃昏校園：1-1 的鐘塔、紅瓦校舍、櫻花、遠山",
+    "section": "B",
+    "native": "T15.png",
+    "native_size": [
+      1536,
+      1024
+    ],
+    "native_sha256": "6ae4c6711d094b4bbeb87e4abf6808889cbda3a175618d4a481cf834f7f939f0",
+    "sha256": "373479e406587a07433829ad0e686b8032fc199890c858da9f53a0d6428d9ccf",
+    "file": "textures/brave_guy_eyetex_view_campus.png",
+    "wrap_x": false,
+    "wrap_y": false,
+    "RGB_mean": [
+      167.14,
+      127.03,
+      135.31
+    ],
+    "edge_x_max": null,
+    "edge_y_max": null
+  },
+  {
+    "id": "T16",
+    "name": "brave_guy_eyetex_view_rift.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "description": "深黑虛空、漂浮碎岩、綠色裂光",
+    "section": "B",
+    "native": "T16.png",
+    "native_size": [
+      1536,
+      1024
+    ],
+    "native_sha256": "c2ab6c25c4da4c2c7cc41ba69185c3d7eb9e968b33ba285f20c6e77f8930b79a",
+    "sha256": "d1fa0456c7df5f7a9ee654d01d28ca0264fa950ce11046a0bd50e2013bac70d3",
+    "file": "textures/brave_guy_eyetex_view_rift.png",
+    "wrap_x": false,
+    "wrap_y": false,
+    "RGB_mean": [
+      17.34,
+      44.3,
+      55.14
+    ],
+    "edge_x_max": null,
+    "edge_y_max": null
+  },
+  {
+    "id": "T17",
+    "name": "brave_guy_eyetex_art_dorm.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "description": "木框月夜校園畫",
+    "section": "C",
+    "native": "T17.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "native_sha256": "434714eac0db205761323ffdf953f460064577c796e397872c0953bea3f7c010",
+    "sha256": "8bd8852212d59c82336a44c5402c7b04643c77764eb1c895886360208538e54c",
+    "file": "textures/brave_guy_eyetex_art_dorm.png",
+    "wrap_x": false,
+    "wrap_y": false,
+    "RGB_mean": [
+      94.59,
+      88.41,
+      93.93
+    ],
+    "edge_x_max": null,
+    "edge_y_max": null
+  },
+  {
+    "id": "T22",
+    "name": "brave_guy_eyetex_art_shelf.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "description": "內嵌書櫃：書、獎座、小盆栽，層板有深度",
+    "section": "C",
+    "native": "T22.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "native_sha256": "015c6aab8fa440099fccf4c2621c761a872e56779b927748b6318701ae353447",
+    "sha256": "681fd92cbe78184459d851b57ac19f521d32954fbbfb79c76b3ca59596e7f821",
+    "file": "textures/brave_guy_eyetex_art_shelf.png",
+    "wrap_x": false,
+    "wrap_y": false,
+    "RGB_mean": [
+      94.81,
+      66.56,
+      51.16
+    ],
+    "edge_x_max": null,
+    "edge_y_max": null
+  },
+  {
+    "id": "T30",
+    "name": "brave_guy_eyetex_trim_walnut_pillar.png",
+    "size": [
+      512,
+      1536
+    ],
+    "description": "深胡桃木立柱：含柱腳、柱身、柱頭",
+    "section": "D",
+    "native": "T30.png",
+    "native_size": [
+      1024,
+      1536
+    ],
+    "native_sha256": "9a7d575ab3838a1cb52f7af307d6ec270870891379de43969970096e9b1ac5b4",
+    "sha256": "fc5e2b6c35567ff762567849e26f7d82e509464b4dda3ae201640daf2cb1c28d",
+    "file": "textures/brave_guy_eyetex_trim_walnut_pillar.png",
+    "wrap_x": false,
+    "wrap_y": false,
+    "RGB_mean": [
+      82.19,
+      42.14,
+      23.88
+    ],
+    "edge_x_max": null,
+    "edge_y_max": null
+  },
+  {
+    "id": "T31",
+    "name": "brave_guy_eyetex_trim_walnut_wainscot.png",
+    "size": [
+      1536,
+      512
+    ],
+    "description": "深胡桃木腰板，高約 1 公尺，左右可接",
+    "section": "D",
+    "native": "T31T32.png",
+    "native_size": [
+      1536,
+      1024
+    ],
+    "native_sha256": "8b190b30c301e3e12f543ca32428e6071ec72fd727bcd68e3366cf162ae74f83",
+    "sha256": "868bd4fc35f7e1947aee89406c21effb3d58f6b95cfcfcec491f897d7a989800",
+    "file": "textures/brave_guy_eyetex_trim_walnut_wainscot.png",
+    "wrap_x": true,
+    "wrap_y": false,
+    "RGB_mean": [
+      88.92,
+      45.14,
+      25.81
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": null
+  },
+  {
+    "id": "T32",
+    "name": "brave_guy_eyetex_trim_walnut_cornice.png",
+    "size": [
+      1536,
+      256
+    ],
+    "description": "深胡桃木天花線，左右可接",
+    "section": "D",
+    "native": "T31T32.png",
+    "native_size": [
+      1536,
+      1024
+    ],
+    "native_sha256": "8b190b30c301e3e12f543ca32428e6071ec72fd727bcd68e3366cf162ae74f83",
+    "sha256": "3737e1cc728d4ad37966cfe4947cca6731cb12da449a56ef5ebd34f2e0365abf",
+    "file": "textures/brave_guy_eyetex_trim_walnut_cornice.png",
+    "wrap_x": true,
+    "wrap_y": false,
+    "RGB_mean": [
+      81.96,
+      42.4,
+      24.51
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": null
+  },
+  {
+    "id": "T33",
+    "name": "brave_guy_eyetex_trim_obsidian_pillar.png",
+    "size": [
+      512,
+      1536
+    ],
+    "description": "黑曜石立柱：含柱腳、柱身、柱頭",
+    "section": "D",
+    "native": "T33.png",
+    "native_size": [
+      1024,
+      1536
+    ],
+    "native_sha256": "8a56f0723999e1a25f4939bb5e0a514de9fff04c9ace28167bf4889224f5b437",
+    "sha256": "affbb463ce9173fb87f55511b581486de4ada33bb5caa44a292a40fe716ecf78",
+    "file": "textures/brave_guy_eyetex_trim_obsidian_pillar.png",
+    "wrap_x": false,
+    "wrap_y": false,
+    "RGB_mean": [
+      15.3,
+      39.82,
+      40.96
+    ],
+    "edge_x_max": null,
+    "edge_y_max": null
+  },
+  {
+    "id": "T34",
+    "name": "brave_guy_eyetex_trim_obsidian_wainscot.png",
+    "size": [
+      1536,
+      512
+    ],
+    "description": "黑曜石腰板，高約 1 公尺，左右可接",
+    "section": "D",
+    "native": "T34T35.png",
+    "native_size": [
+      1536,
+      1024
+    ],
+    "native_sha256": "12ff1677abdda32bf57f381eb1cf9e632d6b1e67cf19682b6e9eac58864e7879",
+    "sha256": "67f5608eba58d144c2c3869d24af5d418619685ce8c7c68912262647fe52e927",
+    "file": "textures/brave_guy_eyetex_trim_obsidian_wainscot.png",
+    "wrap_x": true,
+    "wrap_y": false,
+    "RGB_mean": [
+      14.85,
+      33.8,
+      35.68
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": null
+  },
+  {
+    "id": "T35",
+    "name": "brave_guy_eyetex_trim_obsidian_cornice.png",
+    "size": [
+      1536,
+      256
+    ],
+    "description": "黑曜石天花線，左右可接",
+    "section": "D",
+    "native": "T34T35.png",
+    "native_size": [
+      1536,
+      1024
+    ],
+    "native_sha256": "12ff1677abdda32bf57f381eb1cf9e632d6b1e67cf19682b6e9eac58864e7879",
+    "sha256": "5337197bbec257164b703cd0f67ae93a37b0fbdc6d4ca75a95b1ccf6286036c8",
+    "file": "textures/brave_guy_eyetex_trim_obsidian_cornice.png",
+    "wrap_x": true,
+    "wrap_y": false,
+    "RGB_mean": [
+      16.96,
+      36.93,
+      38.8
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": null
+  },
+  {
+    "id": "T37",
+    "name": "brave_guy_eyetex_ceiling_wood.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "description": "木梁與木板",
+    "section": "E",
+    "native": "T37.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "native_sha256": "8c887bb53c69fe5d430099af9e03e27da2971ad29693c3f94b44e31dbf8ed9e9",
+    "sha256": "d7c507fe5648c936f4b9ac0637de562f48b8ed4e0df8db02c4c8d4930c2d4e33",
+    "file": "textures/brave_guy_eyetex_ceiling_wood.png",
+    "wrap_x": true,
+    "wrap_y": true,
+    "RGB_mean": [
+      105.5,
+      57.2,
+      33.69
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": 0
+  },
+  {
+    "id": "T39",
+    "name": "brave_guy_eyetex_ceiling_obsidian.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "description": "黑石斷面",
+    "section": "E",
+    "native": "T39.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "native_sha256": "cffec126e1b52d9e2685fa871f74a02d3606702ab1d548eb28d28e81874284c4",
+    "sha256": "474a20fdda5626144955d74ef9f7f6475f4c94bdbc6db7f558eafcd66a959231",
+    "file": "textures/brave_guy_eyetex_ceiling_obsidian.png",
+    "wrap_x": true,
+    "wrap_y": true,
+    "RGB_mean": [
+      27.63,
+      42.52,
+      44.6
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": 0
+  },
+  {
+    "id": "T41",
+    "name": "brave_guy_eyetex_floor_1-0.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "description": "舊木地板，板縫、磨痕、釘孔",
+    "section": "F",
+    "native": "T41.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "native_sha256": "67ddfb926d42d9577a81cf6123a336fac5bd30b49ad45cd52f9bb1d73939097a",
+    "sha256": "f968726a06a14123bd56d8b65f57f960edb88a87ba0a8258054ae8698fead6e2",
+    "file": "textures/brave_guy_eyetex_floor_1-0.png",
+    "wrap_x": true,
+    "wrap_y": true,
+    "RGB_mean": [
+      117.39,
+      77.09,
+      51.33
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": 0
+  },
+  {
+    "id": "T52",
+    "name": "brave_guy_eyetex_floor_3-5.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "description": "人字拼胡桃木",
+    "section": "F",
+    "native": "T52.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "native_sha256": "c118f610789ba1f5a0826ae52e508184a329ba5f64535c9536a8182b6cb67984",
+    "sha256": "a286a07dafe85e51bca8de8207a9b65d67905586a7cbf718490ed6f38a0a6e54",
+    "file": "textures/brave_guy_eyetex_floor_3-5.png",
+    "wrap_x": true,
+    "wrap_y": true,
+    "RGB_mean": [
+      75.9,
+      58.34,
+      50.63
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": 0
+  },
+  {
+    "id": "T55",
+    "name": "brave_guy_eyetex_floor_4-1.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "description": "黑曜石地磚，裂縫不發光",
+    "section": "F",
+    "native": "T55.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "native_sha256": "86fc7013a899dcc2f34389226ba698d64a45e0d923971f334f3c889258c9c0e6",
+    "sha256": "ca8d5ac87b00f4f3a86b13d36f4fb6b38053ee3016ac40fbcc8fd12a0b007bba",
+    "file": "textures/brave_guy_eyetex_floor_4-1.png",
+    "wrap_x": true,
+    "wrap_y": true,
+    "RGB_mean": [
+      38.08,
+      52.19,
+      52.93
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": 0
+  },
+  {
+    "id": "T56",
+    "name": "brave_guy_eyetex_surround_plank.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "description": "走道外抬高的木地板，**中性淺灰**",
+    "section": "F",
+    "native": "T56.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "native_sha256": "03f59db0664b1aa86974d2d6531ce2d27f157e0a3e232e1a1c3eaa5b4cccbcf4",
+    "sha256": "e0fb1492d41a7d95c4e8234b97b4f3c3925bff4917c9fd5da0d91021151e349e",
+    "file": "textures/brave_guy_eyetex_surround_plank.png",
+    "wrap_x": true,
+    "wrap_y": true,
+    "RGB_mean": [
+      191.03,
+      191.03,
+      191.03
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": 0
+  },
+  {
+    "id": "T60",
+    "name": "brave_guy_eyetex_kerb_wood.png",
+    "size": [
+      1536,
+      512
+    ],
+    "description": "木與金屬收邊條，同上規則",
+    "section": "F",
+    "native": "T60.png",
+    "native_size": [
+      2172,
+      724
+    ],
+    "native_sha256": "7e930e568b66d472e1dfeb26c11f73d4da89ca5d144c26d03b906bfffa117139",
+    "sha256": "8019507675646d746674177ad36fc0c2fb4e8e829144b36c0657a2225275f4dc",
+    "file": "textures/brave_guy_eyetex_kerb_wood.png",
+    "wrap_x": true,
+    "wrap_y": false,
+    "RGB_mean": [
+      190.95,
+      190.95,
+      190.95
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": null
+  },
+  {
+    "id": "T74",
+    "name": "brave_guy_eyetex_mat_fabric.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "description": "布面細織紋，中性淺灰，不要拉釦",
+    "section": "I",
+    "native": "T74.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "native_sha256": "b4253af625f922ff7ee4e8f764031d5b94c0de6e4511450007dfd1f3652bee2e",
+    "sha256": "66cb3837ea509246394adc9590fd1754e027eed25f1300bf719ce4081e0aff5a",
+    "file": "textures/brave_guy_eyetex_mat_fabric.png",
+    "wrap_x": true,
+    "wrap_y": true,
+    "RGB_mean": [
+      190.86,
+      190.86,
+      190.86
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": 0
+  },
+  {
+    "id": "T75",
+    "name": "brave_guy_eyetex_mat_stone.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "description": "奶油石磚，色差小。不要紫綠混拼",
+    "section": "I",
+    "native": "T75.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "native_sha256": "d6a768551309b98f0a184386bbcfdd95ecee24a21d33f4276636c8c291745500",
+    "sha256": "f0c79e58dd1b212e637b759fa885189720b768bf981e67e93a2ac9b83288f58b",
+    "file": "textures/brave_guy_eyetex_mat_stone.png",
+    "wrap_x": true,
+    "wrap_y": true,
+    "RGB_mean": [
+      232.92,
+      206.78,
+      171.28
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": 0
+  },
+  {
+    "id": "T80",
+    "name": "brave_guy_eyetex_mat_books.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "description": "一排排書背，高低色彩有變化，不寫字，左右可接",
+    "section": "I",
+    "native": "T80.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "native_sha256": "1ca9e1b003135c67d5dac948ac13811f1a0a345f58cd20405b4e7201a06c327e",
+    "sha256": "0b07f1bda55f4c66f32e6a66db52a2d69bd6ecf7d0ad3d4d71cb3967e941cae0",
+    "file": "textures/brave_guy_eyetex_mat_books.png",
+    "wrap_x": true,
+    "wrap_y": false,
+    "RGB_mean": [
+      117.35,
+      86.14,
+      66.49
+    ],
+    "edge_x_max": 0,
+    "edge_y_max": null
+  },
+  {
+    "id": "T10-glow",
+    "name": "brave_guy_eyetex_wall_4-1_glow.png",
+    "description": "Aligned traced green fissure emissive companion, pure black away from glow",
+    "size": [
+      1024,
+      1536
+    ],
+    "native": "T10.png",
+    "native_size": [
+      1024,
+      1536
+    ],
+    "native_sha256": "1be94480f2400769c4b58df5b06b6ab00d6918abb852c6fcc25b5fcc99d53534",
+    "file": "textures/brave_guy_eyetex_wall_4-1_glow.png",
+    "sha256": "596523ff65249f9617464344fe146f94f8eeadc586d95e7639efe420ac42ba1c",
+    "wrap_x": true,
+    "wrap_y": false,
+    "edge_x_max": 0,
+    "edge_y_max": null,
+    "RGB_mean": [
+      0.47,
+      2.26,
+      1.11
+    ]
+  }
+]

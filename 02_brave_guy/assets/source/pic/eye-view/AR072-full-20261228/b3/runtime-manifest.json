@@ -1,0 +1,340 @@
+{
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/art_chart_a.webp": {
+    "source": "brave_guy_eyetex_art_chart_a.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "36cd47d2f692105c043cc16befedc84ca14c508a5d922f8e9642c3a2cab99d89",
+    "bytes": 1033138
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/art_chart_b.webp": {
+    "source": "brave_guy_eyetex_art_chart_b.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "05fd517ba7e0fc883d2743ec6b11037c10bda935a2f07682adfe385afa714159",
+    "bytes": 1064718
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/art_lobby.webp": {
+    "source": "brave_guy_eyetex_art_lobby.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "6644424b80fa36ecd8e4f6edd4409d282c53ddfb5ce92d49799d85828f09bec0",
+    "bytes": 1700362
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/art_notes.webp": {
+    "source": "brave_guy_eyetex_art_notes.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "58cde5c9311de05ed83599c9457603831298b294591c165b6dc1ea3a4baaa609",
+    "bytes": 1469000
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/ceiling_tile.webp": {
+    "source": "brave_guy_eyetex_ceiling_tile.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "cc26379d4b656928dd79d77cd8e60b4430149b7e120170c3cf26ae91a5fb013c",
+    "bytes": 875570
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_3-0.webp": {
+    "source": "brave_guy_eyetex_floor_3-0.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "7da036d7046f8857ade1ac22f1c504efcc950ae79714e4d5ac315901d67eba5f",
+    "bytes": 980792
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_3-1.webp": {
+    "source": "brave_guy_eyetex_floor_3-1.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "2fbaf594b9ea249f2d57c7c9425c466a9bd3238ebe779e7cd4b3fe4a912b04c4",
+    "bytes": 883662
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_3-2.webp": {
+    "source": "brave_guy_eyetex_floor_3-2.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "bfb9ea911d1bc393519cabcecf9fad0a234e5f3dbf973bc3208ffd7ae8314a0e",
+    "bytes": 807426
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_3-3.webp": {
+    "source": "brave_guy_eyetex_floor_3-3.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "0d20c1ea100c038bae8f5a30bcaa01eecf84ea12447599a15bd333d257e1c5e6",
+    "bytes": 1035198
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_3-4.webp": {
+    "source": "brave_guy_eyetex_floor_3-4.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "bf066013dd3b831dd5402535230fef4d9149e86aec57cf0a054cfa5534b076b9",
+    "bytes": 1166896
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_3-7.webp": {
+    "source": "brave_guy_eyetex_floor_3-7.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "69fdccf13b5b5c42d63e06f4c75757705a76fe4edc004f6dd6a3e13fefcd7b02",
+    "bytes": 630606
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_glass.webp": {
+    "source": "brave_guy_eyetex_mat_glass.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      512,
+      512
+    ],
+    "sha256": "8bd6fb77eef664a64f428180f79982f7f4459e89aa7ce06c9c9a9568e962c133",
+    "bytes": 197666
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_plaster.webp": {
+    "source": "brave_guy_eyetex_mat_plaster.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      512,
+      512
+    ],
+    "sha256": "6dc513f75cd8f9d8152ab517e451923d43064ce1ebc07bc3705ef5ede74a089b",
+    "bytes": 226884
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_screen.webp": {
+    "source": "brave_guy_eyetex_mat_screen.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      512,
+      512
+    ],
+    "sha256": "4c3dabe43829fe189750432bfb9b387bcbefa8d5437e84eb488fd4457f689f92",
+    "bytes": 265298
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/surround_carpet.webp": {
+    "source": "brave_guy_eyetex_surround_carpet.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "8e37ccf528ed7128f83311dd14fc64193664c3f74430d5108dcf7cf7cebf8dda",
+    "bytes": 847054
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_painted_cornice.webp": {
+    "source": "brave_guy_eyetex_trim_painted_cornice.png",
+    "source_size": [
+      1536,
+      256
+    ],
+    "runtime_size": [
+      1536,
+      256
+    ],
+    "sha256": "f39fa3c876373d83524ba840594afcbd88b7c28cc778457c901bedd51cb9819d",
+    "bytes": 216142
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_painted_pillar.webp": {
+    "source": "brave_guy_eyetex_trim_painted_pillar.png",
+    "source_size": [
+      512,
+      1536
+    ],
+    "runtime_size": [
+      512,
+      1536
+    ],
+    "sha256": "5281a4c9c392361b6509f578a956044bc7b3622e21f9ea610ab2a41f5267a9ea",
+    "bytes": 573438
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_painted_wainscot.webp": {
+    "source": "brave_guy_eyetex_trim_painted_wainscot.png",
+    "source_size": [
+      1536,
+      512
+    ],
+    "runtime_size": [
+      1536,
+      512
+    ],
+    "sha256": "776cec1883084ac0831f3765ef45ce8dd5d422712bc21f5742fc9af6f317ca21",
+    "bytes": 489336
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/view_dusk.webp": {
+    "source": "brave_guy_eyetex_view_dusk.png",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "runtime_size": [
+      1536,
+      1024
+    ],
+    "sha256": "3a4dcd675063ad1a2d84bee8745c04b638872ec76e3f71a0b108c284fc2291f8",
+    "bytes": 1354882
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/view_night.webp": {
+    "source": "brave_guy_eyetex_view_night.png",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "runtime_size": [
+      1536,
+      1024
+    ],
+    "sha256": "01d961e32abb5ea98f3566ee7943554cc645f2d33242880d08db5d9cd7715028",
+    "bytes": 1539916
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/wall_3-0.webp": {
+    "source": "brave_guy_eyetex_wall_3-0.png",
+    "source_size": [
+      1024,
+      1536
+    ],
+    "runtime_size": [
+      1024,
+      1536
+    ],
+    "sha256": "ec2d68c028edb40165b71c62441c9893a2c32834ddc8fb696014c212409af30f",
+    "bytes": 1267956
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/wall_3-1.webp": {
+    "source": "brave_guy_eyetex_wall_3-1.png",
+    "source_size": [
+      1024,
+      1536
+    ],
+    "runtime_size": [
+      1024,
+      1536
+    ],
+    "sha256": "d7e830701e3aa0ca50e7a27912873d4878608604277face446c10969bae196ae",
+    "bytes": 1413508
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/wall_3-2.webp": {
+    "source": "brave_guy_eyetex_wall_3-2.png",
+    "source_size": [
+      1024,
+      1536
+    ],
+    "runtime_size": [
+      1024,
+      1536
+    ],
+    "sha256": "b1bbd1631f2bbe52f7c7d9104fdbde112fc6723390ac8c8a9e3fd5d9c90f55ed",
+    "bytes": 1429148
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/wall_3-3.webp": {
+    "source": "brave_guy_eyetex_wall_3-3.png",
+    "source_size": [
+      1024,
+      1536
+    ],
+    "runtime_size": [
+      1024,
+      1536
+    ],
+    "sha256": "dda17f2caf5c2402a6755f66000fed38936058060cc8551fce98c7db0df0840a",
+    "bytes": 1903022
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/wall_3-4.webp": {
+    "source": "brave_guy_eyetex_wall_3-4.png",
+    "source_size": [
+      1024,
+      1536
+    ],
+    "runtime_size": [
+      1024,
+      1536
+    ],
+    "sha256": "a116d77b7ee5efa0499c97e1e005836e4164934d0efb8c24e29bf6d4ba6d3981",
+    "bytes": 1847246
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/wall_3-7.webp": {
+    "source": "brave_guy_eyetex_wall_3-7.png",
+    "source_size": [
+      1024,
+      1536
+    ],
+    "runtime_size": [
+      1024,
+      1536
+    ],
+    "sha256": "b36647bd0f1aa9b828aa9f88670d5e77e65bec84a3eb938d77fa98cf57b48968",
+    "bytes": 1117372
+  }
+}

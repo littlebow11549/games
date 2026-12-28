@@ -8,7 +8,11 @@ const C=512,COLS=4;
 const PAINTED={rows:2,wall:[0,0,1,1],trim:[1,0,1,1],art:[0,1,1,1],ceiling:[1,1,1,1],glow:[2,1,1,1],accent:[3,1,1,1],banner:[3,1,1,1]};
 // With delivered textures the wall keeps its full 1024 x 1536 and brass gets a sheet of its own.
 const DELIVERED={...PAINTED,rows:5,wall:[0,2,2,3],accent:[2,2,1,1],banner:[3,2,1,1]};
-const cellsOf=p=>p.maps?DELIVERED:PAINTED;
+// Authored atlas stays <= 2048 x 4096; wall UVs retain the full 1024 x 1536 source.
+const AUTHORED={rows:8,wall:[0,0,2,3],pillar:[2,0,1,3],banner:[3,0,1,2],glow:[3,2,1,1],
+ wainscot:[0,3,3,1],trim:[3,3,1,1],cornice:[0,4,3,1],accent:[3,4,1,1],
+ ceiling:[0,5,2,2],beam:[2,5,2,2],lockers:[0,7,1,1],lightPanel:[1,7,1,1],art:[2,7,1,1]};
+const cellsOf=p=>p.sceneArt?AUTHORED:p.maps?DELIVERED:PAINTED;
 const mix=(a,b,t)=>'#'+new T.Color(a).lerp(new T.Color(b),t).getHexString();
 
 function brush(g,w,h,color,seed,{n=150,drift=.16,vertical=false}={}){
@@ -60,13 +64,21 @@ ARTS.lockers=(g,c,a)=>{
 function paintAtlas(p){
   const CELL=cellsOf(p),cv=document.createElement('canvas');cv.width=C*COLS;cv.height=C*CELL.rows;const g=cv.getContext('2d');
   const cell=(k,draw)=>{const [x,y,w,h]=CELL[k];g.save();g.translate(x*C,y*C);g.beginPath();g.rect(0,0,w*C,h*C);g.clip();draw(w*C,h*C);g.restore();};
-  cell('wall',(w,h)=>{if(p.maps){sheet(g,p.maps.wall,w,h,p.maps.wallGain);return;}brush(g,w,h,p.wall,1);WALLS[p.pattern||'plaster'](g,p.wall,p.accent);shade(g,w,h,[[0,'#1a103066'],[.16,'#1a103000'],[.72,'#1a103000'],[1,'#1a103055']]);});
-  cell('trim',(w,h)=>{brush(g,w,h,p.trim,2,{vertical:true});g.strokeStyle=mix(p.trim,'#120820',.55);g.lineWidth=14;g.strokeRect(7,7,w-14,h-14);g.strokeStyle=mix(p.trim,'#ffffff',.45);g.lineWidth=5;g.strokeRect(20,20,w-40,h-40);shade(g,w,h,[[0,'#ffffff30'],[.2,'#ffffff00'],[1,'#12082044']]);});
-  cell('art',(w,h)=>ARTS[p.art||'frame'](g,p.wall,p.accent));
-  cell('ceiling',(w,h)=>{brush(g,w,h,p.ceiling||mix(p.wall,'#1a1230',.35),3,{n:90});});
+  const a=p.sceneArt;
+  const authored=(name,w,h,tint,gain=0)=>{if(!a?.[name]?.image)return false;sheet(g,a[name].image,w,h,gain);if(tint){g.globalCompositeOperation='multiply';g.globalAlpha=p.gilt?.9:.28;g.fillStyle=p.gilt?mix(tint,'#8fd8c4',.35):tint;g.fillRect(0,0,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-over';}return true;};
+  cell('wall',(w,h)=>{if(authored('wall',w,h,null,a?.beamCeiling?.image ? .35 : (p.maps?.wallGain||0)))return;if(p.maps){sheet(g,p.maps.wall,w,h,p.maps.wallGain);return;}brush(g,w,h,p.wall,1);WALLS[p.pattern||'plaster'](g,p.wall,p.accent);shade(g,w,h,[[0,'#1a103066'],[.16,'#1a103000'],[.72,'#1a103000'],[1,'#1a103055']]);});
+  cell('trim',(w,h)=>{if(authored('pillar',w,h,p.trim))return;brush(g,w,h,p.trim,2,{vertical:true});g.strokeStyle=mix(p.trim,'#120820',.55);g.lineWidth=14;g.strokeRect(7,7,w-14,h-14);g.strokeStyle=mix(p.trim,'#ffffff',.45);g.lineWidth=5;g.strokeRect(20,20,w-40,h-40);shade(g,w,h,[[0,'#ffffff30'],[.2,'#ffffff00'],[1,'#12082044']]);});
+  cell('art',(w,h)=>{if(a?.profile.art!=='banner_treasury'&&authored('art',w,h))return;ARTS[p.art||'frame'](g,p.wall,p.accent);});
+  cell('ceiling',(w,h)=>{if(authored('beamCeiling',w,h,p.ceiling)||authored('ceiling',w,h,p.ceiling))return;brush(g,w,h,p.ceiling||mix(p.wall,'#1a1230',.35),3,{n:90});});
   cell('glow',(w,h)=>{const q=g.createRadialGradient(w/2,h/2,20,w/2,h/2,w*.72);q.addColorStop(0,'#fffdf2');q.addColorStop(1,p.lamp||'#ffe2a6');g.fillStyle=q;g.fillRect(0,0,w,h);});
-  cell('accent',(w,h)=>{if(p.maps)sheet(g,p.maps.brass,w,h,p.maps.brassGain);else brush(g,w,h,p.accent,6,{vertical:true});shade(g,w,h,[[0,'#ffffff55'],[.4,'#ffffff00'],[1,'#12082055']]);});
-  if(p.maps)cell('banner',(w,h)=>hanging(g,w,h,mix(p.wall,'#0f6a4c',.45),p.accent));
+  cell('accent',(w,h)=>{if(a&&a.profile.trim==='stone'&&authored('mat_brass',w,h,null,p.maps?.brassGain||0)){}else if(p.maps)sheet(g,p.maps.brass,w,h,p.maps.brassGain);else brush(g,w,h,p.accent,6,{vertical:true});shade(g,w,h,[[0,'#ffffff55'],[.4,'#ffffff00'],[1,'#12082055']]);});
+  if(p.maps||a)cell('banner',(w,h)=>{if(a?.profile.art==='banner_treasury'&&authored('art',w,h,null,p.gilt?.7:0))return;hanging(g,w,h,mix(p.wall,'#0f6a4c',.45),p.accent);});
+  if(a){
+    for(const name of ['pillar','wainscot','cornice'])cell(name,(w,h)=>{if(!authored(name,w,h,p.trim))brush(g,w,h,p.trim,2,{vertical:true});});
+    cell('beam',(w,h)=>{if(authored('beamCeiling',w,h,p.ceiling)||authored('cornice',w,h,p.trim))return;brush(g,w,h,p.trim,2);});
+    cell('lightPanel',(w,h)=>{if(!authored('lightPanel',w,h)){g.fillStyle=p.lamp||'#ffe2a6';g.fillRect(0,0,w,h);}if(a?.beamCeiling){g.globalCompositeOperation='multiply';g.fillStyle='#ffdc91';g.globalAlpha=.76;g.fillRect(0,0,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-over';}});
+    cell('lockers',(w,h)=>ARTS.lockers(g,p.wall,p.accent));
+  }
   const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;
   for(const name of ['wall','trim','ceiling']){const [x,y,w,h]=CELL[name];t.userData[name+'Region']=new T.Vector4(x/COLS,1-(y+h)/CELL.rows,(x+w)/COLS,1-y/CELL.rows);}
   return t;
@@ -87,7 +99,7 @@ function sheetBuilder(CELL){
 // `plain` lists stretches with furniture against them: no window, lamp or picture there.
 // `cores` are wall blocks standing out to the back of a lift or a counter.
 function wallSide(origin,along,inward,length,p,seed,{plain=[],cores=[]}={}){
-  const {quad,build}=sheetBuilder(cellsOf(p)),panes=[],sconces=[],r=rng(seed),H=p.height,at=(u,y,d)=>[origin[0]+along[0]*u+inward[0]*d,y,origin[1]+along[1]*u+inward[1]*d];
+  const {quad,build}=sheetBuilder(cellsOf(p)),panes=[],paneUvs=[],sconces=[],r=rng(seed),H=p.height,at=(u,y,d)=>[origin[0]+along[0]*u+inward[0]*d,y,origin[1]+along[1]*u+inward[1]*d];
   const N=[inward[0],0,inward[1]],A=[along[0],0,along[1]],B=[-along[0],0,-along[1]];
   const flat=(u0,u1,y0,y1,d,cell,glow,uvs)=>quad(at(u0,y0,d),at(u1,y0,d),at(u1,y1,d),at(u0,y1,d),N,cell,glow,uvs);
   const box=(u0,u1,y0,y1,d,cell,glow=0)=>{
@@ -103,6 +115,13 @@ function wallSide(origin,along,inward,length,p,seed,{plain=[],cores=[]}={}){
     if(kind==='window'){
       flat(u0,u1,0,sill,0,'wall',0,[0,0,1,sill/H]);flat(u0,u1,head,H,0,'wall',0,[0,head/H,1,1]);flat(u0,a,sill,head,0,'wall',0,[0,sill/H,.13,head/H]);flat(b,u1,sill,head,0,'wall',0,[.87,sill/H,1,head/H]);
       panes.push(at(a,sill,-deep),at(b,sill,-deep),at(b,head,-deep),at(a,sill,-deep),at(b,head,-deep),at(a,head,-deep));
+      // Authored panorama sections differ per bay, never repeat the entire image.
+      const viewName=p.sceneArt?.profile.view,firstNorth=(seed===3&&paneUvs.length===0),hash=((seed*5+i*7)%19)/18;
+      let lo=.02+hash*.62;
+      if(viewName==='view_night')lo=firstNorth?0:.23+hash*.43; // avoid repeating the moon
+      if(viewName==='view_sunset')lo=firstNorth?.33:((i+seed)%2?.02+hash*.09:.57+hash*.07); // reserve the sun
+      const hi=lo+.34;
+      paneUvs.push(lo,.02,hi,.02,hi,.98,lo,.02,hi,.98,lo,.98);
       quad(at(a,sill,-deep),at(a,sill,0),at(a,head,0),at(a,head,-deep),A,'trim',.12,[0,0,.2,1]);quad(at(b,sill,0),at(b,sill,-deep),at(b,head,-deep),at(b,head,0),B,'trim',.12,[0,0,.2,1]);
       quad(at(a,sill,0),at(b,sill,0),at(b,sill,-deep),at(a,sill,-deep),[0,1,0],'trim',.35,[0,.8,1,1]);
       const m=.055,mid=(a+b)/2,rail=sill+(head-sill)*.68;flat(mid-m,mid+m,sill,head,-deep+.07,'trim');flat(a,b,rail-m,rail+m,-deep+.075,'trim');
@@ -110,18 +129,18 @@ function wallSide(origin,along,inward,length,p,seed,{plain=[],cores=[]}={}){
     }else{
       flat(u0,u1,0,H,0,'wall');
       if(kind==='art')box(u0+w*.2,u1-w*.2,1.45,Math.min(H-1.0,1.45+w*.6),.09,'art',.10);
-      else if(kind==='lockers'){box(u0+w*.09,u1-w*.09,1.12,H-1.12,.14,'accent');flat(u0+w*.12,u1-w*.12,1.24,H-1.24,.15,'art',.06);}
+      else if(kind==='lockers'){box(u0+w*.09,u1-w*.09,1.12,H-1.12,.14,'accent');flat(u0+w*.12,u1-w*.12,1.24,H-1.24,.15,p.sceneArt?'lockers':'art',.06);}
       else if(kind==='shelf')box(u0+w*.1,u1-w*.1,.1,Math.min(H-.7,3.6),.42,'art');
       else if(kind==='lamp'){const c=(u0+u1)/2;if(p.gilt)for(const [x,y] of[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]])sconces.push(at(c+x*2.1,H*.52+y*3.1,.16));box(c-.12,c+.12,H*.42,H*.62,.20,'glow',1);box(c-.20,c+.20,H*.40,H*.42,.26,'accent');box(c-.20,c+.20,H*.62,H*.64,.26,'accent');}
       else if(kind==='banner')box(u0+w*.3,u1-w*.3,H*.34,H-.7,.07,'banner');
     }
-    if(p.gilt){box(u0,u1,0,.90,.07,'wall');box(u0,u1,.90,.98,.10,'accent');box(u0,u1,0,.14,.10,'accent');}else box(u0,u1,0,p.wainscot??.95,.07,'trim');
+    if(p.gilt){box(u0,u1,0,.90,.07,'wall');box(u0,u1,.90,.98,.10,'accent');box(u0,u1,0,.14,.10,'accent');}else box(u0,u1,0,p.wainscot??.95,.07,p.sceneArt?'wainscot':'trim');
   }
-  for(let i=0;i<=n;i++){const u=Math.min(length-.24,Math.max(.24,i*w));box(u-.24,u+.24,0,H-.3,.24,'trim');box(u-.32,u+.32,0,.38,.32,'accent');box(u-.32,u+.32,H-.72,H-.46,.32,'accent');}
-  for(const [a,b,d] of cores){box(a,b,0,H,d,'wall');box(a-.07,b+.07,0,p.wainscot??.95,d+.07,'trim');box(a-.10,b+.10,H-.52,H,d+.10,'trim');}
-  box(0,length,H-.42,H,.38,'trim');
+  for(let i=0;i<=n;i++){const u=Math.min(length-.24,Math.max(.24,i*w));box(u-.24,u+.24,0,H-.3,.24,p.sceneArt?'pillar':'trim');box(u-.32,u+.32,0,.38,.32,'accent');box(u-.32,u+.32,H-.72,H-.46,.32,'accent');}
+  for(const [a,b,d] of cores){box(a,b,0,H,d,'wall');box(a-.07,b+.07,0,p.wainscot??.95,d+.07,p.sceneArt?'wainscot':'trim');box(a-.10,b+.10,H-.52,H,d+.10,p.sceneArt?'cornice':'trim');}
+  box(0,length,H-.42,H,.38,p.sceneArt?'cornice':'trim');
   if(r()<2)box(0,length,H-.52,H-.42,.42,'accent');
-  const glass=panes.length?new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(panes.flat(),3)):null;
+  const glass=panes.length?new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(panes.flat(),3)).setAttribute('uv',new T.Float32BufferAttribute(paneUvs,2)):null;
   // Lamp light on the wall itself: one soft card per sconce, in triangle order.
   const halo=sconces.length?new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(sconces.flat(),3)).setAttribute('uv',new T.Float32BufferAttribute(sconces.flatMap((_,i)=>[[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]][i%6]),2)):null;
   return {geometry:build(),glass,halo};
@@ -142,12 +161,12 @@ export function buildRoom([x0,z0,x1,z1],p,backs={}){
   for(let i=-over;i<nx+over;i++)for(let j=-over;j<nz+over;j++){
     const a=x0+i*sx,b=z0+j*sz;panel(a,b,a+sx,b+sz,H,'ceiling',0);
     if((i+j+20)%2===0){
-      panel(a+sx*.28,b+sz*.18,a+sx*.72,b+sz*.82,H-.05,'glow',lit);
+      panel(a+sx*.28,b+sz*.18,a+sx*.72,b+sz*.82,H-.05,p.sceneArt&&!p.gilt?'lightPanel':'glow',lit);
       if(p.gilt){const f=.11,y=H-.10,x0=a+sx*.28,x1=a+sx*.72,z0=b+sz*.18,z1=b+sz*.82;panel(x0-f,z0-f,x1+f,z0,y,'accent',.45);panel(x0-f,z1,x1+f,z1+f,y,'accent',.45);panel(x0-f,z0,x0,z1,y,'accent',.45);panel(x1,z0,x1+f,z1,y,'accent',.45);}
     }
   }
-  for(let i=-1;i<=nx+1;i++){const x=x0+i*sx,z0=Z0,z1=Z1;panel(x-.16,z0,x+.16,z1,H-.34,'trim',0);if(p.gilt)for(const e of[-.16,.13])panel(x+e,z0,x+e+.03,z1,H-.345,'accent',.3);quad([x-.16,H-.34,z0],[x-.16,H-.34,z1],[x-.16,H,z1],[x-.16,H,z0],[-1,0,0],'trim',0,[0,0,.2,1]);quad([x+.16,H-.34,z1],[x+.16,H-.34,z0],[x+.16,H,z0],[x+.16,H,z1],[1,0,0],'trim',0,[0,0,.2,1]);}
-  for(let j=-1;j<=nz+1;j++){const z=z0+j*sz,x0=X0,x1=X1;panel(x0,z-.12,x1,z+.12,H-.26,'trim',0);if(p.gilt)for(const e of[-.12,.09])panel(x0,z+e,x1,z+e+.03,H-.265,'accent',.3);quad([x1,H-.26,z-.12],[x0,H-.26,z-.12],[x0,H,z-.12],[x1,H,z-.12],[0,0,-1],'trim',0,[0,0,.2,1]);quad([x0,H-.26,z+.12],[x1,H-.26,z+.12],[x1,H,z+.12],[x0,H,z+.12],[0,0,1],'trim',0,[0,0,.2,1]);}
+  for(let i=-1;i<=nx+1;i++){const x=x0+i*sx,z0=Z0,z1=Z1;panel(x-.16,z0,x+.16,z1,H-.34,p.sceneArt?'beam':'trim',0);if(p.gilt)for(const e of[-.16,.13])panel(x+e,z0,x+e+.03,z1,H-.345,'accent',.3);quad([x-.16,H-.34,z0],[x-.16,H-.34,z1],[x-.16,H,z1],[x-.16,H,z0],[-1,0,0],p.sceneArt?'beam':'trim',0,[0,0,.2,1]);quad([x+.16,H-.34,z1],[x+.16,H-.34,z0],[x+.16,H,z0],[x+.16,H,z1],[1,0,0],p.sceneArt?'beam':'trim',0,[0,0,.2,1]);}
+  for(let j=-1;j<=nz+1;j++){const z=z0+j*sz,x0=X0,x1=X1;panel(x0,z-.12,x1,z+.12,H-.26,p.sceneArt?'beam':'trim',0);if(p.gilt)for(const e of[-.12,.09])panel(x0,z+e,x1,z+e+.03,H-.265,'accent',.3);quad([x1,H-.26,z-.12],[x0,H-.26,z-.12],[x0,H,z-.12],[x1,H,z-.12],[0,0,-1],p.sceneArt?'beam':'trim',0,[0,0,.2,1]);quad([x0,H-.26,z+.12],[x1,H-.26,z+.12],[x1,H,z+.12],[x0,H,z+.12],[0,0,1],p.sceneArt?'beam':'trim',0,[0,0,.2,1]);}
   return {atlas,sides,ceiling:build()};
 }
 

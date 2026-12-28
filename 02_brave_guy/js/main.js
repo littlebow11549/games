@@ -25,8 +25,8 @@ const musouPreview = motionRoutePreview && new URLSearchParams(location.search).
 let stagePack=null;
 async function prepareScene(id){
   const pack=id==='1-1'
-    ? await (await import('./new-view/campus-stage.js?v=20261228prop8')).prepareCampusView({renderer,quality:Q()})
-    : await (await import('./new-view/eye-stage.js?v=20261228prop8')).prepareEyeStage(id,{renderer,quality:Q()});
+    ? await (await import('./new-view/campus-stage.js?v=20261228hall1')).prepareCampusView({renderer,quality:Q()})
+    : await (await import('./new-view/eye-stage.js?v=20261228hall1')).prepareEyeStage(id,{renderer,quality:Q()});
   stagePack={id,pack};
 }
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261227rush1';

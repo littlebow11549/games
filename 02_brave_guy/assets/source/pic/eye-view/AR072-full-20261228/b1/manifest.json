@@ -1,0 +1,327 @@
+[
+  {
+    "id": "T11",
+    "file": "brave_guy_eyetex_view_day.png",
+    "dims": [
+      1536,
+      1024
+    ],
+    "sha256": "0af004a0699321bea58b2bdc9e821c74fdb00bb5edbd44381db833d1112756b3",
+    "mode": "RGB",
+    "native": "native/day.png",
+    "native_dims": [
+      1536,
+      1024
+    ],
+    "tile": null,
+    "qa": {},
+    "mean_brightness": 0.5749,
+    "min_brightness": 0.0258,
+    "mean_chroma": 0.2403,
+    "postprocess": "3-1、3-7 白天城市；3-6 無窗，不用此圖"
+  },
+  {
+    "id": "T23",
+    "file": "brave_guy_eyetex_banner_treasury.png",
+    "dims": [
+      1024,
+      2048
+    ],
+    "sha256": "2490c5cc741c25ce61c5e49b44b0d85021800d4280668f57e19c70a33f02b221",
+    "mode": "RGB",
+    "native": "native/banner.png",
+    "native_dims": [
+      887,
+      1774
+    ],
+    "tile": null,
+    "qa": {},
+    "mean_brightness": 0.182,
+    "min_brightness": 0.0028,
+    "mean_chroma": 0.1614,
+    "postprocess": "887×1774 原圖局部布邊原像素延展，保留內部紋理與徽記；上下反射布褶，未放大"
+  },
+  {
+    "id": "T24",
+    "file": "brave_guy_eyetex_trim_stone_pillar.png",
+    "dims": [
+      512,
+      1536
+    ],
+    "sha256": "f4fdc1c7f7384c51b6a710f0a62d71b5e443340251103bf59cbd129ab1b16f62",
+    "mode": "RGB",
+    "native": "native/pillar.png",
+    "native_dims": [
+      724,
+      2172
+    ],
+    "tile": null,
+    "qa": {},
+    "mean_brightness": 0.7431,
+    "min_brightness": 0.4667,
+    "mean_chroma": 0.0,
+    "postprocess": "石柱背景外白區以各列鄰近石材延伸，原生比例縮小"
+  },
+  {
+    "id": "T25",
+    "file": "brave_guy_eyetex_trim_stone_wainscot.png",
+    "dims": [
+      1536,
+      512
+    ],
+    "sha256": "1257a2a998c4c67f6ddb49bbffdd2b7956f466798ae0fe3740ed976398f73b8f",
+    "mode": "RGB",
+    "native": "native/trim.png",
+    "native_dims": [
+      1536,
+      1024
+    ],
+    "tile": "brave_guy_eyetex_trim_stone_wainscot_tiled.png",
+    "qa": {
+      "axis_1": {
+        "seam_mean_abs": 0.0,
+        "adjacent_mean_abs": 4.0816,
+        "pass": true
+      }
+    },
+    "mean_brightness": 0.7431,
+    "min_brightness": 0.2431,
+    "mean_chroma": 0.0,
+    "postprocess": "雙層母圖選上部腰板，縮高至規格"
+  },
+  {
+    "id": "T26",
+    "file": "brave_guy_eyetex_trim_stone_cornice.png",
+    "dims": [
+      1536,
+      256
+    ],
+    "sha256": "43b4f8ac60d5bc8b7428713bb696407865721f4c1e01ee1574d7d5ded0282b53",
+    "mode": "RGB",
+    "native": "native/cornice.png",
+    "native_dims": [
+      1536,
+      1024
+    ],
+    "tile": "brave_guy_eyetex_trim_stone_cornice_tiled.png",
+    "qa": {
+      "axis_1": {
+        "seam_mean_abs": 0.0,
+        "adjacent_mean_abs": 2.457,
+        "pass": true
+      }
+    },
+    "mean_brightness": 0.7431,
+    "min_brightness": 0.4549,
+    "mean_chroma": 0.0,
+    "postprocess": "母圖選第一條，保留原生寬 1536，縮高至 256"
+  },
+  {
+    "id": "T36",
+    "file": "brave_guy_eyetex_ceiling_coffer.png",
+    "dims": [
+      1024,
+      1024
+    ],
+    "sha256": "2d0e55364f170ec519cf2cc4b42a3949f0bd81ebe1d92c68fddc36571118934a",
+    "mode": "RGB",
+    "native": "native/coffer.png",
+    "native_dims": [
+      1254,
+      1254
+    ],
+    "tile": "brave_guy_eyetex_ceiling_coffer_tiled.png",
+    "qa": {
+      "axis_0": {
+        "seam_mean_abs": 0.0,
+        "adjacent_mean_abs": 1.6413,
+        "pass": true
+      },
+      "axis_1": {
+        "seam_mean_abs": 0.0,
+        "adjacent_mean_abs": 1.4512,
+        "pass": true
+      }
+    },
+    "mean_brightness": 0.7431,
+    "min_brightness": 0.502,
+    "mean_chroma": 0.0,
+    "postprocess": "3-1 通用石膏藻井"
+  },
+  {
+    "id": "T36-3-6",
+    "file": "brave_guy_eyetex_ceiling_beam_3-6.png",
+    "dims": [
+      1024,
+      1024
+    ],
+    "sha256": "24735c226a63ff1076fdaca74d915a13ef8237807f55b196f4842f62562a8bef",
+    "mode": "RGB",
+    "native": "native/vault.png",
+    "native_dims": [
+      1254,
+      1254
+    ],
+    "tile": "brave_guy_eyetex_ceiling_beam_3-6_tiled.png",
+    "qa": {
+      "axis_0": {
+        "seam_mean_abs": 0.0,
+        "adjacent_mean_abs": 2.5373,
+        "pass": true
+      },
+      "axis_1": {
+        "seam_mean_abs": 0.0,
+        "adjacent_mean_abs": 2.3284,
+        "pass": true
+      }
+    },
+    "mean_brightness": 0.1713,
+    "min_brightness": 0.0381,
+    "mean_chroma": 0.0674,
+    "postprocess": "3-6 墨綠格梁黃銅窄邊，四牆無窗、不含燈光"
+  },
+  {
+    "id": "T40",
+    "file": "brave_guy_eyetex_light_panel.png",
+    "dims": [
+      1024,
+      1024
+    ],
+    "sha256": "00ef1932255fbcd857f19b41bd8c855a62fd594757d173d840564c551447659d",
+    "mode": "RGB",
+    "native": "native/panel.png",
+    "native_dims": [
+      1041,
+      1511
+    ],
+    "tile": null,
+    "qa": {},
+    "mean_brightness": 0.8481,
+    "min_brightness": 0.1014,
+    "mean_chroma": 0.0351,
+    "postprocess": "母圖依 2.0×2.9 公尺比例繪製後映射方形 UV"
+  },
+  {
+    "id": "T57",
+    "file": "brave_guy_eyetex_surround_stone.png",
+    "dims": [
+      1024,
+      1024
+    ],
+    "sha256": "652a1a2a504d130cd1898497a5fab95fe49c3409e1b878cfd6b4ca48948d4fd4",
+    "mode": "RGB",
+    "native": "native/surround.png",
+    "native_dims": [
+      1254,
+      1254
+    ],
+    "tile": "brave_guy_eyetex_surround_stone_tiled.png",
+    "qa": {
+      "axis_0": {
+        "seam_mean_abs": 0.0,
+        "adjacent_mean_abs": 1.6364,
+        "pass": true
+      },
+      "axis_1": {
+        "seam_mean_abs": 0.0,
+        "adjacent_mean_abs": 1.2332,
+        "pass": true
+      }
+    },
+    "mean_brightness": 0.7431,
+    "min_brightness": 0.651,
+    "mean_chroma": 0.0,
+    "postprocess": "中性石材、低反差"
+  },
+  {
+    "id": "T59",
+    "file": "brave_guy_eyetex_kerb_stone.png",
+    "dims": [
+      1536,
+      512
+    ],
+    "sha256": "19a86ef5995ed536627527862ae419c41d77f8703821250f349c7a0dbbbae9c8",
+    "mode": "RGB",
+    "native": "native/trim.png",
+    "native_dims": [
+      1536,
+      1024
+    ],
+    "tile": "brave_guy_eyetex_kerb_stone_tiled.png",
+    "qa": {
+      "axis_1": {
+        "seam_mean_abs": 0.0,
+        "adjacent_mean_abs": 3.4499,
+        "pass": true
+      }
+    },
+    "mean_brightness": 0.7432,
+    "min_brightness": 0.451,
+    "mean_chroma": 0.0,
+    "postprocess": "雙層母圖下部路緣 1536×484；上下邊反射延展 14px，未放大"
+  },
+  {
+    "id": "T72",
+    "file": "brave_guy_eyetex_mat_metal.png",
+    "dims": [
+      1024,
+      1024
+    ],
+    "sha256": "4fa50d5cda0b195aeae08b60634e62ce0ae6ba8070e10673ac40dbca29d37c6b",
+    "mode": "RGB",
+    "native": "native/metal.png",
+    "native_dims": [
+      1254,
+      1254
+    ],
+    "tile": "brave_guy_eyetex_mat_metal_tiled.png",
+    "qa": {
+      "axis_0": {
+        "seam_mean_abs": 0.0,
+        "adjacent_mean_abs": 1.7368,
+        "pass": true
+      },
+      "axis_1": {
+        "seam_mean_abs": 0.0,
+        "adjacent_mean_abs": 0.6239,
+        "pass": true
+      }
+    },
+    "mean_brightness": 0.3797,
+    "min_brightness": 0.3511,
+    "mean_chroma": 0.1277,
+    "postprocess": "深灰藍金屬，控制亮度不低於 35%"
+  },
+  {
+    "id": "T73",
+    "file": "brave_guy_eyetex_mat_wood.png",
+    "dims": [
+      1024,
+      1024
+    ],
+    "sha256": "bebb4fc1c94db9795776820e4d79db672d6d3860cc276cdc1f3d40a62f96c9dc",
+    "mode": "RGB",
+    "native": "native/wood.png",
+    "native_dims": [
+      1254,
+      1254
+    ],
+    "tile": "brave_guy_eyetex_mat_wood_tiled.png",
+    "qa": {
+      "axis_0": {
+        "seam_mean_abs": 0.0,
+        "adjacent_mean_abs": 1.0997,
+        "pass": true
+      },
+      "axis_1": {
+        "seam_mean_abs": 0.0,
+        "adjacent_mean_abs": 3.3454,
+        "pass": true
+      }
+    },
+    "mean_brightness": 0.3891,
+    "min_brightness": 0.2867,
+    "mean_chroma": 0.4518,
+    "postprocess": "暖棕縱向木紋"
+  }
+]

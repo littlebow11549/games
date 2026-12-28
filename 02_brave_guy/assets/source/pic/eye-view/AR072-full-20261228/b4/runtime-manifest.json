@@ -1,0 +1,249 @@
+{
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/bark_common.webp": {
+    "source": "brave_guy_eyetex_bark_common.png",
+    "source_size": [
+      512,
+      1024
+    ],
+    "runtime_size": [
+      512,
+      1024
+    ],
+    "sha256": "6a45a0c61d23dff54c6b9518192e922a94c8683574814f82c7f0b883575e3f57",
+    "bytes": 643132
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/bark_forest.webp": {
+    "source": "brave_guy_eyetex_bark_forest.png",
+    "source_size": [
+      512,
+      1024
+    ],
+    "runtime_size": [
+      512,
+      1024
+    ],
+    "sha256": "bff6f0a1609a4412bb2f8ef5b7c56da875ebe903ad0b2d0f9acd1a976566c72d",
+    "bytes": 679944
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/court_surface.webp": {
+    "source": "brave_guy_eyetex_court_surface.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "1bbcb80d17945a8afcf3f5188c2d1f90a074464d2d0b6bc680ec33dafcd57ab4",
+    "bytes": 688446
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_1-2_v2.webp": {
+    "source": "brave_guy_eyetex_floor_1-2_v2.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "d6c0572959cef4f1c6a13c1c1339ec0d76106d142e21137714085564d6c1ad98",
+    "bytes": 1337756
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_1-3.webp": {
+    "source": "brave_guy_eyetex_floor_1-3.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "b35ef8e171b17726f533221842e1c0b0433ce9f2d4bdd3e3592933fca90c53c7",
+    "bytes": 1594328
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_1-4.webp": {
+    "source": "brave_guy_eyetex_floor_1-4.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "92f745e1c17728d23cace95c8f2b2d8b3fbccd17f9c6cc8744050d03a0377396",
+    "bytes": 1210914
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_2-1.webp": {
+    "source": "brave_guy_eyetex_floor_2-1.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "be43d271761f0c07292a9c106ad20e1d58ae9e7a6c191a41b019718b795b14b5",
+    "bytes": 1335534
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_2-2_v2.webp": {
+    "source": "brave_guy_eyetex_floor_2-2_v2.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "3afd40bb071c5994fe8798329cde07a3566ccef49c5b88e35c458a784f0baa40",
+    "bytes": 1199920
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/foliage_night.webp": {
+    "source": "brave_guy_eyetex_foliage_night.png",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "runtime_size": [
+      1536,
+      1024
+    ],
+    "sha256": "84dbdb56e8cb95987e1905ca0064b8cd0608437becd9d09147e558a6c791176f",
+    "bytes": 1026380
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/ground_checker_v2.webp": {
+    "source": "brave_guy_eyetex_ground_checker_v2.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "4484d6861a45565b52e78b4f415301603028f45b4d8392618ceaecbd9d83532c",
+    "bytes": 696550
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/ground_grass_v2.webp": {
+    "source": "brave_guy_eyetex_ground_grass_v2.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "2630a79e9a34d67c3aa00bfb888e89fbf491edd18f1cf1cc1ee9663cf97b06d3",
+    "bytes": 1343786
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_bark_dark.webp": {
+    "source": "brave_guy_eyetex_mat_bark_dark.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      512,
+      512
+    ],
+    "sha256": "ea41bcc2906b24af88ba6b01939fb9d3a9adad5ca38c4d3452d321f57e085a2d",
+    "bytes": 255670
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_canvas.webp": {
+    "source": "brave_guy_eyetex_mat_canvas.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      512,
+      512
+    ],
+    "sha256": "fff9dbe0cb6846082e9b320e65c4d098141ceaf109b8f20ae565d12a43fdeb6b",
+    "bytes": 357514
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_rooftile.webp": {
+    "source": "brave_guy_eyetex_mat_rooftile.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      512,
+      512
+    ],
+    "sha256": "080aeab5b6b7ea8d163ba1bea770c019f8606939a177124c5ec4dc7540d5eacd",
+    "bytes": 288148
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/sky_1-2.webp": {
+    "source": "brave_guy_eyetex_sky_1-2.png",
+    "source_size": [
+      4096,
+      640
+    ],
+    "runtime_size": [
+      4096,
+      640
+    ],
+    "sha256": "42028006a14dead65fecc6534ab2b54ea4ddcdb1c90f7b311b2ec546ba454df7",
+    "bytes": 1855726
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/sky_1-4.webp": {
+    "source": "brave_guy_eyetex_sky_1-4.png",
+    "source_size": [
+      4096,
+      640
+    ],
+    "runtime_size": [
+      4096,
+      640
+    ],
+    "sha256": "d3b2a6ab03bc1d5c9c1c6b543eb5811cac0a82187dce75aab832517f1b11c392",
+    "bytes": 2120696
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/sky_2-1.webp": {
+    "source": "brave_guy_eyetex_sky_2-1.png",
+    "source_size": [
+      4096,
+      640
+    ],
+    "runtime_size": [
+      4096,
+      640
+    ],
+    "sha256": "b691384981fca965fb0aff4cca51f397d824a5b94fcc54b7ee10aff940633695",
+    "bytes": 1722926
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/sky_2-2_v2.webp": {
+    "source": "brave_guy_eyetex_sky_2-2_v2.png",
+    "source_size": [
+      4096,
+      640
+    ],
+    "runtime_size": [
+      4096,
+      640
+    ],
+    "sha256": "644456a127ff5fbf5c5b04c3bc7132b51c61f36c84f4b7125ca61420f10b41af",
+    "bytes": 1739804
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/water_ripple.webp": {
+    "source": "brave_guy_eyetex_water_ripple.png",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "sha256": "a4a24b8d129d42e40fd79fecd70a80db23c7bf1ad37178e01bc5af1eff98a377",
+    "bytes": 298420
+  }
+}

@@ -1,0 +1,1 @@
+26/26 textures PASS exact dimensions, RGB/no alpha, sRGB ICC, SHA-256, input scale <= 1.0. Wrap: 18 horizontal, 10 vertical; max edge delta =0. 2×2 visual review of representative walls/floors completed; no in-game testing.

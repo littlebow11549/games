@@ -1,0 +1,208 @@
+[
+  {
+    "id": "1-1",
+    "mode": "old",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "1-1",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.32,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 495.5089666467477,
+        "wx": 0,
+        "wz": 39,
+        "hp": 1200,
+        "form": "student",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "folaidiKing",
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Sunny Campus | maze collision anchor",
+        "1-1 | Campus at eye level",
+        "Rush | locked passage"
+      ],
+      "render": {
+        "frame": 20,
+        "calls": 39,
+        "triangles": 138703,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "1-1",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 1.02,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 490.2447941818683,
+        "wx": 0,
+        "wz": -40,
+        "hp": 1200,
+        "form": "student",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 1
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [],
+    "ok": true
+  },
+  {
+    "id": "3-6",
+    "mode": "old",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-6",
+        "enemies": 0,
+        "fighting": 0,
+        "time": 0.65,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.26948636153674,
+        "wx": 0,
+        "wz": 27.75,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "qianBiz",
+      "bossSpawned": false,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Sunny Campus | maze collision anchor",
+        "3-6 | Eye level",
+        "Rush | locked passage"
+      ],
+      "render": {
+        "frame": 106,
+        "calls": 30,
+        "triangles": 117715,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "3-6",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 1.35,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 493.4664848031977,
+        "wx": 1.5,
+        "wz": -7.25,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 1
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [],
+    "ok": true
+  },
+  {
+    "id": "4-1",
+    "mode": "old",
+    "entry": {
+      "state": {
+        "phase": "playing",
+        "stage": "4-1",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 0.68,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 494.24786920328825,
+        "wx": 0,
+        "wz": -0.8461538461538458,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "boss": "incubus",
+      "bossSpawned": true,
+      "roots": [
+        "Actor contact shadows",
+        "GlowFx",
+        "GlowShade",
+        "SpeedLines",
+        "Sunny Campus | maze collision anchor",
+        "4-1 | Eye level"
+      ],
+      "render": {
+        "frame": 197,
+        "calls": 21,
+        "triangles": 114864,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "boss": {
+      "state": {
+        "phase": "playing",
+        "stage": "4-1",
+        "enemies": 1,
+        "fighting": 1,
+        "time": 1.33,
+        "dialog": false
+      },
+      "hero": {
+        "x": 195,
+        "y": 495.3752623748328,
+        "wx": 0,
+        "wz": -0.8461538461538458,
+        "hp": 1200,
+        "form": "worker",
+        "character": "brave",
+        "burst": 0
+      },
+      "bossSpawned": true,
+      "foes": 1
+    },
+    "errors": [],
+    "bad": [],
+    "warnings": [],
+    "sceneMaps": [],
+    "ok": true
+  }
+]

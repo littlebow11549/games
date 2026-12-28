@@ -1,0 +1,206 @@
+[
+  {
+    "filename": "brave_guy_atmo_1-0_boss.png",
+    "plate": "plate_1-0_boss.webp",
+    "plate_sha256": "2aafa18ce63b576a797b23eebdf425d8d8b3b28059ed4a2d0e3684069ca90a22",
+    "native_size": [
+      940,
+      1672
+    ],
+    "native_sha256": "0948e6c92dda3b9f3fde0fc64f3d7052ad0cd3b575b4cc7f3544ba1eece15b19",
+    "target_size": [
+      941,
+      1672
+    ],
+    "target_sha256": "aa08f070dd8dcc750b6482004a99d6fd5adf487f73c48f79a9b1a48e87cec5be",
+    "conversion": "copy rightmost column 1px; no resize",
+    "original_pixels_preserved": true
+  },
+  {
+    "filename": "brave_guy_atmo_1-0_entry.png",
+    "plate": "plate_1-0_entry.webp",
+    "plate_sha256": "6344b6c87a909b49c988f1e2cccb052de74d2e1cac359de8733cc1e673173049",
+    "native_size": [
+      940,
+      1672
+    ],
+    "native_sha256": "5f09e577745b25e554d2d8140c9a87de8d921e483eef39276c646f2e2f1db639",
+    "target_size": [
+      941,
+      1672
+    ],
+    "target_sha256": "97a700b5d87adf2d5875cb2dbd0b7ad14be80aa8fcd9393b1c22d105c751ac71",
+    "conversion": "copy rightmost column 1px; no resize",
+    "original_pixels_preserved": true
+  },
+  {
+    "filename": "brave_guy_atmo_1-1_boss.png",
+    "plate": "plate_1-1_boss.webp",
+    "plate_sha256": "fbed93b65e2ec604943f54d8aa657032d635104b45aea459af0657f1148af84b",
+    "native_size": [
+      940,
+      1672
+    ],
+    "native_sha256": "d2e761dcdee1906e7f1ccc105d14b6f7aaf578d919b8c38a5bf3134a0fbff05b",
+    "target_size": [
+      941,
+      1672
+    ],
+    "target_sha256": "d938eb0f5c2b1bf1fd707425c4bd56e3abeffe7044f3b07f57c283b0e99703c1",
+    "conversion": "copy rightmost column 1px; no resize",
+    "original_pixels_preserved": true
+  },
+  {
+    "filename": "brave_guy_atmo_1-1_entry.png",
+    "plate": "plate_1-1_entry.webp",
+    "plate_sha256": "e5987d8f6c47f13e62ce107fe0e0d6521c85276946c94ec8d653036117eb8394",
+    "native_size": [
+      940,
+      1672
+    ],
+    "native_sha256": "9dec2f8519e5ff868eba64e799a2e2c144295a17cdd46b87888ca976336963b7",
+    "target_size": [
+      941,
+      1672
+    ],
+    "target_sha256": "7576e436310f50012911b811be68a76a70550c949d311fad326ee15ae8bcc3d5",
+    "conversion": "copy rightmost column 1px; no resize",
+    "original_pixels_preserved": true
+  },
+  {
+    "filename": "brave_guy_atmo_1-3_boss.png",
+    "plate": "plate_1-3_boss.webp",
+    "plate_sha256": "84db1ff1faa004e426f81dd6b580d6f3a4d88bee9b50e5d16a146ef3df7466c6",
+    "native_size": [
+      940,
+      1672
+    ],
+    "native_sha256": "429a8a1d2ba5af68e6797a066aa3deec54d2d2e40b929955474b2f638742502e",
+    "target_size": [
+      941,
+      1672
+    ],
+    "target_sha256": "7917c12c55183fecab62324af463080b1163d052920f70067fd5af92db25ff90",
+    "conversion": "copy rightmost column 1px; no resize",
+    "original_pixels_preserved": true
+  },
+  {
+    "filename": "brave_guy_atmo_1-3_entry.png",
+    "plate": "plate_1-3_entry.webp",
+    "plate_sha256": "73bba3312d858247ea2033a635ea997a24a2938a41b0281b09fcd0bad8d00ae9",
+    "native_size": [
+      940,
+      1672
+    ],
+    "native_sha256": "0933b0f6817e74695479d61268250c470ded2e07cde6be98b910df2018b50160",
+    "target_size": [
+      941,
+      1672
+    ],
+    "target_sha256": "915e89d3285d2f970cc7d7f927a18b247a0e606ecbb4967bd46f89789136ef24",
+    "conversion": "copy rightmost column 1px; no resize",
+    "original_pixels_preserved": true
+  },
+  {
+    "filename": "brave_guy_atmo_1-4_boss.png",
+    "plate": "plate_1-4_boss.webp",
+    "plate_sha256": "56d7e2c046580251db48854d06480c12a0c8f8d399b1a3f141836f36572cda9e",
+    "native_size": [
+      940,
+      1672
+    ],
+    "native_sha256": "6eeb11e4bd4d64f7032d8748c67c8e6d5ddd2ac05714fd14f91d4e4cbba0d29f",
+    "target_size": [
+      941,
+      1672
+    ],
+    "target_sha256": "4289fff18fafc436cf10e85d8e6ea3e1dbc6656a42ff6f9fb93b7f4943ee754b",
+    "conversion": "copy rightmost column 1px; no resize",
+    "original_pixels_preserved": true
+  },
+  {
+    "filename": "brave_guy_atmo_1-4_entry.png",
+    "plate": "plate_1-4_entry.webp",
+    "plate_sha256": "1ff7e4f8b46daaa9dcf32b49ca3ef5caa6874a19509d5ae1632b3793ed20e3ba",
+    "native_size": [
+      940,
+      1672
+    ],
+    "native_sha256": "226d1058731e004724e3f202958ce147265b023a32e36e3e0314bf62bc1cfd30",
+    "target_size": [
+      941,
+      1672
+    ],
+    "target_sha256": "cc88636602ea2b3ad2ba294f49518a4a009bda7ad4e2dd63bf444565d6cb35d7",
+    "conversion": "copy rightmost column 1px; no resize",
+    "original_pixels_preserved": true
+  },
+  {
+    "filename": "brave_guy_atmo_2-1_boss.png",
+    "plate": "plate_2-1_boss.webp",
+    "plate_sha256": "6da4eaf23b2f7c21706e8421f6af125930e2298b8825d39f15e33151e1839599",
+    "native_size": [
+      940,
+      1673
+    ],
+    "native_sha256": "688571638b0285a6571929479b8fe36797afe7b1a67b0f06dd4e6f41467a913c",
+    "target_size": [
+      941,
+      1672
+    ],
+    "target_sha256": "66b86057613c08bf841f9d7f783b90dd6683df13e5f36c457d69eba6a5e7f844",
+    "conversion": "crop bottom 1px; copy edge if needed; no resize",
+    "original_pixels_preserved": true
+  },
+  {
+    "filename": "brave_guy_atmo_2-1_entry.png",
+    "plate": "plate_2-1_entry.webp",
+    "plate_sha256": "775f4f79ccb1d1ddee9a15dc290ecfda332fda397efd806e2ba2b4f3b4db5945",
+    "native_size": [
+      940,
+      1672
+    ],
+    "native_sha256": "fa819d7effb1ddbc984afa74d3e1da47e30b96b758a7fe87c76565b7a1bb5e04",
+    "target_size": [
+      941,
+      1672
+    ],
+    "target_sha256": "614369e2d13ee601e74a24925c2418744c90d4e440abfd8b44bf6677f7ed3e9e",
+    "conversion": "copy rightmost column 1px; no resize",
+    "original_pixels_preserved": true
+  },
+  {
+    "filename": "brave_guy_atmo_3-0_boss.png",
+    "plate": "plate_3-0_boss.webp",
+    "plate_sha256": "423b804dc8d1aa1ed184623ea9fddb2d6a8ed5964f2909131498f83e73213424",
+    "native_size": [
+      940,
+      1672
+    ],
+    "native_sha256": "ad7a69951e96e2ac87275fc1018b9e19b7ca0848f608bdbf82f7f56d4d9c80c7",
+    "target_size": [
+      941,
+      1672
+    ],
+    "target_sha256": "6d6533f8187230b4615b514dd1e46210c20e01bbb635e81f4e7b864b5d80432a",
+    "conversion": "copy rightmost column 1px; no resize",
+    "original_pixels_preserved": true
+  },
+  {
+    "filename": "brave_guy_atmo_3-0_entry.png",
+    "plate": "plate_3-0_entry.webp",
+    "plate_sha256": "aaa7b3c86fb8fcabdee48b6df191b40015720e050cc3b0c42285569b734287c0",
+    "native_size": [
+      940,
+      1672
+    ],
+    "native_sha256": "9fbb7f3c44d5e5c4b1323835952ba39fffe4085c1a8a8d63c5a59c1065745bb0",
+    "target_size": [
+      941,
+      1672
+    ],
+    "target_sha256": "f7c687383aef7c53a5b81e98f0e2a5e3ef279eaae9c2d0d2036f813cdb155bfb",
+    "conversion": "copy rightmost column 1px; no resize",
+    "original_pixels_preserved": true
+  }
+]

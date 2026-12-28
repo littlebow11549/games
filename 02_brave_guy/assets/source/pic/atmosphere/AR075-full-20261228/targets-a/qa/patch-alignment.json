@@ -1,0 +1,566 @@
+[
+  {
+    "file": "brave_guy_atmo_1-0_boss.png",
+    "patches": {
+      "head": {
+        "offset_px": [
+          1,
+          0
+        ],
+        "edge_NCC": 0.626,
+        "window": [
+          424,
+          855,
+          94,
+          82
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "body": {
+        "offset_px": [
+          0,
+          0
+        ],
+        "edge_NCC": 0.578,
+        "window": [
+          431,
+          930,
+          80,
+          130
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "feet": {
+        "offset_px": [
+          0,
+          1
+        ],
+        "edge_NCC": 0.672,
+        "window": [
+          412,
+          1025,
+          115,
+          105
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      }
+    }
+  },
+  {
+    "file": "brave_guy_atmo_1-0_entry.png",
+    "patches": {
+      "head": {
+        "offset_px": [
+          -1,
+          1
+        ],
+        "edge_NCC": 0.603,
+        "window": [
+          424,
+          855,
+          94,
+          82
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "body": {
+        "offset_px": [
+          0,
+          0
+        ],
+        "edge_NCC": 0.529,
+        "window": [
+          431,
+          930,
+          80,
+          130
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "feet": {
+        "offset_px": [
+          0,
+          0
+        ],
+        "edge_NCC": 0.575,
+        "window": [
+          412,
+          1025,
+          115,
+          105
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      }
+    }
+  },
+  {
+    "file": "brave_guy_atmo_1-1_boss.png",
+    "patches": {
+      "head": {
+        "offset_px": [
+          0,
+          2
+        ],
+        "edge_NCC": 0.743,
+        "window": [
+          424,
+          855,
+          94,
+          82
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "body": {
+        "offset_px": [
+          0,
+          3
+        ],
+        "edge_NCC": 0.703,
+        "window": [
+          431,
+          930,
+          80,
+          130
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "feet": {
+        "offset_px": [
+          0,
+          3
+        ],
+        "edge_NCC": 0.721,
+        "window": [
+          412,
+          1025,
+          115,
+          105
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      }
+    }
+  },
+  {
+    "file": "brave_guy_atmo_1-1_entry.png",
+    "patches": {
+      "head": {
+        "offset_px": [
+          0,
+          1
+        ],
+        "edge_NCC": 0.627,
+        "window": [
+          424,
+          855,
+          94,
+          82
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "body": {
+        "offset_px": [
+          0,
+          1
+        ],
+        "edge_NCC": 0.622,
+        "window": [
+          431,
+          930,
+          80,
+          130
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "feet": {
+        "offset_px": [
+          0,
+          1
+        ],
+        "edge_NCC": 0.719,
+        "window": [
+          412,
+          1025,
+          115,
+          105
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      }
+    }
+  },
+  {
+    "file": "brave_guy_atmo_1-3_boss.png",
+    "patches": {
+      "head": {
+        "offset_px": [
+          0,
+          1
+        ],
+        "edge_NCC": 0.603,
+        "window": [
+          424,
+          855,
+          94,
+          82
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "body": {
+        "offset_px": [
+          0,
+          1
+        ],
+        "edge_NCC": 0.627,
+        "window": [
+          431,
+          930,
+          80,
+          130
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "feet": {
+        "offset_px": [
+          -1,
+          1
+        ],
+        "edge_NCC": 0.703,
+        "window": [
+          412,
+          1025,
+          115,
+          105
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      }
+    }
+  },
+  {
+    "file": "brave_guy_atmo_1-3_entry.png",
+    "patches": {
+      "head": {
+        "offset_px": [
+          0,
+          1
+        ],
+        "edge_NCC": 0.566,
+        "window": [
+          424,
+          855,
+          94,
+          82
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "body": {
+        "offset_px": [
+          1,
+          2
+        ],
+        "edge_NCC": 0.632,
+        "window": [
+          431,
+          930,
+          80,
+          130
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "feet": {
+        "offset_px": [
+          0,
+          2
+        ],
+        "edge_NCC": 0.735,
+        "window": [
+          412,
+          1025,
+          115,
+          105
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      }
+    }
+  },
+  {
+    "file": "brave_guy_atmo_1-4_boss.png",
+    "patches": {
+      "head": {
+        "offset_px": [
+          0,
+          2
+        ],
+        "edge_NCC": 0.523,
+        "window": [
+          424,
+          855,
+          94,
+          82
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "body": {
+        "offset_px": [
+          1,
+          1
+        ],
+        "edge_NCC": 0.478,
+        "window": [
+          431,
+          930,
+          80,
+          130
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "feet": {
+        "offset_px": [
+          0,
+          1
+        ],
+        "edge_NCC": 0.307,
+        "window": [
+          412,
+          1025,
+          115,
+          105
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      }
+    }
+  },
+  {
+    "file": "brave_guy_atmo_1-4_entry.png",
+    "patches": {
+      "head": {
+        "offset_px": [
+          -2,
+          1
+        ],
+        "edge_NCC": 0.511,
+        "window": [
+          424,
+          855,
+          94,
+          82
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "body": {
+        "offset_px": [
+          1,
+          2
+        ],
+        "edge_NCC": 0.576,
+        "window": [
+          431,
+          930,
+          80,
+          130
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "feet": {
+        "offset_px": [
+          0,
+          1
+        ],
+        "edge_NCC": 0.692,
+        "window": [
+          412,
+          1025,
+          115,
+          105
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      }
+    }
+  },
+  {
+    "file": "brave_guy_atmo_2-1_boss.png",
+    "patches": {
+      "head": {
+        "offset_px": [
+          -1,
+          1
+        ],
+        "edge_NCC": 0.839,
+        "window": [
+          424,
+          855,
+          94,
+          82
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "body": {
+        "offset_px": [
+          0,
+          1
+        ],
+        "edge_NCC": 0.683,
+        "window": [
+          431,
+          930,
+          80,
+          130
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "feet": {
+        "offset_px": [
+          0,
+          1
+        ],
+        "edge_NCC": 0.796,
+        "window": [
+          412,
+          1025,
+          115,
+          105
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      }
+    }
+  },
+  {
+    "file": "brave_guy_atmo_2-1_entry.png",
+    "patches": {
+      "head": {
+        "offset_px": [
+          0,
+          0
+        ],
+        "edge_NCC": 0.76,
+        "window": [
+          424,
+          855,
+          94,
+          82
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "body": {
+        "offset_px": [
+          0,
+          1
+        ],
+        "edge_NCC": 0.721,
+        "window": [
+          431,
+          930,
+          80,
+          130
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "feet": {
+        "offset_px": [
+          0,
+          1
+        ],
+        "edge_NCC": 0.772,
+        "window": [
+          412,
+          1025,
+          115,
+          105
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      }
+    }
+  },
+  {
+    "file": "brave_guy_atmo_3-0_boss.png",
+    "patches": {
+      "head": {
+        "offset_px": [
+          0,
+          1
+        ],
+        "edge_NCC": 0.658,
+        "window": [
+          424,
+          855,
+          94,
+          82
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "body": {
+        "offset_px": [
+          0,
+          2
+        ],
+        "edge_NCC": 0.618,
+        "window": [
+          431,
+          930,
+          80,
+          130
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "feet": {
+        "offset_px": [
+          0,
+          3
+        ],
+        "edge_NCC": 0.362,
+        "window": [
+          412,
+          1025,
+          115,
+          105
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      }
+    }
+  },
+  {
+    "file": "brave_guy_atmo_3-0_entry.png",
+    "patches": {
+      "head": {
+        "offset_px": [
+          0,
+          1
+        ],
+        "edge_NCC": 0.704,
+        "window": [
+          424,
+          855,
+          94,
+          82
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "body": {
+        "offset_px": [
+          0,
+          2
+        ],
+        "edge_NCC": 0.713,
+        "window": [
+          431,
+          930,
+          80,
+          130
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      },
+      "feet": {
+        "offset_px": [
+          0,
+          3
+        ],
+        "edge_NCC": 0.631,
+        "window": [
+          412,
+          1025,
+          115,
+          105
+        ],
+        "note": "approximate patch alignment; lighting and redrawing can lower confidence"
+      }
+    }
+  }
+]

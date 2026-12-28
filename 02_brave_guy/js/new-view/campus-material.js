@@ -2,7 +2,7 @@
 // see-through zone between camera and hero live here, so every prop answers to the same sun.
 import * as T from '../../vendor/three/three.module.min.js';
 
-import {MATERIAL_DETAIL} from './surface-detail.js?v=20261228prop8';
+import {MATERIAL_DETAIL} from './surface-detail.js?v=20261228hall1';
 import {WATER_DETAIL} from './water-detail.js';
 
 export const SUN=new T.Vector3(-.62,.56,.60).normalize();
@@ -122,6 +122,9 @@ uniform vec3 lampTone;varying float vLamp;
 #ifdef LEAF_TONE
 uniform vec2 leafTone;uniform vec3 bloomTone;
 #endif
+#ifdef WALL_GLOW
+uniform sampler2D wallGlow;uniform vec4 glowRegion;
+#endif
 #ifdef WALL_DETAIL
 uniform sampler2D wallDetail,trimDetail;uniform vec4 wallRegion,trimRegion,ceilingRegion;
 float region(vec2 p,vec4 r){return step(r.x,p.x)*step(r.y,p.y)*step(p.x,r.z)*step(p.y,r.w);}
@@ -171,6 +174,11 @@ void main(){
  shade+=bounce*.10*max(0.,-facing);
  vec3 lit=t.rgb*vTint*(shade+key*sun*(.42+.40*max(facing,0.)));
  lit=mix(lit,t.rgb*1.06*paneTone,clamp(vGlow,0.,1.));
+ #ifdef WALL_GLOW
+ vec2 uvGlow=(vUv-glowRegion.xy)/(glowRegion.zw-glowRegion.xy);
+ float inWall=step(0.,uvGlow.x)*step(0.,uvGlow.y)*step(uvGlow.x,1.)*step(uvGlow.y,1.);
+ lit+=texture2D(wallGlow,clamp(uvGlow,vec2(.002),vec2(.998))).rgb*inWall*1.45;
+ #endif
  #endif
  #ifdef LAMPS
  lit+=t.rgb*vTint*lampTone*vLamp;
@@ -211,7 +219,11 @@ vec3 paving(){
  if(lane>.5&&abs(x)<2.2){
   float e=abs(x);
   if(e>1.62){col=grad(map,vec2(w.y*.21,(e-1.62)/3.5),vec2(.21)).rgb*.96;return col*(1.-.45*(1.-smoothstep(0.,.05,e-1.62)));}
+  #ifdef AUTHORED_CHECKER
+  return grad(checker,vec2(x+1.62,w.y)/2.4,vec2(.416667)).rgb;
+  #else
   return grad(checker,vec2(x+1.62,w.y)/2.16,vec2(.463)).rgb;
+  #endif
  }
  return grad(map,w*.158,vec2(.158)).rgb;
 }
@@ -220,7 +232,11 @@ void main(){
  vec2 g=(vW.xz-area.xy)*area.zw;vec3 s=texture2D(soil,g).rgb;
  vec3 N=normalize(vN);
  #ifdef GRASS
+ #ifdef AUTHORED_GRASS
+ vec3 col=texture2D(map,vW.xz*.25).rgb;
+ #else
  vec3 col=texture2D(map,vW.xz*.19).rgb;
+ #endif
  float broad=texture2D(map,vW.xz*.021+.3).g;
  col=mix(col,col*vec3(1.32,1.16,.62),smoothstep(.30,.52,broad)*.55);
  col=mix(col*vec3(.70,.84,.74),col,smoothstep(.16,.36,broad));
@@ -246,18 +262,18 @@ void main(){
 }`;
 
 const base=()=>Object.fromEntries(Object.entries(shared));
-export function propMaterial(map,{card=false,upright=false,side,detail,trim,tone}={}){
-  const defines=MATERIAL_DETAIL&&!card?{SURFACE_DETAIL:''}:{};if(detail)defines.WALL_DETAIL='';if(card)defines.CARD='';if(upright)defines.UPRIGHT='';if(lampCount)defines.LAMPS=lampCount;if(card&&tone)defines.LEAF_TONE='';
+export function propMaterial(map,{card=false,upright=false,side,detail,trim,tone,wallGlow}={}){
+  const defines=MATERIAL_DETAIL&&!card?{SURFACE_DETAIL:''}:{};if(detail)defines.WALL_DETAIL='';if(wallGlow)defines.WALL_GLOW='';if(card)defines.CARD='';if(upright)defines.UPRIGHT='';if(lampCount)defines.LAMPS=lampCount;if(card&&tone)defines.LEAF_TONE='';
   return new T.ShaderMaterial({name:card?'Campus foliage':'Campus prop',defines,vertexShader:vertex,fragmentShader:prop,
-    uniforms:{...base(),...(tone?{leafTone:{value:new T.Vector2(tone[0],tone[1])},bloomTone:{value:new T.Vector3(...(tone[2]||[.50,.74,.66]))}}:{}),map:{value:map},wallDetail:{value:detail||blank},trimDetail:{value:trim||detail||blank},wallRegion:{value:map?.userData.wallRegion||new T.Vector4(0,0,1,1)},trimRegion:{value:map?.userData.trimRegion||new T.Vector4(0,0,0,0)},ceilingRegion:{value:map?.userData.ceilingRegion||new T.Vector4(0,0,0,0)}},side:side??(card?T.DoubleSide:T.FrontSide),toneMapped:false});
+    uniforms:{...base(),...(tone?{leafTone:{value:new T.Vector2(tone[0],tone[1])},bloomTone:{value:new T.Vector3(...(tone[2]||[.50,.74,.66]))}}:{}),map:{value:map},wallGlow:{value:wallGlow||blank},glowRegion:{value:map?.userData.wallRegion||new T.Vector4(0,0,1,1)},wallDetail:{value:detail||blank},trimDetail:{value:trim||detail||blank},wallRegion:{value:map?.userData.wallRegion||new T.Vector4(0,0,1,1)},trimRegion:{value:map?.userData.trimRegion||new T.Vector4(0,0,0,0)},ceilingRegion:{value:map?.userData.ceilingRegion||new T.Vector4(0,0,0,0)}},side:side??(card?T.DoubleSide:T.FrontSide),toneMapped:false});
 }
-export function groundMaterial(map,{grass=false,checker=blank,soil=blank,area,plazas,tone}){
-  return new T.ShaderMaterial({name:grass?'Campus grass':'Campus paving',defines:{...(grass?{GRASS:''}:{}),...(MATERIAL_DETAIL?{SURFACE_DETAIL:''}:{}),...(tone?{TURF_TONE:''}:{})},vertexShader:vertex,fragmentShader:ground,
+export function groundMaterial(map,{grass=false,checker=blank,soil=blank,area,plazas,tone,authoredGrass=false,authoredChecker=false}){
+  return new T.ShaderMaterial({name:grass?'Campus grass':'Campus paving',defines:{...(grass?{GRASS:''}:{}),...(authoredGrass?{AUTHORED_GRASS:''}:{}),...(authoredChecker?{AUTHORED_CHECKER:''}:{}),...(MATERIAL_DETAIL?{SURFACE_DETAIL:''}:{}),...(tone?{TURF_TONE:''}:{})},vertexShader:vertex,fragmentShader:ground,
     uniforms:{...base(),...(tone?{turfTone:c(tone)}:{}),map:{value:map},checker:{value:checker},soil:{value:soil},area:{value:area},plaza:{value:plazas}},toneMapped:false});
 }
 // `pool` is standing water: ripples in world space, no banks, the deep tone given by the stage.
 export function waterMaterial(pool,shore,waterArt){
-  if(MATERIAL_DETAIL)return new T.ShaderMaterial({name:pool?'Detailed pond':'Detailed stream',defines:pool?{POOL:''}:{},vertexShader:vertex,toneMapped:false,uniforms:{...base(),map:{value:blank},deep:{value:new T.Color(pool||'#0b4b54')},waterArt:{value:waterArt||blank},waterReady:{value:waterArt?1:0},shoreMap:{value:shore?.map||blank},shoreArea:{value:shore?.area||new T.Vector4(0,0,1,1)}},fragmentShader:light+WATER_DETAIL});
+  if(MATERIAL_DETAIL||waterArt)return new T.ShaderMaterial({name:pool?'Detailed pond':'Detailed stream',defines:pool?{POOL:''}:{},vertexShader:vertex,toneMapped:false,uniforms:{...base(),map:{value:blank},deep:{value:new T.Color(pool||'#0b4b54')},waterArt:{value:waterArt||blank},waterReady:{value:waterArt?1:0},shoreMap:{value:shore?.map||blank},shoreArea:{value:shore?.area||new T.Vector4(0,0,1,1)}},fragmentShader:light+WATER_DETAIL});
   return new T.ShaderMaterial({name:pool?'Still water':'Campus stream',defines:pool?{POOL:''}:{},vertexShader:vertex,toneMapped:false,uniforms:{...base(),map:{value:blank},deep:{value:new T.Color(pool||'#000')}},fragmentShader:light+`
   uniform vec3 deep;
   float cell(vec2 p){vec2 i=floor(p),f=fract(p);float m=1.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 o=vec2(float(x),float(y)),h=fract(sin(vec2(dot(i+o,vec2(127.1,311.7)),dot(i+o,vec2(269.5,183.3))))*43758.5);m=min(m,length(o+.5+.42*sin(time*.9+6.28*h)-f));}return m;}
@@ -284,10 +300,10 @@ export function waterMaterial(pool,shore,waterArt){
   }`});
 }
 // `night` recolours the same painted sky: {low, high, amount, stars, glow, moon}.
-export function skyMaterial(map,night){
+export function skyMaterial(map,night,authored=false){
   const n=night||{};
   // Equirectangular strip, -5 to 51.25 degrees; the zenith continues its top colour.
-  return new T.ShaderMaterial({name:'Campus horizon',defines:n.clouds?{CLOUDS:''}:{},depthWrite:false,depthTest:true,side:T.BackSide,toneMapped:false,uniforms:{map:{value:map},time:shared.time,low:c(n.low??'#000000'),high:c(n.high??'#ffffff'),glow:c(n.glow??'#000000'),amount:{value:n.amount??0},stars:{value:n.stars??0},top:c(n.top??'#000000'),topMix:{value:n.top?n.topMix??1:0},topAt:{value:n.topAt??34},disc:c(n.disc??'#fff2d6'),halo:{value:n.halo??.30},moon:{value:n.moon?new T.Vector3(...n.moon).normalize():new T.Vector3(0,-1,0)}},
+  return new T.ShaderMaterial({name:'Campus horizon',defines:authored?{AUTHORED_SKY:''}:n.clouds?{CLOUDS:''}:{},depthWrite:false,depthTest:true,side:T.BackSide,toneMapped:false,uniforms:{map:{value:map},time:shared.time,low:c(n.low??'#000000'),high:c(n.high??'#ffffff'),glow:c(n.glow??'#000000'),amount:{value:n.amount??0},stars:{value:n.stars??0},top:c(n.top??'#000000'),topMix:{value:n.top?n.topMix??1:0},topAt:{value:n.topAt??34},disc:c(n.disc??'#fff2d6'),halo:{value:n.halo??.30},moon:{value:n.moon?new T.Vector3(...n.moon).normalize():new T.Vector3(0,-1,0)}},
     vertexShader:'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
     fragmentShader:`varying vec3 d;uniform sampler2D map;uniform float time,amount,stars,topMix,topAt,halo;uniform vec3 low,high,glow,moon,top,disc;
     float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -299,6 +315,11 @@ export function skyMaterial(map,night){
      float u=atan(n.x,-n.z)/6.2831853+.5;vec2 dx=vec2(dFdx(u),dFdx(v)),dy=vec2(dFdy(u),dFdy(v));
      dx.x-=floor(dx.x+.5);dy.x-=floor(dy.x+.5);
      vec3 c=textureGrad(map,vec2(u,v),dx,dy).rgb;
+     #ifdef AUTHORED_SKY
+     gl_FragColor=vec4(c,1.);
+     #include <colorspace_fragment>
+     return;
+     #endif
      c=mix(c,vec3(.075,.29,.68),smoothstep(38.,72.,lat));
      vec3 s=normalize(vec3(-.62,.56,.60));c+=vec3(1.,.78,.45)*pow(max(dot(n,s),0.),24.)*.55*(1.-amount);
      float l=dot(c,vec3(.25,.6,.15));

@@ -3,9 +3,9 @@
 // Nothing here collides, moves the route or uses the red and orange of the warnings.
 import * as T from '../../vendor/three/three.module.min.js';
 import {mergeGeometries} from '../../vendor/three/addons/utils/BufferGeometryUtils.js';
-import {shared} from './campus-material.js?v=20261228prop8';
+import {shared} from './campus-material.js?v=20261228hall1';
 import {rng} from './stage-kit.js?v=20261226duo';
-import {edgeSpots} from './night-atmo.js?v=20261228prop8';
+import {edgeSpots} from './night-atmo.js?v=20261228hall1';
 
 const PI=Math.PI,FILES={marks:'decal_lobby',plants:'plants_office'};
 export const BUILT_COUNTER='built/teller-counter',BUILT_STRONGBOX='built/strongbox';
@@ -120,7 +120,7 @@ export function mirrorFloor(material,o,{rect,height,vault}){
   // Honed, not a mirror: every lamp is drawn out into a streak.
   vec2 flatR=R.xz/R.y*roomHigh;float reach=length(flatR),sum=lampStreaks(polishAt.xz+flatR,flatR/max(reach,.01),reach);
   float worn=.80+.20*sin(polishAt.x*.83+sin(polishAt.z*.61)*1.9)*sin(polishAt.z*.97+sin(polishAt.x*.53)*1.4),joint=smoothstep(.10,.34,h),fresnel=.30+.70*pow(1.-max(-V.y,0.),1.6);
-  outgoingLight*=mix(.62,1.,smoothstep(.26,.48,h));
+  outgoingLight*=mix(.38,1.,smoothstep(.30,.58,h));
   outgoingLight+=lampTone*sum*worn*joint*fresnel*(.03+1.5*diffuseColor.rgb);
   float run=(vaultAt.z-polishAt.z)/min(R.z,-.02);vec2 hit=polishAt.xy+R.xy*run-vaultAt.xy,side=vec2(polishAt.x-vaultAt.x,polishAt.z-vaultAt.z);
   float face=step(0.,run)*exp(-hit.x*hit.x*.10-hit.y*hit.y*.035)*exp(-side.y*.045);

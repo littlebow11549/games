@@ -1,0 +1,1333 @@
+{
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/air_particles.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 388470,
+    "bytes": 148208,
+    "rgb_psnr": 36.21,
+    "exact_alpha": true,
+    "sha256": "9d1b06be5e99e0a547dd975a3317e1f916626fb6db7e37372b697604b1260052"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/beam_forest.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 62180,
+    "bytes": 60052,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "16e9e938c03afdfba5b0b447858943fea3569a2e272117915e186792b1e73a54"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/beam_window.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 45692,
+    "bytes": 44326,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "bc5b88719f013802f96b68b09e2841c5c751567bae222e2f1f0aaab1d58ea710"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/decal_forest.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 835294,
+    "bytes": 835294,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "ca9babee2315a495911239873eeb9ec1e8d644524263ce48c40c7373b55c31a6"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/decal_lobby.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 537444,
+    "bytes": 537444,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "4b08e718678ba23cc84dc69f326024867017934cd5155df9adcde241e14fe3ad"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/decal_office.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 501098,
+    "bytes": 501098,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "574b72e2244b6d4d04ab65465847bd2f8d9a9d7d3c5299b8f880e847660fa024"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/decal_rift.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 540364,
+    "bytes": 267226,
+    "rgb_psnr": 36.98,
+    "exact_alpha": true,
+    "sha256": "de727d44fc3f9b17b742cfc4484678f311200cc4d8287b0c0bc1f89c38a53d55"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/decal_rift_glow.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 29870,
+    "bytes": 29870,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "abb61dd60aeedabd50bfdcb12b5b4e35b09055b218ac69a814605e24e4e8b67c"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/decal_school.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 512886,
+    "bytes": 263298,
+    "rgb_psnr": 35.14,
+    "exact_alpha": true,
+    "sha256": "bea045c6e2f4343cbb387eb87c73981c6a3970bf7ab0fc0640176376d344010c"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/decal_village.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 441780,
+    "bytes": 241250,
+    "rgb_psnr": 36.1,
+    "exact_alpha": true,
+    "sha256": "851c0d990496511d6dabf6ae6e2802c274b383891fac3956be6a9cef24e572d9"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/edge_grime.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 783202,
+    "bytes": 783202,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "62dd7149db265f6e4fc4406ff683dfa98c5b08f342cd067f1b6f2196dde8c3f7"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/floor_2-1_gloss.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 766008,
+    "bytes": 759246,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "391c6ba380996a9270d66abddd79dcfab80c605d7b0df26d5c2030576d6cf034"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/floor_2-2_gloss.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 726786,
+    "bytes": 719018,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "e9a2ea1c104cab568b0a5c2491c9c159d5e682754e514a640bd580dc513b9306"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/floor_3-1_gloss.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 723182,
+    "bytes": 712274,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "b421097b69644a333330dc167f47b03b368dd9b5baa7dc12979a9e3f2308f679"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/floor_3-5_gloss.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 758168,
+    "bytes": 731684,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "d2362b5d8e6933d575f7392e137cbfc127784e105065a31afd1232c8c4127c72"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/floor_4-1_gloss.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 616546,
+    "bytes": 601076,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "5729795c4ae454d9488dcb7f8364668d070b438f0e54c1e4fec86668b5bb49a2"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/flowers_day.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1028636,
+    "bytes": 1028636,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "c1d8a6c6eaef90fabcdfaa416e54419eb8aea88f6464da72038c86af7e3ff0a2"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/hanging_office.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 577384,
+    "bytes": 249180,
+    "rgb_psnr": 34.81,
+    "exact_alpha": true,
+    "sha256": "4ecc6315ad689c65c644b761be3121b9757c0f0ca6d8060ed6c20dcd66c472c4"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/hanging_school.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 477838,
+    "bytes": 477838,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "2093f5fdc4ee896c0bbb3b33a8b3c5f50c5ebdec9f8c615723daad04f9fe876e"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/haze_smoke.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 87614,
+    "bytes": 87614,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "610203ef5d07c9536b0ea4f3bf70fb3f22d033c08bd45e11ce4336d611e7a617"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/light_blinds.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 95022,
+    "bytes": 93668,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "5e07f9f527b95ff2662b54eeb763cf735134fa335fcb5b35d441a823bf8981af"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/light_fence.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 126742,
+    "bytes": 119692,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "119518cdbc74d882112298e1b55569059f244e54ad1cb0efda57b7dbcb6a0b4b"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/light_lamp_pool.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 32430,
+    "bytes": 31222,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "d21b1d2a15909dd67d97779c383e9310977182b69704e57efe3e8808620d34d6"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/light_leaves.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 113934,
+    "bytes": 104334,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "4c9441d4abf206ca630b3142dd1cb5fc197d2aaca7df1facdea76f2f6a8dcab4"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/light_moon_canopy.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 44566,
+    "bytes": 42236,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "7b035e86f1861b2d6c4b4e5085e21f11f8574f6496584ad5972058fd2bfa09a9"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/light_rift.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 35070,
+    "bytes": 34276,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "a046ebeda7233665870bb26add9477873aa0ea9926a62055f8069ac48234f6ed"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/light_sunset_window.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 74430,
+    "bytes": 70800,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "3d66425743ec14d51b7c921fd84ac6e6725d27d53e7848419a7f411f7d71917f"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/light_window_tall.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 21276,
+    "bytes": 21192,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "0400073c33790a789d1cdba22d28236b008802366085ddf3d2d57f0838c99111"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/medallion_forest.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 999308,
+    "bytes": 234740,
+    "rgb_psnr": 41.04,
+    "exact_alpha": true,
+    "sha256": "1ef3c4ca1b6e8dff93c516663103e3b2b891874b236247a3c05cab86ce42b8c9"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/medallion_office.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1115526,
+    "bytes": 302100,
+    "rgb_psnr": 39.76,
+    "exact_alpha": true,
+    "sha256": "11751c03605558e293622199af9c79f09bb0810209ff5325de1bd5f0377992a6"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/medallion_rift.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 921792,
+    "bytes": 207182,
+    "rgb_psnr": 39.22,
+    "exact_alpha": true,
+    "sha256": "dd44d89ff20edb17cb06168b99e2c87edf045f62b609a2e99ffa6134e1d33b15"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/medallion_rift_glow.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 36838,
+    "bytes": 36838,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "1b6b137b892e258ed0e82dc3a4df4e0350b5a5016722a32b96ab1adc895dc9d6"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/medallion_school.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1024244,
+    "bytes": 270764,
+    "rgb_psnr": 40.07,
+    "exact_alpha": true,
+    "sha256": "508f2e1b0a054479114574cb5955e720b7352595f6f06a45ced1db343a133e34"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/mist_ground.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 53772,
+    "bytes": 51048,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "c40a28dbb6fd7b4d9c210bb006fcc3caf048e6552ed432b5d93e03a0db2d7313"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/plants_office.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 909552,
+    "bytes": 909552,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "81a7cb0b10ef3f1674edb768d20037ea2be0f7ddfd32278be3ccacca451bb28a"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/wall_office.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1017784,
+    "bytes": 361036,
+    "rgb_psnr": 34.53,
+    "exact_alpha": true,
+    "sha256": "13acc3d7a04df3e4e1da230480f6219f2dca76cab0c98d119d72ffaf0d250c82"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/wall_outdoor.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 798452,
+    "bytes": 798452,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "2599e26612729daac76d49c17e2be5602c134ac6c8079162e0e3a0dfc8debc94"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/wall_rift.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 400232,
+    "bytes": 177874,
+    "rgb_psnr": 40.3,
+    "exact_alpha": true,
+    "sha256": "a39f158898fe5e52ecb36a257bfcf1dada9aaa42f2559263801ec9cbee6a323d"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/atmo/wall_rift_glow.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 20424,
+    "bytes": 20424,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "53c0950162208c4ad9e6746221882ce5f4e411ac4ad6ebb384b0e1083e9224cc"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/art_chart_a.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1033138,
+    "bytes": 144890,
+    "rgb_psnr": 41.45,
+    "exact_alpha": true,
+    "sha256": "fc1142d4714cf5462035c335ebae21df67138040181d9b40292f40b3567dd4d4"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/art_chart_b.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1064718,
+    "bytes": 156928,
+    "rgb_psnr": 38.78,
+    "exact_alpha": true,
+    "sha256": "e5fecfaf2be7be59b13400db2618cef9279ae39a49f91c3461aef9ee3bf1f575"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/art_dorm.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1829986,
+    "bytes": 1829986,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "a4b377992ae570e6143494057ae21f7e0b37b3a1a2ed6e6540949bc2f822a74e"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/art_lobby.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1700362,
+    "bytes": 424870,
+    "rgb_psnr": 34.37,
+    "exact_alpha": true,
+    "sha256": "de4a902c25f4743241a9610717932f3c74d28a5f267758964d788fc50b0ecc01"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/art_notes.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1469000,
+    "bytes": 330198,
+    "rgb_psnr": 37.63,
+    "exact_alpha": true,
+    "sha256": "466f1d20378dd81904671dd87e2793b14267064f48317790c95361dd2d60a762"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/art_shelf.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1206286,
+    "bytes": 235508,
+    "rgb_psnr": 36.94,
+    "exact_alpha": true,
+    "sha256": "5bf70d7a37ac168af1ba893790995fc07da07d5f1516bdd51446da2f85c1ee41"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/banner_treasury.webp": {
+    "size": [
+      1024,
+      2048
+    ],
+    "source_lossless_bytes": 2240802,
+    "bytes": 575296,
+    "rgb_psnr": 38.46,
+    "exact_alpha": true,
+    "sha256": "438cfbbb062b6bdf2aaed6cb862a2731f33ce30e2fb27a2c4e5008651960cbf7"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/bark_common.webp": {
+    "size": [
+      512,
+      1024
+    ],
+    "source_lossless_bytes": 643132,
+    "bytes": 175256,
+    "rgb_psnr": 40.13,
+    "exact_alpha": true,
+    "sha256": "8439c0562bd77898c5573c3b97f35d981dc6ac1c7a90184934e8e58a5a114d72"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/bark_forest.webp": {
+    "size": [
+      512,
+      1024
+    ],
+    "source_lossless_bytes": 679944,
+    "bytes": 207586,
+    "rgb_psnr": 40.48,
+    "exact_alpha": true,
+    "sha256": "d33c065c7dbaa1f40a2759c93c805b892f15f96b0b5c864fef83ba421e31d5cc"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/ceiling_beam_3-6.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 943076,
+    "bytes": 932394,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "58dede0fe76e997ae527eb54aa5a3280043e2912f05a49f5970d252c788c6ff6"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/ceiling_coffer.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 318172,
+    "bytes": 43110,
+    "rgb_psnr": 45.96,
+    "exact_alpha": true,
+    "sha256": "79ee5d891af7e9146d1283abbf1df7f6e68110b0c0e95af1c9202d91214be050"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/ceiling_obsidian.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 895704,
+    "bytes": 106942,
+    "rgb_psnr": 44.01,
+    "exact_alpha": true,
+    "sha256": "a1432bfbcef4f761cccec8b6a816cc3b8819663c6db7b570b35c8b7f0d53dc12"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/ceiling_tile.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 875570,
+    "bytes": 141504,
+    "rgb_psnr": 43.77,
+    "exact_alpha": true,
+    "sha256": "07a873e6e6edc0bef9195280a7e577f2df567767d4cd10066e578f7394bcc50f"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/ceiling_wood.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 987268,
+    "bytes": 161364,
+    "rgb_psnr": 40.23,
+    "exact_alpha": true,
+    "sha256": "f4ad5022e91f5116567daffa7aa079dd723c86d23fa68bc6b5bb43c930fdb2d6"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/court_surface.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 688446,
+    "bytes": 359032,
+    "rgb_psnr": 42.68,
+    "exact_alpha": true,
+    "sha256": "b9e9d76a77b2b92479ec55275f43bbffed35110f0d1e0ed316c692dd0335472b"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_1-0.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1004514,
+    "bytes": 173450,
+    "rgb_psnr": 41.43,
+    "exact_alpha": true,
+    "sha256": "7a2d2a491393befc3c5989ad6bcbd2579a4fa1e667fdd677116640960c2a6a14"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_1-2_v2.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1337756,
+    "bytes": 363016,
+    "rgb_psnr": 41.2,
+    "exact_alpha": true,
+    "sha256": "aa69fbd3c0443d917f5e2520754f4aacdeb34f16e9c6f2ff09b4c00a8c950795"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_1-3.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1594328,
+    "bytes": 433694,
+    "rgb_psnr": 40.77,
+    "exact_alpha": true,
+    "sha256": "ba9103e0b32f04c310a0c93ba6fa26e336cb77b7ca1ad81b10fefe2b59ddcac5"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_1-4.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1210914,
+    "bytes": 237090,
+    "rgb_psnr": 41.62,
+    "exact_alpha": true,
+    "sha256": "9ad8622e44e772a1a6fdff4a8589c459ddabb6266c582c2964074534064de911"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_2-1.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1335534,
+    "bytes": 296906,
+    "rgb_psnr": 40.57,
+    "exact_alpha": true,
+    "sha256": "3fdae3120f97866f7021737c7122b859b0607cce43adf3fbde3a406216228fc7"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_2-2_v2.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1199920,
+    "bytes": 220310,
+    "rgb_psnr": 41.55,
+    "exact_alpha": true,
+    "sha256": "6d86aaa6d862afd78e2bfeae90f1151bb9311c3ed1a2f239dceb15b4ddc0cdd2"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_3-0.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 980792,
+    "bytes": 144514,
+    "rgb_psnr": 42.75,
+    "exact_alpha": true,
+    "sha256": "c728b8b2ee964040094da76deae9a4182e4771f0289460cc868b3f8164c100d9"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_3-1.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 883662,
+    "bytes": 72132,
+    "rgb_psnr": 43.7,
+    "exact_alpha": true,
+    "sha256": "79a3be0fd1c6d53b38e88c12cae1e2a91f7f01faaaf4a8a2b0e64e1875bae2dd"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_3-2.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 807426,
+    "bytes": 58046,
+    "rgb_psnr": 45.23,
+    "exact_alpha": true,
+    "sha256": "23c36f661cdb705d2b54f3398445d72c7a701d60011f16bca69a91198497ba9d"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_3-3.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1035198,
+    "bytes": 166576,
+    "rgb_psnr": 42.97,
+    "exact_alpha": true,
+    "sha256": "df671f6cec11b974c37d131ddad8877658f90ec851b2390c1b72659bbba2516b"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_3-4.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1166896,
+    "bytes": 215192,
+    "rgb_psnr": 41.93,
+    "exact_alpha": true,
+    "sha256": "08c3d0b65a83358dbc534679d6209f28b000053e42cde243b135d724c6df07a5"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_3-5.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 856596,
+    "bytes": 75984,
+    "rgb_psnr": 43.51,
+    "exact_alpha": true,
+    "sha256": "810a0c98de72f6ca43a99853c166f0cb7df9d86abb90eb8110fcd38b5c23cbcb"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_3-7.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 630606,
+    "bytes": 18396,
+    "rgb_psnr": 47.28,
+    "exact_alpha": true,
+    "sha256": "f1ba9c264a012b58d3409be057b6b8e048a286332d291be071ee9ffcaed6755a"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/floor_4-1.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 747566,
+    "bytes": 43926,
+    "rgb_psnr": 45.97,
+    "exact_alpha": true,
+    "sha256": "34d94f33096affbd2c4da6f900c9ca3a411c404900a5069c046eb1f54b1df0a7"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/foliage_night.webp": {
+    "size": [
+      1536,
+      1024
+    ],
+    "source_lossless_bytes": 1026380,
+    "bytes": 429448,
+    "rgb_psnr": 42.5,
+    "exact_alpha": true,
+    "sha256": "28eb549a09d6728076fabfb5e24ca1b0d6f41dcdedbb108d850e7b048f6b70e3"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/ground_checker_v2.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 696550,
+    "bytes": 118532,
+    "rgb_psnr": 44.11,
+    "exact_alpha": true,
+    "sha256": "ca54b2cd0689f7bce1c82943b03e300a0543f88b882ec6bc1d52b54e3d40ea0e"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/ground_grass_v2.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 1343786,
+    "bytes": 325390,
+    "rgb_psnr": 38.53,
+    "exact_alpha": true,
+    "sha256": "739b7d4f8e289a5fb6dc1cbfbaecff6fb36d6578f56dc213f1a2e8ce325d245d"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/kerb_stone.webp": {
+    "size": [
+      1536,
+      512
+    ],
+    "source_lossless_bytes": 391768,
+    "bytes": 136198,
+    "rgb_psnr": 42.45,
+    "exact_alpha": true,
+    "sha256": "a6b69a958e0d1e2a649ece7dcd5693f6b8b5250d0044c9d16e3d38e5fffab30f"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/kerb_wood.webp": {
+    "size": [
+      1536,
+      512
+    ],
+    "source_lossless_bytes": 266886,
+    "bytes": 84768,
+    "rgb_psnr": 45.28,
+    "exact_alpha": true,
+    "sha256": "4aeebedab7d1c9cb0cdea222d0eb980f54eaa626e36ca3369cdbe4d64c2c8b04"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/light_panel.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 726618,
+    "bytes": 677256,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "4df960e51de121a6d436fabccef06c03c3beb680034b731ea6e6f29e96b7f297"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_bark_dark.webp": {
+    "size": [
+      512,
+      512
+    ],
+    "source_lossless_bytes": 255670,
+    "bytes": 41488,
+    "rgb_psnr": 42.79,
+    "exact_alpha": true,
+    "sha256": "ce9c63a4134f51fb21adaacd72dc26203f40c96d078b30d1a53f65352a27e110"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_books.webp": {
+    "size": [
+      512,
+      512
+    ],
+    "source_lossless_bytes": 328898,
+    "bytes": 80012,
+    "rgb_psnr": 35.39,
+    "exact_alpha": true,
+    "sha256": "ed38586ea9ff4f0f5c2d77008afbb604de29e3ee2110da5367e1e5e3891c6f28"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_canvas.webp": {
+    "size": [
+      512,
+      512
+    ],
+    "source_lossless_bytes": 357514,
+    "bytes": 103830,
+    "rgb_psnr": 39.68,
+    "exact_alpha": true,
+    "sha256": "3954d691e5dabb932690b444ba6080ea92705c22e838f6fe59d748e1bad90307"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_fabric.webp": {
+    "size": [
+      512,
+      512
+    ],
+    "source_lossless_bytes": 159270,
+    "bytes": 84676,
+    "rgb_psnr": 43.21,
+    "exact_alpha": true,
+    "sha256": "045d2bd03ecc2fea9ae687dd07ea7a31c12cfd5a77a862ac75e71c18a933e966"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_glass.webp": {
+    "size": [
+      512,
+      512
+    ],
+    "source_lossless_bytes": 197666,
+    "bytes": 14442,
+    "rgb_psnr": 45.13,
+    "exact_alpha": true,
+    "sha256": "3192a3c33622f1ee3a608737cb7360906b0505f2c4464329537b6440b45b2d9f"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_metal.webp": {
+    "size": [
+      512,
+      512
+    ],
+    "source_lossless_bytes": 165544,
+    "bytes": 13134,
+    "rgb_psnr": 45.78,
+    "exact_alpha": true,
+    "sha256": "b1a72aecd430f2dba693c588b3c9152474b9c2e8e18cef342a171f01b3fd3eba"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_plaster.webp": {
+    "size": [
+      512,
+      512
+    ],
+    "source_lossless_bytes": 226884,
+    "bytes": 33462,
+    "rgb_psnr": 42.66,
+    "exact_alpha": true,
+    "sha256": "8a0b6d6d614b1bd021eb44fb23d1a845331355ea8a8114273e31feed3342f6a2"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_rooftile.webp": {
+    "size": [
+      512,
+      512
+    ],
+    "source_lossless_bytes": 288148,
+    "bytes": 60052,
+    "rgb_psnr": 41.48,
+    "exact_alpha": true,
+    "sha256": "81e2943547f33401134504ee98bd785e26dcedce425a19004b193cfaba76f1ad"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_screen.webp": {
+    "size": [
+      512,
+      512
+    ],
+    "source_lossless_bytes": 265298,
+    "bytes": 46728,
+    "rgb_psnr": 34.79,
+    "exact_alpha": true,
+    "sha256": "e3dc06fb89305c2126ad8e915e267ae3259b6a9cc4c07a92382462c0360f5624"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_stone.webp": {
+    "size": [
+      512,
+      512
+    ],
+    "source_lossless_bytes": 292170,
+    "bytes": 62568,
+    "rgb_psnr": 39.42,
+    "exact_alpha": true,
+    "sha256": "98b2b91811c5a4b14462dcb6de7eb51f890ff861a04cb33df7f991673f17da9e"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/mat_wood.webp": {
+    "size": [
+      512,
+      512
+    ],
+    "source_lossless_bytes": 224992,
+    "bytes": 28852,
+    "rgb_psnr": 42.72,
+    "exact_alpha": true,
+    "sha256": "66baba28fd599307204d349a74ab70942f8b08abd3b6d563595cbd841287ce55"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/sky_1-2.webp": {
+    "size": [
+      4096,
+      640
+    ],
+    "source_lossless_bytes": 1855726,
+    "bytes": 137454,
+    "rgb_psnr": 44.42,
+    "exact_alpha": true,
+    "sha256": "4b16c94f8ec9b7a9c9da2bb940eb6a6ba5eb2999d5386bdb47f422d8753450d2"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/sky_1-4.webp": {
+    "size": [
+      4096,
+      640
+    ],
+    "source_lossless_bytes": 2120696,
+    "bytes": 166348,
+    "rgb_psnr": 43.97,
+    "exact_alpha": true,
+    "sha256": "3837fb66d45c64adca2cac0eaba22ffa8b7b949738fe4418da16a720ed69ff66"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/sky_2-1.webp": {
+    "size": [
+      4096,
+      640
+    ],
+    "source_lossless_bytes": 1722926,
+    "bytes": 102138,
+    "rgb_psnr": 46.05,
+    "exact_alpha": true,
+    "sha256": "eac9bcf738a463ba6a313ca139231b0f1edb1798fa366b8ec5d5bbf7af7c427f"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/sky_2-2_v2.webp": {
+    "size": [
+      4096,
+      640
+    ],
+    "source_lossless_bytes": 1739804,
+    "bytes": 124518,
+    "rgb_psnr": 44.24,
+    "exact_alpha": true,
+    "sha256": "d2f44366a61e9b47e90cf391068904ff88f5c2263fe2c03cfddbf449f633203a"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/surround_carpet.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 847054,
+    "bytes": 170096,
+    "rgb_psnr": 43.28,
+    "exact_alpha": true,
+    "sha256": "a9201361099f87e57f159ee3b4ad0c7b4ec2146b8df6a90350352d7cd104a745"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/surround_plank.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 248136,
+    "bytes": 56840,
+    "rgb_psnr": 46.69,
+    "exact_alpha": true,
+    "sha256": "183240ecff404a01835c6550140c539c2a07e89e7436cd5fa7ceb8e65209a4ad"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/surround_stone.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 361832,
+    "bytes": 76444,
+    "rgb_psnr": 45.52,
+    "exact_alpha": true,
+    "sha256": "6d056ea8854203a1f416394a153580714763232d6c7f81b191ab9b58ea6f2acb"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_obsidian_cornice.webp": {
+    "size": [
+      1536,
+      256
+    ],
+    "source_lossless_bytes": 318960,
+    "bytes": 55074,
+    "rgb_psnr": 42.0,
+    "exact_alpha": true,
+    "sha256": "c19aaf3a8f576dd2c21b64926d9454777ec766232a9cb6c163f9e1822d9d0a0b"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_obsidian_pillar.webp": {
+    "size": [
+      512,
+      1536
+    ],
+    "source_lossless_bytes": 693832,
+    "bytes": 92720,
+    "rgb_psnr": 42.36,
+    "exact_alpha": true,
+    "sha256": "216aea638fbaca0a8442ef0a0c6b8a7035c0c1406cd4466fa49a26bafe438208"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_obsidian_wainscot.webp": {
+    "size": [
+      1536,
+      512
+    ],
+    "source_lossless_bytes": 599672,
+    "bytes": 77366,
+    "rgb_psnr": 43.38,
+    "exact_alpha": true,
+    "sha256": "06b40271b9d6d8dc7f38514614fd49fedc0b664d85a17409e2a76feea39c7bd8"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_painted_cornice.webp": {
+    "size": [
+      1536,
+      256
+    ],
+    "source_lossless_bytes": 216142,
+    "bytes": 29580,
+    "rgb_psnr": 45.78,
+    "exact_alpha": true,
+    "sha256": "9ca3ad512abe9a5c86813c3d8b103123933cad2eff35162c83fc04301de48eab"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_painted_pillar.webp": {
+    "size": [
+      512,
+      1536
+    ],
+    "source_lossless_bytes": 573438,
+    "bytes": 93512,
+    "rgb_psnr": 43.91,
+    "exact_alpha": true,
+    "sha256": "03ebc303b68446849715c95750056b2bf8e5bd509b19e21e5c0810ac68694d6e"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_painted_wainscot.webp": {
+    "size": [
+      1536,
+      512
+    ],
+    "source_lossless_bytes": 489336,
+    "bytes": 80406,
+    "rgb_psnr": 44.89,
+    "exact_alpha": true,
+    "sha256": "b2f909cd6e019272d1e93ec4c0192dbddc173662dae7c5b0ad8743d83f4a8f4b"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_stone_cornice.webp": {
+    "size": [
+      1536,
+      256
+    ],
+    "source_lossless_bytes": 179626,
+    "bytes": 60246,
+    "rgb_psnr": 43.58,
+    "exact_alpha": true,
+    "sha256": "018562422019f5c06991a788fe203830ae92e6f700709d334009c499fcb6dad9"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_stone_pillar.webp": {
+    "size": [
+      512,
+      1536
+    ],
+    "source_lossless_bytes": 357462,
+    "bytes": 118392,
+    "rgb_psnr": 43.7,
+    "exact_alpha": true,
+    "sha256": "f7b2cdce454755ec3d33945b3635d79539cb86b66955f254583502b3d1790e20"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_stone_wainscot.webp": {
+    "size": [
+      1536,
+      512
+    ],
+    "source_lossless_bytes": 376876,
+    "bytes": 126226,
+    "rgb_psnr": 43.02,
+    "exact_alpha": true,
+    "sha256": "d80cb5748ab1c85d1697cca71ab68a16493fbb20c69769c27ef6ad1b35eebff1"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_walnut_cornice.webp": {
+    "size": [
+      1536,
+      256
+    ],
+    "source_lossless_bytes": 387064,
+    "bytes": 68658,
+    "rgb_psnr": 37.42,
+    "exact_alpha": true,
+    "sha256": "a6cfcf87ff0a47f222839700be077c36e617920e72c58370e5c1b076990dd933"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_walnut_pillar.webp": {
+    "size": [
+      512,
+      1536
+    ],
+    "source_lossless_bytes": 763948,
+    "bytes": 115688,
+    "rgb_psnr": 37.96,
+    "exact_alpha": true,
+    "sha256": "533e9cecdfd89065a15cb18d75c5de18e9bdb8c390f67369cb136b25e2510570"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/trim_walnut_wainscot.webp": {
+    "size": [
+      1536,
+      512
+    ],
+    "source_lossless_bytes": 729134,
+    "bytes": 105400,
+    "rgb_psnr": 38.05,
+    "exact_alpha": true,
+    "sha256": "f76b1dd3d1df86266db5669b3f0c30cf3f4d9aadb9c1305e9505cab2202a33c3"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/view_campus.webp": {
+    "size": [
+      1536,
+      1024
+    ],
+    "source_lossless_bytes": 2643324,
+    "bytes": 685856,
+    "rgb_psnr": 34.24,
+    "exact_alpha": true,
+    "sha256": "dacc18d5f7a33f7b4c39dd5aed74cb6bf992950b27cd5cd84d7e7a945517f116"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/view_day.webp": {
+    "size": [
+      1536,
+      1024
+    ],
+    "source_lossless_bytes": 2142542,
+    "bytes": 504168,
+    "rgb_psnr": 36.38,
+    "exact_alpha": true,
+    "sha256": "9e37a8a5a91f6a732cf9c1471549a450a4c8673ab27ca7888bc70ed646569574"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/view_dusk.webp": {
+    "size": [
+      1536,
+      1024
+    ],
+    "source_lossless_bytes": 1354882,
+    "bytes": 184038,
+    "rgb_psnr": 41.39,
+    "exact_alpha": true,
+    "sha256": "4e19f060bc5f178e203aded16275eff81528bcce4fb566c54534bdb8a6708aa2"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/view_night.webp": {
+    "size": [
+      1536,
+      1024
+    ],
+    "source_lossless_bytes": 1539916,
+    "bytes": 230640,
+    "rgb_psnr": 39.93,
+    "exact_alpha": true,
+    "sha256": "eb6d36df239eb5514147167c15a5f4d9f11f9a4fd0c95c0b93f5b23c5286ff95"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/view_rift.webp": {
+    "size": [
+      1536,
+      1024
+    ],
+    "source_lossless_bytes": 1613464,
+    "bytes": 277952,
+    "rgb_psnr": 41.04,
+    "exact_alpha": true,
+    "sha256": "bc5e121c2855c496c5e42cd0e6def61463799bfd8e303f86002ed4341edea47a"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/view_sunset.webp": {
+    "size": [
+      1536,
+      1024
+    ],
+    "source_lossless_bytes": 2093872,
+    "bytes": 2093872,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "920176bff9eec52fb2540ffb218ef7a308ee5d70e19a02363ea84508c7afc5a7"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/wall_1-0.webp": {
+    "size": [
+      1024,
+      1536
+    ],
+    "source_lossless_bytes": 1416806,
+    "bytes": 148022,
+    "rgb_psnr": 42.85,
+    "exact_alpha": true,
+    "sha256": "34196f4d2450845bb42950a3a0178628d294d347a0f519118a897ab43afcee3d"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/wall_3-0.webp": {
+    "size": [
+      1024,
+      1536
+    ],
+    "source_lossless_bytes": 1267956,
+    "bytes": 136942,
+    "rgb_psnr": 42.57,
+    "exact_alpha": true,
+    "sha256": "4393d6b643c05b7bd0bf6fa4af736ee7a396f79c803f04e79c152b593bf39540"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/wall_3-1.webp": {
+    "size": [
+      1024,
+      1536
+    ],
+    "source_lossless_bytes": 1413508,
+    "bytes": 180522,
+    "rgb_psnr": 42.51,
+    "exact_alpha": true,
+    "sha256": "1c3e39c6a7f49af71d4077aa1246aff285ffa27786c948196f4a510b060f334e"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/wall_3-2.webp": {
+    "size": [
+      1024,
+      1536
+    ],
+    "source_lossless_bytes": 1429148,
+    "bytes": 159182,
+    "rgb_psnr": 42.94,
+    "exact_alpha": true,
+    "sha256": "ced4a6d0f1bd20d0f3d5829ea076fa3b31f001348ee8467b1dfb36ae35fdb944"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/wall_3-3.webp": {
+    "size": [
+      1024,
+      1536
+    ],
+    "source_lossless_bytes": 1903022,
+    "bytes": 512306,
+    "rgb_psnr": 41.77,
+    "exact_alpha": true,
+    "sha256": "542151ac136762c5a22c11bd2c7b83c2382d1127d0661bf4fac0fac4e367d673"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/wall_3-4.webp": {
+    "size": [
+      1024,
+      1536
+    ],
+    "source_lossless_bytes": 1847246,
+    "bytes": 461100,
+    "rgb_psnr": 41.58,
+    "exact_alpha": true,
+    "sha256": "265069071a48a8e95af029c25e4c960824cd86f5c7a2167e4e38e235c627bc27"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/wall_3-5.webp": {
+    "size": [
+      1024,
+      1536
+    ],
+    "source_lossless_bytes": 1584624,
+    "bytes": 280220,
+    "rgb_psnr": 38.83,
+    "exact_alpha": true,
+    "sha256": "d4c3699e43f25886e1726cb83b9340ef9c2360f5937f51932af5f3bcd565c51a"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/wall_3-7.webp": {
+    "size": [
+      1024,
+      1536
+    ],
+    "source_lossless_bytes": 1117372,
+    "bytes": 74168,
+    "rgb_psnr": 44.71,
+    "exact_alpha": true,
+    "sha256": "e54138666144a91927f3e49943c2b08c029dc165501d0165eb31a784937470c7"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/wall_4-1.webp": {
+    "size": [
+      1024,
+      1536
+    ],
+    "source_lossless_bytes": 1582366,
+    "bytes": 237152,
+    "rgb_psnr": 42.07,
+    "exact_alpha": true,
+    "sha256": "3e79f91f231d3e6086d2d827df13adb6b12ab3e00ac6f8cca815d631a210e435"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/wall_4-1_glow.webp": {
+    "size": [
+      1024,
+      1536
+    ],
+    "source_lossless_bytes": 37658,
+    "bytes": 37310,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "8f3d645595e63c09f260b83128670f059d3b56fe87f76fd399dcdbe305d690ea"
+  },
+  "02_brave_guy/assets/runtime/stage-art/scene-art-v2/textures/water_ripple.webp": {
+    "size": [
+      1024,
+      1024
+    ],
+    "source_lossless_bytes": 298420,
+    "bytes": 289684,
+    "rgb_psnr": 99.0,
+    "exact_alpha": true,
+    "sha256": "e7b2443dd89622914579f3d91fbdb93f33f123110f45c8055688d75b2bcb0c77"
+  }
+}

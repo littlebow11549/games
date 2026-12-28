@@ -1,0 +1,715 @@
+[
+  {
+    "slot": "T42",
+    "filename": "brave_guy_eyetex_floor_1-2_v2.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "c569503a5ab89289d6e1027f91037a650ad2a0abc990ec441ef9031f691594b6",
+    "native_sources": [
+      {
+        "path": "native/floor_1-2.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "7a69a01b0468c550bcc57a00d0a6a1e89c8eab44edbeea9cc3f54d0aa8effdd5"
+      }
+    ],
+    "processing": "原生圖縮至精確尺寸，四邊18px餘弦窄幅接縫；sRGB",
+    "median_rgb": [
+      132.0,
+      118.0,
+      134.0
+    ],
+    "median_luma": 121.99119999999999,
+    "mean_rgb_saturation": 0.1237176725319454,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 7.190636837121212,
+    "vertical_wrap_max_rgb": 0,
+    "vertical_neighbor_mean_rgb": 8.128161020487129
+  },
+  {
+    "slot": "T43",
+    "filename": "brave_guy_eyetex_floor_1-3.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "d9556a86b566df030c6df956a023a62c26cd637332211936c7d1c85af802df3a",
+    "native_sources": [
+      {
+        "path": "native/floor_1-3.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "993246171728ee37059446046c090935f5c0ce9793325d9a9097cc86c13f0372"
+      }
+    ],
+    "processing": "原生圖縮至精確尺寸，四邊18px餘弦窄幅接縫；sRGB；減彩42%以避紅橘警示，輕提亮",
+    "median_rgb": [
+      132.0,
+      88.0,
+      82.0
+    ],
+    "median_luma": 97.27420000000001,
+    "mean_rgb_saturation": 0.37624357828941896,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 9.82613623635549,
+    "vertical_wrap_max_rgb": 0,
+    "vertical_neighbor_mean_rgb": 12.091479945625611
+  },
+  {
+    "slot": "T44",
+    "filename": "brave_guy_eyetex_floor_1-4.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "82ea2295dde8a28772216ea8f7796db556d87e497aa9176cc244963a215401d9",
+    "native_sources": [
+      {
+        "path": "native/floor_1-4.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "0e6e607be9285110a4b667518a221a6f8903d0ab1bad7ee99350210ee622bc8d"
+      }
+    ],
+    "processing": "原生圖縮至精確尺寸，四邊18px餘弦窄幅接縫；sRGB",
+    "median_rgb": [
+      137.0,
+      123.0,
+      137.0
+    ],
+    "median_luma": 126.7706,
+    "mean_rgb_saturation": 0.11445651765232855,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 4.206478851010101,
+    "vertical_wrap_max_rgb": 0,
+    "vertical_neighbor_mean_rgb": 4.757941053681981
+  },
+  {
+    "slot": "T45",
+    "filename": "brave_guy_eyetex_floor_2-1.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "583ca1bb44aa79b505e71b36c501ec7b3dbbe3d32dfeacd08740ca94cea038de",
+    "native_sources": [
+      {
+        "path": "native/floor_2-1.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "94deb1c3b0af183c5b6f80fc96956afd1676d9f96650205e9c4a782788d72071"
+      }
+    ],
+    "processing": "原生圖縮至精確尺寸，四邊18px餘弦窄幅接縫；sRGB",
+    "median_rgb": [
+      123.0,
+      120.0,
+      102.0
+    ],
+    "median_luma": 119.31939999999999,
+    "mean_rgb_saturation": 0.22569389036113313,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 5.184373981753014,
+    "vertical_wrap_max_rgb": 0,
+    "vertical_neighbor_mean_rgb": 5.97178883084881
+  },
+  {
+    "slot": "T46",
+    "filename": "brave_guy_eyetex_floor_2-2_v2.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "6821a06bed21e070a40e9670043db34ffe211a5b4a292391ab1eb0ebba9ec83f",
+    "native_sources": [
+      {
+        "path": "native/floor_2-2.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "e23d930624c939435b275c7a40073134f10ab37de76dcd1370293df316a5a3df"
+      }
+    ],
+    "processing": "原生圖縮至精確尺寸，四邊18px餘弦窄幅接縫；sRGB",
+    "median_rgb": [
+      113.0,
+      105.0,
+      150.0
+    ],
+    "median_luma": 110.02199999999998,
+    "mean_rgb_saturation": 0.27180199951484163,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 3.511559648908439,
+    "vertical_wrap_max_rgb": 0,
+    "vertical_neighbor_mean_rgb": 4.373581454667645
+  },
+  {
+    "slot": "T61",
+    "filename": "brave_guy_eyetex_court_surface.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "8ccb655c9662ade53927eb7c17cff064ed3cef78691ce6baf590196b8148ddd1",
+    "native_sources": [
+      {
+        "path": "native/court_surface.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "54db3ca472ef683cf9bbb36e37f837850b88207766d47880b7a9d3cf53b1cede"
+      }
+    ],
+    "processing": "原生圖縮至精確尺寸，四邊18px餘弦窄幅接縫；sRGB；無彩度中性灰",
+    "median_rgb": [
+      172.0,
+      172.0,
+      172.0
+    ],
+    "median_luma": 172.0,
+    "mean_rgb_saturation": 0.0,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 7.444235703812317,
+    "vertical_wrap_max_rgb": 0,
+    "vertical_neighbor_mean_rgb": 9.442210028714564
+  },
+  {
+    "slot": "T62",
+    "filename": "brave_guy_eyetex_ground_grass_v2.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "cf9d291f8df61c6d285913a2ba634f2f8d73c20ac1d696427947d4db4d5fd38d",
+    "native_sources": [
+      {
+        "path": "native/ground_grass_v2.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "92e2d501ef22fd1659e499bdb93b89ce9ac45969f821847178f690a428f79606"
+      }
+    ],
+    "processing": "原生圖縮至精確尺寸，四邊18px餘弦窄幅接縫；sRGB",
+    "median_rgb": [
+      103.0,
+      158.0,
+      53.0
+    ],
+    "median_luma": 138.7942,
+    "mean_rgb_saturation": 0.6527552634040967,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 6.365103275700554,
+    "vertical_wrap_max_rgb": 0,
+    "vertical_neighbor_mean_rgb": 4.884849630376344
+  },
+  {
+    "slot": "T63",
+    "filename": "brave_guy_eyetex_ground_checker_v2.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "37f86c8fc6742f01d47d0ecba757b781abad98c6f8ae3de4be644e12c204e2cf",
+    "native_sources": [
+      {
+        "path": "ground_checker_original.webp",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "fb38aaf09532924fd8ad6007c0b552016e73f877744ece72ce35326d27beace0"
+      },
+      {
+        "path": "native/ground_checker_v2.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "3507c9c499289f47708b28a19a0fe04814eab2f8449dc573a5757504814d8763"
+      }
+    ],
+    "processing": "以現用512²原始紫白4×4棋格為幾何與色彩基底，其位置、圓角、比例及格數不重畫。原生ImageGen精細材質高通殘差僅在磚芯疊加±4RGB，4邊3px微幅接縫。不是單純放大低解析圖。",
+    "median_rgb": [
+      186.0,
+      168.0,
+      201.0
+    ],
+    "median_luma": 175.72560000000001,
+    "mean_rgb_saturation": 0.21073394078271357,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 2.1225161137585533,
+    "vertical_wrap_max_rgb": 0,
+    "vertical_neighbor_mean_rgb": 2.339108702956989
+  },
+  {
+    "slot": "T64",
+    "filename": "brave_guy_eyetex_sky_1-4.png",
+    "size": [
+      4096,
+      640
+    ],
+    "mode": "RGB",
+    "sha256": "f6e293ceadcf29b3e84d247eff50506bc22acf37f356435fddaf5fbd020b5128",
+    "native_sources": [
+      {
+        "path": "native/sky_1-4_left.png",
+        "size": [
+          1942,
+          809
+        ],
+        "sha256": "77fbda46cda9216e108d20eb0554c0ea6d251e69549d26e9cb10f85471582056"
+      },
+      {
+        "path": "native/sky_1-4_middle.png",
+        "size": [
+          1942,
+          809
+        ],
+        "sha256": "c8f3f185f93583a0f6515c6c9b55e175b9028571921421558a0cdef141e44e75"
+      },
+      {
+        "path": "native/sky_1-4_right.png",
+        "size": [
+          1942,
+          809
+        ],
+        "sha256": "a390d43a316cc1c92107d26dd44082853886f58f1b84c12e16ebad0b52f2852c"
+      }
+    ],
+    "processing": "3個獨立原生長幅；等比例高縮為640，不拉寬、兩段重疊256/256px柔接，環形邊64px窄幅合接，原生天空母稿獨立保留。",
+    "median_rgb": [
+      51.0,
+      39.0,
+      133.0
+    ],
+    "median_luma": 48.2766,
+    "mean_rgb_saturation": 0.7047328633507608,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 1.074299704924705
+  },
+  {
+    "slot": "T65",
+    "filename": "brave_guy_eyetex_sky_2-1.png",
+    "size": [
+      4096,
+      640
+    ],
+    "mode": "RGB",
+    "sha256": "70b6629307b61dd1fb3188a98368477e5203a2c6d300521332e163d71a4eda43",
+    "native_sources": [
+      {
+        "path": "native/sky_2-1_left.png",
+        "size": [
+          1939,
+          811
+        ],
+        "sha256": "488453932eab573ed81800bd197162941b4fb14c8f91fe4ea6a0cc45b6828f41"
+      },
+      {
+        "path": "native/sky_2-1_middle.png",
+        "size": [
+          1942,
+          809
+        ],
+        "sha256": "82375b1e4cdd49e704b5b2cacce676fe31945899922698d04882d8bbeaed39e8"
+      },
+      {
+        "path": "native/sky_2-1_right.png",
+        "size": [
+          1939,
+          811
+        ],
+        "sha256": "bb099afaa1697e021c74fbac777e068046b8207a0baea7e02eb1a5251d1a824b"
+      }
+    ],
+    "processing": "3個獨立原生長幅；等比例高縮為640，不拉寬、兩段重疊250/250px柔接，環形邊64px窄幅合接，原生天空母稿獨立保留。",
+    "median_rgb": [
+      5.0,
+      65.0,
+      100.0
+    ],
+    "median_luma": 54.7068,
+    "mean_rgb_saturation": 0.925230330040329,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 0.657230870980871
+  },
+  {
+    "slot": "T66",
+    "filename": "brave_guy_eyetex_sky_2-2_v2.png",
+    "size": [
+      4096,
+      640
+    ],
+    "mode": "RGB",
+    "sha256": "cd08f873e7200430302963da9b2b3fc5be77a0de356d28e0cbdaf8dd1af4bcf3",
+    "native_sources": [
+      {
+        "path": "native/sky_2-2_left.png",
+        "size": [
+          1942,
+          809
+        ],
+        "sha256": "6f00253020d33f6a6fea8598c9f4a33bd334b78958cc3005150f48d3d6bd0816"
+      },
+      {
+        "path": "native/sky_2-2_middle.png",
+        "size": [
+          1942,
+          809
+        ],
+        "sha256": "8f16059a034cdf2afd66aada56de22f27b6214f6c11102a388d1399ac165b8cb"
+      },
+      {
+        "path": "native/sky_2-2_right.png",
+        "size": [
+          1942,
+          809
+        ],
+        "sha256": "896270449d4cf4374ed7d445757245d8e57ea00f0d4dc457f85ffa6e02674d88"
+      }
+    ],
+    "processing": "3個獨立原生長幅；等比例高縮為640，不拉寬、兩段重疊256/256px柔接，環形邊64px窄幅合接，原生天空母稿獨立保留。",
+    "median_rgb": [
+      11.0,
+      44.0,
+      109.0
+    ],
+    "median_luma": 41.7534,
+    "mean_rgb_saturation": 0.8802054927240862,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 0.7768767806267807
+  },
+  {
+    "slot": "T67",
+    "filename": "brave_guy_eyetex_foliage_night.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "sha256": "5fbaa7efc16a951a729bb462ec35ea84f9fb44d1dc0a508b158167b0b94dcd78",
+    "native_sources": [
+      {
+        "path": "native/foliage_night.png",
+        "size": [
+          1536,
+          1024
+        ],
+        "sha256": "d9a1985e28194ea4e698d9aeba6e1a4b257b866f1873c657d776c8d604c9cb6d"
+      }
+    ],
+    "processing": "原生1536×1024透明PNG，獨立6格去極微弱alpha噪點（7以下）；原生252級不透明正規化至255、保留原生半透明葉緣，若超界只縮小，格子置中不重繪。",
+    "median_rgb": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "median_luma": 0.0,
+    "mean_rgb_saturation": 0.17610370824201108,
+    "transparent_fraction": 0.6242319742838541,
+    "alpha_bounds": [
+      26,
+      57,
+      1505,
+      992
+    ],
+    "cell_bounds": [
+      [
+        35,
+        72,
+        477,
+        440
+      ],
+      [
+        25,
+        57,
+        487,
+        455
+      ],
+      [
+        31,
+        57,
+        481,
+        454
+      ],
+      [
+        26,
+        55,
+        486,
+        456
+      ],
+      [
+        22,
+        76,
+        490,
+        435
+      ],
+      [
+        52,
+        31,
+        460,
+        480
+      ]
+    ]
+  },
+  {
+    "slot": "T68",
+    "filename": "brave_guy_eyetex_bark_common.png",
+    "size": [
+      512,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "93481a2d681a037dc556206e070608bc45f34544615b471c3dc286824989c8d6",
+    "native_sources": [
+      {
+        "path": "native/bark_common.png",
+        "size": [
+          887,
+          1774
+        ],
+        "sha256": "34d4746c9f49cc622b63f1f657e77411f75c0179c016d411e2f83421f9f65390"
+      }
+    ],
+    "processing": "原生圖縮至精確尺寸，四邊18px餘弦窄幅接縫；sRGB",
+    "median_rgb": [
+      149.0,
+      97.0,
+      63.0
+    ],
+    "median_luma": 105.53219999999999,
+    "mean_rgb_saturation": 0.5770517213958972,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 10.562250285388128,
+    "vertical_wrap_max_rgb": 0,
+    "vertical_neighbor_mean_rgb": 4.650964025333985
+  },
+  {
+    "slot": "T69",
+    "filename": "brave_guy_eyetex_bark_forest.png",
+    "size": [
+      512,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "49e67d33cec0352de30f3c161d5777f32678e17fe6ee8bd022811318f13557a9",
+    "native_sources": [
+      {
+        "path": "native/bark_forest.png",
+        "size": [
+          887,
+          1774
+        ],
+        "sha256": "ad0ae2c394263dfd6f6d380dee1efab268dab5c0326440a12eb3b17f7b4d0995"
+      }
+    ],
+    "processing": "原生圖縮至精確尺寸，四邊18px餘弦窄幅接縫；sRGB",
+    "median_rgb": [
+      120.0,
+      99.0,
+      82.0
+    ],
+    "median_luma": 102.3106,
+    "mean_rgb_saturation": 0.3291821666641802,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 12.016344840590346,
+    "vertical_wrap_max_rgb": 0,
+    "vertical_neighbor_mean_rgb": 6.938746079749104
+  },
+  {
+    "slot": "T70",
+    "filename": "brave_guy_eyetex_water_ripple.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "cca781dc469d84d534115069c8f47a5eb01b338b6137748a81fae2bb33b33ca0",
+    "native_sources": [
+      {
+        "path": "native/water_ripple.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "2c3f46620f921c81a65fb682bdd77231a68bf26143b5dfa3e85bb09fcd1a451a"
+      }
+    ],
+    "processing": "原生圖縮至精確尺寸，四邊18px餘弦窄幅接縫；sRGB；灰階RGB一致",
+    "median_rgb": [
+      136.0,
+      136.0,
+      136.0
+    ],
+    "median_luma": 136.0,
+    "mean_rgb_saturation": 0.0,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 0.9334715603616813,
+    "vertical_wrap_max_rgb": 0,
+    "vertical_neighbor_mean_rgb": 1.3066310789345064
+  },
+  {
+    "slot": "T77",
+    "filename": "brave_guy_eyetex_mat_bark_dark.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "22b4b33a09285bfae6bafde029461357fd4bf9b5cb3c2187b88ea95957f13777",
+    "native_sources": [
+      {
+        "path": "native/mat_bark_dark.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "26d16b3807dbb648429bd73c0e72a727042216a5dd73d5fbc568928728f3c619"
+      }
+    ],
+    "processing": "原生圖縮至精確尺寸，四邊18px餘弦窄幅接縫；sRGB",
+    "median_rgb": [
+      40.0,
+      39.0,
+      43.0
+    ],
+    "median_luma": 39.6418,
+    "mean_rgb_saturation": 0.0889477969785715,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 2.566909009449332,
+    "vertical_wrap_max_rgb": 0,
+    "vertical_neighbor_mean_rgb": 2.6941128777696317
+  },
+  {
+    "slot": "T81",
+    "filename": "brave_guy_eyetex_mat_canvas.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "b2dbbfb9d2b429f6bc7deaf58047f03541a41972d37de14c3e8918bb3b34fccd",
+    "native_sources": [
+      {
+        "path": "native/mat_canvas.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "b748ba890f1f8a1afe55ade67cd3269d5401bd5e2dea2699a23a3911a8c94a96"
+      }
+    ],
+    "processing": "原生圖縮至精確尺寸，四邊18px餘弦窄幅接縫；sRGB；裁取1117²、3完整條紋週期，同色條帶中段閉環避免接縫異色",
+    "median_rgb": [
+      146.0,
+      148.0,
+      140.0
+    ],
+    "median_luma": 147.4476,
+    "mean_rgb_saturation": 0.17331547761437027,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 6.620674995927012,
+    "vertical_wrap_max_rgb": 0,
+    "vertical_neighbor_mean_rgb": 7.152080278592376
+  },
+  {
+    "slot": "T82",
+    "filename": "brave_guy_eyetex_mat_rooftile.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "25d24cd43f3fc02971ee8a60b9462ebb8eb1c3da5209430e72962330a030ca46",
+    "native_sources": [
+      {
+        "path": "native/mat_rooftile.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "5c9722f5f00c8bd3ad869492b0b486ec95028b7fa1875d0735d1f90a367b2d9e"
+      }
+    ],
+    "processing": "原生圖縮至精確尺寸，四邊18px餘弦窄幅接縫；sRGB",
+    "median_rgb": [
+      129.0,
+      105.0,
+      131.0
+    ],
+    "median_luma": 111.6162,
+    "mean_rgb_saturation": 0.20279705072708348,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 3.722517513848159,
+    "vertical_wrap_max_rgb": 0,
+    "vertical_neighbor_mean_rgb": 4.043711433895406
+  },
+  {
+    "slot": "T新增",
+    "filename": "brave_guy_eyetex_sky_1-2.png",
+    "size": [
+      4096,
+      640
+    ],
+    "mode": "RGB",
+    "sha256": "b20936afd82e4bf19b5f693b74392914538a0abcc64b411644c9d42694e5caf8",
+    "native_sources": [
+      {
+        "path": "native/sky_1-2_left.png",
+        "size": [
+          1942,
+          809
+        ],
+        "sha256": "77c87ec51c8dfd9322e9b13c1762a2c05b305294920d3e84859948c27e0bb3ac"
+      },
+      {
+        "path": "native/sky_1-2_middle.png",
+        "size": [
+          1942,
+          809
+        ],
+        "sha256": "c0bb8ee2f2c9b66d5ec2a928f21ded9da3c86e252c615a94abfc9d2d5acdc2ef"
+      },
+      {
+        "path": "native/sky_1-2_right.png",
+        "size": [
+          1942,
+          809
+        ],
+        "sha256": "d1ff602f6a46fe11fcb0e59d9607261ea48d65277fae23ce6e8e176e60582860"
+      }
+    ],
+    "processing": "3個獨立原生長幅；等比例高縮為640，不拉寬、兩段重疊256/256px柔接，環形邊64px窄幅合接，原生天空母稿獨立保留。",
+    "median_rgb": [
+      220.0,
+      148.0,
+      158.0
+    ],
+    "median_luma": 164.0108,
+    "mean_rgb_saturation": 0.3539160527337272,
+    "horizontal_wrap_max_rgb": 0,
+    "horizontal_neighbor_mean_rgb": 0.6513746438746438
+  }
+]

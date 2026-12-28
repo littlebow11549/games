@@ -56,19 +56,28 @@ const VIEWS={
 // One sun or moon for the whole horizon. `at` is compass degrees (0 north, 90 east) and height.
 const ORB={sunset:{at:[-3,3.4],size:1.9,color:'#fff6cc',halo:'#ffe08a',reach:13},night:{at:[38,8.5],size:1.25,color:'#fff3cf',halo:'#8f9be0',reach:5}};
 
-export function outlook(name){
+export function outlook(name,authored){
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;(VIEWS[name]||VIEWS.day)(cv.getContext('2d'));
   const map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;map.wrapS=T.RepeatWrapping;map.generateMipmaps=false;map.minFilter=T.LinearFilter;
-  const orb=ORB[name],[az,el]=(orb?.at||[0,-80]).map(v=>v*Math.PI/180);
+  // Preserve the continuous world-direction panorama, including the ground-floor street view.
+  // Authored city artwork is centered on the north view; side windows blend into the existing seamless horizon.
+  const useAuthored=!!authored&&name!=='street';
+  const orb=useAuthored?null:ORB[name],[az,el]=(orb?.at||[0,-80]).map(v=>v*Math.PI/180);
   const material=new T.ShaderMaterial({name:'Outside the windows',toneMapped:false,
-    uniforms:{map:{value:map},orb:{value:new T.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el))},size:{value:new T.Vector2(orb?.size||0,orb?.reach||1)},disc:{value:new T.Color(orb?.color||'#000')},halo:{value:new T.Color(orb?.halo||'#000')}},
+    uniforms:{map:{value:map},authored:{value:authored||map},artOn:{value:useAuthored?1:0},orb:{value:new T.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el))},size:{value:new T.Vector2(orb?.size||0,orb?.reach||1)},disc:{value:new T.Color(orb?.color||'#000')},halo:{value:new T.Color(orb?.halo||'#000')}},
     vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-    fragmentShader:`uniform sampler2D map;uniform vec3 orb,disc,halo;uniform vec2 size;varying vec3 vW;
+    fragmentShader:`uniform sampler2D map,authored;uniform float artOn;uniform vec3 orb,disc,halo;uniform vec2 size;varying vec3 vW;
 void main(){
  vec3 d=normalize(vW-cameraPosition);
  // Eye level sits a little low, because the camera looks down on the hero.
  float up=degrees(asin(clamp(d.y,-1.,1.)))+3.5;
- vec3 col=texture2D(map,vec2(degrees(atan(d.x,-d.z))/72.,clamp((up-(${LO.toFixed(1)}))/${(HI-LO).toFixed(1)},.002,.998))).rgb;
+ float azimuth=degrees(atan(d.x,-d.z));
+ float v=clamp((up-(${LO.toFixed(1)}))/${(HI-LO).toFixed(1)},.002,.998);
+ vec3 col=texture2D(map,vec2(azimuth/72.,v)).rgb;
+ // A single authored panorama, not an identical full picture in each individual window.
+ float u=clamp(.5+azimuth/118.,.002,.998);
+ vec3 painted=texture2D(authored,vec2(u,v)).rgb;
+ col=mix(col,painted,artOn*(1.-smoothstep(40.,58.,abs(azimuth))));
  if(size.x>0.){float a=degrees(acos(clamp(dot(d,orb),-1.,1.)));col=mix(col,halo,.75*pow(1.-smoothstep(size.x,size.y,a),2.));col=mix(col,disc,1.-smoothstep(size.x-.12,size.x+.12,a));}
  gl_FragColor=vec4(col*1.04,1.);
  #include <colorspace_fragment>

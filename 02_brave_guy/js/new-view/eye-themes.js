@@ -198,7 +198,7 @@ const treasury=()=>({
   mood:{...EYE_THEMES['3-6'].mood,sunDir:dir(.10,.86,.50),key:'#e8d8c0',sky:'#86a6c4',bounce:'#7a8088',hazeLow:'#2a3c38',hazeHigh:'#1c3236',haze:150},
   lights:{background:'#101f22',sun:'#fff0d2',fill:'#9aa6bc',ground:'#544c44',sunIntensity:1.45,fillIntensity:.95},
   pools:{color:'#ffc862',power:.20,reach:4.0,vault:true},
-  treasury:{leaf:[1.05,.80,[.86,.84,.82]],lamp:'#ffc878',power:2.0,sconce:.26,vault:'#ffc65e',vaultPower:.85,wash:.30,seam:1.1,seamTone:'#ffcf6a',markTone:'#e8dcc2',plantTone:'#cfd6c4',dust:110,dustTone:'#ffd987',
+  treasury:{sceneArt:['art','pillar','mat_brass'],leaf:[1.05,.80,[.86,.84,.82]],lamp:'#ffc878',power:2.0,sconce:.26,vault:'#ffc65e',vaultPower:.85,wash:.30,seam:1.1,seamTone:'#ffcf6a',markTone:'#e8dcc2',plantTone:'#cfd6c4',dust:110,dustTone:'#ffd987',
     pots:[{w:1.3,d:1.1,h:2.1,every:3,phase:1,gap:1.4,sides:['W','E']},{w:1.3,d:1.1,h:2.0,every:4,phase:2,gap:1.2,sides:['N','S']}],
     scatter:[[-2.25,20.9,12,.42],[2.3,20.6,13,.42],[2.5,17.2,12,.36],[-2.0,-20.6,13,.42],[4.2,-20.2,12,.44],[1.0,-18.9,4,1.3,1.57],[.2,-20.4,6,1.2,1.4],[2.2,-20.0,5,1.2,1.7]]},
 });

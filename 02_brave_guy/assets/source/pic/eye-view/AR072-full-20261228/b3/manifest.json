@@ -1,0 +1,946 @@
+[
+  {
+    "id": "T02",
+    "filename": "brave_guy_eyetex_wall_3-0.png",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "native": "T02_exec-1e19e4ec-3fea-4735-b7a8-79e565826566.png",
+    "native_dimensions": [
+      1024,
+      1536
+    ],
+    "cropped_dimensions": [
+      1024,
+      1536
+    ],
+    "upscale": 1.0,
+    "sha256": "bd05fe389c9970174a2e0a6b8531327688352d078bbed7a908969cc8b69ad878",
+    "sha_native": "cfb963990cb868812a9592d53c79353f1655d4bdb7389a690239c6bd0aa4114b",
+    "wrap": "horizontal",
+    "mean_rgb": [
+      97.53,
+      110.99,
+      147.08
+    ],
+    "mean_luma": 118.53,
+    "mean_rgb_range": 49.8,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": null,
+    "content": "3.6 × 6.4 | `#6d7fb4` | 深夜辦公室：藍灰木質壁板，倒角方格，螺絲與磨痕",
+    "preview": "brave_guy_eyetex_wall_3-0_tiled.png"
+  },
+  {
+    "id": "T03",
+    "filename": "brave_guy_eyetex_wall_3-1.png",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "native": "T03_exec-e9abdcce-f928-4ddf-927d-02f0681fadd3.png",
+    "native_dimensions": [
+      1024,
+      1536
+    ],
+    "cropped_dimensions": [
+      1024,
+      1536
+    ],
+    "upscale": 1.0,
+    "sha256": "2ef2588b04dba221594481b84071042bf046be91680a9370c630304493e7dd86",
+    "sha_native": "e5bcf0af4d9e18616b8fb394fe7123110866354602a845f235f57e1c75e2373e",
+    "wrap": "horizontal",
+    "mean_rgb": [
+      222.08,
+      198.27,
+      169.19
+    ],
+    "mean_luma": 196.51,
+    "mean_rgb_range": 52.88,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": null,
+    "content": "5.2 × 7.2 | `#e3d5bf` | 大廳：奶油石材大塊砌，石紋與倒角，少量金線",
+    "preview": "brave_guy_eyetex_wall_3-1_tiled.png"
+  },
+  {
+    "id": "T04",
+    "filename": "brave_guy_eyetex_wall_3-2.png",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "native": "T04_exec-638ddedf-68b5-4df2-97fd-8fad7c6e24f1.png",
+    "native_dimensions": [
+      1024,
+      1536
+    ],
+    "cropped_dimensions": [
+      1024,
+      1536
+    ],
+    "upscale": 1.0,
+    "sha256": "c510aa164b5726bbe89eac776a231eb50a720fe34846289e02d769aa5d54ea7f",
+    "sha_native": "1d46e093d6fd3daeee49066b2c631c311adad1bb09622fd74b8495099e6283b4",
+    "wrap": "horizontal",
+    "mean_rgb": [
+      226.88,
+      191.1,
+      190.26
+    ],
+    "mean_luma": 202.74,
+    "mean_rgb_range": 36.7,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": null,
+    "content": "4.4 × 6.8 | `#e6c9cc` | 開放辦公室：粉灰泥，抹刀痕，腰線以上有淺壓條",
+    "preview": "brave_guy_eyetex_wall_3-2_tiled.png"
+  },
+  {
+    "id": "T05",
+    "filename": "brave_guy_eyetex_wall_3-3.png",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "native": "T05_exec-8f02f526-6fce-47d6-ad81-ccb5170e9a97.png",
+    "native_dimensions": [
+      1024,
+      1536
+    ],
+    "cropped_dimensions": [
+      1024,
+      1536
+    ],
+    "upscale": 1.0,
+    "sha256": "f65e99f5744d1337a0ac4e3f4fe34b576ac0300f57ef3f1321f855118de7ab26",
+    "sha_native": "8e4261d0bcc459cf96595f8c835aeca544fa4c5243e606b57ea61a3d091b351d",
+    "wrap": "horizontal",
+    "mean_rgb": [
+      95.9,
+      125.38,
+      189.45
+    ],
+    "mean_luma": 136.91,
+    "mean_rgb_range": 93.55,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": null,
+    "content": "3.8 × 6.6 | `#5f7fc8` | 會議室：直條吸音板，布面細孔，條縫有深度",
+    "preview": "brave_guy_eyetex_wall_3-3_tiled.png"
+  },
+  {
+    "id": "T06",
+    "filename": "brave_guy_eyetex_wall_3-4.png",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "native": "T06_exec-515ac1a4-bcc4-4e24-889e-9db0c522496e.png",
+    "native_dimensions": [
+      1024,
+      1536
+    ],
+    "cropped_dimensions": [
+      1024,
+      1536
+    ],
+    "upscale": 1.0,
+    "sha256": "72eec12425eb52165f8d90fa95b5daa0ddd43e491cdab98dbc6ea6124cc24a01",
+    "sha_native": "80442266205c07e30e444403354f033fb8635f38574df1405ba7519953eb2599",
+    "wrap": "horizontal",
+    "mean_rgb": [
+      63.65,
+      141.08,
+      135.22
+    ],
+    "mean_luma": 113.32,
+    "mean_rgb_range": 77.43,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": null,
+    "content": "3.6 × 6.5 | `#4f9a98` | 客服部：青綠隔音軟墊，車縫線，圖釘孔與膠帶痕",
+    "preview": "brave_guy_eyetex_wall_3-4_tiled.png"
+  },
+  {
+    "id": "T09",
+    "filename": "brave_guy_eyetex_wall_3-7.png",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "native": "T09_exec-c0ec3c80-a67f-4025-be14-e6cb273c3f75.png",
+    "native_dimensions": [
+      1024,
+      1536
+    ],
+    "cropped_dimensions": [
+      1024,
+      1536
+    ],
+    "upscale": 1.0,
+    "sha256": "e82cfc4eec1b9d841043c8ce41ccdfdf8be279378c3bd38f0d9150b5f355faac",
+    "sha_native": "8ddaf15405f75df7d07030b548b75fea1a4fa6609da0f3609b74681938fb65b5",
+    "wrap": "horizontal",
+    "mean_rgb": [
+      167.53,
+      209.56,
+      222.02
+    ],
+    "mean_luma": 199.7,
+    "mean_rgb_range": 54.49,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": null,
+    "content": "4.8 × 6.9 | `#a9cfdc` | 跨部門：淺藍金屬板與霧面玻璃帶，細縫",
+    "preview": "brave_guy_eyetex_wall_3-7_tiled.png"
+  },
+  {
+    "id": "T12",
+    "filename": "brave_guy_eyetex_view_dusk.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "native": "T12_exec-cbb337ea-6235-4465-84ca-077dac358761.png",
+    "native_dimensions": [
+      1536,
+      1024
+    ],
+    "cropped_dimensions": [
+      1536,
+      1024
+    ],
+    "upscale": 1.0,
+    "sha256": "210f2e2e5f40a41bff2a7a2254d5778fb8c3bf9582812546f27dbe880b41fb08",
+    "sha_native": "e7d9b4607c9c81fcab890421da59041de72e61e0d0cd8c5cfc8d69ea3187da5a",
+    "wrap": "none",
+    "mean_rgb": [
+      75.0,
+      74.42,
+      137.24
+    ],
+    "mean_luma": 95.55,
+    "mean_rgb_range": 69.02,
+    "wrap_x": null,
+    "wrap_y": null,
+    "content": "3-2、3-4 | 粉紫黃昏城市，少數窗亮",
+    "preview": null
+  },
+  {
+    "id": "T14",
+    "filename": "brave_guy_eyetex_view_night.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "native": "T14_exec-e0569d83-d6d5-4d2c-aa10-57c1184e93bc.png",
+    "native_dimensions": [
+      1536,
+      1024
+    ],
+    "cropped_dimensions": [
+      1536,
+      1024
+    ],
+    "upscale": 1.0,
+    "sha256": "c021298cd26fd06f46d4ce1360f5aa020f9cf4656c9aa815240e6ced8614994b",
+    "sha_native": "71757f7c1d7784a21f82019ec39715ca0fdf0b8548b8d8231ae47639c7c3dd6d",
+    "wrap": "none",
+    "mean_rgb": [
+      61.8,
+      69.09,
+      99.39
+    ],
+    "mean_luma": 76.76,
+    "mean_rgb_range": 46.67,
+    "wrap_x": null,
+    "wrap_y": null,
+    "content": "3-0、3-3 | 深藍夜景，月亮偏左上，窗光疏密不一",
+    "preview": null
+  },
+  {
+    "id": "T18",
+    "filename": "brave_guy_eyetex_art_lobby.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "native": "T18_exec-87a83f05-d853-42cf-bf50-f35a0c08f93d.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "cropped_dimensions": [
+      1254,
+      1254
+    ],
+    "upscale": 0.8165869218500797,
+    "sha256": "99618f2609c3ffa2832af1dd461d25d0501353063ff36ae29054eb13ce632bf8",
+    "sha_native": "eaf05a62205bc9d15c0d963e2be800a2bf6b23a1661ce608c0b4e2a10c9c29c1",
+    "wrap": "none",
+    "mean_rgb": [
+      140.99,
+      127.12,
+      107.88
+    ],
+    "mean_luma": 125.33,
+    "mean_rgb_range": 56.65,
+    "wrap_x": null,
+    "wrap_y": null,
+    "content": "3-1 | 3.1 × 3.1 | 金框山景油畫",
+    "preview": null
+  },
+  {
+    "id": "T19",
+    "filename": "brave_guy_eyetex_art_chart_a.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "native": "T19_exec-803ece7e-500e-4e3d-b8b6-0b96681a28c4.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "cropped_dimensions": [
+      1254,
+      1254
+    ],
+    "upscale": 0.8165869218500797,
+    "sha256": "32b851e14f29da12cdb8f191ae569ac1c29b9ba82856488bc9e0582b36e6c90a",
+    "sha_native": "b2f5ab03f6c0535f6387defa6fb50a7a4964cf3256eff3d8259275182e25faef",
+    "wrap": "none",
+    "mean_rgb": [
+      204.8,
+      190.08,
+      184.31
+    ],
+    "mean_luma": 193.07,
+    "mean_rgb_range": 22.6,
+    "wrap_x": null,
+    "wrap_y": null,
+    "content": "3-0、3-3 | 2.2 × 2.2 | 白板：長條圖、折線、磁鐵、擦過的痕跡",
+    "preview": null
+  },
+  {
+    "id": "T20",
+    "filename": "brave_guy_eyetex_art_chart_b.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "native": "T20_exec-e224c879-b52a-4ea3-95bb-00f8a51a808d.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "cropped_dimensions": [
+      1254,
+      1254
+    ],
+    "upscale": 0.8165869218500797,
+    "sha256": "5d017db710b86720637159d442d2d5a80cd3ca977a26f3cb28968270e7d00f71",
+    "sha_native": "939883b1008835eee187556cba087a389cfe19dd9e6d0b43ef6c49613e76d1ca",
+    "wrap": "none",
+    "mean_rgb": [
+      197.24,
+      185.96,
+      182.54
+    ],
+    "mean_luma": 188.58,
+    "mean_rgb_range": 37.27,
+    "wrap_x": null,
+    "wrap_y": null,
+    "content": "3-2、3-7 | 2.8 × 2.8 | 白板：流程圖、圓餅圖、貼紙",
+    "preview": null
+  },
+  {
+    "id": "T21",
+    "filename": "brave_guy_eyetex_art_notes.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "native": "T21_exec-bdaff944-2c91-466d-bd36-511842867522.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "cropped_dimensions": [
+      1254,
+      1254
+    ],
+    "upscale": 0.8165869218500797,
+    "sha256": "7555c5c15e95ba4d72d8a9069b2db08f4fce2d8d6401e8cda2c31e0d5401a82d",
+    "sha_native": "5abffe81da16aa6d6227842181d0512b594603fd3b00e8caa1d21d9862e23be1",
+    "wrap": "none",
+    "mean_rgb": [
+      217.66,
+      150.18,
+      107.25
+    ],
+    "mean_luma": 158.36,
+    "mean_rgb_range": 112.14,
+    "wrap_x": null,
+    "wrap_y": null,
+    "content": "3-4 | 2.2 × 2.2 | 軟木板貼滿便利貼，紙角翹起、有圖釘。只畫塗鴉線條",
+    "preview": null
+  },
+  {
+    "id": "T27",
+    "filename": "brave_guy_eyetex_trim_painted_pillar.png",
+    "dimensions": [
+      512,
+      1536
+    ],
+    "native": "T27_exec-a89124c0-2cfd-4db4-b3ed-a8b384d86900.png",
+    "native_dimensions": [
+      1024,
+      1536
+    ],
+    "cropped_dimensions": [
+      1024,
+      1536
+    ],
+    "upscale": 1.0,
+    "sha256": "6aafc9fdad23f63fef2d7ce8e18f6f543e2c37b358eed0ae99ea0c91ff3cd716",
+    "sha_native": "7069d224bc639fe554189e237078186b6fef2661ebb0d6a200f157d250b890b7",
+    "wrap": "none",
+    "mean_rgb": [
+      187.36,
+      186.98,
+      186.62
+    ],
+    "mean_luma": 186.99,
+    "mean_rgb_range": 0.76,
+    "wrap_x": null,
+    "wrap_y": null,
+    "content": "1-0、3-0、3-2、3-3、3-4、3-7 | 漆木與漆金屬立柱：含柱腳、柱身、柱頭",
+    "preview": null
+  },
+  {
+    "id": "T28",
+    "filename": "brave_guy_eyetex_trim_painted_wainscot.png",
+    "dimensions": [
+      1536,
+      512
+    ],
+    "native": "T28_exec-a34862b5-5557-4990-a534-64d41882e899.png",
+    "native_dimensions": [
+      1536,
+      1024
+    ],
+    "cropped_dimensions": [
+      1536,
+      675
+    ],
+    "upscale": 1.0,
+    "sha256": "191ce1ce00b79bd4641fa075f8c27cd5b6377733b7d94161908d952fd9b63b57",
+    "sha_native": "c3a03d6295f4de09bc65201051b2555454f1d453d511a4bb323da900b911005f",
+    "wrap": "horizontal",
+    "mean_rgb": [
+      187.28,
+      186.97,
+      186.88
+    ],
+    "mean_luma": 187.05,
+    "mean_rgb_range": 0.49,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": null,
+    "content": "1-0、3-0、3-2、3-3、3-4、3-7 | 漆木與漆金屬腰板，高約 1 公尺，左右可接",
+    "preview": "brave_guy_eyetex_trim_painted_wainscot_tiled.png"
+  },
+  {
+    "id": "T29",
+    "filename": "brave_guy_eyetex_trim_painted_cornice.png",
+    "dimensions": [
+      1536,
+      256
+    ],
+    "native": "T28_exec-a34862b5-5557-4990-a534-64d41882e899.png",
+    "native_dimensions": [
+      1536,
+      1024
+    ],
+    "cropped_dimensions": [
+      1536,
+      349
+    ],
+    "upscale": 1.0,
+    "sha256": "09cd98b2eabed1f3968a12a7bad9487f9884e3fc7a319eb3917b3c8116bd1ea2",
+    "sha_native": "c3a03d6295f4de09bc65201051b2555454f1d453d511a4bb323da900b911005f",
+    "wrap": "horizontal",
+    "mean_rgb": [
+      187.16,
+      186.85,
+      186.76
+    ],
+    "mean_luma": 186.92,
+    "mean_rgb_range": 0.46,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": null,
+    "content": "1-0、3-0、3-2、3-3、3-4、3-7 | 漆木與漆金屬天花線，左右可接",
+    "preview": "brave_guy_eyetex_trim_painted_cornice_tiled.png"
+  },
+  {
+    "id": "T38",
+    "filename": "brave_guy_eyetex_ceiling_tile.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "native": "T38_exec-01fb7757-21c9-4893-93b2-ee50fdc4eacc.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "cropped_dimensions": [
+      1254,
+      1254
+    ],
+    "upscale": 0.8165869218500797,
+    "sha256": "7f63ebed777813f71493d7d4b1ff0221e007d6b7f92157101698d122d6ca1ead",
+    "sha_native": "31abe5c9f72d76e3e7f743237fc21f33d9e4e16176916aeb1081b1e6ac63002b",
+    "wrap": "both",
+    "mean_rgb": [
+      187.56,
+      186.92,
+      186.47
+    ],
+    "mean_luma": 186.98,
+    "mean_rgb_range": 1.1,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "content": "4.6 公尺 | 3-0、3-2、3-3、3-4、3-7 | 辦公室礦纖板，格條、出風口、少量水痕",
+    "preview": "brave_guy_eyetex_ceiling_tile_tiled.png"
+  },
+  {
+    "id": "T47",
+    "filename": "brave_guy_eyetex_floor_3-0.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "native": "T47_exec-47fa2ee2-b999-4432-891b-655086b05a7b.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "cropped_dimensions": [
+      1254,
+      1254
+    ],
+    "upscale": 0.8165869218500797,
+    "sha256": "817d8452540df7b091edc0187e01a107bc4cc05a8c35df62e5a116e57ab16756",
+    "sha_native": "b1ff56e4bdd26918b479f2e11765c627953f27f0b03f05b698ebc7cf9438bf07",
+    "wrap": "both",
+    "mean_rgb": [
+      27.86,
+      41.58,
+      66.65
+    ],
+    "mean_luma": 45.36,
+    "mean_rgb_range": 38.79,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "content": "5.3 | 深藍短毛地毯磚。現在是沙發拉釦布，不合理，要換掉",
+    "preview": "brave_guy_eyetex_floor_3-0_tiled.png"
+  },
+  {
+    "id": "T48",
+    "filename": "brave_guy_eyetex_floor_3-1.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "native": "T48_exec-5731b680-4197-4136-8c0c-aa19242692f6.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "cropped_dimensions": [
+      1254,
+      1254
+    ],
+    "upscale": 0.8165869218500797,
+    "sha256": "9d7d931cc43e56f620d76cdb4a66c847053b3e270150c57a2dc502b5cca234f9",
+    "sha_native": "25609350c140a006fc74435726fc00df548abd42ce51cfe172808aab46329697",
+    "wrap": "both",
+    "mean_rgb": [
+      229.54,
+      212.05,
+      189.86
+    ],
+    "mean_luma": 210.48,
+    "mean_rgb_range": 39.68,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "content": "4.6 | 拋光奶油石材，淡石脈",
+    "preview": "brave_guy_eyetex_floor_3-1_tiled.png"
+  },
+  {
+    "id": "T49",
+    "filename": "brave_guy_eyetex_floor_3-2.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "native": "T49_exec-b78b2480-0f3f-4cb0-91eb-582484ee598b.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "cropped_dimensions": [
+      1254,
+      1254
+    ],
+    "upscale": 0.8165869218500797,
+    "sha256": "0f773ccedceb310058bcec19fb975f9e5df6ed4c4f51d6d9e5dbb343fa2f9d2c",
+    "sha_native": "eb7d26bc85bf1defb0a41d84f135bd4804f78bd8898128e43b67139df23121bb",
+    "wrap": "both",
+    "mean_rgb": [
+      219.6,
+      202.48,
+      198.64
+    ],
+    "mean_luma": 206.91,
+    "mean_rgb_range": 20.96,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "content": "5.0 | 淺灰粉磨石子，細碎石粒",
+    "preview": "brave_guy_eyetex_floor_3-2_tiled.png"
+  },
+  {
+    "id": "T50",
+    "filename": "brave_guy_eyetex_floor_3-3.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "native": "T50_exec-73c40df6-61f6-448a-9196-33e693a3667d.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "cropped_dimensions": [
+      1254,
+      1254
+    ],
+    "upscale": 0.8165869218500797,
+    "sha256": "e56f12467b561d7ea102d61824e8814add5d33afdeb5255c96fd4eb3d2ad3a81",
+    "sha_native": "1b6c0d74d9caa4f40e31d43224e0ad386048c8717c84f1e278f4a00f4dbabd20",
+    "wrap": "both",
+    "mean_rgb": [
+      72.66,
+      93.02,
+      107.01
+    ],
+    "mean_luma": 90.89,
+    "mean_rgb_range": 34.35,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "content": "4.0 | 藍色會議室地毯，細織紋",
+    "preview": "brave_guy_eyetex_floor_3-3_tiled.png"
+  },
+  {
+    "id": "T51",
+    "filename": "brave_guy_eyetex_floor_3-4.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "native": "T51_exec-ca0ffea2-ca03-4c2b-8b4c-950797521a5c.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "cropped_dimensions": [
+      1254,
+      1254
+    ],
+    "upscale": 0.8165869218500797,
+    "sha256": "49847ea7f464ebc93bb97edc83b3ea38f5cc6ce1a7ef8a506a6b9244fd533f9c",
+    "sha_native": "2939736626d809c03b0a0be268f3cf4fe228db4064235d626a473e9449e97dca",
+    "wrap": "both",
+    "mean_rgb": [
+      55.73,
+      95.93,
+      92.59
+    ],
+    "mean_luma": 81.42,
+    "mean_rgb_range": 40.21,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "content": "4.2 | 青綠地毯磚，走動痕",
+    "preview": "brave_guy_eyetex_floor_3-4_tiled.png"
+  },
+  {
+    "id": "T54",
+    "filename": "brave_guy_eyetex_floor_3-7.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "native": "T54_exec-93825e6e-4903-4232-8f8e-1489acd8c59a.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "cropped_dimensions": [
+      1254,
+      1254
+    ],
+    "upscale": 0.8165869218500797,
+    "sha256": "056d732afe354dc84dbe94d326ac0c709bc5271b45733ed70f6baf96f5397ac1",
+    "sha_native": "72106398f3829c012776506cf76eca0e4a6ae691d2cd7426cf75b23fea286c23",
+    "wrap": "both",
+    "mean_rgb": [
+      177.16,
+      182.48,
+      186.97
+    ],
+    "mean_luma": 182.2,
+    "mean_rgb_range": 9.82,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "content": "4.2 | 冷灰環氧地坪，淺刮痕",
+    "preview": "brave_guy_eyetex_floor_3-7_tiled.png"
+  },
+  {
+    "id": "T58",
+    "filename": "brave_guy_eyetex_surround_carpet.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "native": "T58_exec-71a7f19f-efa8-4fa1-9179-988bbb8aed01.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "cropped_dimensions": [
+      1254,
+      1254
+    ],
+    "upscale": 0.8165869218500797,
+    "sha256": "1f608efe95cd5d2f0263f00dc3d1ef8c7821824ea074d7c7201bd6fb8e00a749",
+    "sha_native": "18dfb9ea65618d2f7dda1f76721e3bae66aac799db317abf96cfd39118bdc106",
+    "wrap": "both",
+    "mean_rgb": [
+      187.93,
+      186.75,
+      186.33
+    ],
+    "mean_luma": 187.0,
+    "mean_rgb_range": 1.61,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "content": "3.0 | 走道外抬高的地毯，菱形織紋，**中性淺灰**",
+    "preview": "brave_guy_eyetex_surround_carpet_tiled.png"
+  },
+  {
+    "id": "T76",
+    "filename": "brave_guy_eyetex_mat_plaster.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "native": "T76_exec-8ba201bf-492c-480a-94c1-cb2f244efd43.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "cropped_dimensions": [
+      1254,
+      1254
+    ],
+    "upscale": 0.8165869218500797,
+    "sha256": "2e13cc27ef16b7e9e2e8a9d3b1fe84ee33c37c7702c4493e9f59d0e126de0551",
+    "sha_native": "77aa3b3d183db276178681ef29bc9ea2ce29dd96a1d6fd4da072055ff566f108",
+    "wrap": "both",
+    "mean_rgb": [
+      188.2,
+      186.84,
+      185.98
+    ],
+    "mean_luma": 187.01,
+    "mean_rgb_range": 2.22,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "content": "現有 5 號 | 手抹灰泥，中性淺灰",
+    "preview": "brave_guy_eyetex_mat_plaster_tiled.png"
+  },
+  {
+    "id": "T78",
+    "filename": "brave_guy_eyetex_mat_glass.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "native": "T78_exec-5a8864ae-97bd-4abd-9295-88e60e7c699f.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "cropped_dimensions": [
+      1254,
+      1254
+    ],
+    "upscale": 0.8165869218500797,
+    "sha256": "613abd6a6abc737acb77b62a1b7cd2b71856097d194aba8c57e5c2bbc90021db",
+    "sha_native": "38441ee2fa5e103f4bab6241ce0211ff697c6dc857bf9bbd55a4575fc9367f22",
+    "wrap": "both",
+    "mean_rgb": [
+      185.81,
+      203.12,
+      217.04
+    ],
+    "mean_luma": 201.99,
+    "mean_rgb_range": 31.23,
+    "wrap_x": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrap_y": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "content": "新增：窗與隔間 | 霧面玻璃，斜向淡反光",
+    "preview": "brave_guy_eyetex_mat_glass_tiled.png"
+  },
+  {
+    "id": "T79",
+    "filename": "brave_guy_eyetex_mat_screen.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "native": "T79_exec-3453929b-4abf-4791-9ff3-738705dcb9f3.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "cropped_dimensions": [
+      1254,
+      1254
+    ],
+    "upscale": 0.8165869218500797,
+    "sha256": "d552bf58fac5a017c0c685a5b1621da8281fd899e6f950f272bbc746896df56a",
+    "sha_native": "b6556bcfcaa6d3a1678e51230d09c53e2886243e4bcdebf5745c5e8a4ce5b428",
+    "wrap": "none",
+    "mean_rgb": [
+      52.47,
+      130.2,
+      166.06
+    ],
+    "mean_luma": 116.24,
+    "mean_rgb_range": 115.63,
+    "wrap_x": null,
+    "wrap_y": null,
+    "content": "新增：螢幕 | 螢幕畫面：圖表與視窗色塊，不寫字",
+    "preview": null
+  }
+]
