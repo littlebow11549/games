@@ -1,0 +1,14 @@
+<body style="margin:0;background:#888"><script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js"}}</script>
+<script type="module">
+import * as T from 'three';import {GLTFLoader} from '../../vendor/three/loaders/GLTFLoader.js';import {clone} from '../../vendor/three/utils/SkeletonUtils.js';
+import {runClip,fallenClip,GAITS} from '../../js/world/ar112-gait.js';
+const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(1600,1000);document.body.append(R.domElement);const S=new T.Scene();S.background=new T.Color(0x777777);S.add(new T.HemisphereLight(0xffffff,0x888888,3));const d=new T.DirectionalLight(0xffffff,2);d.position.set(3,5,4);S.add(d);
+const out={};let row=0;const C=new T.OrthographicCamera(-8,8,5,-5,.1,100);C.position.set(0,5,30);C.lookAt(0,5,0);
+for(const k of ['guard','miner']){const g=await new GLTFLoader().loadAsync('../../assets/runtime/models/ar112/'+k+'.glb');const a=g.animations;const t0=performance.now();const made=Object.entries(GAITS[k]).map(([n,o])=>runClip(n,g.scene,a,o));if(k==='miner')made.push(fallenClip(g.scene,a));out[k+'_ms']=+(performance.now()-t0).toFixed(0);a.push(...made);
+ for(const c of made){const run=c.name!=='fallen';
+  if(run){const o=clone(g.scene),m=new T.AnimationMixer(o);m.clipAction(c).play();const v=c.reach,n=240,feet=['Left','Right'].map(s=>o.getObjectByName('mixamorig'+s+'ToeBase')),p=new T.Vector3();let last=null,slip=[],lo=9,hi=0,knee=0;const box=new T.Box3();
+   for(let i=0;i<=n;i++){const t=i/n*.99999;m.setTime(t);o.updateMatrixWorld(true);const q=feet.map(f=>f.getWorldPosition(p).clone());lo=Math.min(lo,q[0].y,q[1].y);if(last)q.forEach((x,j)=>{const u=(t+j*.5)%1;if(u>.01&&u<.335)slip.push(Math.abs((x.z-last[j].z)*n+v)/v)});last=q;if(i%24==0){box.setFromObject(o,true);hi=Math.max(hi,-box.min.y)}}
+   slip.sort((a,b)=>a-b);out[k+'_'+c.name]={slip95:+(slip[Math.floor(slip.length*.95)]*100).toFixed(1)+'%',ballMin:+lo.toFixed(3),underFloor:+hi.toFixed(3)}}
+  for(let i=0;i<8;i++){if(!run&&i>1)break;const o=clone(g.scene),m=new T.AnimationMixer(o);m.clipAction(c).play();m.setTime(run?i/8:0);const h=new T.Group();h.add(o);if(!run)h.rotation.set(-Math.PI/2,i?Math.PI/2:0,0,'YXZ');else h.rotation.y=(k==='guard'&&i%2)?.6:Math.PI/2-.25;h.position.set(-7+i*2,run?7.6-row*2.35:.4,0);S.add(h)}row++}}
+R.render(S,C);document.title=JSON.stringify(out);
+</script>

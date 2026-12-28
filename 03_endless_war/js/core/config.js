@@ -37,10 +37,17 @@ export function fourMode(){
 }
 export const fourOn=()=>fourMode()!=='old';
 export const fourKeys=Object.freeze({'1-1':'mini','3-2':'kui','4-2':'pao','6-1':'di'});
-// AR-112 models: ?ar112=1 previews them (far = the lighter dragon). Without it the stand-ins stay.
+// AR-112 models are the release. ?ar112=old brings the stand-ins back; far uses the lighter dragon.
 export const ar112Mode = () => {
   const mode = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('ar112');
-  return mode === 'far' ? 'far' : mode === '1' ? 'near' : null;
+  return mode === 'old' ? null : mode === 'far' ? 'far' : 'near';
+};
+export const ar112Cast = Object.freeze({ '4-1': ['miner'], '4-2': ['yanlie'], '5-1': ['guard'], '5-2': ['zhulong', 'guard'] });
+/** Shipped files this session can use: one dragon, never both. */
+export const ar112File = path => {
+  if (!path.includes('/models/ar112/')) return true;
+  const mode = ar112Mode();
+  return !!mode && (!path.includes('/zhulong') || path.endsWith('-far.glb') === (mode === 'far'));
 };
 const terrainMode = () => typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('terrain');
 export const terrainOn = () => ['new','art','studio','master','atelier'].includes(terrainMode());

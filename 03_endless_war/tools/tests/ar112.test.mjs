@@ -17,11 +17,18 @@ test('packed models keep the delivered meshes, bones and clips', () => {
     assert.deepEqual(b.animations.map(x => x.name).sort(), [...clips[key.replace('-far', '')]].sort());
   }
 });
-test('the models are a preview: nothing loads without ?ar112', async () => {
-  const { ar112Mode } = await import('../../js/core/config.js');
-  assert.equal(ar112Mode(), null);
-  for (const [q, want] of [['', null], ['?ar112=0', null], ['?ar112=1', 'near'], ['?ar112=far', 'far']]) {
-    globalThis.location = { search: q }; assert.equal(ar112Mode(), want);
+test('the models are the release and ?ar112=old rolls them back', async () => {
+  const { ar112Mode, ar112File } = await import('../../js/core/config.js');
+  const near = 'assets/runtime/models/ar112/zhulong.glb', far = 'assets/runtime/models/ar112/zhulong-far.glb', miner = 'assets/runtime/models/ar112/miner.glb';
+  for (const [q, want, files] of [['', 'near', [near, miner]], ['?ar112=1', 'near', [near, miner]], ['?ar112=far', 'far', [far, miner]], ['?ar112=old', null, []]]) {
+    globalThis.location = { search: q };
+    assert.equal(ar112Mode(), want); assert.deepEqual([near, far, miner].filter(ar112File), files);
   }
   delete globalThis.location;
+});
+test('each stage downloads its own cast first', async () => {
+  const { stagePriority } = await import('../../js/core/preload.js');
+  const at = (id, key) => stagePriority(id, `assets/runtime/models/ar112/${key}.glb`);
+  assert.deepEqual([at('5-2', 'zhulong'), at('5-2', 'guard'), at('4-1', 'miner'), at('4-2', 'yanlie')], [1, 1, 1, 1]);
+  assert.ok(at('1-1', 'zhulong') >= 5);
 });

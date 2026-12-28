@@ -1,5 +1,5 @@
 // Keep compressed media on disk. Decode only the visible scene and its immediate neighbours.
-import { ar112Mode, fourMode, fourKeys, shipoOn, terrainOn, artOn, studioOn } from './config.js';
+import { ar112Cast, ar112File, fourMode, fourKeys, shipoOn, terrainOn, artOn, studioOn } from './config.js';
 let paths = [], priority = [], active = false, suffix = '', controlled = false;
 const queued = new Set(), done = new Set(), retry = new Set();
 const retained = new Map();
@@ -34,7 +34,7 @@ export function stagePriority(id, path) {
   if(path.includes('/models/tripo4/')){
     return fourKeys[id] && path.includes('/'+fourKeys[id]) ? 1 : 5;
   }
-  if (path.includes('/models/ar112/')) return 6; // The stage loads its own.
+  if (path.includes('/models/ar112/')) return ar112Cast[id]?.some(key => path.includes('/' + key)) ? 1 : 5;
   if (path.includes('/models/model06')) return id === '4-1' ? 1 : 3;
   const zone = id[0];
   if (path.includes('/terrain-v2/')) return (zone === '5' || (studioOn() && zone === '3')) ? 1 : 6;
@@ -128,7 +128,7 @@ export function initPreload(version) {
     if (!globalThis.EW_ASSETS) return;
     // Warm compressed GLBs. Decode the current opponent during stage preparation.
     const mode=fourMode();
-    paths = Object.keys(globalThis.EW_ASSETS).filter(p => selectedBeast(p,mode) && (ar112Mode() || !p.includes('/models/ar112/')) &&
+    paths = Object.keys(globalThis.EW_ASSETS).filter(p => selectedBeast(p,mode) && ar112File(p) &&
       (shipoOn() || !p.includes('/model06')) &&
       (artOn() || !p.includes('/terrain-v2/')) && (terrainOn() || !p.includes('/terrain-v1/')) && !p.includes('/terrain-ar107-v2/'));
     if (controlled) {

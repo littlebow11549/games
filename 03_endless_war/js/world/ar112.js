@@ -1,11 +1,11 @@
-// AR-112 | Zhulong, Yanlie, the miners and the core guard as skinned models, behind ?ar112=1.
+// AR-112 | Zhulong, Yanlie, the miners and the core guard as skinned models. ?ar112=old shows the stand-ins.
 // Visual layer only: position, timing, hit tests and health stay with Foe and the stage systems.
 import * as THREE from 'three';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
 import { clone } from '../../vendor/three/utils/SkeletonUtils.js';
-import { ar112Mode } from '../core/config.js';
+import { runClip, fallenClip, GAITS } from './ar112-gait.js';
+import { ar112Mode, ar112Cast as cast } from '../core/config.js';
 
-export const cast = Object.freeze({ '4-1': ['miner'], '4-2': ['yanlie'], '5-1': ['guard'], '5-2': ['zhulong', 'guard'] });
 const { clamp, lerp, smoothstep } = THREE.MathUtils, sat = x => clamp(x, 0, 1);
 const assets = new Map();
 
@@ -25,6 +25,12 @@ function relight(scene) {
     m.metalness = Math.min(m.metalness, .25); m.emissiveMap = m.map; m.emissive.setHex(/Miner/i.test(scene.userData.role ?? '') ? 0x787878 : GLOW);
   });
 }
+/** Clips worked out once from the skeleton, then used like the delivered ones. */
+function teach(key, { scene, animations }) {
+  const made = Object.entries(GAITS[key] ?? {}).map(([name, gait]) => runClip(name, scene, animations, gait));
+  if (key === 'miner') made.push(fallenClip(scene, animations));
+  animations.push(...made);
+}
 /** Load what the stage needs and drop the rest. A failed file leaves the old stand-in in place. */
 export async function prepare(id) {
   const mode = ar112Mode(), want = mode ? cast[id] ?? [] : [];
@@ -32,7 +38,7 @@ export async function prepare(id) {
   await Promise.all(want.filter(key => !assets.has(key)).map(async key => {
     const url = new URL(`../../assets/runtime/models/ar112/${key}${mode === 'far' && key === 'zhulong' ? '-far' : ''}.glb`, import.meta.url);
     url.searchParams.set('v', globalThis.EW.VERSION);
-    try { const asset = await new GLTFLoader().loadAsync(url.href); asset.scene.userData.role = key; relight(asset.scene); assets.set(key, asset); } catch (e) { console.warn('AR-112', key, e); }
+    try { const asset = await new GLTFLoader().loadAsync(url.href); asset.scene.userData.role = key; relight(asset.scene); teach(key, asset); assets.set(key, asset); } catch (e) { console.warn('AR-112', key, e); }
   }));
 }
 
@@ -81,26 +87,6 @@ function rig(key) {
   };
 }
 
-/** The delivered walk covers about .8 m/s; the game moves people at 3 to 6. Lengthen the step about its own mean
- *  and set the lower foot back on the floor, so the legs keep up without a blur of tiny steps. */
-const LIMBS = { LeftUpLeg: 1, RightUpLeg: 1, LeftLeg: .8, RightLeg: .8, LeftArm: .7, RightArm: .7, LeftFoot: .5, RightFoot: .5 };
-function longStep(r, skip = []) {
-  const limbs = Object.entries(LIMBS).filter(([n]) => !skip.includes(n)).map(([n, k]) => ({ b: r.bones['mixamorig' + n], k, mean: new THREE.Quaternion(0, 0, 0, 0) }));
-  const toes = ['Left', 'Right'].map(n => r.bones[`mixamorig${n}ToeBase`]), at = new THREE.Vector3(), sole = () => Math.min(...toes.map(b => b.getWorldPosition(at).y));
-  for (let i = 0; i < 16; i++) {
-    r.pose({ move: [i / 16, 1] });
-    for (const l of limbs) { const q = l.b.quaternion, s = l.mean.dot(q) < 0 ? -1 : 1; l.mean.set(l.mean.x + q.x * s, l.mean.y + q.y * s, l.mean.z + q.z * s, l.mean.w + q.w * s); }
-  }
-  for (const l of limbs) l.mean.normalize();
-  r.root.updateMatrixWorld(true);
-  return amount => {
-    r.model.position.y = 0;
-    if (amount < .02) return;
-    r.root.updateMatrixWorld(true); const floor = sole();
-    for (const l of limbs) { const q = l.b.quaternion.clone(); l.b.quaternion.copy(l.mean).slerp(q, 1 + l.k * amount); }
-    r.root.updateMatrixWorld(true); r.model.position.y = (floor - sole()) / r.root.getWorldScale(at).y;
-  };
-}
 const HIT = .42; // Every delivered attack lands on this part of its clip.
 /** Clip phase for the current blow: the wind-up ends on the hit, recovery plays the rest. */
 function blow(f) {
@@ -169,7 +155,7 @@ export function guard(f, stage) {
   const { acts, model } = r, speed = pace(), shield = model.getObjectByName('guard_shield'), core = model.getObjectByName('guard_core_weakpoint');
   const [skin] = r.own(m => !/^(Shield|Core)_/.test(m.name));
   const [gem] = r.own(m => m.name === 'Core_Weakpoint_Cyan', m => { m.color.setHex(0x5a0a18); m.emissive.setHex(0xff2a3c); });
-  const reach = longStep(r, ['LeftArm']), at = shield.position.clone(), turn = shield.quaternion.clone(), swingBy = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), size = core.scale.clone();
+  const at = shield.position.clone(), turn = shield.quaternion.clone(), swingBy = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), size = core.scale.clone();
   const shift = new THREE.Vector3(), hold = new THREE.Quaternion(), base = new THREE.Quaternion();
   let clock = Math.random() * 2, step = 0, swing = 0, hurt = 0, dying = -1;
   f.mesh.add(r.root);
@@ -183,16 +169,15 @@ export function guard(f, stage) {
         return dying <= 2.9;
       }
       f.mesh.scale.y = 1;
-      const open = f.open?.(), p = blow(f), busy = Math.min(1, p * 9, (1 - p) * 6), v = speed(f, dt), walk = sat(v / 1);
-      clock += still ? 0 : dt; step = (step + dt * clamp(v / GUARD_STRIDE, .6, 2.6) / acts.move.getClip().duration) % 1;
+      const open = f.open?.(), p = blow(f), busy = Math.min(1, p * 9, (1 - p) * 6), v = speed(f, dt), walk = sat(v / .5), run = smoothstep(v, .9, 1.8);
+      clock += still ? 0 : dt; step = (step + dt * lerp(clamp(v / WALK.guard, .6, 1.6) / acts.move.getClip().duration, v / GAITS.guard.run.reach, run)) % 1;
       if (f.flash > 0) hurt = 1; hurt = Math.max(0, hurt - dt / .45);
       const stun = f.stun > 0 ? 1 : 0, ache = Math.max(stun, .7 * hurt) * (stun ? 1 : 1 - busy), skill = f.atk?.id === 'enemy10_pulse';
       const calm = (1 - busy) * (1 - ache), brace = .5 + .5 * Math.sin(clock * 1.6);
       r.pose({
-        guard: [.35 + .3 * brace, calm * (1 - walk)], move: [step, calm * walk],
+        guard: [.35 + .3 * brace, calm * (1 - walk)], move: [step, calm * walk * (1 - run)], run: [step, calm * walk * run],
         [skill ? 'skill' : 'attack']: [p, busy * (1 - ache)], hit: [stun ? .5 : 1 - hurt, ache],
       });
-      reach(calm * walk * .75);
       swing += ((open ? 1 : 0) - swing) * Math.min(1, dt * 11); f.clang = Math.max(0, (f.clang ?? 0) - dt);
       // Delivered on the left arm; while it blocks, bring it across so the picture matches what the front refuses.
       r.model.updateWorldMatrix(true, true); r.model.getWorldQuaternion(base); shield.parent.getWorldQuaternion(hold).invert().multiply(base);
@@ -217,8 +202,8 @@ export function guard(f, stage) {
   return api;
 }
 
-// Ground speed (m/s) at which each walk cycle plants its feet without sliding.
-export const GUARD_STRIDE = 1.3, MINER_STRIDE = 1.75;
+// Ground speed (m/s) at which each delivered walk plants its feet without sliding.
+const WALK = { guard: .77, miner: .84 };
 const LOOK = [1.75, 1.82, 1.67]; // Heights in metres, one per uniform.
 /** Twelve miners from one mesh and one atlas. */
 export function miners(list, parent, keep) {
@@ -231,9 +216,8 @@ export function miners(list, parent, keep) {
       if (o.isMesh && o.material.name === 'Miner_Uniform_shared_atlas' && tint[k]) o.material = cloth[k] ??= Object.assign(keep(o.material.clone()), { color: new THREE.Color(...tint[k]) });
       if (o.isMesh && o.material.name === 'Miner_Headlamp_Emission') o.material = cloth[3] ??= keep(o.material.clone());
     });
-    const reach = longStep(r);
     r.root.scale.setScalar(LOOK[k] / 1.75); parent.add(r.root);
-    return { r, m, reach, lamp: r.model.getObjectByName('miner_headlamp_anchor'), speed: pace(), low: 1, fall: 0, clock: i * .37, step: i * .29 % 1, hurt: 0, cage: 0, owed: 0 };
+    return { r, m, lamp: r.model.getObjectByName('miner_headlamp_anchor'), speed: pace(), low: 1, fall: 0, clock: i * .37, step: i * .29 % 1, hurt: 0, cage: 0, owed: 0 };
   });
   return {
     crew,
@@ -246,19 +230,19 @@ export function miners(list, parent, keep) {
         // Half the crew is posed each frame; the eye cannot tell and the phone can.
         if (!visible || (frame + i) % 2) return;
         const t = c.owed; c.owed = 0;
-        const v = c.speed(m, t), down = !m.alive, walk = sat(v / .8);
-        c.clock += t; c.step = (c.step + t * clamp(v / MINER_STRIDE, .7, 2.6) / r.acts.move.getClip().duration) % 1;
-        const low = down || (!state.following && !state.looking) ? 1 : 0;
+        const v = c.speed(m, t), down = !m.alive, walk = sat(v / .5), run = smoothstep(v, .9, 1.8), fast = smoothstep(v, 2.6, 5);
+        c.clock += t; c.step = (c.step + t * lerp(clamp(v / WALK.miner, .6, 1.6) / r.acts.move.getClip().duration, v / lerp(GAITS.miner.jog.reach, GAITS.miner.run.reach, fast), run)) % 1;
+        const low = !down && !state.following && !state.looking ? 1 : 0;
         c.low = clamp(c.low + Math.sign(low - c.low) * t / .55, 0, 1); c.fall = clamp(c.fall + (down ? 1 : -1) * t / .4, 0, 1);
         if (m.flash > 0) c.hurt = 1; c.hurt = Math.max(0, c.hurt - t / .5);
         c.cage = state.home ? Math.min(1, c.cage + t / r.acts.enter_cage.getClip().duration) : 0;
-        const cage = c.cage > 0 && c.cage < 1 ? 1 : 0, up = (1 - c.low) * (1 - cage), sore = .8 * c.hurt * (1 - c.low);
+        const cage = c.cage > 0 && c.cage < 1 ? 1 : 0, flat = smoothstep(c.fall, 0, 1), up = (1 - c.low) * (1 - cage) * (1 - flat), sore = .8 * c.hurt * (1 - c.low);
         r.pose({
-          idle: [(c.clock / r.acts.idle.getClip().duration) % 1, up * (1 - walk) * (1 - sore)], move: [c.step, up * walk * (1 - sore)],
-          hit: [1 - c.hurt, up * sore], [low ? 'crouch' : 'stand_up']: [low ? c.low : 1 - c.low, c.low > 0 ? 1 - up : 0], enter_cage: [c.cage, cage],
+          idle: [(c.clock / r.acts.idle.getClip().duration) % 1, up * (1 - walk) * (1 - sore)], move: [c.step, up * walk * (1 - sore) * (1 - run)],
+          jog: [c.step, up * walk * (1 - sore) * run * (1 - fast)], run: [c.step, up * walk * (1 - sore) * run * fast], fallen: [0, flat],
+          hit: [1 - c.hurt, up * sore], [low ? 'crouch' : 'stand_up']: [low ? c.low : 1 - c.low, c.low * (1 - cage) * (1 - flat)], enter_cage: [c.cage, cage],
         });
-        c.reach(up * walk);
-        r.root.position.set(m.x, .16 * c.fall, m.z); r.root.rotation.set(-Math.PI / 2 * .94 * c.fall, faces[i], 0, 'YXZ');
+        r.root.position.set(m.x, .15 * flat, m.z); r.root.rotation.set(-Math.PI / 2 * flat, faces[i], 0, 'YXZ');
       });
     },
     /** World position of a headlamp. */
