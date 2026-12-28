@@ -50,18 +50,26 @@ function buildMark(kind, d) {
 const FRAME = '<svg class="item-frame" viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="item-dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2" cy="2" r="1.5"/></pattern></defs><path class="k" d="M22 2h56l20 20v56L78 98H22L2 78V22z"/><path class="c" d="M24 7h52l17 17v52L76 93H24L7 76V24z"/><path class="d" d="M27 15h46l12 12v46L73 85H27L15 73V27z"/><path class="h" d="M27 15h46l12 12v14L41 85H27L15 73V27z" fill="url(#item-dots)"/><path class="z" d="M60 7l16 0 17 17v9l-9-7-3 3-9-9-2 2z"/></svg>';
 const BAG = '<svg class="item-bag" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 32h40v22H12zM8 21h48v11H8zM32 21v33M32 21c-14 0-17-13-8-13 6 0 8 8 8 13 0-5 2-13 8-13 9 0 6 13-8 13z"/></svg>';
 
-export function createItemGuide({ scene, items, specs, hero, tr, name, icons, known, learn, touch, still = () => false, say = () => {} }) {
+// AR-116 artwork. It is switched on only once every picture has loaded, so a missing file leaves the drawn button.
+const ART = 'assets/runtime/pic/ui/ar116-item/';
+const loadArt = () => Promise.all(['button_ready', 'button_pressed', 'button_empty', 'glyph_empty', 'drop_tag'].map((n) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `${ART}${n}_v1.png`; })));
+
+export function createItemGuide({ art = false, scene, items, specs, hero, tr, name, icons, known, learn, touch, still = () => false, say = () => {} }) {
   const say3 = (w) => tr(...w), btn = document.getElementById('btn-item'), verb = document.createElement('b'), card = document.createElement('div');
   document.documentElement.dataset.itemUi = 'new';
   verb.className = 'item-verb'; btn.insertAdjacentHTML('afterbegin', FRAME); btn.append(verb);
   card.id = 'item-card'; card.hidden = true; card.setAttribute('role', 'status'); card.innerHTML = '<b></b><span></span><em></em>'; document.getElementById('hud').append(card);
+  let plate = null;
+  if (art) loadArt().then((a) => { plate = a[4]; tagWord = null; document.documentElement.dataset.itemArt = 'new'; }).catch(() => {});
   let left = 0, held = null, shown = '', mark = null, markKind = null, since = 0, clock = 0, reminded = -9, tagArt = null, tagWord = '';
   const set = (el, text) => { if (el.textContent !== text) el.textContent = text; };
   function show(title, body, foot, seconds) { set(card.children[0], title); set(card.children[1], body); set(card.children[2], foot); card.children[2].hidden = !foot; card.hidden = false; left = seconds; place(); }
   // The card sits beside its button, clear of the stick; a narrow phone puts it on top instead.
   function place() {
     const b = btn.getBoundingClientRect(), room = b.left - 20, above = room < 112 || (innerWidth > innerHeight && innerHeight <= 460), stick = document.getElementById('stick-base')?.getBoundingClientRect();
-    card.classList.toggle('above', above); card.style.width = `${Math.round(above ? Math.min(210, innerWidth - 24) : Math.min(196, room))}px`;
+    // On a narrow upright phone the card stops short of the transform button.
+    const change = document.querySelector('.act.transform')?.getBoundingClientRect(), tall = innerHeight > innerWidth && change?.width && change.left > b.left ? change.left - 14 : 999;
+    card.classList.toggle('above', above); card.style.width = `${Math.round(above ? Math.min(210, innerWidth - 24, tall) : Math.min(196, room))}px`;
     if (above) { const w = card.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, innerWidth > innerHeight ? b.right - w : b.left + b.width / 2 - w / 2)); card.style.left = `${Math.round(x)}px`; card.style.top = `${Math.round(b.top - card.offsetHeight - 12)}px`; card.style.setProperty('--tip', `${Math.round(b.left + b.width / 2 - x)}px`); }
     else { card.style.left = `${Math.round(b.left - 12 - card.offsetWidth)}px`; const floor = stick?.height && stick.right > 8 && b.left > stick.left ? stick.top - 10 : innerHeight - 8, y = Math.max(8, Math.min(floor - card.offsetHeight, b.top + b.height / 2 - card.offsetHeight / 2)); card.style.top = `${Math.round(y)}px`; card.style.setProperty('--tip', `${Math.round(b.top + b.height / 2 - y)}px`); }
   }
@@ -84,7 +92,8 @@ export function createItemGuide({ scene, items, specs, hero, tr, name, icons, kn
     /** Floating "Item" plate for a drop, so it reads as something to pick up. */
     tag() {
       const word = say3(WORDS.item);
-      if (tagWord !== word) { tagArt?.map.dispose(); tagArt?.dispose(); tagWord = word; tagArt = new THREE.SpriteMaterial({ depthTest: false, transparent: true, toneMapped: false, map: paint(256, 128, (g) => {
+      if (tagWord !== word) { const plateArt = plate; tagArt?.map.dispose(); tagArt?.dispose(); tagWord = word; tagArt = new THREE.SpriteMaterial({ depthTest: false, transparent: true, toneMapped: false, map: paint(plateArt ? 384 : 256, plateArt ? 192 : 128, (g) => {
+        if (plateArt) { g.drawImage(plateArt, 0, 0); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 64px "Noto Sans TC","Noto Sans JP",sans-serif'; g.fillText(word, 192, 71, 262); return; }
         g.font = '900 50px "Noto Sans TC","Noto Sans JP",sans-serif'; const w = Math.min(236, g.measureText(word).width + 44), x = 128 - w / 2; g.lineJoin = 'round';
         g.beginPath(); g.moveTo(x + 14, 8); g.lineTo(x + w, 8); g.lineTo(x + w - 14, 82); g.lineTo(146, 82); g.lineTo(128, 116); g.lineTo(110, 82); g.lineTo(x, 82); g.closePath();
         g.fillStyle = '#0b2a2c'; g.strokeStyle = '#111'; g.lineWidth = 14; g.stroke(); g.fill(); g.strokeStyle = '#5ff2e0'; g.lineWidth = 6; g.stroke(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(word, 128, 47, 216); }) }); }
@@ -97,7 +106,7 @@ export function createItemGuide({ scene, items, specs, hero, tr, name, icons, kn
       if (!card.hidden) { left -= dt; if (left <= 0 || !on) card.hidden = true; }
       card.classList.toggle('away', !play); ground(!!held && play);
       const key = `${held}|${lang}|${!!icons()}`; if (key === shown) return; const turned = shown.split('|')[1] !== lang; shown = key;
-      set(verb, say3(held ? GUIDE[held].verb : WORDS.item));
+      const word = say3(held ? GUIDE[held].verb : WORDS.item); set(verb, word); verb.dataset.long = /[^\x00-\x7f]/.test(word) ? word.length : 0;
       btn.querySelector('span').innerHTML = held && icons() ? `<img src="${icons()[held]}" alt="">` : BAG;
       if (turned && held && !card.hidden) lesson();
     },
