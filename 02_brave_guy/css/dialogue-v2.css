@@ -1,5 +1,5 @@
 /* Opt-in dialogue V2 only. Preserve all state, input, layout, content and original art paths. */
-html[data-dialogue-v2] .game-art{--d-frame:url('../assets/runtime/pic/ui/dialogue-v2/frame_story_hero.png');--d-bubble:url('../assets/runtime/pic/ui/dialogue-v2/bubble_hero.png');--d-panel:url('../assets/runtime/pic/ui/dialogue-v2/panel_pause.png');--d-header:url('../assets/runtime/pic/ui/dialogue-v2/header_system.png');--d-tile:url('../assets/runtime/pic/ui/dialogue-v2/tile_hero.png');--d-path:url('../assets/runtime/pic/ui/dialogue-v2/frame_story_hero.png');--d-tail:url('../assets/runtime/pic/ui/dialogue-v2/tail_hero.png');--d-ink:#18221a;--d-paper:#fff8e4}
+html[data-dialogue-v2] .game-art{--d-frame:url('../assets/runtime/pic/ui/dialogue-v2/frame_story_hero.png');--d-bubble:url('../assets/runtime/pic/ui/dialogue-v2/bubble_hero.png');--d-panel:url('../assets/runtime/pic/ui/dialogue-v2/panel_pause.png');--d-header:url('../assets/runtime/pic/ui/dialogue-v2/header_system.png');--d-tile:url('../assets/runtime/pic/ui/dialogue-v2/tile_hero.png');--d-btn:var(--ui-button-secondary-green-normal);--d-path:url('../assets/runtime/pic/ui/dialogue-v2/frame_story_hero.png');--d-tail:url('../assets/runtime/pic/ui/dialogue-v2/tail_hero.png');--d-ink:#18221a;--d-paper:#fff8e4}
 html[data-dialogue-v2] .game-art :is(#dialog .dlg-box.dialogue-paper,#opening article.dialogue-paper,#cinema[data-dialogue-tone=normal] .dialogue-paper){
 
   background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
@@ -7,7 +7,7 @@ html[data-dialogue-v2] .game-art :is(#dialog .dlg-box.dialogue-paper,#opening ar
 }
 html[data-dialogue-v2] .game-art :is(#dialog[data-who=angel] .dlg-box,#opening[data-scene=angel] article.dialogue-paper){--d-frame:url('../assets/runtime/pic/ui/dialogue-v2/frame_story_angel.png')}
 html[data-dialogue-v2] .game-art :is(#dialog[data-who=other] .dlg-box,#cinema[data-dialogue-tone=normal][data-speaker=boss] .dialogue-paper){--d-frame:url('../assets/runtime/pic/ui/dialogue-v2/frame_story_enemy.png')}
-html[data-dialogue-v2] .game-art #dialog.narration .dlg-box{--d-frame:url('../assets/runtime/pic/ui/dialogue-v2/frame_narration.png')}
+html[data-dialogue-v2] .game-art #dialog.narration .dlg-box{--d-frame:url('../assets/runtime/pic/ui/dialogue-v2/frame_narration.png')!important}
 html[data-dialogue-v2] .game-art :is(#dialog[data-who=hero][data-speaker=nightmare] .dlg-box,#cinema[data-dialogue-tone=normal][data-voice=nightmare] .dialogue-paper){--d-frame:url('../assets/runtime/pic/ui/dialogue-v2/frame_story_enemy.png')}
 html[data-dialogue-v2] .game-art :is(#dialog .dlg-box.dialogue-paper,#opening article.dialogue-paper,#cinema[data-dialogue-tone=normal] .dialogue-paper)::before{
   content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:-1;pointer-events:none;
@@ -76,7 +76,7 @@ html[data-dialogue-v2] .game-art :is(#secret-dialog,#unlock-dialog) .secret-ange
 html[data-dialogue-v2] .game-art :is(#secret-dialog,#unlock-dialog) .secret-angel p::before{display:none!important}
 html[data-dialogue-v2] .game-art #unlock-dialog[data-character=nightmare] .secret-angel p{border-image-source:url('../assets/runtime/pic/ui/dialogue-v2/bubble_nightmare.png')!important}
 html[data-dialogue-v2] .game-art :is(#restart-journey,#reset-progress,#secret-dialog,#unlock-dialog) button{
- --d-btn:var(--ui-button-secondary-green-normal);background:var(--d-btn) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#142119!important;text-shadow:none!important;min-height:44px;padding:10px 17px 13px!important;
+background:var(--d-btn) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#142119!important;text-shadow:none!important;min-height:44px;padding:10px 17px 13px!important;
 }
 html[data-dialogue-v2] .game-art :is(#restart-confirm,#secret-yes,#unlock-dialog button){--d-btn:var(--ui-button-primary-normal)}
 html[data-dialogue-v2] .game-art #reset-confirm{--d-btn:url('../assets/runtime/pic/ui/dialogue-v2/header_danger.png')}
