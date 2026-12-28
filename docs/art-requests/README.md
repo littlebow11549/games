@@ -128,7 +128,7 @@
 | AR-070 | 星之旅途 | 改版方向圖：戰鬥、驛站、招募，各兩種方向 | **戰鬥 B V2 已獲認可，AR-077 04/10 V2＋02 V6先保留** | [需求單](2026-12-25_star-journey-direction.md) | `04_idle_party/assets/source/pic/reference/direction-02/` |
 | AR-071 | 勇氣超人 | 新視角精細 3D 主體 21 組（金庫門、村屋、看台等） | **第1批三件設定圖已交待認可；尚未建模** | [需求單](2026-12-25_brave-guy-eye-view-props.md) | `02_brave_guy/assets/source/3d/eye-view/` |
 | AR-072 | 勇氣超人 | 新視角細緻貼圖 82 張（牆、地、窗景、天花板、飾條、植物、天空、道具材質） | **第 1 批三張 V2 已接成 3-6 預覽，待使用者認可；其餘 11 張等認可** | [需求單](2026-12-25_brave-guy-eye-textures.md) | `02_brave_guy/assets/source/pic/eye-view/` |
-| AR-076 | 無盡之戰 | 守護獸 3D 模型 5 隻（夔、九尾狐、燭龍、文鰩、旋龜），共鳴技變身用 | **夔設定圖通過；九尾狐、文鰩、旋龜四視圖已發 AR-111（2026-12-28）；3D 待點數核准** | [2026-12-25_war-guardian-beasts.md](2026-12-25_war-guardian-beasts.md) | `03_endless_war/assets/source/3d/guardian/` |
+| AR-076 | 無盡之戰 | 守護獸 3D 模型 5 隻（夔、九尾狐、燭龍、文鰩、旋龜），共鳴技變身用 | **夔設定圖通過；九尾狐、文鰩、旋龜 3D 已發 AR-114（2026-12-28）** | [2026-12-25_war-guardian-beasts.md](2026-12-25_war-guardian-beasts.md) | `03_endless_war/assets/source/3d/guardian/` |
 | AR-091 | 全部 | GUI 升級總表與共通規則，一款一份需求單（AR-077 到 AR-090） | **AR-077 星之旅途 V7 正式接入並已驗證上線（R6.6.2-gui7p1）；AR-078～090 共13款首輪總覽已交；AR-085 V5簡潔七圖示、AR-090 V2修正均已接入並驗證獨立公網預覽，待使用者認可；其餘逐款認可後才拆件** | [總表](gui-2026/README.md) | 各款自訂 |
 | AR-077 | 星之旅途 | GUI 全局升級，12 頁 | **V7 已認可並接入正式遊戲（R6.6.2-gui7p1）；五導覽＋17控制素材正式使用，Chrome 已驗收主要流程；其餘獨立元件／模型延後** | [需求單](gui-2026/AR-077_star-journey.md) | `games：04_idle_party/assets/source/pic/gui_v2/` |
 | AR-078 | 勇氣超人 | GUI 全局升級，8 頁 | **已接入正式版（2026-12-26；`?ui=old` 看回舊版）** | [需求單](gui-2026/AR-078_brave-guy.md) | `games：02_brave_guy/assets/source/pic/gui_v2/` |
@@ -165,9 +165,10 @@
 | AR-108 | 遊戲中心 | 衝啊小巴隊長封面，橫直各一張 | **已結案：使用者選回記憶水晶時期的巴哥封面，新圖不採用、原稿保留（2026-12-26）** | [需求單](2026-12-26_game-center_pug-captain.md) | `assets/source/pic/hub-stage/` |
 | AR-109 | 衝啊小巴隊長 | 關卡地圖主視覺，取代上方的 3D 小巴 | **A 已由使用者通過並上線；B、C 分層不需要，結案** | [需求單](2026-12-26_pug-crew_map-visual.md) | `01_memory_crash/crew/assets/source/pic/gui_v2/map-visual/` |
 | AR-110 | 全部 | **還沒做的美術總單**：現在就做的順序、等認可後接著做的、不要做的 | **第 1 項 AR-079 59/59；第 2 項 AR-082 11/11＋第 3 頁 V2；第 3 項 AR-107 3/3；第 4 項 AR-101 2/2；第 5 項 [點數估價](2026-12-27_points-quote.md) 910 點條件估價、實扣 0；第一批五項已交，待代表樣認可／Claude 接入。2026-12-27** | [總單](2026-12-27_all-open-work.md) | 各單內 |
-| AR-111 | 無盡之戰 | 5-1、5-2 其餘場景 6 張、景物 6 件，守護獸三隻四視圖 | **15/15 原稿已交；A、B 組使用者已認可並換上正式版（2026-12-28）；C 組等 3D 點數** | [需求單](2026-12-28_endless-war_next-batch.md) | `03_endless_war/assets/source/pic/level5/`、`docs/art-requests/refs/guardian/` |
+| AR-111 | 無盡之戰 | 5-1、5-2 其餘場景 6 張、景物 6 件，守護獸三隻四視圖 | **15/15 原稿已交；A、B 組使用者已認可並換上正式版（2026-12-28）；C 組 3D 已發 AR-114** | [需求單](2026-12-28_endless-war_next-batch.md) | `03_endless_war/assets/source/pic/level5/`、`docs/art-requests/refs/guardian/` |
 | AR-112 | 無盡之戰 | 燭龍、嚴烈、礦工、核心守衛 3D 模型 | **四款已換正式版（2026-12-28）；`?ar112=old` 可退回舊替身** | [需求單](2026-12-28_endless-war_four-models.md) | `03_endless_war/assets/source/model/ar112/` |
 | AR-113 | 無盡之戰 | 礦工與核心守衛跑步動作（AR-112 補件，0 點） | **已由 Claude 完成並上線（2026-12-28）** | [需求單](2026-12-28_endless-war_run-cycles.md) | `03_endless_war/assets/source/model/ar112/` |
+| AR-114 | 無盡之戰 | 守護獸 3D 模型三隻：九尾狐、旋龜、文鰩 | **已發需求，上限 210 點，先送九尾狐；夔、燭龍沿用現有模型由 Claude 接（2026-12-28）** | [需求單](2026-12-28_endless-war_guardian-models.md) | `03_endless_war/assets/source/3d/guardian/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。
