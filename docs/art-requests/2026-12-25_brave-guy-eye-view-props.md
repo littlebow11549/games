@@ -115,3 +115,15 @@ P08、P09：程式建模，0 點，同樣用 `?props=next` 預覽，正式版不
 產生器 `assets/source/3d/eye-view/build/village_props.py`、`lobby_props.py`，共用投影工具 `viewkit.py`。碰撞仍照原本的占地。
 
 2026-12-28：使用者同意，P04、P08、P09 五件換正式版。`?props=old` 退回所有舊道具。
+
+### 2026-12-28 第二批建模（預覽 `?props=next`，正式版不變，0 點）
+
+| 編號 | 關卡 | 檔案 | 三角面 | 大小 |
+|---|---|---|---|---|
+| P05 司令台 | 1-3 | `assembly-stage.glb` | 938 | 246 KB |
+| P06 裂鏡 | 1-4 | `gate-mirror.glb`（鏡面 `mirror-glass` 獨立材質） | 1,063 | 268 KB |
+| P07 古樹 | 2-1 | `ancient-tree.glb`（兩棵，在湖心，樹冠用遊戲原有的葉子） | 6,046 | 381 KB |
+| P20 石拱門 | 2-1 | `forest-arch.glb` | 780 | 150 KB |
+| P21 岩石三款 | 2-1 | `forest-rock-a／b／c.glb` | 260／184／274 | 154–165 KB |
+
+3-1 大廳兩張小櫃檯也換成新櫃檯的縮小版。走道與碰撞不變。產生程式在 `assets/source/3d/eye-view/build/`，對照圖 `docs/handoffs/brave-atmo/1-3-1-4-props.jpg`、`2-1-props.jpg`。實體手機未測。

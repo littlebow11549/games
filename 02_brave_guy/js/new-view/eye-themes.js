@@ -141,7 +141,16 @@ const PROPS={
 };
 if(typeof location==='undefined'||new URLSearchParams(location.search).get('props')!=='old')for(const [id,over] of Object.entries(PROPS))Object.assign(EYE_THEMES[id],over);
 // The next props, shown only with ?props=next until approved.
-const NEXT_PROPS={};
+const NEXT_PROPS={
+  '2-1':{props:[
+      ...EYE_THEMES['2-1'].props.map(p=>({...p,glb:'eye-props/forest-arch.glb'})),
+      {id:'ancient-tree-south',glb:'eye-props/ancient-tree.glb',x:-5.2,z:10.7,w:3.9,d:3.9,h:7,yaw:.25,crown:true,collisionPolicy:'visual-only'},
+      {id:'ancient-tree-north',glb:'eye-props/ancient-tree.glb',x:-2.6,z:-26.6,w:4.2,d:4.2,h:7.6,yaw:-.2,crown:true,collisionPolicy:'visual-only'}],
+    islands:['a','b','c'].map(k=>({glb:`eye-props/forest-rock-${k}.glb`,w:4.2,d:2.2,h:2,min:3.2}))},
+  '1-3':{swap:{'1-3-tripo-dais':'eye-props/assembly-stage.glb'}},
+  '1-4':{swap:{'1-4-tripo-mirror':'eye-props/gate-mirror.glb'}},
+  '3-1':{decor:EYE_THEMES['3-1'].decor.map(d=>/gold-teller/.test(d.glb)?{...d,glb:'eye-props/lobby-desk.glb',w:2.6,d:1.1,h:1}:d)},
+};
 if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('props')==='next')for(const [id,over] of Object.entries(NEXT_PROPS))Object.assign(EYE_THEMES[id],over);
 
 // AR-075 2B-1 night village, released 2026-12-28. ?atmo=old goes back; colours stay off the red and orange of the warnings.

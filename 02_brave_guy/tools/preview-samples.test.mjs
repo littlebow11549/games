@@ -85,6 +85,11 @@ test('the night look belongs to one stage and leaves the others neutral',()=>{
   assert.ok(themes.indexOf('clouds:true')>themes.indexOf('const ATMO='));
 });
 
+test('the ancient trees and the new rocks stand on the forest islands, clear of every path',async()=>{
+  globalThis.location={search:'?props=next'};const {EYE_THEMES}=await import('../js/new-view/eye-themes.js?forest-next');delete globalThis.location;
+  const walk=readFileSync(root+'assets/runtime/stage-art/routes/2-1/walk.bin'),at=(x,z)=>walk[Math.round((z+63.345)*16)*1168+Math.round((x+36.5)*16)]>0,trees=EYE_THEMES['2-1'].props.filter(p=>p.crown);
+  assert.equal(trees.length,2);for(const t of trees)for(let a=0;a<6.28;a+=.2)assert.ok(!at(t.x+Math.cos(a)*t.w/2,t.z+Math.sin(a)*t.d/2),t.id);
+});
 test('the next eye-view props wait behind ?props=next and stay inside their budget',async()=>{
  const {readFile,stat}=await import('node:fs/promises'),themes=await readFile(new URL('../js/new-view/eye-themes.js',import.meta.url),'utf8');
  const next=themes.slice(themes.indexOf('const NEXT_PROPS'));assert.match(next,/get\('props'\)==='next'/);

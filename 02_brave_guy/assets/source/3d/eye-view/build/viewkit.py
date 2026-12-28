@@ -78,3 +78,17 @@ def lathe(m, c, rings, uv, sides=12, axis=1, shade=1.0, cap=(False, True), twist
             m.poly(keep, [uv(v) for v in keep], light(sl) * shade, sl)
     for on, (r, h), s in ((cap[0], rings[0], -1), (cap[1], rings[-1], 1)):
         if on and r > 1e-6: q = [pt(r, h, i) for i in range(sides)]; m.poly(q, [uv(v) for v in q], light(ax * s) * shade, ax * s)
+
+
+def prism(m, sheet, pts, z0, z1, side, front='F', back='B', bevel=0.0, shade=1.0):
+    """Convex outline read off the front view (sheet pixels), pushed from z0 to z1. side: swatch texture for the edges."""
+    u0, su, y0, sy = sheet.map[front]; q = np.array([[(x - u0) / su, (y0 - y) / sy] for x, y in pts]); c = q.mean(0); inner = c + (q - c) * (1 - bevel) if bevel else q
+    for z, s, v in ((z1, 1, front), (z0, -1, back)):
+        if v is None: continue
+        m.poly([[*p, z] for p in inner], sheet.project(v, inner[:, 0], inner[:, 1]), shade, (0, 0, s))
+    lip = bevel * .35 if bevel else 0
+    for i in range(len(q)):
+        j = (i + 1) % len(q); e = q[j] - q[i]; n = np.array([e[1], -e[0], 0]) / max(np.linalg.norm(e), 1e-9); n = n if n[:2] @ ((q[i] + q[j]) / 2 - c) > 0 else -n
+        m.poly([[*q[i], z0 + lip], [*q[j], z0 + lip], [*q[j], z1 - lip], [*q[i], z1 - lip]], side, light(n) * shade, n)
+        if bevel:
+            for z, zz, s in ((z1 - lip, z1, 1), (z0 + lip, z0, -1)): m.poly([[*q[i], z], [*q[j], z], [*inner[j], zz], [*inner[i], zz]], side, light(n) * 1.12, n + np.array([0, 0, s]))

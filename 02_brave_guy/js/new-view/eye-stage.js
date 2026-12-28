@@ -7,13 +7,13 @@ import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stag
 import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261226duo';
 import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226duo';
 import {traceOutline} from './outline.js?v=20261226duo';
-import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
+import {canopy,rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
 import {shared,resetShared,setMood,setLamps,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261228night';
 import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226duo';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
 import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261228night2';
-import {EYE_THEMES} from './eye-themes.js?v=20261228prop2';
+import {EYE_THEMES} from './eye-themes.js?v=20261228prop3';
 
 import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261228night';
 
@@ -415,5 +415,7 @@ function dressYard({detailArt,root,arenas,start,ponds,add,keep,own,rect,rings,ho
   const want=theme.trees??16,room=theme.treeRoom??2.1;for(let i=0;i<1600&&spots.length<want;i++){const x=x0-7+r()*(x1-x0+14),z=z0-7+r()*(z1-z0+14);if(clear(x,z,room)&&(inside(x,z,2)||!inside(x,z,-2)))plant(x,z,(theme.treeSize??.85)+r()*.5,kind());}
   const ct=cherryTree(),gt=greenTree();
   for(const g of[ct.trunk,ct.top,gt.trunk,gt.top])keep(g);
+  // An ancient tree is a model of trunk and branches; its crown is made of the same leaves as the wood around it.
+  const old=props.filter(p=>p.crown);if(old.length)put('Ancient crown',keep(canopy(21,'leaf',[[0,7.0,0,1.5],[1.7,6.3,.5,1.15],[-1.6,6.4,-.5,1.15],[.4,6.2,-1.7,1.1],[-.5,6.1,1.7,1.1]],11,1.05)),leaf,old.map(p=>[p.x,p.z,p.yaw||0,p.h/7,DAIS]));
   put('Cherry trunks',ct.trunk,bark,cherries);put('Cherry blossom',ct.top,leaf,cherries);put('Tree trunks',gt.trunk,bark,greens);put('Tree leaves',gt.top,leaf,greens);
 }
