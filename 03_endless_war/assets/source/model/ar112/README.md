@@ -1,4 +1,5 @@
 # AR-112 reference preparation and high-poly generation
 Source: approved AR-112 images at repository revision b44dda6d. Front/left/back orthographic images were separately cropped and rescaled isotropically to 768 x 768 (690 px head-to-ground, top y=32); the missing right-side was drawn with GPT ImageGen referencing the approved left-side, without redesigning the character. Gray connected exterior normalized to a neutral background. Core guard shield excluded; miner lamp has no beam; Zhulong eyes open. Raw right-side artwork is preserved and the 4-view input review is included per character.
 Tripo mandatory settings: H3.5 Ultra, 4K PBR, De-light, private multi-view, target high-poly 5,000,000 faces; no parts/8K. One attempt per role. 
-Current: beast05 task submitted once; balance 2890 -> 2820 (70 points); completed textured mesh not yet verified, remaining three inputs only. No other charges, rig, optimization, or runtime changes. User must accept high-poly shape before reducing or rigging.
+Current: all four originals exported and visually checked front/side/rear in Tripo. Exact credit ledger: 2890 -> 2820 -> 2750 -> 2680 -> 2610 (280 points total). No rig, optimization, or runtime changes. Full original-mesh 5-view and 360-degree render review is being produced. User must accept high-poly shape before reducing or rigging.
+

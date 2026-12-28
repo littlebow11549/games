@@ -1,0 +1,59 @@
+{
+  "asset": "model10",
+  "original": "AR112_model10_H35_4K_original.glb",
+  "bytes": 185725612,
+  "sha256": "530693905454d18b9f71f55cfb3840b5be175f3d190879c9e838e6f2f5f5cf3b",
+  "job": "https://studio.tripo3d.ai/zh/workspace/generate/3c2041e4-529e-427a-8116-5b25528f09a5",
+  "settings": "H3.5 Ultra 4K PBR De-light private multi-view",
+  "credits_before": 2820,
+  "credits_after": 2750,
+  "credits": 70,
+  "triangles": 4998428,
+  "vertices": 2578283,
+  "skins": 0,
+  "animations": 0,
+  "parts": [
+    {
+      "file": "AR112_model10_H35_4K_original.glb.part001",
+      "bytes": 50331648,
+      "sha256": "9178cb76a2d5992a25849696e9314a86193d251b37cd46d1798a57b09695d7cd"
+    },
+    {
+      "file": "AR112_model10_H35_4K_original.glb.part002",
+      "bytes": 50331648,
+      "sha256": "aca961c1f5020831cb3cbe2cc344949f700f98d07d934d1a54783e001a51619f"
+    },
+    {
+      "file": "AR112_model10_H35_4K_original.glb.part003",
+      "bytes": 50331648,
+      "sha256": "2270e11d309038576b251a0704417b65fc1fc93c47cf51dc68b3f9d86f492c49"
+    },
+    {
+      "file": "AR112_model10_H35_4K_original.glb.part004",
+      "bytes": 34730668,
+      "sha256": "c7c77b58577a19c0a9c23ac924379d13f9c43844d1b6f9df975390b62cd544c8"
+    }
+  ],
+  "textures": [
+    {
+      "file": "textures/embedded_texture_01.jpg",
+      "bytes": 2216200,
+      "sha256": "e2b2846aa7172af1c6c5a1254dccc8b0631e9389ddee558e9bcb1eb97e441ba8",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "textures/embedded_texture_02.jpg",
+      "bytes": 1565248,
+      "sha256": "83d2c6ffb1159f53312d6976fcc6f90f00176a6772df9f345b909034ce0cf509",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "textures/embedded_texture_03.png",
+      "bytes": 8516329,
+      "sha256": "f81c791b5e9d952146b9ed371f4def6409287c1eb6cd85169b7fa47bf944cf24",
+      "mime": "image/png"
+    }
+  ],
+  "reassembly": "Concatenate parts in numeric order byte-for-byte (or use sole GLB unchanged). Validate concatenated SHA-256 equals original.",
+  "status": "Raw high-poly only; pending user shape acceptance; no runtime or paid rigging."
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "npc_miner01",
+  "original": "AR112_npc_miner01_H35_4K_original.glb",
+  "bytes": 182540972,
+  "sha256": "f41f93a310b1e38ff96deb13beec3259444bb69c7581eb0129dc91926fd13986",
+  "job": "https://studio.tripo3d.ai/zh/workspace/generate/dff51e78-f2b4-45a5-8025-4d9ae6b56145",
+  "settings": "H3.5 Ultra 4K PBR De-light private multi-view",
+  "credits_before": 2750,
+  "credits_after": 2680,
+  "credits": 70,
+  "triangles": 4883766,
+  "vertices": 2494376,
+  "skins": 0,
+  "animations": 0,
+  "parts": [
+    {
+      "file": "AR112_npc_miner01_H35_4K_original.glb.part001",
+      "bytes": 50331648,
+      "sha256": "69b192d54ad89db5278ab2c8febf76861e4727d57bc1cf0ef4335dea644bb6fb"
+    },
+    {
+      "file": "AR112_npc_miner01_H35_4K_original.glb.part002",
+      "bytes": 50331648,
+      "sha256": "a442b7997628560fdb11723fbf6bd21d12ba50ae8cd213ebc48395ce89e13e8c"
+    },
+    {
+      "file": "AR112_npc_miner01_H35_4K_original.glb.part003",
+      "bytes": 50331648,
+      "sha256": "f04fb66dfa46af663418e1e4b92f2fd53974ec70d28d46a2e0212d9a7e9a203a"
+    },
+    {
+      "file": "AR112_npc_miner01_H35_4K_original.glb.part004",
+      "bytes": 31546028,
+      "sha256": "d4c9f06cc28e7edaba13e77b4a477bdf5f3b93a45e90913d7d0f17d52b0e5166"
+    }
+  ],
+  "textures": [
+    {
+      "file": "textures/embedded_texture_01.jpg",
+      "bytes": 2207939,
+      "sha256": "d4b3d1987bb2ad28a15c5ed6b211bd93b04267dbc788f2447656316bf4f22463",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "textures/embedded_texture_02.jpg",
+      "bytes": 1397573,
+      "sha256": "d1e80bff496d2f27da77d15618cb48c85499c168d202e6cb435f9029dd84d18a",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "textures/embedded_texture_03.png",
+      "bytes": 10575466,
+      "sha256": "d833a2f615d3bbfc1819dea8c948dc563e0f76f1095cbc7441309cc83b5c27c2",
+      "mime": "image/png"
+    }
+  ],
+  "reassembly": "Concatenate parts in numeric order byte-for-byte (or use sole GLB unchanged). Validate concatenated SHA-256 equals original.",
+  "status": "Raw high-poly only; pending user shape acceptance; no runtime or paid rigging."
+}

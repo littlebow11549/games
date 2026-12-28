@@ -1,5 +1,6 @@
 request,asset,task_url,settings,before,after,points,status
 AR-112,beast05,https://studio.tripo3d.ai/zh/workspace/generate/17b531c2-c168-44c2-b66c-7b2a9346d4ac,"H3.5 Ultra 4K PBR De-light private multi-view; high-poly target 5000000",2890,2820,70,original_exported_visual_check_pass
-AR-112,model10,https://studio.tripo3d.ai/zh/workspace/generate/3c2041e4-529e-427a-8116-5b25528f09a5,"H3.5 Ultra 4K PBR De-light private multi-view; high-poly target 5000000",2820,2750,70,processing
-AR-112,npc_miner01,https://studio.tripo3d.ai/zh/workspace/generate/dff51e78-f2b4-45a5-8025-4d9ae6b56145,"H3.5 Ultra 4K PBR De-light private multi-view; high-poly target 5000000",2750,2680,70,processing
-AR-112,enemy10,https://studio.tripo3d.ai/zh/workspace/generate/1a229aca-dd04-4f1e-9730-27ec420c80fb,"H3.5 Ultra 4K PBR De-light private multi-view; high-poly target 5000000",2680,2610,70,processing
+AR-112,model10,https://studio.tripo3d.ai/zh/workspace/generate/3c2041e4-529e-427a-8116-5b25528f09a5,"H3.5 Ultra 4K PBR De-light private multi-view; high-poly target 5000000",2820,2750,70,original_exported_visual_check_pass
+AR-112,npc_miner01,https://studio.tripo3d.ai/zh/workspace/generate/dff51e78-f2b4-45a5-8025-4d9ae6b56145,"H3.5 Ultra 4K PBR De-light private multi-view; high-poly target 5000000",2750,2680,70,original_exported_visual_check_pass
+AR-112,enemy10,https://studio.tripo3d.ai/zh/workspace/generate/1a229aca-dd04-4f1e-9730-27ec420c80fb,"H3.5 Ultra 4K PBR De-light private multi-view; high-poly target 5000000",2680,2610,70,original_exported_visual_check_pass
+
