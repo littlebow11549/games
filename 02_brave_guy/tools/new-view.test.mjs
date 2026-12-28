@@ -81,7 +81,7 @@ test('every campaign stage after 1-1 has an eye-level theme and all its models e
   assert.deepEqual([...EYE_STAGES].sort(), ids);
   for (const [id, t] of Object.entries(EYE_THEMES)) {
     for (const p of [...(t.decor || []), ...(t.islands || []), ...(t.props || [])]) {
-      const base = p.glb.startsWith('night-tripo/') ? '' : 'cinematic/';
+      const base = p.glb.match(/^(night-tripo|eye-props)\//) ? '' : 'cinematic/';
       assert.ok(eyeFs.existsSync(new URL(base + p.glb, eyeArt)), `${id}: ${p.glb}`);
     }
     for (const f of t.campus || []) assert.ok(eyeFs.existsSync(new URL(`campus-view/${f}.glb`, eyeArt)), `${id}: ${f}`);

@@ -140,8 +140,8 @@ const PROPS={
   '3-1':{swap:{'time-clock':'eye-props/lobby-clock.glb',concierge:{glb:'eye-props/lobby-desk.glb',w:3.2,d:1.35,yaw:Math.PI/2}}},
 };
 if(typeof location==='undefined'||new URLSearchParams(location.search).get('props')!=='old')for(const [id,over] of Object.entries(PROPS))Object.assign(EYE_THEMES[id],over);
-// The next props, shown only with ?props=next until approved.
-const NEXT_PROPS={
+// Second set, released 2026-12-28 as well. Built from the table above, so it is applied after it.
+const MORE_PROPS={
   '2-1':{props:[
       ...EYE_THEMES['2-1'].props.map(p=>({...p,glb:'eye-props/forest-arch.glb'})),
       {id:'ancient-tree-south',glb:'eye-props/ancient-tree.glb',x:-5.2,z:10.7,w:3.9,d:3.9,h:7,yaw:.25,crown:true,collisionPolicy:'visual-only'},
@@ -154,12 +154,12 @@ const NEXT_PROPS={
 // Desks and bookcases are shared by many stages: fixed ones are swapped, those lined up along the walls change model.
 const DESK={glb:'eye-props/office-desk.glb',unit:[2.6,1.6]},CASE='eye-props/bookcase.glb';
 for(const [id,t] of Object.entries(EYE_THEMES)){
-  const over=NEXT_PROPS[id]??={},swap={...(PROPS[id]?.swap||{}),...(over.swap||{})},line=list=>list?.map(d=>/office-desk-bank/.test(d.glb)?{...d,glb:DESK.glb}:/office-library/.test(d.glb)?{...d,glb:CASE}:d);
+  const over=MORE_PROPS[id]??={},swap={...(PROPS[id]?.swap||{}),...(over.swap||{})},line=list=>list?.map(d=>/office-desk-bank/.test(d.glb)?{...d,glb:DESK.glb}:/office-library/.test(d.glb)?{...d,glb:CASE}:d);
   if(/^3-/.test(id))swap['office-desk-bank']=DESK;
   if(/^3-[1-7]/.test(id))swap['office-library']={glb:CASE,unit:[2.6,.75],deep:.95};
   Object.assign(over,{swap},(over.decor||t.decor)&&{decor:line(over.decor||t.decor)},(over.islands||t.islands)&&{islands:line(over.islands||t.islands)});
 }
-if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('props')==='next')for(const [id,over] of Object.entries(NEXT_PROPS))Object.assign(EYE_THEMES[id],over);
+if(typeof location==='undefined'||new URLSearchParams(location.search).get('props')!=='old')for(const [id,over] of Object.entries(MORE_PROPS))Object.assign(EYE_THEMES[id],over);
 
 // AR-075 2B-1 night village, released 2026-12-28. ?atmo=old goes back; colours stay off the red and orange of the warnings.
 const ATMO={'2-2':{

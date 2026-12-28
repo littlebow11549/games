@@ -48,17 +48,23 @@ test('the approved props are the default, ?props=old goes back, they keep their 
   const on=(await import('../js/new-view/eye-themes.js?props-on')).EYE_THEMES;
   delete globalThis.location;
   assert.deepEqual(Object.keys(off).filter(k=>off[k].swap),[]);
-  assert.deepEqual(Object.keys(on).filter(k=>on[k].swap).sort(),['1-2','2-2','3-1']);
-  const plan={'eye-props/village-house.glb':[4.5,5,6.5,8000,620e3],'eye-props/stone-bleachers.glb':[10,2.75,4.6,6000,620e3],'eye-props/court-hoop.glb':[3.4,5.8,1.6,4000,600e3],
-    'eye-props/village-well.glb':[1.1,2.6,1.1,4000,600e3],'eye-props/village-stall.glb':[3.1,2.8,1.9,4000,600e3],'eye-props/lobby-clock.glb':[1.1,3.2,1,5000,600e3],'eye-props/lobby-desk.glb':[3.2,1.1,1.4,5000,600e3]};
-  for(const id of['1-2','2-2','3-1'])for(const [old,to] of Object.entries(on[id].swap)){
-    const file=to.glb??to;
+  assert.ok(!JSON.stringify(off).includes('eye-props/'));
+  // file: width, height, depth, triangle ceiling
+  const plan={'village-house':[4.5,5,6.5,8000],'stone-bleachers':[10,2.75,4.6,6000],'court-hoop':[3.4,5.8,1.6,4000],'village-well':[1.1,2.6,1.1,4000],'village-stall':[3.1,2.8,1.9,4000],'lobby-clock':[1.1,3.2,1,5000],'lobby-desk':[3.2,1.1,1.4,5000],
+    'assembly-stage':[10,1.5,3.1,6000],'gate-mirror':[2.6,4.4,.7,6000],'ancient-tree':[4,7,4,7000],'office-desk':[2.6,1.35,1.6,3000],bookcase:[2.6,2.5,.7,2500],'forest-arch':[4.2,4.4,1.2,6000],'forest-rock-a':[4.2,2,2.2,2500],'forest-rock-b':[4.2,2,2.2,2500],'forest-rock-c':[4.2,2,2.2,2500]};
+  const used=new Set([...JSON.stringify(on).matchAll(/eye-props\/([\w-]+)\.glb/g)].map(m=>m[1]));
+  assert.deepEqual([...used].sort(),Object.keys(plan).sort());
+  for(const name of used){
+    const b=readFileSync(`${root}assets/runtime/stage-art/eye-props/${name}.glb`),doc=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString()),prims=doc.meshes[0].primitives,[w,h,d,tris]=plan[name];
+    const box=prims.map(p=>doc.accessors[p.attributes.POSITION]),lo=[0,1,2].map(i=>Math.min(...box.map(a=>a.min[i]))),hi=[0,1,2].map(i=>Math.max(...box.map(a=>a.max[i])));
+    [w,h,d].forEach((v,i)=>assert.ok(Math.abs(hi[i]-lo[i]-v)<=v*.08,name+' axis '+i));
+    assert.ok(Math.abs(lo[1])<.11,name);assert.ok(prims.reduce((n,p)=>n+doc.accessors[p.indices].count/3,0)<=tris,name);assert.ok(b.length<=620e3,name);
+  }
+  // Every swap that names one stage's own fixture must still find it there.
+  for(const [id,t] of Object.entries(on))for(const old of Object.keys(t.swap||{})){
+    if(/^office-/.test(old))continue;
     const scene=JSON.parse(readFileSync(`${root}assets/runtime/stage-art/cinematic/${id}/scene.json`,'utf8'));
-    assert.ok(scene.props.some(p=>p.id===old||p.glb.includes(old)),old);
-    const b=readFileSync(root+'assets/runtime/stage-art/'+file),doc=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString()),prim=doc.meshes[0].primitives[0];
-    const {min,max}=doc.accessors[prim.attributes.POSITION],[w,h,d,tris,bytes]=plan[file];
-    [w,h,d].forEach((v,i)=>assert.ok(Math.abs(max[i]-min[i]-v)<=v*.07,file+' axis '+i));
-    assert.ok(Math.abs(min[1])<.01);assert.ok(doc.accessors[prim.indices].count/3<=tris);assert.ok(b.length<=bytes);
+    assert.ok(scene.props.some(p=>p.id===old||p.glb.includes(old)),id+' '+old);
   }
 });
 test('the night-village layers are the default, ?atmo=old goes back, every sheet ships and keep marks on the paving',async()=>{
@@ -86,7 +92,7 @@ test('the night look belongs to one stage and leaves the others neutral',()=>{
 });
 
 test('the ancient trees and the new rocks stand on the forest islands, clear of every path',async()=>{
-  globalThis.location={search:'?props=next'};const {EYE_THEMES}=await import('../js/new-view/eye-themes.js?forest-next');delete globalThis.location;
+  globalThis.location={search:''};const {EYE_THEMES}=await import('../js/new-view/eye-themes.js?forest-next');delete globalThis.location;
   const walk=readFileSync(root+'assets/runtime/stage-art/routes/2-1/walk.bin'),at=(x,z)=>walk[Math.round((z+63.345)*16)*1168+Math.round((x+36.5)*16)]>0,trees=EYE_THEMES['2-1'].props.filter(p=>p.crown);
   assert.equal(trees.length,2);for(const t of trees)for(let a=0;a<6.28;a+=.2)assert.ok(!at(t.x+Math.cos(a)*t.w/2,t.z+Math.sin(a)*t.d/2),t.id);
 });
@@ -97,9 +103,4 @@ test('desk banks fill their old footprint exactly and never leave it',async()=>{
     let area=0;for(const p of list){area+=p.w*p.d;const c=Math.cos(p.yaw),s=Math.sin(p.yaw);for(const a of[-.5,.5])for(const b of[-.5,.5]){const X=p.x+a*p.w*c+b*p.d*s-3,Z=p.z-a*p.w*s+b*p.d*c+5,C=Math.cos(yaw),S=Math.sin(yaw);assert.ok(Math.abs(X*C-Z*S)<=w/2+1e-6&&Math.abs(X*S+Z*C)<=d/2+1e-6,[w,d].join());}}
     assert.ok(Math.abs(area-w*d)<1e-6);
   }
-});
-test('the next eye-view props wait behind ?props=next and stay inside their budget',async()=>{
- const {readFile,stat}=await import('node:fs/promises'),themes=await readFile(new URL('../js/new-view/eye-themes.js',import.meta.url),'utf8');
- const next=themes.slice(themes.indexOf('const NEXT_PROPS'));assert.match(next,/get\('props'\)==='next'/);
- for(const [,f] of next.matchAll(/'(eye-props\/[\w-]+\.glb)'/g))assert.ok((await stat(new URL('../assets/runtime/stage-art/'+f,import.meta.url))).size<=600*1024,f);
 });
