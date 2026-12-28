@@ -52,7 +52,7 @@ const BAG = '<svg class="item-bag" viewBox="0 0 64 64" aria-hidden="true"><rect 
 
 // AR-116 artwork. It is switched on only once every picture has loaded, so a missing file leaves the drawn button.
 const ART = 'assets/runtime/pic/ui/ar116-item/';
-const loadArt = () => Promise.all(['button_ready', 'button_pressed', 'button_empty', 'glyph_empty', 'drop_tag'].map((n) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `${ART}${n}_${n==='glyph_empty'?'v2':'v1'}.png`; })));
+const loadArt = () => Promise.all(['button_ready', 'button_pressed', 'button_empty', 'glyph_empty', 'drop_tag'].map((n) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `${ART}${n}_${n==='glyph_empty'?'v3':'v1'}.png`; })));
 
 export function createItemGuide({ art = false, scene, items, specs, hero, tr, name, icons, known, learn, touch, still = () => false, say = () => {} }) {
   const say3 = (w) => tr(...w), btn = document.getElementById('btn-item'), verb = document.createElement('b'), card = document.createElement('div');

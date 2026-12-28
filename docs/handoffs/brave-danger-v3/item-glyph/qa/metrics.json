@@ -1,0 +1,43 @@
+{
+  "file": "brave_guy_gui_item_glyph_empty_v3.png",
+  "dimensions": [
+    192,
+    192
+  ],
+  "format": "RGBA PNG sRGB",
+  "bbox": [
+    17,
+    17,
+    175,
+    167
+  ],
+  "margin_ltrb": [
+    17,
+    17,
+    17,
+    25
+  ],
+  "center": [
+    96.0,
+    92.0
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "total_transparent_fraction": 0.4415961371527778,
+  "native_dimensions": [
+    1254,
+    1254
+  ],
+  "native_alpha_threshold": 7,
+  "native_bbox": [
+    183,
+    237,
+    1042,
+    1052
+  ],
+  "sha256": "722e82d2313e3893f931d5f4a5e4b96aaf6fe625203f82a13c19fd1f488739d3",
+  "native_sha256": "30b1692f8d33de2de99952bb1460fe72d7df2b5d09bf71d2d6cc9e612a5358f0",
+  "no_content_outside_glyph": true,
+  "runtime_test": false,
+  "small_size_preview": "34x34 CSS canvas (simulated)"
+}

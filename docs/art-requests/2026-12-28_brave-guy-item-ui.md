@@ -11,7 +11,7 @@
 | I01 | `brave_guy_gui_item_button_ready_v1.png` | 384×384 | 手上有道具：青綠亮框、深青底。中央留空放道具圖，底部留 384×90 放用途字。 |
 | I02 | `brave_guy_gui_item_button_pressed_v1.png` | 384×384 | 按下：同外形，框內縮、底色變亮。 |
 | I03 | `brave_guy_gui_item_button_empty_v1.png` | 384×384 | 沒道具：同外形，灰青色，明顯不可用。 |
-| I04 | `brave_guy_gui_item_glyph_empty_v1.png` | 192×192 | 空的圖示：道具袋，灰青色單色線條，縮到 34 px 仍看得懂。不使用禮物盒或鎖頭。 |
+| I04 | `brave_guy_gui_item_glyph_empty_v1.png` | 192×192 | 空的圖示：灰青立體漫畫道具袋、粗黑描邊與扣環，縮到 34 px 仍看得懂。不使用禮物盒或鎖頭。 |
 | I05 | `brave_guy_gui_item_card_v1.png` | 640×480 | 說明卡底框：深青底、青綠細框、黑墨外框。四角可九宮格拉伸，角區 64 px，中間不要花紋。不含指向箭頭。 |
 | I06 | `brave_guy_gui_item_drop_tag_v1.png` | 384×192 | 地上道具的名牌：平行四邊形加向下箭頭，中央留空放字。 |
 
@@ -30,3 +30,6 @@ I05 640×480，14px 真透明邊、64px 九宮格、無字無指向箭頭，由�
 
 ## 2026-12-28 使用者修正
 I04 改為 `brave_guy_gui_item_glyph_empty_v2.png`，192×192 真透明，灰青道具袋圖示。原 V1 保留。三態按鍵、道具卡框、地上掉落名牌及其餘玩法不變。
+
+## 2026-12-28 V3 美術一致性修訂
+I04 V3 改為與 AR-078 漫畫控制鍵一致的立體灰青道具袋，192×192 真透明，原 V1/V2 保留。[新稿與34px QA](../handoffs/brave-danger-v3/item-glyph/README.md)。

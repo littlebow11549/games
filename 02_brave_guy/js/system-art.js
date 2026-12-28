@@ -13,7 +13,7 @@ export function artSprite(group, index, label = '') {
  const el = document.createElement('span'); el.className = 'word-art';
  const locale = lang === 'zh-Hant' ? 'zh' : lang;
  // The first warning has its own v2 lettering; the other atlas cells remain untouched.
- if(group==='combat'&&index===0){const img=document.createElement('img');img.className='word-art';img.src=assetPath(`assets/runtime/pic/titles/brave_guy_danger_incoming_${locale}_v2.webp`);img.alt=({zh:'危機襲來',en:'DANGER INCOMING',ja:'危機襲来'})[locale]||'危機襲來';img.setAttribute('role','img');img.style.aspectRatio='768 / 341';return img;}
+ if(group==='combat'&&index===0){const img=document.createElement('img');img.className='word-art';img.src=assetPath(`assets/runtime/pic/titles/brave_guy_danger_incoming_${locale}_v3.webp`);img.alt=({zh:'危機襲來',en:'DANGER INCOMING',ja:'危機襲来'})[locale]||'危機襲來';img.setAttribute('role','img');img.style.aspectRatio='768 / 341';return img;}
  // Labels in the Chinese sheet have taller first and second rows.
  const rows = group === 'labels' && locale === 'zh' ? [0,370,735,1024] : [0,341,683,1024];
  const row = Math.floor(index / 2), x = index % 2 * 768, y = rows[row], h = rows[row+1]-y;

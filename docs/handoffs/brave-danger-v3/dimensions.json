@@ -1,0 +1,77 @@
+{
+  "zh": {
+    "native_size": [
+      1881,
+      836
+    ],
+    "output_size": [
+      768,
+      341
+    ],
+    "alpha_bbox": [
+      47,
+      24,
+      724,
+      331
+    ],
+    "alpha_corners": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "png_sha256": "4c01da14c034b35cf6387ad2e033af56e6b2b8f77df6c90a60e786e2145842da",
+    "webp_sha256": "ec74f1eb06b1ee6ebe65bd309526f889bf591b6a368c7fc21a71730655f033b2",
+    "native_sha256": "d31ba49ad2c24aa7656790e4c65843b2d38c2ee83b8f8e315611c8c37f0eb156"
+  },
+  "en": {
+    "native_size": [
+      1881,
+      836
+    ],
+    "output_size": [
+      768,
+      341
+    ],
+    "alpha_bbox": [
+      44,
+      21,
+      734,
+      320
+    ],
+    "alpha_corners": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "png_sha256": "c240d492601f82ffb0624fb3b57f3f9ca1e1934174f109ed6821f3557cab8546",
+    "webp_sha256": "acb157921d513cba70ac282cd40bf11ee06c7a0c4b527eff89089c595113ea2b",
+    "native_sha256": "f564e907ebed43661dd61502b7faf8c0a7c9b210927174a11811594014f267ec"
+  },
+  "ja": {
+    "native_size": [
+      1881,
+      836
+    ],
+    "output_size": [
+      768,
+      341
+    ],
+    "alpha_bbox": [
+      33,
+      50,
+      734,
+      295
+    ],
+    "alpha_corners": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "png_sha256": "92224257a0682879659ca8d89bb3b5ddcfbe9ed14a67e0bb777fa649f3da9683",
+    "webp_sha256": "3b99daf16b0a281ca918bc43bbe6832f1891d6cb429e2a8fd7cc09cf500a618d",
+    "native_sha256": "de33657231c60023a00eb570ed7e226a269c0a3333892374b504c9734fef8d04"
+  }
+}
