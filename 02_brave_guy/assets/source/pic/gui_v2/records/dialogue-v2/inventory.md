@@ -39,3 +39,5 @@
 
 ## 同步後新增第 23 列（40575a2）
 D23：#item-card 道具說明卡，僅在 itemui=new 建立。另有 AR-116 I05 專用 640×480 青綠規格，應依該單交稿；不可用一般對話框代替。其餘五種道具 UI 由 AR-116 處理。
+
+I05 已另外交原稿：components/ar116-item/brave_guy_gui_item_card_v1.png；640×480，14px 真透明邊，九宮切片 64px，不含指向箭頭。dialogue=v2 預覽才套入；AR-116 其餘 5 件另單。

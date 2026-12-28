@@ -106,3 +106,6 @@ html[data-dialogue-v2] .game-art #portrait-gate .portrait-gate-inner{
  html[data-dialogue-v2] .game-art :is(#reset-progress,#restart-journey) .reset-actions{margin-top:10px}
  html[data-dialogue-v2] .game-art #opening article.dialogue-paper,html[data-dialogue-v2] .game-art #cinema[data-dialogue-tone=normal] .dialogue-paper{padding:10px 24px 15px}
 }
+
+/* D23: AR-116 I05 cyan item hint. Pointer tip is still the program layer. */
+html[data-dialogue-v2] .game-art #item-card{background:none!important;outline:none!important;border:3px solid transparent!important;border-image:url('../assets/runtime/pic/ui/dialogue-v2/brave_guy_gui_item_card_v1.png') 64 fill/20px stretch!important;border-radius:0!important;box-shadow:none!important;padding:10px 13px 11px;color:#f2fffd}
