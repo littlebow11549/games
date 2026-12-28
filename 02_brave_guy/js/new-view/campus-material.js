@@ -2,7 +2,7 @@
 // see-through zone between camera and hero live here, so every prop answers to the same sun.
 import * as T from '../../vendor/three/three.module.min.js';
 
-import {MATERIAL_DETAIL} from './surface-detail.js?v=20261228night';
+import {MATERIAL_DETAIL} from './surface-detail.js?v=20261228prop8';
 import {WATER_DETAIL} from './water-detail.js';
 
 export const SUN=new T.Vector3(-.62,.56,.60).normalize();
@@ -120,7 +120,7 @@ uniform vec3 paneTone;
 uniform vec3 lampTone;varying float vLamp;
 #endif
 #ifdef LEAF_TONE
-uniform vec2 leafTone;
+uniform vec2 leafTone;uniform vec3 bloomTone;
 #endif
 #ifdef WALL_DETAIL
 uniform sampler2D wallDetail,trimDetail;uniform vec4 wallRegion,trimRegion,ceilingRegion;
@@ -152,7 +152,7 @@ void main(){
  #ifdef LEAF_TONE
  // Greens sink into the night; blossom keeps its colour.
  float green=smoothstep(-.02,.10,t.g-max(t.r,t.b));
- t.rgb=mix(max(vec3(0.),mix(vec3(dot(t.rgb,vec3(.2126,.7152,.0722))),t.rgb,leafTone.x))*leafTone.y,t.rgb*vec3(.50,.74,.66),green);
+ t.rgb=mix(max(vec3(0.),mix(vec3(dot(t.rgb,vec3(.2126,.7152,.0722))),t.rgb,leafTone.x))*leafTone.y,t.rgb*bloomTone,green);
  #endif
  vec3 lit=t.rgb*vTint*(shade+key*sun*.72*mix(.75,1.,vOcc));
  float back=pow(max(0.,dot(normalize(vW-cameraPosition),sunDir)),3.);
@@ -249,7 +249,7 @@ const base=()=>Object.fromEntries(Object.entries(shared));
 export function propMaterial(map,{card=false,upright=false,side,detail,trim,tone}={}){
   const defines=MATERIAL_DETAIL&&!card?{SURFACE_DETAIL:''}:{};if(detail)defines.WALL_DETAIL='';if(card)defines.CARD='';if(upright)defines.UPRIGHT='';if(lampCount)defines.LAMPS=lampCount;if(card&&tone)defines.LEAF_TONE='';
   return new T.ShaderMaterial({name:card?'Campus foliage':'Campus prop',defines,vertexShader:vertex,fragmentShader:prop,
-    uniforms:{...base(),...(tone?{leafTone:{value:new T.Vector2(...tone)}}:{}),map:{value:map},wallDetail:{value:detail||blank},trimDetail:{value:trim||detail||blank},wallRegion:{value:map?.userData.wallRegion||new T.Vector4(0,0,1,1)},trimRegion:{value:map?.userData.trimRegion||new T.Vector4(0,0,0,0)},ceilingRegion:{value:map?.userData.ceilingRegion||new T.Vector4(0,0,0,0)}},side:side??(card?T.DoubleSide:T.FrontSide),toneMapped:false});
+    uniforms:{...base(),...(tone?{leafTone:{value:new T.Vector2(tone[0],tone[1])},bloomTone:{value:new T.Vector3(...(tone[2]||[.50,.74,.66]))}}:{}),map:{value:map},wallDetail:{value:detail||blank},trimDetail:{value:trim||detail||blank},wallRegion:{value:map?.userData.wallRegion||new T.Vector4(0,0,1,1)},trimRegion:{value:map?.userData.trimRegion||new T.Vector4(0,0,0,0)},ceilingRegion:{value:map?.userData.ceilingRegion||new T.Vector4(0,0,0,0)}},side:side??(card?T.DoubleSide:T.FrontSide),toneMapped:false});
 }
 export function groundMaterial(map,{grass=false,checker=blank,soil=blank,area,plazas,tone}){
   return new T.ShaderMaterial({name:grass?'Campus grass':'Campus paving',defines:{...(grass?{GRASS:''}:{}),...(MATERIAL_DETAIL?{SURFACE_DETAIL:''}:{}),...(tone?{TURF_TONE:''}:{})},vertexShader:vertex,fragmentShader:ground,

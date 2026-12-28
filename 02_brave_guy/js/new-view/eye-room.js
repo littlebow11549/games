@@ -87,7 +87,7 @@ function sheetBuilder(CELL){
 // `plain` lists stretches with furniture against them: no window, lamp or picture there.
 // `cores` are wall blocks standing out to the back of a lift or a counter.
 function wallSide(origin,along,inward,length,p,seed,{plain=[],cores=[]}={}){
-  const {quad,build}=sheetBuilder(cellsOf(p)),panes=[],r=rng(seed),H=p.height,at=(u,y,d)=>[origin[0]+along[0]*u+inward[0]*d,y,origin[1]+along[1]*u+inward[1]*d];
+  const {quad,build}=sheetBuilder(cellsOf(p)),panes=[],sconces=[],r=rng(seed),H=p.height,at=(u,y,d)=>[origin[0]+along[0]*u+inward[0]*d,y,origin[1]+along[1]*u+inward[1]*d];
   const N=[inward[0],0,inward[1]],A=[along[0],0,along[1]],B=[-along[0],0,-along[1]];
   const flat=(u0,u1,y0,y1,d,cell,glow,uvs)=>quad(at(u0,y0,d),at(u1,y0,d),at(u1,y1,d),at(u0,y1,d),N,cell,glow,uvs);
   const box=(u0,u1,y0,y1,d,cell,glow=0)=>{
@@ -112,17 +112,19 @@ function wallSide(origin,along,inward,length,p,seed,{plain=[],cores=[]}={}){
       if(kind==='art')box(u0+w*.2,u1-w*.2,1.45,Math.min(H-1.0,1.45+w*.6),.09,'art',.10);
       else if(kind==='lockers'){box(u0+w*.09,u1-w*.09,1.12,H-1.12,.14,'accent');flat(u0+w*.12,u1-w*.12,1.24,H-1.24,.15,'art',.06);}
       else if(kind==='shelf')box(u0+w*.1,u1-w*.1,.1,Math.min(H-.7,3.6),.42,'art');
-      else if(kind==='lamp'){const c=(u0+u1)/2;box(c-.12,c+.12,H*.42,H*.62,.20,'glow',1);box(c-.20,c+.20,H*.40,H*.42,.26,'accent');box(c-.20,c+.20,H*.62,H*.64,.26,'accent');}
+      else if(kind==='lamp'){const c=(u0+u1)/2;if(p.gilt)for(const [x,y] of[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]])sconces.push(at(c+x*2.1,H*.52+y*3.1,.16));box(c-.12,c+.12,H*.42,H*.62,.20,'glow',1);box(c-.20,c+.20,H*.40,H*.42,.26,'accent');box(c-.20,c+.20,H*.62,H*.64,.26,'accent');}
       else if(kind==='banner')box(u0+w*.3,u1-w*.3,H*.34,H-.7,.07,'banner');
     }
-    box(u0,u1,0,p.wainscot??.95,.07,'trim');
+    if(p.gilt){box(u0,u1,0,.90,.07,'wall');box(u0,u1,.90,.98,.10,'accent');box(u0,u1,0,.14,.10,'accent');}else box(u0,u1,0,p.wainscot??.95,.07,'trim');
   }
   for(let i=0;i<=n;i++){const u=Math.min(length-.24,Math.max(.24,i*w));box(u-.24,u+.24,0,H-.3,.24,'trim');box(u-.32,u+.32,0,.38,.32,'accent');box(u-.32,u+.32,H-.72,H-.46,.32,'accent');}
   for(const [a,b,d] of cores){box(a,b,0,H,d,'wall');box(a-.07,b+.07,0,p.wainscot??.95,d+.07,'trim');box(a-.10,b+.10,H-.52,H,d+.10,'trim');}
   box(0,length,H-.42,H,.38,'trim');
   if(r()<2)box(0,length,H-.52,H-.42,.42,'accent');
   const glass=panes.length?new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(panes.flat(),3)):null;
-  return {geometry:build(),glass};
+  // Lamp light on the wall itself: one soft card per sconce, in triangle order.
+  const halo=sconces.length?new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(sconces.flat(),3)).setAttribute('uv',new T.Float32BufferAttribute(sconces.flatMap((_,i)=>[[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]][i%6]),2)):null;
+  return {geometry:build(),glass,halo};
 }
 export function buildRoom([x0,z0,x1,z1],p,backs={}){
   const atlas=paintAtlas(p),w=x1-x0,d=z1-z0,H=p.height;
@@ -139,10 +141,13 @@ export function buildRoom([x0,z0,x1,z1],p,backs={}){
   const over=Math.ceil(11/4.6),X0=x0-11,X1=x1+11,Z0=z0-11,Z1=z1+11;
   for(let i=-over;i<nx+over;i++)for(let j=-over;j<nz+over;j++){
     const a=x0+i*sx,b=z0+j*sz;panel(a,b,a+sx,b+sz,H,'ceiling',0);
-    if((i+j+20)%2===0)panel(a+sx*.28,b+sz*.18,a+sx*.72,b+sz*.82,H-.05,'glow',lit);
+    if((i+j+20)%2===0){
+      panel(a+sx*.28,b+sz*.18,a+sx*.72,b+sz*.82,H-.05,'glow',lit);
+      if(p.gilt){const f=.11,y=H-.10,x0=a+sx*.28,x1=a+sx*.72,z0=b+sz*.18,z1=b+sz*.82;panel(x0-f,z0-f,x1+f,z0,y,'accent',.45);panel(x0-f,z1,x1+f,z1+f,y,'accent',.45);panel(x0-f,z0,x0,z1,y,'accent',.45);panel(x1,z0,x1+f,z1,y,'accent',.45);}
+    }
   }
-  for(let i=-1;i<=nx+1;i++){const x=x0+i*sx,z0=Z0,z1=Z1;panel(x-.16,z0,x+.16,z1,H-.34,'trim',0);quad([x-.16,H-.34,z0],[x-.16,H-.34,z1],[x-.16,H,z1],[x-.16,H,z0],[-1,0,0],'trim',0,[0,0,.2,1]);quad([x+.16,H-.34,z1],[x+.16,H-.34,z0],[x+.16,H,z0],[x+.16,H,z1],[1,0,0],'trim',0,[0,0,.2,1]);}
-  for(let j=-1;j<=nz+1;j++){const z=z0+j*sz,x0=X0,x1=X1;panel(x0,z-.12,x1,z+.12,H-.26,'trim',0);quad([x1,H-.26,z-.12],[x0,H-.26,z-.12],[x0,H,z-.12],[x1,H,z-.12],[0,0,-1],'trim',0,[0,0,.2,1]);quad([x0,H-.26,z+.12],[x1,H-.26,z+.12],[x1,H,z+.12],[x0,H,z+.12],[0,0,1],'trim',0,[0,0,.2,1]);}
+  for(let i=-1;i<=nx+1;i++){const x=x0+i*sx,z0=Z0,z1=Z1;panel(x-.16,z0,x+.16,z1,H-.34,'trim',0);if(p.gilt)for(const e of[-.16,.13])panel(x+e,z0,x+e+.03,z1,H-.345,'accent',.3);quad([x-.16,H-.34,z0],[x-.16,H-.34,z1],[x-.16,H,z1],[x-.16,H,z0],[-1,0,0],'trim',0,[0,0,.2,1]);quad([x+.16,H-.34,z1],[x+.16,H-.34,z0],[x+.16,H,z0],[x+.16,H,z1],[1,0,0],'trim',0,[0,0,.2,1]);}
+  for(let j=-1;j<=nz+1;j++){const z=z0+j*sz,x0=X0,x1=X1;panel(x0,z-.12,x1,z+.12,H-.26,'trim',0);if(p.gilt)for(const e of[-.12,.09])panel(x0,z+e,x1,z+e+.03,H-.265,'accent',.3);quad([x1,H-.26,z-.12],[x0,H-.26,z-.12],[x0,H,z-.12],[x1,H,z-.12],[0,0,-1],'trim',0,[0,0,.2,1]);quad([x0,H-.26,z+.12],[x1,H-.26,z+.12],[x1,H,z+.12],[x0,H,z+.12],[0,0,1],'trim',0,[0,0,.2,1]);}
   return {atlas,sides,ceiling:build()};
 }
 

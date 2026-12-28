@@ -185,3 +185,21 @@ const ATMO={'2-2':{
   lights:{background:'#0a1130',sun:'#dcd8ff',fill:'#7a78b8',ground:'#4a3a66',sunIntensity:1.5,fillIntensity:1.2},
   lampPower:.75,lampTone:'#ffb04c',pools:{color:'#ffa440',power:.55,reach:4.2}}};
 if(typeof location==='undefined'||new URLSearchParams(location.search).get('atmo')!=='old')for(const [id,over] of Object.entries(ATMO))Object.assign(EYE_THEMES[id],over);
+
+// AR-075 2B-2 treasury, after the approved entry and boss views. ?atmo=old goes back. No windows, same vault door.
+const treasury=()=>({
+  swap:{...EYE_THEMES['3-6'].swap,'office-gold-teller':{glb:'built/teller-counter',unit:[2.4,1.15],deep:1.15,h:1.42},'office-glass-partition':{glb:'built/strongbox',w:2.4,d:1.05,h:1.15}},
+  decor:[{glb:'built/teller-counter',w:2.4,d:1.1,h:1.42,every:3,gap:1,sides:['W','E']},{...plant,every:2,gap:1.5,sides:['N','S']}],
+  surface:{floor:'vaultStone',tile:5,tint:'#eef6f6',roughness:.68,grade:{base:'#7d868c',baseMix:.36,saturation:.35}},
+  surround:{kind:'stone',color:'#28574e',tile:4.4,from:'own'},kerb:'#a88a50',
+  mark:{color:'#14574a',trim:'#dcab45',size:.88,runner:1.5,inner:1},
+  textures:{...EYE_THEMES['3-6'].textures,wallGain:.12,brassGain:.12,vault:{...EYE_THEMES['3-6'].textures.vault,steel:'#1c5a48'}},
+  room:{...EYE_THEMES['3-6'].room,trim:'#245650',ceiling:'#203c44',ceilingLight:.95,lamp:'#ffd98a',gilt:true},
+  mood:{...EYE_THEMES['3-6'].mood,sunDir:dir(.10,.86,.50),key:'#e8d8c0',sky:'#86a6c4',bounce:'#7a8088',hazeLow:'#2a3c38',hazeHigh:'#1c3236',haze:150},
+  lights:{background:'#101f22',sun:'#fff0d2',fill:'#9aa6bc',ground:'#544c44',sunIntensity:1.45,fillIntensity:.95},
+  pools:{color:'#ffc862',power:.20,reach:4.0,vault:true},
+  treasury:{leaf:[1.05,.80,[.86,.84,.82]],lamp:'#ffc878',power:2.0,sconce:.26,vault:'#ffc65e',vaultPower:.85,wash:.30,seam:1.1,seamTone:'#ffcf6a',markTone:'#e8dcc2',plantTone:'#cfd6c4',dust:110,dustTone:'#ffd987',
+    pots:[{w:1.3,d:1.1,h:2.1,every:3,phase:1,gap:1.4,sides:['W','E']},{w:1.3,d:1.1,h:2.0,every:4,phase:2,gap:1.2,sides:['N','S']}],
+    scatter:[[-2.25,20.9,12,.42],[2.3,20.6,13,.42],[2.5,17.2,12,.36],[-2.0,-20.6,13,.42],[4.2,-20.2,12,.44],[1.0,-18.9,4,1.3,1.57],[.2,-20.4,6,1.2,1.4],[2.2,-20.0,5,1.2,1.7]]},
+});
+if(EYE_THEMES['3-6'].textures&&!['atmo','props'].some(k=>new URLSearchParams(location.search).get(k)==='old'))Object.assign(EYE_THEMES['3-6'],treasury());

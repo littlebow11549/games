@@ -32,6 +32,28 @@ test('the vault room is dressed by default, ?tex=old goes back, and its sheets e
   const {wall,floor,brass}=on['3-6'].textures;
   for(const f of[wall,floor,brass])assert.ok(existsSync(root+'assets/runtime/stage-art/eye-textures/'+f),f);
 });
+test('the treasury dressing is the default, ?atmo=old goes back, it has no windows and stays light',async()=>{
+  globalThis.location={search:'?atmo=old'};
+  const off=(await import('../js/new-view/eye-themes.js?hall-off')).EYE_THEMES['3-6'];
+  globalThis.location={search:''};
+  const on=(await import('../js/new-view/eye-themes.js?hall-on')).EYE_THEMES['3-6'];
+  delete globalThis.location;
+  assert.equal(off.treasury,undefined);assert.ok(on.treasury);assert.ok(on.textures.vault);
+  assert.ok(!on.textures.room.bays.includes('window'));
+  assert.ok(!/gold-teller|glass-partition/.test(JSON.stringify(on.decor)));
+  let total=0;for(const f of['decal_lobby','plants_office'])total+=statSync(`${root}assets/runtime/stage-art/atmo/${f}.webp`).size;
+  assert.ok(total<7e5,String(total));
+  const T=await import('../vendor/three/three.module.min.js'),vendor=new URL('../vendor/',import.meta.url).href;
+  const src=readFileSync(root+'js/new-view/treasury.js','utf8').replaceAll("'../../vendor/","'"+vendor).replace(/^import \{(shared|rng|edgeSpots)\}.*$/gm,'');
+  const {buildCounter,buildStrongbox}=await import('data:text/javascript,'+encodeURIComponent(src));
+  const map=()=>new T.Texture(),maps={gold:map,green:map,stone:map};
+  for(const [make,w,h] of[[buildCounter,2.48,1.42],[buildStrongbox,2.4,1.15]]){
+    const {scene}=make(maps),size=new T.Box3().setFromObject(scene).getSize(new T.Vector3());
+    assert.ok(Math.abs(size.x-w)<.08&&Math.abs(size.y-h)<.08,`${size.x} x ${size.y}`);
+    let triangles=0;scene.traverse(o=>{if(o.isMesh){triangles+=o.geometry.attributes.position.count/3;assert.ok(o.geometry.attributes.position.array.every(Number.isFinite));}});
+    assert.ok(triangles<5000,String(triangles));
+  }
+});
 test('the built vault door keeps the size its floor space was planned for',async()=>{
   const T=await import('../vendor/three/three.module.min.js');
   const src=readFileSync(root+'js/new-view/vault-door.js','utf8').replaceAll("'../../vendor/","'"+new URL('../vendor/',import.meta.url).href).replace('brass=calm(brass.image);','');
