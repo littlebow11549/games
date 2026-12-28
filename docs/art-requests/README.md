@@ -111,7 +111,7 @@
 | AR-049 | 無盡之戰 | 巨獸決戰過場動畫（即夢；先做第 1 場 14 支） | **首戰依12/12改定4支大小招，4支 runtime 皆存在；後續場次及影片原稿另核對，不重做14支舊規格** | [需求](2026-12-11_endless-war_kaiju-cutscenes.md) | `03_endless_war/assets/source/video/kaiju/` |
 | AR-050 | 無盡之戰 | 各關主視覺（標題左右滑動選關的背景，1-2～5-2 共 9 張；1-1 沿用已定案圖） | **十關已交付待檢查**（1-1 沿用、1-2 既有，2-1 至 5-2 本批補齊） | [需求](2026-12-11_endless-war_stage-keyart.md) | `03_endless_war/assets/source/pic/keyart/` |
 | AR-051 | 無盡之戰 | 缺失美術補單（總監盤點）：副本互動物件 12 件、1-1 首領小型巨獸模型、敵方攻擊特效、敵人血條與狀態小標、我方範圍貼花、傷害數字 | **D 段血條 V2、狀態 V3 已接入戰鬥審稿，待驗收**；B 段三視圖已交待審，模型待審圖後製作；C 段四組敵方攻擊動畫、E 段四組地面貼花均已交付待檢查；F 段戰鬥數字與巨獸轉向圖已交待檢查，A 段依原單 | [需求](2026-12-11_endless-war_missing-art.md) | `03_endless_war/assets/source/`（各段另寫） |
-| AR-052 | 無盡之戰 | 第二區起角色建模與動作分批，含礦工群組提案 | **嚴烈／礦工四視圖使用者已通過（2026-12-28），3D 待點數核准；夔、狍鴞、石破已正式上線**。燭龍／核心守衛四視圖隨AR-103已通過；其他沿用 AR-036／039，不重複計件 | [分批單](2026-12-12_endless-war_model-waves.md) · [派工表](2026-12-12_endless-war_model-waves.csv) | `03_endless_war/assets/runtime/models/` |
+| AR-052 | 無盡之戰 | 第二區起角色建模與動作分批，含礦工群組提案 | **嚴烈／礦工四視圖已通過，3D 已核准點數並發 AR-112（2026-12-28）；夔、狍鴞、石破已正式上線**。燭龍／核心守衛四視圖隨AR-103已通過；其他沿用 AR-036／039，不重複計件 | [分批單](2026-12-12_endless-war_model-waves.md) · [派工表](2026-12-12_endless-war_model-waves.csv) | `03_endless_war/assets/runtime/models/` |
 | AR-053 | 無盡之戰 | 深海神殿石坪、遠廊、相柳過渡立繪 | g5 接入 | [第 48 頁比對](2026-12-13_endless-war_tidal-floor.md) | `03_endless_war/assets/runtime/bg/` |
 | AR-054 | 無盡之戰 | 第一章中央車站與反應爐街區材質 | g8 已接入，待使用者驗收 | [第 47 頁比對](2026-12-13_endless-war_city-materials.md) | `03_endless_war/assets/runtime/bg/` |
 | AR-055 | 無盡之戰 | 六場巨靈決戰 2D 分層與隱藏關雙形態 | g8 已接入，待使用者驗收 | [場景與角色](2026-12-13_endless-war_kaiju-layers.md) | `03_endless_war/assets/source/pic/concept/` |
@@ -157,7 +157,7 @@
 | AR-099 | 喵來神掌 | 音效 19 個重做，配樂與使用者提供的保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-099_meow-palm.md) | 見需求單 |
 | AR-100 | 生存轉盤 | 守衛 3D 角色：模型、骨架、10 段動作 | **已接入正式版（2026-12-26）** | [需求單](2026-12-25_survival-guard-3d.md) | 見單內第 6 節 |
 | AR-101 | 星之旅途 | 首發四人 Q 版 3D 角色：陶阿圓、貝恩霍夫、岑向野、溫小扣 | **陶阿圓 2/2 設定圖已交候選（AR-110 第 4 項，待認可；Tripo 扣點未核准）** | [需求單](2026-12-25_star-journey-heroes-3d.md) | 見單內第 6 節 |
-| AR-103 | 無盡之戰 | 5-1、5-2 場景目標畫面、材質、景物設定，燭龍與核心守衛四視圖，專屬音效清單 | **第 1 批 5 張使用者已通過（2026-12-28）；其餘 6 場景＋6 景物已發 AR-111；貼圖用 EW-TEX-01；3D 待點數核准，音效排後** | [需求單](2026-12-26_endless-war_5-1-5-2.md) | `03_endless_war/assets/source/pic/level5/` |
+| AR-103 | 無盡之戰 | 5-1、5-2 場景目標畫面、材質、景物設定，燭龍與核心守衛四視圖，專屬音效清單 | **第 1 批 5 張使用者已通過（2026-12-28）；其餘 6 場景＋6 景物已發 AR-111；燭龍與核心守衛 3D 已發 AR-112；貼圖用 EW-TEX-01；音效排後** | [需求單](2026-12-26_endless-war_5-1-5-2.md) | `03_endless_war/assets/source/pic/level5/` |
 | AR-104 | 無盡之戰 | 3-2 雷鼓高塔及 3-1 木橋、玻璃、鋼板 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
 | AR-105 | 無盡之戰 | 4-1 礦區岩層及工業地坪 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
 | AR-106 | 無盡之戰 | 4-2 熔爐鉚接鋼板 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
@@ -166,6 +166,7 @@
 | AR-109 | 衝啊小巴隊長 | 關卡地圖主視覺，取代上方的 3D 小巴 | **A 已由使用者通過並上線；B、C 分層不需要，結案** | [需求單](2026-12-26_pug-crew_map-visual.md) | `01_memory_crash/crew/assets/source/pic/gui_v2/map-visual/` |
 | AR-110 | 全部 | **還沒做的美術總單**：現在就做的順序、等認可後接著做的、不要做的 | **第 1 項 AR-079 59/59；第 2 項 AR-082 11/11＋第 3 頁 V2；第 3 項 AR-107 3/3；第 4 項 AR-101 2/2；第 5 項 [點數估價](2026-12-27_points-quote.md) 910 點條件估價、實扣 0；第一批五項已交，待代表樣認可／Claude 接入。2026-12-27** | [總單](2026-12-27_all-open-work.md) | 各單內 |
 | AR-111 | 無盡之戰 | 5-1、5-2 其餘場景 6 張、景物 6 件，守護獸三隻四視圖 | **已發給 Kevin（2026-12-28）** | [需求單](2026-12-28_endless-war_next-batch.md) | `03_endless_war/assets/source/pic/level5/`、`docs/art-requests/refs/guardian/` |
+| AR-112 | 無盡之戰 | 燭龍、嚴烈、礦工、核心守衛 3D 模型 | **使用者核准上限 340 點，已發給 Kevin（2026-12-28）** | [需求單](2026-12-28_endless-war_four-models.md) | `03_endless_war/assets/source/model/ar112/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。
