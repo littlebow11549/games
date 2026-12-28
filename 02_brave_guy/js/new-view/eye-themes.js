@@ -141,6 +141,9 @@ if(typeof location==='undefined'||new URLSearchParams(location.search).get('prop
 // P04-P09, shown only with ?props=next until approved.
 const NEXT_PROPS={
   '1-2':{swap:{...PROPS['1-2'].swap,'1-2-tripo-hoop':'eye-props/court-hoop.glb'}},
+  '2-2':{swap:{...PROPS['2-2'].swap,'2-2-tripo-stone-well':'eye-props/village-well.glb','village-market-tent':'eye-props/village-stall.glb'}},
+  // The desk faces the hall from the west wall, so it is turned; the space it fills stays the same.
+  '3-1':{swap:{'time-clock':'eye-props/lobby-clock.glb',concierge:{glb:'eye-props/lobby-desk.glb',w:3.2,d:1.35,yaw:Math.PI/2}}},
 };
 if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('props')==='next')for(const [id,over] of Object.entries(NEXT_PROPS))Object.assign(EYE_THEMES[id],over);
 

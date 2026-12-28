@@ -13,7 +13,7 @@ import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226duo';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
 import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261228night2';
-import {EYE_THEMES} from './eye-themes.js?v=20261228hoop1';
+import {EYE_THEMES} from './eye-themes.js?v=20261228prop1';
 
 import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261228night';
 
@@ -40,7 +40,7 @@ export async function prepareEyeStage(id,{renderer,quality}){
   const hedge=p=>(theme.hedge||[]).some(k=>p.glb.includes(k))?{...p,glb:'shared/campus-planter-53b66df1.glb',h:1.1}:p;
   // Approved AR-071 models take the place of the older ones: same spot, same footprint.
   const swaps=Object.entries(theme.swap||{});
-  const drawn=p=>{if(theme.textures?.vault&&p.glb.includes('round-vault'))return {...p,glb:BUILT_VAULT};const s=swaps.find(([k])=>p.glb.includes(k));return s?{...p,glb:s[1]}:p;};
+  const drawn=p=>{if(theme.textures?.vault&&p.glb.includes('round-vault'))return {...p,glb:BUILT_VAULT};const s=swaps.find(([k])=>p.id===k||p.glb.includes(k));return !s?p:typeof s[1]==='string'?{...p,glb:s[1]}:{...p,...s[1]};};
   const props=[...data.props.filter(p=>!(theme.skip||[]).some(k=>p.id===k||p.glb.includes(k))).map(hedge).map(drawn),...(theme.props||[])];
   // Collision keeps answering to the original fixtures, whatever is drawn.
   const meta={...game.meta,boundary:fixtureWalkBoundary(ground,data.props)};
