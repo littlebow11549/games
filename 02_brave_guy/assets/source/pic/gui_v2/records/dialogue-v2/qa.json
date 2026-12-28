@@ -1,0 +1,37 @@
+{
+  "components": 46,
+  "svg_masters": 46,
+  "alpha_border_pass": 46,
+  "dimensions_bbox_sha_pass": 46,
+  "nine_slice_dimensions_pass": 38,
+  "contrast_paper_dark": 13.43,
+  "contrast_dark_panel_light": 13.07,
+  "contrast_dark_alert_light": 11.11,
+  "visual_proofs": {
+    "dialogue-v2_01_story.png": [
+      864,
+      1577
+    ],
+    "dialogue-v2_390x844_story.png": [
+      390,
+      844
+    ],
+    "dialogue-v2_02_world.png": [
+      864,
+      2378
+    ],
+    "dialogue-v2_03_system.png": [
+      864,
+      2551
+    ],
+    "dialogue-v2_components.png": [
+      1200,
+      2256
+    ],
+    "dialogue-v2_320x568_reset.png": [
+      320,
+      568
+    ]
+  },
+  "check_scope": "Source/illustrative compositing only. No live game status claimed."
+}

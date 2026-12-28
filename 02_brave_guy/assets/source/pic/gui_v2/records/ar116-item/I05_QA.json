@@ -1,0 +1,15 @@
+{
+  "size": [
+    640,
+    480
+  ],
+  "alpha_bbox": [
+    14,
+    14,
+    626,
+    466
+  ],
+  "9_slice": 64,
+  "sha256": "34036f79f9ff9dd58a4ec78ff419cb98ab837b9e7184dd5a772210b01bbe1b8f",
+  "status": "I05 source QA only; separate from remaining AR-116 5 items"
+}
