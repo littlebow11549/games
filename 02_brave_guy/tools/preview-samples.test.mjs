@@ -82,3 +82,9 @@ test('the night look belongs to one stage and leaves the others neutral',()=>{
   for(const key of ['clouds:true','nightCobble','wet:{'])assert.equal(themes.split(key).length,2,key);
   assert.ok(themes.indexOf('clouds:true')>themes.indexOf('const ATMO='));
 });
+
+test('the next eye-view props wait behind ?props=next and stay inside their budget',async()=>{
+ const {readFile,stat}=await import('node:fs/promises'),themes=await readFile(new URL('../js/new-view/eye-themes.js',import.meta.url),'utf8');
+ const next=themes.slice(themes.indexOf('const NEXT_PROPS'));assert.match(next,/get\('props'\)==='next'/);
+ for(const [,f] of next.matchAll(/'(eye-props\/[\w-]+\.glb)'/g))assert.ok((await stat(new URL('../assets/runtime/stage-art/'+f,import.meta.url))).size<=600*1024,f);
+});

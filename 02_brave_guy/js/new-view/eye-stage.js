@@ -13,7 +13,7 @@ import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226duo';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
 import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261228night2';
-import {EYE_THEMES} from './eye-themes.js?v=20261228night2';
+import {EYE_THEMES} from './eye-themes.js?v=20261228hoop1';
 
 import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261228night';
 

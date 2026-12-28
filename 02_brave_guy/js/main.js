@@ -26,7 +26,7 @@ let stagePack=null;
 async function prepareScene(id){
   const pack=id==='1-1'
     ? await (await import('./new-view/campus-stage.js?v=20261228night')).prepareCampusView({renderer,quality:Q()})
-    : await (await import('./new-view/eye-stage.js?v=20261228night2')).prepareEyeStage(id,{renderer,quality:Q()});
+    : await (await import('./new-view/eye-stage.js?v=20261228hoop1')).prepareEyeStage(id,{renderer,quality:Q()});
   stagePack={id,pack};
 }
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261227rush1';

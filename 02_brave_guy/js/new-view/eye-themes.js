@@ -138,6 +138,11 @@ const PROPS={
   '1-2':{swap:{'court-blue-bleacher':'eye-props/stone-bleachers.glb'}},
 };
 if(typeof location==='undefined'||new URLSearchParams(location.search).get('props')!=='old')for(const [id,over] of Object.entries(PROPS))Object.assign(EYE_THEMES[id],over);
+// P04-P09, shown only with ?props=next until approved.
+const NEXT_PROPS={
+  '1-2':{swap:{...PROPS['1-2'].swap,'1-2-tripo-hoop':'eye-props/court-hoop.glb'}},
+};
+if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('props')==='next')for(const [id,over] of Object.entries(NEXT_PROPS))Object.assign(EYE_THEMES[id],over);
 
 // AR-075 2B-1 night village, released 2026-12-28. ?atmo=old goes back; colours stay off the red and orange of the warnings.
 const ATMO={'2-2':{
