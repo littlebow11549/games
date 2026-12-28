@@ -151,6 +151,14 @@ const NEXT_PROPS={
   '1-4':{swap:{'1-4-tripo-mirror':'eye-props/gate-mirror.glb'}},
   '3-1':{decor:EYE_THEMES['3-1'].decor.map(d=>/gold-teller/.test(d.glb)?{...d,glb:'eye-props/lobby-desk.glb',w:2.6,d:1.1,h:1}:d)},
 };
+// Desks and bookcases are shared by many stages: fixed ones are swapped, those lined up along the walls change model.
+const DESK={glb:'eye-props/office-desk.glb',unit:[2.6,1.6]},CASE='eye-props/bookcase.glb';
+for(const [id,t] of Object.entries(EYE_THEMES)){
+  const over=NEXT_PROPS[id]??={},swap={...(PROPS[id]?.swap||{}),...(over.swap||{})},line=list=>list?.map(d=>/office-desk-bank/.test(d.glb)?{...d,glb:DESK.glb}:/office-library/.test(d.glb)?{...d,glb:CASE}:d);
+  if(/^3-/.test(id))swap['office-desk-bank']=DESK;
+  if(/^3-[1-7]/.test(id))swap['office-library']={glb:CASE,unit:[2.6,.75],deep:.95};
+  Object.assign(over,{swap},(over.decor||t.decor)&&{decor:line(over.decor||t.decor)},(over.islands||t.islands)&&{islands:line(over.islands||t.islands)});
+}
 if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('props')==='next')for(const [id,over] of Object.entries(NEXT_PROPS))Object.assign(EYE_THEMES[id],over);
 
 // AR-075 2B-1 night village, released 2026-12-28. ?atmo=old goes back; colours stay off the red and orange of the warnings.

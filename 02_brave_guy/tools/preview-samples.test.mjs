@@ -90,6 +90,14 @@ test('the ancient trees and the new rocks stand on the forest islands, clear of 
   const walk=readFileSync(root+'assets/runtime/stage-art/routes/2-1/walk.bin'),at=(x,z)=>walk[Math.round((z+63.345)*16)*1168+Math.round((x+36.5)*16)]>0,trees=EYE_THEMES['2-1'].props.filter(p=>p.crown);
   assert.equal(trees.length,2);for(const t of trees)for(let a=0;a<6.28;a+=.2)assert.ok(!at(t.x+Math.cos(a)*t.w/2,t.z+Math.sin(a)*t.d/2),t.id);
 });
+test('desk banks fill their old footprint exactly and never leave it',async()=>{
+  const src=readFileSync(root+'js/new-view/eye-stage.js','utf8'),i=src.indexOf('const bank=p=>{'),j=src.indexOf('\n  };',i)+5,bank=new Function('PI',src.slice(i,j)+'return bank;')(Math.PI);
+  for(const [w,d,yaw] of[[8,2.3,0],[2.8,7,0],[2.25,5.1,0],[3.6,5.1,0],[1.1,1.45,Math.PI/2],[2.2,3.5,0]]){
+    const list=bank({id:'d',x:3,z:-5,w,d,h:1.5,yaw,unit:[2.6,1.6]});assert.ok(list.length>=1&&list.length<=6);
+    let area=0;for(const p of list){area+=p.w*p.d;const c=Math.cos(p.yaw),s=Math.sin(p.yaw);for(const a of[-.5,.5])for(const b of[-.5,.5]){const X=p.x+a*p.w*c+b*p.d*s-3,Z=p.z-a*p.w*s+b*p.d*c+5,C=Math.cos(yaw),S=Math.sin(yaw);assert.ok(Math.abs(X*C-Z*S)<=w/2+1e-6&&Math.abs(X*S+Z*C)<=d/2+1e-6,[w,d].join());}}
+    assert.ok(Math.abs(area-w*d)<1e-6);
+  }
+});
 test('the next eye-view props wait behind ?props=next and stay inside their budget',async()=>{
  const {readFile,stat}=await import('node:fs/promises'),themes=await readFile(new URL('../js/new-view/eye-themes.js',import.meta.url),'utf8');
  const next=themes.slice(themes.indexOf('const NEXT_PROPS'));assert.match(next,/get\('props'\)==='next'/);

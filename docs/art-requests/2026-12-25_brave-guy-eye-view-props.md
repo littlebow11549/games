@@ -127,3 +127,5 @@ P08、P09：程式建模，0 點，同樣用 `?props=next` 預覽，正式版不
 | P21 岩石三款 | 2-1 | `forest-rock-a／b／c.glb` | 260／184／274 | 154–165 KB |
 
 3-1 大廳兩張小櫃檯也換成新櫃檯的縮小版。走道與碰撞不變。產生程式在 `assets/source/3d/eye-view/build/`，對照圖 `docs/handoffs/brave-atmo/1-3-1-4-props.jpg`、`2-1-props.jpg`。實體手機未測。
+
+P16 辦公桌組 `office-desk.glb`（754 面，206 KB）與 P17 書櫃 `bookcase.glb`（1,012 面，199 KB）也接進 `?props=next`，3-0～3-7 與 1-0 共用。長型占地會自動排成幾張桌子或兩排書櫃，不再拉長變形，碰撞範圍不變。對照圖 `docs/handoffs/brave-atmo/office-props.jpg`。1-0 的宿舍拱形書架維持原樣。

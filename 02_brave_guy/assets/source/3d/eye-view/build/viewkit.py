@@ -92,3 +92,14 @@ def prism(m, sheet, pts, z0, z1, side, front='F', back='B', bevel=0.0, shade=1.0
         m.poly([[*q[i], z0 + lip], [*q[j], z0 + lip], [*q[j], z1 - lip], [*q[i], z1 - lip]], side, light(n) * shade, n)
         if bevel:
             for z, zz, s in ((z1 - lip, z1, 1), (z0 + lip, z0, -1)): m.poly([[*q[i], z], [*q[j], z], [*inner[j], zz], [*inner[i], zz]], side, light(n) * 1.12, n + np.array([0, 0, s]))
+
+
+def rbox(m, sheet, lo, hi, faces, bevel=.015, skip='', shade=1.0):
+    """Chamfered box whose faces each take one sheet rectangle. faces: '+z' (or any side) -> (view, x0, y0, x1, y1[, 'r' to turn the grain]); '*' is the rest."""
+    lo, hi = np.minimum(lo, hi).astype(float), np.maximum(lo, hi).astype(float); span = np.maximum(hi - lo, 1e-6)
+    def uv(p, n):
+        a = int(np.argmax(np.abs(n))); key = ('+' if n[a] > 0 else '-') + 'xyz'[a]; v, x0, y0, x1, y1, *r = faces.get(key) or faces.get('xyz'[a]) or faces['*']; k = np.clip((p - lo) / span, 0, 1)
+        u, w = {0: (1 - k[:, 2] if n[0] > 0 else k[:, 2], k[:, 1]), 1: (k[:, 0], 1 - k[:, 2]), 2: (k[:, 0] if n[2] > 0 else 1 - k[:, 0], k[:, 1])}[a]
+        if r: u, w = w, u
+        return sheet.tex(v, x0 + u * (x1 - x0), y1 - w * (y1 - y0))
+    chamfer_box(m, lo, hi, uv, bevel, skip, shade)

@@ -13,7 +13,7 @@ import {buildRoom,surfaceTexture} from './eye-room.js?v=20261226duo';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
 import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261228night2';
-import {EYE_THEMES} from './eye-themes.js?v=20261228prop3';
+import {EYE_THEMES} from './eye-themes.js?v=20261228prop4';
 
 import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261228night';
 
@@ -41,7 +41,15 @@ export async function prepareEyeStage(id,{renderer,quality}){
   // Approved AR-071 models take the place of the older ones: same spot, same footprint.
   const swaps=Object.entries(theme.swap||{});
   const drawn=p=>{if(theme.textures?.vault&&p.glb.includes('round-vault'))return {...p,glb:BUILT_VAULT};const s=swaps.find(([k])=>p.id===k||p.glb.includes(k));return !s?p:typeof s[1]==='string'?{...p,glb:s[1]}:{...p,...s[1]};};
-  const props=[...data.props.filter(p=>!(theme.skip||[]).some(k=>p.id===k||p.glb.includes(k))).map(hedge).map(drawn),...(theme.props||[])];
+  // A piece with a natural size fills a longer footprint with several copies instead of stretching; two rows stand back to back.
+  const bank=p=>{
+    if(!p.unit)return [p];
+    const [uw,ud]=p.unit,fit=turn=>{const W=turn?p.d:p.w,D=turn?p.w:p.d,n=Math.max(1,Math.round(W/uw)),r=Math.max(1,Math.min(2,Math.round(D/ud))),x=W/n/uw,z=D/r/ud;return {turn,n,r,W,D,cost:Math.abs(Math.log(x))+Math.abs(Math.log(z))+Math.abs(Math.log(x/z))};};
+    const a=fit(false),b=fit(true),f=b.cost<a.cost-.05?b:a,yaw=(p.yaw||0)+(f.turn?PI/2:0),c=Math.cos(yaw),s=Math.sin(yaw),list=[];
+    for(let j=0;j<f.r;j++)for(let i=0;i<f.n;i++){const deep=Math.min(f.D/f.r,p.deep??99),lx=((i+.5)/f.n-.5)*f.W,lz=f.r>1?(j?1:-1)*(f.D-deep)/2:0;list.push({...p,id:p.id+'-'+j+i,x:p.x+lx*c+lz*s,z:p.z-lx*s+lz*c,w:f.W/f.n,d:deep,yaw:yaw+(f.r>1&&j===0?PI:0)});}
+    return list;
+  };
+  const props=[...data.props.filter(p=>!(theme.skip||[]).some(k=>p.id===k||p.glb.includes(k))).map(hedge).map(drawn).flatMap(bank),...(theme.props||[])];
   // Collision keeps answering to the original fixtures, whatever is drawn.
   const meta={...game.meta,boundary:fixtureWalkBoundary(ground,data.props)};
   const decor=theme.decor||[],glbs=[...new Set([...props.filter(p=>!isTree(p)),...decor,...(theme.islands||[])].filter(p=>!isPlanter(p)&&p.glb!==BUILT_VAULT).map(p=>p.glb))];
