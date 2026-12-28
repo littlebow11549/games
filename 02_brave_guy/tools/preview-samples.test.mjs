@@ -32,6 +32,20 @@ test('the vault room is dressed by default, ?tex=old goes back, and its sheets e
   const {wall,floor,brass}=on['3-6'].textures;
   for(const f of[wall,floor,brass])assert.ok(existsSync(root+'assets/runtime/stage-art/eye-textures/'+f),f);
 });
+test('the golden-hour court is the default and ?atmo=old goes back',async()=>{
+  globalThis.location={search:'?atmo=old'};
+  const off=(await import('../js/new-view/eye-themes.js?court-off')).EYE_THEMES;
+  globalThis.location={search:''};
+  const on=(await import('../js/new-view/eye-themes.js?court-on')).EYE_THEMES;
+  delete globalThis.location;
+  assert.equal(off['1-2'].night.authored,undefined);assert.equal(off['1-2'].backTrees,undefined);
+  assert.ok(on['1-2'].night.authored.amount>0);assert.ok(on['1-2'].mood.haze>off['1-2'].mood.haze*2);
+  // Layout is untouched, and the far trees stand behind the buildings, outside the walk area.
+  for(const k of['court','margin','buildings','swap'])assert.deepEqual(on['1-2'][k],off['1-2'][k]);
+  assert.ok(on['1-2'].backTrees[1]<-70);
+  // Only this stage asks for a graded painted sky.
+  assert.deepEqual(Object.keys(on).filter(id=>on[id].night?.authored),['1-2']);
+});
 test('the treasury dressing is the default, ?atmo=old goes back, it has no windows and stays light',async()=>{
   globalThis.location={search:'?atmo=old'};
   const off=(await import('../js/new-view/eye-themes.js?hall-off')).EYE_THEMES['3-6'];

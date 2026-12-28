@@ -186,6 +186,16 @@ const ATMO={'2-2':{
   lampPower:.75,lampTone:'#ffb04c',pools:{color:'#ffa440',power:.55,reach:4.2}}};
 if(typeof location==='undefined'||new URLSearchParams(location.search).get('atmo')!=='old')for(const [id,over] of Object.entries(ATMO))Object.assign(EYE_THEMES[id],over);
 
+// AR-075 2B-3 court at golden hour, after the approved entry and boss views. ?atmo=old goes back.
+const court=()=>({
+  skip:[...EYE_THEMES['1-2'].skip,'court-floodlight'],
+  night:{...EYE_THEMES['1-2'].night,authored:{amount:1,top:'#7f7ad0',topMix:.95,topAt:17,moon:[-.062,.105,-1],disc:'#ffae5e',halo:.66,turn:.04}},
+  mood:{...EYE_THEMES['1-2'].mood,key:'#ffc684',sky:'#8178bc',bounce:'#b07a78',hazeLow:'#e89a62',hazeHigh:'#c08aa0',haze:430},
+  lights:{...EYE_THEMES['1-2'].lights,sun:'#ffc88c',fill:'#9088d0',ground:'#70546c',sunIntensity:2.7,fillIntensity:1.0},
+  paving:'#c8c2e6',courtTone:['#4e4b70','#ac6440'],backTrees:[-90,-76,46],windowGlow:2.2,mark:{...EYE_THEMES['1-2'].mark,color:'#665a96'},
+});
+if(typeof location==='undefined'||new URLSearchParams(location.search).get('atmo')!=='old')Object.assign(EYE_THEMES['1-2'],court());
+
 // AR-075 2B-2 treasury, after the approved entry and boss views. ?atmo=old goes back. No windows, same vault door.
 const treasury=()=>({
   swap:{...EYE_THEMES['3-6'].swap,'office-gold-teller':{glb:'built/teller-counter',unit:[2.4,1.15],deep:1.15,h:1.42},'office-glass-partition':{glb:'built/strongbox',w:2.4,d:1.05,h:1.15}},
