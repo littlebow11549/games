@@ -72,7 +72,9 @@ def chamfer_box(mesh, lo, hi, uv, bevel=.02, skip='', shade=1.0):
 
 
 def save_glb(path, name, mesh, atlas, glow=None, quality=87, lift=1.0):
-    p = np.asarray(mesh.p, '<f4'); n = np.asarray(mesh.n, '<f4'); t = np.asarray(mesh.t, '<f4')
+    p = np.asarray(mesh.p, '<f4'); low = p[:, 1].min()
+    if 0 < low < .05: p[p[:, 1] < low + 1e-3, 1] = 0          # bottoms left open by a chamfer still reach the floor
+    n = np.asarray(mesh.n, '<f4'); t = np.asarray(mesh.t, '<f4')
     c = np.clip(np.asarray(mesh.c), 0, 1.6).astype('<f4')
     row = np.concatenate([p.round(4), n.round(3), t.round(5), c.round(3)], 1)
     # Eight-bit normals and colours, sixteen-bit UVs: 24 bytes a vertex. Colour is stored against a 1.6 ceiling; the game multiplies it back (extras.gain), with `lift` for the light of its stage.

@@ -20,7 +20,7 @@ for x in (-1, 1):
     chamfer_box(m, (x * .275, Y(333), -.13), (x * .52, Y(304), .13), block, .02)
     chamfer_box(m, (x * .32, 0, -.12), (x * .515, Y(436), .12), block, .02, '-y')
     # gable timbers sit just outside the posts
-    for z in (-1, 1): beam(m, (x * .455, Y(72), z * .02), (x * .455, Y(176), z * .50), .085, .09, slat, (1, 0, 0)); beam(m, (x * .39, Y(222), z * .06), (x * .39, Y(176), z * .30), .07, .07, slat, (1, 0, 0))
+    for z in (-1, 1): beam(m, (x * .455, Y(72), z * .02), (x * .455, Y(176), z * .45), .085, .09, slat, (1, 0, 0)); beam(m, (x * .39, Y(222), z * .06), (x * .39, Y(176), z * .30), .07, .07, slat, (1, 0, 0))
     chamfer_box(m, (x * .33, Y(168), -.065), (x * .455, Y(74), .065), wood, .012, '-y')
     chamfer_box(m, (x * .41, Y(173), -.40), (x * .50, Y(152), .40), s.patch('S', (506, 154, 618, 170)), .012)
     beam(m, (x * .32, Y(214), 0), (x * .14, Y(178), 0), .07, .07, slat, (0, 0, 1))
@@ -34,7 +34,7 @@ lathe(m, (0, Y(330) + .2, 0), [(.13, 0), (0, .001)], lambda p: s.tex('F', [199],
 arc = [A([np.cos(t) * .16, Y(284) + np.sin(t) * .12, 0]) for t in np.linspace(0, np.pi, 6)]
 for a, b in zip(arc, arc[1:]): beam(m, a, b, .022, .022, s.tex('F', [184, 186, 186, 184], [272, 272, 275, 275]), ends=False)
 # roof: three overlapping courses of tiles on each slope
-rows = [(60, 98), (94, 134), (130, 173)]; top, eave = A([Y(58), .02]), A([Y(166), .545]); d = (eave - top) / np.linalg.norm(eave - top); nrm = A([d[1], -d[0]]); L = np.linalg.norm(eave - top)
+rows = [(60, 98), (94, 134), (130, 173)]; top, eave = A([Y(58), .02]), A([Y(166), .487]); d = (eave - top) / np.linalg.norm(eave - top); nrm = A([d[1], -d[0]]); L = np.linalg.norm(eave - top)
 half = lambda t: .415 + .125 * t; hp = lambda t: 56 + 20 * t
 for z in (-1, 1):
     for k, (r0, r1) in enumerate(rows):

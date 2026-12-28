@@ -113,3 +113,5 @@ P08、P09：程式建模，0 點，同樣用 `?props=next` 預覽，正式版不
 | 接待櫃檯 | 420 | 137 KB | 3-1 西牆，占地不變；另外兩張斜放的小櫃檯沒換 |
 
 產生器 `assets/source/3d/eye-view/build/village_props.py`、`lobby_props.py`，共用投影工具 `viewkit.py`。碰撞仍照原本的占地。
+
+2026-12-28：使用者同意，P04、P08、P09 五件換正式版。`?props=old` 退回所有舊道具。

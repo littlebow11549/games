@@ -132,19 +132,16 @@ const TEXTURES={
 };
 if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('tex')!=='old')for(const [id,over] of Object.entries(TEXTURES))Object.assign(EYE_THEMES[id],over);
 
-// AR-071 village house and bleachers, built from the approved sheets. ?props=old goes back.
+// AR-071 props, built from the approved sheets. ?props=old goes back.
 const PROPS={
-  '2-2':{swap:{'village-purple-house':'eye-props/village-house.glb'},porch:{from:[-24.18,-6.89],to:[-23.35,2.5,-2.3]}},
-  '1-2':{swap:{'court-blue-bleacher':'eye-props/stone-bleachers.glb'}},
-};
-if(typeof location==='undefined'||new URLSearchParams(location.search).get('props')!=='old')for(const [id,over] of Object.entries(PROPS))Object.assign(EYE_THEMES[id],over);
-// P04-P09, shown only with ?props=next until approved.
-const NEXT_PROPS={
-  '1-2':{swap:{...PROPS['1-2'].swap,'1-2-tripo-hoop':'eye-props/court-hoop.glb'}},
-  '2-2':{swap:{...PROPS['2-2'].swap,'2-2-tripo-stone-well':'eye-props/village-well.glb','village-market-tent':'eye-props/village-stall.glb'}},
+  '2-2':{swap:{'village-purple-house':'eye-props/village-house.glb','2-2-tripo-stone-well':'eye-props/village-well.glb','village-market-tent':'eye-props/village-stall.glb'},porch:{from:[-24.18,-6.89],to:[-23.35,2.5,-2.3]}},
+  '1-2':{swap:{'court-blue-bleacher':'eye-props/stone-bleachers.glb','1-2-tripo-hoop':'eye-props/court-hoop.glb'}},
   // The desk faces the hall from the west wall, so it is turned; the space it fills stays the same.
   '3-1':{swap:{'time-clock':'eye-props/lobby-clock.glb',concierge:{glb:'eye-props/lobby-desk.glb',w:3.2,d:1.35,yaw:Math.PI/2}}},
 };
+if(typeof location==='undefined'||new URLSearchParams(location.search).get('props')!=='old')for(const [id,over] of Object.entries(PROPS))Object.assign(EYE_THEMES[id],over);
+// The next props, shown only with ?props=next until approved.
+const NEXT_PROPS={};
 if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('props')==='next')for(const [id,over] of Object.entries(NEXT_PROPS))Object.assign(EYE_THEMES[id],over);
 
 // AR-075 2B-1 night village, released 2026-12-28. ?atmo=old goes back; colours stay off the red and orange of the warnings.
