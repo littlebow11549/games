@@ -168,7 +168,7 @@
 | AR-111 | 無盡之戰 | 5-1、5-2 其餘場景 6 張、景物 6 件，守護獸三隻四視圖 | **15/15 原稿已交；A、B 組使用者已認可並換上正式版（2026-12-28）；C 組 3D 已發 AR-114** | [需求單](2026-12-28_endless-war_next-batch.md) | `03_endless_war/assets/source/pic/level5/`、`docs/art-requests/refs/guardian/` |
 | AR-112 | 無盡之戰 | 燭龍、嚴烈、礦工、核心守衛 3D 模型 | **四款已換正式版（2026-12-28）；`?ar112=old` 可退回舊替身** | [需求單](2026-12-28_endless-war_four-models.md) | `03_endless_war/assets/source/model/ar112/` |
 | AR-113 | 無盡之戰 | 礦工與核心守衛跑步動作（AR-112 補件，0 點） | **已由 Claude 完成並上線（2026-12-28）** | [需求單](2026-12-28_endless-war_run-cycles.md) | `03_endless_war/assets/source/model/ar112/` |
-| AR-114 | 無盡之戰 | 守護獸 3D 模型三隻：九尾狐、旋龜、文鰩 | **已發需求，上限 210 點，先送九尾狐；夔、燭龍沿用現有模型由 Claude 接（2026-12-28）** | [需求單](2026-12-28_endless-war_guardian-models.md) | `03_endless_war/assets/source/3d/guardian/` |
+| AR-114 | 無盡之戰 | 守護獸 3D 模型三隻：九尾狐、旋龜、文鰩 | **三款原始高模已封存；210 點已用完，待外形 QA／認可，未減面綁骨** | [需求單](2026-12-28_endless-war_guardian-models.md) | `03_endless_war/assets/source/3d/guardian/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。

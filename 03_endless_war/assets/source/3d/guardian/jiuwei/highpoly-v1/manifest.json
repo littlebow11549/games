@@ -1,0 +1,77 @@
+{
+  "request": "AR-076 / AR-114",
+  "asset": "jiuwei",
+  "original": "AR114_jiuwei_H35_4K_original.glb",
+  "bytes": 157057448,
+  "sha256": "df677900937f59153554d6db28d0ec1be6c86a778309520c2a144a27a7105d57",
+  "job": "https://studio.tripo3d.ai/zh/workspace/generate/ce3c0ab3-2a72-4a09-9903-83903014de68",
+  "settings": "H3.5 Ultra 4K PBR De-light, private, multi-view (front, left, back)",
+  "credits_before": 2550,
+  "credits_after": 2480,
+  "credits": 70,
+  "triangles": 4988296,
+  "vertices": 2551236,
+  "skins": 0,
+  "animations": 0,
+  "parts": [
+    {
+      "file": "AR114_jiuwei_H35_4K_original.glb.part001",
+      "bytes": 50331648,
+      "sha256": "6501b7061010f4e1cffff0d58b4b5746e63097b994b59026142322cfd2aabfdc"
+    },
+    {
+      "file": "AR114_jiuwei_H35_4K_original.glb.part002",
+      "bytes": 50331648,
+      "sha256": "b24f206dee7241261853d02d0899685212d840e33982dc8a6513a182dc7c2789"
+    },
+    {
+      "file": "AR114_jiuwei_H35_4K_original.glb.part003",
+      "bytes": 50331648,
+      "sha256": "8517a9cc288496589251f4d8ab3b02d4e51f294a550bcfcba941c42c40ecf2c9"
+    },
+    {
+      "file": "AR114_jiuwei_H35_4K_original.glb.part004",
+      "bytes": 6062504,
+      "sha256": "eb1cb441963ac6243d0736ab64fe7300c67d695cd7a10779baf017296921d39b"
+    }
+  ],
+  "textures": [
+    {
+      "mime": "image/jpeg",
+      "file": "textures/embedded_texture_01.jpg",
+      "bytes": 2361201,
+      "sha256": "7ed237770d113f4da464082bfac3e7cf42872e7264966e64292feee0b8ae9b07"
+    },
+    {
+      "mime": "image/jpeg",
+      "file": "textures/embedded_texture_02.jpg",
+      "bytes": 1922731,
+      "sha256": "b92f846e99ab911e1ba6539dcc4cd4cf92749242d1b23bf6c6dff890365c3fd0"
+    },
+    {
+      "mime": "image/png",
+      "file": "textures/embedded_texture_03.png",
+      "bytes": 11272395,
+      "sha256": "027c08c1fe64c233f8d566d689f0aa03da5ff86193d72e20a5b5b4e5d6aa980a"
+    }
+  ],
+  "submitted_views": [
+    {
+      "file": "submitted-views/back.png",
+      "bytes": 547028,
+      "sha256": "330961a42709c345f6d9a29fff7c3d1b6d6ae31aec07aa75cbcbc72f861d93a7"
+    },
+    {
+      "file": "submitted-views/front.png",
+      "bytes": 459886,
+      "sha256": "34b7eb47d8c60093e1c9593ddf7f912c769d62bde1e0784e00406c5910f5411c"
+    },
+    {
+      "file": "submitted-views/left.png",
+      "bytes": 556121,
+      "sha256": "925d2e42c98cbbf982dced848bc0d26dc784dd8f8b5d6926f951f855624fdb69"
+    }
+  ],
+  "reassembly": "Concatenate .part001 through last in numerical order, binary; verify SHA256.",
+  "status": "Unmodified high-poly, pending donor visual acceptance and Blender rig; no game runtime changes."
+}
