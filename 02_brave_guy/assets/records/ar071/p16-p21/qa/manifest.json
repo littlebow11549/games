@@ -1,0 +1,104 @@
+[
+  {
+    "id": "P16",
+    "name": "brave_guy_eyeprop_P16_office_workstation.png",
+    "mother": "P16_v2.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "adfb12633d505cda7c5ef01dd7cc64cbec0d0d071a0c84b989979415611d88fa",
+    "source_sha256": "adfb12633d505cda7c5ef01dd7cc64cbec0d0d071a0c84b989979415611d88fa",
+    "views": 4,
+    "review": "concept only; engineering dimensions in AR071 control"
+  },
+  {
+    "id": "P17",
+    "name": "brave_guy_eyeprop_P17_bookshelf.png",
+    "mother": "P17.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "00e85a176c99a36e5507f51e48a7a7db470a140d976839f6664982328d4a445c",
+    "source_sha256": "00e85a176c99a36e5507f51e48a7a7db470a140d976839f6664982328d4a445c",
+    "views": 4,
+    "review": "concept only; engineering dimensions in AR071 control"
+  },
+  {
+    "id": "P18",
+    "name": "brave_guy_eyeprop_P18_elevator_doors.png",
+    "mother": "P18_v2.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "b870dbb744b4df32a807c9c0ab3533b93e3673094c2f46156342b8e0d881413d",
+    "source_sha256": "b870dbb744b4df32a807c9c0ab3533b93e3673094c2f46156342b8e0d881413d",
+    "views": 4,
+    "review": "concept only; engineering dimensions in AR071 control"
+  },
+  {
+    "id": "P19",
+    "name": "brave_guy_eyeprop_P19_dorm_bed.png",
+    "mother": "P19_v2.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "049108ba8c301a94ecd4d9a7d7b5b251f40c1b10d7a1e92570b71161a44e634a",
+    "source_sha256": "049108ba8c301a94ecd4d9a7d7b5b251f40c1b10d7a1e92570b71161a44e634a",
+    "views": 4,
+    "review": "concept only; engineering dimensions in AR071 control"
+  },
+  {
+    "id": "P20",
+    "name": "brave_guy_eyeprop_P20_forest_stone_arch.png",
+    "mother": "P20.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "76468db2b17290a146aad41345b555f35f23522355703b49a95c4d2301edffe7",
+    "source_sha256": "76468db2b17290a146aad41345b555f35f23522355703b49a95c4d2301edffe7",
+    "views": 4,
+    "review": "concept only; engineering dimensions in AR071 control"
+  },
+  {
+    "id": "P21",
+    "name": "brave_guy_eyeprop_P21_forest_rocks.png",
+    "mother": "P21.png",
+    "native": [
+      1536,
+      1024
+    ],
+    "final": [
+      1536,
+      1024
+    ],
+    "sha256": "1fd49f5a5cf9650e6d83c6fc99ec4ba75454e93986a3d3e06b0fc760741d490b",
+    "source_sha256": "1fd49f5a5cf9650e6d83c6fc99ec4ba75454e93986a3d3e06b0fc760741d490b",
+    "views": 12,
+    "review": "concept only; engineering dimensions in AR071 control"
+  }
+]
