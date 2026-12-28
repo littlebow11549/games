@@ -1,0 +1,97 @@
+[
+  {
+    "test": {
+      "w": 740,
+      "h": 360,
+      "lang": "ja",
+      "gate": true
+    },
+    "errors": [],
+    "bad": [],
+    "assets": 47,
+    "info": {
+      "dialogue": "true",
+      "ui": "new",
+      "menu": "url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/bubble_menu.png\")",
+      "version": "https://littlebow11549.github.io/games/02_brave_guy/js/dialogue-v2.js?v=20261228dlg4",
+      "css": true,
+      "orientation": false
+    },
+    "orientation": "url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/panel_orientation.png\")"
+  },
+  {
+    "test": {
+      "w": 390,
+      "h": 844,
+      "lang": "zh-Hant",
+      "gate": true
+    },
+    "errors": [],
+    "bad": [],
+    "assets": 47,
+    "info": {
+      "dialogue": "true",
+      "ui": "new",
+      "menu": "url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/bubble_menu.png\")",
+      "version": "https://littlebow11549.github.io/games/02_brave_guy/js/dialogue-v2.js?v=20261228dlg4",
+      "css": true,
+      "orientation": false
+    },
+    "boot": {
+      "loaded": true,
+      "caption": "完成",
+      "state": "overlay menu"
+    },
+    "initial": {
+      "selector": "#roster-picker[open]",
+      "asset": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/panel_roster.png\")"
+    }
+  },
+  {
+    "test": {
+      "w": 320,
+      "h": 568,
+      "lang": "en",
+      "gate": true
+    },
+    "errors": [],
+    "bad": [],
+    "assets": 47,
+    "info": {
+      "dialogue": "true",
+      "ui": "new",
+      "menu": "url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/bubble_menu.png\")",
+      "version": "https://littlebow11549.github.io/games/02_brave_guy/js/dialogue-v2.js?v=20261228dlg4",
+      "css": true,
+      "orientation": false
+    },
+    "boot": {
+      "loaded": true,
+      "caption": "Done",
+      "state": "overlay menu"
+    }
+  },
+  {
+    "test": {
+      "w": 390,
+      "h": 844,
+      "lang": "zh-Hant",
+      "gate": false
+    },
+    "errors": [],
+    "bad": [],
+    "assets": 0,
+    "info": {
+      "dialogue": null,
+      "ui": "new",
+      "menu": "none",
+      "css": false,
+      "orientation": false
+    },
+    "boot": {
+      "loaded": true,
+      "caption": "完成",
+      "state": "overlay menu"
+    }
+  }
+]

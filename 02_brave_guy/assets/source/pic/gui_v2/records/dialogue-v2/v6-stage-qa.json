@@ -1,0 +1,91 @@
+{
+  "stage": {
+    "errors": [],
+    "bad": [],
+    "story": {
+      "asset": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/frame_story_hero.png\")",
+      "text": "主角\n\n報告、小考、分組、社團成果……全部都今天截止？\n\n▼\n跳過",
+      "bounds": {
+        "x": 12,
+        "y": 536.515625,
+        "w": 366,
+        "h": 134.484375
+      },
+      "horizontalOverflow": 0,
+      "name": {
+        "asset": "url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/nameplate_hero.png\") none",
+        "text": "主角",
+        "bounds": {
+          "x": 20,
+          "y": 546.515625,
+          "w": 112,
+          "h": 34.390625
+        },
+        "horizontalOverflow": 0
+      }
+    },
+    "pause": {
+      "asset": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/panel_pause.png\")",
+      "text": "操作與戰鬥提示\n畫質\n自動\n低\n中\n高\n繼續\n重新開始這一關\n回標題／選關\n中文\nEnglish\n日本語",
+      "bounds": {
+        "x": 12,
+        "y": 42.828125,
+        "w": 366,
+        "h": 607.34375
+      },
+      "horizontalOverflow": 0
+    },
+    "pauseResumed": true,
+    "bossDialogue": {
+      "asset": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/frame_story_enemy.png\")",
+      "text": "佛賴弟王\n\n再五分鐘啦～你自己也常講啊～\n\n▼\n跳過",
+      "bounds": {
+        "x": 12,
+        "y": 539,
+        "w": 366,
+        "h": 132
+      },
+      "horizontalOverflow": 0
+    },
+    "bossEntrance": {
+      "asset": "url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/impact_burst.png\") none",
+      "text": "再拖五分鐘，你就永遠別想走！",
+      "bounds": {
+        "x": 24.645151138305664,
+        "y": 537.0689086914062,
+        "w": 340.709716796875,
+        "h": 125.58001708984375
+      },
+      "horizontalOverflow": 0
+    },
+    "battleShout": "not triggered in 25 sec observation"
+  },
+  "system": {
+    "errors": [],
+    "bad": [],
+    "reset": {
+      "asset": "none url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/panel_reset.png\")",
+      "text": "清除所有進度？\n\n將刪除此裝置的通關、招式解鎖、劇情觀看紀錄，以及單關與全程排行榜。無法復原。語言、音量與畫質設定保留。\n\n取消，保留進度\n確定清除，重新開始",
+      "bounds": {
+        "x": 19,
+        "y": 112.25,
+        "w": 282,
+        "h": 343.5
+      },
+      "horizontalOverflow": 0
+    },
+    "header": {
+      "asset": "url(\"https://littlebow11549.github.io/games/02_brave_guy/assets/runtime/pic/ui/dialogue-v2/header_danger.png\") none",
+      "text": "清除所有進度？",
+      "bounds": {
+        "x": 42,
+        "y": 143.25,
+        "w": 236,
+        "h": 49.5
+      },
+      "horizontalOverflow": 0
+    },
+    "minButton": 44,
+    "cancelled": true
+  }
+}
