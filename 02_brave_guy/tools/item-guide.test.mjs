@@ -23,9 +23,9 @@ test('the ground mark equals the real hit area', () => {
 test('the timings written on the cards follow the rules', () => {
   assert.equal(ITEMS.decoy.life, 4); assert.ok(ITEMS.bomb.fuse >= 1 && ITEMS.bomb.fuse < 1.5);
 });
-test('the item guide stays a preview until it is approved', async () => {
+test('the item guide is the default and ?itemui=old goes back', async () => {
   const main = await read('../js/main.js'), css = await read('../css/field-items.css');
-  assert.match(main, /get\('itemui'\) === 'new'/);
+  assert.match(main, /get\('itemui'\) !== 'old'/);
   assert.match(main, /const itemGuide = ITEM_UI && fieldItems \?/);
   const added = css.slice(css.indexOf('Item guide (')); assert.ok(added.length > 500);
   for (const line of added.split('\n').filter((l) => /^html/.test(l))) assert.match(line, /^html\[data-item-ui=new\]/);

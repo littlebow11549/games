@@ -14,7 +14,7 @@
 @keyframes item-ready{to{box-shadow:0 0 14px #5ff2e0}}
 @media(prefers-reduced-motion:reduce){.game-art .act.item.ready{animation:none;box-shadow:0 0 10px #5ff2e0}}
 
-/* Item guide (?itemui=new): same eight-sided comic frame as the other buttons, the word says what it does. */
+/* Item guide (default; ?itemui=old goes back): same eight-sided comic frame as the other buttons, the word says what it does. */
 html[data-item-ui=new] .game-art .act.item{right:164px;bottom:184px;width:72px;height:72px;border:0;outline:0;border-radius:0;background:none!important;box-shadow:none;filter:drop-shadow(0 3px 2px #0007)}
 html[data-item-ui=new] .game-art .act.item:not(.ready){opacity:1}
 html[data-item-ui=new] .game-art .act.item.ready{animation:none}

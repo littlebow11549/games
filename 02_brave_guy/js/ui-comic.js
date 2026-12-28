@@ -27,8 +27,8 @@
     'stage_thumb_2-1', 'stage_thumb_1-0', 'stage_thumb_4-1', 'stage_thumb_3-6',
   ];
   var root = document.documentElement;
-  // AR-115 默契量表：?bond=new 才套用，認可後改成預設
-  if (new URLSearchParams(location.search).get('bond') === 'new') {
+  // AR-115 默契量表：正式外觀；?bond=old 看回舊版
+  if (new URLSearchParams(location.search).get('bond') !== 'old') {
     root.dataset.bond = 'new';
     NAMES.push('meter_bond_frame', 'meter_bond_fill', 'meter_bond_fill_full', 'meter_bond_track_mask');
   }
