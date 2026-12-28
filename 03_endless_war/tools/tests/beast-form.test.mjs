@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as THREE from '../../vendor/three/three.module.min.js';
-import { BeastForm } from '../../js/combat/beast-form.js';
+import { BeastForm, MODELS, PREVIEW, guardianModel } from '../../js/combat/beast-form.js';
 
 const data = { resonance: JSON.parse(readFileSync(new URL('../../data/combat/resonance.json', import.meta.url))) };
 function world(id = 'weiyan') {
@@ -61,4 +61,16 @@ test('強度依定位：爆發傷害最高、坦克不超過爆發、只有治�
   assert.ok(crowd.shipo.dmg < crowd.weiyan.dmg); assert.ok(crowd.shenting.control > crowd.shipo.control);
   for (const id of ids) assert.equal(crowd[id].heal > 0, id === 'baizhi', id);
   assert.ok(crowd.baizhi.heal < .85);
+});
+
+test('夔與燭龍模型只在預覽參數下換身，動作片段都存在', () => {
+  assert.equal(guardianModel('shenting'), undefined); assert.equal(guardianModel('weiyan'), MODELS.weiyan);
+  globalThis.location = { search: '?guardian=3d' };
+  for (const id of ['shenting', 'yueli']) {
+    const m = guardianModel(id); assert.equal(m, PREVIEW[id]);
+    const b = readFileSync(new URL('../../assets/runtime/models/' + m.file, import.meta.url)), doc = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)));
+    for (const clip of Object.values(m.clips)) assert.ok(doc.animations.some(a => a.name === clip), id + clip);
+    assert.ok(b.length < 2.2e6);
+  }
+  assert.equal(guardianModel('baizhi'), undefined); delete globalThis.location;
 });

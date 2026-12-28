@@ -11,6 +11,12 @@ const TAU = Math.PI * 2;
 export const MODELS = Object.freeze({
   weiyan: { file: 'model08.glb', height: 3.9, mouth: [2.3, 1.2], yaw: 0, clips: { idle: 'idle', run: 'run', wave: 'peck', heavy: 'shoot', sweep: 'slash' } },
 });
+/** AR-076：夔與燭龍沿用首領的輕量模型。`?guardian=3d` 預覽，使用者認可後併入 MODELS。 */
+export const PREVIEW = Object.freeze({
+  shenting: { file: 'tripo4/kui-far.glb', height: 4.2, mouth: [3.7, .7], yaw: 0, glow: .05, clips: { idle: 'idle', run: 'move', wave: 'attack', heavy: 'attack', sweep: 'skill' } },
+  yueli: { file: 'ar112/zhulong-far.glb', height: 4.4, mouth: [3.6, 1], yaw: 0, glow: .26, clips: { idle: 'idle', run: 'move', wave: 'attack', heavy: 'attack', sweep: 'skill' } },
+});
+export const guardianModel = id => MODELS[id] ?? (typeof location !== 'undefined' && new URLSearchParams(location.search).get('guardian') === '3d' ? PREVIEW[id] : undefined);
 const SPIRIT_VERTEX = 'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 const SPIRIT_FRAGMENT = /* glsl */`
   varying vec2 vUv; uniform sampler2D map; uniform vec3 tint; uniform float k, time;
@@ -35,14 +41,14 @@ export class BeastForm {
   /** 共鳴值過半就先載入，避免變身當下才抓檔。 */
   warm(id) {
     if (this.bodies.has(id) || typeof document === 'undefined') return;
-    const v = '?v=' + (globalThis.EW?.VERSION ?? '0'), m = MODELS[id], body = { root: new THREE.Group(), kind: m ? 'model' : 'spirit', ready: false };
+    const v = '?v=' + (globalThis.EW?.VERSION ?? '0'), m = guardianModel(id), body = { root: new THREE.Group(), kind: m ? 'model' : 'spirit', ready: false };
     this.bodies.set(id, body); body.root.visible = false; this.g.scene.add(body.root);
     const fail = (e) => { console.warn('Beast form art fallback: ' + id, e); };
     if (m) this.loadModel('assets/runtime/models/' + m.file + v).then((data) => {
       const model = data.scene; model.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(model, true), size = box.getSize(new THREE.Vector3()), s = m.height / Math.max(.01, size.y);
       model.scale.multiplyScalar(s); model.position.y -= box.min.y * s; model.rotation.y = m.yaw;
-      model.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.castShadow = true; for (const x of [o.material].flat()) if (x.map && x.emissive) { x.emissive.set(0xffffff); x.emissiveMap = x.map; x.emissiveIntensity = .42; } });
+      model.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.castShadow = true; for (const x of [o.material].flat()) if (x.map && x.emissive && !/Emissive/.test(x.name)) { x.emissive.set(0xffffff); x.emissiveMap = x.map; x.emissiveIntensity = m.glow ?? .42; } });
       body.root.add(model); body.mixer = new THREE.AnimationMixer(model);
       body.actions = Object.fromEntries(Object.entries(m.clips).map(([k, name]) => { const c = data.animations.find((a) => a.name === name); return [k, c && body.mixer.clipAction(c)]; }));
       body.ready = true;
@@ -76,7 +82,7 @@ export class BeastForm {
     if (ink && !this.g.reduceMotion) { ink.star(pal, h.x, 1.4, h.z, 2.2); ink.ring(pal, h.x, h.z, 3); ink.motes(pal, h.x, h.z, 2.4, 14, { rise: 2 }); }
   }
 
-  mouth() { const h = this.hero, m = MODELS[h.id]?.mouth ?? [2.5, .6]; return { x: h.x + h.face.x * m[1], y: m[0], z: h.z + h.face.z * m[1] }; }
+  mouth() { const h = this.hero, m = guardianModel(h.id)?.mouth ?? [2.5, .6]; return { x: h.x + h.face.x * m[1], y: m[0], z: h.z + h.face.z * m[1] }; }
   strike(f, dmg, dir, heavy, o = {}) {
     const p = this.g.party, dealt = p.dealDamage(f, dmg, { skill: true, ult: true, beast: true, dir, knock: heavy ? 5 : 2, heavy, ...o });
     if (dealt > 0) this.g.fx?.ink?.hit?.(this.hero.id, f, dir, heavy);
