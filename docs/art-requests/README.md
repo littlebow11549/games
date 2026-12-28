@@ -169,6 +169,7 @@
 | AR-112 | 無盡之戰 | 燭龍、嚴烈、礦工、核心守衛 3D 模型 | **四款已換正式版（2026-12-28）；`?ar112=old` 可退回舊替身** | [需求單](2026-12-28_endless-war_four-models.md) | `03_endless_war/assets/source/model/ar112/` |
 | AR-113 | 無盡之戰 | 礦工與核心守衛跑步動作（AR-112 補件，0 點） | **已由 Claude 完成並上線（2026-12-28）** | [需求單](2026-12-28_endless-war_run-cycles.md) | `03_endless_war/assets/source/model/ar112/` |
 | AR-114 | 無盡之戰 | 守護獸 3D 模型三隻：九尾狐、旋龜、文鰩 | **三款 2026-12-28 換正式版（`?guardian=old` 退回原畫）** | [需求單](2026-12-28_endless-war_guardian-models.md) | `03_endless_war/assets/source/3d/guardian/` |
+| AR-115 | 勇氣超人 | 默契量表：外框、填色、全滿填色、遮罩共 4 張，對齊血量、勇氣、罪惡感 | **待製作** | [需求單](2026-12-28_brave-guy-bond-meter.md) | `02_brave_guy/assets/source/pic/gui_v2/components/ar115-bond/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。
