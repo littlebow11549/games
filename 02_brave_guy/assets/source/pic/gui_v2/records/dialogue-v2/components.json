@@ -1,0 +1,1123 @@
+{
+  "frame_story_hero": {
+    "size": [
+      780,
+      300
+    ],
+    "alpha_bbox": [
+      14,
+      11,
+      768,
+      292
+    ],
+    "purpose": "主角劇情、變身圖卡",
+    "slice": [
+      77,
+      104,
+      65,
+      138
+    ],
+    "safe_content": [
+      68,
+      60,
+      714,
+      238
+    ],
+    "sha256": "4ea0b3f40d7145783d52f25ae6ebf17875efac5ddfc482f989d95c0048d9312b"
+  },
+  "frame_story_angel": {
+    "size": [
+      780,
+      300
+    ],
+    "alpha_bbox": [
+      14,
+      11,
+      768,
+      292
+    ],
+    "purpose": "小天使劇情、開場",
+    "slice": [
+      77,
+      104,
+      65,
+      138
+    ],
+    "safe_content": [
+      68,
+      60,
+      714,
+      238
+    ],
+    "sha256": "f7979c149998fb087fc6852e9a982462a3f162251d8cbbec2421065241b1051b"
+  },
+  "frame_story_enemy": {
+    "size": [
+      780,
+      300
+    ],
+    "alpha_bbox": [
+      14,
+      11,
+      768,
+      292
+    ],
+    "purpose": "魔王、NPC 與敵方劇情",
+    "slice": [
+      77,
+      104,
+      65,
+      138
+    ],
+    "safe_content": [
+      68,
+      60,
+      714,
+      238
+    ],
+    "sha256": "03bf3d82ba60e66526b64e97ad4d96ce60f174e0f93de271b780d4656aff55d3"
+  },
+  "frame_story_guest": {
+    "size": [
+      780,
+      300
+    ],
+    "alpha_bbox": [
+      14,
+      11,
+      768,
+      292
+    ],
+    "purpose": "夥伴、客席劇情",
+    "slice": [
+      77,
+      104,
+      65,
+      138
+    ],
+    "safe_content": [
+      68,
+      60,
+      714,
+      238
+    ],
+    "sha256": "c45439ec0258ebdd2fd8f46ff786c291a65bd9599674bc9f77f94b16a6aca013"
+  },
+  "frame_narration": {
+    "size": [
+      780,
+      300
+    ],
+    "alpha_bbox": [
+      14,
+      11,
+      768,
+      292
+    ],
+    "purpose": "無說話者旁白、章節敘述",
+    "slice": [
+      77,
+      104,
+      65,
+      138
+    ],
+    "safe_content": [
+      68,
+      60,
+      714,
+      238
+    ],
+    "sha256": "b1d6e83592b6659f1b19d90fe894dd96265d46d9fb9355a2f5e2f127c6a62aa2"
+  },
+  "nameplate_hero": {
+    "size": [
+      300,
+      100
+    ],
+    "alpha_bbox": [
+      6,
+      8,
+      293,
+      90
+    ],
+    "purpose": "說話者名牌",
+    "slice": [
+      24,
+      40,
+      20,
+      44
+    ],
+    "safe_content": [
+      53,
+      25,
+      250,
+      72
+    ],
+    "sha256": "a72019c9f78d955bf6caba12a89d1b4fb740f027e8e6372a365763dc2a147c38"
+  },
+  "nameplate_angel": {
+    "size": [
+      300,
+      100
+    ],
+    "alpha_bbox": [
+      6,
+      8,
+      293,
+      90
+    ],
+    "purpose": "說話者名牌",
+    "slice": [
+      24,
+      40,
+      20,
+      44
+    ],
+    "safe_content": [
+      53,
+      25,
+      250,
+      72
+    ],
+    "sha256": "75912d3f68e65085baeafb1162187a757653e657b9505ed9d5ef722ae02dee19"
+  },
+  "nameplate_enemy": {
+    "size": [
+      300,
+      100
+    ],
+    "alpha_bbox": [
+      6,
+      8,
+      293,
+      90
+    ],
+    "purpose": "說話者名牌",
+    "slice": [
+      24,
+      40,
+      20,
+      44
+    ],
+    "safe_content": [
+      53,
+      25,
+      250,
+      72
+    ],
+    "sha256": "30cf3b1acb3f5ce282d046ade1102ac7d50159e7805aaf5a7a5e76ecb7b7c3c7"
+  },
+  "nameplate_guest": {
+    "size": [
+      300,
+      100
+    ],
+    "alpha_bbox": [
+      6,
+      8,
+      293,
+      90
+    ],
+    "purpose": "說話者名牌",
+    "slice": [
+      24,
+      40,
+      20,
+      44
+    ],
+    "safe_content": [
+      53,
+      25,
+      250,
+      72
+    ],
+    "sha256": "a22ee2793741a51cc6418aa0a05bef8741c70dcf8673643c2660308c11df7c43"
+  },
+  "nameplate_system": {
+    "size": [
+      300,
+      100
+    ],
+    "alpha_bbox": [
+      6,
+      8,
+      293,
+      90
+    ],
+    "purpose": "說話者名牌",
+    "slice": [
+      24,
+      40,
+      20,
+      44
+    ],
+    "safe_content": [
+      53,
+      25,
+      250,
+      72
+    ],
+    "sha256": "1bec56c85a2577afa6118433b3669860184d5216a83dc2020ffe8777b1780abb"
+  },
+  "bubble_hero": {
+    "size": [
+      440,
+      220
+    ],
+    "alpha_bbox": [
+      7,
+      6,
+      432,
+      212
+    ],
+    "purpose": "主角／勇氣一般喊話",
+    "slice": [
+      45,
+      45,
+      43,
+      45
+    ],
+    "safe_content": [
+      28,
+      31,
+      410,
+      170
+    ],
+    "sha256": "8edab341173b29c0437fff37de02f441c90d80659fbc1c6d647d18b2b3c0b3ba"
+  },
+  "bubble_angel": {
+    "size": [
+      440,
+      220
+    ],
+    "alpha_bbox": [
+      7,
+      6,
+      432,
+      212
+    ],
+    "purpose": "小天使／夥伴",
+    "slice": [
+      45,
+      45,
+      43,
+      45
+    ],
+    "safe_content": [
+      28,
+      31,
+      410,
+      170
+    ],
+    "sha256": "95fa428e40dad9e3129996148827c5e98b043ede49aeea45d6467dff4f471e07"
+  },
+  "bubble_guest": {
+    "size": [
+      440,
+      220
+    ],
+    "alpha_bbox": [
+      7,
+      6,
+      432,
+      212
+    ],
+    "purpose": "學生或客席夥伴",
+    "slice": [
+      45,
+      45,
+      43,
+      45
+    ],
+    "safe_content": [
+      28,
+      31,
+      410,
+      170
+    ],
+    "sha256": "28fd0d38d24acc628e4a3071dbc86598a3c619a6811ee4f2f1eed0d0903e3b52"
+  },
+  "bubble_enemy": {
+    "size": [
+      440,
+      220
+    ],
+    "alpha_bbox": [
+      7,
+      6,
+      432,
+      212
+    ],
+    "purpose": "敵人挑釁",
+    "slice": [
+      45,
+      45,
+      43,
+      45
+    ],
+    "safe_content": [
+      28,
+      31,
+      410,
+      170
+    ],
+    "sha256": "2e130570929c4901ea6804c31799f82e6a036637cf2bb988e7577b97861ee430"
+  },
+  "bubble_nightmare": {
+    "size": [
+      440,
+      220
+    ],
+    "alpha_bbox": [
+      7,
+      6,
+      432,
+      212
+    ],
+    "purpose": "惡夢超人一般發言",
+    "slice": [
+      45,
+      45,
+      43,
+      45
+    ],
+    "safe_content": [
+      28,
+      31,
+      410,
+      170
+    ],
+    "sha256": "63cc4b86c9a57cbb06298deb04e4b3b114f504d16363cdfebf68856043eb836b"
+  },
+  "bubble_brave_support": {
+    "size": [
+      440,
+      220
+    ],
+    "alpha_bbox": [
+      7,
+      6,
+      432,
+      212
+    ],
+    "purpose": "勇氣夥伴提醒",
+    "slice": [
+      45,
+      45,
+      43,
+      45
+    ],
+    "safe_content": [
+      28,
+      31,
+      410,
+      170
+    ],
+    "sha256": "26061e237be935b6e3894f1efbba9704002f7dfd37ca81fdf65dcb432a08dff7"
+  },
+  "bubble_scared": {
+    "size": [
+      440,
+      220
+    ],
+    "alpha_bbox": [
+      7,
+      6,
+      432,
+      212
+    ],
+    "purpose": "敵人恐懼、退縮",
+    "slice": [
+      45,
+      45,
+      43,
+      45
+    ],
+    "safe_content": [
+      28,
+      31,
+      410,
+      170
+    ],
+    "sha256": "28fd0d38d24acc628e4a3071dbc86598a3c619a6811ee4f2f1eed0d0903e3b52"
+  },
+  "bubble_menu": {
+    "size": [
+      440,
+      220
+    ],
+    "alpha_bbox": [
+      7,
+      6,
+      432,
+      212
+    ],
+    "purpose": "主選單語錄",
+    "slice": [
+      45,
+      45,
+      43,
+      45
+    ],
+    "safe_content": [
+      28,
+      31,
+      410,
+      170
+    ],
+    "sha256": "26061e237be935b6e3894f1efbba9704002f7dfd37ca81fdf65dcb432a08dff7"
+  },
+  "bubble_hint": {
+    "size": [
+      440,
+      220
+    ],
+    "alpha_bbox": [
+      7,
+      6,
+      432,
+      212
+    ],
+    "purpose": "教學提示、戰鬥短句",
+    "slice": [
+      45,
+      45,
+      43,
+      45
+    ],
+    "safe_content": [
+      28,
+      31,
+      410,
+      170
+    ],
+    "sha256": "7b5182ce4be119925d72f4e1ac296aacaa1553b3e53e57177fd95d327144afaf"
+  },
+  "bubble_urgency": {
+    "size": [
+      440,
+      220
+    ],
+    "alpha_bbox": [
+      7,
+      6,
+      432,
+      212
+    ],
+    "purpose": "錯誤與重要提醒",
+    "slice": [
+      45,
+      45,
+      43,
+      45
+    ],
+    "safe_content": [
+      28,
+      31,
+      410,
+      170
+    ],
+    "sha256": "74763455eefb5c026a5f72ae9da36f5bd7f599c0964b02085e9e773248356581"
+  },
+  "tail_hero": {
+    "size": [
+      52,
+      46
+    ],
+    "alpha_bbox": [
+      4,
+      3,
+      47,
+      45
+    ],
+    "purpose": "說話泡泡尾巴（底端中央，可鏡像）",
+    "slice": null,
+    "safe_content": null,
+    "sha256": "c3a700fe3c5fefe1e8dd1bab44f6b1b58a58482d6b04cbc17ab4bd93baa0abe9"
+  },
+  "tail_angel": {
+    "size": [
+      52,
+      46
+    ],
+    "alpha_bbox": [
+      4,
+      3,
+      47,
+      45
+    ],
+    "purpose": "說話泡泡尾巴（底端中央，可鏡像）",
+    "slice": null,
+    "safe_content": null,
+    "sha256": "be94c6d93a6d97fda2def0ca7fa31ef8ce1c49a3b8c507f0bf6c787e36d6b2c1"
+  },
+  "tail_guest": {
+    "size": [
+      52,
+      46
+    ],
+    "alpha_bbox": [
+      4,
+      3,
+      47,
+      45
+    ],
+    "purpose": "說話泡泡尾巴（底端中央，可鏡像）",
+    "slice": null,
+    "safe_content": null,
+    "sha256": "ac10439815143462bbf3e854ceaedd5067becc0e95f51be35a63fc8ab730fd9d"
+  },
+  "tail_enemy": {
+    "size": [
+      52,
+      46
+    ],
+    "alpha_bbox": [
+      4,
+      3,
+      47,
+      45
+    ],
+    "purpose": "說話泡泡尾巴（底端中央，可鏡像）",
+    "slice": null,
+    "safe_content": null,
+    "sha256": "5ab1dca625f3c7616c7afa36179c9c0047b5f4cfcf832552f20651c9872438e1"
+  },
+  "tail_system": {
+    "size": [
+      52,
+      46
+    ],
+    "alpha_bbox": [
+      4,
+      3,
+      47,
+      45
+    ],
+    "purpose": "說話泡泡尾巴（底端中央，可鏡像）",
+    "slice": null,
+    "safe_content": null,
+    "sha256": "89f82acb7bf8b7c94b1ed2beb06007c3d6b27b4dc03c7e6d9ac636b7ebc99a59"
+  },
+  "tail_neutral": {
+    "size": [
+      52,
+      46
+    ],
+    "alpha_bbox": [
+      4,
+      3,
+      47,
+      45
+    ],
+    "purpose": "說話泡泡尾巴（底端中央，可鏡像）",
+    "slice": null,
+    "safe_content": null,
+    "sha256": "ac27abc062e0728695438dd295e60682147888b75f5a98d779e8738fd1a24ee8"
+  },
+  "tail_danger": {
+    "size": [
+      52,
+      46
+    ],
+    "alpha_bbox": [
+      4,
+      3,
+      47,
+      45
+    ],
+    "purpose": "說話泡泡尾巴（底端中央，可鏡像）",
+    "slice": null,
+    "safe_content": null,
+    "sha256": "d6acbb2e5b2e9ff93bb843bc419dd85ed7467c01caff953bc01d3562358ec327"
+  },
+  "impact_burst": {
+    "size": [
+      960,
+      360
+    ],
+    "alpha_bbox": [
+      10,
+      5,
+      953,
+      351
+    ],
+    "purpose": "高衝擊過場、戰鬥喊話（黑白底，說話者字色由程式）",
+    "slice": null,
+    "safe_content": [
+      185,
+      100,
+      775,
+      260
+    ],
+    "sha256": "37e2b256c7165db47c6b452672f93cf8fc4b8e98c6acc7b7398abbe969af41d5"
+  },
+  "panel_pause": {
+    "size": [
+      640,
+      800
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      790
+    ],
+    "purpose": "暫停與教學展開",
+    "slice": [
+      82,
+      92,
+      82,
+      92
+    ],
+    "safe_content": [
+      64,
+      78,
+      576,
+      722
+    ],
+    "sha256": "2e75c2e258060301f1449835a28d679e2821d94794845b58c84ae83e4c04bfb6"
+  },
+  "panel_result_win": {
+    "size": [
+      640,
+      800
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      790
+    ],
+    "purpose": "通關／完整計時結算／最終勝利",
+    "slice": [
+      82,
+      92,
+      82,
+      92
+    ],
+    "safe_content": [
+      64,
+      78,
+      576,
+      722
+    ],
+    "sha256": "75d925d2b93a50845a2dddd976b55ca8ab190049e694c19418d261951554c263"
+  },
+  "panel_result_lose": {
+    "size": [
+      640,
+      800
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      790
+    ],
+    "purpose": "敗北、重試、難度切換",
+    "slice": [
+      82,
+      92,
+      82,
+      92
+    ],
+    "safe_content": [
+      64,
+      78,
+      576,
+      722
+    ],
+    "sha256": "e8ec713e5d00a55295065a32839c55a9c5ec6524af9d0df6c8c7894437b45ba0"
+  },
+  "panel_roster": {
+    "size": [
+      640,
+      800
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      790
+    ],
+    "purpose": "選角",
+    "slice": [
+      82,
+      92,
+      82,
+      92
+    ],
+    "safe_content": [
+      64,
+      78,
+      576,
+      722
+    ],
+    "sha256": "2e75c2e258060301f1449835a28d679e2821d94794845b58c84ae83e4c04bfb6"
+  },
+  "panel_unlock": {
+    "size": [
+      640,
+      800
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      790
+    ],
+    "purpose": "角色解鎖",
+    "slice": [
+      82,
+      92,
+      82,
+      92
+    ],
+    "safe_content": [
+      64,
+      78,
+      576,
+      722
+    ],
+    "sha256": "237d80e4a662345913c763ac3650af5f288fdfc69de85fe82c15a9bb7b99fc81"
+  },
+  "panel_secret": {
+    "size": [
+      640,
+      800
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      790
+    ],
+    "purpose": "隱藏功能選擇",
+    "slice": [
+      82,
+      92,
+      82,
+      92
+    ],
+    "safe_content": [
+      64,
+      78,
+      576,
+      722
+    ],
+    "sha256": "237d80e4a662345913c763ac3650af5f288fdfc69de85fe82c15a9bb7b99fc81"
+  },
+  "panel_restart": {
+    "size": [
+      640,
+      800
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      790
+    ],
+    "purpose": "重新開始劇情確認",
+    "slice": [
+      82,
+      92,
+      82,
+      92
+    ],
+    "safe_content": [
+      64,
+      78,
+      576,
+      722
+    ],
+    "sha256": "75d925d2b93a50845a2dddd976b55ca8ab190049e694c19418d261951554c263"
+  },
+  "panel_reset": {
+    "size": [
+      640,
+      800
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      790
+    ],
+    "purpose": "刪除進度／錯誤",
+    "slice": [
+      82,
+      92,
+      82,
+      92
+    ],
+    "safe_content": [
+      64,
+      78,
+      576,
+      722
+    ],
+    "sha256": "fc1c4af4199701976a10db397a65c7541813282c1fa622fc58859e0b8ea6bf7b"
+  },
+  "panel_orientation": {
+    "size": [
+      640,
+      800
+    ],
+    "alpha_bbox": [
+      10,
+      10,
+      630,
+      790
+    ],
+    "purpose": "橫／直向提示",
+    "slice": [
+      82,
+      92,
+      82,
+      92
+    ],
+    "safe_content": [
+      64,
+      78,
+      576,
+      722
+    ],
+    "sha256": "d9ee27a0517dac33dfba3b30d0f10e1dc7a05b20af78ef8b258152dbba55651c"
+  },
+  "header_system": {
+    "size": [
+      520,
+      100
+    ],
+    "alpha_bbox": [
+      6,
+      5,
+      508,
+      93
+    ],
+    "purpose": "彈窗標題底板",
+    "slice": [
+      26,
+      40,
+      24,
+      45
+    ],
+    "safe_content": [
+      57,
+      21,
+      462,
+      76
+    ],
+    "sha256": "bb0e3476157489ee5933a4cba8aeab95df777d8ab8f56cf507eb6eaa72d26494"
+  },
+  "header_hero": {
+    "size": [
+      520,
+      100
+    ],
+    "alpha_bbox": [
+      6,
+      5,
+      508,
+      93
+    ],
+    "purpose": "彈窗標題底板",
+    "slice": [
+      26,
+      40,
+      24,
+      45
+    ],
+    "safe_content": [
+      57,
+      21,
+      462,
+      76
+    ],
+    "sha256": "dbe03523ab7432eee994b63f565ffea266c4c3176d6f9adfb9b830677d8c22db"
+  },
+  "header_angel": {
+    "size": [
+      520,
+      100
+    ],
+    "alpha_bbox": [
+      6,
+      5,
+      508,
+      93
+    ],
+    "purpose": "彈窗標題底板",
+    "slice": [
+      26,
+      40,
+      24,
+      45
+    ],
+    "safe_content": [
+      57,
+      21,
+      462,
+      76
+    ],
+    "sha256": "d9dc485199e7701e2f166fb9f8c20ba00ce0a5460ba24b34d5d244e4f0fb25b8"
+  },
+  "header_defeat": {
+    "size": [
+      520,
+      100
+    ],
+    "alpha_bbox": [
+      6,
+      5,
+      508,
+      93
+    ],
+    "purpose": "彈窗標題底板",
+    "slice": [
+      26,
+      40,
+      24,
+      45
+    ],
+    "safe_content": [
+      57,
+      21,
+      462,
+      76
+    ],
+    "sha256": "4cbb7f7fedbf3fece3d2cddb25901189e496460be32f1cd53670e21e9cf79503"
+  },
+  "header_danger": {
+    "size": [
+      520,
+      100
+    ],
+    "alpha_bbox": [
+      6,
+      5,
+      508,
+      93
+    ],
+    "purpose": "彈窗標題底板",
+    "slice": [
+      26,
+      40,
+      24,
+      45
+    ],
+    "safe_content": [
+      57,
+      21,
+      462,
+      76
+    ],
+    "sha256": "2bc39ce020b16a3fb48fa57824d6495ebf68685d09e31c213cba33ed4bc9f11f"
+  },
+  "header_guest": {
+    "size": [
+      520,
+      100
+    ],
+    "alpha_bbox": [
+      6,
+      5,
+      508,
+      93
+    ],
+    "purpose": "彈窗標題底板",
+    "slice": [
+      26,
+      40,
+      24,
+      45
+    ],
+    "safe_content": [
+      57,
+      21,
+      462,
+      76
+    ],
+    "sha256": "7b1e746f1f8d1a4e4a77e7d4462e415103a5e5d54e702269080f02c2fe5d777a"
+  },
+  "tile_hero": {
+    "size": [
+      440,
+      184
+    ],
+    "alpha_bbox": [
+      9,
+      7,
+      431,
+      177
+    ],
+    "purpose": "次級資訊／記錄／錯誤提醒",
+    "slice": [
+      40,
+      45,
+      38,
+      45
+    ],
+    "safe_content": [
+      32,
+      25,
+      408,
+      147
+    ],
+    "sha256": "3d93be1b846428406d3544e595d9cdce1e0543470efbe6487a5439b1ea4a92f2"
+  },
+  "tile_system": {
+    "size": [
+      440,
+      184
+    ],
+    "alpha_bbox": [
+      9,
+      7,
+      431,
+      177
+    ],
+    "purpose": "次級資訊／記錄／錯誤提醒",
+    "slice": [
+      40,
+      45,
+      38,
+      45
+    ],
+    "safe_content": [
+      32,
+      25,
+      408,
+      147
+    ],
+    "sha256": "086f3afd77c9e3b8177c167d1e209f8d5aaa343f810303e3338aaf221f7635a7"
+  },
+  "tile_danger": {
+    "size": [
+      440,
+      184
+    ],
+    "alpha_bbox": [
+      9,
+      7,
+      431,
+      177
+    ],
+    "purpose": "次級資訊／記錄／錯誤提醒",
+    "slice": [
+      40,
+      45,
+      38,
+      45
+    ],
+    "safe_content": [
+      32,
+      25,
+      408,
+      147
+    ],
+    "sha256": "8f19081c7b21304565c30e97f8270ce47b470910584a0d40506499bc41a910d4"
+  }
+}

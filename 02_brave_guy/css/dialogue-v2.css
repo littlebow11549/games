@@ -1,0 +1,108 @@
+/* Opt-in dialogue V2 only. Preserve all state, input, layout, content and original art paths. */
+html[data-dialogue-v2] .game-art{--d-path:url('../assets/runtime/pic/ui/dialogue-v2/frame_story_hero.png');--d-tail:url('../assets/runtime/pic/ui/dialogue-v2/tail_hero.png');--d-ink:#18221a;--d-paper:#fff8e4}
+html[data-dialogue-v2] .game-art :is(#dialog .dlg-box.dialogue-paper,#opening article.dialogue-paper,#cinema[data-dialogue-tone=normal] .dialogue-paper){
+  --d-frame:url('../assets/runtime/pic/ui/dialogue-v2/frame_story_hero.png');
+  background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  border-image:none!important;isolation:isolate;color:#18221a;
+}
+html[data-dialogue-v2] .game-art :is(#dialog[data-who=angel] .dlg-box,#opening[data-scene=angel] article.dialogue-paper){--d-frame:url('../assets/runtime/pic/ui/dialogue-v2/frame_story_angel.png')}
+html[data-dialogue-v2] .game-art :is(#dialog[data-who=other] .dlg-box,#cinema[data-dialogue-tone=normal][data-speaker=boss] .dialogue-paper){--d-frame:url('../assets/runtime/pic/ui/dialogue-v2/frame_story_enemy.png')}
+html[data-dialogue-v2] .game-art #dialog.narration .dlg-box{--d-frame:url('../assets/runtime/pic/ui/dialogue-v2/frame_narration.png')}
+html[data-dialogue-v2] .game-art :is(#dialog[data-who=hero][data-speaker=nightmare] .dlg-box,#cinema[data-dialogue-tone=normal][data-voice=nightmare] .dialogue-paper){--d-frame:url('../assets/runtime/pic/ui/dialogue-v2/frame_story_enemy.png')}
+html[data-dialogue-v2] .game-art :is(#dialog .dlg-box.dialogue-paper,#opening article.dialogue-paper,#cinema[data-dialogue-tone=normal] .dialogue-paper)::before{
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:-1;pointer-events:none;
+  border:1px solid transparent!important;border-image:var(--d-frame) 77 104 65 138 fill/38px 52px 32px 69px stretch!important;
+  background:none!important;box-shadow:none!important;clip-path:none!important;transform:none!important;
+}
+html[data-dialogue-v2] .game-art #opening article.dialogue-paper{position:relative;padding:20px 25px 23px}
+html[data-dialogue-v2] .game-art #cinema[data-dialogue-tone=normal] .dialogue-paper{padding:20px 25px 23px}
+html[data-dialogue-v2] .game-art #dialog .dlg-box.dialogue-paper{padding:10px 28px 30px!important}
+html[data-dialogue-v2] .game-art #dialog #dlg-text{color:#18221a}
+html[data-dialogue-v2] .game-art #dialog.narration #dlg-text{color:#f5f8e9}
+html[data-dialogue-v2] .game-art #dialog.narration .dlg-box{padding-top:22px!important}
+html[data-dialogue-v2] .game-art :is(#dialog #dlg-name,#cinema .cinema-name){--d-name:url('../assets/runtime/pic/ui/dialogue-v2/nameplate_hero.png');background:var(--d-name) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#142119!important;text-shadow:none!important;min-height:34px;padding:7px 24px 9px!important;transform:none!important}
+html[data-dialogue-v2] .game-art :is(#dialog[data-who=angel] #dlg-name,#cinema[data-voice=angel] .cinema-name){--d-name:url('../assets/runtime/pic/ui/dialogue-v2/nameplate_angel.png')}
+html[data-dialogue-v2] .game-art :is(#dialog[data-who=other] #dlg-name,#cinema[data-speaker=boss] .cinema-name,#cinema[data-voice=nightmare] .cinema-name){--d-name:url('../assets/runtime/pic/ui/dialogue-v2/nameplate_enemy.png')}
+html[data-dialogue-v2] .game-art :is(#dialog #dlg-name,#cinema .cinema-name)[hidden]{display:none!important}
+/* Distinct monochrome impact frame; preserve existing speaker text colors and timings. */
+html[data-dialogue-v2] .game-art :is(#cinema[data-dialogue-tone=impact] .cinema-caption p,#world-ui .dmg.shout.battle-shout)::before{
+ background:url('../assets/runtime/pic/ui/dialogue-v2/impact_burst.png') center/100% 100% no-repeat!important;clip-path:none!important;filter:none!important;
+}
+/* Floating dialogue: own corner art, compact in-flow padding, detached tail. Keep existing placement/collision system and word art. */
+html[data-dialogue-v2] .game-art :is(#world-ui .taunt:not(.has-word-art),#angel-bubble,.art-bubble,#menu-bubble,#coach,#route-guide){
+  --d-bubble:url('../assets/runtime/pic/ui/dialogue-v2/bubble_hero.png');
+  --d-tail:url('../assets/runtime/pic/ui/dialogue-v2/tail_hero.png');
+  isolation:isolate;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;color:#16221b!important;
+  border-image:var(--d-bubble) 45 45 43 45 fill/22px 22px 21px 22px stretch!important;
+  border-style:solid!important;border-width:1px!important;border-color:transparent!important;
+}
+html[data-dialogue-v2] .game-art #world-ui .taunt:not(.has-word-art){--d-bubble:url('../assets/runtime/pic/ui/dialogue-v2/bubble_enemy.png');--d-tail:url('../assets/runtime/pic/ui/dialogue-v2/tail_danger.png');min-height:0;padding:12px 17px 13px!important}
+html[data-dialogue-v2] .game-art #world-ui .taunt.scared:not(.has-word-art){--d-bubble:url('../assets/runtime/pic/ui/dialogue-v2/bubble_scared.png');--d-tail:url('../assets/runtime/pic/ui/dialogue-v2/tail_guest.png')}
+html[data-dialogue-v2] .game-art #world-ui .taunt.hero:not(.has-word-art){--d-bubble:url('../assets/runtime/pic/ui/dialogue-v2/bubble_hero.png');--d-tail:url('../assets/runtime/pic/ui/dialogue-v2/tail_hero.png')}
+html[data-dialogue-v2] .game-art #world-ui .taunt.hero[data-speaker=angel]:not(.has-word-art){--d-bubble:url('../assets/runtime/pic/ui/dialogue-v2/bubble_angel.png');--d-tail:url('../assets/runtime/pic/ui/dialogue-v2/tail_angel.png')}
+html[data-dialogue-v2] .game-art #world-ui .taunt.hero[data-speaker=nightmare]:not(.has-word-art){--d-bubble:url('../assets/runtime/pic/ui/dialogue-v2/bubble_nightmare.png');--d-tail:url('../assets/runtime/pic/ui/dialogue-v2/tail_enemy.png')}
+html[data-dialogue-v2] .game-art #angel-bubble{--d-bubble:url('../assets/runtime/pic/ui/dialogue-v2/bubble_angel.png');--d-tail:url('../assets/runtime/pic/ui/dialogue-v2/tail_angel.png');padding:9px 14px 12px!important}
+html[data-dialogue-v2] .game-art #angel-bubble[data-support=student]{--d-bubble:url('../assets/runtime/pic/ui/dialogue-v2/bubble_guest.png');--d-tail:url('../assets/runtime/pic/ui/dialogue-v2/tail_guest.png')}
+html[data-dialogue-v2] .game-art #angel-bubble[data-support=brave]{--d-bubble:url('../assets/runtime/pic/ui/dialogue-v2/bubble_brave_support.png');--d-tail:url('../assets/runtime/pic/ui/dialogue-v2/tail_system.png')}
+html[data-dialogue-v2] .game-art :is(#world-ui .taunt:not(.has-word-art),#angel-bubble,.art-bubble)::before{display:none!important}
+html[data-dialogue-v2] .game-art :is(#world-ui .taunt:not(.has-word-art),#angel-bubble,.art-bubble)::after{
+ content:""!important;display:block!important;position:absolute!important;left:50%!important;right:auto!important;bottom:-11px!important;top:auto!important;width:24px!important;height:20px!important;margin:0!important;transform:translateX(-50%)!important;background:var(--d-tail) center/contain no-repeat!important;border:0!important;box-shadow:none!important;clip-path:none!important;pointer-events:none;
+}
+html[data-dialogue-v2] .game-art #menu-bubble{--d-bubble:url('../assets/runtime/pic/ui/dialogue-v2/bubble_menu.png');padding:13px 18px!important}
+html[data-dialogue-v2] .game-art :is(#coach,#route-guide){--d-bubble:url('../assets/runtime/pic/ui/dialogue-v2/bubble_hint.png');padding:9px 13px!important;color:#f2f7e6!important}
+html[data-dialogue-v2] .game-art :is(#coach,#route-guide,#angel-bubble)[hidden]{display:none!important}
+/* Modal panels are 9-sliced at native borders. Native dialog semantics and backdrop stay intact. */
+html[data-dialogue-v2] .game-art :is(#pause-menu .card,#overlay.result .card,#roster-picker,#unlock-dialog,#secret-dialog,#restart-journey,#reset-progress){
+ --d-panel:url('../assets/runtime/pic/ui/dialogue-v2/panel_pause.png');background:none!important;border-image:var(--d-panel) 82 92 82 92 fill/41px 46px stretch!important;
+ border-color:transparent!important;border-style:solid!important;border-radius:0!important;box-shadow:none!important;color:#fff9e7!important;
+}
+html[data-dialogue-v2] .game-art #overlay.result .card{--d-panel:url('../assets/runtime/pic/ui/dialogue-v2/panel_result_win.png')}
+html[data-dialogue-v2] .game-art #overlay.result[data-outcome=defeat] .card{--d-panel:url('../assets/runtime/pic/ui/dialogue-v2/panel_result_lose.png')}
+html[data-dialogue-v2] .game-art #roster-picker{--d-panel:url('../assets/runtime/pic/ui/dialogue-v2/panel_roster.png')}
+html[data-dialogue-v2] .game-art #unlock-dialog{--d-panel:url('../assets/runtime/pic/ui/dialogue-v2/panel_unlock.png')}
+html[data-dialogue-v2] .game-art #secret-dialog{--d-panel:url('../assets/runtime/pic/ui/dialogue-v2/panel_secret.png')}
+html[data-dialogue-v2] .game-art #restart-journey{--d-panel:url('../assets/runtime/pic/ui/dialogue-v2/panel_restart.png')}
+html[data-dialogue-v2] .game-art #reset-progress{--d-panel:url('../assets/runtime/pic/ui/dialogue-v2/panel_reset.png')}
+html[data-dialogue-v2] .game-art :is(#unlock-dialog,#secret-dialog,#restart-journey,#reset-progress){padding:32px 25px 27px;border-width:3px}
+html[data-dialogue-v2] .game-art :is(#reset-progress,#restart-journey,#roster-picker) h2{
+ --d-header:url('../assets/runtime/pic/ui/dialogue-v2/header_system.png');background:var(--d-header) center/100% 100% no-repeat!important;color:#142119!important;text-shadow:none!important;
+ text-align:center;padding:12px 20px 15px!important;line-height:1.25;font-size:clamp(18px,4.8vw,25px);box-shadow:none!important;border:0!important;border-radius:0!important;
+}
+html[data-dialogue-v2] .game-art #reset-progress h2{--d-header:url('../assets/runtime/pic/ui/dialogue-v2/header_danger.png')}
+html[data-dialogue-v2] .game-art #roster-picker h2{--d-header:url('../assets/runtime/pic/ui/dialogue-v2/header_hero.png')}
+html[data-dialogue-v2] .game-art :is(#secret-dialog,#unlock-dialog) .secret-angel p{
+ background:none!important;border:1px solid transparent!important;border-image:url('../assets/runtime/pic/ui/dialogue-v2/bubble_angel.png') 45 45 43 45 fill/22px 22px 21px 22px stretch!important;border-radius:0!important;box-shadow:none!important;padding:16px 20px!important;color:#18221a!important;
+}
+html[data-dialogue-v2] .game-art :is(#secret-dialog,#unlock-dialog) .secret-angel p::before{display:none!important}
+html[data-dialogue-v2] .game-art #unlock-dialog[data-character=nightmare] .secret-angel p{border-image-source:url('../assets/runtime/pic/ui/dialogue-v2/bubble_nightmare.png')!important}
+html[data-dialogue-v2] .game-art :is(#restart-journey,#reset-progress,#secret-dialog,#unlock-dialog) button{
+ --d-btn:var(--ui-button-secondary-green-normal);background:var(--d-btn) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#142119!important;text-shadow:none!important;min-height:44px;padding:10px 17px 13px!important;
+}
+html[data-dialogue-v2] .game-art :is(#restart-confirm,#secret-yes,#unlock-dialog button){--d-btn:var(--ui-button-primary-normal)}
+html[data-dialogue-v2] .game-art #reset-confirm{--d-btn:url('../assets/runtime/pic/ui/dialogue-v2/header_danger.png')}
+html[data-dialogue-v2] .game-art :is(#restart-journey,#reset-progress,#secret-dialog,#unlock-dialog) button:active{filter:brightness(.84);transform:translateY(2px)}
+html[data-dialogue-v2] .game-art :is(#restart-journey,#reset-progress,#secret-dialog,#unlock-dialog) button:disabled{filter:grayscale(1);opacity:.65}
+html[data-dialogue-v2] .game-art :is(#restart-journey,#reset-progress,#secret-dialog,#unlock-dialog) button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+html[data-dialogue-v2] .game-art :is(#pause-menu #pm-guide,#overlay.result .result-metric,#overlay.result #run-result,#reset-progress .reset-error){
+ --d-tile:url('../assets/runtime/pic/ui/dialogue-v2/tile_hero.png');background:none!important;border:1px solid transparent!important;border-image:var(--d-tile) 40 45 38 45 fill/20px 22px 19px 22px stretch!important;color:#f5ffeb!important;border-radius:0!important;box-shadow:none!important;
+}
+html[data-dialogue-v2] .game-art :is(#overlay.result .result-metric,#overlay.result #run-result){--d-tile:url('../assets/runtime/pic/ui/dialogue-v2/tile_system.png')}
+html[data-dialogue-v2] .game-art #reset-progress .reset-error{--d-tile:url('../assets/runtime/pic/ui/dialogue-v2/tile_danger.png');color:#ffd7c9!important;padding:12px 16px!important}
+html[data-dialogue-v2] .game-art #overlay.result .result-metric small{color:#f5ffeb!important}
+html[data-dialogue-v2] .game-art #overlay.result #run-result :is(p,li){color:#f5ffeb!important}
+html[data-dialogue-v2] .game-art #overlay.result #run-result strong{color:#ffe285!important}
+html[data-dialogue-v2] .game-art #portrait-gate .portrait-gate-inner{
+ background:none!important;border:1px solid transparent;border-image:url('../assets/runtime/pic/ui/dialogue-v2/panel_orientation.png') 82 92 82 92 fill/41px 46px stretch;
+ min-height:100%;max-width:38em;padding:clamp(23px,6vw,45px);margin-inline:auto;
+}
+@media(max-width:380px){
+ html[data-dialogue-v2] .game-art #dialog .dlg-box.dialogue-paper{padding:10px 24px 29px!important}
+ html[data-dialogue-v2] .game-art :is(#unlock-dialog,#secret-dialog,#restart-journey,#reset-progress){padding:28px 20px 22px}
+ html[data-dialogue-v2] .game-art :is(#secret-dialog,#unlock-dialog) .secret-angel p{padding:13px 15px!important;font-size:16px}
+}
+@media(orientation:landscape) and (max-height:450px){
+ html[data-dialogue-v2] .game-art :is(#unlock-dialog,#secret-dialog,#restart-journey,#reset-progress){padding:15px 24px 18px}
+ html[data-dialogue-v2] .game-art :is(#reset-progress,#restart-journey) h2{margin-bottom:8px;padding:8px 17px 10px!important}
+ html[data-dialogue-v2] .game-art :is(#reset-progress,#restart-journey) .reset-actions{margin-top:10px}
+ html[data-dialogue-v2] .game-art #opening article.dialogue-paper,html[data-dialogue-v2] .game-art #cinema[data-dialogue-tone=normal] .dialogue-paper{padding:10px 24px 15px}
+}
