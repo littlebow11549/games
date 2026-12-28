@@ -7,8 +7,8 @@
   var root=document.documentElement;
   // Avoid leaking a load failure into the game's boot error handler. Fetch failures
   // leave the original styles untouched. Apply only after every component and CSS exists.
-  var sheet='css/dialogue-v2.css?v=20261228dlg5';
-  Promise.all(names.map(function(n){return fetch(base+n+'.png?v=20261228dlg5').then(function(r){if(!r.ok)throw Error(n);return r.blob();}).then(function(blob){if(typeof createImageBitmap!=="function")return;return createImageBitmap(blob).then(function(image){image.close();});});}).concat(fetch(sheet).then(function(r){if(!r.ok)throw Error('style');return r.text();}))).then(function(){
+  var sheet='css/dialogue-v2.css?v=20261228dlg6';
+  Promise.all(names.map(function(n){return fetch(base+n+'.png').then(function(r){if(!r.ok)throw Error(n);return r.blob();}).then(function(blob){return new Promise(function(resolve,reject){var image=new Image();image.onload=resolve;image.onerror=reject;image.src=base+n+'.png';});});}).concat(fetch(sheet).then(function(r){if(!r.ok)throw Error('style');return r.text();}))).then(function(){
     // Wait for normal AR-078 artwork and document, then activate independently of game state.
     var start=Date.now(),timer=setInterval(function(){
       if(root.dataset.ui==='new'){
