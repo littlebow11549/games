@@ -111,7 +111,7 @@
 | AR-049 | 無盡之戰 | 巨獸決戰過場動畫（即夢；先做第 1 場 14 支） | **首戰依12/12改定4支大小招，4支 runtime 皆存在；後續場次及影片原稿另核對，不重做14支舊規格** | [需求](2026-12-11_endless-war_kaiju-cutscenes.md) | `03_endless_war/assets/source/video/kaiju/` |
 | AR-050 | 無盡之戰 | 各關主視覺（標題左右滑動選關的背景，1-2～5-2 共 9 張；1-1 沿用已定案圖） | **十關已交付待檢查**（1-1 沿用、1-2 既有，2-1 至 5-2 本批補齊） | [需求](2026-12-11_endless-war_stage-keyart.md) | `03_endless_war/assets/source/pic/keyart/` |
 | AR-051 | 無盡之戰 | 缺失美術補單（總監盤點）：副本互動物件 12 件、1-1 首領小型巨獸模型、敵方攻擊特效、敵人血條與狀態小標、我方範圍貼花、傷害數字 | **D 段血條 V2、狀態 V3 已接入戰鬥審稿，待驗收**；B 段三視圖已交待審，模型待審圖後製作；C 段四組敵方攻擊動畫、E 段四組地面貼花均已交付待檢查；F 段戰鬥數字與巨獸轉向圖已交待檢查，A 段依原單 | [需求](2026-12-11_endless-war_missing-art.md) | `03_endless_war/assets/source/`（各段另寫） |
-| AR-052 | 無盡之戰 | 第二區起角色建模與動作分批，含礦工群組提案 | **夔既有代表樣待審；嚴烈／狍鴞／礦工四視圖已交待認可；石破 Claude 候選14段動作完成待驗收，未實裝**。燭龍／核心守衛四視圖隨AR-103已交待認可；其他沿用 AR-036／039，不重複計件 | [分批單](2026-12-12_endless-war_model-waves.md) · [派工表](2026-12-12_endless-war_model-waves.csv) | `03_endless_war/assets/runtime/models/` |
+| AR-052 | 無盡之戰 | 第二區起角色建模與動作分批，含礦工群組提案 | **嚴烈／礦工四視圖使用者已通過（2026-12-28），3D 待點數核准；夔、狍鴞、石破已正式上線**。燭龍／核心守衛四視圖隨AR-103已通過；其他沿用 AR-036／039，不重複計件 | [分批單](2026-12-12_endless-war_model-waves.md) · [派工表](2026-12-12_endless-war_model-waves.csv) | `03_endless_war/assets/runtime/models/` |
 | AR-053 | 無盡之戰 | 深海神殿石坪、遠廊、相柳過渡立繪 | g5 接入 | [第 48 頁比對](2026-12-13_endless-war_tidal-floor.md) | `03_endless_war/assets/runtime/bg/` |
 | AR-054 | 無盡之戰 | 第一章中央車站與反應爐街區材質 | g8 已接入，待使用者驗收 | [第 47 頁比對](2026-12-13_endless-war_city-materials.md) | `03_endless_war/assets/runtime/bg/` |
 | AR-055 | 無盡之戰 | 六場巨靈決戰 2D 分層與隱藏關雙形態 | g8 已接入，待使用者驗收 | [場景與角色](2026-12-13_endless-war_kaiju-layers.md) | `03_endless_war/assets/source/pic/concept/` |
@@ -128,7 +128,7 @@
 | AR-070 | 星之旅途 | 改版方向圖：戰鬥、驛站、招募，各兩種方向 | **戰鬥 B V2 已獲認可，AR-077 04/10 V2＋02 V6先保留** | [需求單](2026-12-25_star-journey-direction.md) | `04_idle_party/assets/source/pic/reference/direction-02/` |
 | AR-071 | 勇氣超人 | 新視角精細 3D 主體 21 組（金庫門、村屋、看台等） | **第1批三件設定圖已交待認可；尚未建模** | [需求單](2026-12-25_brave-guy-eye-view-props.md) | `02_brave_guy/assets/source/3d/eye-view/` |
 | AR-072 | 勇氣超人 | 新視角細緻貼圖 82 張（牆、地、窗景、天花板、飾條、植物、天空、道具材質） | **第 1 批三張 V2 已接成 3-6 預覽，待使用者認可；其餘 11 張等認可** | [需求單](2026-12-25_brave-guy-eye-textures.md) | `02_brave_guy/assets/source/pic/eye-view/` |
-| AR-076 | 無盡之戰 | 守護獸 3D 模型 5 隻（夔、九尾狐、燭龍、文鰩、旋龜），共鳴技變身用 | **B1 夔無特效四視圖候選已交待認可，3D模型未開始，付費須確認** | [2026-12-25_war-guardian-beasts.md](2026-12-25_war-guardian-beasts.md) | `03_endless_war/assets/source/3d/guardian/` |
+| AR-076 | 無盡之戰 | 守護獸 3D 模型 5 隻（夔、九尾狐、燭龍、文鰩、旋龜），共鳴技變身用 | **夔設定圖通過；九尾狐、文鰩、旋龜四視圖已發 AR-111（2026-12-28）；3D 待點數核准** | [2026-12-25_war-guardian-beasts.md](2026-12-25_war-guardian-beasts.md) | `03_endless_war/assets/source/3d/guardian/` |
 | AR-091 | 全部 | GUI 升級總表與共通規則，一款一份需求單（AR-077 到 AR-090） | **AR-077 星之旅途 V7 正式接入並已驗證上線（R6.6.2-gui7p1）；AR-078～090 共13款首輪總覽已交；AR-085 V5簡潔七圖示、AR-090 V2修正均已接入並驗證獨立公網預覽，待使用者認可；其餘逐款認可後才拆件** | [總表](gui-2026/README.md) | 各款自訂 |
 | AR-077 | 星之旅途 | GUI 全局升級，12 頁 | **V7 已認可並接入正式遊戲（R6.6.2-gui7p1）；五導覽＋17控制素材正式使用，Chrome 已驗收主要流程；其餘獨立元件／模型延後** | [需求單](gui-2026/AR-077_star-journey.md) | `games：04_idle_party/assets/source/pic/gui_v2/` |
 | AR-078 | 勇氣超人 | GUI 全局升級，8 頁 | **已接入正式版（2026-12-26；`?ui=old` 看回舊版）** | [需求單](gui-2026/AR-078_brave-guy.md) | `games：02_brave_guy/assets/source/pic/gui_v2/` |
@@ -157,7 +157,7 @@
 | AR-099 | 喵來神掌 | 音效 19 個重做，配樂與使用者提供的保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-099_meow-palm.md) | 見需求單 |
 | AR-100 | 生存轉盤 | 守衛 3D 角色：模型、骨架、10 段動作 | **已接入正式版（2026-12-26）** | [需求單](2026-12-25_survival-guard-3d.md) | 見單內第 6 節 |
 | AR-101 | 星之旅途 | 首發四人 Q 版 3D 角色：陶阿圓、貝恩霍夫、岑向野、溫小扣 | **陶阿圓 2/2 設定圖已交候選（AR-110 第 4 項，待認可；Tripo 扣點未核准）** | [需求單](2026-12-25_star-journey-heroes-3d.md) | 見單內第 6 節 |
-| AR-103 | 無盡之戰 | 5-1、5-2 場景目標畫面、材質、景物設定，燭龍與核心守衛四視圖，專屬音效清單 | **第1批5張已交待認可（1047bfa），另有 EW-TEX-01 八張自製貼圖候選。其餘第2批與3D/音效未開始**（AR-102 保留給勇氣超人道具） | [需求單](2026-12-26_endless-war_5-1-5-2.md) | `03_endless_war/assets/source/pic/level5/` |
+| AR-103 | 無盡之戰 | 5-1、5-2 場景目標畫面、材質、景物設定，燭龍與核心守衛四視圖，專屬音效清單 | **第 1 批 5 張使用者已通過（2026-12-28）；其餘 6 場景＋6 景物已發 AR-111；貼圖用 EW-TEX-01；3D 待點數核准，音效排後** | [需求單](2026-12-26_endless-war_5-1-5-2.md) | `03_endless_war/assets/source/pic/level5/` |
 | AR-104 | 無盡之戰 | 3-2 雷鼓高塔及 3-1 木橋、玻璃、鋼板 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
 | AR-105 | 無盡之戰 | 4-1 礦區岩層及工業地坪 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
 | AR-106 | 無盡之戰 | 4-2 熔爐鉚接鋼板 | **EW-TEX-01 材質已接預覽，待驗收** | [需求單](2026-12-26_endless-war_terrain.md) | `03_endless_war/assets/source/pic/terrain-v1/` |
@@ -165,6 +165,7 @@
 | AR-108 | 遊戲中心 | 衝啊小巴隊長封面，橫直各一張 | **已結案：使用者選回記憶水晶時期的巴哥封面，新圖不採用、原稿保留（2026-12-26）** | [需求單](2026-12-26_game-center_pug-captain.md) | `assets/source/pic/hub-stage/` |
 | AR-109 | 衝啊小巴隊長 | 關卡地圖主視覺，取代上方的 3D 小巴 | **A 已由使用者通過並上線；B、C 分層不需要，結案** | [需求單](2026-12-26_pug-crew_map-visual.md) | `01_memory_crash/crew/assets/source/pic/gui_v2/map-visual/` |
 | AR-110 | 全部 | **還沒做的美術總單**：現在就做的順序、等認可後接著做的、不要做的 | **第 1 項 AR-079 59/59；第 2 項 AR-082 11/11＋第 3 頁 V2；第 3 項 AR-107 3/3；第 4 項 AR-101 2/2；第 5 項 [點數估價](2026-12-27_points-quote.md) 910 點條件估價、實扣 0；第一批五項已交，待代表樣認可／Claude 接入。2026-12-27** | [總單](2026-12-27_all-open-work.md) | 各單內 |
+| AR-111 | 無盡之戰 | 5-1、5-2 其餘場景 6 張、景物 6 件，守護獸三隻四視圖 | **已發給 Kevin（2026-12-28）** | [需求單](2026-12-28_endless-war_next-batch.md) | `03_endless_war/assets/source/pic/level5/`、`docs/art-requests/refs/guardian/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。
