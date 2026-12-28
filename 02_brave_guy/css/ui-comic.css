@@ -34,6 +34,14 @@ html[data-ui=new] .game-art :is(.bars,#boss-bar) .bar:not(.bond)::before{display
 html[data-ui=new] .game-art :is(.bars,#boss-bar) .bar:not(.bond) i{clip-path:inset(0 calc(100% - var(--from) - (var(--to) - var(--from))*var(--charge,0)) 0 0)}
 html[data-ui=new] .game-art :is(.bars,#boss-bar) .bar:not(.bond) i::before{clip-path:none;background:var(--fill) center/100% 100% no-repeat}
 html[data-ui=new] .game-art :is(.bars,#boss-bar) .bar:not(.bond) .meter-lag::before{background:linear-gradient(#fff9d9 0 25%,#ffc46d 40% 70%,#e09040);-webkit-mask:var(--fill) center/100% 100% no-repeat;mask:var(--fill) center/100% 100% no-repeat}
+/* 光暈跟著量表外形走。舊的 box-shadow 是方的，會在斜角框後面露出一塊長方形 */
+html[data-ui=new] .game-art .bars .bar:not(.bond){box-shadow:none;border:0}
+html[data-ui=new] .game-art .bars .bar:not(.bond)::after{inset:0;width:auto;border-radius:0;clip-path:inset(0 calc(100% - var(--from) - (var(--to) - var(--from))*var(--charge,0)) 0 0);-webkit-mask:var(--fill) center/100% 100% no-repeat;mask:var(--fill) center/100% 100% no-repeat}
+html[data-ui=new] .game-art .bars .bar:is(.full,.burst):not(.bond){animation:meter-full-shape 1.3s ease-in-out infinite alternate}
+html[data-ui=new] .game-art .bars .bar.meter-exploding:not(.bond){animation:meter-explode-shape .65s ease-out!important}
+@keyframes meter-full-shape{from{filter:var(--tint,brightness(1)) drop-shadow(0 0 1px var(--neon))}to{filter:var(--tint,brightness(1)) drop-shadow(0 0 4px var(--neon))}}
+@keyframes meter-explode-shape{0%{filter:var(--tint,brightness(1)) brightness(3);transform:scale(1.03)}15%{transform:translateX(-5px)}30%{transform:translateX(5px);filter:var(--tint,brightness(1)) drop-shadow(0 0 9px #efa2ff)}45%{transform:translateX(-3px)}100%{transform:none;filter:var(--tint,brightness(1))}}
+@media(prefers-reduced-motion:reduce){html[data-ui=new] .game-art .bars .bar:not(.bond),html[data-ui=new] .game-art .bars .bar.meter-exploding:not(.bond){animation:none!important;box-shadow:none}}
 html[data-ui=new] .game-art .bars{gap:2px;padding-top:0}
 html[data-ui=new] .game-art .bars .bar:not(.bond){height:20px;--from:6%;--to:94.5%}
 html[data-ui=new] .game-art .bars .bar b{font-size:12px;line-height:1;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 3px #000}
@@ -43,7 +51,7 @@ html[data-ui=new] .game-art .bars .bar.guilt{--frame:var(--ui-meter-guilt-frame)
 html[data-ui=new] .game-art .bars .bar.courage.full i::before{filter:brightness(1.25)}
 html[data-ui=new] .game-art .bars .bar.courage.burst i::before{filter:hue-rotate(-85deg) brightness(1.3)}
 html[data-ui=new] .game-art .bars .bar.guilt.crack i::before{filter:brightness(1.35) saturate(1.2)}
-html[data-ui=new] .game-art #hud[data-character=angel] .bars .bar.guilt{filter:hue-rotate(48deg)}
+html[data-ui=new] .game-art #hud[data-character=angel] .bars .bar.guilt{--tint:hue-rotate(48deg);filter:var(--tint)}
 html[data-ui=new] .game-art #hud[data-character] #guilt-fill{background:none}
 html[data-ui=new] .game-art #boss-bar .bar{--from:6.2%;--to:94.5%;--frame:var(--ui-meter-boss-frame);--fill:var(--ui-meter-boss-fill);height:22px}
 html[data-ui=new] .game-art #boss-bar .boss-meter-name{clip-path:none;border:0;background:var(--ui-boss-nameplate) center/100% 100% no-repeat;padding:6px 30px 7px;color:#fff6dc;font-size:14px;letter-spacing:.04em}

@@ -38,7 +38,7 @@
   });
   var link = document.createElement('link');
   link.rel = 'stylesheet';
-  waits.push(load(link, 'href', 'css/ui-comic.css?v=' + VERSION));
+  waits.push(load(link, 'href', 'css/ui-comic.css?v=20261228bar'));
   document.head.append(link);
 
   // 選關卡片的縮圖跟著原本的關號走，關卡清單本身不改。
