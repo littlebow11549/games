@@ -2,7 +2,7 @@
 Coordinates are read on a copy of the sheet 1500 px wide. Side view: +Z to the right, used for both flanks."""
 import os
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from glbkit import Mesh, chamfer_box, light, save_glb
 
 REF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../ref')
@@ -103,3 +103,14 @@ def rbox(m, sheet, lo, hi, faces, bevel=.015, skip='', shade=1.0):
         if r: u, w = w, u
         return sheet.tex(v, x0 + u * (x1 - x0), y1 - w * (y1 - y0))
     chamfer_box(m, lo, hi, uv, bevel, skip, shade)
+
+
+def bleed(s, name, paper=(205, 200)):
+    """Carry the stone out over the paper around the silhouette, so no edge can pick up the background."""
+    ox, oy, z, b = s.at[name]; box = [round(v) for v in (ox + b[0] * z, oy + b[1] * z, ox + b[2] * z, oy + b[3] * z)]; im = s.atlas.crop(box); a = np.asarray(im).astype(int)
+    paper = (a[..., 0] > paper[0]) & (a[..., 1] > paper[1]); keep = np.asarray(Image.fromarray((~paper * 255).astype('u1')).filter(ImageFilter.MinFilter(7))) > 0; a = a.copy()
+    for _ in range(80):
+        if keep.all(): break
+        for ax, d in ((0, 1), (0, -1), (1, 1), (1, -1)):
+            near = np.roll(keep, d, ax) & ~keep; a[near] = np.roll(a, d, ax)[near]; keep |= near
+    s.atlas.paste(Image.fromarray(a.clip(0, 255).astype('u1')), box[:2])

@@ -3,7 +3,7 @@ Front +Z, base at y=0. The crown of the tree comes from the game's own leaves.""
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from viewkit import Sheet, Mesh, chamfer_box, lathe, light, prism, save_glb
+from viewkit import Sheet, Mesh, bleed, chamfer_box, lathe, light, prism, save_glb
 A = np.array; out = lambda f: os.path.join(sys.argv[1], f)
 
 
@@ -20,17 +20,6 @@ def arch():
         for f in (0, 1): prism(m, s, pts if not f else [(851 - x, y) for x, y in pts], -.39, .39, edge, bevel=.09)
     prism(m, s, [(379, 24), (386, 16), (466, 16), (474, 24), (456, 109), (448, 116), (404, 116), (396, 109)], -.46, .46, edge, bevel=.07)
     save_glb(out('forest-arch.glb'), 'forest-arch', m, s.atlas, lift=.88)
-
-
-def bleed(s, name):
-    """Carry the stone out over the paper around the silhouette, so no edge can pick up the background."""
-    ox, oy, z, b = s.at[name]; box = [round(v) for v in (ox + b[0] * z, oy + b[1] * z, ox + b[2] * z, oy + b[3] * z)]; im = s.atlas.crop(box); a = np.asarray(im).astype(int)
-    paper = (a[..., 0] > 205) & (a[..., 1] > 200); keep = np.asarray(Image.fromarray((~paper * 255).astype('u1')).filter(ImageFilter.MinFilter(7))) > 0; a = a.copy()
-    for _ in range(80):
-        if keep.all(): break
-        for ax, d in ((0, 1), (0, -1), (1, 1), (1, -1)):
-            near = np.roll(keep, d, ax) & ~keep; a[near] = np.roll(a, d, ax)[near]; keep |= near
-    s.atlas.paste(Image.fromarray(a.clip(0, 255).astype('u1')), box[:2])
 
 
 def rock(i, y0, y1, stones):

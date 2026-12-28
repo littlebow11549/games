@@ -149,7 +149,17 @@ const MORE_PROPS={
     islands:['a','b','c'].map(k=>({glb:`eye-props/forest-rock-${k}.glb`,w:4.2,d:2.2,h:2,min:3.2}))},
   '1-3':{swap:{'1-3-tripo-dais':'eye-props/assembly-stage.glb'}},
   '1-4':{swap:{'1-4-tripo-mirror':'eye-props/gate-mirror.glb'}},
-  '3-1':{decor:EYE_THEMES['3-1'].decor.map(d=>/gold-teller/.test(d.glb)?{...d,glb:'eye-props/lobby-desk.glb',w:2.6,d:1.1,h:1}:d)},
+  '1-0':{swap:{'cloud-bed':'eye-props/dorm-bed.glb'}},
+  // The counter stands against the east wall and the south lift looks back into the room, so both are turned.
+  '3-0':{swap:{south_elevator_facade:{glb:'eye-props/elevator.glb',yaw:Math.PI}}},
+  '3-2':{swap:{'pantry-counter':{glb:'eye-props/kitchenette.glb',w:3.1,d:1.1,yaw:-Math.PI/2}}},
+  '3-3':{swap:{'3-3-tripo-meeting-table':'eye-props/meeting-table.glb','office-projector-wall':'eye-props/projection-screen.glb'},
+    islands:EYE_THEMES['3-3'].islands.map(o=>/meeting-table/.test(o.glb)?{...o,glb:'eye-props/meeting-table.glb'}:o)},
+  '3-4':{swap:{'message-wall':'eye-props/message-wall.glb'}},
+  '3-5':{swap:{'executive-desk-perch':'eye-props/executive-desk.glb'}},
+  '3-7':{swap:{'frosted-bay':'eye-props/frosted-bay.glb','north-alcove-divider-W':'eye-props/frosted-bay.glb','north-alcove-divider-E':'eye-props/frosted-bay.glb'}},
+  '4-1':{swap:{'crystal-rib':'eye-props/crystal-ribs.glb','finale-obsidian-throne':'eye-props/obsidian-throne.glb'},decor:EYE_THEMES['4-1'].decor.map(d=>/crystal-rib/.test(d.glb)?{...d,glb:'eye-props/crystal-ribs.glb',h:3.2}:d)},
+  '3-1':{swap:{elevator:'eye-props/elevator.glb'},decor:EYE_THEMES['3-1'].decor.map(d=>/gold-teller/.test(d.glb)?{...d,glb:'eye-props/lobby-desk.glb',w:2.6,d:1.1,h:1}:d)},
 };
 // Desks and bookcases are shared by many stages: fixed ones are swapped, those lined up along the walls change model.
 const DESK={glb:'eye-props/office-desk.glb',unit:[2.6,1.6]},CASE='eye-props/bookcase.glb';

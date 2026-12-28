@@ -51,7 +51,8 @@ test('the approved props are the default, ?props=old goes back, they keep their 
   assert.ok(!JSON.stringify(off).includes('eye-props/'));
   // file: width, height, depth, triangle ceiling
   const plan={'village-house':[4.5,5,6.5,8000],'stone-bleachers':[10,2.75,4.6,6000],'court-hoop':[3.4,5.8,1.6,4000],'village-well':[1.1,2.6,1.1,4000],'village-stall':[3.1,2.8,1.9,4000],'lobby-clock':[1.1,3.2,1,5000],'lobby-desk':[3.2,1.1,1.4,5000],
-    'assembly-stage':[10,1.5,3.1,6000],'gate-mirror':[2.6,4.4,.7,6000],'ancient-tree':[4,7,4,7000],'office-desk':[2.6,1.35,1.6,3000],bookcase:[2.6,2.5,.7,2500],'forest-arch':[4.2,4.4,1.2,6000],'forest-rock-a':[4.2,2,2.2,2500],'forest-rock-b':[4.2,2,2.2,2500],'forest-rock-c':[4.2,2,2.2,2500]};
+    'assembly-stage':[10,1.5,3.1,6000],'gate-mirror':[2.6,4.4,.7,6000],'ancient-tree':[4,7,4,7000],'office-desk':[2.6,1.35,1.6,3000],bookcase:[2.6,2.5,.7,2500],'forest-arch':[4.2,4.4,1.2,6000],'forest-rock-a':[4.2,2,2.2,2500],'forest-rock-b':[4.2,2,2.2,2500],'forest-rock-c':[4.2,2,2.2,2500],
+    kitchenette:[3.1,2,1.1,6000],'meeting-table':[1.24,1.35,2.8,5000],'projection-screen':[4.1,3.4,.3,5000],'message-wall':[7.7,2.8,.43,6000],'executive-desk':[6.6,1.6,2.05,8000],'frosted-bay':[2.1,1.85,1.6,5000],'crystal-ribs':[2.2,3.2,3.8,8000],'obsidian-throne':[5.6,2.8,1.4,8000],elevator:[5.4,3.2,.52,4000],'dorm-bed':[1.6,1.33,2.8,5000]};
   const used=new Set([...JSON.stringify(on).matchAll(/eye-props\/([\w-]+)\.glb/g)].map(m=>m[1]));
   assert.deepEqual([...used].sort(),Object.keys(plan).sort());
   for(const name of used){

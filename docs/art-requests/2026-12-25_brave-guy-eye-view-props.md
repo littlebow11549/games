@@ -131,3 +131,18 @@ P08、P09：程式建模，0 點，同樣用 `?props=next` 預覽，正式版不
 P16 辦公桌組 `office-desk.glb`（754 面，206 KB）與 P17 書櫃 `bookcase.glb`（1,012 面，199 KB）也接進 `?props=next`，3-0～3-7 與 1-0 共用。長型占地會自動排成幾張桌子或兩排書櫃，不再拉長變形，碰撞範圍不變。對照圖 `docs/handoffs/brave-atmo/office-props.jpg`。1-0 的宿舍拱形書架維持原樣。
 
 2026-12-28：使用者同意，P05、P06、P07、P16、P17、P20、P21 換正式版；並交代這批道具做好測過就直接上線。`?props=old` 仍可退回全部舊道具。
+
+### 2026-12-28 最後八組建模，直接換正式版（使用者交代一次做完一次上，0 點）
+
+| 編號 | 關卡 | 檔案 | 三角面 | 大小 |
+|---|---|---|---|---|
+| P10 茶水間 | 3-2 | `kitchenette.glb` | 1,402 | 232 KB |
+| P11 會議桌、投影牆 | 3-3 | `meeting-table.glb`、`projection-screen.glb`（螢幕獨立材質） | 824、140 | 154、89 KB |
+| P12 留言牆 | 3-4 | `message-wall.glb` | 654 | 221 KB |
+| P13 老闆桌 | 3-5 | `executive-desk.glb` | 1,206 | 259 KB |
+| P14 霧面隔間 | 3-7 | `frosted-bay.glb`（玻璃獨立材質） | 572 | 118 KB |
+| P15 水晶肋、王座 | 4-1 | `crystal-ribs.glb`、`obsidian-throne.glb`（綠光發光圖） | 334、422 | 139、153 KB |
+| P18 電梯門 | 3-0、3-1 | `elevator.glb` | 460 | 172 KB |
+| P19 宿舍床 | 1-0 | `dorm-bed.glb` | 1,126 | 183 KB |
+
+P01～P21 全部完成。P14 依遊戲實際占地做成 2.1 × 1.6 公尺，不是表上的 3.6 × 5.1。走道與碰撞不變，`?props=old` 退回全部舊道具。對照圖：`docs/handoffs/brave-atmo/office-props-2.jpg`、`office-props-3.jpg`、`lair-props.jpg`。實體手機未測。
