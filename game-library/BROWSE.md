@@ -58,6 +58,10 @@
 - [E46 四獸對照與雙模式戰鬥動作](../game-library/records/scene-motion-four/record.json) · 原件 · [下載](../game-library/records/scene-motion-four/asset.mp4)
 - [E46 燭龍頭身、蓄力、三連擊與倒地對照](../game-library/records/scene-motion-master/record.json) · 原件 · [下載](../game-library/records/scene-motion-master/asset.mp4)
 - [沿用場景材質的載入動畫與目的地指示](../game-library/records/shared-load-frames/record.json) · 筆記
+- [巨鯊狂襲｜兩款 3D 原始及 V2 完整交付包](../game-library/records/sharkrush-3d-source-v2/record.json) · 原件 · [下載](../game-library/records/sharkrush-3d-source-v2/asset.zip)
+- [巨鯊狂襲｜9 秒三段動作追逐預演 V2](../game-library/records/sharkrush-chase-preview-v2/record.json) · 原件 · [下載](../game-library/records/sharkrush-chase-preview-v2/asset.mp4)
+- [巨鯊狂襲｜胖鯊 V2 真實模型及三動作](../game-library/records/sharkrush-fatshark-v2/record.json) · 原件 · [下載](../game-library/records/sharkrush-fatshark-v2/asset.glb)
+- [巨鯊狂襲｜快艇 V2 亮橘雙座模型](../game-library/records/sharkrush-speedboat-v2/record.json) · 原件 · [下載](../game-library/records/sharkrush-speedboat-v2/asset.glb)
 - [有號遮罩分離邊光與場景景深](../game-library/records/signed-focus-mask/record.json) · 筆記
 - [骨架表面漸細毛束](../game-library/records/skinned-taper-locks/record.json) · 筆記
 - [天際行者｜日系動畫直向試作，退件](../game-library/records/skybound-anime-phone-retired/record.json) · 原件 · [下載](../game-library/records/skybound-anime-phone-retired/asset.png)

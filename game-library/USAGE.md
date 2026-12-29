@@ -168,3 +168,8 @@
 | M39 | 日系動畫橫向試作，退件 | - | skybound-anime-wide-retired | 研究 | 研究 | 研究 | 研究 | 研究 | 研究 | 供跨作對照人物尺度與城市可讀性。原圖已退，勿採用。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M40 | 日系動畫直向試作，退件 | - | skybound-anime-phone-retired | 研究 | 研究 | 研究 | 研究 | 研究 | 研究 | 供跨作查獨立手機構圖。原圖已退，勿採用。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M41 | 動畫雲層試作，停用 | - | skybound-anime-sky-retired | 研究 | 研究 | 研究 | 研究 | 研究 | 研究 | 各作僅對照大氣層次。原圖已退，勿採用。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+
+| SHARK01 | 胖鯊三道鰓與真實下顎骨架 | - | sharkrush-fatshark-v2 | 不適用 | 適用 | 適用 | 適用 | 適用 | 適用 | Shark Rush 實際製作：局部拓撲與 UV 修正、真實下顎及三段動作；其它 3D 只取方法，平面棋盤不適用。 [交接](../docs/handoffs/2026-12-29-sharkrush-models-v2.md) |
+| SHARK02 | 快艇雙座引擎蓋與 UV 保護減面 | - | sharkrush-speedboat-v2 | 不適用 | 適用 | 適用 | 適用 | 適用 | 適用 | Shark Rush 實際製作：保留兩具閉合網格、條紋 UV 與投影；其它遊戲只在新硬表面模型有需求時採用。 [交接](../docs/handoffs/2026-12-29-sharkrush-models-v2.md) |
+| SHARK03 | 模型原件／候選工程歸檔 | - | sharkrush-3d-source-v2 | 適用 | 適用 | 適用 | 適用 | 適用 | 適用 | 本案實際歸檔，母模、衍生件和證據分開。既有各作不移植模型，只沿用驗收方法。 [交接](../docs/handoffs/2026-12-29-sharkrush-models-v2.md) |
+| SHARK04 | 三段追逐模型預演 | - | sharkrush-chase-preview-v2 | 不適用 | 適用 | 適用 | 適用 | 適用 | 適用 | 本作 9 秒實際 GLB 連續預演和重新匯入驗證，未接正式遊戲，其他 3D 作品可取同尺度動作驗證方法。 [交接](../docs/handoffs/2026-12-29-sharkrush-models-v2.md) |
