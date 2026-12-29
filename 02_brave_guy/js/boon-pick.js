@@ -1,5 +1,5 @@
 // The screen that offers three cards. Tap one to look at it, then confirm, so a tap left over from the fight picks nothing.
-import { CARDS, GROUPS, POINTS } from './boons.js?v=20261229pick1';
+import { CARDS, GROUPS, POINTS } from './boons.js?v=20261229pick3';
 const ATLAS = { dash: [2, 0], ki: [0, 1], quake: [1, 1], dodge: [1, 0], gem: [0, 2] };
 const SHIELD = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 41 11v12c0 10-7 16-17 20C14 39 7 33 7 23V11Z" fill="#e92020" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M24 11 35 15v8c0 7-4 11-11 14Z" fill="#fff" opacity=".9"/></svg>';
 export function boonIcon(icon) {
@@ -8,6 +8,9 @@ export function boonIcon(icon) {
   return i;
 }
 export const boonName = (id, level, say) => say(CARDS[id].name) + (level > 1 ? ' ＋' : '');
+
+/** Fetch the pictures while the stage before a pick is still being played. */
+export const warmBoonArt = () => ['ui/gui-v2/brave_guy_gui_modal_panel.webp', 'ui/gui-v2/brave_guy_gui_hero_card_unselected.webp', 'ui/gui-v2/brave_guy_gui_hero_card_selected.webp', 'ui/gui-v2/brave_guy_gui_hero_portrait_angel.webp', 'ui/ar116-item/glyph_empty_v3.png', 'icons/brave_guy_skill04_勇氣超人_原版2D技能圖集.webp', 'icons/brave_guy_ui35_鎖定治療圖集.webp'].forEach(f => { new Image().src = 'assets/runtime/pic/' + f; });
 
 export function askBoon({ ids, boons, tr, sfx = () => {} }) {
   const say = line => tr(...line);

@@ -39,9 +39,9 @@ export function effects({ picks }) {
   return Object.freeze({ dash: picks.dash || 0, split: picks.split ? 1 + picks.split * 2 : 0, quake: 1 + .25 * (picks.quake || 0), hurt: picks.thick ? .88 : 1, heal: picks.breath ? .2 : 0,
     dodge: picks.quick ? .75 : 1, extra: picks.longer ? 4 : 0, items: picks.pocket ? 2 : 1, bond: picks.bond ? 1.25 : 1 });
 }
-/** Runs with cards get their own campaign table; a single stage played with cards stays off the stage table. */
+/** Runs with cards get their own campaign table, runs without (time attack) keep the old one; a single stage played with cards stays off the stage table. */
 export function separateRecords(runs, active) {
   const record = runs.record.bind(runs);
-  runs.record = (key, entry) => key.includes('.total.') ? record(key.replace('.v3.total.', '.v4.total.'), entry) : active() ? { ...record(key, { ...entry, eligible: false }), boons: true } : record(key, entry);
+  runs.record = (key, entry) => !active() ? record(key, entry) : key.includes('.total.') ? record(key.replace('.v3.total.', '.v4.total.'), entry) : { ...record(key, { ...entry, eligible: false }), boons: true };
   return runs;
 }

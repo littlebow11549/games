@@ -30,8 +30,8 @@ async function prepareScene(id){
   stagePack={id,pack};
 }
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261227rush1';
-import { NONE as NO_BOON, CARDS as BOON_CARDS, cleanBoons, count as boonCount, owed as boonOwed, deal as dealBoons, take as takeBoon, effects as boonEffects, separateRecords } from './boons.js?v=20261229pick1';
-import { askBoon, boonName } from './boon-pick.js?v=20261229pick1';
+import { NONE as NO_BOON, POINTS as BOON_POINTS, cleanBoons, owed as boonOwed, deal as dealBoons, take as takeBoon, effects as boonEffects, separateRecords } from './boons.js?v=20261229pick3';
+import { askBoon, boonName, warmBoonArt } from './boon-pick.js?v=20261229pick3';
 import {createBossNext} from './boss-next.js?v=20261229boss3';
 import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261227rush1';
 import { angelText } from './angel-language.js?v=20261227rush1';
@@ -393,8 +393,9 @@ save.tips=Array.isArray(save.tips)?save.tips:save.cleared.length>1||save.rounds>
 restoreEnding(save,STAGES.at(-1).id);
 save.secretCharacters=Array.isArray(save.secretCharacters)?[...new Set(save.secretCharacters.filter(id=>['angel','nightmare'].includes(id)))]:[];
 const runs = new RunRecords({getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)});
-// ---------- 每區打完三選一強化（預覽：?pick=on）----------
-const BOONS_ON = new URLSearchParams(location.search).get('pick') === 'on';
+// ---------- 每區打完三選一強化（正式版；?pick=off 關掉比對；評測模式要加 ?pick=on，才不會打斷其他檢查頁）----------
+const pickParam = new URLSearchParams(location.search).get('pick');
+const BOONS_ON = DEV_ALL ? pickParam === 'on' : pickParam !== 'off';
 let boon = NO_BOON; // 這一關生效的強化；只有接著往下玩的旅程才有，重打已通過的關卡沒有
 if (BOONS_ON) { save.boons = cleanBoons(save.boons); separateRecords(runs, () => boon !== NO_BOON); }
 const tr=(zh,en,ja)=>words(lang,zh,en,ja);
@@ -808,6 +809,7 @@ function startStage(index, character=null) {
   const journey = BOONS_ON && selectedCharacter === 'brave' && Boolean(STAGES[index]) && !save.cleared.includes(STAGES[index].id) && !jumpedAhead(index);
   boon = journey ? boonEffects(save.boons) : NO_BOON;
   const pickAt = journey && boonOwed(save.boons, save.cleared);
+  if (journey && BOON_POINTS.includes(STAGES[index].id)) warmBoonArt();
   if (pickAt) return pickBoon(pickAt).then(() => startStage(index, selectedCharacter));
   const stageId=STAGES[index]?.id;
   if(!stageId)return;
@@ -4194,5 +4196,5 @@ if (DEV_ALL) {
   });
   if (new URLSearchParams(location.search).has('check')) import('./scene-check.js?v=20261229view2');
   if (new URLSearchParams(location.search).get('boss') === 'next') import('./boss-check.js?v=20261229boss3');
-  if (BOONS_ON) import('./pick-check.js?v=20261229pick1');
+  if (BOONS_ON) import('./pick-check.js?v=20261229pick3');
 }

@@ -46,12 +46,14 @@ test('runs with cards never touch the old tables', () => {
   on = true; runs.start(1, 1); runs.tick(40); const stage = runs.clear(1, true); assert.equal(stage.ranked, false); assert.equal(stage.boons, true);
   assert.equal(runs.result.ranked, true, 'the journey itself still ranks'); assert.equal(runs.result.seconds, 90);
   assert.deepEqual([...data.keys()].sort(), ['braveguy.records.v2.stage.1.0', 'braveguy.records.v4.total.1']);
+  on = false; runs.reset(); runs.start(0, 1); runs.tick(80); runs.clear(0, true);
+  assert.ok(data.has('braveguy.records.v3.total.1'), 'time attack without cards keeps the old table');
 });
 test('a faster bond scales gains, not losses', () => {
   const b = createBond(); b.gain = 1.25; b.add('hit', 40); assert.equal(b.value, 50); b.add('hurt'); assert.equal(b.value, 45);
 });
-test('the release has no trace of the cards until ?pick=on', () => {
+test('the cards are in the release; review pages stay free of them unless asked', () => {
   const main = fs.readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
-  assert.match(main, /const BOONS_ON = .*get\('pick'\) === 'on'/); assert.match(main, /const journey = BOONS_ON && selectedCharacter === 'brave'/);
+  assert.match(main, /const BOONS_ON = DEV_ALL \? pickParam === 'on' : pickParam !== 'off'/); assert.match(main, /const journey = BOONS_ON && selectedCharacter === 'brave'/);
   assert.match(main, /if \(BOONS_ON\) import\('\.\/pick-check\.js/); assert.doesNotMatch(main, /^import .*pick-check/m);
 });
