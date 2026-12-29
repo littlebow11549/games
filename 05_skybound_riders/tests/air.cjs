@@ -53,11 +53,18 @@ const prefix=process.env.SR_PREFIX||('air-'+study+'-');
   console.log('RMS',beforeMute,muted,afterMute);
   assert(beforeMute>.0001&&muted<.00001&&afterMute>.0001);
   const before=await p.evaluate(()=>srAir.session.f.distance);
-  for(const v of ['head','third','first']){
-    if(mobile)await click('view');else await p.keyboard.press('v');
+  for(const v of ['third','first']){
+    if(mobile)await p.locator('[data-camera-choice="'+v+'"]').tap();else await p.keyboard.press('v');
+    assert.equal(await p.locator('.viewBar [aria-pressed=true]').getAttribute('data-camera-choice'),v);
     assert.equal(await p.evaluate(()=>srAir.session.options.view),v);
     await shot(v);
   }
+  assert.equal(await p.evaluate(()=>srAir.session.f.distance),before);
+  await click('pause');await click('help');
+  await p.locator('.views [data-view=head]').click();await p.locator('.done').click();
+  await click('start');await step(0);await shot('head');
+  assert.equal(await p.evaluate(()=>srAir.session.options.view),'head');
+  await p.locator('[data-camera-choice=first]').click();
   assert.equal(await p.evaluate(()=>srAir.session.f.distance),before);
   if(mobile){
     const r=await p.locator('[data-stick]').boundingBox();

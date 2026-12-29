@@ -40,10 +40,10 @@ medium|中|Medium|中
 low|低|Low|低
 view|飛行視角|Camera|視点
 viewKey|切換視角|Switch view|視点切替
-third|全身追尾|Chase|全身追尾
-head|頭後近景|Over the head|頭上視点
+third|第三人稱|Third person|三人称
+head|頭後近景|Close chase|近接追従
 first|第一人稱|First person|一人称
-viewHelp|點鏡頭或按 V，切換第一人稱、頭後近景與全身追尾。|Tap the camera or press V for first person, over the head and chase views.|カメラボタンか V で、一人称・頭上視点・全身追尾を切り替えます。
+viewHelp|點鏡頭或按 V 在第一人稱與第三人稱之間切換。可在設定選擇頭後近景。|Tap the camera or press V to switch between first and third person. Close chase is available in Settings.|カメラボタンか V で、一人称と三人称を切り替えます。近接追従は設定で選べます。
 motion|降低動態效果|Reduce motion|動きを抑える
 audio|音效|Sound effects|効果音
 volume|音量|Volume|音量

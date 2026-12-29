@@ -74,7 +74,7 @@ function round(x, power) {
 // Reserve enough capacity per quality tier to avoid reallocations during
 // loading. The dynamic builder can grow these as the models evolve.
 const vertexBudgets = {
-  pilot: [12288,18944,24064], blade: [8704,15104,21248],
+  viewArms: [7104,11904,18304], pilot: [12288,18944,24064], blade: [8704,15104,21248],
   angel: [10496,21760,30976], psy: [10240,18176,24064], armor: [10240,14336,18176]
 };
 

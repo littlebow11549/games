@@ -54,11 +54,11 @@ function set(p){
 }
 function drawTools(){
   const audio=button('mute',settings.audio?'audio':'mute',t('soarEar')+' · '+t(settings.audio?'on':'off'),'aria-pressed="'+settings.audio+'"');
-  const prev=playing()?`<div class="location">${icon('pin')}${name(selected)}</div>`:`<a class="back" href="${path}">${icon('back')}${t('soarBack')}</a>`;
-  const next=nextView(settings.view);
-  const view=button('view',next==='first'?'sight':next,t('soarUse')+' · '+t(next)+' (V)');
-  tools.innerHTML=prev+'<div class="icons">'+audio+
-    (playing()?view+button('hide','sight',t(hide?'soarShow':'soarHide')+' (H)'):button('help','help',t('soarHelp'))) +
+  const prev=playing()?`<div class="location">${icon('pin')}${name(selected)}</div>`:`<a class="back" href="${path}" aria-label="${t('soarBack')}" title="${t('soarBack')}">${icon('back')}<span>${t('soarBack')}</span></a>`;
+  const option=v=>`<button type="button" data-camera-choice="${v}" aria-pressed="${settings.view===v}" title="${t(v)}${mobile?'':' (V)'}">${icon(v==='first'?'sight':v)}<span>${t(v)}</span></button>`;
+  const pair=`<div class="viewBar" role="group" aria-label="${t('soarUse')}">${option('first')}${option('third')}</div>`;
+  tools.innerHTML=prev+pair+'<div class="icons">'+audio+
+    (playing()?button('hide','sight',t(hide?'soarShow':'soarHide')+' (H)'):button('help','help',t('soarHelp'))) +
     (document.fullscreenEnabled&&!mobile?button('full',document.fullscreenElement?'shrink':'expand',t('soarFull')):'')+
     (playing()?button('pause','pause',t('pause')+' (Esc)'):'')+'</div>';
 }
@@ -114,7 +114,7 @@ function view(v){
   if(!session)return;
   session.options.view=v;
   session.chase.reset=true;
-  if(playing())notify(t(v));
+  if(playing()){notify(t(v));tools.dataset.view=v;}
   else drawPanel();
   if(frozen||!playing())paint(0);
 }
@@ -199,6 +199,7 @@ $('shell').addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(!b)return;
   if(b.hasAttribute('data-spot')){select(Number(b.dataset.spot));return;}
+  if(b.dataset.cameraChoice){if(b.dataset.cameraChoice!==settings.view)view(b.dataset.cameraChoice);return;}
   if(b.hasAttribute('data-view')){view(b.dataset.view);return;}
   switch(b.dataset.action){
     case 'start':start();break;
@@ -206,7 +207,6 @@ $('shell').addEventListener('click',e=>{
     case 'retry':location.reload();break;
     case 'mute':mute();break;
     case 'hide':instruments();break;
-    case 'view':view(nextView(settings.view));break;
     case 'help':help=!help;drawPanel();break;
     case 'reduce':
       settings.reduced=!settings.reduced;save();

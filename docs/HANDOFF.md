@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[SR-01 至 08 天際行者｜第 05 款 R3 台北試飛，體感風聲及三視角，AR-122 Kevin 待接件](handoffs/2026-12-29-skybound-riders.md)
+[SR-01 至 08 天際行者｜第 05 款 R4 台北試飛，第一／第三人稱一鍵切換與手臂，AR-122 Kevin 待接件](handoffs/2026-12-29-skybound-riders.md)
 
 [AR-122 天際行者｜Kevin 五位飛行者建模交接，待接件，SR-02b 先驗飛行姿勢與眼位](handoffs/2026-12-29-skybound-kevin.md) · [需求單及十張原稿](art-requests/2026-12-29_skybound-riders_characters.md)
 

@@ -1,6 +1,7 @@
-export const VERSION = '0.2.0';
-export const VIEWS=['first','head','third'];
-export const nextView=key=>VIEWS[(VIEWS.indexOf(key)+1)%VIEWS.length];
+export const VERSION = '0.4.0';
+export const VIEWS=['first','third','head'];
+// The two main perspectives are one tap apart. The close camera is optional.
+export const nextView=key=>key==='third'?'first':'third';
 export const GAME_ID = 'skybound-riders';
 export const MODES = ['free','race','mission','survive'];
 export const MAPS = ['taipei','shanghai','tokyo','hollywood','wild'];

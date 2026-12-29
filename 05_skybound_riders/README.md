@@ -33,12 +33,13 @@ node tests/scenes.cjs
 
 `python3 tools/pack.py <獨立輸出目錄>` 產生隔離私測包。僅打包中心與第 05 款的執行內容，其他四作連回原站。正式環境不會因打包而改動。
 
-## 飛越台北　R3
+## 飛越台北　R4
 
-在 `/05_skybound_riders/flight/` 直接從空中起飛，或傳 `?from=high`、`?from=dive`、`?from=river`。可加 `lang=zh-Hant|en|ja` 或 `view=first|head|third`，以 & 連接。支援觸控、方向鍵、V 換視角、H 收儀表、M 風聲、Esc 暫停。初次使用以第一人稱開始。畫面上的「全部模式」返回五角色版本。此入口不寫入分數。
+在 `/05_skybound_riders/flight/` 直接從空中起飛，或傳 `?from=high`、`?from=dive`、`?from=river`。可加 `lang=zh-Hant|en|ja` 或 `view=first|head|third`，以 & 連接。支援觸控、方向鍵、V 在第一人稱和第三人稱間直接切換、H 收儀表、M 風聲、Esc 暫停。初次使用以第一人稱開始。`?view=first` 與 `?view=third` 均支援直接開場。試飛上方兩個文字按鈕或鍵盤 V 即時切換。頭後近景留在「操作」，原五人版從「設定」選擇。第一人稱依側傾及拉起加速度帶入雙臂。畫面上的「全部模式」返回五角色版本。此入口不寫入分數。
 
 使用專案的 Node 和 Playwright 環境，在本目錄執行。
 
+- `node tests/arms.mjs` 檢查 3 畫質、5 比例、37 關節和肩肘腕距離。`node tests/toggle.cjs pc` 及 `node tests/toggle.cjs mobile` 實測雙向切換，`SR_SWITCH=1 node tests/capture.cjs` 固定步進擷取同一次飛行的視角切換。
 - `node tests/soar.mjs` 驗證庇蔽、風聲方向、三起點、飛行及抬頭接手。
 - `node tests/air.cjs pc`，另以 `phone`、`portrait` 模擬手機。`tests/flyby.cjs` 取同機位場景。
 - `SR_STUDY=1 node tests/perf.cjs` 量測實際 requestAnimationFrame 間隔。若使用測試啟動器，其 SwiftShader 結果只代表軟體轉譯。

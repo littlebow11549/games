@@ -6,7 +6,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const width=+(process.env.SR_W||960),height=+(process.env.SR_H||540);
 const fps=+(process.env.SR_FPS||24),quality=process.env.SR_QUALITY||'medium';
-const cuts=[{from:0,seconds:3.5},{from:1,seconds:7.75},{from:2,seconds:6.25}];
+const angles=!!process.env.SR_SWITCH;
+const cuts=angles?[{from:1,seconds:8.25}]:[{from:0,seconds:3.5},{from:1,seconds:7.75},{from:2,seconds:6.25}];
 const dry=!!process.env.SR_AUDIO_ONLY,rate=48000;
 const write=(name,data)=>fs.writeFileSync(path.join(out,name),data);
 const first=+(process.env.SR_BEGIN||0),last=+(process.env.SR_END||Infinity);
@@ -68,19 +69,26 @@ async function wind(page,rows){
     for(let i=0;i<Math.round(seconds*fps);i++){
       const n=rows.length,t=i/fps,name=frameName(n);
       const render=!dry&&n>=first&&n<last;
-      const intent=from===0&&t>.32&&t<1.95?{turn:.083,pitch:-.145}:from===2&&t>4.96?{pitch:.19}:{};
+      // Actual player input switches perspective, with no reset between shots.
+      if(angles&&[0,1.75,4.25,6].includes(t))await p.keyboard.press('v');
+      const intent=angles&&t>=6.22&&t<7.38?{turn:-.86,pitch:.12}:from===0&&t>.32&&t<1.95?{turn:.083,pitch:-.145}:from===2&&t>4.96?{pitch:.19}:{};
       const [img,row]=await p.evaluate(({intent,fps,render,from})=>{
         srAir.step(1/fps,intent,render);
         const s=srAir.session,r=s.review.renderer;
         const frame=render?r.domElement.toDataURL('image/jpeg',.966).split(',')[1]:null;
         const {time,x,y,z,alt,hits,speed,roll,vertical}=s.f;
-        return [frame,{from,time,x,y,z,alt,speed,roll,vertical,hits,mix:readAirMix(s.f)}];
+        return [frame,{from,view:s.options.view,arms:!!s.arms?.root.visible,time,x,y,z,alt,speed,roll,vertical,hits,mix:readAirMix(s.f)}];
       },{intent,fps,render,from});
       if(img)write(name,Buffer.from(img,'base64'));
       rows.push({...row,intent});
       assert.equal(row.hits,0,'Contact at frame '+n);
       if(i%fps===0)console.log(name,'site',from,'t',t,'alt',row.alt.toFixed(1),'km/h',(row.speed*3.6).toFixed(1));
     }
+  }
+  if(angles&&!dry){
+    assert(rows.some(r=>r.view==='first'&&r.arms));
+    assert(rows.some(r=>r.view==='third'&&!r.arms));
+    assert(!rows.some(r=>r.view==='third'&&r.arms));
   }
   const audio=await wind(p,rows);
   const meta={type:'fixed-step WebGL canvas',width,height,fps,quality,rate,cuts,audio,rows};

@@ -111,3 +111,27 @@ body[data-phase=flying]{--x:max(2.4vw,env(safe-area-inset-left));--r:max(2.4vw,e
 @media(max-width:640px) and (orientation:landscape){.mobile #metrics{bottom:calc(var(--b) + 48px)}}
 @media(max-width:400px) and (orientation:portrait){.icons .tool{width:40px}.location{height:43px}.helpEnd .done{min-width:70px}}
 .reduced *{transition:none!important;animation:none!important}
+
+/* Keep both perspectives in reach without hiding them behind an icon. */
+.viewBar{display:flex;align-items:center;gap:2px;margin-left:auto;margin-right:10px;padding:3px;background:var(--glass);border:1px solid #eafaff4a;border-radius:28px;box-shadow:0 3px 18px #07172524}
+.viewBar button{padding:0 14px;min-height:38px;border-radius:23px;gap:6px;letter-spacing:.03em;font-size:14px;color:#e3edf7;outline-offset:-3px}
+.viewBar button[aria-pressed=true]{color:#16283e;background:linear-gradient(#ffe5ae,#ffd887)}
+.viewBar .ico{height:17px;width:17px}
+@media(hover:hover){.viewBar button:not([aria-pressed=true]):hover{background:#ffffff25}}
+.quiet[data-phase="flying"] .viewBar{display:none}
+@media(max-width:750px),(max-height:490px){
+  .viewBar{margin-right:7px}
+  .viewBar button{font-size:13px;padding:0 10px;min-height:36px;letter-spacing:0}
+  .viewBar .ico{display:none}
+}
+@media(max-width:590px){
+  #tools .location,.back span,.icons [data-action="full"]{display:none}
+  #tools .back{padding:0;width:43px;height:43px}
+  .viewBar button{padding:0 9px}
+  :lang(en) .viewBar button{font-size:12px;padding:0 8px}
+}
+@media(max-width:365px){
+  .viewBar button{padding:0 7px;font-size:12px}
+  :lang(en) .viewBar button{font-size:11px;padding:0 5px}
+  .viewBar{margin-right:4px}
+}

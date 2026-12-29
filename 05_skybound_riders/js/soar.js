@@ -15,7 +15,7 @@ export function depart(session,index){
   f.reset(p);
   Object.assign(f,{takeoff:1,speed:p.speed,throttle:p.speed,pitch:p.pitch,vertical:Math.sin(p.pitch)*p.speed});
   f.flow={left:0,right:0,ceiling:0,ground:0,pressure:0,lean:0,pull:0,acceleration:0,
-    descending:p.pitch<-.25,sample:0,previous:p.speed,previousV:f.vertical,resistance:0,pass:0,clearance:200};
+    bankArm:0,liftArm:0,descending:p.pitch<-.25,sample:0,previous:p.speed,previousV:f.vertical,resistance:0,pass:0,clearance:200};
   chase.heading=p.yaw;chase.bank=0;chase.pitch=p.pitch;chase.reset=true;
   options.departure=index;
 }
@@ -29,6 +29,12 @@ export function senseAir(f,dt){
   a.acceleration=damp(a.acceleration,clamp(delta/82,-1,1),4,dt);
   a.pull=damp(a.pull,clamp(rise/105,-1,1),3.1,dt);
   a.lean=damp(a.lean,-f.roll,4.8,dt);
+  // React to the banking effort and positive vertical acceleration. A held
+  // climb settles, just as a level glide does. Keep this on the physics clock.
+  const lateral=clamp(f.turn*.57+a.lean*.72,-1,1);
+  const lift=smooth(.098,.309,a.pull);
+  a.bankArm=damp(a.bankArm,lateral,Math.abs(lateral)>Math.abs(a.bankArm)?7.1:5.3,dt);
+  a.liftArm=damp(a.liftArm,lift,lift>a.liftArm?10.7:4.4,dt);
   a.sample-=dt;
   if(a.sample<=0){
     a.sample=clamp(3.8/Math.max(20,f.speed),1/90,.075);

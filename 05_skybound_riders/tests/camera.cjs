@@ -32,13 +32,13 @@ const target=origin+'05_skybound_riders/';
       const start=await check('third','first');
       await snap(label+'-camera-third');
       const seen=[start.origin];
-      for(const [v,n] of [['first','head'],['head','third'],['third','first']]){
+      for(const [v,n] of [['first','third'],['third','first']]){
         await cycle();
         const x=await check(v,n);
         assert.equal(x.t,start.t);assert.equal(x.d,start.d);assert.notDeepEqual(x.origin,seen.at(-1));
         seen.push(x.origin);
         if(v!=='third')await snap(label+'-camera-'+v);
-        if(v==='head'&&touch){
+        if(v==='first'&&touch){
           for(const [width,height] of [[844,390],[390,844]]){
             await p.setViewportSize({width,height});
             await p.waitForFunction(r=>Math.abs(srReview.session.camera.aspect-r)<.001,width/height);
@@ -48,19 +48,19 @@ const target=origin+'05_skybound_riders/';
       }
       if(!touch){
         await p.keyboard.down('v');await p.keyboard.down('v');await p.keyboard.up('v');
-        await check('first','head');
+        await check('first','third');
         await p.keyboard.down('q');
         await p.evaluate(()=>srReview.step(.125));
         assert.equal(await p.evaluate(()=>srReview.session.chase.view),'third');
         await p.keyboard.up('q');await p.evaluate(()=>srReview.step(.125));
-        await check('first','head');
+        await check('first','third');
       }
       const click=k=>p.locator('[data-do="'+k+'"]').first().click();
       await click('pause');assert.equal(await p.locator('#game').getAttribute('data-page'),'pause');await click('settings');
       await p.selectOption('[data-pref=view]','head');
       await click('back');await click('resume');
       await p.evaluate(()=>srReview.step(.3,{turn:.54,pitch:.33,burst:true}));
-      await check('head','third');
+      await check('head','third');await snap(label+'-camera-head');
       assert.equal(await p.evaluate(()=>localStorage.getItem('skybound-riders.options.v1')),null);
       await p.goto(target);
       await p.locator('.title-stack').waitFor();

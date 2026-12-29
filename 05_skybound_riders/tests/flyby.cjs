@@ -4,6 +4,8 @@ const {launch,newPage,origin,out}=require('./browser.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const w=+(process.env.SR_W||768),h=+(process.env.SR_H||Math.round(w*9/16));
 const steps={
+  leftBank:[0,.69,{turn:-1}],rightBank:[0,.69,{turn:1}],rise:[2,.44,{pitch:1}],pull:[1,3.18],
+  small:[0,.52,{turn:.45}],late:[1,3.67],full:[0,.99,{turn:1}],
   skyline:[0,0], basin:[0,2.1], bank:[0,3.8,{turn:-.31,pitch:-.19,throttle:1}],
   dive:[1,1.04],mid:[1,3.6],close:[1,5.61],pass:[1,6.77],
   river:[2,2.13],span:[2,3.51],deck:[2,3.85],under:[2,4.04],exit:[2,4.85],left:[2,7.24]

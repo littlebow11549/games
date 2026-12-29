@@ -29,6 +29,8 @@ export async function createSession(renderer,options,emit=()=>{}){
   const ocean=makeOcean(scene,map,sky,quality,world);
   const rider=createRider(id,quality);
   scene.add(world.root,rider.root);
+  const arms=options.soar?(await import('./riders/view-arms.js')).makeViewArms(quality):null;
+  if(arms)scene.add(arms.root);
   const fx=createFx(scene,rider,id,quality,world,sky.weather);
   const f=new Flight(id,world,world.spawn,emit);
   const chase=new Chase(camera,f,world);
@@ -64,7 +66,9 @@ export async function createSession(renderer,options,emit=()=>{}){
     // Only the avatar receives dynamic shadows in the city. Skip an empty depth pass.
     if(options.soar)renderer.shadowMap.enabled=quality!=='low'&&rider.root.visible;
     fx.update(f,time,reduced,chase.view);
+    if(arms)arms.root.visible=false;
     ocean.update(time,f,camera,renderer);
+    if(arms&&chase.view==='first'&&f.flow)arms.update({f,camera,reduced});
     renderer.render(scene,camera);
   }
   function step(dt,intent){
@@ -76,9 +80,9 @@ export async function createSession(renderer,options,emit=()=>{}){
   function dispose(){
     if(disposed)return;
     disposed=true;
-    airspace?.dispose();fx.dispose();rider.dispose();world.dispose();ocean.dispose();sky.dispose();
+    airspace?.dispose();arms?.dispose();fx.dispose();rider.dispose();world.dispose();ocean.dispose();sky.dispose();
     scene.clear();renderer.renderLists.dispose();
   }
-  return {camera,scene,sky,world,rider,f,chase,goals,encounters,options,resize,step,draw,dispose,
+  return {camera,scene,sky,world,rider,arms,f,chase,goals,encounters,options,resize,step,draw,dispose,
     review:{scene,camera,renderer,THREE:T},get ratio(){return ratio;}};
 }

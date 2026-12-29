@@ -61,7 +61,7 @@ export function screen(state) {
            ${button('exit',t('exit'),'exit')}
          </div>
        </section>
-       <div class="version">R1 &nbsp; &nbsp; v${VERSION}${dev?' &nbsp; · &nbsp; '+t('training'):''}</div>
+       <div class="version">R4 &nbsp; &nbsp; v${VERSION}${dev?' &nbsp; · &nbsp; '+t('training'):''}</div>
       </section>`;
     case 'modes':return `
       <section class="page modes">${row('modeTitle','01')}
