@@ -1,5 +1,7 @@
 # 美術需求單（給 GPT）
 
+[AR-122 天際行者｜Kevin 五位飛行者建模、綁骨、動作（待製作）](2026-12-29_skybound-riders_characters.md) · [交接文本](../handoffs/2026-12-29-skybound-kevin.md)
+
 [AR-119 無盡之戰｜石破正式更新](2026-12-29_endless-war_revision3.md)
 
 [AR-118 無盡之戰：三維場景材質](2026-12-29_endless-war_surfaces.md)
@@ -179,6 +181,7 @@
 | AR-116 | 勇氣超人 | 道具介面：道具鍵三態、空袋圖示、說明卡框、掉落名牌共 6 張 | **6/6 正式接入；I04 V3 立體漫畫道具袋，保留 V1/V2，配合危機襲來V3** | [需求單](2026-12-28_brave-guy-item-ui.md) | `02_brave_guy/assets/source/pic/gui_v2/components/ar116-item/` |
 | AR-120 | 勇氣超人 | 小天使、惡夢超人專屬道具與共用補血道具：主圖 15 張、模型貼圖 9 張 | **已接入正式版（0 點）** | [需求單](2026-12-29_brave-guy-own-items.md) | `02_brave_guy/assets/source/pic/items/own-items/` |
 | AR-121 | 勇氣超人 | 校園、夜景、辦公室三組道具，對齊 AR-120 風格：主圖 15 張、模型貼圖 10 張 | **25/25 已接入正式版（0 點）** | [需求單](2026-12-29_brave-guy-stage-items.md) | `02_brave_guy/assets/source/pic/items/stage-items/` |
+| AR-122 | 天際行者 | 01～05 五位飛行者、隨身裝備、骨架、動作與三視角預覽 | **待製作，Kevin，付費額度 0 點** | [需求單](2026-12-29_skybound-riders_characters.md) · [原稿](refs/skybound-riders/) · [交接](../handoffs/2026-12-29-skybound-kevin.md) | `docs/art-requests/deliveries/AR-122/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。

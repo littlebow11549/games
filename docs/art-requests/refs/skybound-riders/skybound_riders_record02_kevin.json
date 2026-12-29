@@ -1,0 +1,296 @@
+{
+  "ticket": "AR-122",
+  "purpose": "Current prototype in level flight. Reference distances in metres, rig can be adapted through a node map.",
+  "axes": {
+    "up": "+Y",
+    "forward": "-Z",
+    "right": "+X"
+  },
+  "riders": [
+    {
+      "id": "blade",
+      "artwork": [
+        {
+          "path": "skybound_riders_charactor01_blade_portrait.png",
+          "bytes": 3036903,
+          "sha256": "00b82873e2585ab0d564a1ee536b3e8fac4eb028dd08d267775e2f74278babdd",
+          "width": 1024,
+          "height": 1536,
+          "space": "srgb",
+          "hasAlpha": false
+        },
+        {
+          "path": "skybound_riders_charactor01_blade_turnaround.png",
+          "bytes": 1533997,
+          "sha256": "7ae884e14bfacd43d5dbb05620f70df1ba76dfb378c8b72b1a13b365aae5bd25",
+          "width": 2172,
+          "height": 724,
+          "space": "srgb",
+          "hasAlpha": false
+        }
+      ],
+      "head": {
+        "name": "Head",
+        "xyz": [
+          0.0587,
+          0.4061,
+          -0.194
+        ]
+      },
+      "sockets": [
+        {
+          "name": "L.Sword wake",
+          "xyz": [
+            -0.173,
+            -1.0466,
+            0.798
+          ]
+        },
+        {
+          "name": "R.Sword wake",
+          "xyz": [
+            0.173,
+            -1.0466,
+            0.798
+          ]
+        },
+        {
+          "name": "Jade core",
+          "xyz": [
+            0,
+            -1.0994,
+            1.5498
+          ]
+        }
+      ]
+    },
+    {
+      "id": "angel",
+      "artwork": [
+        {
+          "path": "skybound_riders_charactor02_angel_portrait.png",
+          "bytes": 2584236,
+          "sha256": "e9fcd2749715f2c514de1801988063537fed6237133a1db4a8383f5fc432da9c",
+          "width": 1024,
+          "height": 1536,
+          "space": "srgb",
+          "hasAlpha": false
+        },
+        {
+          "path": "skybound_riders_charactor02_angel_turnaround_v2.png",
+          "bytes": 1785920,
+          "sha256": "8b93467f017a666800853110476d880b048cfd8e5e0e5cf62133955f1e367a3a",
+          "width": 2172,
+          "height": 724,
+          "space": "srgb",
+          "hasAlpha": false
+        }
+      ],
+      "head": {
+        "name": "Head",
+        "xyz": [
+          0,
+          0.64,
+          -0.2449
+        ]
+      },
+      "sockets": [
+        {
+          "name": "L.Wingtip",
+          "xyz": [
+            -2.8776,
+            0.8821,
+            0.9045
+          ]
+        },
+        {
+          "name": "R.Wingtip",
+          "xyz": [
+            2.8776,
+            0.8821,
+            0.9045
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pilot",
+      "artwork": [
+        {
+          "path": "skybound_riders_charactor03_pilot_portrait.png",
+          "bytes": 2670661,
+          "sha256": "0da5264808d14ab740dcbf0b1a7663552350ef5192c83bf8a113d29fa517feb5",
+          "width": 1024,
+          "height": 1536,
+          "space": "srgb",
+          "hasAlpha": false
+        },
+        {
+          "path": "skybound_riders_charactor03_pilot_turnaround.png",
+          "bytes": 1342732,
+          "sha256": "3aba5c139af7c5df52a77fdd27adec8b6c6579eee467bddbc34a176c36f0f670",
+          "width": 2172,
+          "height": 724,
+          "space": "srgb",
+          "hasAlpha": false
+        }
+      ],
+      "head": {
+        "name": "Head",
+        "xyz": [
+          0,
+          0.5966,
+          -0.1414
+        ]
+      },
+      "sockets": [
+        {
+          "name": "L.Thrust",
+          "xyz": [
+            -0.9571,
+            -0.1637,
+            1.8794
+          ]
+        },
+        {
+          "name": "R.Thrust",
+          "xyz": [
+            0.9571,
+            -0.1637,
+            1.8794
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psy",
+      "artwork": [
+        {
+          "path": "skybound_riders_charactor04_psy_portrait_v3.png",
+          "bytes": 2743756,
+          "sha256": "97124b77593f9f649018b16ea29923715f9b83beabcca817874dcc254913137f",
+          "width": 1024,
+          "height": 1536,
+          "space": "srgb",
+          "hasAlpha": false
+        },
+        {
+          "path": "skybound_riders_charactor04_psy_turnaround_v2.png",
+          "bytes": 1359784,
+          "sha256": "8d9b3a388973f3d9533982b3d9a863833669b75b18721726adf72ca80322c7ae",
+          "width": 2172,
+          "height": 724,
+          "space": "srgb",
+          "hasAlpha": false
+        }
+      ],
+      "head": {
+        "name": "Head",
+        "xyz": [
+          0.0245,
+          0.5724,
+          -0.2642
+        ]
+      },
+      "sockets": [
+        {
+          "name": "L.Mind trail",
+          "xyz": [
+            -0.4219,
+            0.0535,
+            0.3959
+          ]
+        },
+        {
+          "name": "R.Mind trail",
+          "xyz": [
+            0.5785,
+            0.1303,
+            -0.6901
+          ]
+        }
+      ]
+    },
+    {
+      "id": "armor",
+      "artwork": [
+        {
+          "path": "skybound_riders_charactor05_armor_portrait.png",
+          "bytes": 2748775,
+          "sha256": "6a87c32393e068dd1c4e579c26ad9935f415013b3c54e5ffec4f24d3f102c87c",
+          "width": 1024,
+          "height": 1536,
+          "space": "srgb",
+          "hasAlpha": false
+        },
+        {
+          "path": "skybound_riders_charactor05_armor_turnaround.png",
+          "bytes": 1273675,
+          "sha256": "d413315fe1e87fa279490107cbf345fb1e074cc41a1e5772168950ffd7d324fe",
+          "width": 2172,
+          "height": 724,
+          "space": "srgb",
+          "hasAlpha": false
+        }
+      ],
+      "head": {
+        "name": "Head",
+        "xyz": [
+          0,
+          0.2339,
+          -0.593
+        ]
+      },
+      "sockets": [
+        {
+          "name": "L.Back plasma",
+          "xyz": [
+            -0.081,
+            0.3409,
+            -0.129
+          ]
+        },
+        {
+          "name": "R.Back plasma",
+          "xyz": [
+            0.081,
+            0.3409,
+            -0.129
+          ]
+        },
+        {
+          "name": "L.Palm plasma",
+          "xyz": [
+            -0.5729,
+            0.3361,
+            0.1196
+          ]
+        },
+        {
+          "name": "R.Palm plasma",
+          "xyz": [
+            0.5729,
+            0.3361,
+            0.1196
+          ]
+        },
+        {
+          "name": "L.Sole plasma",
+          "xyz": [
+            -0.2327,
+            -0.4314,
+            0.8827
+          ]
+        },
+        {
+          "name": "R.Sole plasma",
+          "xyz": [
+            0.226,
+            -0.4887,
+            0.8447
+          ]
+        }
+      ]
+    }
+  ]
+}
