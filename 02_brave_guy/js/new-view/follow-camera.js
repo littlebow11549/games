@@ -43,10 +43,11 @@ export function createFollowCamera({blocks=[],cloister=null,bounds=[-37,-62,37,4
     reset(hero,h=heading){yaw=h;arm=1;drag=0;roof=0;wide=0;lift=0;focus.x=hero.x;focus.z=hero.z;ready=true;},
     // Manual look: pixels dragged across the scene.
     look(dx,width){drag+=-dx/max(320,width)*3.4;},
-    update(dt,{hero,mv,busy=false,crowd=0,target=null,tall=0,aspect=1,zoom=1}){
+    update(dt,{hero,mv,busy=false,crowd=0,target=null,tall=0,aspect=1,zoom=1,fixed=false}){
       if(!ready)this.reset(hero);
       const ease=k=>1-exp(-k*dt);
       if(drag){const step=drag*ease(18);yaw+=step;drag-=step;if(abs(drag)<1e-4)drag=0;}
+      else if(fixed){ /* the player holds the view: neither the stick nor a locked target turns it */ }
       else if(target){
         const off=wrapAngle(atan2(target.x-hero.x,target.z-hero.z)-yaw),far=hypot(target.x-hero.x,target.z-hero.z);
         // Close targets swing wildly around the hero; let them move inside a cone instead.

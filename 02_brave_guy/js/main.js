@@ -13,7 +13,7 @@ import {makeEnemySeparation} from './crowd-separation.js?v=20261229view2';
 import {bossHealthRows} from './boss-health.js?v=20261226duo';
 import {showSupportBubble} from './support-bubble.js?v=20261226duo';
 import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261227rush1';
-import {createFollowCamera,stickToWorld,enableLook} from './new-view/follow-camera.js?v=20261226duo';
+import {createFollowCamera,stickToWorld,enableLook} from './new-view/follow-camera.js?v=20261229fixview1';
 import {createEdgeThreats,unseenThreats} from './new-view/edge-threats.js?v=20261226duo';
 import {makeStoryMaze} from './stage-art/story-maze-engine.js?v=20261226duo';
 import {paintCampusRadar} from './stage-art/campus-radar.js?v=20261226duo';
@@ -2592,6 +2592,27 @@ function mouseYaw() {
 // ---------- 自動鎖定 ----------
 // 開啟時，普攻與招式一律朝鎖定的敵人打，不看游標也不看移動方向。
 // 目標會黏住同一隻，直到牠倒下或離太遠才換最近的一隻。
+// ---------- 固定視角 ----------
+// 開啟後鏡頭方向不再跟著搖桿或鎖定目標轉；手指在畫面上拖曳仍可自己換方向。
+const VIEW_KEY = 'braveguy.view.fixed';
+let viewFixed = false;
+try { viewFixed = localStorage.getItem(VIEW_KEY) === '1'; } catch { /* 讀不到就用跟隨 */ }
+function renderViewButton() {
+  const b = $('btn-view'), name = tr('固定視角', 'Fixed view', '視点固定');
+  b.setAttribute('aria-pressed', String(viewFixed)); b.setAttribute('aria-label', name); b.title = `${name} (V)`;
+  b.querySelector('b').textContent = viewFixed ? tr('固定', 'FIXED', '固定') : tr('跟隨', 'FOLLOW', '追従');
+}
+function setViewFixed(on) {
+  viewFixed = on; renderViewButton();
+  try { localStorage.setItem(VIEW_KEY, on ? '1' : '0'); } catch { /* 存不了也沒關係 */ }
+  if (game.phase === 'playing') popup(hero.pos, 2.8, on ? tr('視角固定', 'View fixed', '視点固定') : tr('視角跟隨', 'View follows', '視点追従'), on ? 'good' : 'guard');
+}
+// Sits right under the radar, whatever size and corner the radar has in this layout.
+function placeViewButton() {
+  const r = $('minimap').getBoundingClientRect(); if (!r.width) return;
+  const b = $('btn-view'); b.style.left = `${Math.round(r.left + r.width / 2)}px`; b.style.top = `${Math.round(r.bottom + 4)}px`;
+}
+
 const LOCK_KEY = 'braveguy.lock';
 const LOCK_RANGE = 16;
 const LOCK_RELEASE_RANGE = 18; // Small hysteresis prevents boundary flicker.
@@ -3594,7 +3615,7 @@ function updateFollowCamera(dt) {
   const live = game.phase === 'playing' && !game.paused;
   const view = follow.update(dt, { hero: hero.pos, mv: live ? input.move() : { x: 0, y: 0, len: 0 }, busy: hero.state !== 'free' || !!nearestEnemy(5), crowd: enemies.reduce((n, e) => n + (alive(e) && dist2d(e.pos, hero.pos) < 11), 0),
     tall: enemies.reduce((h, e) => e.def.boss && alive(e) && dist2d(e.pos, hero.pos) < 13 ? Math.max(h, e.def.height || 0) : h, 0),
-    target: live && lockOn && lockTargetEnemy ? lockTargetEnemy.pos : null, aspect: camera.aspect, zoom: camera.zoom });
+    target: live && lockOn && lockTargetEnemy ? lockTargetEnemy.pos : null, aspect: camera.aspect, zoom: camera.zoom, fixed: viewFixed });
   if (camera.fov !== view.fov) { camera.fov = view.fov; camera.updateProjectionMatrix(); }
   camTarget.copy(hero.pos);
   camera.position.copy(view.position);
@@ -3910,6 +3931,11 @@ $('btn-cycle-lock').addEventListener('pointerdown', e => {
 $('btn-cycle-lock').addEventListener('click', e => {if(e.detail===0){audio.unlock();cycleLockTarget();}});
 addEventListener('keydown', e => { if (e.code === 'KeyY' && !e.repeat && battleKeysActive()) { e.preventDefault(); cycleLockTarget(e.shiftKey ? -1 : 1); } });
 addEventListener('keydown', (e) => { if (e.code === 'KeyT' && !e.repeat && battleKeysActive()) { audio.sfx('ui'); selectLock(); } });
+const toggleView = () => { if (game.phase !== 'playing' || game.paused || dialog) return; audio.sfx('ui'); setViewFixed(!viewFixed); };
+$('btn-view').addEventListener('click', toggleView);
+addEventListener('keydown', e => { if (e.code === 'KeyV' && !e.repeat && !e.ctrlKey && !e.metaKey && battleKeysActive()) toggleView(); });
+new ResizeObserver(placeViewButton).observe($('minimap')); addEventListener('resize', placeViewButton);
+renderViewButton();
 $('btn-lock').classList.toggle('on', lockOn);
 $('btn-lock').setAttribute('aria-pressed',String(lockOn));
 // 暫停：跳出選單，可以繼續、重打這一關，或回標題選關
@@ -3973,12 +3999,13 @@ $('btn-pause').addEventListener('click', () => { audio.sfx('ui'); setPaused(!gam
 function updatePauseGuide(){
   renderQuality();
   textIfChanged('pm-guide-label',tr('操作與戰鬥提示','Controls and combat tips','操作と戦闘のヒント'));
-  textIfChanged('pm-guide-touch',tr('手機：左手拖搖桿移動；右手點攻擊、閃避與技能。','Touch: Drag the left stick to move; tap attack, evade and skills on the right.','タッチ：左スティックで移動、右のボタンで攻撃・回避・スキル。'));
-  textIfChanged('pm-guide-pc',tr('電腦：WASD 移動、左鍵攻擊、Q 第一招、右鍵或 Shift 閃避；T 鎖定、Y 切換目標。','Keyboard: WASD to move. Left click attacks, Q casts skill 1, and right click or Shift dodges. T locks on; Y switches target.','PC：WASDで移動、左クリックで攻撃、Qで第1スキル、右クリックかShiftで回避。Tでロック、Yで対象切替。'));
+  textIfChanged('pm-guide-touch',tr('手機：左手拖搖桿移動；右手點攻擊、閃避與技能；小地圖下的按鈕可固定視角。','Touch: Drag the left stick to move; tap attack, evade and skills on the right. The button under the radar fixes the view.','タッチ：左スティックで移動、右のボタンで攻撃・回避・スキル。レーダー下のボタンで視点を固定。'));
+  textIfChanged('pm-guide-pc',tr('電腦：WASD 移動、左鍵攻擊、Q 第一招、右鍵或 Shift 閃避；T 鎖定、Y 切換目標、V 固定視角。','Keyboard: WASD to move. Left click attacks, Q casts skill 1, and right click or Shift dodges. T locks on; Y switches target; V fixes the view.','PC：WASDで移動、左クリックで攻撃、Qで第1スキル、右クリックかShiftで回避。Tでロック、Yで対象切替、Vで視点固定。'));
   $('pm-guide-touch').hidden=!touchUi;$('pm-guide-pc').hidden=touchUi;
   textIfChanged('pm-guide-counter',tr('看到攻擊預警，先閃離範圍。完美閃避後的 3 秒是反擊時機。','Dodge out of marked attacks. A perfect dodge opens a three-second window to counter.','攻撃予告を見たら範囲外へ。ジャスト回避の後、3秒間が反撃のチャンス。'));
 }
 function refreshLang() {
+  renderViewButton();
   updatePauseGuide();
   preloadLanguage(lang); // 切語言後背景補載該語言字藝
   // setLang has already updated static labels. Restore each localized sprite once.

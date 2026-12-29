@@ -104,3 +104,11 @@ test('the outline tracer finds one outer edge and the hole inside it', () => {
   assert.equal(rings[0].hole, false);
   assert.equal(rings[1].hole, true);
 });
+
+test('a fixed view ignores the stick and a locked target, but still turns by hand and follows the hero',()=>{
+  const cam=createFollowCamera({}),hero={x:0,z:0},side=stick(1,0);cam.reset(hero);const h0=cam.heading;let v;
+  for(let i=0;i<60;i++)v=cam.update(1/30,{hero:{x:i*.1,z:0},mv:side,target:{x:9,z:0},fixed:true});
+  near(cam.heading,h0);assert.ok(v.look.x>4,'the camera still travels with him');
+  cam.look(60,390);for(let i=0;i<30;i++)cam.update(1/30,{hero,mv:still,fixed:true});assert.ok(Math.abs(wrapAngle(cam.heading-h0))>.3);
+  const h1=cam.heading;for(let i=0;i<30;i++)cam.update(1/30,{hero,mv:side});assert.ok(Math.abs(wrapAngle(cam.heading-h1))>.3,'following again once released');
+});

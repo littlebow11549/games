@@ -15,3 +15,17 @@
 #brave3d-zoom-reset:focus-visible{outline:2px solid #fff7dd;outline-offset:2px}
 .camera-zoom-value{font:850 12px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
 #brave3d-zoom-reset svg{height:15px;width:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Fixed view: same pill as the zoom chip; the hit area reaches past the small pill. */
+#btn-view{
+ --edge:#8fa35a;position:fixed;z-index:4;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:3px;
+ min-width:62px;height:30px;box-sizing:border-box;padding:0 7px;border:2px solid var(--edge);border-radius:50px;pointer-events:auto;cursor:pointer;touch-action:manipulation;
+ background:radial-gradient(ellipse at 39% 22%,#33502c 0,#1f3a26 51%,#112417 100%);color:#dfe9c4;box-shadow:0 0 0 1px #182219,inset 0 2px #f5ff9726,0 2px #172423a6;
+}
+#btn-view::before{content:"";position:absolute;inset:-5px -4px -13px}
+#btn-view svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+#btn-view b{font:900 12px/1 var(--font-display);white-space:nowrap}
+html[lang=en] #btn-view{padding:0 5px;gap:2px}html[lang=en] #btn-view b{font-size:10.5px}
+#btn-view[aria-pressed=true]{--edge:#fff1a0;color:#241a00;background:linear-gradient(#ffe882,#f2b92f);box-shadow:0 0 0 1px #182219,0 0 9px #ffd84f99,0 2px #172423a6}
+#btn-view:active{transform:translateX(-50%) scale(.95)}
+#btn-view:focus-visible{outline:2px solid #fff7dd;outline-offset:2px}
