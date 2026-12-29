@@ -1,3 +1,4 @@
+import { finishCast } from './cinematic.js';
 import { refineSkin, rig4 } from './rig4-weights.js';
 import { auditOn, detailMaterial } from './scene-audit.js';
 import { auditSource } from './terrain-art.js';
@@ -224,7 +225,6 @@ function loadZhuyanMaze() {
     });
   return zhuyanMaze;
 }
-
 export async function mountSummon(root) {
   const data = await load('beast01');
   if (!root.parent || !data) return;
@@ -243,6 +243,7 @@ export async function mountSummon(root) {
     };
     node.material = Array.isArray(node.material) ? node.material.map(tint) : tint(node.material);
   });
+  finishCast(model,'zhuyan');
   model.name = 'SummonedZhuyan';
   root.add(model);
   const mixer = new THREE.AnimationMixer(model);
@@ -257,7 +258,6 @@ export async function mountSummon(root) {
     model.traverse(node => node.skeleton?.dispose());
   });
 }
-
 function setMeshFlags(scene, shouldCast) {
   scene.traverse(o => {
     if (!o.isMesh) return;
@@ -265,7 +265,6 @@ function setMeshFlags(scene, shouldCast) {
     o.receiveShadow = true;
   });
 }
-
 export function mountRoom(stage, data) {
   if (!data) return;
   const scene = data.scene.clone(true);
@@ -740,6 +739,7 @@ export function enableEnemy(foe, candidate=auditMotion||rig4) {
       const make = m => { const n=m.clone(); mats.push({n,glow:n.emissive?.clone(),strength:n.emissiveIntensity}); return n; };
       o.material = Array.isArray(o.material) ? o.material.map(make) : make(o.material);
     });
+    finishCast(model,key);
     mesh.add(model);
     const mixer = new THREE.AnimationMixer(model);
     const clips = new Map(data.animations.map(c => [c.name,c]));

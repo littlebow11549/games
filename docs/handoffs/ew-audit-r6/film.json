@@ -1,0 +1,473 @@
+[
+ {
+  "stats": {
+   "face": [
+    78,
+    93997
+   ],
+   "play": [
+    42,
+    41780
+   ]
+  },
+  "id": "weiyan",
+  "stage": "1-1",
+  "mats": [
+   [
+    "MeshStandardMaterial",
+    "tripo_mat_7b7778eb-dccf-4cbb-aa2d-9aa9cffc2cbd",
+    2048,
+    2048,
+    "ffffff",
+    "000000",
+    0.5,
+    false,
+    true
+   ],
+   [
+    "ShaderMaterial",
+    "",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    false
+   ]
+  ],
+  "extent": [
+   1.0235408758185685,
+   2.1539800781854836,
+   1.0391541484094375
+  ]
+ },
+ {
+  "stats": {
+   "face": [
+    80,
+    93071
+   ],
+   "play": [
+    47,
+    41082
+   ]
+  },
+  "id": "shenting",
+  "stage": "1-1",
+  "mats": [
+   [
+    "MeshStandardMaterial",
+    "tripo_mat_681bee29-4d24-44e1-990f-4497b958b90d",
+    2048,
+    2048,
+    "ffffff",
+    "000000",
+    0.5,
+    false,
+    true
+   ],
+   [
+    "ShaderMaterial",
+    "",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    false
+   ]
+  ],
+  "extent": [
+   1.694379106571482,
+   2.761124029976861,
+   1.4787967021239012
+  ]
+ },
+ {
+  "stats": {
+   "face": [
+    78,
+    93895
+   ],
+   "play": [
+    42,
+    41678
+   ]
+  },
+  "id": "baizhi",
+  "stage": "1-1",
+  "mats": [
+   [
+    "MeshStandardMaterial",
+    "tripo_mat_500dba1a-f6c8-4be9-967b-c65f909cc346",
+    2048,
+    2048,
+    "ffffff",
+    "000000",
+    0.5,
+    false,
+    true
+   ],
+   [
+    "ShaderMaterial",
+    "",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    false
+   ]
+  ],
+  "extent": [
+   0.9184827062590131,
+   2.0829650600454492,
+   0.9100711945304312
+  ]
+ },
+ {
+  "stats": {
+   "face": [
+    77,
+    84421
+   ],
+   "play": [
+    41,
+    32204
+   ]
+  },
+  "id": "yueli",
+  "stage": "1-1",
+  "mats": [
+   [
+    "MeshStandardMaterial",
+    "tripo_42623484_855b_4669_a062_fc91f6f0567e",
+    2048,
+    null,
+    "ffffff",
+    "000000",
+    0.8999999761581421,
+    false,
+    true
+   ]
+  ],
+  "extent": [
+   1.1438002538231942,
+   2.0701764448459166,
+   1.1237673285717165
+  ]
+ },
+ {
+  "stats": {
+   "face": [
+    78,
+    94463
+   ],
+   "play": [
+    42,
+    42246
+   ]
+  },
+  "id": "hailan",
+  "stage": "1-1",
+  "mats": [
+   [
+    "MeshStandardMaterial",
+    "de20f99e_f60f_4d60_8f75_8c656fbfca83",
+    2048,
+    null,
+    "ffffff",
+    "000000",
+    0.8999999761581421,
+    false,
+    true
+   ],
+   [
+    "ShaderMaterial",
+    "",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    false
+   ]
+  ],
+  "extent": [
+   0.89950837422181,
+   2.071821600910601,
+   0.8993275309316004
+  ]
+ },
+ {
+  "stats": {
+   "face": [
+    78,
+    95875
+   ],
+   "play": [
+    43,
+    43766
+   ]
+  },
+  "id": "shipo",
+  "stage": "1-1",
+  "mats": [
+   [
+    "MeshStandardMaterial",
+    "Shipo_Body",
+    2048,
+    1024,
+    "ffffff",
+    "000000",
+    0.8199999928474426,
+    false,
+    true
+   ],
+   [
+    "ShaderMaterial",
+    "",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    false
+   ]
+  ],
+  "extent": [
+   1.2919588389071208,
+   2.46977135233396,
+   1.5272982137050661
+  ]
+ },
+ {
+  "stats": {
+   "face": [
+    39,
+    27986
+   ],
+   "play": [
+    41,
+    24650
+   ]
+  },
+  "id": "enemy03",
+  "stage": "1-1",
+  "mats": [
+   [
+    "MeshStandardMaterial",
+    "tripo_material_8188391d-bac1-4c4c-8c52-b6fe86b1c368.001",
+    1024,
+    null,
+    "ffffff",
+    "000000",
+    0.8999999761581421,
+    false,
+    true
+   ]
+  ],
+  "extent": [
+   0.6576446193271295,
+   0.6065195713097952,
+   0.6314294830497431
+  ]
+ },
+ {
+  "stats": {
+   "face": [
+    68,
+    61830
+   ],
+   "play": [
+    43,
+    40802
+   ]
+  },
+  "id": "miniboss01",
+  "stage": "1-1",
+  "mats": [
+   [
+    "MeshStandardMaterial",
+    "mini",
+    2048,
+    2048,
+    "ffffff",
+    "000000",
+    1,
+    false,
+    true
+   ]
+  ],
+  "extent": [
+   4.436006398827168,
+   4.292588565934235,
+   5.76645187790902
+  ]
+ },
+ {
+  "stats": {
+   "face": [
+    57,
+    46147
+   ],
+   "play": [
+    41,
+    26251
+   ]
+  },
+  "id": "bifang",
+  "stage": "1-1",
+  "mats": [
+   [
+    "MeshStandardMaterial",
+    "tripo_material_ec4a5c4b-6635-4754-a1c2-ff011a471cd4",
+    2048,
+    null,
+    "ffffff",
+    "ffffff",
+    0.8999999761581421,
+    false,
+    true
+   ]
+  ],
+  "extent": [
+   6.128963891166158,
+   3.9067910058901454,
+   3.0025506511469757
+  ]
+ },
+ {
+  "stats": {
+   "face": [
+    35,
+    32754
+   ],
+   "play": [
+    41,
+    33898
+   ]
+  },
+  "id": "xuangui",
+  "stage": "1-1",
+  "mats": [
+   [
+    "MeshStandardMaterial",
+    "Xuangui_original_1024",
+    1024,
+    null,
+    "ffffff",
+    "ffffff",
+    0.7799999713897705,
+    false,
+    true
+   ]
+  ],
+  "extent": [
+   3.866327180055933,
+   3.1588643005319605,
+   7.086909625153169
+  ]
+ },
+ {
+  "stats": {
+   "face": [
+    35,
+    25760
+   ],
+   "play": [
+    43,
+    25648
+   ]
+  },
+  "id": "enemy09",
+  "stage": "1-2",
+  "mats": [
+   [
+    "MeshStandardMaterial",
+    "tripo_material_88df8491-90ee-4bf9-b55f-bf57d1b90e26.001",
+    1024,
+    null,
+    "ffffff",
+    "000000",
+    0.8999999761581421,
+    false,
+    true
+   ]
+  ],
+  "extent": [
+   0.545103408883385,
+   1.850079662372256,
+   0.3419593925699189
+  ]
+ },
+ {
+  "stats": {
+   "face": [
+    64,
+    49664
+   ],
+   "play": [
+    43,
+    32692
+   ]
+  },
+  "id": "beast01",
+  "stage": "1-2",
+  "mats": [
+   [
+    "MeshStandardMaterial",
+    "tripo_9b9f8610_767b_45a5_81ca_7230f2652e8f",
+    2048,
+    null,
+    "ffffff",
+    "000000",
+    0.8999999761581421,
+    false,
+    true
+   ]
+  ],
+  "extent": [
+   5.912343469806181,
+   7.020146294848528,
+   3.0584446543545596
+  ]
+ },
+ {
+  "stats": {
+   "face": [
+    64,
+    113822
+   ],
+   "play": [
+    47,
+    75466
+   ]
+  },
+  "id": "beast04",
+  "stage": "4-2",
+  "mats": [
+   [
+    "MeshStandardMaterial",
+    "pao",
+    2048,
+    2048,
+    "ffffff",
+    "000000",
+    1,
+    false,
+    true
+   ]
+  ],
+  "extent": [
+   4.6032579265235185,
+   6.544994751798836,
+   7.501779813714407
+  ]
+ }
+]

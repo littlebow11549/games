@@ -9,7 +9,7 @@ async function capture(page){
   await page.addInitScript(()=>{let seed=27331;Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)});
   // Only skip the speculative whole-game background download.
   await page.route('**/data/asset-list.js*',r=>r.fulfill({contentType:'application/javascript',body:'globalThis.EW_ASSETS={};'}));
-  await page.goto(base+'/index.html?dev=all&stage=1-1&lang=zh-Hant&handheld=1&maze=0',{waitUntil:'domcontentloaded'});
+  await page.goto(base+'/index.html?dev=all&stage=1-1&lang=zh-Hant&handheld=1&maze=0'+(process.env.LOOK==='film'?'&look=film':''),{waitUntil:'domcontentloaded'});
   const f=await(await page.waitForSelector('#ew-h5')).contentFrame();
   await f.waitForFunction(()=>window.__game?.stage?.id&&document.documentElement.dataset.ready,null,{timeout:100000});
   await f.evaluate(()=>{const g=__game;g.paused=true;g.phase='capture';g.input.reset();window.startPosition=[g.party.active.x,g.party.active.z]});

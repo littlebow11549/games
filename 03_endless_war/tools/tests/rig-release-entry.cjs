@@ -23,7 +23,7 @@ const assert=require('node:assert/strict');
         stale:paths.filter(e=>new URL(e.name).searchParams.get('v')!==EW.VERSION).length};
     });
     console.log(JSON.stringify(result,null,2));
-    assert.equal(result.version,process.argv[3]||'20261229r33');
+    assert.equal(result.version,process.argv[3]||'20261229r34');
     assert(result.rig4&&result.releasedMotion&&result.defaultEnabled&&!result.off&&!result.dev);
     assert.equal(result.stale,0);
     assert(result.modules.includes('hero-bind4.js')&&result.modules.includes('rig4-weights.js'));

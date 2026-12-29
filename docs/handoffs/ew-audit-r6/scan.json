@@ -1,0 +1,308 @@
+[
+ {
+  "file": "model06.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 1,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "ar114/xuangui.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "model05.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 1,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "model01.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 1,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "model02.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 1,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "model03.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 1,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "model04.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "model08.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "ar112/zhulong-far.glb",
+  "painted": 5,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "ar112/zhulong.glb",
+  "painted": 5,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "enemy05.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "beast01-maze.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "beast02.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "tripo4/pao-far.glb",
+  "painted": 2,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "tripo4/pao.glb",
+  "painted": 2,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "tripo4/di-far.glb",
+  "painted": 9,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "tripo4/di.glb",
+  "painted": 9,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "ar114/jiuwei.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "ar112/yanlie.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "ar114/wenyao.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "tripo4/mini-far.glb",
+  "painted": 3,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "tripo4/mini.glb",
+  "painted": 3,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "ar112/miner.glb",
+  "painted": 3,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "tripo4/kui-far.glb",
+  "painted": 3,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "tripo4/kui.glb",
+  "painted": 3,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "enemy07.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "enemy09.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "ar112/guard.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "beast01.glb",
+  "painted": 2,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "enemy06.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "enemy02.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "enemy01.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "enemy04.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ },
+ {
+  "file": "enemy03.glb",
+  "painted": 1,
+  "uncoated": 0,
+  "ink": 0,
+  "bad": 0,
+  "visible": true,
+  "error": 0
+ }
+]

@@ -1,3 +1,4 @@
+import { finishCast } from '../world/cinematic.js';
 import { refineSkin, rig4 } from '../world/rig4-weights.js';
 import { auditOn, detailMaterial } from '../world/scene-audit.js';
 import { readDetail } from '../world/scene-trim.js';
@@ -338,6 +339,7 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
       if (o.isBone) bones.set(o.name,o);
       if (o.isMesh && slug === 'zhuyan') for (const mat of [].concat(o.material ?? [])) refineMaterial(mat,renderer,player);
     });
+    finishCast(gltf.scene,key);
     const box = new THREE.Box3().setFromObject(gltf.scene, true);
     const size = box.getSize(new THREE.Vector3());
     if (!Number.isFinite(size.y) || size.y < 1e-5) throw new Error('Invalid Kaiju model bounds');
