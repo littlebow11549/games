@@ -1,0 +1,12 @@
+mini.json r31 3.7839867446643893 compressed 1905
+mini.json adjusted vertices 2934 max 1.963949202557172 compressed 74 clip peaks {'idle': 1.7435, 'move': 1.8793, 'attack': 1.9639, 'skill': 1.9376, 'hit': 1.7075, 'death': 1.7075}
+mini-far.json r31 2.5775033933946436 compressed 975
+mini-far.json adjusted vertices 1551 max 1.7827761544270795 compressed 6 clip peaks {'idle': 1.6163, 'move': 1.6849, 'attack': 1.7268, 'skill': 1.7583, 'hit': 1.6119, 'death': 1.6381}
+pao.json r31 3.497256219706335 compressed 1460
+pao.json adjusted vertices 2677 max 1.708624186996075 compressed 291 clip peaks {'idle': 1.5323, 'move': 1.5915, 'attack': 1.7086, 'skill': 1.6358, 'hit': 1.5706, 'death': 1.6406}
+pao-far.json r31 3.410946374656522 compressed 704
+pao-far.json adjusted vertices 1404 max 1.7119263308188515 compressed 8 clip peaks {'idle': 1.4499, 'move': 1.5953, 'attack': 1.7119, 'skill': 1.5969, 'hit': 1.5415, 'death': 1.6514}
+kui.json r31 1.9901816226799607 compressed 48
+kui-far.json r31 1.9620656992690453 compressed 20
+di.json r31 1.6917744659594802 compressed 0
+di-far.json r31 1.5446951348545515 compressed 0
