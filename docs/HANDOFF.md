@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[AR-122 天際行者｜Kevin 五位飛行者建模交接，待接件](handoffs/2026-12-29-skybound-kevin.md) · [需求單及十張原稿](art-requests/2026-12-29_skybound-riders_characters.md)
+[AR-122 天際行者｜Kevin 五位飛行者建模交接，待接件，SR-02b 先驗飛行姿勢與眼位](handoffs/2026-12-29-skybound-kevin.md) · [需求單及十張原稿](art-requests/2026-12-29_skybound-riders_characters.md)
 
 [AR-121 勇氣超人｜25/25 已接入正式版，0 點](handoffs/2026-12-29-brave-ar121-stage-items.md)
 

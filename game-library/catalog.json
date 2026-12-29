@@ -1442,6 +1442,48 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/skybound-anime-phone-retired/record.json",
+      "git": "ce14ef377b7451155205641cf9d22bd7a6f69f88",
+      "asset": "game-library/records/skybound-anime-phone-retired/asset.png",
+      "id": "skybound-anime-phone-retired",
+      "date": "2026-12-29",
+      "title": "天際行者｜日系動畫直向試作，退件",
+      "source": "2026-12-29 同輪獨立直幅原稿，使用者要求重新討論遊戲定位。",
+      "use": "可對照手機安全區及地標比例，不是正式美術，勿套用。",
+      "tags": "天際行者 試作 退件 手機 直幅 台北 城市",
+      "status": "原件",
+      "file": "asset.png",
+      "sha256": "99fd106f2fcf03b5bded31accf9a4051301354bfd9bd789a0f681d672d90726f"
+    },
+    {
+      "path": "game-library/records/skybound-anime-sky-retired/record.json",
+      "git": "69bf76e6db90a499ed0ee4f8c94b1c6081412f8b",
+      "asset": "game-library/records/skybound-anime-sky-retired/asset.png",
+      "id": "skybound-anime-sky-retired",
+      "date": "2026-12-29",
+      "title": "天際行者｜動畫雲層試作，停用",
+      "source": "2026-12-29 同輪天空原稿，未獲採用。",
+      "use": "保留天空試作來源，供不同風格的透視對照。不得指為即時場景成品。",
+      "tags": "天際行者 試作 退件 天空 雲 遠景",
+      "status": "原件",
+      "file": "asset.png",
+      "sha256": "47047f2c0ea3c5be9b72299d8ca37a479988be209e9ad178f9751d67e07ac850"
+    },
+    {
+      "path": "game-library/records/skybound-anime-wide-retired/record.json",
+      "git": "377ea5334960b8018a823d7bc61b1d3153595e9c",
+      "asset": "game-library/records/skybound-anime-wide-retired/asset.png",
+      "id": "skybound-anime-wide-retired",
+      "date": "2026-12-29",
+      "title": "天際行者｜日系動畫橫向試作，退件",
+      "source": "2026-12-29 設計討論，對話產出的原始橫幅。玩家退回整組風格，回到自由飛行的定位。",
+      "use": "保留原生橫幅，研究大景與人物比例。勿採用到遊戲中心或選單。",
+      "tags": "天際行者 試作 退件 橫幅 台北 城市 飛行",
+      "status": "原件",
+      "file": "asset.png",
+      "sha256": "7a4fcbb033901f0f147af193e10e20be2e5ac9603ea68e6769334c30e9d75b8e"
+    },
+    {
       "path": "game-library/records/skybound-camera-20261229/record.json",
       "git": "c31218637a284741a02304107c9adaef10b6976b",
       "id": "skybound-camera-20261229",
