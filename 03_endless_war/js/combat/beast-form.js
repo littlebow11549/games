@@ -1,3 +1,4 @@
+import { refineSkin, rig4 } from '../world/rig4-weights.js';
 import { startPose } from '../world/pose-transition.js';
 import { auditMotion, advancePose, discardPose } from '../world/hero-pose.js';
 // 共鳴技變身：大招放完後化為山海守護獸。普攻與技能依角色定位更換（resonance.json beastForm.kits），共鳴值條倒數剩餘時間。
@@ -90,7 +91,7 @@ export function turtleMotion(model, source) {
 export class BeastForm {
   constructor(g, deps = {}) {
     this.g = g; this.hero = null; this.left = 0; this.jobs = []; this.bank = 0; this.combo = 0;
-    this.candidate=deps.candidate ?? auditMotion;
+    this.candidate=deps.candidate ?? (auditMotion||rig4);
     this.loadModel = deps.loadModel ?? (url => new GLTFLoader().loadAsync(url));
     this.loadArt = deps.loadArt ?? (url => new THREE.TextureLoader().loadAsync(url));
     this.bodies = new Map();
@@ -105,6 +106,7 @@ export class BeastForm {
     this.bodies.set(id, body); body.root.visible = false; this.g.scene.add(body.root);
     const fail = (e) => { console.warn('Beast form art fallback: ' + id, e); };
     if (m) this.loadModel('assets/runtime/models/' + m.file + v).then((data) => {
+      refineSkin(data.scene,m.file);
       const model = data.scene; model.updateMatrixWorld(true); model.rotation.y = m.yaw;
       if (!m.asIs) {
         const box = new THREE.Box3().setFromObject(model, true), size = box.getSize(new THREE.Vector3()), s = m.height / Math.max(.01, size.y);

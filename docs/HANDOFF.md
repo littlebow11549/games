@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[EW-AUDIT.1–5 無盡之戰第三輪正式版、石破兩圖、34 份骨架篩查與 10 組特效比對](handoffs/2026-12-29-endless-war-audit.md)
+[EW-AUDIT.1–5 無盡之戰第四輪骨架修正與實機比對，保留第三輪正式預設](handoffs/2026-12-29-endless-war-audit.md)
 
 [AR-071 P04–P21｜全18組原稿交齊，待認可後建模](handoffs/2026-12-28-ar071-p04-p21-complete.md)
 

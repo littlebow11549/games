@@ -1,3 +1,4 @@
+import { refineSkin, rig4 } from './rig4-weights.js';
 import { finishTrim } from './scene-trim.js';
 import { stateBridge } from './pose-transition.js';
 import { auditMotion, releasedMotion } from './hero-pose.js';
@@ -41,7 +42,7 @@ export async function prepare(id) {
   await Promise.all(want.filter(key => !assets.has(key)).map(async key => {
     const url = new URL(`../../assets/runtime/models/ar112/${key}${mode === 'far' && key === 'zhulong' ? '-far' : ''}.glb`, import.meta.url);
     url.searchParams.set('v', globalThis.EW.VERSION);
-    try { const asset = await new GLTFLoader().loadAsync(url.href); asset.scene.userData.role = key; relight(asset.scene); if(key==='guard') await finishTrim(asset.scene); teach(key, asset); assets.set(key, asset); } catch (e) { console.warn('AR-112', key, e); }
+    try { const asset = await new GLTFLoader().loadAsync(url.href); refineSkin(asset.scene,'ar112/'+key); asset.scene.userData.role = key; relight(asset.scene); if(key==='guard') await finishTrim(asset.scene); teach(key, asset); assets.set(key, asset); } catch (e) { console.warn('AR-112', key, e); }
   }));
 }
 
@@ -164,7 +165,7 @@ export function zhulong(candidate=releasedMotion) {
 }
 
 /** Core guard: the shield covers the front until he has struck, then swings wide and bares the core. */
-export function guard(f, stage, candidate=auditMotion) {
+export function guard(f, stage, candidate=auditMotion||rig4) {
   const r = rig('guard');
   if (!r) return null;
   const bridge=candidate?stateBridge(r.model):null;
@@ -226,7 +227,7 @@ export function guard(f, stage, candidate=auditMotion) {
 const WALK = { guard: .77, miner: .84 };
 const LOOK = [1.75, 1.82, 1.67]; // Heights in metres, one per uniform.
 /** Twelve miners from one mesh and one atlas. */
-export function miners(list, parent, keep, candidate=auditMotion) {
+export function miners(list, parent, keep, candidate=auditMotion||rig4) {
   if (!assets.has('miner')) return null;
   const tint = [null, [.92, .66, .62], [.76, .94, .72]], cloth = [], lampAt = new THREE.Vector3();
   let frame = 0;

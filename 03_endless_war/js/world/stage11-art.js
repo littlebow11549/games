@@ -1,3 +1,4 @@
+import { refineSkin, rig4 } from './rig4-weights.js';
 import { auditOn, detailMaterial } from './scene-audit.js';
 import { auditSource } from './terrain-art.js';
 import { startPose, soleSamples, supportFoot } from './pose-transition.js';
@@ -25,6 +26,7 @@ const urlOf = (name) => {
 };
 function load(key) {
   if (!loading.has(key)) loading.set(key, loader.loadAsync(urlOf(key)).then(data=>{
+    refineSkin(data.scene,key);
     if (/^model0[1-6]/.test(key)) data.scene.traverse(o=>{
       if (!o.isMesh) return;
       for (const mat of [o.material].flat()) {
@@ -697,7 +699,6 @@ export function tickCore(foe) {
     else { mat.emissive.copy(glow); mat.emissiveIntensity = strength; }
   }
 }
-
 const enemyClips = {
   enemy01: ['idle','run','charge',1.40],
   enemy02: ['idle','walk','spit',1.30],
@@ -709,9 +710,8 @@ const enemyClips = {
   enemy09: ['idle','run','slash',1.85],
   beast01: ['idle','walk','slash',8.00],
 };
-
 // Let the existing Foe own position, combat timing and collision. These models are a visual layer only.
-export function enableEnemy(foe, candidate=auditMotion) {
+export function enableEnemy(foe, candidate=auditMotion||rig4) {
   const stage = foe.g.stage;
   const key = foe.def.model;
   const spec = enemyClips[key];

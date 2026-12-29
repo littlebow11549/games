@@ -1,3 +1,4 @@
+import { localWeights } from './tripo4-weights.js';
 import { finishTrim } from './scene-trim.js';
 import { stateBridge } from './pose-transition.js';
 import { releasedMotion } from './hero-pose.js';
@@ -115,7 +116,12 @@ function softenSeams(mesh,key) {
 
 export function softenBeastSkin(root,key) {
   if(key!=='mini'&&key!=='pao')return;
-  root.traverse(obj=>{if(obj.isSkinnedMesh)softenSeams(obj,key)});
+  const fit=new URLSearchParams(globalThis.location?.search).get('rig4')==='1';
+  root.traverse(obj=>{
+    if(!obj.isSkinnedMesh)return;
+    softenSeams(obj,key);
+    if(fit)obj.geometry=localWeights(obj.geometry,key);
+  });
 }
 
 const clamp=x=>Math.max(0,Math.min(1,x));

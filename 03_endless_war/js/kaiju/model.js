@@ -1,3 +1,4 @@
+import { refineSkin, rig4 } from '../world/rig4-weights.js';
 import { auditOn, detailMaterial } from '../world/scene-audit.js';
 import { readDetail } from '../world/scene-trim.js';
 import { poseBridge } from '../world/pose-transition.js';
@@ -127,7 +128,7 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
   const makeRenderer = deps.makeRenderer ?? (() => new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' }));
   const load = deps.load ?? (url => new GLTFLoader().loadAsync(url));
   let renderer, scene, camera, canvas, mixer, gltf, frameWidth, frameHeight, disposed = false;
-  const candidate=deps.candidate ?? auditMotion;
+  const candidate=deps.candidate ?? (auditMotion||rig4);
   let bridge;
   let defeated = false, activeAction, signature = null, rock, mineral;
   const bones = new Map();
@@ -332,6 +333,7 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
     mineral = tile;
     if (disposed) { disposeTree(loaded.scene); return false; }
     gltf = loaded;
+    refineSkin(gltf.scene,art.file);
     gltf.scene.traverse(o => {
       if (o.isBone) bones.set(o.name,o);
       if (o.isMesh && slug === 'zhuyan') for (const mat of [].concat(o.material ?? [])) refineMaterial(mat,renderer,player);

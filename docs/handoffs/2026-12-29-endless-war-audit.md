@@ -96,6 +96,10 @@ Chromium 桌面及 390 像素視窗，搜尋、篩選、放大、翻頁、備註
 
 [正式遊戲](https://littlebow11549.github.io/games/03_endless_war/?v=20261229r31&lang=zh-Hant) 已於 aa0e5278 更新，合併至 e28668ff 後 [GitHub Pages 部署成功](https://github.com/littlebow11549/games/actions/runs/52447795398)。公開入口顯示 20261229r31，23 個檔案回讀逐位元組相同，含 22 筆本次網頁與資源及畢方原版對照。[石破比對](ew-audit-r3/EW-Shipo-Release.png) · [關節複查](ew-audit-r3/EW-Rig-Release.pdf)。
 
+## 第四輪 EW-AUDIT.3.4 骨架拉伸複驗
+
+20261229r32 新增 [檢視頁](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/motion/rig4/) 和 [試玩](https://littlebow11549.github.io/games/03_endless_war/?rig4=1&lang=zh-Hant)。基準 511eb0ed，無參數維持 r31 行為。六位主角、兩種巨獸各兩級細節、其餘十一份共 21/34 份模型資料有修正。未改插畫、GLB 或戰鬥規則。詳見 [影片、量測及重現步驟](ew-audit-r4/README.md)。
+
 ## 貼到新對話
 
-接手 littlebow11549/games 無盡之戰 EW-AUDIT。先 fetch 預設分支，讀 AGENTS.md、game-library/README.md、03_endless_war/PLAN.md 及本交接最後一節。20261229r31 正式更新，插圖只調整石破，畢方不改。延續實體手機與模型關節驗收，勿重生 Tripo 或另扣點。
+接手 littlebow11549/games 無盡之戰 EW-AUDIT.3.4。先 fetch 預設分支，讀 AGENTS.md、game-library/README.md、03_endless_war/PLAN.md、本交接與 ew-audit-r4/README.md。最新指示不要再動任何插畫。骨架修正僅 rig4=1，等熊隊長看完影片回覆。追蹤衛焰、沈霆面積縮小、石破後領、朱厭既有交叉及巨獸局部擠壓。不可擅自扣點。遵守 LIB-01。

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>無盡之戰｜關節與動作比對</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:22px 14px 40px;max-width:1030px;background:#08121d;color:#f4f7ff;font:16px/1.55 system-ui,sans-serif}
+header,nav,section{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}small,a{color:#86efdd;text-decoration:none;font-weight:650}small{letter-spacing:.12em}h1{font-size:clamp(23px,4vw,36px);margin:5px 0 14px}
+button,section a{font:inherit;padding:9px 14px;color:#d1e2ed;background:#15273b;border:1px solid #2a4359;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:#8ff1da;color:#05232b;font-weight:bold}
+video{width:100%;max-height:70vh;display:block;aspect-ratio:1000/656;background:#030b14;margin:14px 0 10px;border-radius:8px}section a{margin-left:auto;color:#8ff1da}p{color:#b3c9db;margin:12px 0;font-size:15px}b{color:#ffcd7e}#cuts button{font-size:14px;padding:9px 10px}hr{border:0;border-top:1px solid #29405a;margin:18px 0}summary{cursor:pointer;color:#ffcd7e}
+</style>
+<header><small>無盡之戰　/　EW 04</small><a href="../../../../?rig4=1&amp;lang=zh-Hant">試玩修正版 ↗</a></header>
+<h1>關節與動作比對</h1>
+<nav><button>關節近拍</button><button>六人操作回放</button></nav>
+<video playsinline controls preload="metadata" muted></video>
+<section><button id="prev">前一格</button><button id="next">後一格</button><a download id="save">下載 MP4</a></section>
+<p id="desc"></p><div id="cuts"></div><hr>
+<details><summary>量測範圍與仍需留意的位置</summary>
+<p>六位主角共抽樣 1,500 幀。單條網格邊相對綁定姿勢的最大增長量，單位為遊戲公分。衛焰與沈霆仍有局部面積縮小，石破後領仍有摺角。</p>
+<p>衛焰 35.22 → 15.05　 沈霆 13.69 → 7.88　 白芷 13.74 → 5.98<br>月璃 9.66 → 3.52　 海瀾 14.28 → 5.22　 石破 11.53 → 5.01</p>
+<p>小型巨獸和狍鴞近遠景共檢查 82 幀動作序列。排除嘴部後，拉至原長兩倍以上的邊次從 8,694 降至 0，縮至三成以下仍有 342 邊次。錄影使用 Chromium 行動視窗，未測實體手機效能。</p></details>
+<script>
+const v=document.querySelector('video'),tabs=[...document.querySelectorAll('nav button')],cuts=document.querySelector('#cuts');
+const sets=[
+ ['EW-Joints-R4.mp4',30,'實際關卡內指定動作，固定近拍。每段先原速，再以三分之一速度重播，在關鍵姿勢停一秒。',['精英揮砍','衛焰','石破','旋龜','噬群幼獸','小型巨獸','狍鴞'],[0,122,212,294,416,574,700]],
+ ['EW-Motion-R4.mp4',12,'1-1 中央車站，兩邊輸入相同。每秒模擬 60 步，錄製 12 格，畫面中央放大兩倍。',['衛焰','沈霆','白芷','月璃','海瀾','石破'],[0,32,64,96,128,160]]];
+let fps,starts;
+function openSet(i){
+ const [url,hz,desc,names,frames]=sets[i];fps=hz;starts=frames;
+ tabs.forEach((t,n)=>t.setAttribute('aria-pressed',n===i));
+ v.src=url;document.querySelector('#save').href=url;
+ document.querySelector('#desc').innerHTML='<b>左側為原版，右側為修正後。</b>'+desc;
+ cuts.replaceChildren();
+ names.forEach((name,j)=>{const btn=document.createElement('button');btn.textContent=name;
+ btn.onclick=()=>{v.currentTime=(frames[j]+.1)/fps;v.play()};cuts.append(btn)});
+ mark();
+}
+function mark(){const j=starts.findLastIndex(n=>n<=v.currentTime*fps+.02);[...cuts.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===j))}
+function step(d){if(v.readyState<1)return;v.pause();v.currentTime=Math.max(0,Math.min(v.duration-.01,(Math.floor(v.currentTime*fps+.01)+d+.1)/fps))}
+tabs.forEach((t,i)=>t.onclick=()=>openSet(i));v.ontimeupdate=mark;
+document.querySelector('#prev').onclick=()=>step(-1);document.querySelector('#next').onclick=()=>step(1);openSet(0);
+</script></html>

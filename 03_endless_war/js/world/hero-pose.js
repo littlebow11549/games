@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { bind4 } from './hero-bind4.js';
 
 // Precise skinned render bounds at 12 evenly spaced samples; normalized
 // to the approved body height. Correct foot float on the visual pivot only.
@@ -142,7 +143,7 @@ const skinRegions = {
   shipo: [9733, 1, 2, []],
 };
 const adjusted = new WeakMap();
-export function repairHeroSkin(model,id) {
+function releasedSkin(model,id) {
   const spec=skinRegions[id];
   if(!spec)return;
   const [count,axis,cut,seeds]=spec;
@@ -207,6 +208,40 @@ export function repairHeroSkin(model,id) {
       }
     }
     adjusted.set(src,geo);
+    mesh.geometry=geo;
+  });
+}
+
+// EW-AUDIT.3.4. Fit the released weights offline across real game poses.
+// Guard the vertex order; clone only once, never mutate the shared r31 mesh.
+const fitted = new WeakMap();
+export function repairHeroSkin(model,id) {
+  releasedSkin(model,id);
+  if(typeof location==='undefined' || new URLSearchParams(location.search).get('rig4')!=='1')return;
+  const spec=bind4[id];
+  if(!spec)return;
+  const [count,hash,records]=spec;
+  model.traverse(mesh=>{
+    if(!mesh.isSkinnedMesh || mesh.skeleton.bones.length!==65)return;
+    const src=mesh.geometry, pos=src.attributes.position;
+    if(pos.count!==count)return;
+    if(fitted.has(src)){mesh.geometry=fitted.get(src);return;}
+    let h=2166136261;
+    const positions=Float32Array.from(pos.array,x=>x||0);
+    for(const byte of new Uint8Array(positions.buffer))h=Math.imul(h^byte,16777619);
+    if((h>>>0)!==hash)return;
+    const geo=src.clone(), {skinWeight:w,skinIndex:ix}=geo.attributes;
+    const data=new DataView(Uint8Array.from(atob(records),c=>c.charCodeAt(0)).buffer);
+    for(let offset=0;offset<data.byteLength;offset+=14){
+      const i=data.getUint16(offset,true);
+      let sum=0;
+      for(let k=0;k<4;k++)sum+=data.getUint16(offset+6+2*k,true);
+      for(let k=0;k<4;k++){
+        ix.setComponent(i,k,data.getUint8(offset+2+k));
+        w.setComponent(i,k,data.getUint16(offset+6+2*k,true)/sum);
+      }
+    }
+    fitted.set(src,geo);
     mesh.geometry=geo;
   });
 }

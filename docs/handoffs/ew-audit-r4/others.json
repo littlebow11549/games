@@ -1,0 +1,316 @@
+[
+  {
+    "file": "ar114/xuangui.glb",
+    "clips": 5,
+    "clip": "sweep",
+    "peak": [
+      0.07209167555095265,
+      0.025294240522680034
+    ],
+    "peakAfter": 0.025294240522680034,
+    "events": [
+      1384,
+      1000
+    ],
+    "vertices": 9246
+  },
+  {
+    "file": "model08.glb",
+    "clips": 9,
+    "clip": "dive",
+    "peak": [
+      0.09413454170200157,
+      0.024978968009827972
+    ],
+    "peakAfter": 0.024978968009827972,
+    "events": [
+      274,
+      2
+    ],
+    "vertices": 5033
+  },
+  {
+    "file": "ar112/zhulong-far.glb",
+    "clips": 9,
+    "clip": "death",
+    "peak": [
+      0.31342910538722774,
+      0.31342910538722774
+    ],
+    "peakAfter": 0.31342910538722774,
+    "events": [
+      645,
+      645
+    ],
+    "vertices": 21
+  },
+  {
+    "file": "ar112/zhulong.glb",
+    "clips": 9,
+    "clip": "death",
+    "peak": [
+      0.31342910538722774,
+      0.31342910538722774
+    ],
+    "peakAfter": 0.31342910538722774,
+    "events": [
+      1232,
+      1232
+    ],
+    "vertices": 21
+  },
+  {
+    "file": "enemy05.glb",
+    "clips": 2,
+    "clip": "fly",
+    "peak": [
+      0.03117874634490203,
+      0.017619052290964006
+    ],
+    "peakAfter": 0.017619052290964006,
+    "events": [
+      73,
+      17
+    ],
+    "vertices": 2913
+  },
+  {
+    "file": "beast01-maze.glb",
+    "clips": 6,
+    "clip": "slash",
+    "peak": [
+      0.05340840639934594,
+      0.04644651132350541
+    ],
+    "peakAfter": 0.04644651132350541,
+    "events": [
+      253,
+      180
+    ],
+    "vertices": 25474,
+    "collapsed": [
+      62,
+      59
+    ],
+    "crossing": [
+      12390,
+      12371
+    ]
+  },
+  {
+    "file": "beast02.glb",
+    "clips": 1,
+    "clip": "QA_NineHeads_Independent",
+    "peak": [
+      0.007897801691967507,
+      0.007897801691967507
+    ],
+    "peakAfter": 0.007897801691967507,
+    "events": [
+      0,
+      0
+    ],
+    "vertices": 11220
+  },
+  {
+    "file": "ar114/jiuwei.glb",
+    "clips": 5,
+    "clip": "wave",
+    "peak": [
+      0.027968993184522114,
+      0.024767528084857295
+    ],
+    "peakAfter": 0.026696333252519775,
+    "events": [
+      685,
+      621
+    ],
+    "vertices": 9727
+  },
+  {
+    "file": "ar112/yanlie.glb",
+    "clips": 6,
+    "clip": "kneel",
+    "peak": [
+      0.04113486230533881,
+      0.03410110469816191
+    ],
+    "peakAfter": 0.03410110469816191,
+    "events": [
+      196,
+      27
+    ],
+    "vertices": 7694
+  },
+  {
+    "file": "ar114/wenyao.glb",
+    "clips": 5,
+    "clip": "sweep",
+    "peak": [
+      0.029240168243567045,
+      0.028051319614549194
+    ],
+    "peakAfter": 0.028051319614549194,
+    "events": [
+      892,
+      757
+    ],
+    "vertices": 8026
+  },
+  {
+    "file": "ar112/miner.glb",
+    "clips": 9,
+    "clip": "run",
+    "peak": [
+      0.002094265829718596,
+      0.002094265829718596
+    ],
+    "peakAfter": 0.002094265829718596,
+    "events": [
+      0,
+      0
+    ],
+    "vertices": 1140
+  },
+  {
+    "file": "enemy07.glb",
+    "clips": 6,
+    "clip": "slash",
+    "peak": [
+      0.16578640311065088,
+      0.02043656446036818
+    ],
+    "peakAfter": 0.02043656446036818,
+    "events": [
+      1138,
+      1
+    ],
+    "vertices": 2232
+  },
+  {
+    "file": "enemy09.glb",
+    "clips": 6,
+    "clip": "slash",
+    "peak": [
+      0.25268591411404046,
+      0.07189351593523169
+    ],
+    "peakAfter": 0.07189351593523169,
+    "events": [
+      2554,
+      702
+    ],
+    "vertices": 3495
+  },
+  {
+    "file": "ar112/guard.glb",
+    "clips": 8,
+    "clip": "hit",
+    "peak": [
+      0.0019418166105873646,
+      0.0019418166105873646
+    ],
+    "peakAfter": 0.0019418166105873646,
+    "events": [
+      0,
+      0
+    ],
+    "vertices": 3000
+  },
+  {
+    "file": "beast01.glb",
+    "clips": 6,
+    "clip": "slash",
+    "peak": [
+      0.13566062704572118,
+      0.04706799717616633
+    ],
+    "peakAfter": 0.04706799717616633,
+    "events": [
+      1139,
+      415
+    ],
+    "vertices": 16274,
+    "collapsed": [
+      422,
+      381
+    ],
+    "crossing": [
+      2350,
+      1914
+    ]
+  },
+  {
+    "file": "enemy06.glb",
+    "clips": 3,
+    "clip": "idle",
+    "peak": [
+      0,
+      0
+    ],
+    "peakAfter": 0,
+    "events": [
+      0,
+      0
+    ]
+  },
+  {
+    "file": "enemy02.glb",
+    "clips": 3,
+    "clip": "idle",
+    "peak": [
+      0,
+      0
+    ],
+    "peakAfter": 0,
+    "events": [
+      0,
+      0
+    ]
+  },
+  {
+    "file": "enemy01.glb",
+    "clips": 3,
+    "clip": "run",
+    "peak": [
+      0.01112575609737465,
+      0.01112575609737465
+    ],
+    "peakAfter": 0.01112575609737465,
+    "events": [
+      0,
+      0
+    ],
+    "vertices": 2249
+  },
+  {
+    "file": "enemy04.glb",
+    "clips": 3,
+    "clip": "charge",
+    "peak": [
+      0.005075106137348921,
+      0.005075106137348921
+    ],
+    "peakAfter": 0.005075106137348921,
+    "events": [
+      0,
+      0
+    ],
+    "vertices": 2236
+  },
+  {
+    "file": "enemy03.glb",
+    "clips": 3,
+    "clip": "pounce",
+    "peak": [
+      0.0892139759130004,
+      0.07404868466360369
+    ],
+    "peakAfter": 0.07404868466360369,
+    "events": [
+      902,
+      299
+    ],
+    "vertices": 2728
+  }
+]
