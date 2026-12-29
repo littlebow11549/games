@@ -168,8 +168,19 @@
 | M39 | 日系動畫橫向試作，退件 | - | skybound-anime-wide-retired | 研究 | 研究 | 研究 | 研究 | 研究 | 研究 | 供跨作對照人物尺度與城市可讀性。原圖已退，勿採用。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M40 | 日系動畫直向試作，退件 | - | skybound-anime-phone-retired | 研究 | 研究 | 研究 | 研究 | 研究 | 研究 | 供跨作查獨立手機構圖。原圖已退，勿採用。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M41 | 動畫雲層試作，停用 | - | skybound-anime-sky-retired | 研究 | 研究 | 研究 | 研究 | 研究 | 研究 | 各作僅對照大氣層次。原圖已退，勿採用。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
-
 | SHARK01 | 胖鯊三道鰓與真實下顎骨架 | - | sharkrush-fatshark-v2 | 不適用 | 適用 | 適用 | 適用 | 適用 | 適用 | Shark Rush 實際製作：局部拓撲與 UV 修正、真實下顎及三段動作；其它 3D 只取方法，平面棋盤不適用。 [交接](../docs/handoffs/2026-12-29-sharkrush-models-v2.md) |
 | SHARK02 | 快艇雙座引擎蓋與 UV 保護減面 | - | sharkrush-speedboat-v2 | 不適用 | 適用 | 適用 | 適用 | 適用 | 適用 | Shark Rush 實際製作：保留兩具閉合網格、條紋 UV 與投影；其它遊戲只在新硬表面模型有需求時採用。 [交接](../docs/handoffs/2026-12-29-sharkrush-models-v2.md) |
 | SHARK03 | 模型原件／候選工程歸檔 | - | sharkrush-3d-source-v2 | 適用 | 適用 | 適用 | 適用 | 適用 | 適用 | 本案實際歸檔，母模、衍生件和證據分開。既有各作不移植模型，只沿用驗收方法。 [交接](../docs/handoffs/2026-12-29-sharkrush-models-v2.md) |
 | SHARK04 | 三段追逐模型預演 | - | sharkrush-chase-preview-v2 | 不適用 | 適用 | 適用 | 適用 | 適用 | 適用 | 本作 9 秒實際 GLB 連續預演和重新匯入驗證，未接正式遊戲，其他 3D 作品可取同尺度動作驗證方法。 [交接](../docs/handoffs/2026-12-29-sharkrush-models-v2.md) |
+| E57 | 立體風聲、貼近障礙與錄影 | - | skybound-airflow-20261229 | 不適用 | 適用 | 適用 | 適用 | 實作 | 研究 | 各作可取混音與輸出核對。R3、R4 同一套風場。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M42 | 台北連續風聲 | - | skybound-wind-test | 不適用 | 研究 | 研究 | 研究 | 評測 | 研究 | 原創風噪、方向和貼近壓力對照。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M43 | 台北河岸與高空飛行錄影 | - | skybound-wind-flight | 不適用 | 研究 | 研究 | 研究 | 評測 | 研究 | R3 試飛 17.5 秒，含立體風聲。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M44 | 手機第一、第三人稱對照 | - | skybound-dual-view | 不適用 | 適用 | 適用 | 適用 | 評測 | 研究 | 同一時刻與姿態對照，僅本作已測。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M45 | 空中雙視角三次切換短片 | - | skybound-view-switch | 不適用 | 研究 | 適用 | 適用 | 評測 | 研究 | R4 逐格回放，24 fps 不作性能判斷。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M46 | 電腦橙衣飛越台北 | - | skybound-hub-pc | 適用 | 適用 | 適用 | 適用 | 實作 | 研究 | 本作遊戲中心採用，其他作品僅取疊合與小圖測試。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M47 | 獨立手機台北直圖 | - | skybound-hub-phone | 適用 | 適用 | 適用 | 適用 | 實作 | 研究 | 本作遊戲中心採用，其他作品僅取疊合與小圖測試。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M48 | 無字飛行圖示 | - | skybound-hub-icon | 適用 | 適用 | 適用 | 適用 | 實作 | 研究 | 本作遊戲中心採用，其他作品僅取疊合與小圖測試。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M49 | 繁中橘白航跡字標 | - | skybound-hub-zh | 適用 | 適用 | 適用 | 適用 | 實作 | 研究 | 本作遊戲中心採用，其他作品僅取疊合與小圖測試。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M50 | 英文橘白航跡字標 | - | skybound-hub-en | 適用 | 適用 | 適用 | 適用 | 實作 | 研究 | 本作遊戲中心採用，其他作品僅取疊合與小圖測試。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M51 | 日文橘白航跡字標 | - | skybound-hub-ja | 適用 | 適用 | 適用 | 適用 | 實作 | 研究 | 本作遊戲中心採用，其他作品僅取疊合與小圖測試。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| VIS02 | 3D 場景製作及量化驗收 | - | game-3d-scene-qa | 適用 | 適用 | 適用 | 適用 | 評測 | 適用 | 固定、捲軸及自由鏡頭按場景選擇。全遊戲與場景、角色、介面、工程、驗收同用。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |

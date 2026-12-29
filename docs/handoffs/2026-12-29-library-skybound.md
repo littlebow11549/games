@@ -25,6 +25,18 @@
 
 2026-12-29 玩家退回日系動畫方向。M39、M40 是獨立橫直稿，M41 是雲層試作，三張只留原件及退件紀錄，不進入遊戲。前述劍仙、台北主景、M34 字標與其他風格改為歷史選項，沒有最終定案。玩家現在希望在真實城市上空自由飛行，能感受到風聲、轉彎和城市從腳下掠過。先以現有台北地標場景驗證，場景沒有使用測繪資料。角色美術 AR-122 維持 Kevin 待接，現有三視作技術參考。暫停新增風格圖，遊戲中心與主遊戲舊畫面留作比較。
 
+## SR-02、05、08　玩家重新選定的入口及試玩版
+
+- [遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant) 及 [R4 自由飛行](https://littlebow11549.github.io/games/05_skybound_riders/flight/?from=dive&view=first&lang=zh-Hant) 已依玩家最新指示公開。[2b04979](https://github.com/littlebow11549/games/commit/2b04979b29aebde5014423758c38d078639eae35) 經 [Pages 部署](https://github.com/littlebow11549/games/actions/runs/52503680198) 成功，核對公開 HTML、JS 和試玩入口均相符。
+- M46、M47 為玩家選定台北橙衣飛行者主視覺，獨立電腦 1536×1024 與手機 1024×1536。M48 為 1254 原圖與 1024 規格稿。M49 為玩家認可的繁中透明字標。M50、M51 是英文、日文延伸，合計六個檔案轉 WebP 驗得可見像素差異 0。對照 390×844、1440×900 及深淺底 270、圖示 140。各收件回指[同一版完整素材表](https://github.com/littlebow11549/games/blob/2b04979b29aebde5014423758c38d078639eae35/assets/records/game_center_record04_skybound_riders_flight.json)。M34 留歷史。3D 模型另驗。
+- [E57 同一套立體風聲參數與飛行取樣](https://github.com/littlebow11549/skill-library/blob/a4711f8bcfe10ad3104699ce9a40bd0a07060681/notes/games/E57-airflow.md)。M42、43 是 3cd6889 風聲及 17.5 秒回放。M44、45 是 b5088ea 直幅同幀雙視角及 8.25 秒連續回放，在 1.75、4.25、6 秒各切一次。原生 3D 渲染，固定時間重播遊戲風聲，24 fps 是錄影規格。實際機型的效能與玩家驗收另列。
+
+## VIS02　3D 場景製作與量化驗收
+
+[使用者提供的原封包](../../game-library/records/game-3d-scene-qa/asset.zip) 保留於共用收件。[共用庫 7b644cb](https://github.com/littlebow11549/skill-library/tree/7b644cb8e79f8b2c8600782ee6e25c9595fdca0c/skills/game-3d-scene-qa) 登錄完整技能、兩份專案查表及索引。13 個原始檔逐一比對，場景計分、樣本排除、三個歷史例、前景中斷、重複輪次與不達標測項均通過自測。三種路線建立 24／3／3 機位，空白證據時工具保留待補並回傳 2。
+
+適用場景、工程、企劃、特效、角色、QA 和發布。只在各作實際有 3D 時採用相應鏡頭，平面棋盤仍用 scene-review。台北以實際起飛、101 近側及地圖邊緣驗證。只有遊戲中心美術獲選，沒有對應實玩鏡頭核定圖，A1–A3 不填。真機三輪與長測獨立，不引用範例或影片冒充。
+
 ## 貼到新對話
 
-接手 littlebow11549/games 天際行者 SR-01～08。先讀預設分支 AGENTS.md、game-library/README.md、docs/HANDOFF.md、共用技能 E54～E56、逐作表、M27～M41 和 AR-122。以 SR-02b 和 05.3 最新決議為準。先談真實城市自由飛行，用風聲、俯衝、傾身與掠過腳下的城市驗證身體感。可操作原型保留五人、三視角和直橫向。舊人物風格、背景和字標均待討論，M39～41 已退。遊戲在 codex/skybound-riders-r1 私測，Kevin 待接，勿花建模點數或發布正式版。
+接手 littlebow11549/games 第 05 款天際行者。依預設分支 AGENTS.md、game-library/README.md、docs/HANDOFF.md 和共用技能庫查表開始。2b04979 已依玩家授權在正式遊戲中心上線。M46–51 是橙衣飛台北的橫直圖、icon 和三語白橘字標，R4 試飛保留雙視角和第三個頭後選項。接續 AR-122、VIS02 台北實景與實機複測，勿把中心定調或軟體測試當成實機核定。

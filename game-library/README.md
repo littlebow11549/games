@@ -2,6 +2,8 @@
 
 **所有專案的技能與學習筆記集中在[共用技能庫](https://github.com/littlebow11549/skill-library)。** 每個新任務先讀它的[守則](https://github.com/littlebow11549/skill-library/blob/main/README.md)與 [games 查表](https://github.com/littlebow11549/skill-library/blob/main/projects/games.md)。2026-12-24 起，新的做法、筆記與技能歸檔到那裡，E45 起由它發號。本目錄保留收件原件、逐作採用紀錄與部門檢查。
 
+**[VIS02 跨遊戲 3D 場景製作與量化驗收](https://github.com/littlebow11549/skill-library/tree/7b644cb8e79f8b2c8600782ee6e25c9595fdca0c/skills/game-3d-scene-qa)**　場景、工程、角色、特效、介面、驗收與發布共用。含自由鏡頭 24 機位、20 項檢查、真機取樣與離線 HTML。[原封包](records/game-3d-scene-qa/asset.zip) · [收件紀錄](../docs/handoffs/2026-12-29-library-skybound.md)
+
 每次接手依 game-library/GUIDE.md 的「工單執行入口」執行 task.py start。新增方法同輪主動逐作評估、收件、驗證、在授權內同步並回讀，不等另行提醒。缺執行環境時按該節的唯讀流程交接。
 
 **[E41 開源工具鏈](../docs/handoffs/2026-12-23-library-oss-game-stack.md)／[E42 法線參考及 Cel Shading](../docs/handoffs/2026-12-23-library-cel-normal-reference.md)**　製作前優先查技能、參考筆記與既有方法；3D 角色材質先驗核准母圖、法線 UV、同鏡頭與實際動作，不為新工具重做已核准成果。

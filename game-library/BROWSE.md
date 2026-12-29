@@ -26,6 +26,7 @@
 - [四獸近景骨架與六動作正背側展示](../game-library/records/ew-tripo4-r1-motion/record.json) · 原件 · [下載](../game-library/records/ew-tripo4-r1-motion/asset.mp4)
 - [四獸多視圖與獨立配件對照](../game-library/records/ew-tripo4-views/record.json) · 原件 · [下載](../game-library/records/ew-tripo4-views/asset.jpg)
 - [步態相位與雙足支撐](../game-library/records/gait-phase-floor/record.json) · 筆記
+- [全遊戲｜game-3d-scene-qa 1.0 即時場景製作與量化驗收](../game-library/records/game-3d-scene-qa/record.json) · 原件 · [下載](../game-library/records/game-3d-scene-qa/asset.zip)
 - [探索位置重排與批次保底次數分離](../game-library/records/garden-pity-reservations/record.json) · 筆記
 - [定鏡快取下的植栽微風](../game-library/records/garden-wind-phase/record.json) · 筆記
 - [GLB 匯出後的材質底色、相機與定位檢查](../game-library/records/glb-tint-roundtrip/record.json) · 筆記
@@ -64,13 +65,21 @@
 - [巨鯊狂襲｜快艇 V2 亮橘雙座模型](../game-library/records/sharkrush-speedboat-v2/record.json) · 原件 · [下載](../game-library/records/sharkrush-speedboat-v2/asset.glb)
 - [有號遮罩分離邊光與場景景深](../game-library/records/signed-focus-mask/record.json) · 筆記
 - [骨架表面漸細毛束](../game-library/records/skinned-taper-locks/record.json) · 筆記
+- [天際行者｜E57 立體風聲、視角與淨空](../game-library/records/skybound-airflow-20261229/record.json) · 筆記
 - [天際行者｜日系動畫直向試作，退件](../game-library/records/skybound-anime-phone-retired/record.json) · 原件 · [下載](../game-library/records/skybound-anime-phone-retired/asset.png)
 - [天際行者｜動畫雲層試作，停用](../game-library/records/skybound-anime-sky-retired/record.json) · 原件 · [下載](../game-library/records/skybound-anime-sky-retired/asset.png)
 - [天際行者｜日系動畫橫向試作，退件](../game-library/records/skybound-anime-wide-retired/record.json) · 原件 · [下載](../game-library/records/skybound-anime-wide-retired/asset.png)
 - [E55 喵大師三視角、直橫向及飛行驗收](../game-library/records/skybound-camera-20261229/record.json) · 筆記
 - [天際行者｜遠望天門的御劍方向](../game-library/records/skybound-cloud-gate/record.json) · 原件 · [下載](../game-library/records/skybound-cloud-gate/asset.png)
 - [天際行者｜五人飛行封面定稿](../game-library/records/skybound-cover-v3/record.json) · 原件 · [下載](../game-library/records/skybound-cover-v3/asset.png)
+- [天際行者｜直向第一人稱與第三人稱同秒比對](../game-library/records/skybound-dual-view/record.json) · 原件 · [下載](../game-library/records/skybound-dual-view/asset.png)
 - [E54 高速自由飛行的鏡頭、地貌與實測](../game-library/records/skybound-flight-20261229/record.json) · 筆記
+- [天際行者｜英文透明字標，SKYBOUND RIDERS](../game-library/records/skybound-hub-en/record.json) · 筆記
+- [天際行者｜無字入口，金色日出與橙衣飛行者](../game-library/records/skybound-hub-icon/record.json) · 筆記
+- [天際行者｜日文透明字標，スカイバウンド ライダーズ](../game-library/records/skybound-hub-ja/record.json) · 筆記
+- [天際行者｜電腦首屏，追拍向台北 101 傾身的飛行者](../game-library/records/skybound-hub-pc/record.json) · 筆記
+- [天際行者｜手機首屏，獨立直構圖，保留雙手和腳下高度](../game-library/records/skybound-hub-phone/record.json) · 筆記
+- [天際行者｜繁中透明字標，天際行者](../game-library/records/skybound-hub-zh/record.json) · 筆記
 - [天際行者｜銀白切面、深藍投影與兩翼水花字標參考](../game-library/records/skybound-logo-guide/record.json) · 待補原件
 - [天際行者 04｜超能力者舊版，禁止回換](../game-library/records/skybound-psy-v1/record.json) · 原件 · [下載](../game-library/records/skybound-psy-v1/asset.png)
 - [天際行者 04｜美國超能青年角色卡](../game-library/records/skybound-psy-v3/record.json) · 原件 · [下載](../game-library/records/skybound-psy-v3/asset.png)
@@ -79,7 +88,10 @@
 - [天際行者｜御劍飛越台北橫幅](../game-library/records/skybound-taipei-wide/record.json) · 原件 · [下載](../game-library/records/skybound-taipei-wide/asset.png)
 - [天際行者｜天際行者銀藍字劍指定原稿](../game-library/records/skybound-title-master/record.json) · 原件 · [下載](../game-library/records/skybound-title-master/asset.png)
 - [天際行者｜高速追尾與沙丘視差 REF-01](../game-library/records/skybound-trail-20261229/record.json) · 筆記
+- [天際行者｜雙視角飛行錄影](../game-library/records/skybound-view-switch/record.json) · 原件 · [下載](../game-library/records/skybound-view-switch/asset.mp4)
 - [天際行者｜逆光花坡、河谷與林地 REF-02](../game-library/records/skybound-wild-20261229/record.json) · 筆記
+- [天際行者｜R3 高空滑翔、信義俯衝和橋下掠水](../game-library/records/skybound-wind-flight/record.json) · 原件 · [下載](../game-library/records/skybound-wind-flight/asset.mp4)
+- [天際行者｜高空、俯衝、橋下連續風聲](../game-library/records/skybound-wind-test/record.json) · 原件 · [下載](../game-library/records/skybound-wind-test/asset.mp3)
 - [天際行者｜E56 多語字標與一體原件的套用](../game-library/records/skybound-wordmark-20261229/record.json) · 筆記
 - [天際行者｜御劍蹲姿近景退件](../game-library/records/skybound-xian-close-retired/record.json) · 原件 · [下載](../game-library/records/skybound-xian-close-retired/asset.png)
 - [位置觸發的一次性試算](../game-library/records/spatial-roll-once/record.json) · 筆記

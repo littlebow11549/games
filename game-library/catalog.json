@@ -939,6 +939,20 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/game-3d-scene-qa/record.json",
+      "git": "b5188535545ccff37b1b9b50314f30655d6f7dc9",
+      "asset": "game-library/records/game-3d-scene-qa/asset.zip",
+      "id": "game-3d-scene-qa",
+      "date": "2026-12-29",
+      "title": "全遊戲｜game-3d-scene-qa 1.0 即時場景製作與量化驗收",
+      "source": "https://github.com/littlebow11549/skill-library/tree/7b644cb8e79f8b2c8600782ee6e25c9595fdca0c/skills/game-3d-scene-qa",
+      "use": "使用者提供，各遊戲及部門共用。場景規格、固定、捲軸、24 個自由鏡位、5 類 20 項、真機 3 輪與長測。附離線 HTML、CLI、三份歷史測量。不得以示例或影片幀率冒充實機。",
+      "tags": "場景 3D 取景 材質 LOD 光影 水流 風場 植被 鏡頭 驗收 QA 手機 幀率 WebGL Unity Godot Unreal Three.js game-scene game-qa game-art-intake game-engineering",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "cdb4c7194698b4848034dc6edf77e8fd3ef6a2d9f3189568da528ba3e765d397"
+    },
+    {
       "path": "game-library/records/garden-pity-reservations/record.json",
       "git": "f359b27fdbb568044537ff1fcf0fd4723d9397c8",
       "id": "garden-pity-reservations",
@@ -1442,6 +1456,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/skybound-airflow-20261229/record.json",
+      "git": "7059aca804bd896270940d4307e3c37d10b75ec5",
+      "id": "skybound-airflow-20261229",
+      "date": "2026-12-29",
+      "title": "天際行者｜E57 立體風聲、視角與淨空",
+      "source": "https://github.com/littlebow11549/skill-library/blob/a4711f8bcfe10ad3104699ce9a40bd0a07060681/notes/games/E57-airflow.md",
+      "use": "原則及驗收步驟共用。採用狀態與專案原件列於天際行者交接。",
+      "tags": "天際行者 E57 飛行 立體風聲 錄影 俯衝",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/skybound-anime-phone-retired/record.json",
       "git": "ce14ef377b7451155205641cf9d22bd7a6f69f88",
       "asset": "game-library/records/skybound-anime-phone-retired/asset.png",
@@ -1525,6 +1552,20 @@
       "sha256": "64c86f8e0e4eb001ca9fc7141ead0b8dcb84ded8307d20c5a0663753e25a6ecf"
     },
     {
+      "path": "game-library/records/skybound-dual-view/record.json",
+      "git": "83ba8a795f935bdbe8ba58649667f375b5c5b36d",
+      "asset": "game-library/records/skybound-dual-view/asset.png",
+      "id": "skybound-dual-view",
+      "date": "2026-12-29",
+      "title": "天際行者｜直向第一人稱與第三人稱同秒比對",
+      "source": "2026-12-29 SR-02a.2 及 02c，專案私測版本的原生 WebGL 畫面，手機 390 × 844 模擬。",
+      "use": "左右並排驗證轉場前後高度、速度、主視角遮擋。模型及畫風未定案，不作角色母稿。",
+      "tags": "天際行者 視角 喵來神掌 第一人稱 第三人稱 E55 飛行",
+      "status": "原件",
+      "file": "asset.png",
+      "sha256": "544e4ff9e6f4e29a22f56d6ae07ea98ec939821110fd5b1f44d2049688d60439"
+    },
+    {
       "path": "game-library/records/skybound-flight-20261229/record.json",
       "git": "c5d6a1830bf3c57be83906ae4bcc82a9e32197d5",
       "id": "skybound-flight-20261229",
@@ -1533,6 +1574,84 @@
       "source": "https://github.com/littlebow11549/skill-library/blob/97c7a37b7f95eb924d32b2c8e73bc4aa64b74f44/notes/games/E54-flight-camera-terrain.md",
       "use": "天際行者自有試作。採公尺與秒、追尾阻尼、掠地避障、分級地形與同秒實測，分離幾何量與裝置幀率。",
       "tags": "天際行者 飛行 3D 地形 鏡頭 效能 高速 場景 追尾 光影",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/skybound-hub-en/record.json",
+      "git": "b8125c9386e8fe3bbaf676ea645d29f9bc26864e",
+      "id": "skybound-hub-en",
+      "date": "2026-12-29",
+      "title": "天際行者｜英文透明字標，SKYBOUND RIDERS",
+      "source": "https://github.com/littlebow11549/games/blob/2b04979b29aebde5014423758c38d078639eae35/assets/source/pic/hub-refresh/game_center_game05_skybound_riders_logo_en_flight_v1.png",
+      "use": "SR-05.1e / 05.2c 同方向延伸，私人候選。主視覺獨立構圖，字標與背景分開，其他遊戲僅引用驗收方法。原件雜湊 5adc298e84a06934d1f1ce216d63c2e8a976d65e9086d705d40871a590b565fa",
+      "tags": "天際行者 遊戲中心 上架 主視覺 橘色航跡 台北 字標 en",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/skybound-hub-icon/record.json",
+      "git": "63eb9656c3bb8b7075037564e4a10125e4fe6edc",
+      "id": "skybound-hub-icon",
+      "date": "2026-12-29",
+      "title": "天際行者｜無字入口，金色日出與橙衣飛行者",
+      "source": "https://github.com/littlebow11549/games/blob/2b04979b29aebde5014423758c38d078639eae35/assets/source/pic/hub-refresh/game_center_game05_skybound_riders_icon_base_flight_v1.png",
+      "use": "SR-05.1e / 05.2c 同方向延伸，私人候選。主視覺獨立構圖，字標與背景分開，其他遊戲僅引用驗收方法。原件雜湊 320e884d826e09e13e6c1223495964f447b14a467689e7c00d305e850ef29d58",
+      "tags": "天際行者 遊戲中心 上架 主視覺 橘色航跡 台北 字標 all",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/skybound-hub-ja/record.json",
+      "git": "83df384b06e1cbb8db2770562a7f4c7b34094282",
+      "id": "skybound-hub-ja",
+      "date": "2026-12-29",
+      "title": "天際行者｜日文透明字標，スカイバウンド ライダーズ",
+      "source": "https://github.com/littlebow11549/games/blob/2b04979b29aebde5014423758c38d078639eae35/assets/source/pic/hub-refresh/game_center_game05_skybound_riders_logo_ja_flight_v1.png",
+      "use": "SR-05.1e / 05.2c 同方向延伸，私人候選。主視覺獨立構圖，字標與背景分開，其他遊戲僅引用驗收方法。原件雜湊 a89b5024d5425f9e69802e6280916e86392cd8c09ea73f3ef828090bbefb4b4d",
+      "tags": "天際行者 遊戲中心 上架 主視覺 橘色航跡 台北 字標 ja",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/skybound-hub-pc/record.json",
+      "git": "7211665fc7501f4b6273540027981ed7718e7604",
+      "id": "skybound-hub-pc",
+      "date": "2026-12-29",
+      "title": "天際行者｜電腦首屏，追拍向台北 101 傾身的飛行者",
+      "source": "https://github.com/littlebow11549/games/blob/2b04979b29aebde5014423758c38d078639eae35/assets/source/pic/hub-stage/game_center_stage_skybound-riders_desktop_flight_v1.png",
+      "use": "2026-12-29 玩家確認主視覺、繁中字標沿用。主視覺獨立構圖，字標與背景分開，其他遊戲僅引用驗收方法。原件雜湊 d2a76b7547cec4d2a55a7e85a2eb53ee1fd4071358f041d365ee5a80cebb9f35",
+      "tags": "天際行者 遊戲中心 上架 主視覺 橘色航跡 台北 字標 all",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/skybound-hub-phone/record.json",
+      "git": "9a5db45faddab964d3bd585c7a0ab0eba02e5969",
+      "id": "skybound-hub-phone",
+      "date": "2026-12-29",
+      "title": "天際行者｜手機首屏，獨立直構圖，保留雙手和腳下高度",
+      "source": "https://github.com/littlebow11549/games/blob/2b04979b29aebde5014423758c38d078639eae35/assets/source/pic/hub-stage/game_center_stage_skybound-riders_mobile_flight_v1.png",
+      "use": "2026-12-29 玩家確認主視覺、繁中字標沿用。主視覺獨立構圖，字標與背景分開，其他遊戲僅引用驗收方法。原件雜湊 209b2435866c6ba3ce23e285eaa71d7b4c5ee18f0050ff1a5918aa49f5c5122e",
+      "tags": "天際行者 遊戲中心 上架 主視覺 橘色航跡 台北 字標 all",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/skybound-hub-zh/record.json",
+      "git": "b6c1c3dde5d63b13388a6d6d74cf2ed0ae1af4c0",
+      "id": "skybound-hub-zh",
+      "date": "2026-12-29",
+      "title": "天際行者｜繁中透明字標，天際行者",
+      "source": "https://github.com/littlebow11549/games/blob/2b04979b29aebde5014423758c38d078639eae35/assets/source/pic/hub-refresh/game_center_game05_skybound_riders_logo_zh_flight_v1.png",
+      "use": "2026-12-29 玩家確認主視覺、繁中字標沿用。主視覺獨立構圖，字標與背景分開，其他遊戲僅引用驗收方法。原件雜湊 d7185638ac306eabf838e36067d47e719125a0f2be44edef1b3eafcdd671ab33",
+      "tags": "天際行者 遊戲中心 上架 主視覺 橘色航跡 台北 字標 zh-Hant",
       "status": "筆記",
       "file": "",
       "sha256": ""
@@ -1648,6 +1767,20 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/skybound-view-switch/record.json",
+      "git": "3b70e91a8c41c0ad0632328c8b3208bdf4c39da1",
+      "asset": "game-library/records/skybound-view-switch/asset.mp4",
+      "id": "skybound-view-switch",
+      "date": "2026-12-29",
+      "title": "天際行者｜雙視角飛行錄影",
+      "source": "2026-12-29 自製原生 WebGL 逐格擷取，遊戲 b5088ea，重播飛行時輸入，重算立體風聲增益6 dB。",
+      "use": "8.25 秒同一趟飛行，按 V 三次換視角，24 格屬回放速率，人物與袖口皆為原型。",
+      "tags": "天際行者 視角 三維 飛行 第一人稱 第三人稱 E55 E57",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "42b92deef77049b2c6cdf35247d63fa30102ac222f51883835020ff381b14ce1"
+    },
+    {
       "path": "game-library/records/skybound-wild-20261229/record.json",
       "git": "9c4d60ec4b0a9518f6bca56c42533e6456526964",
       "id": "skybound-wild-20261229",
@@ -1659,6 +1792,34 @@
       "status": "筆記",
       "file": "",
       "sha256": ""
+    },
+    {
+      "path": "game-library/records/skybound-wind-flight/record.json",
+      "git": "647346c918b6448dd62ba24883abd28bb9fc7ddd",
+      "asset": "game-library/records/skybound-wind-flight/asset.mp4",
+      "id": "skybound-wind-flight",
+      "date": "2026-12-29",
+      "title": "天際行者｜R3 高空滑翔、信義俯衝和橋下掠水",
+      "source": "2026-12-29 自製 WebGL 飛行畫布逐格擷取，候選分支 3cd6889。固定步長 90 Hz，24 格／秒回放，音訊依同一航跡和遊戲聲音圖重算。",
+      "use": "比對第一人稱飛掠物體、風聲和水面。R3 早於手臂和雙鍵版，17.5 秒回放幀率不代表裝置效能。",
+      "tags": "天際行者 E57 遊戲錄影 飛行 風聲 台北",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "1a3922a8f6e619d9e2ad7bf6aef0963f08ede970d67707dac95f91f64a979ce5"
+    },
+    {
+      "path": "game-library/records/skybound-wind-test/record.json",
+      "git": "d1bda5b7acfd1bb7bdc2647642e52eef9394d80e",
+      "asset": "game-library/records/skybound-wind-test/asset.mp3",
+      "id": "skybound-wind-test",
+      "date": "2026-12-29",
+      "title": "天際行者｜高空、俯衝、橋下連續風聲",
+      "source": "2026-12-29 SR-02b，games@3cd6889 的固定飛行輸入，Sound 原創音效與遊戲 Web Audio，母帶固定增加 6 dB。",
+      "use": "藉同一套參數檢查 3.5 秒俯衝、11.25 秒轉低飛和 15 秒前後的橋下共鳴。只作參考，沒有配樂。",
+      "tags": "天際行者 立體聲 飛行 音效 驗收 E57",
+      "status": "原件",
+      "file": "asset.mp3",
+      "sha256": "25a8d74d431650be724996a79489ad9f29544c74cb9403334ff02b4580cab95d"
     },
     {
       "path": "game-library/records/skybound-wordmark-20261229/record.json",

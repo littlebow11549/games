@@ -1,0 +1,11 @@
+{
+  "id": "game-3d-scene-qa",
+  "date": "2026-12-29",
+  "title": "全遊戲｜game-3d-scene-qa 1.0 即時場景製作與量化驗收",
+  "source": "https://github.com/littlebow11549/skill-library/tree/7b644cb8e79f8b2c8600782ee6e25c9595fdca0c/skills/game-3d-scene-qa",
+  "use": "使用者提供，各遊戲及部門共用。場景規格、固定、捲軸、24 個自由鏡位、5 類 20 項、真機 3 輪與長測。附離線 HTML、CLI、三份歷史測量。不得以示例或影片幀率冒充實機。",
+  "tags": "場景 3D 取景 材質 LOD 光影 水流 風場 植被 鏡頭 驗收 QA 手機 幀率 WebGL Unity Godot Unreal Three.js game-scene game-qa game-art-intake game-engineering",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "cdb4c7194698b4848034dc6edf77e8fd3ef6a2d9f3189568da528ba3e765d397"
+}
