@@ -77,7 +77,8 @@ const game=origin+'05_skybound_riders/flight/';
     for(const lang of ['zh-Hant','en','ja']){
       await data.goto(game+'data.html?lang='+lang);
       assert.equal(await data.evaluate(()=>document.documentElement.lang),lang);
-      assert.equal(await data.locator('a[download]').count(),2);
+      const urls=await data.locator('a[download]').evaluateAll(links=>links.map(a=>a.href).sort());
+      assert.deepEqual(urls,['relief','taipei'].map(key=>new URL('../assets/runtime/models/skybound_riders_map01_'+key+'.bin',game).href));
       console.log(lang,await data.title());
     }
     for(const link of await data.locator('a[download]').all()){

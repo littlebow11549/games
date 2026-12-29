@@ -84,4 +84,3 @@ try{
   console.log(JSON.stringify(result,null,2));
   assert(result.points.every(v=>v.ok)&&result.runs.every(v=>v.ok));
 }finally{world.dispose();}
-
