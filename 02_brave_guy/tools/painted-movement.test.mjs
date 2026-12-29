@@ -97,7 +97,7 @@ test('the gym wave approaches from clear nearby lanes while the meeting room lim
     }
     maze.dispose();
   }
-  assert.ok(limits[0]>=24 && limits[1]<=10,'occupancy must follow usable room area');
+  assert.ok(limits[0]>=24 && limits[1]>=4 && limits[1]<limits[0]/2,'occupancy must follow usable room area');
 });
 
 test('optional gym half-court clearance follows the painted entrance without admitting props',()=>{

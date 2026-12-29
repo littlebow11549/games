@@ -26,7 +26,7 @@ const $=s=>bar.querySelector(s),pick=$('select');
 for(const e of['pointerdown','pointerup','touchstart','keydown'])bar.addEventListener(e,ev=>ev.stopPropagation());
 
 const place=(x,z,yaw)=>{if(x!=null)D.warp(x,z);G.hero.yaw=yaw;if('facing' in G.hero)G.hero.facing=yaw;G.follow?.reset(G.hero.pos,yaw);};
-const spots=()=>[['入口',home],...D.spots().map((p,i)=>['第 '+(i+1)+' 段',p])].filter(s=>s[1]);
+const spots=()=>[['入口',home],...D.spots().map((p,i)=>[i===2?'魔王':'第 '+(i+1)+' 波',p])].filter(s=>s[1]);
 function buttons(){$('[data-spots]').innerHTML=spots().map(([n],i)=>`<button data-spot="${i}">${n}</button>`).join('');}
 async function open(next){
   if(busy)return;busy=true;ready=false;id=next;pick.value=id;location.replace('#'+id);label.textContent='載入 '+id+' …';

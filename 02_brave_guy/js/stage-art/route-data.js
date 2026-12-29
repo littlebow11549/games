@@ -52,7 +52,7 @@ export function encounters(m){
   }
   function capacity(k){
     const a=room(k);
-    return Math.max(4,Math.min(48,Math.floor(Math.PI*a.rx*a.rz/7)));
+    return Math.max(4,Math.min(48,Math.floor(Math.PI*a.rx*a.rz/5)));
   }
   const roomLimits=new Map();
   function waveCapacity(k,maze){
@@ -60,7 +60,7 @@ export function encounters(m){
     if(!roomLimits.has(a)){
       // Chairs, islands and planting beds consume arena space too.
       const cells=maze.walkCells.filter(p=>inside(p,a)&&!maze.blocked(p,.65));
-      roomLimits.set(a,Math.max(4,Math.floor(cells.length*maze.cell**2/5)));
+      roomLimits.set(a,Math.max(4,Math.floor(cells.length*maze.cell**2/3)));
     }
     return roomLimits.get(a);
   }

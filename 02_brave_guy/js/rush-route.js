@@ -2,42 +2,43 @@
 // An explicit comparison URL affects only the current page, never the save.
 export const useThreeRush = search => new URLSearchParams(search).get('rush') !== 'old';
 
-// Points on the actual walkable ground (x,z), followed by the forward limit
-// of that battle. These thirteen maps run towards -Z. Crossing a depth triggers
-// the encounter on either fork, even if the player ignores the suggested path.
+// Two fights, then the boss. Points on the actual walkable ground (x,z), followed
+// by the forward limit of that battle; each pair uses the two roomiest stretches.
+// These thirteen maps run towards -Z. Crossing a depth triggers the encounter on
+// either fork, even if the player ignores the suggested path.
 const ROUTES = {
-  '1-1': [[0,26,17], [-18,11,1], [0,-8,-19]],
-  '1-2': [[0,26,19], [0,3,-6], [0,-14,-21]],
-  '1-3': [[3,25,20], [20,12,3], [18,-9,-16]],
-  '1-4': [[0,17,12], [-6,8,3], [-4,0,-5]],
-  '2-1': [[0,39,21], [-3,-4,-16], [6,-32,-37]],
-  '2-2': [[0,21,13], [1,8,1], [9,-11,-20]],
-  '3-1': [[0,22,18], [0,16,13], [0,11,7.6]],
-  '3-2': [[0,14,8], [0,3,-2], [0,-8,-13]],
-  '3-3': [[0,6.5,3.8], [0,2.4,.4], [0,-1,-4.3]],
-  '3-4': [[0,17,11], [-3,8,4], [1,0,-5]],
-  '3-5': [[0,20,15], [-12,9,3], [-12,-5,-11]],
-  '3-6': [[0,16,9], [2,6,1], [-2,-3,-9]],
-  '3-7': [[-7,16,8], [0,3,-7], [2,-16,-26]]
+  '1-1': [[0,26,17], [0,-8,-19]],
+  '1-2': [[0,26,19], [0,3,-21]],
+  '1-3': [[3,25,20], [18,-9,-16]],
+  '1-4': [[0,17,12], [-4,0,-5]],
+  '2-1': [[0,39,21], [-3,-4,-37]],
+  '2-2': [[0,21,13], [1,8,-20]],
+  '3-1': [[0,22,13], [0,11,7.6]],
+  '3-2': [[0,14,8], [0,3,-13]],
+  '3-3': [[0,6.5,.4], [0,-1,-4.3]],
+  '3-4': [[0,17,11], [1,0,-5]],
+  '3-5': [[0,20,15], [-12,9,-11]],
+  '3-6': [[0,16,9], [-2,-3,-9]],
+  '3-7': [[-7,16,8], [2,-16,-26]]
 };
 
 // Only the school gate needs a roster of its own. The finale keeps its
 // authored empty wave list and enters the boss scene straight after dialogue.
-const SCHOOL_GATE = [{ganqiao:6}, {ganqiao:8,folaidi:2}, {ganqiao:9,folaidi:2,jiasen:2}];
+const SCHOOL_GATE = [{ganqiao:8}, {ganqiao:9,folaidi:2,jiasen:2}];
 
+// Every stage with ordinary enemies has two waves, the second larger than the first.
+// WAVE_GROWTH is measured against the authored rosters in story.js.
+const WAVE_GROWTH = [2, 2.1];
 export function rushWaves(stage) {
-  if (!stage.boss || !ROUTES[stage.id]) return null;
   const groups=stage.id==='1-4' ? SCHOOL_GATE : stage.waves;
+  if (!groups.length || (stage.boss && !ROUTES[stage.id])) return null;
   const peak={};
   for (const group of groups) for (const [kind,n] of Object.entries(group)) {
     peak[kind]=Math.max(peak[kind]||0,n);
   }
-  // The old finale's 30% surge now applies locally to every group. Stages
-  // with just one enemy list build up to its full size over three fights.
-  return [groups[0],groups[1]??groups[0],peak].map((group,i)=>{
-    const size=groups.length===1 ? [.65,.82,1][i] : 1;
-    return Object.fromEntries(Object.entries(group).map(([kind,n])=>[kind,Math.max(1,Math.round(n*size*1.3))]));
-  });
+  const opening=groups.length===1 ? .7 : 1;
+  return [groups[0],peak].map((group,i)=>Object.fromEntries(Object.entries(group)
+    .map(([kind,n])=>[kind,Math.max(1,Math.round(n*(i ? 1 : opening)*WAVE_GROWTH[i]))])));
 }
 
 export function createRushRoute(id,maze) {
@@ -45,25 +46,27 @@ export function createRushRoute(id,maze) {
   const stops=ROUTES[id].map(([x,z,limit])=>({
     target:maze.nearestWalkable({x,z},.65), trigger:z+.25, limit
   }));
+  const last=stops.length;
   const gates=stops.map(({limit})=>({
     axis:'z',at:limit,lo:maze.bounds.minX,hi:maze.bounds.maxX,open:false
   }));
   const boss=maze.nearestWalkable(maze.boss,.65);
-  const bossReach=Math.min(6,(stops[2].limit-boss.z)*.72);
+  const bossReach=Math.min(6,(stops[last-1].limit-boss.z)*.72);
   let cleared=0, serial=0;
-  const within=(p,r=0)=>cleared===3 || p.z>=stops[cleared].limit+r;
+  const within=(p,r=0)=>cleared===last || p.z>=stops[cleared].limit+r;
   const progress={
-    ready:(k,p)=>k===cleared && k<3 && p.z<=stops[k].trigger,
-    readyBoss:p=>cleared===3 && Math.hypot(p.x-boss.x,p.z-boss.z)<=bossReach,
+    ready:(k,p)=>k===cleared && k<last && p.z<=stops[k].trigger,
+    readyBoss:p=>cleared===last && Math.hypot(p.x-boss.x,p.z-boss.z)<=bossReach,
     debug:()=>gates,
+    total:last,
     get cleared(){return cleared;},
     // Called in simulation, never on a timer or by the rendering loop.
     release(k) {
-      if(k!==cleared || k>=3)return false;
+      if(k!==cleared || k>=last)return false;
       gates[cleared++].open=true;
       return true;
     },
-    skip(){while(cleared<3)this.release(cleared);},
+    skip(){while(cleared<last)this.release(cleared);},
     allows:p=>within(p,.95),
     // A placement (respawn or warp) can be projected through a wall by
     // terrain correction. Pick the nearest valid cell on the unlocked side.
@@ -89,9 +92,18 @@ export function createRushRoute(id,maze) {
 
   // Never pull from a door across a planted island, or from the locked
   // side of a gate. Narrow corridors use a shorter approach along the lane.
-  function spawnPoint(hero,maze,k,r) {
+  function spawnPoint(hero,maze,k,r,crowd=[]) {
     const phase=serial++*2.399963;
     const p=hero.clone();
+    // Arrive on open floor beyond the crowd first; share a spot only when none is left.
+    const free=()=>crowd.every(e=>e.state==='dead'||Math.hypot(e.pos.x-p.x,e.pos.z-p.z)>=(e.def.body??e.def.radius)+r+.1);
+    if(crowd.length)for(const reach of [6.5,8,5,3.5]){
+      for(let j=0;j<16;j++){
+        const theta=phase+j*Math.PI/8;
+        p.set(hero.x+Math.sin(theta)*reach,0,hero.z+Math.cos(theta)*reach);
+        if(within(p,r+.12)&&free()&&!maze.blocked(p,r+.12)&&maze.lineClear(hero,p,Math.min(.48,r+.04)))return p;
+      }
+    }
     for(const reach of [5.5,3.5,2.5]){
       for(let j=0;j<16;j++){
         const theta=phase+j*Math.PI/8;
@@ -122,10 +134,10 @@ export function createRushRoute(id,maze) {
   const limits=stops.map(({target,limit},k)=>{
     const back=k===0?maze.start.z+2:stops[k-1].limit;
     const cells=maze.walkCells.filter(p=>p.z>limit+.6 && p.z<=back &&
-      Math.hypot(p.x-target.x,p.z-target.z)<9 && !maze.blocked(p,.65));
-    return Math.max(5,Math.min(40,Math.floor(cells.length*maze.cell**2/4)));
+      Math.hypot(p.x-target.x,p.z-target.z)<12 && !maze.blocked(p,.65));
+    return Math.max(5,Math.min(56,Math.floor(cells.length*maze.cell**2/3)));
   });
-  const capacity=k=>cleared===3?24:limits[Math.max(0,k)];
+  const capacity=k=>cleared===last?24:limits[Math.max(0,k)];
   return {progress,spawnPoint,waveSpawnPoint:spawnPoint,capacity,waveCapacity:capacity,
     objective:k=>stops[k]?.target??boss};
 }

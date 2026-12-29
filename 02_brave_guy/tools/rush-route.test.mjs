@@ -23,26 +23,27 @@ async function load(id){
   } finally { globalThis.fetch=fetch; }
 }
 
-test('three hordes are the campaign default without debug flags or changes to saves',()=>{
+test('two waves are the campaign default without debug flags or changes to saves',()=>{
   for(const query of ['', '?v=release','?from=game-center&lang=en','?lang=ja','?dev=all','?rush=3']){
     assert.equal(useThreeRush(query),true,query);
   }
   assert.equal(useThreeRush('?rush=old'),false);
   assert.equal(useThreeRush('?dev=all&rush=old'),false);
-  assert.equal(useThreeRush(''),true);
 });
 
 const hordeStages=STAGES.filter(s=>s.boss && s.id!=='4-1');
-test('only the 13 pre-finale boss stages receive three hordes, with the chapter roster and original story intact',()=>{
+const sum=group=>Object.values(group).reduce((a,b)=>a+b,0);
+test('every stage with ordinary enemies has two waves, a larger second one, and more enemies than the former three',()=>{
   const original=structuredClone(STAGES);
-  assert.deepEqual(STAGES.filter(s=>!rushWaves(s)).map(s=>s.id),['1-0','3-0','4-1']);
+  assert.deepEqual(STAGES.filter(s=>!rushWaves(s)).map(s=>s.id),['4-1']);
   assert.equal(hordeStages.length,13);
-  for(const stage of hordeStages){
+  for(const stage of STAGES.filter(s=>s.id!=='4-1')){
     const waves=rushWaves(stage);
-    assert.equal(waves.length,3);
-    const totals=waves.map(group=>Object.values(group).reduce((a,b)=>a+b,0));
-    assert.ok(totals[0]>0 && totals[0]<=totals[1] && totals[1]<=totals[2]);
-    for(const group of stage.waves)for(const [key,n] of Object.entries(group))assert.ok(waves[2][key]>=Math.round(n*1.3));
+    assert.equal(waves.length,2,stage.id);
+    assert.ok(sum(waves[1])>=sum(waves[0])*1.25,stage.id+' second wave');
+    // The former opening group was 1.3 times the authored list (.845 with a single list), the former finale 1.3 times its peak.
+    if(stage.waves.length)assert.ok(sum(waves[0])>=sum(stage.waves[0])*(stage.boss&&stage.waves.length>1?1.3:.845)*1.2,stage.id+' first wave');
+    for(const group of stage.waves)for(const [key,n] of Object.entries(group))assert.ok(waves[1][key]>=Math.round(n*1.3)*1.3,stage.id+key);
   }
   assert.deepEqual(STAGES,original);
 });
@@ -65,17 +66,17 @@ test('4-1 is a direct duel with no horde, gate or approach required from the are
 });
 
 for(const {id} of hordeStages){
-  test(id+' · actual collision, three separate stops and a final walk to the boss',async()=>{
+  test(id+' · actual collision, two separate stops and a final walk to the boss',async()=>{
     const {rows,cell,boundary}=await load(id);
     const maze=makeStoryMaze(T,rows,cell,boundary);
     const route=createRushRoute(id,maze),g=route.progress;
     const world=new T.Scene(),barrier=makeRushBarrier(T,world,maze,route);
     const hero=maze.nearestWalkable(maze.start,.5),dir=new T.Vector3();
     try {
-      for(let k=0;k<4;k++){
+      for(let k=0;k<3;k++){
         assert.equal(g.cleared,k);
         const dest=route.objective(k),start=hero.clone();
-        const ready=p=>k===3?g.readyBoss(p):g.ready(k,p);
+        const ready=p=>k===2?g.readyBoss(p):g.ready(k,p);
         assert.ok(!maze.blocked(dest,.5));
         assert.ok(!ready(hero),'must advance to trigger the next fight');
         for(let n=0;n<450 && !ready(hero);n++){
@@ -90,7 +91,7 @@ for(const {id} of hordeStages){
         }
         assert.ok(ready(hero),'unreachable stop '+k);
         if(k>0)assert.ok(hero.distanceTo(start)>2);
-        if(k===3)break;
+        if(k===2)break;
         assert.equal(g.readyBoss(maze.boss),false);
         assert.equal(g.ready(k+1,maze.boss),false);
         assert.equal(g.release(k+1),false);
@@ -109,7 +110,7 @@ for(const {id} of hordeStages){
         assert.equal(g.release(k),false);
         assert.ok(!ready(hero));
         barrier.update(true);
-        assert.equal(world.children[0].visible,k<2);
+        assert.equal(world.children[0].visible,k<1);
       }
       const restart=createRushRoute(id,maze);
       assert.equal(restart.progress.cleared,0);
@@ -135,4 +136,15 @@ test('large enemies do not appear on the player in tight dead ends',async()=>{
     }
     maze.dispose();
   }
+});
+
+test('reinforcements land on open floor beside the crowd, not inside it',async()=>{
+  const {rows,cell,boundary}=await load('1-1'),maze=makeStoryMaze(T,rows,cell,boundary),route=createRushRoute('1-1',maze);
+  const hero=route.objective(0).clone(),crowd=[];
+  for(let i=0;i<24;i++){
+    const at=route.waveSpawnPoint(hero,maze,0,.5,crowd).clone();
+    assert.ok(crowd.every(e=>Math.hypot(e.pos.x-at.x,e.pos.z-at.z)>=1),'arrival '+i);
+    crowd.push({state:'chase',pos:at,def:{radius:.42,body:.5}});
+  }
+  maze.dispose();
 });

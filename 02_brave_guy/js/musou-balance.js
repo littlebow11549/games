@@ -1,5 +1,5 @@
-// Opt-in crowd and outgoing damage tuning. The caller owns the preview flag;
-// these rules do not alter animation, hit timing, enemy stats, or progression.
+// Crowd and outgoing damage tuning. The caller owns the flag; these rules do not
+// alter animation, hit timing or progression.
 import {waveSupply} from './crowd-visual-budget.js?v=20261226duo';
 
 const attackKinds = new Map([
@@ -15,16 +15,25 @@ export function musouDamageScale(enabled, def, hit, form){
   return kind==='ult' ? 1.22 : 1.42;
 }
 
+// Horde bodies fall quickly: one hero punch drops an ordinary one, two a large one.
+// Armoured kinds keep their guard rule and still ask for a skill or a counter.
+const HORDE_HP={ganqiao:40,kaban:42,folaidi:42,ganqiao_mid:58,jiasen:50,jiamang:50};
+// A stage that already softens an opening wave (no transformation yet) stays softer.
+export function hordeHp(kind,standard,stageScale=1){
+  const light=HORDE_HP[kind];
+  return light ? Math.min(standard*stageScale,light*Math.max(.5,Math.min(1,stageScale))) : standard*stageScale;
+}
+
 export function musouWaveCount(count, enabled){
   return enabled ? Math.max(count,Math.round(count*1.28)) : count;
 }
 
 export function musouWaveSupply(roomLimit,deviceLimit,difficulty,limited,onField){
-  // Let slow devices fall back to the existing conservative policy immediately.
-  if(limited) return waveSupply(roomLimit,deviceLimit,difficulty,true);
+  // A slow device shows a smaller crowd, but replaces the fallen quickly enough to keep fighting.
+  if(limited) return {...waveSupply(roomLimit,deviceLimit,difficulty,true),batch:2,interval:.3};
   const extra=deviceLimit<=16 ? 4 : deviceLimit<=24 ? 6 : 8;
   const cap=Math.min(roomLimit,Math.round((deviceLimit+extra)*Math.min(1.25,difficulty)));
-  const opening=onField<Math.min(8,Math.ceil(cap*.45));
+  const opening=onField<Math.ceil(cap*.6);
   const batch=Math.max(1,Math.min(cap,opening ? (deviceLimit<=16 ? 4 : 5) : (deviceLimit<=16 ? 3 : 4)));
   return {cap,batch,interval:opening ? .16 : .24};
 }

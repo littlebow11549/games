@@ -3,13 +3,13 @@ import {useNewMotion} from './motion-transition.js?v=20261226motion2';
 const NEW_ACTOR_MOTION=useNewMotion(location.search);
 import {useNewMaterials} from './new-view/material-mode.js';
 import {renderSkillCallout,placeSkillCallouts} from './skill-callout.js?v=20261227cast1';
-import {createRushRoute,makeRushBarrier,rushWaves,useThreeRush} from './rush-route.js?v=20261227night1';
+import {createRushRoute,makeRushBarrier,rushWaves,useThreeRush} from './rush-route.js?v=20261229waves1';
 import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261226duo';
-import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261226duo';
+import {hordeHp,musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261229waves1';
 import {palmLabelFor} from './palm-art.js?v=20261226duo';
 import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261226duo';
 import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261226duo';
-import {makeEnemySeparation} from './crowd-separation.js?v=20261226duo';
+import {makeEnemySeparation} from './crowd-separation.js?v=20261229waves1';
 import {bossHealthRows} from './boss-health.js?v=20261226duo';
 import {showSupportBubble} from './support-bubble.js?v=20261226duo';
 import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261227rush1';
@@ -25,8 +25,8 @@ const musouPreview = motionRoutePreview && new URLSearchParams(location.search).
 let stagePack=null;
 async function prepareScene(id){
   const pack=id==='1-1'
-    ? await (await import('./new-view/campus-stage.js?v=20261229walls1')).prepareCampusView({renderer,quality:Q()})
-    : await (await import('./new-view/eye-stage.js?v=20261229walls1')).prepareEyeStage(id,{renderer,quality:Q()});
+    ? await (await import('./new-view/campus-stage.js?v=20261229waves1')).prepareCampusView({renderer,quality:Q()})
+    : await (await import('./new-view/eye-stage.js?v=20261229waves1')).prepareEyeStage(id,{renderer,quality:Q()});
   stagePack={id,pack};
 }
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261227rush1';
@@ -137,12 +137,15 @@ const SKILLS = {
   ult: { name: '超勇氣波', dur: 2.3, length: 40, width: 10, tick: 0.1, mult: 1.6, turn: 2.2, endMult: 6, endRadius: 11, novaMult: 14 },
 };
 
+// body：跟其他小怪互相推開時的身寬（量自模型，龍類多留爪子和尾巴的空間）；沒寫就用 radius。
+// bulk：佔同場上限幾隻的份量，大隻的少放一點才不會把主角整個擋住。
+// hp 是原始值；兩波制的小怪改用 musou-balance.js 的 hordeHp（血少、數量多）。
 const ENEMIES = {
-  ganqiao: { name: '小幹譙', hp: 90, speed: 3.8, radius: 0.42, reach: 1.5, windup: 0.5, recover: 0.8, dmg: 45, height: 1.0 },
-  ganqiao_mid: { name: '悶幹譙', hp: 240, speed: 4.6, radius: 0.6, reach: 1.9, windup: 0.5, recover: 0.7, dmg: 80, height: 1.7, enrage: true },
+  ganqiao: { name: '小幹譙', hp: 90, speed: 3.8, radius: 0.42, body: 0.66, reach: 1.5, windup: 0.5, recover: 0.8, dmg: 45, height: 1.0 },
+  ganqiao_mid: { name: '悶幹譙', hp: 240, speed: 4.6, radius: 0.6, body: 1.05, bulk: 1.7, reach: 1.9, windup: 0.5, recover: 0.7, dmg: 80, height: 1.7, enrage: true },
   folaidi: { name: '佛賴弟', hp: 130, speed: 2.4, radius: 0.5, reach: 13, windup: 0.7, recover: 2.2, dmg: 90, height: 1.9, ranged: true, bar: true },
   jiasen: { name: '假森', hp: 300, speed: 2.8, radius: 0.6, reach: 1.9, windup: 0.75, recover: 1.1, dmg: 110, height: 1.4, armored: true, bar: true },
-  kaban: { name: '加班鬼', hp: 150, speed: 3.4, radius: 0.5, reach: 1.7, windup: 0.55, recover: 0.9, dmg: 65, height: 1.9 },
+  kaban: { name: '加班鬼', hp: 150, speed: 3.4, radius: 0.5, body: 0.6, reach: 1.7, windup: 0.55, recover: 0.9, dmg: 65, height: 1.9 },
   jiamang: { name: '假忙森', hp: 280, speed: 2.4, radius: 0.6, reach: 12, windup: 0.8, recover: 2.6, dmg: 80, height: 1.4, ranged: true, pan: true, armored: true, bar: true },
 };
 
@@ -257,7 +260,7 @@ const QUALITY = [
 ];
 // 怪量與畫質無關，不同裝置的計時成績才能比較。
 // count：每波總數的倍率；cap／paintedCap：同時在場的小怪上限（超過的排隊，有怪倒下就補上）
-const CROWD = { count: 9, cap: 64, paintedCap: 24 };
+const CROWD = { count: 9, cap: 64, paintedCap: 36 };
 const coarse = matchMedia('(pointer: coarse)').matches;
 // On-screen stick and touch hints follow the device in use; hybrid laptops switch when touched.
 let touchUi = false;
@@ -413,20 +416,21 @@ const stats = () => {const base=FORM[hero.form === 'brave' ? 'brave' : 'student'
 const stage = () => STAGES[game.stage];
 let hallArt = null, rushRoute = null, rushBarrier = null;
 function rushTitle(k) {
-  return tr('狂潮','Horde','大群')+' '+(k+1)+'/3';
+  const n=(k+1)+'/'+game.waves.length;
+  return tr('第 '+n+' 波','Wave '+n,'第'+n+'波');
 }
 function rushObjective(){
   const done=rushRoute.progress.cleared;
-  if(done===3)return tr('前往挑戰守關者','Face the boss','ボスのもとへ');
+  if(done===rushRoute.progress.total)return tr('前往挑戰守關者','Face the boss','ボスのもとへ');
   const label=rushTitle(done);
-  if(game.wave<done)return tr('前往第 '+(done+1)+' 段','Reach area '+(done+1),'第'+(done+1)+'エリアへ');
+  if(game.wave<done)return tr('前往第 '+(done+1)+' 波','Head to wave '+(done+1),'第'+(done+1)+'波へ');
   const remaining=game.queue.length+enemies.reduce((n,e)=>n+(e.state!=='dead'?1:0),0);
   return label+tr(' · 剩 '+remaining,' · '+remaining+' left',' · 残り'+remaining+'体');
 }
 let routeGuide = null, routeRibbon = null;
 const routeHeading = new THREE.Vector3(), routeEnd = new THREE.Vector3();
 function routeTarget(kind) {
-  if (rushRoute) return rushRoute.objective(kind==='boss'?3:game.wave+1);
+  if (rushRoute) return rushRoute.objective(kind==='boss'?rushRoute.progress.total:game.wave+1);
   if (kind === 'boss') return maze?.boss;
   return hallArt?.objective?.(game.wave+1);
 }
@@ -834,8 +838,7 @@ function startStage(index, character=null) {
   if(st.id==='4-1') maze.start=maze.nearestWalkable({x:maze.boss.x,z:maze.boss.z+7},HERO.radius);
   maze.arenaRadius=200;maze.startAtSpawn=true;scene.add(maze.group);
   hallArt=pack.dress(scene,sun,camera,hero,fx);
-  if(rushGroups){
-    rushRoute=createRushRoute(st.id,maze);
+  if(rushGroups && (rushRoute=createRushRoute(st.id,maze))){
     Object.assign(hallArt,rushRoute);
     rushBarrier=makeRushBarrier(THREE,scene,maze,rushRoute);
   }
@@ -1124,7 +1127,7 @@ function updateHud() {
   const rescueLabel=$('rescue').querySelector('span'),rescueText=tf('{0}救援',t(supportName()));if(rescueLabel.textContent!==rescueText)rescueLabel.textContent=rescueText;
   const inRush=rushRoute && !game.bossSpawned && !game.walkTest;
   if(inRush)textIfChanged('quest-wave',rushObjective());
-  const segment=inRush && rushRoute.progress.cleared<3 ? `<strong>${rushTitle(rushRoute.progress.cleared)}</strong>` : '';
+  const segment=inRush && rushRoute.progress.cleared<rushRoute.progress.total ? `<strong>${rushTitle(rushRoute.progress.cleared)}</strong>` : '';
   const rescues=segment && game.rescues>=3 ? '♥×'+game.rescues : hearts;
   const miniHTML = `<b>${stage().id}</b>${segment}<span>✊ ${game.kills}</span><i>${rescues}</i>`;
   if ($('quest-mini').innerHTML !== miniHTML) $('quest-mini').innerHTML = miniHTML; // 收合時只顯示這一行
@@ -1418,11 +1421,11 @@ function pickSize() { let r = Math.random() * 100; for (const z of SIZES) { if (
 function spawnEnemy(kind, at, delay = 0, waveEntry = false) {
   let def = ENEMIES[kind] || BOSSES[kind];
   // Scale the Boss presentation only. Its collision and attack dimensions stay on def.
-  let size = def.boss ? 1.3 : 1;
+  let size = def.boss ? 1.3 : 1, sizeHp = 1;
   if (!def.boss) {
     const z = pickSize();
-    size = z.s;
-    def = { ...def, hp: def.hp * z.hp, dmg: def.dmg * z.dmg, speed: def.speed * z.speed, radius: def.radius * z.s, height: def.height * z.s, reach: def.ranged ? def.reach : def.reach * (0.6 + 0.4 * z.s) };
+    size = z.s; sizeHp = z.hp;
+    def = { ...def, hp: def.hp * z.hp, dmg: def.dmg * z.dmg, speed: def.speed * z.speed, radius: def.radius * z.s, body: (def.body ?? def.radius) * z.s, height: def.height * z.s, reach: def.ranged ? def.reach : def.reach * (0.6 + 0.4 * z.s) };
   }
   const officeModel=OFFICE_BOSS_MODELS[kind];
   const visual = createVisual(def.vis || kind, !!def.boss,
@@ -1441,7 +1444,7 @@ function spawnEnemy(kind, at, delay = 0, waveEntry = false) {
       if(def.boss) pos.set(maze.boss.x,0,maze.boss.z);
       else if(hallArt?.spawnPoint){
         const entry=waveEntry ? hallArt.waveSpawnPoint : hallArt.spawnPoint;
-        pos.copy(entry(hero.pos,maze,game.wave,def.radius));
+        pos.copy(entry(hero.pos,maze,game.wave,def.radius,enemies));
       }else {
         const prog=hallArt?.progress;
         let cells=maze.walkCells.filter(p=>{const d=dist2d(p,hero.pos);return d>4.9&&d<11.3&&(!prog||prog.allows(p,game.wave));});
@@ -1469,7 +1472,7 @@ function spawnEnemy(kind, at, delay = 0, waveEntry = false) {
   }
   let hpMult = game.rules.enemyHpMult || 1;
   if (game.rules.enemyHpMultWave0 && game.wave <= 0) hpMult = game.rules.enemyHpMultWave0;
-  const maxHp = def.boss ? Math.round(def.hp * D().bossHp) : Math.round(def.hp * hpMult);
+  const maxHp = def.boss ? Math.round(def.hp * D().bossHp) : Math.max(1,Math.round(threeRush ? hordeHp(kind,def.hp/sizeHp,hpMult)*sizeHp : def.hp*hpMult));
   const e = { kind, def, visual, pos, floorAnchor: pos.clone(), y: 0, vy: 0, yaw: 0, hp: maxHp, maxHp, state: 'spawn', t: -delay, vel: new THREE.Vector3(), bar,
     cool: rand(0.6, 2.5), stun: 0, struck: false, shown: false, cds: {}, cast: null, haste: 0, fear: 0, fly: false, lineT: 0,
     shield: !!def.incubus, broken: new Set(), phase: 0, size,
@@ -1484,7 +1487,8 @@ function nextWave() {
   if(!rushRoute && hallArt?.objective)textIfChanged('quest-wave',t(stage().sub));
   game.wave++;
   const wave = game.waves[game.wave];
-  const rush = rushRoute || (game.waves.length > stage().waves.length && game.wave === game.waves.length - 1);
+  // 最後一波（更多敵人）喊「狂潮來襲」，前面的報第幾波
+  const rush = game.wave > 0 && game.wave === game.waves.length - 1 && (threeRush || game.waves.length > stage().waves.length);
   banner(rush ? t('狂潮來襲') : tf('第 {0} 波', game.wave + 1));
   // 怪的總數是關卡表的 crowd 倍；同時在場有上限，其餘排隊陸續補進來（清不完的感覺，但不會卡）
   const list = [];
@@ -1533,15 +1537,15 @@ function feedQueue(dt) {
   game.queueT -= dt;
   if (game.queueT > 0) return;
   const waveEntry=paintedWave(), surge=musouPreview && waveEntry;
-  const onField=enemies.filter(e=>e.state!=='dead'&&!e.def.boss).length;
+  const onField=enemies.reduce((n,e)=>n+(e.state!=='dead'&&!e.def.boss ? e.def.bulk??1 : 0),0);
   const capacity=waveEntry ? hallArt.waveCapacity(game.wave,maze) : 0;
   const supply=waveEntry ? (surge ? musouWaveSupply(capacity,CROWD.paintedCap,D().cap,waveLoad.limited,onField) :
     waveSupply(capacity,CROWD.paintedCap,D().cap,waveLoad.limited)) : null;
   const roomCap=supply?.cap ?? hallArt?.capacity?.(game.wave);
-  game.queueT=supply?.interval ?? (hallArt?.capacity ? .38 : .04);
+  game.queueT=supply?.interval ?? (hallArt?.capacity ? .28 : .04);
   const cap=Math.min(roomCap??Infinity,Math.round(CROWD.cap*D().cap*roundCrowd()));
-  const squad=supply?.batch ?? (hallArt?.capacity ? 2 : 6);
-  let budget=Math.min(squad,cap-onField,game.queue.length), anchor=null;
+  const squad=supply?.batch ?? (hallArt?.capacity ? 3 : 6);
+  let budget=Math.min(squad,Math.floor(cap-onField),game.queue.length), anchor=null;
   while(budget-->0){
     const p=surge && !waveLoad.limited && anchor ? musouSquadPoint(maze,hero.pos,anchor,enemies,
       pos=>hallArt.progress?.allows(pos,game.wave)??true) : null;
@@ -2423,7 +2427,7 @@ function updateEnemy(e, dt, attackers) {
     } else {
       // 近戰：還沒輪到出手的也一直往主角擠（被 separate() 推開 → 整團不停湧動，不會定在原地）
       const go = (maze && !lure && (!clearSight || d > def.reach)) ? steerEnemy(e) : navTmp.set(dx / d, 0, dz / d);
-      const press = d > def.reach * 0.8 ? 1 : 0.55; // 已經貼到就慢慢頂
+      const press = e.crowded ? 0.35 : d > def.reach * 0.8 ? 1 : 0.55; // 已經貼到就慢慢頂
       moveEnemyStride(e,go,speed*press*dt);
     }
   } else if (e.state === 'windup') {
@@ -4092,5 +4096,5 @@ if (DEV_ALL) {
     hero: () => { const p = screenPos(hero.pos, 1.1); return { x: p.x, y: p.y, wx: hero.pos.x, wz: hero.pos.z, hp: hero.hp, form: hero.form, character: hero.character || 'brave', burst: hero.guestBurstT || 0 }; },
     state: () => ({ phase: game.phase, stage: STAGES[game.stage]?.id, enemies: enemies.filter(e => e.state !== 'dead').length, fighting: enemies.filter(alive).length, time: +game.time.toFixed(2), dialog: !!dialog }),
   });
-  if (new URLSearchParams(location.search).has('check')) import('./scene-check.js?v=20261229walls1');
+  if (new URLSearchParams(location.search).has('check')) import('./scene-check.js?v=20261229waves1');
 }
