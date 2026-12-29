@@ -1,3 +1,4 @@
+import {glide,senseAir} from './soar.js';
 import {craft, items, SONIC} from './config.js';
 import {angleDiff, clamp, damp, mix, smooth} from './math.js';
 
@@ -51,7 +52,7 @@ export class Flight {
   update(dt,input){
     const st=this.stats;
     this.time+=dt;
-    this.takeoff=clamp(this.time/2.25);
+    this.takeoff=this.flow?1:clamp(this.time/2.25);
     this.hit=Math.max(0,this.hit-dt*1.65);
     this.shieldHit=Math.max(0,this.shieldHit-dt*2.25);
     this.invincible=Math.max(0,this.invincible-dt);
@@ -65,6 +66,7 @@ export class Flight {
     // Even the fastest assisted sprint must not cross a narrow beam between probes.
     const parts=Math.max(1,Math.ceil(Math.max(this.speed,Math.abs(this.vertical))*dt/2.25));
     for(let i=0;i<parts;i++)if(this.move(dt/parts)===false)break;
+    if(this.flow)senseAir(this,dt);
     this.peak=Math.max(this.peak,this.speed);
     if(!this.sonic && this.speed>=SONIC) {
       this.sonic=true; this.boom=1;
@@ -81,6 +83,7 @@ export class Flight {
       if(this.energy===0)this.dry=true;
     } else this.energy=clamp(this.energy+(this.effects.energy?19:7)*dt,0,100);
     this.boost=damp(this.boost,(burn || this.effects.turbo)?1:0,burn?5:3.8,dt);
+    if(this.flow){glide(this,input,dt);return;}
     if(input.brake) this.throttle=Math.max(0,this.throttle-st.accel*2.25*dt);
     else if(input.throttle>0) this.throttle=Math.min(st.cruise,this.throttle+st.accel*input.throttle*dt);
     else this.throttle=damp(this.throttle,83,.27,dt);
@@ -100,13 +103,16 @@ export class Flight {
     if(this.edge<.014) this.edgeWarning=false;
     const home=angleDiff(Math.atan2(-this.x,this.z),this.yaw);
     const steer=mix(input.turn*enabled,clamp(home*2.5,-1,1),this.edge);
-    this.turn=damp(this.turn,steer,this.id==='pilot'?5.6:8.2,dt);
+    this.turn=damp(this.turn,steer,this.flow?5.8:this.id==='pilot'?5.6:8.2,dt);
     this.yaw+=this.turn*st.yaw*speedTurn*(input.brake?1.47:1)*dt;
     this.track+=angleDiff(this.yaw,this.track)*(1-Math.exp(-dt*(this.id==='pilot'?5:8)));
     this.roll=damp(this.roll,-this.turn*mix(.48,1.12,smooth(0,200,this.speed)),5,dt);
     this.rebound=Math.max(0,this.rebound-dt);
-    const pitch=this.rebound>0?.65:input.pitch*enabled*1.09;
-    this.pitch=damp(this.pitch,pitch,this.id==='angel'?5.9:4.9,dt);
+    const pitch=this.rebound>0?.65:input.pitch*enabled*(this.flow?1.03:1.09);
+    const neutralPitch=this.flow&&!pitch;
+    if(this.flow&&(pitch||this.pitch>-.39))this.flow.descending=false;
+    const rate=neutralPitch ? (this.flow.descending?.23:1.72):this.flow?3.52:this.id==='angel'?5.9:4.9;
+    this.pitch=damp(this.pitch,pitch,rate,dt);
     // Hover controls remain effective even with the throttle closed.
     this.vertical=damp(this.vertical,Math.sin(this.pitch)*Math.max(36,this.speed),10,dt);
   }

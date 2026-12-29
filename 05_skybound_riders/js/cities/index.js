@@ -13,7 +13,7 @@ import {tokyo} from './tokyo.js';
 import {hollywood} from './hollywood.js';
 
 const maps = {taipei,shanghai,tokyo,hollywood};
-export async function createCity(id, quality='medium', seed=19) {
+export async function createCity(id, quality='medium', seed=19, study=false) {
   let last=performance.now();
   async function yieldIfBusy() {
     if(performance.now()-last<10) return;
@@ -28,7 +28,7 @@ export async function createCity(id, quality='medium', seed=19) {
   const mat=await cityMaterials(id,profile,quality,yieldIfBusy);
   const collision=colliders();
   const field=heightField(profile.height);
-  const ctx={THREE,id,quality,seed:seed|0,root,mat,profile,field,collision,routes:[],lights:[],yieldIfBusy};
+  const ctx={THREE,study,id,quality,seed:seed|0,root,mat,profile,field,collision,routes:[],lights:[],yieldIfBusy};
   const spawn={...profile.spawn};
   const floor=terrain(ctx);
   await floor.prime(spawn);
@@ -65,5 +65,5 @@ export async function createCity(id, quality='medium', seed=19) {
     root.clear();
   }
   update(spawn);
-  return {root,radius,spawn,places,heightAt:field.heightAt,nearWater:(x,z,r)=>nearWater(id,x,z,r),probe,update,dispose};
+  return {root,radius,crossings:ctx.crossings,spawn,places,heightAt:field.heightAt,nearWater:(x,z,r)=>nearWater(id,x,z,r),probe,update,dispose};
 }

@@ -1,3 +1,5 @@
+import {airMix} from './soar.js';
+import {slipstream} from './slipstream.js';
 import {clamp} from './math.js';
 
 // Unpitched slipstream recording plus speed-linked resonators. Frequencies are effects, with no score.
@@ -55,10 +57,17 @@ export class AudioBus{
     if(!this.ctx)return;
     const value=this.settings.audio?this.settings.volume:0;
     this.output.gain.setTargetAtTime(value,this.ctx.currentTime,.029);
-    if(this.settings.audio&&this.active)this.preload();
+    if(this.settings.audio&&this.active){
+      this.preload();this.windStart();
+      this.mix.gain.setTargetAtTime(1,this.ctx.currentTime,.09);
+    }
   }
   windStart(){
-    if(this.wind||!this.samples.wind)return;
+    if(this.wind||this.air||!this.samples.wind)return;
+    if(this.settings.soar){
+      this.air=slipstream(this.ctx,this.mix,this.samples.wind);
+      return;
+    }
     const ctx=this.ctx;
     this.wind=ctx.createBufferSource();
     this.noise=ctx.createGain();
@@ -68,8 +77,9 @@ export class AudioBus{
   }
   start(id){
     this.id=id;this.active=true;
-    if(!this.ctx||!this.settings.audio)return;
+    if(!this.settings.audio)return;
     this.preload();
+    if(!this.ctx)return;
     this.motor.type=colors[id][2];
     this.windStart();
     this.frame=-1;
@@ -86,6 +96,10 @@ export class AudioBus{
     if(!this.ctx || !this.active || !this.settings.audio || Math.abs(f.time-this.frame)<.033)return;
     this.frame=f.time;
     const t=this.ctx.currentTime;
+    if(this.settings.soar&&f.flow){
+      this.air?.update(airMix(f),t);
+      return;
+    }
     const [base,speed,_,level,flutter]=colors[f.id];
     const power=clamp(f.speed/225);
     const pulse=Math.sin(f.time*flutter*6.283);
@@ -113,6 +127,7 @@ export class AudioBus{
   }
   play(event,key){
     if(!this.ctx||!this.settings.audio)return;
+    if(this.settings.soar&&event!=='hit'&&event!=='sonic')return;
     const pitch=colors[this.id][5];
     const s=this.sweep.bind(this);
     switch(event){

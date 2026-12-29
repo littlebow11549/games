@@ -32,3 +32,14 @@ node tests/scenes.cjs
 [設計](DESIGN_SYSTEM.md) · [規劃與工單](PLAN.md) · [美術與程式契約](VISUAL_DIRECTION.md) · [來源和交付](assets/ASSETS.md) · [交接](../docs/handoffs/2026-12-29-skybound-riders.md)
 
 `python3 tools/pack.py <獨立輸出目錄>` 產生隔離私測包。僅打包中心與第 05 款的執行內容，其他四作連回原站。正式環境不會因打包而改動。
+
+## 飛越台北　R3
+
+在 `/05_skybound_riders/flight/` 直接從空中起飛，或傳 `?from=high`、`?from=dive`、`?from=river`。可加 `lang=zh-Hant|en|ja` 或 `view=first|head|third`，以 & 連接。支援觸控、方向鍵、V 換視角、H 收儀表、M 風聲、Esc 暫停。初次使用以第一人稱開始。畫面上的「全部模式」返回五角色版本。此入口不寫入分數。
+
+使用專案的 Node 和 Playwright 環境，在本目錄執行。
+
+- `node tests/soar.mjs` 驗證庇蔽、風聲方向、三起點、飛行及抬頭接手。
+- `node tests/air.cjs pc`，另以 `phone`、`portrait` 模擬手機。`tests/flyby.cjs` 取同機位場景。
+- `SR_STUDY=1 node tests/perf.cjs` 量測實際 requestAnimationFrame 間隔。若使用測試啟動器，其 SwiftShader 結果只代表軟體轉譯。
+- `SR_OUT=/tmp/sr-film node tests/capture.cjs` 輸出 24 格／秒的固定時間步實際畫布序列、立體聲 48 kHz 16 位元 PCM 與飛行記錄。用 FFmpeg 合併，風聲增益 6 dB。無畫面插幀，無外加配樂。

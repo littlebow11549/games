@@ -8,6 +8,7 @@ const samples={
   grove:['wild','grove','angel',2.8],field:['wild','grove','angel',4.1],valley:['wild','grove','angel',6.8],
   cascade:['wild','cascade','blade',3.9],frost:['wild','frost','armor',3.75],canyon:['wild','canyon','psy',4],
   isles:['wild','isles','blade',3.2],shore:['wild','shore','pilot',3.6],
+  hero:['taipei','dunes','blade',3.5],tower:['taipei','dunes','blade',6.5],approach:['taipei','dunes','blade',8.8],
   taipei:['taipei','dunes','pilot',3.5],shanghai:['shanghai','dunes','pilot',3.5],
   tokyo:['tokyo','dunes','pilot',3.5],hollywood:['hollywood','dunes','pilot',3.5]
 };

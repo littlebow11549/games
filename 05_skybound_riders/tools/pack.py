@@ -33,7 +33,7 @@ script = dist / 'assets/js/stage.js'
 code = script.read_text()
 for asset in sorted(set(re.findall(r"""['"](0[1-4]_[^'"]+/assets/runtime/pic/[^'"]+\.(?:webp|png))['"]""", code))):
     copy(asset)
-for folder in ('index.html', 'assets/runtime', 'css', 'js', 'vendor'):
+for folder in ('index.html', 'assets/runtime', 'css', 'js', 'vendor', 'flight'):
     copy(f'{game}/{folder}')
 # Only this isolated preview points the old game links at the public games collection.
 host = 'https://littlebow11549.github.io/games/'

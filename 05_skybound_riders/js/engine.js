@@ -24,7 +24,7 @@ export async function createSession(renderer,options,emit=()=>{}){
   const scene=new T.Scene();
   const sky=await makeSky(scene,map,quality);
   const world=map==='wild' ? (await import('./wild/index.js')).createWild(quality,sky,zone) :
-    await (await import('./cities/index.js')).createCity(map,quality,seed);
+    await (await import('./cities/index.js')).createCity(map,quality,seed,options.soar);
   if(world.ready)await world.ready;
   const ocean=makeOcean(scene,map,sky,quality,world);
   const rider=createRider(id,quality);
@@ -34,7 +34,7 @@ export async function createSession(renderer,options,emit=()=>{}){
   const chase=new Chase(camera,f,world);
   const goals=new Goals(f,world,options,emit);
   const encounters=new Encounters(options,world,emit);
-  const airspace=makeAirspace(scene,encounters,goals);
+  const airspace=options.soar?null:makeAirspace(scene,encounters,goals);
   const previous=new T.Vector3();
   let disposed=false;
   let ratio=1;
@@ -58,7 +58,11 @@ export async function createSession(renderer,options,emit=()=>{}){
     world.update({time:f.time,x:f.x,y:f.y,z:f.z,camera,quality,reduced,dt});
     const time=reduced?f.time*.33:f.time;
     sky.update(f,time,camera);
-    airspace.update(f,camera,reduced);
+    airspace?.update(f,camera,reduced);
+    // In first person the body is a camera anchor, never a veil over the skyline.
+    if(options.soar&&chase.view==='first')rider.root.visible=false;
+    // Only the avatar receives dynamic shadows in the city. Skip an empty depth pass.
+    if(options.soar)renderer.shadowMap.enabled=quality!=='low'&&rider.root.visible;
     fx.update(f,time,reduced,chase.view);
     ocean.update(time,f,camera,renderer);
     renderer.render(scene,camera);
@@ -66,13 +70,13 @@ export async function createSession(renderer,options,emit=()=>{}){
   function step(dt,intent){
     previous.set(f.x,f.y,f.z);
     f.update(dt,intent);
-    encounters.update(dt,f,previous);
+    if(!options.soar)encounters.update(dt,f,previous);
     goals.update(f,previous);
   }
   function dispose(){
     if(disposed)return;
     disposed=true;
-    airspace.dispose();fx.dispose();rider.dispose();world.dispose();ocean.dispose();sky.dispose();
+    airspace?.dispose();fx.dispose();rider.dispose();world.dispose();ocean.dispose();sky.dispose();
     scene.clear();renderer.renderLists.dispose();
   }
   return {camera,scene,sky,world,rider,f,chase,goals,encounters,options,resize,step,draw,dispose,

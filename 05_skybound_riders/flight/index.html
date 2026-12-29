@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#142334">
+  <meta name="description" content="從盆地上空、信義區或河面起飛。自由控制高度和方向，聽風穿過城市。">
+  <title>飛越台北 · SKYBOUND RIDERS</title>
+  <link rel="stylesheet" href="../css/flight.css">
+  <link rel="modulepreload" href="../js/engine.js">
+  <link rel="modulepreload" href="../js/cities/index.js">
+  <link rel="preload" as="font" type="font/woff2" href="../assets/runtime/fonts/rajdhani-latin-700-normal.woff2" crossorigin>
+  <script type="module" src="../js/flight-study.js"></script>
+</head>
+<body data-phase="load">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main id="shell">
+    <div id="boot" role="status"><span>SKYBOUND RIDERS</span><i></i></div>
+    <header id="tools"></header>
+    <section id="deck" hidden></section>
+    <section id="touch" hidden></section>
+    <div id="notice" role="status" hidden></div>
+    <div id="fault" role="alert" hidden></div>
+  </main>
+  <noscript>請啟用 JavaScript 及 WebGL 2 / Enable JavaScript and WebGL 2 to fly.</noscript>
+</body>
+</html>

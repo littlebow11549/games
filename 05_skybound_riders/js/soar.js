@@ -1,0 +1,97 @@
+import {clamp,damp,mix,smooth} from './math.js';
+
+// Same coordinates, obstructions and 90 Hz flight integrator as the full game.
+// A starting velocity and pitch are initial conditions only. No waypoints or autopilot.
+export const departures=[
+  {x:-318,y:604,z:1540,yaw:.011,pitch:-.118,speed:75},
+  {x:1,y:408,z:658,yaw:0,pitch:-.696,speed:96},
+  {x:-469,y:10.85,z:584,yaw:-.042,pitch:0,speed:68}
+];
+
+export function depart(session,index){
+  const p=departures[index];
+  const {f,chase,options}=session;
+  if(!options.soar||options.map!=='taipei'||!p)throw Error('Invalid departure');
+  f.reset(p);
+  Object.assign(f,{takeoff:1,speed:p.speed,throttle:p.speed,pitch:p.pitch,vertical:Math.sin(p.pitch)*p.speed});
+  f.flow={left:0,right:0,ceiling:0,ground:0,pressure:0,lean:0,pull:0,acceleration:0,
+    descending:p.pitch<-.25,sample:0,previous:p.speed,previousV:f.vertical,resistance:0,pass:0,clearance:200};
+  chase.heading=p.yaw;chase.bank=0;chase.pitch=p.pitch;chase.reset=true;
+  options.departure=index;
+}
+
+// The pressure field is examined along both shoulders, above the rider and
+// below the feet. Off-axis objects shift the filtered wind toward the nearer ear.
+export function senseAir(f,dt){
+  const a=f.flow;
+  const delta=(f.speed-a.previous)/dt, rise=(f.vertical-a.previousV)/dt;
+  a.previous=f.speed;a.previousV=f.vertical;
+  a.acceleration=damp(a.acceleration,clamp(delta/82,-1,1),4,dt);
+  a.pull=damp(a.pull,clamp(rise/105,-1,1),3.1,dt);
+  a.lean=damp(a.lean,-f.roll,4.8,dt);
+  a.sample-=dt;
+  if(a.sample<=0){
+    a.sample=clamp(3.8/Math.max(20,f.speed),1/90,.075);
+    const sin=Math.sin(f.track),cos=Math.cos(f.track);
+    const x=f.x+sin*3,z=f.z-cos*3,w=f.world;
+    const near=(dx,dy,dz,steps)=>{
+      for(const step of steps){
+        const px=x+dx*step,pz=z+dz*step,py=f.y+dy*step;
+        if(py<w.heightAt(px,pz)||w.probe(px,py,pz,step*.44))return 1-smooth(0,64,step);
+      }
+      return 0;
+    };
+    a.left=near(-cos,0,-sin,sideSteps);
+    a.right=near(cos,0,sin,sideSteps);
+    a.ceiling=near(0,1,0,upSteps);
+    a.clearance=Math.min(200,f.alt);
+    if(f.alt<34)a.ground=1-smooth(2,48,f.alt);
+    else {
+      a.ground=0;
+      for(const step of sideSteps){
+        const hit=w.probe(f.x,f.y-step,f.z,step*.42);
+        if(!hit||hit.top>f.y)continue;
+        a.clearance=Math.min(a.clearance,f.y-hit.top);
+        a.ground=1-smooth(2,57,a.clearance);break;
+      }
+    }
+    a.resistance=Math.max(.96*a.left,.96*a.right,a.ground*.87,a.ceiling);
+  }
+  a.pressure=damp(a.pressure,a.resistance,a.resistance>a.pressure?14:3,dt);
+  a.pass=damp(a.pass,Math.max(a.ceiling,a.left,a.right),11,dt);
+}
+const sideSteps=[3.1,7,14,27,48],upSteps=[3,6,10,15];
+// Pulling out of a dive conserves momentum. At idle, drag gradually
+// returns the rider to a 57 m/s glide and the horizon levels gently.
+export function glide(f,input,dt){
+  const st=f.stats;
+  if(input.brake)f.throttle=Math.max(2,f.throttle-83*dt);
+  else if(input.throttle)f.throttle=Math.min(st.cruise,f.throttle+input.throttle*st.accel*dt);
+  else f.throttle=damp(f.throttle,57,.32,dt);
+  const target=f.burn?st.max:f.throttle;
+  const potential=-Math.sin(f.pitch)*33;
+  const liftDrag=2.1*Math.abs(f.roll)+f.speed*.015*Math.abs(f.pitch);
+  const recovery=f.rebound>0?1.6:.64;
+  const thrust=clamp((target-f.speed)*(input.brake?5:f.burn?2:recovery),input.brake?-110:-65,f.burn?122:st.accel);
+  f.speed=clamp(f.speed+(thrust+potential-liftDrag)*dt,0,st.max);
+}
+
+// These values drive both the real-time graph and the deterministic capture mix.
+export function airMix(f){
+  const a=f.flow;
+  const pace=Math.sqrt(clamp(f.speed/238));
+  const rush=clamp(-f.vertical/95);
+  const low=clamp(a.pressure),turn=clamp(Math.abs(a.lean));
+  const gust=(.38*Math.sin(f.time*1.7)+.52*Math.sin(f.time*.67+1.9)+.1*Math.sin(f.time*4.95))*.067;
+  const altitude=smooth(12,570,f.alt);
+  return {
+    rate:clamp(.57+.71*pace+.17*rush+low*.104+gust,.55,1.7),
+    air:clamp((.12+.74*pace+.11*rush+.137*low+turn*.1)*(1+gust),.04,1.1),
+    pitch:650+4950*pace+2200*rush+1600*low+920*turn+660*altitude,
+    bass:.026+pace*(.08+.52*low+.27*a.pass+.3*Math.abs(a.pull)+.12*f.boost),
+    hiss:pace*(.052+.34*low+.31*rush+.19*turn+.15*Math.abs(a.acceleration)),
+    pan:clamp((a.right-a.left)*.49+a.lean*.3+gust*.49,-.75,.75),
+    whoosh:clamp(a.pass*.42+a.ceiling*.29+rush*.10+turn*.12),
+    focus:mix(110,390,pace)
+  };
+}

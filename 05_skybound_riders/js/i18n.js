@@ -176,6 +176,31 @@ peak|最高速度|Top speed|最高速度
 record|最佳紀錄|Personal best|自己ベスト
 training|評測模式|Review mode|テストモード
 `);
+define(`
+soarName|飛越台北|Above Taipei|台北の空へ
+soarBack|全部模式|All modes|モード選択
+soarA|高空滑翔|High glide|高空滑空
+soarB|信義俯衝|Xinyi dive|信義へ急降下
+soarC|橋下掠水|River run|水面すれすれ
+soarSite|起飛位置|Starting point|スタート地点
+soarTips|拖曳控制方向與高度|Drag to steer and change altitude|ドラッグで方向と高度を操作
+soarAlt|高度|Altitude|高度
+soarSpeed|速度|Speed|速度
+soarAgain|從這裡重飛|Restart here|ここから飛び直す
+soarEar|風聲|Wind|風の音
+soarHelp|操作|Controls|操作
+soarUse|飛行視角|Camera|視点
+soarHide|隱藏儀表|Hide instruments|計器を隠す
+soarShow|顯示儀表|Show instruments|計器を表示
+soarHit|撞擊減速|Impact|衝突で減速
+soarNoSound|無法播放風聲|Wind audio unavailable|風の音を再生できません
+soarNoMap|台北自由飛行|Free flight in Taipei|台北フリーフライト
+soarEase|放開方向回到平飛。長按減速能急轉。|Release to level out. Brake for tighter turns.|離すと水平に戻ります。減速しながら旋回すると小回りが利きます。
+soarFull|全螢幕|Full screen|全画面
+soarDone|完成|Done|完了
+soarScreen|畫面|Display|画面
+soarDrag|拖動空白處控制升降與方向。按住右側按鈕加速、煞車或衝刺。|Drag on the sky to steer and change altitude. Hold the controls on the right to accelerate, brake or boost.|空をドラッグして上下左右に移動。右側のボタンを長押しして加速、減速、ブースト。
+`);
 export function translate(lang,key){
   const vals=dict.get(String(key));
   return vals?.[langs.indexOf(lang)]??vals?.[0]??key;

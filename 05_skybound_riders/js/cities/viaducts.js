@@ -14,7 +14,28 @@ export function express(ctx, name, x,y,z, length,angle=0, width=28, style='road'
   const edge=width*.5;
   const bridge=style!=='road';
   slab(0,0,-1,length,3,width,deck);
-  slab(0,0,-2.85,length,1.2,width*.81,column);
+  const detailed=ctx.study&&ctx.id==='taipei'&&bridge;
+  if(!detailed)slab(0,0,-2.85,length,1.2,width*.81,column);
+  else {
+    // Recessed channels, transverse girders and navigation lights. The
+    // underside stays just above the same -3.5 m collision boundary.
+    slab(0,0,-2.69,length,.58,width*.84,0x45576c);
+    for(const v of [-.38,-.18,.18,.38]){
+      slab(0,v*width,-3.19,length,.58,.64,0x69818d);
+      slab(0,v*width,-3.46,length,.05,.88,0x42586e);
+    }
+    const count=Math.ceil(length/14);
+    for(let j=1;j<count;j++){
+      const u=length*(j/count-.5);
+      slab(u,0,-3.2,.39,.52,width*.805,0x667487);
+      if(j%2)continue;
+      for(const k of [-1,1]){
+        const hue=k<0?0xffa957:0xe3e7dc;
+        slab(u,k*edge*.55,-3.47,2.5,.04,.34,hue,3.65);
+        a.light(...axis(u,k*edge*.55,-3.49),1.19,hue);
+      }
+    }
+  }
   c.box(x,y-3.5,z,length,width,y+1.56,angle);
   for(const side of [-1,1]){
     slab(0,edge*side,-.6,length,3.5,1.5,trim);
@@ -49,7 +70,7 @@ export function express(ctx, name, x,y,z, length,angle=0, width=28, style='road'
     for(const side of [-1,1]) {
       const node = i=>axis((i/24-.5)*span,side*edge,height*sin(i*PI/24));
       for(let i=0;i<24;i++){
-        a.beam(node(i),node(i+1),3.2,arch,ctx.id==='taipei'?1.86:.23,6);
+        a.beam(node(i),node(i+1),3.2,arch,detailed?.93:ctx.id==='taipei'?1.86:.23,6);
         c.beam(node(i),node(i+1),3.1);
         if(i%2===1){
           const p=axis((i/24-.5)*span,side*edge,1);

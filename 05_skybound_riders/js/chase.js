@@ -109,12 +109,23 @@ export class Chase {
     target.x+=shake*Math.sin(f.time*77);
     target.y+=shake*Math.cos(f.time*68);
     camera.position.copy(target);
-    const angle=first?pitch-.073:pitch-.09;
+    const flow=f.flow;
+    const glide=flow&&first;
+    // Gentle dip at height reveals the street below. Ease to level at bridge height.
+    const liftGaze=glide?(reduced?0:flow.pull*.031-flow.acceleration*.014):0;
+    const angle=glide?pitch-.029-.19*smooth(19,610,f.alt)+liftGaze:first?pitch-.073:pitch-.09;
     target.set(sh*Math.cos(angle),Math.sin(angle),-ch*Math.cos(angle)).add(camera.position);
     camera.up.set(0,1,0);
     camera.lookAt(target);
     camera.rotateZ(this.bank*(first?1.62:1.21));
-    const fov=(first?74:65)+narrow*(first?13:18)+(first?12:13)*widen;
+    if(glide&&!reduced){
+      camera.rotateY(-.038*f.turn);
+      camera.rotateZ(.041*flow.lean);
+      camera.translateX(-.114*flow.lean);
+      camera.translateY(-.09*flow.pull+.012*flow.pressure*Math.sin(f.time*20.2));
+    }
+    const fov=glide?65+narrow*21+(reduced?0:7.1*smooth(15,137,f.speed)+3.6*flow.pressure+7.5*widen):
+      (first?74:65)+narrow*(first?13:18)+(first?12:13)*widen;
     camera.fov=this.reset?fov:damp(camera.fov,fov,6,dt);
     camera.near=first?.21:.154;
     camera.updateProjectionMatrix();camera.updateMatrixWorld();

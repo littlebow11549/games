@@ -110,6 +110,11 @@ function centre(ctx) {
   dome.finish();
 }
 export async function taipei(ctx) {
+  if(ctx.study){
+    const {embankment}=await import('./waterfront.js');
+    embankment(ctx);
+    await ctx.yieldIfBusy();
+  }
   tower(ctx);
   await ctx.yieldIfBusy();
   centre(ctx);
@@ -122,6 +127,7 @@ export async function taipei(ctx) {
   await ctx.yieldIfBusy();
   express(ctx,'Xinyi · elevated highway',0,23,-760,3350,0,21);
   await ctx.yieldIfBusy();
+  if(ctx.study)ctx.crossings=ctx.routes.filter(r=>r.angle===0&&r.x<0);
   lightway(ctx,'Xinyi · amber interchange',xinyiCurve,-788,1720,57,17.6);
   await ctx.yieldIfBusy();
   for(const side of [-1,1]){
