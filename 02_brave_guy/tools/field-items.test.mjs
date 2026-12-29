@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {registerHooks} from 'node:module';
 registerHooks({resolve(s,c,n){return n(s.split('?')[0],c);}});
-const {createBag,createDropClock,ITEMS,DROP,ITEM_SETS,ITEM_STAGES,TOUCH}=await import('../js/field-items.js');
+const {createBag,createDropClock,ITEMS,DROP,ITEM_SETS,ITEM_STAGES,TOUCH,FOODS}=await import('../js/field-items.js');
 const {createBond,chooseAssist,bestHeading,BOND}=await import('../js/companion-assist.js');
 
 test('every item turns up once per bag and never twice in a row',()=>{
@@ -17,7 +17,7 @@ test('drops follow the kill count and the field limit',()=>{
 test('a boss fight brings one item every 25 seconds',()=>{
   const c=createDropClock();let n=0;for(let t=0;t<60;t+=.1)n+=c.boss(.1,0);assert.equal(n,3);
 });
-test('every set names all six items',()=>{for(const s of Object.values(ITEM_SETS))assert.deepEqual(Object.keys(s).sort(),Object.keys(ITEMS).sort());});
+test('every set names its five items; food is shared',()=>{for(const s of Object.values(ITEM_SETS))assert.deepEqual([...Object.keys(s),'heal'].sort(),Object.keys(ITEMS).sort());assert.deepEqual(Object.keys(FOODS),['riceball','chicken','bento','bun','cocoa']);const next=createBag(Math.random,Object.keys(FOODS)),seen=new Set();for(let i=0;i<5;i++)seen.add(next());assert.equal(seen.size,5);});
 test('the bond must be earned again and waits between assists',()=>{
   const b=createBond();b.add('hit',99);assert.equal(b.ready,false);b.add('hit',5);assert.equal(b.value,100);assert.equal(b.ready,true);
   b.spend('skill1');assert.equal(b.value,0);b.add('perfect',20);assert.equal(b.ready,false);b.tick(BOND.gap);assert.equal(b.ready,true);b.add('hurt');assert.equal(b.ready,false);
@@ -34,7 +34,7 @@ test('fourteen stages have a named item set; the tutorial and the last fight hav
   for(const s of Object.values(ITEM_STAGES))assert.ok(ITEM_SETS[s],s);
 });
 test('every item name is translated',async()=>{
-  const {readFileSync}=await import('node:fs');for(const l of['en','ja']){const src=readFileSync(new URL(`../js/lang_${l}.js`,import.meta.url),'utf8');for(const s of Object.values(ITEM_SETS))for(const n of Object.values(s))assert.ok(src.includes(`"${n}":`),l+' '+n);}
+  const {readFileSync}=await import('node:fs');for(const l of['en','ja']){const src=readFileSync(new URL(`../js/lang_${l}.js`,import.meta.url),'utf8');for(const s of [...Object.values(ITEM_SETS),FOODS])for(const n of Object.values(s))assert.ok(src.includes(`"${n}":`),l+' '+n);}
 });
 
 test('each playable character has a set of their own',()=>{

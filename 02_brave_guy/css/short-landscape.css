@@ -20,3 +20,16 @@
 @media (orientation:landscape) and (max-height:300px){
   body.game-art #hud .actions{transform:scale(.74)}
 }
+/* Landscape: ultimate, item, gem, swap and lock form one arc around the attack key, all within the right thumb's reach. */
+@media (orientation:landscape){
+  html[data-item-ui=new] body.game-art #hud .actions:not(.base-form) .act.item{right:158px;bottom:114px}
+  body.game-art #hud:is([data-character="angel"],[data-character="nightmare"]) .act.transform{right:124px;bottom:204px}
+}
+@media (orientation:landscape) and (max-height:460px){
+  html[data-item-ui=new] body.game-art #hud .actions:not(.base-form) .act.item{right:158px;bottom:112px}
+  html[data-item-ui=new] body.game-art #hud .actions.base-form .act.item{right:170px;bottom:112px}
+  body.game-art #hud:is([data-character="angel"],[data-character="nightmare"]) .act.transform{right:124px;bottom:191px}
+  body.game-art #hud .actions.base-form .act.transform{right:102px;bottom:200px}
+  /* The combo count uses the free strip beside the minimap, off the buttons. */
+  body.game-art #combo{top:calc(2px + var(--safe-t));right:calc(242px + var(--safe-r))}
+}

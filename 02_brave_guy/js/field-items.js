@@ -1,7 +1,7 @@
 // Random items: defeated enemies drop them, the player carries one and uses it with one button.
 // Drops, throws and traps live here; damage goes through the callbacks supplied by main.js.
 import * as THREE from '../vendor/three/three.module.min.js';
-import { itemModel, tossedModel, puddleTexture, fuseSpark, glides } from './item-models.js?v=20261229own1';
+import { itemModel, tossedModel, puddleTexture, fuseSpark, glides } from './item-models.js?v=20261229food1';
 
 export const ITEMS = Object.freeze({
   toss: { count: 6, spread: 1.15, range: 7, speed: 17, mult: .8, kb: 5, width: .55 },
@@ -16,12 +16,14 @@ export const TOUCH = Object.freeze({ brave: { mult: 1, linger: 1 }, angel: { mul
 export const DROP = Object.freeze({ first: 6, kills: 25, gap: 8, field: 2, life: 10, boss: 25, bossFirst: 6, reach: 1.35 });
 // Names per place; the behaviour is the same everywhere.
 export const ITEM_SETS = Object.freeze({
-  campus: { toss: '亂丟文具', bomb: '期限鬧鐘', roll: '籃球', slip: '打翻的水桶', decoy: '假裝在上課的紙板人', heal: '福利社麵包' },
-  night: { toss: '松果石頭', bomb: '南瓜燈', roll: '木桶', slip: '黏樹液', decoy: '稻草人', heal: '烤地瓜' },
-  office: { toss: '亂丟文件', bomb: '過熱印表機', roll: '辦公椅', slip: '打翻的咖啡', decoy: '假裝在加班的紙板人', heal: '加班便當' },
-  angel: { toss: '情勒賓果卡', bomb: '小丑驚喜盒', roll: '馬戲團大彩球', slip: '打翻的泡泡水', decoy: '「請稍候」立牌', heal: '草莓蛋糕' },
-  nightmare: { toss: '「我很失望」便條', bomb: '翻舊帳帳本', roll: '情緒包袱行李箱', slip: '打翻的心靈雞湯', decoy: '「都是為你好」禮物', heal: '睡前熱牛奶' },
+  campus: { toss: '亂丟文具', bomb: '期限鬧鐘', roll: '籃球', slip: '打翻的水桶', decoy: '假裝在上課的紙板人' },
+  night: { toss: '松果石頭', bomb: '南瓜燈', roll: '木桶', slip: '黏樹液', decoy: '稻草人' },
+  office: { toss: '亂丟文件', bomb: '過熱印表機', roll: '辦公椅', slip: '打翻的咖啡', decoy: '假裝在加班的紙板人' },
+  angel: { toss: '情勒賓果卡', bomb: '小丑驚喜盒', roll: '馬戲團大彩球', slip: '打翻的泡泡水', decoy: '「請稍候」立牌' },
+  nightmare: { toss: '「我很失望」便條', bomb: '翻舊帳帳本', roll: '情緒包袱行李箱', slip: '打翻的心靈雞湯', decoy: '「都是為你好」禮物' },
 });
+// Healing food is the same for everyone and turns up in random order.
+export const FOODS = Object.freeze({ riceball: '超商鮭魚飯糰', chicken: '得來速炸雞桶', bento: '雞腿便當', bun: '福利社麵包', cocoa: '熱可可' });
 // 1-0 teaches the basics and 4-1 is his fight alone: neither has items or a companion's help.
 export const ITEM_STAGES = Object.freeze({
   '1-1': 'campus', '1-2': 'campus', '1-3': 'campus', '1-4': 'campus', '2-1': 'night', '2-2': 'night',
@@ -30,10 +32,10 @@ export const ITEM_STAGES = Object.freeze({
 const FIRST = Object.freeze({ '3-0': 2 }); // a five-enemy stage still gets one item
 
 /** Every kind turns up once before any repeats, and never twice in a row. */
-export function createBag(random = Math.random) {
+export function createBag(random = Math.random, kinds = Object.keys(ITEMS)) {
   let bag = [], last = null;
   return () => {
-    if (!bag.length) { bag = Object.keys(ITEMS); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } if (bag.at(-1) === last) bag.unshift(bag.pop()); }
+    if (!bag.length) { bag = [...kinds]; for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } if (bag.at(-1) === last) bag.unshift(bag.pop()); }
     return (last = bag.pop());
   };
 }
@@ -51,7 +53,7 @@ const flat = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const FOOD = 0x9dff7a, SAFE = 0x5ff2e0; // player-side cyan; red and orange stay reserved for attack warnings
 
 export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constrain, open, aim, notice, full = () => {}, tag = null, ready = () => true, mend = () => {}, whole = () => {}, random = Math.random }) {
-  let puddle = null, theme = 'campus', who = 'brave', owed = false, set = null, held = null, spare = null, slots = 1, clock = null, bag = null;
+  let puddle = null, theme = 'campus', who = 'brave', owed = false, set = null, held = null, spare = null, slots = 1, clock = null, bag = null, menu = null, food = null, spareFood = null;
   const drops = [], live = [];
   const free = (root) => { scene.remove(root); root.traverse((o) => { if (o.userData.shared) return; o.geometry?.dispose(); for (const m of [].concat(o.material || [])) { if (m.map !== puddle) m.map?.dispose(); m.dispose(); } }); };
   const place = (root, p, y) => { root.position.set(p.x, y, p.z); scene.add(root); return root; };
@@ -67,12 +69,13 @@ export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constr
     const low = hero.hp < hero.maxHp * ITEMS.heal.low; if (owed && low) { owed = false; return 'heal'; }
     let kind = bag(); if (kind === 'heal' && !low) { owed = true; kind = bag(); } return kind;
   }
-  function drop(at, kind = pick()) {
+  const label = (kind, dish) => kind === 'heal' ? FOODS[dish] : set[kind];
+  function drop(at, kind = pick(), dish = kind === 'heal' ? menu() : null) {
     const p = new THREE.Vector3(at.x, 0, at.z), tint = kind === 'heal' ? FOOD : SAFE; constrain(p, .6, hero.pos);
-    const root = new THREE.Group(), model = itemModel(kind, theme); model.position.y = .85; root.add(model);
+    const root = new THREE.Group(), model = itemModel(dish || kind, theme); model.position.y = .85; root.add(model);
     const ring = new THREE.Mesh(new THREE.RingGeometry(.62, .78, 36), new THREE.MeshBasicMaterial({ color: tint, transparent: true, opacity: .95, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.y = .05;
     const pad = disc(.62, tint, .22); pad.position.y = .045; root.add(ring, pad); if (tag) root.add(tag(kind));
-    drops.push({ kind, pos: p, t: 0, root: place(root, p, 0), model }); fx.ring(p, .2, 1.8, tint, .5); sfx('pickup_drop');
+    drops.push({ kind, dish, pos: p, t: 0, root: place(root, p, 0), model }); fx.ring(p, .2, 1.8, tint, .5); sfx('pickup_drop');
   }
 
   const USE = {
@@ -131,14 +134,14 @@ export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constr
   const finish = (c) => { free(c.root); if (c.mark) free(c.mark); };
 
   return {
-    get active() { return !!set; }, get theme() { return set ? theme : null; }, get held() { return held; }, get who() { return who; }, get spare() { return spare; }, set slots(n) { slots = n; if (n < 2) spare = null; }, get name() { return held && set[held]; }, get drops() { return drops.map((d) => ({ kind: d.kind, x: d.pos.x, z: d.pos.z })); }, get live() { return live.map((c) => c.kind); },
-    start(stage, by = 'brave') { this.clear(); who = by; owed = false; theme = ITEM_SETS[by] ? by : ITEM_STAGES[stage] || 'campus'; set = ITEM_STAGES[stage] ? ITEM_SETS[theme] : null; if (set) puddle = puddleTexture(theme); held = spare = null; clock = createDropClock(FIRST[stage]); bag = createBag(random); },
+    get active() { return !!set; }, get theme() { return set ? theme : null; }, get held() { return held; }, get who() { return who; }, get spare() { return spare; }, set slots(n) { slots = n; if (n < 2) spare = null; }, get name() { return held && label(held, food); }, /** Which picture stands for the carried item. */ get art() { return held === 'heal' ? food : held; }, get drops() { return drops.map((d) => ({ kind: d.kind, x: d.pos.x, z: d.pos.z })); }, get live() { return live.map((c) => c.kind); },
+    start(stage, by = 'brave') { this.clear(); who = by; owed = false; theme = ITEM_SETS[by] ? by : ITEM_STAGES[stage] || 'campus'; set = ITEM_STAGES[stage] ? ITEM_SETS[theme] : null; if (set) puddle = puddleTexture(theme); held = spare = null; clock = createDropClock(FIRST[stage]); bag = createBag(random); menu = createBag(random, Object.keys(FOODS)); food = spareFood = null; },
     clear() { drain(drops, (d) => free(d.root)); drain(live, finish); },
-    give(kind) { if (set) held = kind; }, drop,
+    give(kind, dish = 'riceball') { if (set) { held = kind; food = kind === 'heal' ? dish : null; } }, drop,
     /** Where the carried item would go if used now: the same walk the item itself takes. */
     spot(ahead) { if (!set || !held || held === 'heal') return null; const yaw = aim(); return { yaw, at: reach(hero.pos, yaw, ahead) }; },
     onKill(e) { if (set && ready() && !e.def.boss && clock.kill(drops.length)) drop(e.pos); },
-    use() { if (!set || !held) return false; if (held === 'heal' && well()) { whole(); return false; } const kind = held; held = spare; spare = null; USE[kind](aim()); sfx('item_throw'); return kind; },
+    use() { if (!set || !held) return false; if (held === 'heal' && well()) { whole(); return false; } const kind = held; held = spare; food = spareFood; spare = spareFood = null; USE[kind](aim()); sfx('item_throw'); return kind; },
     /** Where this enemy should go instead of the hero. */
     lure(e) { if (!live.length || e.def.boss) return null; for (const c of live) if (c.kind === 'decoy' && flat(e.pos, c.pos) <= ITEMS.decoy.lure && open(e.pos, c.pos)) return c.pos; return null; },
     update(dt, bossFight) {
@@ -147,7 +150,7 @@ export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constr
       if (bossFight && clock.boss(dt, drops.length)) drop(reach(hero.pos, random() * Math.PI * 2, 4, .8));
       for (let i = drops.length - 1; i >= 0; i--) {
         const d = drops[i]; d.t += dt; d.model.rotation.y = d.t * 2.2; d.model.position.y = .85 + Math.sin(d.t * 4) * .12; d.root.visible = d.t < DROP.life - 3 || Math.floor(d.t * 7) % 2 === 0;
-        const near = flat(d.pos, hero.pos) <= DROP.reach, food = d.kind === 'heal', spoilt = held === 'heal' && well(), taken = near && !(food && well()) && (!held || spoilt || (slots > 1 && !spare)); if (near && !taken) { if (food && well()) whole(); else full(); } if (taken) { if (spoilt) { held = spare; spare = null; } const extra = !!held; if (extra) spare = d.kind; else held = d.kind; fx.ring(hero.pos, .3, 2.2, SAFE, .4); sfx('pickup'); notice(set[extra ? spare : held], extra); }
+        const near = flat(d.pos, hero.pos) <= DROP.reach, meal = d.kind === 'heal', spoilt = held === 'heal' && well(), taken = near && !(meal && well()) && (!held || spoilt || (slots > 1 && !spare)); if (near && !taken) { if (meal && well()) whole(); else full(); } if (taken) { if (spoilt) { held = spare; food = spareFood; spare = spareFood = null; } const extra = !!held; if (extra) { spare = d.kind; spareFood = d.dish; } else { held = d.kind; food = d.dish; } fx.ring(hero.pos, .3, 2.2, SAFE, .4); sfx('pickup'); notice(label(d.kind, d.dish), extra); }
         if (taken || d.t >= DROP.life) { free(d.root); drops.splice(i, 1); }
       }
       for (let i = live.length - 1; i >= 0; i--) { const c = live[i]; if (!c) continue; c.t += dt; if (TICK[c.kind](c, dt)) { const at = live.indexOf(c); if (at >= 0) live.splice(at, 1); finish(c); } }

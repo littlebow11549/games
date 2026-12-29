@@ -66,20 +66,20 @@ export function createItemGuide({ art = false, scene, items, specs, hero, tr, na
   const say3 = (w) => tr(...w), btn = document.getElementById('btn-item'), verb = document.createElement('b'), card = document.createElement('div');
   document.documentElement.dataset.itemUi = 'new';
   verb.className = 'item-verb'; btn.insertAdjacentHTML('afterbegin', FRAME); btn.append(verb);
-  card.id = 'item-card'; card.hidden = true; card.setAttribute('role', 'status'); card.innerHTML = '<b></b><span></span><em></em>'; document.getElementById('hud').append(card);
-  let plate = null;
+  card.id = 'item-card';  card.hidden = true; card.setAttribute('role', 'status'); card.innerHTML = '<b></b><span></span><em></em>'; document.getElementById('hud').append(card);
+  let plate = null; const frame = new Image(); frame.src = 'assets/runtime/pic/ui/dialogue-v2/brave_guy_gui_item_card_v1.png'; // the card frame is ready before the first pickup
   if (art) loadArt().then((a) => { plate = a[4]; tagArts.clear(); document.documentElement.dataset.itemArt = 'new'; }).catch(() => {});
   let left = 0, held = null, shown = '', mark = null, markKind = null, since = 0, clock = 0, reminded = -9; const tagArts = new Map();
   const set = (el, text) => { if (el.textContent !== text) el.textContent = text; };
   function show(title, body, foot, seconds) { set(card.children[0], title); set(card.children[1], body); set(card.children[2], foot); card.children[2].hidden = !foot; card.hidden = false; left = seconds; place(); }
   // The card sits beside its button, clear of the stick; a narrow phone puts it on top instead.
   function place() {
-    const b = btn.getBoundingClientRect(), room = b.left - 20, above = room < 112 || (innerWidth > innerHeight && innerHeight <= 460), stick = document.getElementById('stick-base')?.getBoundingClientRect();
+    const b = btn.getBoundingClientRect(), room = b.left - 20, above = room < 112, stick = document.getElementById('stick-base')?.getBoundingClientRect();
     // On a narrow upright phone the card stops short of the transform button.
     const change = document.querySelector('.act.transform')?.getBoundingClientRect(), tall = innerHeight > innerWidth && change?.width && change.left > b.left ? change.left - 14 : 999;
     card.classList.toggle('above', above); card.style.width = `${Math.round(above ? Math.min(210, innerWidth - 24, tall) : Math.min(196, room))}px`;
     if (above) { const w = card.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, innerWidth > innerHeight ? b.right - w : b.left + b.width / 2 - w / 2)); card.style.left = `${Math.round(x)}px`; card.style.top = `${Math.round(b.top - card.offsetHeight - 12)}px`; card.style.setProperty('--tip', `${Math.round(b.left + b.width / 2 - x)}px`); }
-    else { card.style.left = `${Math.round(b.left - 12 - card.offsetWidth)}px`; const floor = stick?.height && stick.right > 8 && b.left > stick.left ? stick.top - 10 : innerHeight - 8, y = Math.max(8, Math.min(floor - card.offsetHeight, b.top + b.height / 2 - card.offsetHeight / 2)); card.style.top = `${Math.round(y)}px`; card.style.setProperty('--tip', `${Math.round(b.top + b.height / 2 - y)}px`); }
+    else { card.style.left = `${Math.round(b.left - 12 - card.offsetWidth)}px`; const floor = stick?.height && stick.right > 8 && b.left > stick.left && b.left - 12 - card.offsetWidth < stick.right ? stick.top - 10 : innerHeight - 8, y = Math.max(8, Math.min(floor - card.offsetHeight, b.top + b.height / 2 - card.offsetHeight / 2)); card.style.top = `${Math.round(y)}px`; card.style.setProperty('--tip', `${Math.round(b.top + b.height / 2 - y)}px`); }
   }
   const lesson = () => { const g = GUIDE[held]; if (g) show(name(), say3(g.how), say3(touch() ? WORDS.tap : WORDS.key), known('item') ? HOLD : 9); };
   function ground(on) {
@@ -93,6 +93,7 @@ export function createItemGuide({ art = false, scene, items, specs, hero, tr, na
     u.fill.opacity = .13 + .2 * fresh * beat; u.rim.opacity = .7 + .3 * fresh;
   }
   return {
+    frame,
     picked() { held = items.held; lesson(); },
     empty() { show(say3(WORDS.none), say3(WORDS.find), '', 3); },
     full() { if (clock - reminded < REMIND) return; reminded = clock; if (GUIDE[held]) show(say3(WORDS.full), say3(GUIDE[held].how), say3(touch() ? WORDS.tap : WORDS.key), 2.5); btn.classList.remove('nudge'); void btn.offsetWidth; btn.classList.add('nudge'); },
@@ -114,9 +115,9 @@ export function createItemGuide({ art = false, scene, items, specs, hero, tr, na
       if (!held && was && left > HOLD) card.hidden = true;
       if (!card.hidden) { left -= dt; if (left <= 0 || !on) card.hidden = true; }
       card.classList.toggle('away', !play); ground(!!held && play);
-      const key = `${held}|${lang}|${!!icons()}`; if (key === shown) return; const turned = shown.split('|')[1] !== lang; shown = key;
+      const key = `${held}|${lang}|${!!icons()}|${items.art}`; if (key === shown) return; const turned = shown.split('|')[1] !== lang; shown = key;
       const word = say3(held ? GUIDE[held].verb : WORDS.item); set(verb, word); verb.dataset.long = /[^\x00-\x7f]/.test(word) ? word.length : 0;
-      btn.querySelector('span').innerHTML = held && icons() ? `<img src="${icons()[held]}" alt="">` : BAG;
+      btn.querySelector('span').innerHTML = held && icons() ? `<img src="${icons()[items.art]}" alt="">` : BAG;
       if (turned && held && !card.hidden) lesson();
     },
   };

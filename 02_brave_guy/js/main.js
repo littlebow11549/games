@@ -38,9 +38,9 @@ import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile
 import { angelText } from './angel-language.js?v=20261227rush1';
 import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261227rush1';
 import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261227rush1';
-import { createFieldItems, ITEMS, ITEM_STAGES } from './field-items.js?v=20261229own1';
-import { createItemGuide } from './item-guide.js?v=20261229own1';
-import { prepareItems } from './item-models.js?v=20261229own1';
+import { createFieldItems, ITEMS, ITEM_STAGES } from './field-items.js?v=20261229food1';
+import { createItemGuide } from './item-guide.js?v=20261229food1';
+import { prepareItems } from './item-models.js?v=20261229food1';
 import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261229pick1';
 import { createPartnerAssist, PARTNERS, HERO_MOVES } from './partner-assist.js?v=20261226assist1';
 import { createGuestCombat } from './guest-combat.js?v=20261227rush1';
@@ -623,9 +623,9 @@ function updateItemHud() {
   $('bond').style.setProperty('--charge', (bond.value / BOND.full).toFixed(2)); $('bond').classList.toggle('full', bond.value >= BOND.full);
   if (!on) return;
   btn.toggleAttribute('data-spare', Boolean(fieldItems.spare));
-  if (btn.dataset.item === (kind || '') && btn.lang === lang) return;
+  if (btn.dataset.item === (kind ? fieldItems.art : '') && btn.lang === lang) return;
   btn.lang = lang;
-  btn.dataset.item = kind || ''; if (!itemGuide) btn.firstElementChild.innerHTML = kind && itemIcons ? `<img src="${itemIcons[kind]}" alt="">` : ''; btn.classList.toggle('ready', !!kind);
+  btn.dataset.item = kind ? fieldItems.art : ''; if (!itemGuide) btn.firstElementChild.innerHTML = kind && itemIcons ? `<img src="${itemIcons[fieldItems.art]}" alt="">` : ''; btn.classList.toggle('ready', !!kind);
   btn.setAttribute('aria-label', kind ? tf('使用道具：{0}', t(fieldItems.name)) : t('沒有道具'));
 }
 function supportSpeech(text, reply=null) {

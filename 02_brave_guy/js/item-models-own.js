@@ -1,4 +1,4 @@
-// Items that belong to one character (Little Angel, Nightmare) and the healing food of every set.
+// Items that belong to one character (Little Angel, Nightmare) and the healing food all three share.
 // Same workbench, inks and finishes as the other sets.
 import * as THREE from '../vendor/three/three.module.min.js';
 
@@ -55,15 +55,6 @@ export function ownModels({ lathe, tube, plane, slab, paint, text, standee }) {
     b.add(slab(.86, .12, .36, .05, .02), { c: '#ff7fb4', at: [0, -.60, -.02], o: .022 }).add(slab(.74, .04, .28, .02, .01), { c: '#fff2f8', at: [0, -.53, -.02], o: 0 });
     for (const s of [-1, 1]) b.add(new THREE.SphereGeometry(.05, 14, 10), { k: 'metal', c: '#ffd84f', at: [.36 * s, -.56, .15], o: .012 });
   }
-  function strawberryCake(b) {
-    const wedge = (r, a = .86) => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(Math.cos(PI / 2 - a / 2) * r, Math.sin(PI / 2 - a / 2) * r); s.absarc(0, 0, r, PI / 2 - a / 2, PI / 2 + a / 2, false); s.lineTo(0, 0); return s; };
-    const layer = (y, h, c, r = .92, k = 'paper') => b.add(new THREE.ExtrudeGeometry(wedge(r), { depth: h, bevelThickness: .012, bevelSize: .012, bevelSegments: 2, curveSegments: 14 }).rotateX(PI / 2).translate(0, h, -.46), { k, c, at: [0, y, 0], r: [0, .5, 0], o: .02 });
-    layer(-.34, .15, '#f6cf83'); layer(-.17, .07, '#fff6ef', .93, 'plastic'); layer(-.08, .15, '#f6cf83'); layer(.09, .11, '#fff6ef', .95, 'plastic');
-    for (const [x, z] of [[-.05, -.16], [-.12, .02], [.05, .10]]) b.add(new THREE.SphereGeometry(.045, 12, 8).scale(1.2, .7, 1), { c: '#ff6f93', at: [x + .32, -.12, z + .1], o: .008 });
-    b.add(lathe([[0, .20], [.09, .17], [.135, .07], [.11, -.03], [0, -.07]].reverse(), 22), { c: (i) => (i % 11 === 0 ? '#ffe08a' : '#ff4f78'), at: [0, .34, .06], o: .02 }); for (let i = 0; i < 5; i++) { const a = i * PI * .4; b.add(new THREE.ConeGeometry(.034, .12, 6), { k: 'paper', c: '#5fbf57', at: [Math.sin(a) * .055, .525, .06 + Math.cos(a) * .055], r: [Math.cos(a) * 1.15, 0, -Math.sin(a) * 1.15], o: .008 }); }
-    for (const [x, z] of [[-.17, .22], [.18, .22], [0, -.24]]) b.add(lathe([[0, .10], [.03, .06], [.07, .02], [.075, -.02], [0, -.04]].reverse(), 14), { c: '#ffffff', at: [x, .25, z], o: .012 });
-    b.add(new THREE.CylinderGeometry(.56, .50, .045, 40), { c: '#ffb1d2', at: [0, -.385, 0], o: .02 });
-  }
 
   // ---- Nightmare: disappointed notes, a ledger of old scores, emotional baggage, poisoned chicken soup, "for your own good"
   function note(b, p, r, tone = '#b98bff', word = '失望', k = 1) {
@@ -110,44 +101,79 @@ export function ownModels({ lathe, tube, plane, slab, paint, text, standee }) {
     const tag = once('gifttag', () => paint(256, 160, (g, w, h) => { g.fillStyle = '#fffaf2'; g.fillRect(0, 0, w, h); g.strokeStyle = '#8a4bd6'; g.lineWidth = 8; g.strokeRect(10, 10, w - 20, h - 20); text(g, '都是', 128, 50, 48, INK); text(g, '為你好', 128, 108, 62, '#6a2fb0'); }));
     b.add(slab(.42, .27, .02, .03, .005), { k: 'paper', c: '#fffaf2', at: [.18, -.24, .448], r: [0, 0, -.14], o: .016 }).add(plane(.40, .25), { k: 'paper', map: tag, at: [.18, -.24, .4595], r: [0, 0, -.14], o: 0 });
   }
-  function milk(b) {
-    const art = once('milk', () => paint(512, 256, (g, w, h) => { g.fillStyle = '#4b2a86'; g.fillRect(0, 0, w, h); for (const x of [0, 256, 512]) { g.strokeStyle = INK; g.lineWidth = 8; g.beginPath(); g.arc(x, 124, 62, .7 * PI, 2.05 * PI); g.arc(x + 24, 106, 48, 2.0 * PI, .8 * PI, true); g.closePath(); g.stroke(); g.fillStyle = '#ffe88a'; g.fill(); star(g, x + 60, 74, 20); g.fill(); star(g, x + 78, 150, 13); g.fill(); star(g, x - 88, 60, 12); g.fill(); } }));
-    b.add(lathe([[0, -.38], [.29, -.38], [.32, -.35], [.32, .24], [.30, .26], [.275, .24], [.27, .1]], 36), { c: '#4b2a86', hull: lathe([[0, -.406], [.32, -.406], [.348, -.36], [.348, .25], [.30, .288]], 36) }).add(new THREE.CylinderGeometry(.323, .323, .5, 36, 1, true), { map: art, at: [0, -.06, 0], o: 0 }).add(new THREE.CircleGeometry(.282, 30), { c: '#fffdf4', at: [0, .20, 0], r: [-PI / 2, 0, 0], o: 0 });
-    b.add(tube([[.31, .14, 0], [.50, .12, 0], [.54, -.06, 0], [.46, -.22, 0], [.31, -.22, 0]], .042, 26), { c: '#6a3bb0', o: .016 }); steam(b, [[-.10, .34], [.08, .42]], .26);
-    b.add(new THREE.CylinderGeometry(.19, .19, .055, 26), { k: 'paper', c: '#e0a75a', at: [-.34, -.30, .26], r: [1.15, 0, .3], o: .016 }); for (const [x, y] of [[-.40, -.25], [-.29, -.27], [-.36, -.36]]) b.add(new THREE.SphereGeometry(.026, 8, 6), { k: 'paper', c: '#5a3420', at: [x, y, .30], o: 0 });
-  }
 
-  // ---- food for the shared places
+  // ---- food shared by all three
   function bun(b) {
     b.add(new THREE.SphereGeometry(.44, 36, 24).scale(1, .62, 1), { k: 'rubber', c: (i, g) => (g.attributes.position.getY(i) > -.02 ? '#f2b84a' : '#d98a35'), at: [0, .02, 0], o: .026 });
     for (let i = -2; i <= 2; i++) for (const q of [0, 1]) { const o = i * .15, pts = []; for (let k = -6; k <= 6; k++) { const u = k / 6 * Math.sqrt(Math.max(0, .155 - o * o)), x = q ? u : o, z = q ? o : u, y = .62 * Math.sqrt(Math.max(0, .1936 - x * x - z * z)) + .022; pts.push([x, y, z]); } b.add(tube(pts, .014, 24), { k: 'paper', c: '#b8702a', o: 0 }); }
     const bag = once('bun', () => paint(768, 128, (g, w, h) => { g.fillStyle = '#fffaf0'; g.fillRect(0, 0, w, h); g.fillStyle = '#3fae7a'; g.fillRect(0, 0, w, 16); g.fillRect(0, h - 16, w, 16); for (const x of [0, 256, 512, 768]) text(g, '福利社', x, 66, 66, '#2f8f60'); }));
     b.add(lathe([[.32, -.34], [.45, -.10], [.465, -.02]], 34), { k: 'paper', c: '#f7fbff', o: .02 }).add(lathe([[.348, -.30], [.461, -.08]], 34), { k: 'paper', map: bag, o: 0 }).add(new THREE.CylinderGeometry(.32, .30, .03, 30), { k: 'paper', c: '#e6eef6', at: [0, -.35, 0], o: .02 });
   }
-  function sweetPotato(b) {
-    const body = (s, c, p, r, o) => b.add(lathe([[0, -.52], [.06, -.48], [.15, -.36], [.22, -.12], [.23, .08], [.18, .30], [.08, .46], [0, .50]].map(([x, y]) => [x * s, y * s]), 26), { k: 'rubber', c, at: p, r, o });
-    body(1.05, (i) => (i % 9 ? '#a64a72' : '#8a3a5e'), [0, .02, -.03], [0, 0, 1.15], .024); body(.8, (i) => (i % 7 ? '#ffcf4d' : '#ffe58a'), [.0, .10, .09], [0, 0, 1.15], .012);
-    b.add(lathe([[0, -.02], [.24, 0], [.30, .10], [.27, .24], [.31, .34]], 26), { k: 'metal', c: (i) => (i % 5 ? '#dfe6ee' : '#aeb9cf'), at: [-.24, -.24, -.02], r: [0, 0, -1.9], o: .02 }); steam(b, [[-.05, .30], [.14, .38]], .28);
+
+  function cocoa(b) {
+    const art = once('cocoa', () => paint(512, 256, (g, w, h) => { g.fillStyle = '#2f8f8a'; g.fillRect(0, 0, w, h); for (const x of [0, 256, 512]) { g.strokeStyle = INK; g.lineWidth = 8; g.beginPath(); g.arc(x, 124, 62, .7 * PI, 2.05 * PI); g.arc(x + 24, 106, 48, 2.0 * PI, .8 * PI, true); g.closePath(); g.stroke(); g.fillStyle = '#ffe88a'; g.fill(); star(g, x + 60, 74, 20); g.fill(); star(g, x + 78, 150, 13); g.fill(); star(g, x - 88, 60, 12); g.fill(); } }));
+    b.add(lathe([[0, -.38], [.29, -.38], [.32, -.35], [.32, .24], [.30, .26], [.275, .24], [.27, .1]], 36), { c: '#2f8f8a', hull: lathe([[0, -.406], [.32, -.406], [.348, -.36], [.348, .25], [.30, .288]], 36) }).add(new THREE.CylinderGeometry(.323, .323, .5, 36, 1, true), { map: art, at: [0, -.06, 0], o: 0 }).add(new THREE.CircleGeometry(.282, 30), { c: '#7a4526', at: [0, .20, 0], r: [-PI / 2, 0, 0], o: 0 });
+    b.add(tube([[.31, .14, 0], [.50, .12, 0], [.54, -.06, 0], [.46, -.22, 0], [.31, -.22, 0]], .042, 26), { c: '#23736f', o: .016 }); steam(b, [[-.10, .34], [.08, .42]], .26);
+    for (const [x, z, q] of [[-.11, .08, .3], [.09, .12, -.4], [.02, -.11, .9]]) b.add(slab(.13, .13, .10, .04, .03), { k: 'paper', c: '#fffaf2', at: [x, .245, z], r: [.3, q, .2], o: .012 });
+    b.add(new THREE.CylinderGeometry(.19, .19, .055, 26), { k: 'paper', c: '#e0a75a', at: [-.34, -.30, .26], r: [1.15, 0, .3], o: .016 }); for (const [x, y] of [[-.40, -.25], [-.29, -.27], [-.36, -.36]]) b.add(new THREE.SphereGeometry(.026, 8, 6), { k: 'paper', c: '#5a3420', at: [x, y, .30], o: 0 });
   }
-  function bento(b) {
-    b.add(slab(1.0, .72, .24, .08, .025).rotateX(PI / 2), { c: '#2a2f45', at: [0, -.14, 0], o: .026 }).add(slab(.93, .65, .04, .06, .01).rotateX(PI / 2), { c: '#d5493f', at: [0, -.02, 0], o: 0 });
-    b.add(slab(.46, .56, .12, .06, .03).rotateX(PI / 2), { k: 'paper', c: '#fffdf6', at: [-.21, .02, 0], o: .014 }); for (let i = 0; i < 26; i++) b.add(new THREE.CapsuleGeometry(.012, .026, 3, 6), { k: 'paper', c: '#ffffff', at: [-.39 + (i * 37 % 19) / 19 * .37, .088, -.24 + (i * 23 % 17) / 17 * .48], r: [PI / 2, 0, i], o: 0 });
-    b.add(new THREE.SphereGeometry(.05, 14, 10), { c: '#ff6f93', at: [-.21, .10, 0], o: .01 }).add(slab(.36, .30, .09, .10, .035).rotateX(PI / 2), { k: 'rubber', c: '#c9803a', at: [.23, .05, -.13], r: [0, .3, 0], o: .018 }); for (const z of [-.05, .05]) b.add(new THREE.BoxGeometry(.24, .01, .02), { k: 'paper', c: '#8a4f1f', at: [.23, .102, -.13 + z], r: [0, .3, 0], o: 0 });
-    b.add(new THREE.CylinderGeometry(.115, .115, .05, 24), { c: '#fffdf6', at: [.13, .04, .18], o: .014 }).add(new THREE.SphereGeometry(.062, 16, 10).scale(1, .6, 1), { c: '#ffb52e', at: [.13, .07, .18], o: .006 }); for (const [x, z] of [[.31, .16], [.36, .24], [.27, .25]]) b.add(new THREE.SphereGeometry(.062, 10, 8), { k: 'rubber', c: '#5fbf57', at: [x, .06, z], o: .01 });
-    for (const x of [-.06, .02]) b.add(new THREE.CylinderGeometry(.014, .02, .96, 8), { k: 'paper', c: '#e0b06a', at: [x, .17, .10], r: [0, .3, PI / 2 + .1], o: .01 }); steam(b, [[-.28, .30], [-.12, .36]], .14);
+  /** A convenience-store rice ball, still in its printed wrapper: seaweed under clear film, a full cover print, folded corners. */
+  function riceball(b) {
+    const P = [[0, .47], [-.53, -.37], [.53, -.37]], shape = (k, r) => { const s = new THREE.Shape(), Q = P.map(([x, y]) => [x * k, (y + .09) * k - .09]); Q.forEach((p, i) => { const q = Q[(i + 2) % 3], n = Q[(i + 1) % 3], u = (c) => { const l = Math.hypot(c[0] - p[0], c[1] - p[1]); return [p[0] + (c[0] - p[0]) / l * r, p[1] + (c[1] - p[1]) / l * r]; }, A = u(q), B = u(n); s[i ? 'lineTo' : 'moveTo'](...A); s.quadraticCurveTo(...p, ...B); }); s.closePath(); return s; };
+    const cover = once('riceball', () => paint(640, 512, (g, w, h) => {
+      const X = (x) => (x + .53) / 1.06 * w, Y = (y) => (.47 - y) / .84 * h, line = (c, l, ...p) => { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); p.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x, y)); g.stroke(); };
+      g.lineJoin = g.lineCap = 'round'; g.fillStyle = '#1f3b2d'; g.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) line(i % 2 ? '#2c5140' : '#172e23', 3, [i * 11, 0], [i * 11 + 8, h]);
+      // cover: orange crown, cream name plate, green foot
+      g.save(); g.beginPath(); g.moveTo(320, 18); g.lineTo(X(.475), Y(-.37)); g.lineTo(X(-.475), Y(-.37)); g.closePath(); g.clip();
+      const q = g.createLinearGradient(0, 0, 0, 250); q.addColorStop(0, '#ff9a4d'); q.addColorStop(1, '#ff6b3d'); g.fillStyle = q; g.fillRect(0, 0, w, 250);
+      g.fillStyle = '#ffffff2e'; for (let i = -6; i < 12; i++) { g.beginPath(); g.moveTo(320, 60); g.lineTo(320 + Math.cos(i * .35) * 600, 60 + Math.sin(i * .35) * 600); g.lineTo(320 + Math.cos(i * .35 + .16) * 600, 60 + Math.sin(i * .35 + .16) * 600); g.fill(); }
+      g.fillStyle = '#fff7e6'; g.fillRect(0, 236, w, 190); g.fillStyle = '#2f9a63'; g.fillRect(0, 426, w, 90); g.fillStyle = '#ffd34d'; g.fillRect(0, 226, w, 14); g.fillRect(0, 420, w, 10); g.restore();
+      line('#fffaf0', 10, [320, 18], [X(.475), h]); line('#fffaf0', 10, [320, 18], [X(-.475), h]);
+      // the salmon on the crown
+      g.save(); g.translate(312, 172); g.rotate(-.1); g.strokeStyle = INK; g.lineWidth = 8; g.fillStyle = '#ffc2a3'; g.beginPath(); g.moveTo(-78, 0); g.quadraticCurveTo(-30, -46, 44, -10); g.lineTo(88, -36); g.quadraticCurveTo(76, 0, 90, 32); g.lineTo(44, 10); g.quadraticCurveTo(-30, 42, -78, 0); g.closePath(); g.stroke(); g.fill();
+      for (const x of [-22, 0, 22]) line('#ff7f52', 7, [x, -20], [x + 8, 0], [x, 19]); g.fillStyle = INK; g.beginPath(); g.arc(-50, -5, 6, 0, 7); g.fill(); g.restore();
+      text(g, '鮭魚', 320, 336, 142, '#e4512b', '#ffffff'); text(g, '超商御飯糰', 320, 468, 46, '#fff', '#1c6b43');
+      // tear strip
+      g.fillStyle = '#ffd34d'; g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.roundRect(300, 26, 40, 66, 8); g.fill(); g.stroke(); line(INK, 6, [320, 40], [320, 76]); line(INK, 6, [309, 64], [320, 77], [331, 64]);
+      g.setLineDash([12, 12]); line('#ffffffcc', 4, [320, 104], [320, 132]); g.setLineDash([]);
+      g.save(); g.globalAlpha = .34; line('#ffffff', 22, [214, 250], [92, 476]); line('#ffffff', 9, [246, 252], [130, 474]); g.restore();
+    }));
+    const face = () => { const g = new THREE.ShapeGeometry(shape(1, .16), 12), A = g.attributes.position, U = g.attributes.uv; for (let i = 0; i < A.count; i++) U.setXY(i, (A.getX(i) + .53) / 1.06, (A.getY(i) + .37) / .84); return g; };
+    b.add(new THREE.ExtrudeGeometry(shape(1, .16), { depth: .27, bevelThickness: .045, bevelSize: .035, bevelSegments: 4, curveSegments: 12 }).translate(0, 0, -.135), { c: '#24483a', o: .026 });
+    for (const s of [1, -1]) b.add(face(), { map: cover, at: [0, 0, .182 * s], r: [0, s < 0 ? PI : 0, 0], o: 0 });
+    // the wrapper folds out at both feet
+    for (const s of [-1, 1]) { const f = new THREE.Shape(); f.moveTo(0, .10); f.lineTo(.17, -.04); f.lineTo(.15, -.10); f.lineTo(0, -.10); f.closePath(); b.add(new THREE.ExtrudeGeometry(f, { depth: .16, bevelThickness: .01, bevelSize: .01, bevelSegments: 1 }).translate(0, 0, -.08).rotateY(s < 0 ? PI : 0), { c: '#d9f2f4', at: [.45 * s, -.30, 0], o: .018 }); }
+  }
+  function drumstick(b, p, r, k = 1) {
+    const g = new THREE.SphereGeometry(.2 * k, 26, 20), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i) / k, y = P.getY(i) / k, z = P.getZ(i) / k, t = Math.min(1, Math.max(0, (y + .2) / .4)), n = (1.12 - .62 * t ** 1.6) * (1 + .055 * Math.sin(x * 61 + z * 23) * Math.cos(y * 53 + z * 47)); P.setXYZ(i, x * n * k, y * 1.45 * k, z * n * k); } g.computeVertexNormals();
+    group(b, p, r)(g, { k: 'rubber', c: (i) => ['#d9862f', '#c8711f', '#e59a43', '#b9621a'][(i * 7 + (i >> 3)) % 4], o: .02 })(new THREE.CylinderGeometry(.036 * k, .04 * k, .20 * k, 12), { k: 'paper', c: '#fff6e2', at: [0, .36 * k, 0], o: .012 })(new THREE.SphereGeometry(.052 * k, 12, 8), { k: 'paper', c: '#fff6e2', at: [-.032 * k, .47 * k, 0], o: .012 })(new THREE.SphereGeometry(.052 * k, 12, 8), { k: 'paper', c: '#fff6e2', at: [.032 * k, .47 * k, 0], o: .012 });
+  }
+  function chicken(b) {
+    const wrap = once('bucket', () => paint(1024, 256, (g, w, h) => { for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? '#fff6e0' : '#e0392f'; g.fillRect(i * 64, 0, 65, h); } for (const x of [0, 341, 682, 1024]) { g.fillStyle = '#ffc928'; g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.arc(x, 132, 92, 0, 7); g.fill(); g.stroke(); text(g, '炸雞', x, 136, 78, '#8a1f1a'); } g.fillStyle = '#ffc928'; g.fillRect(0, 0, w, 20); g.fillRect(0, h - 20, w, 20); }));
+    b.add(lathe([[0, -.46], [.30, -.46], [.43, .10], [.455, .11], [.455, .145], [.41, .145], [.40, .08]], 38), { k: 'paper', c: '#ffc928', o: .026 }).add(lathe([[.314, -.44], [.436, .085]], 38), { k: 'paper', map: wrap, o: 0 }).add(new THREE.CircleGeometry(.40, 30), { k: 'paper', c: '#a85a1c', at: [0, .09, 0], r: [-PI / 2, 0, 0], o: 0 });
+    drumstick(b, [-.17, .26, .08], [.15, 0, .5], 1.02); drumstick(b, [.18, .27, .06], [.1, .6, -.45], 1.02); drumstick(b, [.0, .33, -.14], [-.2, 0, .06], 1.05); drumstick(b, [.01, .20, .22], [.6, 0, -.12], .9);
+  }
+  function legBento(b) {
+    b.add(slab(1.04, .76, .22, .08, .025).rotateX(PI / 2), { k: 'rubber', c: '#c98d4e', at: [0, -.16, 0], o: .026 }).add(slab(.96, .68, .04, .06, .01).rotateX(PI / 2), { k: 'paper', c: '#f3dcae', at: [0, -.05, 0], o: 0 });
+    b.add(slab(.90, .60, .11, .08, .03).rotateX(PI / 2), { k: 'paper', c: '#fffdf6', at: [0, -.02, 0], o: .012 }); for (let i = 0; i < 40; i++) b.add(new THREE.CapsuleGeometry(.012, .026, 3, 6), { k: 'paper', c: '#ffffff', at: [-.41 + (i * 37 % 29) / 29 * .82, .042, -.26 + (i * 23 % 17) / 17 * .52], r: [PI / 2, 0, i], o: 0 });
+    drumstick(b, [-.10, .17, -.06], [PI / 2 - .1, 0, -1.25], 1.28);
+    b.add(new THREE.SphereGeometry(.125, 20, 14, 0, 2 * PI, 0, PI / 2).scale(1, .75, 1.2), { c: '#c98a55', at: [.33, .03, .16], o: .014 }).add(new THREE.CylinderGeometry(.118, .118, .012, 22).scale(1, 1, 1.2), { c: '#fffaf0', at: [.33, .035, .16], o: 0 });
+    b.add(new THREE.SphereGeometry(.13, 20, 12).scale(1, .5, 1.15), { c: '#fffaf0', at: [.10, .06, .21], r: [.25, 0, 0], o: .014 }).add(new THREE.SphereGeometry(.066, 16, 10).scale(1, .6, 1.1), { c: '#ffa92e', at: [.10, .108, .225], o: 0 });
+    for (const [x, z, k] of [[-.34, .20, 1], [-.24, .26, .9], [-.30, .12, .8], [-.16, .20, .85]]) b.add(new THREE.SphereGeometry(.082 * k, 9, 7), { k: 'rubber', c: '#58b04c', at: [x, .07, z], o: .012 }); for (let i = 0; i < 3; i++) b.add(new THREE.CylinderGeometry(.075, .075, .035, 20), { c: '#ffd34d', at: [.34, .07, -.20 + i * .085], r: [1.1, 0, .1], o: .01 });
+    steam(b, [[-.20, .26], [.02, .32]], .36);
   }
 
   return {
-    food: { campus: bun, night: sweetPotato, office: bento },
+    food: { riceball, chicken, bento: legBento, bun, cocoa },
     angel: {
       toss(b) { bingo(b, [-.20, .06, -.06], [0, .12, .30], '#8ee0e6', [2, 4, 6]); bingo(b, [.10, .08, .06], [0, -.05, -.12]); marker(b, [.36, -.12, .16], [0, 0, -.55]); heartStamp(b, [-.30, -.26, .18], [0, .2, .2]); },
       tossed: [(b) => bingo(b), (b) => heartStamp(b, [0, 0, 0], [0, 0, 0]), (b) => marker(b, [0, 0, 0], [0, 0, 0]), (b) => bingo(b, [0, 0, 0], [0, 0, 0], '#8ee0e6', [2, 4, 6]), (b) => marker(b, [0, 0, 0], [0, 0, 0], '#ff6fae')],
-      bomb: jack, roll: circusBall, slip: bubbles, decoy: waitSign, heal: strawberryCake, view: { heal: -.2 }, puddle: { inner: '#fdf4ffd8', mid: '#e3c8ffc8', outer: '#a58cf0d8', shore: '#fff2fcf2', deep: '#7a5fd090' },
+      bomb: jack, roll: circusBall, slip: bubbles, decoy: waitSign, puddle: { inner: '#fdf4ffd8', mid: '#e3c8ffc8', outer: '#a58cf0d8', shore: '#fff2fcf2', deep: '#7a5fd090' },
     },
     nightmare: {
       toss(b) { note(b, [-.18, .14, -.04], [0, .15, .22], '#a5e34a', '無奈', 1.1); note(b, [.16, .06, .10], [0, -.1, -.14], '#b98bff', '失望', 1.2); crumple(b, [-.30, -.24, .14], [0, 0, 0]); crumple(b, [.28, -.30, .12], [1, 0, 0], .8); },
       tossed: [(b) => note(b), (b) => crumple(b), (b) => note(b, [0, 0, 0], [0, 0, 0], '#a5e34a', '無奈'), (b) => crumple(b, [0, 0, 0], [1, 1, 0], 1.15)],
-      bomb: ledger, roll: baggage, slip: soup, decoy: gift, heal: milk, view: { bomb: -.4, roll: -.45, decoy: -.5 }, glide: true, puddle: { inner: '#efffa8e0', mid: '#b4dc48d8', outer: '#6f9c2ce0', shore: '#e6d6fff2', deep: '#55307e90' },
+      bomb: ledger, roll: baggage, slip: soup, decoy: gift, view: { bomb: -.4, roll: -.45, decoy: -.5 }, glide: true, puddle: { inner: '#efffa8e0', mid: '#b4dc48d8', outer: '#6f9c2ce0', shore: '#e6d6fff2', deep: '#55307e90' },
     },
   };
 }
