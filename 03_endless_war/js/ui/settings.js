@@ -54,9 +54,11 @@ export function buildSettings(g) {
   const cur = document.documentElement.lang || S.lang || 'zh-Hant';
   const fromHub = new URLSearchParams(location.search).get('from') === 'game-center';
   for (const [id, name] of LANG_NAMES) {
-    const b = document.createElement('button'); b.type = 'button'; b.dataset.lang = id; b.textContent = name; b.lang = id; b.disabled = fromHub; select(b, id === cur);
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.lang = id; b.textContent = name; b.lang = id; select(b, id === cur);
     b.addEventListener('click', () => {
       if (id === cur) return; S.lang = id; save();
+      // The first language comes from the Game Center; a choice made here is handed back to it.
+      if (fromHub) try { localStorage.setItem('gamehub_language', id); } catch { /* The link still carries it. */ }
       // Review sessions do not persist a save. Keep explicit URL overrides in sync too.
       const pages = window.frameElement?.id === 'ew-h5' ? [window, window.parent] : [window];
       for (const page of pages) {
@@ -72,7 +74,6 @@ export function buildSettings(g) {
     });
     langRow.appendChild(b);
   }
-  if (fromHub) { const n = document.createElement('small'); n.className = 'rule'; n.textContent = t('set.langHub'); langRow.append(n); }
   const choices = document.createElement('div'), controls = document.createElement('div');
   choices.className = 'set-choices'; controls.className = 'set-controls';
   choices.append(langLab, langRow, lab, diff);

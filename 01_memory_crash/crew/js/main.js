@@ -5,7 +5,7 @@ import { GlowView } from './glow-view.js';
 import { sfx, music, configure, unlock, hush } from './audio.js';
 import { pug } from './pug.js?v=s23';
 import * as look from './look.js?v=s23';
-import { t, lang } from './i18n.js?v=tapchain1';
+import { t, lang, LANGS, setLang } from './i18n.js?v=lang1';
 import { install, num } from './board-art.js?v=s23';
 
 const $ = s => document.querySelector(s), app = $('#app'), card = $('#card'), canvas = $('#board');
@@ -61,8 +61,8 @@ function settings(inGame) {
   const flip = k => b => { save[k] = !save[k]; b.setAttribute('aria-checked', save[k]); view.flash = save.flash; configure(save); store(); };
   const close = () => { shut(); if (inGame) { view.paused = false; hush(false); } };
   let sure = false;
-  open(`<div class="top"><b>${inGame ? t('pause') : t('title')}</b></div>${['sound', 'music', 'vibrate', 'flash'].map(row).join('')}${btn('close', inGame ? t('resume') : t('close'))}${inGame ? btn('again', t('restart'), 1) + btn('map', t('map'), 1) : ''}`,
-    { sound: flip('sound'), music: flip('music'), vibrate: flip('vibrate'), flash: flip('flash'), close, again: () => { view.paused = false; shut(); start(G.id); }, map: b => { if (!sure) { sure = true; b.textContent = t('leave'); return; } shut(); showMap(); } }, close);
+  open(`<div class="top"><b>${inGame ? t('pause') : t('title')}</b></div>${['sound', 'music', 'vibrate', 'flash'].map(row).join('')}${inGame ? '' : `<div class="langs" role="group" aria-label="${t('language')}">${LANGS.map(([c, n]) => `<button lang="${c}" data-act="lang" data-lang="${c}" aria-pressed="${c === lang}">${n}</button>`).join('')}</div>`}${btn('close', inGame ? t('resume') : t('close'))}${inGame ? btn('again', t('restart'), 1) + btn('map', t('map'), 1) : ''}`,
+    { lang: b => setLang(b.dataset.lang), sound: flip('sound'), music: flip('music'), vibrate: flip('vibrate'), flash: flip('flash'), close, again: () => { view.paused = false; shut(); start(G.id); }, map: b => { if (!sure) { sure = true; b.textContent = t('leave'); return; } shut(); showMap(); } }, close);
 }
 function pause() { if (!G || G.over || card.open) return; view.paused = true; hush(true); settings(true); }
 $('#pause').onclick = () => { sfx.tap(); pause(); };
