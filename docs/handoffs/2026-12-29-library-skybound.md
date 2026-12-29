@@ -37,6 +37,12 @@
 
 適用場景、工程、企劃、特效、角色、QA 和發布。只在各作實際有 3D 時採用相應鏡頭，平面棋盤仍用 scene-review。台北以實際起飛、101 近側及地圖邊緣驗證。只有遊戲中心美術獲選，沒有對應實玩鏡頭核定圖，A1–A3 不填。真機三輪與長測獨立，不引用範例或影片冒充。
 
+## M52　台北自由飛行實測
+
+- [75005af](https://github.com/littlebow11549/games/commit/75005af69ca86e8b2fd8b2ce7d85f65abc896476) 已經 [52510400707](https://github.com/littlebow11549/games/actions/runs/52510400707) 成功發佈。SR-06.1a 處理水面誤覆，SR-06.1b 在高樓突出處與橋底以安全的可飛空間處理碰撞。正式版本保留原本城市美術，真實街廓另案。
+- [M52 原封包](../../game-library/records/skybound-qa-taipei/asset.zip) SHA-256 `361a471aba0028c4e16cf4f3cb76d1c78823891b70effbe87a7d57976d9e01d2`。解壓後讀 brief.md、report.md 與取景表，可將 review.json 匯入原版場景技能。原樣保留幀時間及硬體狀態。四個東界林帶、實機和人工核定未結案。
+- [E58 視距、水和地表的深度定位](https://github.com/littlebow11549/skill-library/blob/1d386e46bdbda34e32fb1b79cd16df7d6cc940ad/notes/games/E58-water-depth.md) 已入共用技能庫，技能 70、筆記 24、連結 659、錯誤 0。美術、技術美術、場景工程及品質部依實際座標調整，其他作品不可直接照搬門檻。
+
 ## 貼到新對話
 
-接手 littlebow11549/games 第 05 款天際行者。依預設分支 AGENTS.md、game-library/README.md、docs/HANDOFF.md 和共用技能庫查表開始。2b04979 已依玩家授權在正式遊戲中心上線。M46–51 是橙衣飛台北的橫直圖、icon 和三語白橘字標，R4 試飛保留雙視角和第三個頭後選項。接續 AR-122、VIS02 台北實景與實機複測，勿把中心定調或軟體測試當成實機核定。
+接手 littlebow11549/games 第 05 款天際行者。依預設分支 AGENTS.md、game-library/README.md、docs/HANDOFF.md 和共用技能庫查表開始。2b04979 已依玩家授權在正式遊戲中心上線，75005af 已修正水面及碰撞，M52 完成第一輪 VIS02 抽測。M46–51 是橙衣飛台北的橫直圖、icon 和三語白橘字標，R4 試飛保留雙視角和第三個頭後選項。接續 AR-122、VIS02 台北實景與實機複測，勿把中心定調或軟體測試當成實機核定。
