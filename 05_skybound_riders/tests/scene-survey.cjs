@@ -2,7 +2,7 @@
 // the freshly initialized free-camera review folder. No network or score claims.
 const {launch,newPage,out,origin}=require('./browser.cjs');
 const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
-const build=process.env.SR_BUILD||'R4.2',quality=process.env.SR_QUALITY||'medium';
+const build=process.env.SR_BUILD||'R4.3',quality=process.env.SR_QUALITY||'medium';
 const write=(file,data)=>fs.writeFileSync(path.join(out,file),data);
 (async()=>{
  const b=await launch(),records=[];

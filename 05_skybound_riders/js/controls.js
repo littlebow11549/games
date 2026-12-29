@@ -1,4 +1,4 @@
-import {neutral} from './flight.js';
+import {neutral} from './flight.js?v=r4.3';
 import {clamp} from './math.js';
 
 export const controls = new Set(['KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight','KeyE',

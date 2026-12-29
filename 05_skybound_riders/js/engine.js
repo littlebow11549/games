@@ -6,7 +6,7 @@ import { createFx } from './fx.js';
 import { Goals } from './goals.js';
 import { Encounters } from './encounters.js';
 import { makeAirspace } from './airspace.js';
-import { Flight } from './flight.js';
+import { Flight } from './flight.js?v=r4.3';
 import { createRider } from './riders/index.js';
 
 export function createRenderer(canvas){
