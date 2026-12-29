@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as THREE from '../vendor/three/three.module.min.js';
 import {CourageArts} from '../js/glow/courage-arts.js?v=20261227rush1';
-import {GuestArts,HOLD} from '../js/glow/guest-arts.js?v=20261227rush1';
+import {GuestArts,HOLD} from '../js/glow/guest-arts.js?v=20261229nowing1';
 
 const p={x:0,z:0},f={x:0,z:-1},pts=Array.from({length:5},(_,i)=>({x:Math.sin(i/5*Math.PI*2)*4.5,z:Math.cos(i/5*Math.PI*2)*4.5}));
 const make=(reduce=false)=>{const g=new CourageArts(new THREE.Scene(),()=>reduce),hits=[];return {g,hits,a:new GuestArts(g,l=>hits.push(l))};};
@@ -26,6 +26,7 @@ test('leaving a stage cancels guest effects that are still running',()=>{
 });
 test('hit stop grows with the skill tier',()=>assert.ok(HOLD.skill1<HOLD.skill2&&HOLD.skill2<HOLD.skill3&&HOLD.skill3<HOLD.final));
 test('guest glow modules share the game version key',()=>{
- const key=readFileSync(new URL('../js/main.js',import.meta.url),'utf8').match(/guest-arts\.js\?v=(\w+)/)[1];
+ const key=readFileSync(new URL('../js/main.js',import.meta.url),'utf8').match(/courage-arts\.js\?v=(\w+)/)[1];
  for(const n of ['guest-arts','portal-art'])for(const m of readFileSync(new URL(`../js/glow/${n}.js`,import.meta.url),'utf8').matchAll(/\?v=(\w+)/g))assert.equal(m[1],key);
 });
+test('no feather wings behind the angel or the nightmare when they cast',()=>assert.doesNotMatch(readFileSync(new URL('../js/glow/guest-arts.js',import.meta.url),'utf8'),/FEATHER|wings\(/));

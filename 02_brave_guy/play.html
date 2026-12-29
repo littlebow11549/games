@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="css/cinematics.css?v=20261226duo">
 <link rel="stylesheet" href="css/opening.css?v=20261226duo">
 <link rel="modulepreload" href="vendor/three/three.module.min.js">
-<link rel="modulepreload" href="js/main.js?v=20261229fixview1">
+<link rel="modulepreload" href="js/main.js?v=20261229pick2">
 <link rel="modulepreload" href="js/world.js?v=20261226duo">
 <link rel="modulepreload" href="js/visuals.js?v=20261228skin1">
 <link rel="modulepreload" href="js/fx.js?v=20261227rush1">
@@ -46,6 +46,7 @@
 <link rel="stylesheet" href="css/field-items.css?v=20261229view2">
 <link rel="stylesheet" href="css/short-landscape.css?v=20261226duo">
 <link rel="stylesheet" href="css/skill-callout.css?v=20261227palm2">
+<link rel="stylesheet" href="css/boon-pick.css?v=20261229pick1">
 </head>
 <body class="game-art">
 <dialog id="portrait-gate" aria-labelledby="portrait-gate-title" aria-describedby="portrait-gate-copy">
@@ -155,6 +156,7 @@
       <summary id="pm-guide-label">操作與戰鬥提示</summary>
       <p id="pm-guide-touch"></p><p id="pm-guide-pc"></p><p id="pm-guide-counter"></p>
     </details>
+    <p id="pm-boons" hidden></p>
     <div id="pm-quality" role="group"></div>
     <button id="pm-resume" data-i18n="繼續">繼續</button>
     <button id="pm-restart" class="ghost" data-i18n="重新開始這一關">重新開始這一關</button>
@@ -276,7 +278,7 @@
   window.__progress(3, '');
   var entry = document.createElement('script');
   entry.type = 'module';
-  entry.src = 'js/main.js?v=20261229fixview1';
+  entry.src = 'js/main.js?v=20261229pick2';
   entry.onerror = function () {
     window.__fail(['遊戲程式載入失敗，請重新載入。','The game failed to load. Please retry.','ゲームを読み込めませんでした。再読み込みしてください。'][language]);
   };

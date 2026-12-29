@@ -30,15 +30,17 @@ async function prepareScene(id){
   stagePack={id,pack};
 }
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261227rush1';
+import { NONE as NO_BOON, CARDS as BOON_CARDS, cleanBoons, count as boonCount, owed as boonOwed, deal as dealBoons, take as takeBoon, effects as boonEffects, separateRecords } from './boons.js?v=20261229pick1';
+import { askBoon, boonName } from './boon-pick.js?v=20261229pick1';
 import {createBossNext} from './boss-next.js?v=20261229boss3';
 import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261227rush1';
 import { angelText } from './angel-language.js?v=20261227rush1';
 import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261227rush1';
 import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261227rush1';
-import { createFieldItems, ITEMS, ITEM_STAGES } from './field-items.js?v=20261228item1';
+import { createFieldItems, ITEMS, ITEM_STAGES } from './field-items.js?v=20261229pick1';
 import { createItemGuide } from './item-guide.js?v=20261228uiart3';
 import { prepareItems } from './item-models.js?v=20261226duo';
-import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261226duo';
+import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261229pick1';
 import { createPartnerAssist, PARTNERS, HERO_MOVES } from './partner-assist.js?v=20261226assist1';
 import { createGuestCombat } from './guest-combat.js?v=20261227rush1';
 import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261226duo';
@@ -68,7 +70,7 @@ import {beamInk,kiOrb} from './attack-art.js?v=20261227rush1';
 import {breathShot,advanceBreath,disposeBreath} from './energy-art.js?v=20261226duo';
 import { lighten } from './glow/blend.js?v=20261227rush1';
 import { ImpactFeel } from './glow/impact-feel.js?v=20261227rush1';
-import { GuestArts, HOLD } from './glow/guest-arts.js?v=20261227rush1';
+import { GuestArts, HOLD } from './glow/guest-arts.js?v=20261229nowing1';
 import { CourageArts, glowOn, placeCourageBeam } from './glow/courage-arts.js?v=20261227rush1';
 import { Fx } from './fx.js?v=20261227rush1';
 import { revealMobHealth } from './battle-readability.js?v=20261226duo';
@@ -391,6 +393,10 @@ save.tips=Array.isArray(save.tips)?save.tips:save.cleared.length>1||save.rounds>
 restoreEnding(save,STAGES.at(-1).id);
 save.secretCharacters=Array.isArray(save.secretCharacters)?[...new Set(save.secretCharacters.filter(id=>['angel','nightmare'].includes(id)))]:[];
 const runs = new RunRecords({getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)});
+// ---------- 每區打完三選一強化（預覽：?pick=on）----------
+const BOONS_ON = new URLSearchParams(location.search).get('pick') === 'on';
+let boon = NO_BOON; // 這一關生效的強化；只有接著往下玩的旅程才有，重打已通過的關卡沒有
+if (BOONS_ON) { save.boons = cleanBoons(save.boons); separateRecords(runs, () => boon !== NO_BOON); }
 const tr=(zh,en,ja)=>words(lang,zh,en,ja);
 const writeSave = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* 無法存檔時本次仍可玩 */ } };
 const walkVelocity = new THREE.Vector3();
@@ -549,7 +555,7 @@ const fieldItems = ITEMS_ON ? createFieldItems({ scene, hero, fx, sfx: name => a
   targets: () => enemies.filter(e => alive(e) && !e.fly), constrain: clampArena, aim: aimYaw,
   open: (a, b) => !maze || maze.lineClear(a, b, .2),
   strike: (list, mult, o) => asSource('item', () => tally(list.map(e => damageEnemy(e, mult * plainForm(), { ...o, src: 'item', power: 'skill' })), o.heavy, o.quiet)),
-  ready: () => Boolean(itemIcons), notice: name => itemGuide ? itemGuide.picked() : popup(hero.pos, 3, tf('撿到：{0}', t(name)), 'good'),
+  ready: () => Boolean(itemIcons), notice: (name, extra) => extra ? popup(hero.pos, 3, tr(`收好：${t(name)}`, `Pocketed: ${t(name)}`, `しまった：${t(name)}`), 'good') : itemGuide ? itemGuide.picked() : popup(hero.pos, 3, tf('撿到：{0}', t(name)), 'good'),
   full: () => itemGuide?.full(), tag: ITEM_UI ? () => itemGuide.tag() : null }) : null;
 // 道具說明卡、用途字、落點範圍：正式外觀；?itemui=old 看回舊版
 const itemGuide = ITEM_UI && fieldItems ? createItemGuide({ art: new URLSearchParams(location.search).get('itemart') !== 'old', scene, hero, items: fieldItems, specs: ITEMS, tr, name: () => t(fieldItems.name || ''), icons: () => itemIcons,
@@ -612,6 +618,7 @@ function updateItemHud() {
   if (!bondActive()) return;
   $('bond').style.setProperty('--charge', (bond.value / BOND.full).toFixed(2)); $('bond').classList.toggle('full', bond.value >= BOND.full);
   if (!on) return;
+  btn.toggleAttribute('data-spare', Boolean(fieldItems.spare));
   if (btn.dataset.item === (kind || '') && btn.lang === lang) return;
   btn.lang = lang;
   btn.dataset.item = kind || ''; if (!itemGuide) btn.firstElementChild.innerHTML = kind && itemIcons ? `<img src="${itemIcons[kind]}" alt="">` : ''; btn.classList.toggle('ready', !!kind);
@@ -779,6 +786,14 @@ function disposeStageScene() {
   deadEnds = null;
 }
 
+// 沒選完就關掉網頁，下次接著玩會看到同樣三張
+async function pickBoon(at) {
+  const b = save.boons;
+  if (b.offer?.at !== at) { b.offer = { at, ids: dealBoons(b) }; writeSave(); }
+  game.phase = 'pick'; $('overlay').hidden = true; $('hud').hidden = true; audio.stopLoops(); input.takeActions(); input.held.clear();
+  const id = await askBoon({ ids: b.offer.ids, boons: b, tr, sfx: name => audio.sfx(name) });
+  takeBoon(b, id, at); writeSave(); input.takeActions(); input.keys.clear();
+}
 function startStage(index, character=null) {
   routeGuide = null;
   game.walkTest=false;
@@ -790,6 +805,10 @@ function startStage(index, character=null) {
   hero.character=ROSTER[character]&&characterUnlocked(character,save.rounds,save.secretCharacters)?character:'brave';
   input.resetMovement();
   const selectedCharacter=hero.character;
+  const journey = BOONS_ON && selectedCharacter === 'brave' && Boolean(STAGES[index]) && !save.cleared.includes(STAGES[index].id) && !jumpedAhead(index);
+  boon = journey ? boonEffects(save.boons) : NO_BOON;
+  const pickAt = journey && boonOwed(save.boons, save.cleared);
+  if (pickAt) return pickBoon(pickAt).then(() => startStage(index, selectedCharacter));
   const stageId=STAGES[index]?.id;
   if(!stageId)return;
   const pack=stagePack?.id===stageId&&stagePack.pack.available!==false?stagePack.pack:null;
@@ -860,6 +879,7 @@ function startStage(index, character=null) {
   clearField();
   resetHero();
   startItems(st.id);
+  if (fieldItems) fieldItems.slots = boon.items; bond.gain = boon.bond; game.healedWave = -1;
   Object.assign(game, { phase: 'playing', time: 0, kills: 0, wave: -1, waveTimer: 0.8, hitstop: 0, shake: 0, paused: false, combo: 0, comboT: 0,
     bossFightTime:0, bossSpawned: false, bossKinds: null, bossActors: null, midDone: false, suanle: 0, ambushT: ambushGap(), ambushes: 0, caught: 0, comboRescues: 0, ultUsed: false, dodges: 0, perfects: 0, final: false, awakened: false, victoryShown: false, bossKoPlayed: false, counterT: 0, pressure: false, rescues: D().rescues, pulse: null, pulseT: rand(5, 8), queue: [], queueT: 0, bossFodderT: 3 });
   Object.assign(taunt, { t: 2.5, recent: [], last: null, begT: 0, backT: 3 });
@@ -1158,6 +1178,7 @@ function updateHud() {
     if (SKILLS[a] && a !== 'ult') {
       btn.style.setProperty('--cd', `${(hero.cds[a] || 0) / (guest()?ROSTER[hero.character].cd[['skill1','skill2','skill3'].indexOf(a)]:SKILLS[a].cd)}turn`);
       btn.classList.toggle('locked', !brave || !game.abilities.has(a) || hero.silenceT > 0);
+      if (a === 'skill1') { const again = hero.cds.again > 0; btn.classList.toggle('again', again); if (again) { btn.style.setProperty('--cd', '0turn'); attrIfChanged(btn, 'data-again', tr('再衝', 'AGAIN', 'もう一度')); } }
     } else if (a === 'ult') {
       btn.style.setProperty('--qi', `${hero.qi / GAUGE.qiMax}turn`);
       btn.classList.toggle('locked', !brave || !game.abilities.has('ult'));
@@ -1171,7 +1192,7 @@ function updateHud() {
       if (!burst) attrIfChanged(btn,'title',label);
       else if (btn.hasAttribute('title')) btn.removeAttribute('title');
     } else if (a === 'dodge') {
-      btn.style.setProperty('--cd', `${(hero.cds.dodge || 0) / stats().dodgeCd}turn`);
+      btn.style.setProperty('--cd', `${(hero.cds.dodge || 0) / (stats().dodgeCd * boon.dodge)}turn`);
     }
   }
 
@@ -1377,7 +1398,7 @@ function guiltBurst() {
   if (hero.form !== 'brave') {
     setForm('brave');
     hero.mode = 'burst';
-    hero.burstT = GAUGE.burstTime;
+    hero.burstT = GAUGE.burstTime + boon.extra;
   } else if (hero.mode === 'burst') {
     hero.burstT += GAUGE.burstExtend;
   } else {
@@ -1659,7 +1680,7 @@ function endTransformIfDead() {
 
 function hurtHero(amount, opts = {}) {
   if (hero.invuln > 0 || hero.state === 'dead' || hero.state === 'transforming' || game.phase !== 'playing') return;
-  const dmg = Math.round(amount * rand(0.9, 1.1) * stats().hurtMult * D().hurt * (game.bossSpawned ? D().bossHurt : 1));
+  const dmg = Math.round(amount * rand(0.9, 1.1) * stats().hurtMult * boon.hurt * D().hurt * (game.bossSpawned ? D().bossHurt : 1));
   hero.hp -= dmg;bond.add('hurt');
   hero.invuln = 0.4;
   hero.visual.flash();
@@ -2768,7 +2789,7 @@ function startDodge(mv) {
   if ((hero.cds.dodge || 0) > 0) return;
   if (hasDebuff('tired')) { popup(hero.pos, 2.6, '（肝不動了）', 'guard'); hero.cds.dodge = 0.5; return; }
   const f = stats();
-  hero.cds.dodge = f.dodgeCd;
+  hero.cds.dodge = f.dodgeCd * boon.dodge;
   if (mv.len > 0) hero.yaw = Math.atan2(mv.x, mv.y);
   const perfect = threatNear();
   game.dodges++; if (perfect) {game.perfects++;bond.add('perfect');}
@@ -2793,6 +2814,8 @@ const palmAvailable=()=>!guest()&&(hero.form==='student'||hero.form==='worker');
 const palmLabel=()=>palmLabelFor(lang);
 const isAngelStraightCast = action => hero.character === 'angel' && action === 'skill1';
 
+// 變身多幾秒：把每秒消耗按比例調低
+const braveDrain = () => { const base = GAUGE.courageMax / GAUGE.courageDrain; return base / (base + boon.extra); };
 function startSkill(name, mv) {
   if(name==='skill1'&&palmAvailable()){
     if(hero.silenceT>0){popup(hero.pos,2.6,'（被噴到說不出話）','guard');return;}
@@ -2823,7 +2846,12 @@ function startSkill(name, mv) {
   }
   const def = SKILLS[name];
   if (name === 'ult') { if (hero.qi < GAUGE.qiMax) return; hero.qi = 0; game.ultUsed = true; }
-  else { if ((hero.cds[name] || 0) > 0) return; hero.cds[name] = def.cd; bossNext.skill(name); }
+  else {
+    const again = name === 'skill1' && hero.cds.again > 0; // 衝拳兩段：衝完一小段時間內可以再衝一次，不重算等待
+    if ((hero.cds[name] || 0) > 0 && !again) return;
+    if (again) hero.cds.again = 0; else { hero.cds[name] = def.cd; if (name === 'skill1' && boon.dash) hero.cds.again = def.dur + 1.1; }
+    hero.wideDash = again && boon.dash > 1 ? 1.35 : 1; bossNext.skill(name);
+  }
   faceForAction(mv, 12);
   hero.state = name; hero.t = 0; hero.data = { step: 0, hitSet: new Set(), from: hero.pos.clone(), tick: 0 };
   hero.visual.play(name, def.dur);
@@ -2876,7 +2904,7 @@ function updateHero(dt) {
 
   // 計量隨時間的變化
   if (hero.form === 'brave') {
-    if (hero.mode === 'burst') hero.burstT -= dt; else if (!godMode()&&!guest()) hero.courage -= GAUGE.courageDrain * dt; // 天下無敵：勇氣不衰減，保持勇氣超人
+    if (hero.mode === 'burst') hero.burstT -= dt; else if (!godMode()&&!guest()) hero.courage -= GAUGE.courageDrain * dt * braveDrain(); // 天下無敵：勇氣不衰減，保持勇氣超人
     const over = !guest()&&(!godMode()||game.final)&&(hero.mode === 'burst' ? hero.burstT <= 0 : hero.courage <= 0);
     if (over && hero.state === 'free') { revert(); return; }
   } else if (enemies.some(alive)) {
@@ -2999,20 +3027,22 @@ function updateHero(dt) {
     const s = SKILLS.skill1;
     const before = hero.pos.clone();
     if (hero.t < 0.24) advanceLockedAttack((s.dash / 0.24) * dt);
-    lineStrike(before, hero.pos, s.width, s.mult, { kb: s.kb, launch: s.launch, heavy: true, src: 'skill1' }, hero.data.hitSet);
+    const wide = hero.wideDash || 1;
+    lineStrike(before, hero.pos, s.width * wide, s.mult, { kb: s.kb, launch: s.launch, heavy: true, src: 'skill1' }, hero.data.hitSet);
+    if (hero.cds.again > 0 && actions.includes('skill1')) hero.data.next = true;
     if (hero.data.step === 0 && hero.t >= 0.24) {
       hero.data.step = 1;
-      if (glow) glow.punchEnd(hero.data.from, hero.pos, forward(hero.yaw), s.endRadius, s.width);
+      if (glow) glow.punchEnd(hero.data.from, hero.pos, forward(hero.yaw), s.endRadius * wide, s.width * wide);
       else {
-        fx.trail(hero.data.from,hero.pos,s.width,0xffaf44,.35);
-        fx.releaseWave(hero.pos,s.endRadius,0xffa648,.35);
+        fx.trail(hero.data.from,hero.pos,s.width*wide,0xffaf44,.35);
+        fx.releaseWave(hero.pos,s.endRadius*wide,0xffa648,.35);
         fx.burst(hero.pos, 0xffe08a, 24, 12, 0.4, 0.3);
       }
-      areaStrike(hero.pos, s.endRadius, 1.8, { kb: 10, launch: 7, heavy: true, power: 'skill' });
+      areaStrike(hero.pos, s.endRadius * wide, 1.8, { kb: 10, launch: 7, heavy: true, power: 'skill' });
       game.shake = Math.max(game.shake, 0.4); jolt('skill1');
       if (feel) game.hitstop = Math.max(game.hitstop, 0.075);
     }
-    if (hero.t >= s.dur) hero.state = 'free';
+    if (hero.t >= s.dur) { hero.state = 'free'; if (hero.data.next) startSkill('skill1', mv); }
   } else if (hero.state === 'skill2') {
     // 氣功彈：大顆、貫穿、飛到底會爆
     const s = SKILLS.skill2;
@@ -3024,7 +3054,7 @@ function updateHero(dt) {
     if (hero.t >= s.dur) hero.state = 'free';
   } else if (hero.state === 'skill3') {
     // 氣功震地：大範圍把怪震飛並暈眩，外圈再一波餘震
-    const s = SKILLS.skill3;
+    const s = boon.quake > 1 ? { ...SKILLS.skill3, radius: SKILLS.skill3.radius * boon.quake, ripple: SKILLS.skill3.ripple * boon.quake } : SKILLS.skill3;
     if (hero.data.step === 0 && hero.t >= 0.26) {
       hero.data.step = 1;
       if(useBraveQuake)fx.braveQuake(hero.pos,s.radius,'contact',reducedBattleMotion.matches);
@@ -3114,6 +3144,17 @@ function fireKi(from, f, power = 1, assist = false) {
   audio.sfx('ki_shot');
 }
 
+// 氣功彈分裂：各自飛向最近的不同敵人，沒有就平均散開
+function splitKi(shot, n) {
+  const at = shot.mesh.position, base = Math.atan2(shot.vel.x, shot.vel.z), near = enemies.filter(e => alive(e) && !e.fly && dist2d(e.pos, at) < 15).sort((a, b) => dist2d(a.pos, at) - dist2d(b.pos, at));
+  for (let i = 0; i < n; i++) {
+    const e = near[i], yaw = e ? Math.atan2(e.pos.x - at.x, e.pos.z - at.z) : base + (i - (n - 1) / 2) * (Math.PI * 2 / n), g = new THREE.Group();
+    g.add(lighten(kiOrb(1))); g.position.set(at.x, 1.2, at.z); scene.add(g);
+    shots.push({ mesh: g, vel: forward(yaw).multiplyScalar(20), life: e ? Math.min(.6, Math.max(.12, dist2d(e.pos, at) / 20)) : .4, radius: 1, mult: .3, hostile: false, hitSet: new Set(), blast: 4, blastMult: .5, src: 'skill2', mini: true });
+    fx.projectileWake(g, shots.at(-1).vel, 1, 0xa5ed63);
+  }
+}
+
 function updateShots(dt) {
   for (const s of shots) {
     s.life -= dt;
@@ -3148,7 +3189,9 @@ function updateShots(dt) {
       s.mesh.rotation.y += dt * 6;
       if (s.life <= 0 || out) {
         audio.sfx('ki_blast');
-        if (glow) { glow.kiBlast(s.mesh.position, s.blast); jolt('skill2'); game.hitstop = Math.max(game.hitstop, 0.1); }
+        if (boon.split && s.src === 'skill2' && !s.assist && !s.mini) splitKi(s, boon.split);
+        if (s.mini) { if (glow) glow.kiBlast(s.mesh.position, s.blast); else fx.releaseWave(s.mesh.position, s.blast, 0xb9ff62, .3); }
+        else if (glow) { glow.kiBlast(s.mesh.position, s.blast); jolt('skill2'); game.hitstop = Math.max(game.hitstop, 0.1); }
         else { fx.releaseWave(s.mesh.position,s.blast,0xb9ff62,.4); fx.burst(s.mesh.position, 0x9be564, 24, 10, 1, 0.3); }
         asSource(source, () => areaStrike(s.mesh.position, s.blast, s.blastMult, { kb: 10, launch: 8, heavy: true, power: 'skill' }));
         s.life = 0;
@@ -3222,7 +3265,7 @@ function renderRunResult(outcome){
   const time=document.createElement('strong');time.textContent=result?formatTime(result.seconds):tr('選關體驗・不列榜','Unranked preview','体験・記録対象外');if(total)box.append(time);
   const heading=document.createElement('p');heading.textContent=tr('本機・同難度 TOP 3','LOCAL · SAME DIFFICULTY · TOP 3','この端末・同難易度 TOP 3');box.append(heading);
   const list=document.createElement('ol');for(const row of result?.rows||[]){const li=document.createElement('li');li.textContent=`${formatTime(row.seconds)}  ·  ${row.date||''}`;list.append(li);}box.append(list);
-  const note=document.createElement('p');note.textContent=guest()?t('夢境換角：通關進度照常保存，不列入一般計時排行。'):!result?.ranked?(total?tr('完整從序章挑戰，不使用跳關，才能列入總榜。','Complete all stages without shortcuts to rank.','全ステージをスキップなしでクリアすると合計記録対象になります。'):tr('跳關預覽不列入紀錄。','Preview shortcuts are unranked.','スキップ体験は記録対象外です。')):result.rank?tr(`第 ${result.rank} 名！再快一點，突破自己。`,`Rank ${result.rank}! Beat your best.`,`${result.rank} 位！自分の記録を超えよう。`):tr('這記錄太爛，我還需要更多勇氣！','This record sucks. I need more courage!','この記録はひどい。もっと勇気が必要だ！');box.append(note);
+  const note=document.createElement('p');note.textContent=guest()?t('夢境換角：通關進度照常保存，不列入一般計時排行。'):!result?.ranked?(total?tr('完整從序章挑戰，不使用跳關，才能列入總榜。','Complete all stages without shortcuts to rank.','全ステージをスキップなしでクリアすると合計記録対象になります。'):result?.boons?tr('帶著強化的成績不列入單關排行。','Runs with upgrades stay off the stage table.','強化ありの記録はステージ順位の対象外です。'):tr('跳關預覽不列入紀錄。','Preview shortcuts are unranked.','スキップ体験は記録対象外です。')):result.rank?tr(`第 ${result.rank} 名！再快一點，突破自己。`,`Rank ${result.rank}! Beat your best.`,`${result.rank} 位！自分の記録を超えよう。`):tr('這記錄太爛，我還需要更多勇氣！','This record sucks. I need more courage!','この記録はひどい。もっと勇気が必要だ！');box.append(note);
   if(result&&!result.saved){const warning=document.createElement('p');warning.textContent=tr('無法保存紀錄，本次仍可查看。','Record could not be saved.','記録を保存できませんでした。');box.append(warning);}
   $('ov-text').after(box);if(total)$('ov-btn').textContent=tr('從序章開始重玩','Restart from the prologue','序章からやり直す');
 }
@@ -3396,6 +3439,10 @@ function update(dt) {
     game.waveTimer -= dt;
     if (game.waveTimer > 0) return;
     game.waveTimer = 1.4;
+    if (boon.heal && game.wave >= 0 && !game.bossSpawned && game.healedWave !== game.wave) {
+      game.healedWave = game.wave; const was = hero.hp; hero.hp = Math.min(hero.maxHp, hero.hp + hero.maxHp * boon.heal);
+      if (hero.hp > was) { popup(hero.pos, 2.8, `+${Math.round(hero.hp - was)}`, 'good'); fx.ring(hero.pos, .3, 2.4, 0x7dff9a, .5); }
+    }
     if (st.mid && !game.midDone && game.wave === st.mid.afterWave) {
       // 中途找回能力（地圖三）
       game.midDone = true;
@@ -3776,7 +3823,7 @@ async function boot() {
 
 const isOpen = (i) => godMode() || save.cleared.includes(STAGES.at(-1).id) || unlockAll || i === 0 || [save.cleared, save.unlocked].some(ids => ids.includes(STAGES[i - 1].id) || ids.includes(STAGES[i].id));
 // 從序章開始重玩：劇情進度歸零、已通過的關卡保留在選關，標記這一輪的破關要計入「第幾次尋找勇氣」
-async function restartJourney() { if(unlockNotice.open)return;await announceUnlocks();save.unlocked = [...new Set([...save.unlocked, ...save.cleared])]; save.cleared = []; save.freshRun = true; writeSave(); runs.reset(); menuView = 'title'; startStage(0); }
+async function restartJourney() { if(unlockNotice.open)return;await announceUnlocks();save.unlocked = [...new Set([...save.unlocked, ...save.cleared])]; save.cleared = []; save.freshRun = true; if (save.boons) save.boons = cleanBoons(null); writeSave(); runs.reset(); menuView = 'title'; startStage(0); }
 function firstOpenStage() {
   for (let i = 0; i < STAGES.length; i++) if (!save.cleared.includes(STAGES[i].id)) return isOpen(i) ? i : Math.max(0, i - 1);
   return STAGES.length - 1;
@@ -3996,7 +4043,13 @@ $('btn-quick-clear').addEventListener('click', () => {
 });
 $('btn-pause').addEventListener('click', () => { audio.sfx('ui'); setPaused(!game.paused); });
 // 語系切換：標題畫面與暫停選單各有一顆。切換後立刻重畫目前看得到的文字
+function renderPauseBoons() {
+  const box = $('pm-boons'), list = boon === NO_BOON ? [] : Object.entries(save.boons.picks); box.hidden = !list.length; if (!list.length) return;
+  const label = document.createElement('b'); label.textContent = tr('帶著的強化', 'Carried upgrades', '持っている強化');
+  box.replaceChildren(label, list.map(([id, n]) => boonName(id, n, line => tr(...line))).join(lang === 'en' ? ', ' : '、'));
+}
 function updatePauseGuide(){
+  renderPauseBoons();
   renderQuality();
   textIfChanged('pm-guide-label',tr('操作與戰鬥提示','Controls and combat tips','操作と戦闘のヒント'));
   textIfChanged('pm-guide-touch',tr('手機：左手拖搖桿移動；右手點攻擊、閃避與技能；小地圖下的按鈕可固定視角。','Touch: Drag the left stick to move; tap attack, evade and skills on the right. The button under the radar fixes the view.','タッチ：左スティックで移動、右のボタンで攻撃・回避・スキル。レーダー下のボタンで視点を固定。'));
@@ -4131,6 +4184,9 @@ if (DEV_ALL) {
     // The middle of every fight area, in order; the last one is the boss area.
     spots: () => { const at = k => rushRoute ? rushRoute.objective(k) : hallArt?.objective?.(k), out = []; for (let k = rushRoute ? 0 : 1; k < 5; k++) { const p = at(k); if (p && !out.some(o => Math.hypot(o.x - p.x, o.z - p.z) < 3)) out.push({ x: p.x, z: p.z }); } return out; },
     bossHp: k => { const e = enemies.find(x => x.def.boss && alive(x)); if (e) { e.shield = false; e.hp = Math.max(1, e.maxHp * k); } return !!e; },
+    // Starts a stage as the next one of a journey, with every earlier stage cleared.
+    journey: (id, boons = null) => { const i = index(id); save.unlocked = []; save.cleared = STAGES.slice(0, i).map(s => s.id); if (BOONS_ON) save.boons = cleanBoons(boons || save.boons); return startStage(i, 'brave'); },
+    boon: () => boon,
     ending: () => { save.pendingEnding = { stats: { id: '4-1', name: '董事長室', time: '0', kills: 0 }, creditsOnly: false, credited: true }; finishJourney(); },
     ambush: () => { game.ambushT = 0; game.ambushes = 0; game.ambushForce = true; return !!game.rules.junxiong; },
     hero: () => { const p = screenPos(hero.pos, 1.1); return { x: p.x, y: p.y, wx: hero.pos.x, wz: hero.pos.z, hp: hero.hp, form: hero.form, character: hero.character || 'brave', burst: hero.guestBurstT || 0 }; },
@@ -4138,4 +4194,5 @@ if (DEV_ALL) {
   });
   if (new URLSearchParams(location.search).has('check')) import('./scene-check.js?v=20261229view2');
   if (new URLSearchParams(location.search).get('boss') === 'next') import('./boss-check.js?v=20261229boss3');
+  if (BOONS_ON) import('./pick-check.js?v=20261229pick1');
 }

@@ -46,7 +46,7 @@ const flat = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const SAFE = 0x5ff2e0; // player-side cyan; red and orange stay reserved for attack warnings
 
 export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constrain, open, aim, notice, full = () => {}, tag = null, ready = () => true, random = Math.random }) {
-  let puddle = null, theme = 'campus', set = null, held = null, clock = null, bag = null;
+  let puddle = null, theme = 'campus', set = null, held = null, spare = null, slots = 1, clock = null, bag = null;
   const drops = [], live = [];
   const free = (root) => { scene.remove(root); root.traverse((o) => { if (o.userData.shared) return; o.geometry?.dispose(); for (const m of [].concat(o.material || [])) { if (m.map !== puddle) m.map?.dispose(); m.dispose(); } }); };
   const place = (root, p, y) => { root.position.set(p.x, y, p.z); scene.add(root); return root; };
@@ -117,14 +117,14 @@ export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constr
   const finish = (c) => { free(c.root); if (c.mark) free(c.mark); };
 
   return {
-    get active() { return !!set; }, get theme() { return set ? theme : null; }, get held() { return held; }, get name() { return held && set[held]; }, get drops() { return drops.map((d) => ({ kind: d.kind, x: d.pos.x, z: d.pos.z })); }, get live() { return live.map((c) => c.kind); },
-    start(stage) { this.clear(); theme = ITEM_STAGES[stage] || 'campus'; set = ITEM_SETS[ITEM_STAGES[stage]] || null; if (set) puddle = puddleTexture(theme); held = null; clock = createDropClock(FIRST[stage]); bag = createBag(random); },
+    get active() { return !!set; }, get theme() { return set ? theme : null; }, get held() { return held; }, get spare() { return spare; }, set slots(n) { slots = n; if (n < 2) spare = null; }, get name() { return held && set[held]; }, get drops() { return drops.map((d) => ({ kind: d.kind, x: d.pos.x, z: d.pos.z })); }, get live() { return live.map((c) => c.kind); },
+    start(stage) { this.clear(); theme = ITEM_STAGES[stage] || 'campus'; set = ITEM_SETS[ITEM_STAGES[stage]] || null; if (set) puddle = puddleTexture(theme); held = spare = null; clock = createDropClock(FIRST[stage]); bag = createBag(random); },
     clear() { drain(drops, (d) => free(d.root)); drain(live, finish); },
     give(kind) { if (set) held = kind; }, drop,
     /** Where the carried item would go if used now: the same walk the item itself takes. */
     spot(ahead) { if (!set || !held) return null; const yaw = aim(); return { yaw, at: reach(hero.pos, yaw, ahead) }; },
     onKill(e) { if (set && ready() && !e.def.boss && clock.kill(drops.length)) drop(e.pos); },
-    use() { if (!set || !held) return false; const kind = held; held = null; USE[kind](aim()); sfx('item_throw'); return kind; },
+    use() { if (!set || !held) return false; const kind = held; held = spare; spare = null; USE[kind](aim()); sfx('item_throw'); return kind; },
     /** Where this enemy should go instead of the hero. */
     lure(e) { if (!live.length || e.def.boss) return null; for (const c of live) if (c.kind === 'decoy' && flat(e.pos, c.pos) <= ITEMS.decoy.lure && open(e.pos, c.pos)) return c.pos; return null; },
     update(dt, bossFight) {
@@ -133,7 +133,7 @@ export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constr
       if (bossFight && clock.boss(dt, drops.length)) drop(reach(hero.pos, random() * Math.PI * 2, 4, .8));
       for (let i = drops.length - 1; i >= 0; i--) {
         const d = drops[i]; d.t += dt; d.model.rotation.y = d.t * 2.2; d.model.position.y = .85 + Math.sin(d.t * 4) * .12; d.root.visible = d.t < DROP.life - 3 || Math.floor(d.t * 7) % 2 === 0;
-        const near = flat(d.pos, hero.pos) <= DROP.reach, taken = !held && near; if (near && held) full(); if (taken) { held = d.kind; fx.ring(hero.pos, .3, 2.2, SAFE, .4); sfx('pickup'); notice(set[held]); }
+        const near = flat(d.pos, hero.pos) <= DROP.reach, taken = near && (!held || (slots > 1 && !spare)); if (near && !taken) full(); if (taken) { const extra = !!held; if (extra) spare = d.kind; else held = d.kind; fx.ring(hero.pos, .3, 2.2, SAFE, .4); sfx('pickup'); notice(set[extra ? spare : held], extra); }
         if (taken || d.t >= DROP.life) { free(d.root); drops.splice(i, 1); }
       }
       for (let i = live.length - 1; i >= 0; i--) { const c = live[i]; if (!c) continue; c.t += dt; if (TICK[c.kind](c, dt)) { const at = live.indexOf(c); if (at >= 0) live.splice(at, 1); finish(c); } }

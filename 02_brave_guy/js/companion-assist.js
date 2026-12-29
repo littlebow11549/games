@@ -3,11 +3,12 @@
 export const BOND = Object.freeze({ full: 100, gap: 25, hit: 1, item: 3, perfect: 8, hurt: -5, power: .5, comboUlt: 100, crowd: 5, crowdReach: 6, reach: 14, lowHp: .35 });
 
 export function createBond() {
-  let value = 0, wait = 0, ultUsed = false;
+  let value = 0, wait = 0, ultUsed = false, gain = 1;
   return {
     get value() { return value; }, get wait() { return wait; }, get ultUsed() { return ultUsed; },
     get ready() { return value >= BOND.full && wait <= 0; },
-    add(kind, count = 1) { value = Math.max(0, Math.min(BOND.full, value + BOND[kind] * count)); },
+    set gain(k) { gain = k; }, // how fast it fills; losses are not scaled
+    add(kind, count = 1) { const by = BOND[kind] * count; value = Math.max(0, Math.min(BOND.full, value + (by > 0 ? by * gain : by))); },
     tick(dt) { wait = Math.max(0, wait - dt); },
     spend(move) { value = 0; wait = BOND.gap; if (move === 'ult') ultUsed = true; },
     reset() { value = 0; wait = 0; ultUsed = false; },

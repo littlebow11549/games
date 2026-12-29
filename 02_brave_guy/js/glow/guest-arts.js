@@ -23,14 +23,6 @@ export class GuestArts {
   }
   /** 由地面刺出的尖刺；冰柱與暗影棘共用。 */
   spike(pal, x, z, h, w, o = {}) { const a = this.g.rnd() * TAU, k = h * (o.lean ?? .2); this.g.add(GLOW.LANCE, pal, { x, y: 0, z, axis: [Math.sin(a) * k + (o.dir?.x ?? 0) * h * .3, h, Math.cos(a) * k + (o.dir?.z ?? 0) * h * .3], w, life: o.life ?? .6, at: o.at, bias: .5 }); }
-  /** 一對張開的羽翼：初級飛羽往外攤平，內側短羽往上收，每側 n 根。 */
-  wings(pal, p, f, size, o = {}) {
-    const n = o.n ?? 7;
-    for (const s of [-1, 1]) for (let i = 0; i < n; i++) {
-      const t = i / (n - 1), up = -.18 + t * 1.15, L = size * 1.35 * (1 - t * .5), out = Math.cos(up) * L * s, root = .25 + t * .12;
-      this.g.add(GLOW.FEATHER, o.alt && i === n - 2 ? o.alt : pal, { on: o.on, x: p.x + f.z * s * root - f.x * .25, y: 1.1 + t * .5, z: p.z - f.x * s * root - f.z * .25, axis: [f.z * out, Math.sin(up) * L, -f.x * out], w: size * .1, life: o.life ?? .6, misc: [-s * .35, 6, 0, 0], at: (o.at ?? 0) + (1 - t) * .09, bias: .1 });
-    }
-  }
   sigil(pal, x, z, r, kind, life, at = 0) { this.g.add(GLOW.SIGIL, pal, { on: life > 1.5 ? this.anchor({ x, z }) : null, x, y: .08, z, size: r, life, misc: [Math.max(1, life), kind, 0, 0], at }); }
   lines(p, tier, hold, tint, o = {}) { const g = this.g; g.dim(TIERS[tier].dim, hold, o.fade ?? .4); g.speed({ get x() { return p.x; }, get z() { return p.z; } }, TIERS[tier].lines, hold, { tint: TINT[tint], inner: .52 - TIERS[tier].lines * .13, y: o.y ?? 1, fade: .3 }); }
   /** 由中心往外依序炸開，半徑 r 為實際打到的範圍。 */
@@ -63,7 +55,7 @@ export class GuestArts {
   /** 變態！不要過來：冰浪沿直線一路竄出，width、length 為實際打到的範圍。 */
   scream(p, f, width, length) {
     const g = this.g; if (g.reduce()) { g.still('frost', p, 3); return; }
-    this.lines({ x: p.x + f.x * 6, z: p.z + f.z * 6 }, 'skill1', .3, 'frost'); this.wings('snow', p, f, 1.9, { alt: 'rose' });
+    this.lines({ x: p.x + f.x * 6, z: p.z + f.z * 6 }, 'skill1', .3, 'frost');
     g.ring('frost', p.x, p.z, 2.8, { life: .4, thick: .14 }); this.hit('frost', 3, p.x + f.x * 1.5, 1.3, p.z + f.z * 1.5, 1.8);
     for (let i = 0; i < 6; i++) g.shock(i % 2 ? 'snow' : 'frost', { x: p.x + f.x * i * 1.6, z: p.z + f.z * i * 1.6 }, f, 1.8 + i * .42, { life: .42, speed: 20, thick: .08, at: i * .04 });
     for (const [k, w, pal, y] of [[0, .7, 'frost', 1.1], [-.5, .14, 'snow', .12], [.5, .14, 'snow', .12], [-.25, .16, 'rose', .8], [.25, .16, 'rose', .8]]) g.add(GLOW.LANCE, pal, { x: p.x + f.z * k * width, y, z: p.z - f.x * k * width, axis: [f.x * length, 0, f.z * length], w, life: .5, bias: .3 });
@@ -76,7 +68,7 @@ export class GuestArts {
   freeze(p, r) {
     const g = this.g; if (g.reduce()) { g.still('frost', p, r); return; }
     this.lines(p, 'skill2', .32, 'frost'); this.chain(p, r, 'skill2', 'frost', 'snow', 2.6);
-    this.wings('snow', p, { x: 0, z: 1 }, 2.3, { alt: 'frost', life: .7 }); g.pillar('frost', p.x, p.z, 8, 1.2, { life: .5 });
+    g.pillar('frost', p.x, p.z, 8, 1.2, { life: .5 });
     const on = this.anchor({ x: p.x, z: p.z });
     g.field({ on, life: 1.9, every: .07, emit: () => { const a = g.rnd() * TAU, d = r * Math.sqrt(g.rnd()); g.add(GLOW.STAR, g.rnd() < .3 ? 'rose' : 'frost', { x: p.x + Math.sin(a) * d, y: g.span(2, 4), z: p.z + Math.cos(a) * d, vy: -2, vx: .6, size: g.span(.16, .34), misc: [6, 0, 0, 0], spin: 2, life: .9 }); } }); this.punch('skill2');
   }
@@ -100,7 +92,7 @@ export class GuestArts {
   storm(p, life, r = 13) {
     const g = this.g; if (g.reduce()) { g.still('frost', p, r); return; }
     this.lines(p, 'ult', life - .2, 'frost', { y: 2 }); 
-    this.wings('snow', p, { x: 0, z: 1 }, 3, { alt: 'rose', life: 1 }); this.boom('frost', p.x, p.z, 3.4); this.punch('skill3');
+    this.boom('frost', p.x, p.z, 3.4); this.punch('skill3');
     const on = this.anchor({ x: p.x, z: p.z }); let i = 0;
     g.field({ on, life: life - .1, every: .055, emit: (e) => {
       const rise = e.age / life, a = i * GOLD, d = r * g.span(.5, 1), x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d, tx = -Math.sin(a) * 1.2 + Math.cos(a), tz = -Math.cos(a) * 1.2 - Math.sin(a), v = 15 + rise * 9; i++;
@@ -111,13 +103,13 @@ export class GuestArts {
       if (i % 12 === 0) this.punch('heavy');
     } });
   }
-  stormEnd(p, r = 26) { if (this.g.reduce()) { this.g.still('frost', p, 13); return; } this.finale(p, r, 'frost', 'rose'); this.wings('snow', p, { x: 0, z: 1 }, 5, { life: .9, n: 7 }); for (let i = 0; i < 20; i++) { const a = i / 20 * TAU, d = 4 + i % 3 * 3; this.spike(i % 4 ? 'frost' : 'snow', p.x + Math.sin(a) * d, p.z + Math.cos(a) * d, 5 - i % 3, .5, { at: d * .025, life: .9, dir: { x: Math.sin(a), z: Math.cos(a) } }); } }
+  stormEnd(p, r = 26) { if (this.g.reduce()) { this.g.still('frost', p, 13); return; } this.finale(p, r, 'frost', 'rose'); for (let i = 0; i < 20; i++) { const a = i / 20 * TAU, d = 4 + i % 3 * 3; this.spike(i % 4 ? 'frost' : 'snow', p.x + Math.sin(a) * d, p.z + Math.cos(a) * d, 5 - i % 3, .5, { at: d * .025, life: .9, dir: { x: Math.sin(a), z: Math.cos(a) } }); } }
 
   // ---------- 惡夢超人 ----------
   /** 夢的翅膀：三道暗影並排衝過，lane 為影子間距。 */
   dash(hero, f, dur, lane) {
     const g = this.g; if (g.reduce()) return; const p = hero.pos, on = this.anchor(p, f), n = { x: p.x, z: p.z };
-    this.lines({ get x() { return p.x + f.x * 6; }, get z() { return p.z + f.z * 6; } }, 'skill1', dur, 'night'); this.wings('night', p, f, 2.4, { on: null, alt: 'venom', life: .5 });
+    this.lines({ get x() { return p.x + f.x * 6; }, get z() { return p.z + f.z * 6; } }, 'skill1', dur, 'night');
     this.boom('night', n.x, n.z, 1.6, 0, 'venom'); this.rush = on;
     for (const k of [0, -1, 1]) { const at = { get x() { return p.x + f.z * k * lane; }, get z() { return p.z - f.x * k * lane; }, vx: f.x, vz: f.z, get gone() { return on.gone; } }; g.add(GLOW.LANCE, k ? 'venom' : 'night', { on: at, x: at.x, y: 1.1, z: at.z, axis: [0, .001, 1], h: k ? 4.6 : 6.4, off: k ? -3 : -4.2, w: k ? .7 : 1.1, life: dur, hold: .24, bias: .8 }); }
     g.field({ on, life: dur, every: .025, emit: () => { const s = Math.floor(g.span(-1, 1.999)), x = p.x + f.z * s * lane, z = p.z - f.x * s * lane; g.add(GLOW.FLAME, 'night', { x, y: g.span(.4, 1.5), z, vx: -f.x * 2, vz: -f.z * 2, vy: 1, size: g.span(.5, .85), grow: [1, .4], life: .28 }); g.streaks('night', { x, z }, { x: -f.x, z: -f.z }, 2, 2, .8, 8, { low: .1 }); } });
@@ -142,7 +134,7 @@ export class GuestArts {
   enough(p, r) {
     const g = this.g; if (g.reduce()) { g.still('night', p, r); return; }
     this.lines(p, 'skill3', .45, 'night'); g.add(GLOW.RING, 'venom', { x: p.x, y: .07, z: p.z, size: r * .7, grow: [1, .1], life: .22, misc: [.12, 0, 0, 0] }); this.sigil('night', p.x, p.z, r * .8, 2, 1.3);
-    this.chain(p, r, 'skill3', 'night', 'venom', 3.6); g.pillar('night', p.x, p.z, 12, 2, { life: .6 }); this.wings('night', p, { x: 0, z: 1 }, 3.2, { alt: 'venom', life: .75, n: 6 });
+    this.chain(p, r, 'skill3', 'night', 'venom', 3.6); g.pillar('night', p.x, p.z, 12, 2, { life: .6 });
     for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + .2, d = r * g.span(.5, .95); g.bolt('night', [p.x, 1.4, p.z], [p.x + Math.sin(a) * d, .1, p.z + Math.cos(a) * d], { w: .8, thick: .13, life: .34, at: .03 * (i % 3), n: 9 }); } this.punch('skill3');
   }
   /** 王之嘴炮開場：身後打開一整排門。 */
@@ -151,7 +143,6 @@ export class GuestArts {
     this.lines(pos, 'ult', .8, 'night', { y: 3, fade: .8 }); this.sigil('night', pos.x, pos.z, 7, 2, 2.4); this.sigil('venom', pos.x, pos.z, 4, 2, 2.4, .1); this.boom('night', pos.x, pos.z, 4, 0, 'venom'); this.punch('skill3');
     for (let i = 0; i < 9; i++) { const k = (i - 4) * 1.5, b = 3.2 + Math.abs(k) * .1, x = pos.x - f.x * b + f.z * k, z = pos.z - f.z * b - f.x * k; g.pillar(i % 2 ? 'venom' : 'night', x, z, 13 - Math.abs(k), .7, { at: Math.abs(i - 4) * .05, life: .8 }); }
     for (const [i, r] of [5, 9, 14].entries()) g.ring(i % 2 ? 'venom' : 'night', pos.x, pos.z, r, { at: i * .08, life: .6, thick: .1 });
-    this.wings('night', pos, f, 4.2, { alt: 'venom', life: 1, n: 7 });
     const on = this.anchor(pos, f); this.reign = on;
     g.field({ on, life: 8.4, every: .4, emit: () => { g.dim(.4, .4, .3); g.crack('night', pos.x + g.span(-3, 3), pos.z + g.span(-3, 3), 2.4, { life: .9 }); g.pillar(g.rnd() < .5 ? 'venom' : 'night', pos.x - f.x * 3 + g.span(-5, 5), pos.z - f.z * 3 + g.span(-2, 2), g.span(4, 8), .3, { life: .5 }); } });
   }
@@ -162,5 +153,5 @@ export class GuestArts {
     this.boom(this.beat % 2 ? 'night' : 'venom', p.x, p.z, big ? 3 : 2.1, 0, 'venom'); g.ring('night', p.x, p.z, r, { life: .4, thick: .12 }); g.pillar(this.beat % 2 ? 'night' : 'venom', p.x, p.z, big ? 10 : 6, big ? .9 : .5, { life: .4 });
     if (big) { g.speed({ x: p.x, z: p.z }, .6, .1, { tint: TINT.night, inner: .5 }); this.punch('heavy'); }
   }
-  courtEnd(p, r = 28) { if (this.reign) this.reign.gone = true; if (this.g.reduce()) { this.g.still('night', p, 13); return; } this.finale(p, r, 'night', 'venom'); this.wings('night', p, { x: 0, z: 1 }, 5.6, { alt: 'venom', life: 1, n: 7 }); for (let i = 0; i < 9; i++) { const a = i / 9 * TAU, d = this.g.span(6, 14); this.g.bolt('night', [p.x, 9, p.z], [p.x + Math.sin(a) * d, 0, p.z + Math.cos(a) * d], { w: 1, thick: .13, life: .4, at: .05 * (i % 4), n: 9 }); } }
+  courtEnd(p, r = 28) { if (this.reign) this.reign.gone = true; if (this.g.reduce()) { this.g.still('night', p, 13); return; } this.finale(p, r, 'night', 'venom'); for (let i = 0; i < 9; i++) { const a = i / 9 * TAU, d = this.g.span(6, 14); this.g.bolt('night', [p.x, 9, p.z], [p.x + Math.sin(a) * d, 0, p.z + Math.cos(a) * d], { w: 1, thick: .13, life: .4, at: .05 * (i % 4), n: 9 }); } }
 }
