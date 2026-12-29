@@ -1,4 +1,4 @@
-// Test the opt-in route, its data credits and the normal game's network budget.
+// Test the hub flight, its data credits and the original game's network budget.
 const {launch,newPage,origin,out}=require('./browser.cjs');
 const assert=require('node:assert/strict'),{createHash}=require('node:crypto');
 const {readFileSync}=require('node:fs');

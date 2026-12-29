@@ -1,6 +1,13 @@
 # 天際行者｜2026-12-29 遊戲中心試玩版
 
-## SR-05.1e、SR-05.2c、SR-08.1 最新決議
+## SR-08.2　R4.4 遊戲中心直接試飛台北街廓
+
+玩家已授權將 SR-06.2 從私人測試升為遊戲中心預設試飛。下方 R4.3 及更早決議僅供追溯。[打開遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant) 的「立即遊玩」、遊戲卡片與收藏都連到[台北街廓](https://littlebow11549.github.io/games/05_skybound_riders/flight/?map=streets&from=dive&view=first&lang=zh-Hant)。三語沿用既有主視覺與字標。預選信義俯衝與第一人稱，按「起飛」開始。V 或上方按鈕改用第三人稱。可另選高空滑翔、橋下掠水。舊連結未傳 `map=streets` 時仍能開啟原有手工台北，「全部模式」維持原玩法。
+
+- **主開發與發行**　預設分支基準 9546c5f，街廓基準 e7f0c30。沿用 M53 街廓與 M54 地勢，合計 4,378,000 bytes，進入試玩才下載。首頁只載入展示素材。`assets/js/stage.js` 統一設定連結。`flight/index.html`、`js/flight-study.js`、`js/engine.js`、`js/cities/geo-city.js` 等更新受影響資源的快取版本，保留未更動的操控與飛行物理。原始授權及兩份可下載檔放在[圖資頁](https://littlebow11549.github.io/games/05_skybound_riders/flight/data.html?lang=zh-Hant)，保留 `© OpenStreetMap contributors` 與 ODbL。建築高度及橋面有簡化及估算。需 WebGL 2 和 DecompressionStream。
+- **驗收**　共用技能採 E59、VIS02 及 threejs-qa-release。主開發驗證兩種地圖各四個探針、七條航線、三個起點，另測 80 次接觸及首頁桌機、手機三語雙入口。獨立 QA release_review 核對 Pages 稀疏規則、相依模組、資料雜湊、快取與舊入口。其他十款遊戲 120 組網址均維持不變。實體裝置流暢度、Kevin 的 AR-122 和 REF-03 仍待驗。
+
+## SR-05.1e、SR-05.2c、SR-08.1 歷史決議
 
 玩家選定台北橙衣主視覺、繁中白字橘色航跡，授權延伸英文、日文及直接更新正式遊戲中心，取代下列僅限私測的舊決議。主開發負責接入與部署。新圖以 assets/records/game_center_record04_skybound_riders_flight.json 追溯。桌機、手機獨立畫面，1024 方形入口，三張 1536×1024 透明字標。390×844、1440×900 三語及 270 / 140 px 預覽已自測。舊入口 ?art=classic 可對照。
 
@@ -90,4 +97,4 @@ VIS02 E2 在試玩航線之外另設試驗。由 (76,221,193) 直飛 101 南面�
 
 ## 貼到新對話
 
-接手 littlebow11549/games 第 05 款《天際行者》。先看預設分支 AGENTS.md、game-library/README.md、docs/HANDOFF.md、技能庫及最新交接。玩家已確認橙衣飛越台北的橫直主視覺、繁中橘白 Logo 和英日延伸，已授權更新正式遊戲中心及公開目前試玩版。首頁第 05 款連到 05_skybound_riders/flight/?from=dive&view=first&lang=zh-Hant，V 或直接點選第一／第三人稱。舊 R2 造型仍在遊戲內，Kevin 的 AR-122、正式 3D 角色、真機與 REF-03 仍待驗證。R4.3 已處理高空回望街區遭水面遮蓋、分層建築碰撞與移動脫離。正式版 75005af 已實測上線，工作分支 codex/skybound-riders-r1 的私人站 5bc88db 另以 ?map=streets 試飛台北街廓，保留 ODbL 署名與下載。依 game-3d-scene-qa 續驗實機與畫面，勿自動替換正式站。
+接手 littlebow11549/games 第 05 款《天際行者》。先看預設分支 AGENTS.md、game-library/README.md、docs/HANDOFF.md、技能庫及最新交接。玩家已確認橙衣飛越台北的橫直主視覺、繁中橘白 Logo 和英日延伸，已授權更新正式遊戲中心及公開目前試玩版。SR-08.2 依玩家授權把街廓版設為正式試玩，首頁第 05 款連到 05_skybound_riders/flight/?map=streets&from=dive&view=first&lang=zh-Hant，V 或直接點選第一／第三人稱。舊 R2 造型仍在遊戲內，Kevin 的 AR-122、正式 3D 角色、真機與 REF-03 仍待驗證。R4.3 已處理高空回望街區遭水面遮蓋、分層建築碰撞與移動脫離。R4.4 以 codex/skybound-riders-r1 的 e7f0c30 為基準，保留 ODbL 署名與下載、三個起點及全部模式。依 game-3d-scene-qa 續驗實機與畫面。

@@ -4,12 +4,12 @@ import {mappedTerrain} from './geo-terrain.js';
 import {mappedBlocks} from './geo-blocks.js';
 import {roadways} from './geo-roads.js';
 import {profiles} from './profiles.js';
-import {tower,stadium} from './taipei.js';
+import {tower,stadium} from './taipei.js?v=r4.4';
 import {cityMaterials} from './materials.js';
 import {colliders} from './colliders.js';
 import {beacons} from './architecture.js';
-import {express,traffic} from './viaducts.js';
-import {trees} from './trees.js';
+import {express,traffic} from './viaducts.js?v=r4.4';
+import {trees} from './trees.js?v=r4.4';
 
 export const mappedStarts=[
   {x:4320,y:604,z:2350,yaw:-.656,pitch:-.128,speed:75},

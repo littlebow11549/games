@@ -50,6 +50,10 @@
 - [M55 實測原封包](../../game-library/records/skybound-qa-streets/asset.zip) SHA-256 `3e9466c50e329e3f8c49b2f61629a8c557659e721e7e9523bcb75fb23ab0c805`。採 VIS02，分三處八向、直橫切換與暫停。遊戲相機擷取 24 張，介面 16 張，另存 4 個探針、7 種飛行軌跡及三個尺寸的軟體繪圖幀時。測試碼 [e6aadac](https://github.com/littlebow11549/games/blob/e6aadac859561b8502713762f8f1eb7f1925402a/05_skybound_riders/tests/streets.cjs) 覆蓋出處及兩個檔案的三語連結與雜湊。私人版已部署 `5bc88db`，本機已驗打包輸出。未做真機測試或美術核定。
 - [E59 城市飛行圖資驗證](https://github.com/littlebow11549/skill-library/blob/829966b95d89b50cf5191c83aa7a89b941c46e53/notes/games/E59-public-map.md) 已同步到共用技能庫，站內 661 條連結、0 錯誤。《天際行者》測試街道、高程、橋梁、地圖署名與普通入口零額外請求。《勇氣超人》《無盡之戰》《星之旅途》於 3D 城市或地景任務按需參考地面及碰撞檢查。《記憶水晶》及庭院試玩先研究出處、圖層與入口成本。各作不直接混用地圖檔。角色與特效檢查近地遮擋，介面與 QA 負責直橫翻轉和資料取得。
 
+## SR-08.2　正式採用紀錄
+
+依玩家最新指示，[遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders) 改由 R4.4 直接導向 SR-06.2 台北街廓。M53、M54 從評測改為實作，M55 留作原版取景、授權及畫面回歸基準。保留原檔、首發版次、網址與授權，不重複收件。詳見[本作最新交接](2026-12-29-skybound-riders.md)。
+
 ## 貼到新對話
 
-接手 littlebow11549/games 第 05 款天際行者。依預設分支 AGENTS.md、game-library/README.md、docs/HANDOFF.md 和共用技能庫查表開始。2b04979 已依玩家授權在正式遊戲中心上線，75005af 已修正水面及碰撞，M52 完成第一輪 VIS02 抽測。M46–51 是橙衣飛台北的橫直圖、icon 和三語白橘字標，R4 試飛保留雙視角和第三個頭後選項。M53–55 和 E59 已存入兩庫。codex/skybound-riders-r1 的 SR-06.2 台北街廓 e6aadac 僅供 ?map=streets 測試，保留署名及來源下載。接續 AR-122、VIS02 台北實景與實機複測，勿把中心定調或軟體測試當成實機核定。
+接手 littlebow11549/games 第 05 款天際行者。依預設分支 AGENTS.md、game-library/README.md、docs/HANDOFF.md 和共用技能庫查表開始。2b04979 已依玩家授權在正式遊戲中心上線，75005af 已修正水面及碰撞，M52 完成第一輪 VIS02 抽測。M46–51 是橙衣飛台北的橫直圖、icon 和三語白橘字標，R4 試飛保留雙視角和第三個頭後選項。M53–55 和 E59 已存入兩庫。codex/skybound-riders-r1 的 SR-06.2 台北街廓 e6aadac 依 SR-08.2 改由正式中心直接帶入 ?map=streets，保留署名及來源下載。接續 AR-122、VIS02 台北實景與實機複測，勿把中心定調或軟體測試當成實機核定。

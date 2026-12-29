@@ -1,8 +1,8 @@
-import {createRenderer,createSession} from './engine.js?v=r4.3';
+import {createRenderer,createSession} from './engine.js?v=r4.4';
 import {Controller} from './controls.js?v=r4.3';
 import {AudioBus} from './audio.js';
 import {neutral} from './flight.js?v=r4.3';
-import {depart,departures} from './soar.js';
+import {depart,departures} from './soar.js?v=r4.4';
 import {icon} from './icons.js';
 import {nextView,VIEWS} from './config.js';
 import {createStore} from './goals.js';
@@ -103,7 +103,7 @@ function drawPanel(){
         <div class="eyebrow"><i></i> SKYBOUND RIDERS</div>
         <h1>${t(resume?'paused':'soarName')}</h1>
       </div>
-      <div class="choices" role="group" aria-label="${t('soarSite')}">${departures.map(point).join('')}</div>
+      <div class="choices" role="group" aria-label="${t('soarSite')}">${(session?.world.departures||departures).map(point).join('')}</div>
       <div class="launch"><button class="go" data-action="start">${t(resume?'continue':'start')} ${icon('arrow')}</button>
       <span class="hint">${t('soarTips')}</span></div>
     </div>`;

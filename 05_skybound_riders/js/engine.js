@@ -1,6 +1,6 @@
 import * as T from '../vendor/three/three.module.js';
 import { makeSky } from './sky.js';
-import { makeOcean } from './ocean.js?v=r4.2';
+import { makeOcean } from './ocean.js?v=r4.4';
 import { Chase } from './chase.js';
 import { createFx } from './fx.js';
 import { Goals } from './goals.js';

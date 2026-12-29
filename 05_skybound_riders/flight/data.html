@@ -20,7 +20,7 @@
 <body>
   <header>SKYBOUND RIDERS　／　TAIPEI</header>
   <h1 id="title">台北街廓與地形資料</h1>
-  <p id="intro">這是獨立的試飛地圖。建物有簡化和推估高度，橋梁淨空與地勢經過遊戲調整，請勿用於實際導航。</p>
+  <p id="intro">這是《天際行者》的台北飛行地圖。建物有簡化和推估高度，橋梁淨空與地勢經過遊戲調整，請勿用於實際導航。</p>
   <article>
     <h2 id="city">街廓、河道與建物</h2>
     <p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
@@ -40,8 +40,8 @@
   <script>
     const lang=new URLSearchParams(location.search).get('lang');
     const copy={
-      'en':['Taipei map data','This separate flight study uses simplified footprints, estimated building heights and adjusted terrain and bridges. Unsuitable for navigation.','Streets, waterways and buildings','The complete derived database below is available under the Open Database License 1.0. It includes oriented building volumes, road segments, surface classes and shadow masks.','Elevation','A separate smoothed, 32-metre elevation grid. Shorelines are adjusted in the game after loading.','Both files are gzip streams. Format notes and sources are included in the project.','Full credits and licensing'],
-      'ja':['台北の地図データ','試験飛行用の地図です。建物の形状と高さには簡略化や推定が含まれます。地形や橋の高さも調整しているため、実際のナビゲーションには使えません。','道路・河川・建物','建物の立体形状、道路の線分、地表の種類、影のマスクを収録した派生データベース全体を ODbL 1.0 で提供します。','標高','32 m 間隔で平滑化した独立の標高データです。水際は読み込み後に調整されます。','両ファイルとも gzip 形式です。フォーマットと出典の詳細はプロジェクトに同梱しています。','クレジット・ライセンス']
+      'en':['Taipei map data','The SKYBOUND RIDERS map of Taipei uses simplified footprints, estimated building heights and adjusted terrain and bridges. Unsuitable for navigation.','Streets, waterways and buildings','The complete derived database below is available under the Open Database License 1.0. It includes oriented building volumes, road segments, surface classes and shadow masks.','Elevation','A separate smoothed, 32-metre elevation grid. Shorelines are adjusted in the game after loading.','Both files are gzip streams. Format notes and sources are included in the project.','Full credits and licensing'],
+      'ja':['台北の地図データ','SKYBOUND RIDERS の台北飛行マップです。建物の形状と高さには簡略化や推定が含まれます。地形や橋の高さも調整しているため、実際のナビゲーションには使えません。','道路・河川・建物','建物の立体形状、道路の線分、地表の種類、影のマスクを収録した派生データベース全体を ODbL 1.0 で提供します。','標高','32 m 間隔で平滑化した独立の標高データです。水際は読み込み後に調整されます。','両ファイルとも gzip 形式です。フォーマットと出典の詳細はプロジェクトに同梱しています。','クレジット・ライセンス']
     };
     if(Object.hasOwn(copy,lang)){
       document.documentElement.lang=lang;

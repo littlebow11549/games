@@ -22,6 +22,6 @@
 
 在遊戲資料夾執行 `node tools/build-media.cjs` 及 `python3 tools/loop.py`，再用 `node tools/audit.cjs`。刻意更新稿件需先核實來源表，再用 `node tools/audit.cjs --write` 更新 manifest。核對 22 張交付圖與對應原稿或尺寸規格稿，RGBA 逐像素比較，透明 RGB 另計。`python3 -B tools/check_assets.py` 在 repo 根執行，檢查跨作路徑。舊設計指紋與撤用理由在 records，無權公開的兩支參考片不包入遊戲、圖庫或公開檔案。
 
-## SR-06.2 選用台北地形
+## SR-06.2、SR-08.2 台北街廓與地形
 
-獨立測試版 `?map=streets` 的 `runtime/models/skybound_riders_map01_taipei.bin`、`skybound_riders_map01_relief.bin` 分別為 SRC1 街區資料庫（© OpenStreetMap contributors，ODbL 1.0）及 SRH1 高程網格（Mapzen Terrain Tiles / USGS SRTM）。[原始出處、格式、SHA-256 及重製方式](../tools/taipei/DATA.md) · [資料署名](runtime/models/CREDITS.txt)。這些數值資產獨立於美術 PNG 清冊，`tests/geography.mjs` 逐檔核對。一般遊戲中心與正式試玩不載入。
+遊戲中心 R4.4 試飛 `?map=streets` 的 `runtime/models/skybound_riders_map01_taipei.bin`、`skybound_riders_map01_relief.bin` 分別為 SRC1 街區資料庫（© OpenStreetMap contributors，ODbL 1.0）及 SRH1 高程網格（Mapzen Terrain Tiles / USGS SRTM）。[原始出處、格式、SHA-256 及重製方式](../tools/taipei/DATA.md) · [資料署名](runtime/models/CREDITS.txt)。這些數值資產獨立於美術 PNG 清冊，`tests/geography.mjs` 逐檔核對。在遊戲中心按「立即遊玩」進入試飛時載入。未帶街廓參數的舊版入口不載入。

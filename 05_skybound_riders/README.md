@@ -1,6 +1,6 @@
 # 天際行者 SKYBOUND RIDERS
 
-這是 littlebow11549/games 遊戲中心第 05 款公開試玩版。中心入口為 [台北試飛](flight/)，站內可切換至全部模式。用靜態 HTTP 服務掛載整個 repo，從 `/05_skybound_riders/` 或 `/?game=skybound-riders` 進入。請保留上層共用的中心圖示和三語字標。支援 WebGL 2、ES 模組，無線上套件依賴。
+這是 littlebow11549/games 遊戲中心第 05 款公開試玩版。中心入口為 [台北街廓試飛](flight/?map=streets&from=dive&view=first&lang=zh-Hant)，站內可切換至全部模式。用靜態 HTTP 服務掛載整個 repo，從 `/05_skybound_riders/` 或 `/?game=skybound-riders` 進入。請保留上層共用的中心圖示和三語字標。支援 WebGL 2、ES 模組，無線上套件依賴。
 
 - 遊戲內選自由飛行、競速、任務或生存。自由飛行可在暫停時指定景點，從大世界七個區域中的任何一處起飛。排行榜保存在目前瀏覽器。
 - A／D 轉向，W 加速、S 煞車，E 上升、Shift 俯衝，空白鍵衝刺。也可拖曳或用方向鍵控制。Q 暫看後方。V 在第一人稱和第三人稱之間切換。頭後近景請從試飛的「操作」或完整遊戲的「設定」選取。Esc 或 P 暫停。
@@ -37,7 +37,7 @@ node tests/scenes.cjs
 
 `python3 tools/pack.py <獨立輸出目錄>` 產生隔離私測包。僅打包中心與第 05 款的執行內容，其他四作連回原站。正式環境不會因打包而改動。
 
-## 飛越台北　R4.3
+## 飛越台北　R4.4
 
 在 `/05_skybound_riders/flight/` 直接從空中起飛，或傳 `?from=high`、`?from=dive`、`?from=river`。可加 `lang=zh-Hant|en|ja` 或 `view=first|head|third`，以 & 連接。支援觸控、方向鍵、V 在第一人稱和第三人稱間直接切換、H 收儀表、M 風聲、Esc 暫停。初次使用以第一人稱開始。`?view=first` 與 `?view=third` 均支援直接開場。試飛上方兩個文字按鈕或鍵盤 V 即時切換。頭後近景留在「操作」，原五人版從「設定」選擇。第一人稱依側傾及拉起加速度帶入雙臂。畫面上的「全部模式」返回五角色版本。此入口不寫入分數。
 
@@ -52,10 +52,10 @@ node tests/scenes.cjs
 - `node tests/water.cjs` 檢查實際水面及地形網格，只改測試片段顏色以判斷前後遮擋，對照 6 km 內海平面射線和飛行高度場。可見河道、陸地取樣與近岸樣本分開統計，畫面驗收另看原圖。
 - `SR_OUT=/tmp/sr-film node tests/capture.cjs` 輸出 24 格／秒的固定時間步實際畫布序列、立體聲 48 kHz 16 位元 PCM 與飛行記錄。用 FFmpeg 合併，風聲增益 6 dB。無畫面插幀，無外加配樂。
 
-### SR-06.2 台北街廓對照
+### SR-06.2、SR-08.2 遊戲中心台北街廓
 
-工作分支使用 `flight/?map=streets&from=dive&view=first&lang=zh-Hant`。`from=high` 為高空起飛，`from=river` 為橋下穿越。一般入口維持 R4.3 的藝術化台北。此版使用開放地形、道路和簡化建物，詳見[圖資授權、製作方式及高度限制](tools/taipei/DATA.md)。
+正式遊戲中心的主按鈕與遊戲卡片使用 `flight/?map=streets&from=dive&view=first&lang=zh-Hant`。`from=high` 為高空起飛，`from=river` 為橋下穿越。既有未傳 `map=streets` 的連結保留手工台北。街廓版需要 WebGL 2 和 DecompressionStream。此版使用開放地形、道路和簡化建物，詳見[圖資授權、製作方式及高度限制](tools/taipei/DATA.md)。
 
 - `node tests/geography.mjs` 和 `node tests/geography.mjs --base` 檢查四個場景位置、七條飛行軌跡、地標、河道、邊界及碰撞。
-- `node tests/streets.cjs mobile`、`node tests/streets.cjs pc`、`node tests/streets.cjs base` 檢查不同螢幕、起飛、切視角、暫停、出處連結、三語下載檔及預設入口的請求清單。
+- `node tests/streets.cjs mobile`、`node tests/streets.cjs pc`、`node tests/streets.cjs base` 檢查不同螢幕、起飛、切視角、暫停、出處連結、三語下載檔及舊版入口的請求清單。
 - `SR_GEO=1 SR_OUT=/tmp/sr-streets node tests/scene-survey.cjs` 取得三處各八向鏡位。`SR_STUDY=1 SR_GEO=1 SR_FROM=dive node tests/perf.cjs` 量測三個尺寸的真實動畫回呼間隔。請保留渲染器資訊及原始幀時。
