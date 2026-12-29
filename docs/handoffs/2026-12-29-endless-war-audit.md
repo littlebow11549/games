@@ -88,6 +88,8 @@ Chromium 桌面及 390 像素視窗，搜尋、篩選、放大、翻頁、備註
 - 六人 75 條指令、525 時間點，衛焰、月璃、海瀾、石破調整共 3945 個含 UV 拆點的頂點。仍有腋下拉伸、後領折角。四獸近遠景各 82 姿，狍鴞與小型巨獸關節平滑後仍有局部拉伸。燭龍夜轉日 30 幀後閉眼殘留 0.975 → 0。僅複製幾何，不改母模。動作檢視頁的舊動作統計與第二輪影片是歷史證據，新測量見 skin.json、beasts.jsonl。黃紅熱圖是診斷色。
 - 驗證在 03_endless_war 執行 python3 tools/audit/rig.py。以本目錄為站根，tools/tests/audit-review3.cjs、audit-rig-browser.cjs、audit-hero-browser.cjs、audit-hero-skin.cjs、beast-skin.cjs、duel-review.cjs 覆蓋 Chrome 播放、輸入紀錄、權重與原檔隔離。audit-comparison-video.cjs 每格步進 1/48 秒，共 720 格，ffmpeg 24 fps 無聲。238 筆回讀一致，10 組雙欄均能渲染，手機尺寸與桌機抽查 6 份骨架。全套 Node 627 項過 604，23 項失敗名單與第二輪相同。尚未驗收實體手機、完整關卡及美術方向。
 
+第三輪 [7baf4d12](https://github.com/littlebow11549/games/commit/7baf4d12869851fb63a95268d934db65432101df) 併入 ac621abe 後 [部署成功](https://github.com/littlebow11549/games/actions/runs/52446098463)，46 個公開檔案回讀一致。[六人實戰比對、12 段原始影片與指令證據](ew-audit-r3/README.md)。共 1872 步，兩組動作切換與座標相同。
+
 ## 貼到新對話
 
 接手 littlebow11549/games《無盡之戰》EW-AUDIT 第三輪。先 fetch 預設分支，讀 AGENTS.md、game-library/README.md、03_endless_war/PLAN.md、docs/handoffs/2026-12-29-endless-war-audit.md。等熊隊長確認原背景畢方試稿、特效及骨架。勿批量換圖、扣點或改正式預設。
