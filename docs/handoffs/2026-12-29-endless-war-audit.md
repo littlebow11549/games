@@ -82,7 +82,7 @@ Chromium 桌面及 390 像素視窗，搜尋、篩選、放大、翻頁、備註
 
 規格以最新回覆為準。保留遊戲、試玩原插圖。十張回饋僅畢方大招獲准再試一次，另九張停止。原圖當底，覆蓋鳥身輪廓，見 [AR-119](../art-requests/2026-12-29_endless-war_revision3.md)。不公布私人備註。以 439b1287 為基準，派工見 PLAN.md。檢視版 20261229audit3。
 
-- [單張試稿](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/?v=20261229audit3#pilot) · [十項特效複審](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/?v=20261229audit3#fixes) · [無聲半速影片](../../03_endless_war/review/ew-audit/revisions/compare.mp4)。原判定保留，複審使用 v3/ 前綴。舊判定與備註衝突時由玩家複核，勿自動改票。
+- [原試稿入口（現為石破）](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/?v=20261229audit3#pilot) · [十項特效複審](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/?v=20261229audit3#fixes) · [無聲半速影片](../../03_endless_war/review/ew-audit/revisions/compare.mp4)。原判定保留，複審使用 v3/ 前綴。舊判定與備註衝突時由玩家複核，勿自動改票。
 - 衛焰及雷火合體移除火翼，白芷及雷狐合體移除尾巴，海瀾和潮岩技能採兩道捲浪與泡沫。巨靈畢方大小招採手繪火焰，相柳大招採水浪，狍鴞小招改腋眼與爪擊。獨立模組取樣，不等同完整戰鬥。試玩 ?auditReview=3。
 - [骨架](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/motion/?bones=1) · [同姿勢與熱圖](../../03_endless_war/review/ew-audit/motion/skin.html)。試玩 ?auditMotion=1。47 份 GLB 排除 13 靜態，34 份骨架、321007 個蒙皮頂點、180 內嵌及 16 外掛片段。原檔篩查 2 優先、9 複查、2 另看實戰，21 未超門檻。權重和正常仍可綁錯部位。石破和旋龜的原始單步峰值不能作為實戰判定。
 - 六人 75 條指令、525 時間點，衛焰、月璃、海瀾、石破調整共 3945 個含 UV 拆點的頂點。仍有腋下拉伸、後領折角。四獸近遠景各 82 姿，狍鴞與小型巨獸關節平滑後仍有局部拉伸。燭龍夜轉日 30 幀後閉眼殘留 0.975 → 0。僅複製幾何，不改母模。動作檢視頁的舊動作統計與第二輪影片是歷史證據，新測量見 skin.json、beasts.jsonl。黃紅熱圖是診斷色。
@@ -90,6 +90,10 @@ Chromium 桌面及 390 像素視窗，搜尋、篩選、放大、翻頁、備註
 
 第三輪 [7baf4d12](https://github.com/littlebow11549/games/commit/7baf4d12869851fb63a95268d934db65432101df) 併入 ac621abe 後 [部署成功](https://github.com/littlebow11549/games/actions/runs/52446098463)，46 個公開檔案回讀一致。[六人實戰比對、12 段原始影片與指令證據](ew-audit-r3/README.md)。共 1872 步，兩組動作切換與座標相同。
 
+## 最新正式版 20261229r31
+
+最新指示停止其他插畫、只動石破，完成後上正式。前節歷史候選狀態由本節取代。保留畢方完整原圖，移除試稿入口。石破透明頭像、5-2 右側臉髮局部合成，對照在 [石破更新](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/?v=20261229r31#pilot)。[十組特效](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/?v=20261229r31#fixes) 與[角色和巨獸](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/motion/skin.html) 的右欄為本輪正式版本。原本標示候選的影片及 PDF 為歷史驗證證據。六主角動作、四人蒙皮、燭龍與四獸控制器預設啟用，其他人物及場景仍沿用舊設定。?auditReview=0 或 ?auditMotion=0 供追溯，正式版不需參數。沒有改動戰鬥傷害、介面尺寸或付費服務。交付後仍需確認實體裝置效能、關節殘留拉伸。627 項 604 過，23 項舊失敗名單相同，檢視台重測 238 筆均保留。
+
 ## 貼到新對話
 
-接手 littlebow11549/games《無盡之戰》EW-AUDIT 第三輪。先 fetch 預設分支，讀 AGENTS.md、game-library/README.md、03_endless_war/PLAN.md、docs/handoffs/2026-12-29-endless-war-audit.md。等熊隊長確認原背景畢方試稿、特效及骨架。勿批量換圖、扣點或改正式預設。
+接手 littlebow11549/games 無盡之戰 EW-AUDIT。先 fetch 預設分支，讀 AGENTS.md、game-library/README.md、03_endless_war/PLAN.md 及本交接最後一節。20261229r31 正式更新，插圖只調整石破，畢方不改。延續實體手機與模型關節驗收，勿重生 Tripo 或另扣點。

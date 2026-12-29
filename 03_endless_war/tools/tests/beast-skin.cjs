@@ -10,7 +10,7 @@ const assert=require('node:assert/strict');
       await page.route('**/beast.html*',r=>r.fulfill({contentType:'text/html',body:`
         <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
         <script>window.EW={VERSION:"test"}</script><body></body>`}));
-      await page.goto(process.argv[2]+'/beast.html?auditMotion=1&ar112='+(far?'far':'near'));
+      await page.goto(process.argv[2]+'/beast.html?ar112='+(far?'far':'near'));
       const result=await page.evaluate(async far=>{
         const T=await import('three'), beasts=await import('./js/world/tripo4.js'), dragons=await import('./js/world/ar112.js');
         await dragons.prepare('5-2');

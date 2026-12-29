@@ -1,6 +1,6 @@
 # 美術需求單（給 GPT）
 
-[AR-119 無盡之戰｜畢方大招單張試稿](2026-12-29_endless-war_revision3.md)
+[AR-119 無盡之戰｜石破正式更新](2026-12-29_endless-war_revision3.md)
 
 [AR-118 無盡之戰：三維場景材質](2026-12-29_endless-war_surfaces.md)
 

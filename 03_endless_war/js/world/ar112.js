@@ -1,6 +1,6 @@
 import { finishTrim } from './scene-trim.js';
 import { stateBridge } from './pose-transition.js';
-import { auditMotion } from './hero-pose.js';
+import { auditMotion, releasedMotion } from './hero-pose.js';
 // AR-112 | Zhulong, Yanlie, the miners and the core guard as skinned models. ?ar112=old shows the stand-ins.
 // Visual layer only: position, timing, hit tests and health stay with Foe and the stage systems.
 import * as THREE from 'three';
@@ -113,7 +113,7 @@ function pace() {
 
 const NIGHT = new THREE.Color(0x8f86c0);
 /** The torch dragon. `night` 0-1 closes his eyes, as the old tale has it. */
-export function zhulong(candidate=auditMotion) {
+export function zhulong(candidate=releasedMotion) {
   const r = rig('zhulong');
   if (!r) return null;
   const bridge=candidate?stateBridge(r.model):null;

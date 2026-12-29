@@ -28,6 +28,7 @@ export function settleMazeActor(a, dt) {
 // EW-AUDIT.3 / E47. The candidate affects poses only. Replaying a clip and
 // interrupting a fade both need the currently *displayed* pose before reset.
 export const auditMotion = typeof location !== 'undefined' && new URLSearchParams(location.search).get('auditMotion') === '1';
+export const releasedMotion = typeof location !== 'undefined' && new URLSearchParams(location.search).get('auditMotion') !== '0';
 export function discardPose(a) {
   a.retiring=null;
   if (!a.poseBlend) return;

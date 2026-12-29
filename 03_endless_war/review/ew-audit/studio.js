@@ -1,6 +1,5 @@
-import {birdProof} from './revisions/bird.js';
-import { mount, mountComparison } from './fx/player.js?v=3';
-import { makeRevisions, attachTools } from './revisions/round3.js';
+import { mount, mountComparison } from './fx/player.js?v=31';
+import { makeRevisions, attachTools } from './revisions/round3.js?v=31';
 
 const $ = s => document.querySelector(s);
 async function list(path) {
@@ -16,8 +15,8 @@ const revisions=makeRevisions(fx,art);
 const all=fx.concat(art,revisions), byId=new Map(all.map(i=>[i.id,i]));
 const key='ew.studio.1', labels={todo:'待審',pass:'通過',fix:'需調整'};
 const section={
-  pilot:['畢方 · 大招試稿','ART   /   01',revisions.filter(i=>i.url),'原圖在左，試稿在右。手機由上往下對照。可切換原版與修訂，也可開啟<a target="_blank" href="revisions/art/mirror_sunburst.webp">破曉風格參考 ↗</a>。'],
-  fixes:['特效複審','REVIEW   /   03',revisions.filter(i=>!i.url),'左原版、右修訂版。兩邊同步播放，這輪獨立評分。 <a href="revisions/compare.mp4">半速比對影片 ↗</a>　<a href="../../?auditReview=3&amp;lang=zh-Hant" target="_blank" rel="noopener">試玩特效 ↗</a>　<a href="#recheck">相柳小招複核</a>'],
+  pilot:['石破 · 正式更新','ART   /   02',revisions.filter(i=>i.url),'由左到右為更新前、正式版。手機上下對照。更新石破頭像與 5-2 簡報右側人物。其餘插圖沿用原檔。'],
+  fixes:['特效複審','REVIEW   /   03',revisions.filter(i=>!i.url),'左為更新前，右為正式版。兩邊同步播放，這輪獨立評分。 <a href="revisions/compare.mp4">半速比對影片 ↗</a>　<a href="../../?lang=zh-Hant" target="_blank" rel="noopener">正式遊戲 ↗</a>　<a href="#recheck">相柳小招複核</a>'],
   recheck:['單項複核','REVIEW   /   01',fx.filter(i=>i.id==='kaiju-xiangliu-small'),'相柳小招沿用原版。這裡與「全部特效」共用同一筆評分和備註。'],
   fresh:['本輪新增特效','FX   /   NEW',fx.filter(i=>i.fresh),'新增的獨立預覽會在這裡集中顯示。與全部特效共用通過、需調整及備註紀錄。'],
   fx:['特效檢視','FX',fx,'自動循環播放可見項目。遊戲模組以固定機位重播，模擬走位、片段與原始素材各自標註。點 ⤢ 放大檢查。'],
@@ -74,7 +73,7 @@ function stop(el){
 }
 function playArt(el,i){
   const videos=[];
-  for(const [path,label] of [[i.url,i.alt?'現行':''],[i.alt,'修訂候選']]){
+  for(const [path,label] of [[i.url,i.alt?(i.baseId?'更新前':'現行'):''],[i.alt,i.baseId?'正式版':'修訂候選']]){
     if(!path)continue;
     const video=path.endsWith('.mp4'), a=document.createElement(video?'video':'a');
     const box=document.createElement('div');box.className='slot';
@@ -86,25 +85,8 @@ function playArt(el,i){
     box.append(a);el.append(box);
     if(label){const tag=document.createElement('span');tag.textContent=label;box.append(tag)}
   }
-  if(i.baseId && i.alt){
-    const [base,layer]=el.querySelectorAll('img'),link=el.closest('article').querySelector('.source');
-    const a=layer.parentElement;
-    a.removeAttribute('href');link.removeAttribute('href');link.textContent='試稿載入中…';
-    layer.style.visibility='hidden';
-    Promise.all([base.decode(),layer.decode()]).then(()=>{
-      if(!a.isConnected)return;
-      const proof=birdProof(base,layer);
-      proof.setAttribute('aria-label',i.name);layer.replaceWith(proof);
-      proof.toBlob(blob=>{
-        if(!a.isConnected||!blob)return;
-        a.href=link.href=URL.createObjectURL(blob);link.textContent='開啟試稿原尺寸 ↗';
-        url=a.href;
-      });
-    }).catch(()=>{if(a.isConnected)link.textContent='試稿未載入，請重新整理。'});
-  }
-  let url;
   const apply=fn=>videos.forEach(fn);
-  return Object.assign(()=>{if(url)URL.revokeObjectURL(url);apply(v=>{v.pause();v.removeAttribute('src');v.load()})},{
+  return Object.assign(()=>{apply(v=>{v.pause();v.removeAttribute('src');v.load()})},{
     pause:(p=true)=>apply(v=>p?v.pause():v.play().catch(()=>{})),speed:n=>apply(v=>v.playbackRate=n),
     replay:()=>apply(v=>{v.currentTime=0;v.play().catch(()=>{})})
   });
@@ -137,7 +119,7 @@ function refresh(i){
 }
 function card(i,detail=false){
   const a=document.createElement('article');a.dataset.id=i.id;
-  if(i.url)a.className='art';
+  if(i.url)a.className='art'; if(i.url&&i.baseId)a.classList.add(i.source.includes('avatar')?'avatar':'portrait');
   a.innerHTML='<div class="media"><div class="slot player" style="display:flex"></div><div class="flag"></div><button class="maximize" aria-label="放大檢視">⤢</button></div><div class="body"><div class="row"><div><div class="meta"></div><h3></h3></div><div class="tools"><button class="replay">↻ 重播</button></div></div><div class="description"></div><a class="source" target="_blank"></a><div class="votes"><button data-vote="pass">✓ 通過</button><button data-vote="fix">需調整</button><button data-vote="todo">待審</button></div><textarea rows="2" placeholder="備註，例如命中時火光太短…"></textarea></div>';
   const get=s=>a.querySelector(s), player=get('.player');
   get('.flag').textContent=i.kind;get('.meta').textContent=i.group+'  /  '+i.role;

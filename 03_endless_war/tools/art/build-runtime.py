@@ -58,7 +58,7 @@ items.append(('cg_cg19', 'bg', 'cinematics/endless_war_cg19_carnival_v2.png', 'c
 items.append(('bg_loading', 'bg', 'branding/endless_war_loading01_weiyan.png', 'bg/bg_loading.webp', 780, {'q': 72}))
 items.append(('bg_kaiju', 'bg', 'concept/endless_war_kaiju01_city.png', 'bg/bg_kaiju.webp', 1440, {'q': 66}))
 # 石破的對話立繪（AR-042）未交：頭像先從設定圖第一格表情裁切，立繪交件後改回 AVATAR_BOX
-items.append(('avatar_shipo', 'avatar', 'sheet/endless_war_sheet06_shipo_v3_textless.png', 'portraits/avatar_shipo.webp', 128, {'q': 88, 'box': (1232, 1250, 250), 'keyout': True}))
+items.append(('avatar_shipo', 'avatar', 'ar119/avatar_shipo.png', 'portraits/avatar_shipo.webp', 384, {'q': 96, 'box': (627, 627, 1254)}))
 for h, b in AVATAR_BOX.items():
     items.append((f'avatar_{h}', 'avatar', f'cinematics/endless_war_portrait_{h}_neutral.png', f'portraits/avatar_{h}.webp', 128, {'q': 88, 'box': b}))
 

@@ -42,7 +42,7 @@ function fit(ctx,img,aspect,sx=0,sy=0,sw=img.width,sh=img.height){
 async function layer(row,surface){
  const ctx=surface.getContext('2d',{alpha:false}), w=surface.width,h=surface.height;
  backdrop(ctx);
- if(row.type==='kaiju' && row.revision===3)return (await import('../../../js/kaiju/duel-review.js')).reviewLayer(row.move,surface);
+ if(row.type==='kaiju' && (row.revision===3 || (row.revision==null && ['bifang-big','bifang-small','xiangliu-big','paoxiao-small'].includes(row.move))))return (await import('../../../js/kaiju/duel-review.js')).reviewLayer(row.move,surface);
  if(row.type==="extra")return (await import("./extras.js")).makeExtra(row,surface,asset);
  if(row.type==='atlas'){
   const im=await loadImage(row.source);
@@ -154,7 +154,7 @@ export function mount(container,row){
 // simultaneous start, pause, speed changes, and disposal even on slow devices.
 export function mountComparison(container,item) {
   let dead=false, pair=[];
-  const surfaces=['原版','修訂版'].map(label=>{
+  const surfaces=['更新前','正式版'].map(label=>{
     const box=document.createElement('div');box.className='slot';
     const canvas=view(box,'canvas');canvas.width=448;canvas.height=280;
     const tag=document.createElement('span');tag.textContent=label;

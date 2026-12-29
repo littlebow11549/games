@@ -116,6 +116,14 @@ dialog .revision.art .media{height:63dvh}
   dialog .revision .row{flex-wrap:wrap}
 }
 
-.revision.art .media,dialog .revision.art .media{height:auto;aspect-ratio:4}
-.revision.art:is([data-side=left],[data-side=right]) .media{height:auto;aspect-ratio:2}
-@media(max-width:800px){.revision.art .player{flex-direction:column}.revision.art .media,dialog .revision.art .media{aspect-ratio:1}.revision.art .player>.slot+.slot{border-left:none;border-top:1px solid var(--line)}}
+
+.revision.art.avatar .media{height:clamp(190px,23vw,330px)}
+.revision.art.portrait .media{height:clamp(310px,40vw,580px)}
+dialog .revision.art .media{height:64dvh}
+@media(max-width:800px){
+ .revision.art .player{flex-direction:column}
+ .revision.art .player>.slot+.slot{border-left:none;border-top:1px solid var(--line)}
+ .revision.art.portrait .media,dialog .revision.art.portrait .media{height:83dvh}
+ .revision.art.avatar .media,dialog .revision.art.avatar .media{height:60dvh}
+ .revision.art:is([data-side=left],[data-side=right]) .media{height:56dvh}
+}
