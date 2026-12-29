@@ -3,7 +3,7 @@ import { refineSkin, rig4 } from './rig4-weights.js';
 import { auditOn, detailMaterial } from './scene-audit.js';
 import { auditSource } from './terrain-art.js';
 import { startPose, soleSamples, supportFoot } from './pose-transition.js';
-import { repairHeroSkin, releasedMotion, auditMotion, capturePose, discardPose, advancePose, polishMotion, settleMazeActor } from './hero-pose.js';
+import { battlePunches, battleMoves, battleHeading, repairHeroSkin, releasedMotion, auditMotion, capturePose, discardPose, advancePose, polishMotion, settleMazeActor } from './hero-pose.js';
 import { lightHero, spiritInk } from '../combat/spirit-effects.js';
 import { castClips,castCue } from './cast-motion.js';
 // Optional 1-1 visual layer. The dungeon, collision, input and combat still own gameplay.
@@ -448,6 +448,8 @@ function makeBasicAttackClips(hero, model, review) {
 const heroCue = (hero, cue) => {
   const caster = hero.id === 'baizhi';
   const rig=hero.mesh.userData.artHero;
+  if (rig?.battle && cue?.name==='dodge')return ['flame_step',0,1,.083];
+  if (rig?.battle && cue?.skill==='spin_aoe')return ['flame_roundhouse',0,1,.085];
   if (rig?.animatedMaze) {
     const action=castCue(cue);
     return action ? [action,0,1,action==='invoke'?.085:.042] : null;
@@ -523,6 +525,7 @@ export function enableHero(hero, data, review = false, motion = false, candidate
     if (candidate) for (const [name,clip] of clips) {
       if (name==='run' || (hero.id==='yueli' && /^(first|second)$/.test(name)) || /^(punch_right|punch_left|punch_finish|quake|guard|veil|evade)$/.test(name)) clips.set(name,polishMotion(clip));
     }
+    if(candidate)battlePunches(clips,battleMoves(hero,model,limbSolver));
     let left, right;
     model.traverse(node => {
       if (node.isBone && /LeftHand$/i.test(node.name)) left=node;
@@ -547,12 +550,13 @@ export function enableHero(hero, data, review = false, motion = false, candidate
       a.mixer.update(0);
       updateShield(a.shell, 'idle', 0, 0, true);
     }
-    if (!a.on) { a.mixer.stopAllAction(); discardPose(a); a.current = null; a.mode = null; a.cue = null; a.activeFor = 0; a.speed = 0; if (a.mazeStyle || a.support) a.model.position.y=a.restY; a.lift=0; }
+    if (!a.on) { if(a.baseFacing){a.model.quaternion.copy(a.baseFacing);a.heading=null;} a.mixer.stopAllAction(); discardPose(a); a.current = null; a.mode = null; a.cue = null; a.activeFor = 0; a.speed = 0; if (a.mazeStyle || a.support) a.model.position.y=a.restY; a.lift=0; }
   }
 }
 export function tickHero(hero, party, dt) {
   const a = hero.mesh.userData.artHero;
   if (!a?.on) return;
+  battleHeading(a,hero,party,dt);
   const cue = hero.artCue, newCue = cue !== a.cue;
   if (newCue) {
     a.cue = cue;
@@ -593,18 +597,16 @@ export function tickHero(hero, party, dt) {
   if (mode !== a.mode || (hasCue && newCue)) {
     const requested = hasCue ? spec[0] : mode;
     const raw = a.clips.has(requested) ? requested : (hasCue && cue.name === 'attack' && a.clips.has('chop') ? 'chop' : 'idle');
-    const clip = a.clips.get(raw);
+    const clip = (a.battle && a.clips.get('battle_'+raw)) || a.clips.get(raw);
     if (!clip) return;
     const next = a.mixer.clipAction(clip);
     const blend = a.auditMotion && a.mode==='dodge' && a.mazeStyle==='rock' ? .115 : (hasCue ? spec[3] : null) ?? (mode === 'run' ? .13 : .16);
     if(a.mazeStyle && !a.current) a.mixer.stopAllAction();
     const contact = a.review && hasCue && mode==='attack' && (cue.contact || hero.id==='baizhi') && a.clips.has('link_cast');
-    // Keep uninterrupted fades and their authored timing. Only replace a
-    // restart or an unfinished blend, where fadeOut would jump back to 1.
-    const snapshot = a.auditMotion && a.current && !contact &&
-      (a.current===next || a.mixer.stats.actions.inUse>1);
+    // Blend from the visible pose on restarts, interrupted fades and battle cuts.
+    const snapshot = a.auditMotion && a.current && (a.battle || (!contact && (a.current===next || a.mixer.stats.actions.inUse>1)));
     if (a.auditMotion) a.retiring=null;
-    if (snapshot) capturePose(a,Math.max(blend,.08));
+    if (snapshot) capturePose(a,Math.max(blend,a.battle ? (contact?.072:.092) : .08));
     next.reset().setEffectiveWeight(1).setEffectiveTimeScale(1);
     if (hasCue) {
       const [_, first, last] = raw !== requested && raw === 'chop' ? ['chop',1.91,2.82] : spec;
@@ -617,12 +619,10 @@ export function tickHero(hero, party, dt) {
       next.setLoop(THREE.LoopRepeat, Infinity);
       next.clampWhenFinished = false;
     }
-    // Damage resolves on input. Show extension during the same hit-stop,
-    // instead of freezing a wind-up and striking air after the victim recoils.
+    // Damage resolves on input. Preserve the contact beat when seeking.
     if (contact) {
-      if (a.poseBlend) a.poseBlend.age=a.poseBlend.duration;
-      a.mixer.stopAllAction();
-      next.reset().setLoop(THREE.LoopOnce,1).setEffectiveWeight(1);
+      if (!snapshot) { if (a.poseBlend) a.poseBlend.age=a.poseBlend.duration; a.mixer.stopAllAction(); }
+      next.reset().setLoop(THREE.LoopOnce,1).setEffectiveWeight(snapshot?0:1);
       next.clampWhenFinished=true;
       next.time=hero.id==='baizhi' ? (cue.step===2 ? .40 : .33) : (cue.heavy ? .45 : .38);
       next.setEffectiveTimeScale((1-next.time)/a.activeFor).play();

@@ -1,7 +1,7 @@
 import { mergeGeometries } from '../../vendor/three/utils/BufferGeometryUtils.js';
 import { finishScenery } from './maze-surfaces.js';
 import { district } from './district.js';
-import { serviceTier, dressFoundations, shoreRelief } from './city-props.js';
+import { serviceTier, dressFoundations, shoreRelief, prepareCityView } from './city-props.js';
 import { terrainMap } from './terrain-maps.js';
 import { makeCurrent, water } from './tide-surface.js';
 import { contactShadows } from './contact-shadows.js';
@@ -90,13 +90,73 @@ function deckLights(map) {
   return {lamps,tex};
 }
 
+// The existing room plate is composited after PBR lighting. Relight that layer
+// in linear space, sharing its material, samples and draw with the city floor.
+// All distances are in metres on the ground. Keep the effects off the bridges.
+function battleLighting(reactor, room) {
+  return `
+    vec2 localDeck=deck-vec2(${room.cx.toFixed(3)},${room.cz.toFixed(3)});
+    vec2 margin=vec2(${(room.w/2).toFixed(3)},${(room.h/2).toFixed(3)})-abs(localDeck);
+    float bank=min(margin.x,margin.y);
+    if(bank>0.) {
+      float metal=smoothstep(.012,.16,plate.r-plate.b*.79);
+      float polish=clamp(.26+.44*wet+.27*pit+.32*metal,0.,1.);
+      // Vary the direction of the sheen across worn plates, without adding
+      // screen-space grain or a second detail sampler.
+      float facets=clamp(.62+aggregate*.55+.32*(dust-.5),.55,1.18);
+      vec2 d=localDeck;
+      float shaft=abs(d.x-.53*d.y+1.52);
+      float windowLight=(1.-smoothstep(.9,4.75,shaft))*(1.-.67*shade);
+      float occlusion=.36+.64*smoothstep(.1,3.65,bank);
+      float core=1.-smoothstep(.4,8.,abs(d.x));
+      vec3 iron=plate*vec3(.29,.37,.48)*(.55+.43*core);
+      vec3 trim=plate*vec3(1.28,.94,.64);
+      vec3 body=mix(iron,trim,metal);
+      vec3 lantern=vec3(1.,.325,.055);
+      vec3 skyTint=vec3(.05,.62,1.);
+      ${reactor ? `
+        // The bronze heat exchanger lights the floor on both sides of its rim.
+        float rim=abs(length(d)-4.312);
+        float line=1.-smoothstep(.05,.28,rim);
+        float furnace=1.-smoothstep(.21,2.75,rim);
+        float pipes=1.-smoothstep(.06,1.7,abs(abs(d.y)-1.6));
+        furnace+=pipes*smoothstep(5.8,7.,abs(d.x))*.61;
+        vec3 spill=lantern*(furnace*.52+line*.74);
+        spill+=skyTint*.30*windowLight;
+        body+=heat*.78;
+      ` : `
+        // Follow the station's two inset tracks through their switch points.
+        float lane=4.27-1.82*clamp((abs(d.y)-3.51)/1.68,0.,1.);
+        vec2 bulb=vec2(abs(d.x)-lane,min(abs(abs(d.y)-1.79),abs(abs(d.y)-5.5)));
+        float pool=1.-smoothstep(.12,2.45,length(bulb*vec2(1.,.76)));
+        float reflection=1.-smoothstep(.03,.53,abs(bulb.x+.12*(aggregate-.5)));
+        vec3 spill=mix(skyTint,lantern,smoothstep(-.7,.7,d.y))*
+            (.51*pool*pool+.74*reflection*pool);
+        spill+=vec3(.10,.51,.69)*windowLight*.64;
+        // Amber reflections under suspended fixtures and along the south rails.
+        vec2 lampDelta=vec2(abs(d.x)-4.43,d.y+2.36-sign(d.x)*1.16);
+        float lampPool=1.-smoothstep(.25,4.8,length(lampDelta*vec2(1.27,.80)));
+        spill+=lantern*(lampPool*lampPool*1.34+pool*.35*step(0.,d.y));
+      `}
+      float gleam=polish*(.1+streak*streak)*(.60+.40*facets);
+      vec3 patina=body*facets*(.77+.57*windowLight+.17*lit);
+      patina+=spill*(.13+gleam+plate*vec3(.89,.52,.44));
+      patina+=glow*(.22+.82*gleam);
+      outgoingLight=mix(outgoingLight,patina*occlusion,smoothstep(0.,.56,bank)*.95);
+    }
+  `;
+}
+
 // Keep the baked hex tiles. A broken band of skylights throws long, interrupted
 // shadows; water stains and soot vary in world space, not with the camera.
 function daylight(mesh, reactor, clock, tex, map,art) {
   // Room-local UVs keep the seal centred on each plaza. The outer catwalks keep their baked surface.
   const bounds=map.rooms.map(r=>new THREE.Vector4(r.x0,r.z0,1/r.w,1/r.h));
   const mat = mesh.material = mesh.material.clone();
-  mat.customProgramCacheKey = () => 'city-deck-' + Number(reactor);
+  const query = new URLSearchParams(globalThis.location?.search);
+  const room = query.get('look')==='film' && query.get('battle')==='1' &&
+    map.byId[reactor?'boss':'plaza'];
+  mat.customProgramCacheKey = () => 'city-deck-' + Number(reactor) + (room?'-battle':'');
   mat.onBeforeCompile = s => {
     s.uniforms.uCityTime = clock;
     s.uniforms.uPlate={value:art};
@@ -179,6 +239,7 @@ function daylight(mesh, reactor, clock, tex, map,art) {
         vec3 surface=plate*(.64+.46*lit+.23*sun)+glow*.138;
         surface*=1.-.68*lamps.g;
         outgoingLight=mix(outgoingLight,surface,.87)+${reactor?'heat*.71':'plate*vec3(.08,.077,.045)'};
+        ${room?battleLighting(reactor,room):''}
       }
       #include <opaque_fragment>
     `);
@@ -533,7 +594,10 @@ export function installCity(stage) {
   }
   scene.add(group);
   finishScenery(stage,scene,o=>{owned.push(o);return o;});
+  const flags=new URLSearchParams(globalThis.location?.search);
+  const updateView=flags.get('look')==='film' && flags.get('battle')==='1' ? prepareCityView(group) : null;
   return {
+    updateView,
     update(dt){const hero=stage.g.party.active;rim.position.set(hero.x-.81,2.5,hero.z+.44);shadows.update();updateDistrict();updateShutters();if(!stage.g.reduceMotion)clock.value+=dt;},
     dispose(){if(stage.g.camRig.city===stage)stage.g.camRig.city=null;group.removeFromParent();for(const item of owned)item.dispose();},
   };

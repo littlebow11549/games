@@ -952,3 +952,7 @@ User authorized default for three target rooms only. 20261227ar107v2; rollback s
 
 ### EW-AUDIT.3.6｜3D 人物與過場對照　2026-12-29
 總監與角色美術、材質實裝、獨立驗收於 release/ew-four 進行。依本輪需求，對照 r33 正式與既有 CG02、CG03、CG08、CG13、六人立繪。採 Three.js 材質打光指引、E42 法線驗證及分階光影、E53 同鏡位比對與 VIS-01。優先處理分面、灰暗、臉部及衣甲無層次，對照 1-1、1-2、4-2 實際模型。同場同動作，檢查手機尺寸、描邊、亮度、受擊、骨架與繪製成本。保留原始貼圖、UI、原動作與插畫，不重新生成、不將正面插畫誤當 UV。本輪為可試玩候選，尚未核准切換正式預設。
+
+### EW-AUDIT.3.8 A–C｜站前廣場及反應爐中庭戰鬥樣板　2026-12-29
+
+依 [兩關執行單](../docs/handoffs/ew-audit-r8/README.md) 收件 M24、M25。總監 ew_director 負責場景，效能載入與程式骨架 Codex，角色 heroes4，特效 art_runtime3，獨立驗收 ew38_qa，中央統籌於 release/ew-four。採 E53 同路線與取樣時鐘分離、E47 中斷銜接、E42 角色受光與 VIS-01 原鏡頭。以既有紋理與原骨架做試玩，不重畫插圖、不添下載與戰鬥碰撞。先以測試入口比較繪製量、血量、技能、人物轉角、落腳與敵方預警，再以實體手機重測首發及重播。保留既有外觀與設定集，試玩通過才評估擴大。見 [r35 記錄](../docs/handoffs/ew-audit-r9/README.md)。

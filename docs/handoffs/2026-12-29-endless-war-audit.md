@@ -131,3 +131,11 @@ Chromium 桌面及 390 像素視窗，搜尋、篩選、放大、翻頁、備註
 ## 貼到新對話
 
 接手 littlebow11549/games 預設 claude/fervent-ride-4h0vjm 的無盡之戰 EW-AUDIT.3.8A。先 fetch 並讀 AGENTS.md、game-library/README.md、本交接與 ew-audit-r8/README.md，再量 1-1、1-2 雙外觀。未驗收手機，不改正式預設、插畫、介面與戰鬥規則，不扣點。
+
+## EW-AUDIT.3.8 A–C r35
+
+[兩關戰鬥試玩、重播與實測資料](ew-audit-r9/README.md)。衛焰反向閃避、迴踢、拳光及朱厭危險區先做在雙開關試玩。先前的手機基準測試仍待實體裝置。未動插畫、正式外觀與戰鬥規則。
+
+## 貼到新對話
+
+接手無盡之戰 r35。先 fetch 並讀 AGENTS.md、game-library/README.md、docs/HANDOFF.md 和 ew-audit-r9/README.md。沿用預設與 look=film&battle=1，先測真機首發與重播、確認玩家意見，再決定是否擴至其餘關卡。保留插畫、正常入口與存檔，不扣點。

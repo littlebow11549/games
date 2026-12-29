@@ -246,3 +246,118 @@ export function repairHeroSkin(model,id) {
     mesh.geometry=geo;
   });
 }
+
+// EW-AUDIT.3.8B. Bake a low directional step and a right-leg sweep once
+// per preview rig. Keep the existing lengths, ankle orientation and root.
+export function battleMoves(hero,model,limbSolver){
+  if(hero.id!=='weiyan'||typeof location==='undefined')return [];
+  const flags=new URLSearchParams(location.search);
+  if(flags.get('look')!=='film'||flags.get('battle')!=='1')return [];
+  const bones=new Map();
+  model.traverse(b=>{if(b.isBone)bones.set(b.name.replace(/^mixamorig:?/i,''),b);});
+  const hips=bones.get('Hips'),chest=bones.get('Spine2'),spine=bones.get('Spine1');
+  const chains=names=>['Left','Right'].map(side=>names.map(k=>bones.get(side+k)));
+  const legs=chains(['UpLeg','Leg','Foot']),arms=chains(['Arm','ForeArm','Hand']);
+  const keys=[hips,chest,spine,...legs.flat(),...arms.flat()];
+  if(!keys.every(Boolean))return [];
+  const vec=(x,y,z)=>new THREE.Vector3(x,y,z);
+  const quat=()=>new THREE.Quaternion(), root=model.getWorldQuaternion(quat());
+  const {solve,pos}=limbSolver(model,root);
+  const rest=hips.position.clone(),bind=keys.map(b=>b.quaternion.clone());
+  const sole=legs.map(l=>l[2].getWorldQuaternion(quat()));
+  const ground=legs.map(l=>pos(l[2]));
+  const rotate=(bone,yaw,pitch)=>{
+    const q=bone.parent.getWorldQuaternion(quat()).invert().multiply(root);
+    const delta=quat().setFromEuler(new THREE.Euler(pitch,yaw,0,'YXZ'));
+    bone.quaternion.premultiply(q.clone().multiply(delta).multiply(q.invert()));
+    bone.updateWorldMatrix(false,true);
+  };
+  const reset=()=>{
+    keys.forEach((b,i)=>b.quaternion.copy(bind[i]));
+    hips.position.copy(rest);
+    model.updateWorldMatrix(true,true);
+  };
+  function bake(kick){
+    const time=Array.from({length:33},(_,i)=>i/32), xyz=[], samples=keys.map(()=>[]);
+    for(const t of time){
+      reset();
+      const step=(a,b)=>THREE.MathUtils.smoothstep(t,a,b);
+      const load=step(0,.27)*(1-step(.31,.64));
+      const push=step(.16,.51)*(1-step(.57,.97));
+      const lift=step(.04,.39)*(1-step(.63,.98));
+      const sweep=step(.23,.76);
+      const delta=kick ? vec(.105*lift,-.042-.043*load,-.045*lift) :
+        vec(-.035*load,-.045-.113*lift,.083*push);
+      hips.position.add(hips.parent.worldToLocal(model.localToWorld(delta))
+        .sub(hips.parent.worldToLocal(model.localToWorld(vec(0,0,0)))));
+      rotate(hips,kick ? -.26*load+.51*push : -.20*push,0);
+      rotate(spine,kick ? .25*load-.36*push : .22*push,kick ? -.17*push : .27*lift);
+      rotate(chest,kick ? -.22*push : .14*lift,kick ? -.10*push : .16*lift);
+      for(let i=0;i<2;i++){
+        const side=i?-1:1, foot=legs[i][2];
+        const target=ground[i].clone(), pole=vec(.26*side,0,1);
+        if(kick&&i){
+          // Chamber to the outside, extend through the arc, then retract.
+          target.add(vec((-.23+.54*sweep)*lift,.58*lift+.065*push,.31*lift+.49*push));
+          pole.set(-.26-.48*lift,.78*lift,1-.80*lift);
+        }else if(!kick){
+          target.add(vec(0,i?.067*load:.065*push,side*(.16*push-.085*load)));
+        }
+        solve(legs[i],target,pole);
+        foot.quaternion.copy(foot.parent.getWorldQuaternion(quat()).invert().multiply(sole[i]));
+        if(kick&&i)rotate(foot,-.26*lift,.34*lift);
+        // Keep bent elbows in guard while the leading arm counterbalances.
+        rotate(arms[i][0],side*(kick?.30*push:.12*lift),side*(kick?.16*load:.31*push));
+        rotate(arms[i][1],side*.12*lift,-.18*lift);
+      }
+      xyz.push(...hips.position.toArray());
+      keys.forEach((b,i)=>samples[i].push(...b.quaternion.toArray()));
+    }
+    reset();
+    const tracks=keys.map((b,i)=>new THREE.QuaternionKeyframeTrack(b.name+'.quaternion',time,samples[i]));
+    tracks.push(new THREE.VectorKeyframeTrack(hips.name+'.position',time,xyz));
+    return new THREE.AnimationClip(kick?'flame_roundhouse':'flame_step',1,tracks);
+  }
+  return [bake(false),bake(true)];
+}
+
+export function battlePunches(clips,moves){
+  for(const c of moves)clips.set(c.name,c);
+  if(!clips.has('flame_step'))return;
+  for(const [name,original] of clips){
+    if(!name.startsWith('punch_') && !name.startsWith('flame_'))continue;
+    const clip=original.clone();
+    for(const track of clip.tracks){
+      if(!/(Arm|Hand|Foot|Leg)\.quaternion$/.test(track.name))continue;
+      const q=new THREE.Quaternion(),a=q.clone(),b=q.clone();
+      for(let pass=0;pass<4;pass++){
+        const source=track.values.slice();
+        for(let i=4;i<source.length-4;i+=4){
+          q.fromArray(source,i).normalize();
+          a.fromArray(source,i-4).normalize();
+          b.fromArray(source,i+4).normalize();
+          q.slerp(a.slerp(b,.5),.52).normalize().toArray(track.values,i);
+        }
+      }
+    }
+    clips.set('battle_'+name,clip);
+  }
+}
+
+// The Party root remains authoritative for targeting, FX and hit tests.
+// Limit only the model's visible heading, along the shortest arc.
+export function battleHeading(a,hero,party,dt){
+  if(!a.clips.has('flame_step'))return;
+  a.battle=(party.g.stage?.id==='1-1'||party.g.stage?.id==='1-2')&&!party.g.reduceMotion;
+  if(!a.battle||!a.on){
+    if(a.baseFacing)a.model.quaternion.copy(a.baseFacing);
+    a.heading=null;return;
+  }
+  const yaw=hero.mesh.rotation.y;
+  a.baseFacing??=a.model.quaternion.clone();
+  a.heading??=yaw;
+  const delta=Math.atan2(Math.sin(yaw-a.heading),Math.cos(yaw-a.heading));
+  a.heading+=THREE.MathUtils.clamp(delta,-18*dt,18*dt);
+  a.model.quaternion.copy(a.baseFacing);
+  a.model.rotateY(a.heading-yaw);
+}
