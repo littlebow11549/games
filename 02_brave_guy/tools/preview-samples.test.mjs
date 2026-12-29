@@ -195,4 +195,6 @@ test('walls behind lifts, counters and tall furniture are solid; windows elsewhe
   assert.equal(b.North.cores.length,1);assert.ok(b.North.cores[0][2]>=.6&&b.North.cores[0][2]<1.2,'the shaft reaches the lift but not its doors');
   assert.ok(Math.abs(b.East.cores[0][2]-2.47)<.01,'the wall reaches the back of the counter');assert.deepEqual(b.East.plain[0].map(v=>+v.toFixed(2)),[10.05,13.95]);
   assert.equal(b.West.plain.length,1);assert.equal(b.West.cores.length,0);assert.equal(b.South.plain.length,0);assert.equal(taken.length,2);
+  // Asked for more than once: nothing with doors ever stands in front of a window, even when a target picture shows it.
+  for(const glb of['elevator','gold-counter'])assert.deepEqual(backing([{glb:`eye-props/${glb}.glb`,x:0,z:-9.1,hw:2.7,hd:.5,h:3.2}],rect).North.plain.length,1,glb);
 });

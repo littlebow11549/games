@@ -7,12 +7,12 @@ import {campusLayout,mapPoint,routeRings,bellBase} from '../stage-art/campus-rou
 import {makeCampusEncounters} from '../stage-art/route-data.js?v=20261226duo';
 import {rng,inRing,normals,strip,dark,shapeOf,cards,barkTexture,bush,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
-import {YARD_LOOKS} from './yard-looks.js?v=20261229gold1';
-import {shared,resetShared,setMood,setDusk,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261229gold1';
+import {YARD_LOOKS} from './yard-looks.js?v=20261229gold2';
+import {shared,resetShared,setMood,setDusk,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261229gold2';
 
-import {MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261229gold1';
-import {loadSceneArt} from './scene-art-v2.js?v=20261229gold1';
-import {dressCampusAtmosphere} from './scene-atmosphere-v2.js?v=20261229gold1';
+import {MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261229gold2';
+import {loadSceneArt} from './scene-art-v2.js?v=20261229gold2';
+import {dressCampusAtmosphere} from './scene-atmosphere-v2.js?v=20261229gold2';
 
 const base=new URL('../../assets/runtime/stage-art/campus-view/',import.meta.url);
 const url=f=>new URL(f,base).href;

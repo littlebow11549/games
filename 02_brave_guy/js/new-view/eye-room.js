@@ -182,7 +182,8 @@ export function surfaceTexture(kind,color,accent='#ffffff'){
 }
 // Which stretches of wall have tall furniture in front of them. A lift needs its shaft and a counter its pipes,
 // so those two get a block of wall reaching their back; nothing is lined up inside it.
-const SHAFT=/elevator|kitchenette|pantry/,OPEN=/gold-counter|crystal|partition|frosted|rail|city-window|dorm-window|gate|planter/;
+// OPEN lists what may have a window behind it. Never add anything with doors, whatever the target picture shows.
+const SHAFT=/elevator|kitchenette|pantry/,OPEN=/crystal|partition|frosted|rail|city-window|dorm-window|gate|planter/;
 export function backing(items,[x0,z0,x1,z1],taken=[]){
   const out={North:{plain:[],cores:[]},South:{plain:[],cores:[]},West:{plain:[],cores:[]},East:{plain:[],cores:[]}};
   for(const o of items){
