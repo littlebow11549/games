@@ -58,6 +58,10 @@ void main() {
     float d=dot(corner,corner);
     if(d>.24+.73*coarse+.38*fine) discard;
     col*=(.87+.47*corner.y-.17*d)*(.41+.73*fine+.41*coarse);
+    #ifdef TAIPEI_SURVEY
+      vec3 rainlight=mix(vec3(.014,.04,.047),vec3(.07,.118,.063),phase);
+      col=col*1.92+rainlight*(.24+.67*fine+.58*max(0.,corner.y));
+    #endif
   } else if(kind>1.5 && kind<2.5) {
     float strip=fract(corner.y*21.+abs(corner.x)*.5);
     if(abs(corner.x)>.35 && strip<.21) discard;
@@ -184,7 +188,8 @@ function forestBatch(ctx,palm,limit,quality=ctx.quality) {
   geo.setAttribute('species',new T.InterleavedBufferAttribute(buf,4,4));
   geo.instanceCount=0;
   const shade=shadeBatch(ctx,geo.attributes.grove);
-  const paint=ctx.mat.shader('Street canopy',vert,frag,{side:T.DoubleSide,alphaTest:.5});
+  const paint=ctx.mat.shader('Street canopy',vert,frag,{side:T.DoubleSide,alphaTest:.5,
+    defines:ctx.mapped?{TAIPEI_SURVEY:1}:{}});
   const mesh=new T.Mesh(geo,paint);
   mesh.name=palm?'Fan palms':'Boulevard, blossom and hillside groves';
   mesh.frustumCulled=false;
@@ -325,7 +330,9 @@ export function trees(ctx) {
   // Resolve these once instead of re-querying the tower girders every refresh.
   function seedTree(x,z,h,kind) {
     const y=field.heightAt(x,z);
-    if(ctx.mapped&&field.land(x,z)>175)return null;
+    if(ctx.mapped&&(field.land(x,z)>175||
+      // Avoid canopies on top of low roofs and across elevated decks.
+      collision.probe(x,y+2.25,z,1.2)||collision.probe(x,y+h*.55,z,1.35)))return null;
     if(y<(id==='taipei'?1:2) || collision.probe(x,y+h*.7,z,1.1))return null;
     if(collision.probe(x,y+h,z,1.6))return null;
     const phase=hash(floor(x),floor(z),seed+106),options=palette[kind];
@@ -360,13 +367,14 @@ export function trees(ctx) {
         const y=field.heightAt(px,pz);
         if(y<1 || y>1460 || (px-x)**2+(pz-z)**2>range**2)continue;
         const hilly=y>5.2;
-        const groups=ctx.mapped?(field.land(px,pz)<110?39:hilly?19:7):hilly?8:6;
+        const groups=ctx.mapped?(field.land(px,pz)<110?66:hilly?30:11):hilly?8:6;
         for(let k=0;k<groups;k++) {
-          const u=hash(i*8+k,j,seed+7),v=hash(i*8+k,j,seed+13);
-          if(u<.19)continue;
+          const row=i*(ctx.mapped?74:8)+k;
+          const u=hash(row,j,seed+7),v=hash(row,j,seed+13);
+          if(u<.19&&!ctx.mapped)continue;
           const offset=15+v*(block-30);
           const s=u>.56?12:-12;
-          const h=8+10*u;
+          const h=ctx.mapped?6+9*hash(row,j,seed+47):8+10*u;
           const woody=id==='hollywood'&& !hilly ? 'palm' : id==='tokyo'&&k<3?'blossom':'oak';
           if(hilly||ctx.mapped)plant(px+u*block,pz+v*block,h,id==='hollywood'?'brush':'oak');
           else if(k%2)plant(px+offset,pz+s,h,woody);

@@ -21,6 +21,16 @@ export async function geoField(read=zipped){
      terrain.byteLength!==8+side*side*2)throw Error('Unknown Taipei data format');
   const classes=new Uint8Array(city,16,cells);
   const masks=new Uint8Array(city,16+cells,cells);
+  // Two low, unclassified holes in the Tamsui polygon lie directly in the
+  // launch corridor. Keep them in the downloadable ODbL dataset but treat
+  // the small bars as inundated at this game tide, for both physics and mesh.
+  const metre=2*extent/n;
+  for(let z=-1197;z<=-909;z+=metre)for(let x=-2553;x<=-2271;x+=metre){
+    const k=(x+extent-metre*.5)/metre+n*((z+extent-metre*.5)/metre);
+    const side=(x+2493)*.854+(z+910)*.521;
+    const along=(x+2493)*.521-(z+910)*.854;
+    if(Math.abs(side)<82&&along>=0&&along<370&&classes[k]===149)classes[k]=0;
+  }
   const source=new Uint16Array(terrain,8);
   const base=16+cells*2;
   const records=new DataView(city,base,count*14),lines=new DataView(city,base+count*14);

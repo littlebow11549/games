@@ -2,14 +2,15 @@
 // the freshly initialized free-camera review folder. No network or score claims.
 const {launch,newPage,out,origin}=require('./browser.cjs');
 const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
-const build=process.env.SR_BUILD||'R4.3',quality=process.env.SR_QUALITY||'medium';
+const geographic=!!process.env.SR_GEO;
+const build=process.env.SR_BUILD||(geographic?'SR-06.2':'R4.3'),quality=process.env.SR_QUALITY||'medium';
 const write=(file,data)=>fs.writeFileSync(path.join(out,file),data);
 (async()=>{
  const b=await launch(),records=[];
  try{
    const {page,errors}=await newPage(b,768,432);
    page.setDefaultTimeout(200000);
-   await page.goto(origin+'05_skybound_riders/flight/?dev=all&from=high&lang=zh-Hant&view=first&quality='+quality);
+   await page.goto(origin+'05_skybound_riders/flight/?dev=all&from=high&lang=zh-Hant&view=first&quality='+quality+(geographic?'&map=streets':''));
    await page.waitForFunction(()=>window.srAir?.phase==='ready');
    await page.evaluate(()=>{srAir.freeze();srAir.settings.audio=false;srAir.session.options.reduced=false;srAir.settings.reduced=false;srAir.start();});
    const shots=['鏡位,位置,相對朝向,XYZ,俯仰角,垂直FOV,繪圖尺寸,光照時間,核定圖,實拍圖,失敗項'];
@@ -48,7 +49,7 @@ const write=(file,data)=>fs.writeFileSync(path.join(out,file),data);
      }
    }
    write('shots.csv','\ufeff'+shots.join('\n')+'\n');
-   write('frames.json',JSON.stringify({build,quality,renderer:'Chromium WebGL 2 software',physical:false,records},null,2)+'\n');
+   write('frames.json',JSON.stringify({build,quality,renderer:'Chromium WebGL 2 software',physical:false,geographic,records},null,2)+'\n');
    assert.equal(records.length,24);
  }finally{await b.close()}
 })().catch(e=>{console.error(e.stack);process.exitCode=1});

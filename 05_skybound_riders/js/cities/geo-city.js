@@ -2,6 +2,7 @@ import * as THREE from '../../vendor/three/three.module.js';
 import {geoField} from './geo-field.js';
 import {mappedTerrain} from './geo-terrain.js';
 import {mappedBlocks} from './geo-blocks.js';
+import {roadways} from './geo-roads.js';
 import {profiles} from './profiles.js';
 import {tower,stadium} from './taipei.js';
 import {cityMaterials} from './materials.js';
@@ -42,6 +43,7 @@ export async function mappedTaipei(quality='medium',seed=45291,read){
   // centrelines. Deck construction, lighting, piers and clearance are illustrative.
   express(ctx,'Zhongxiao · river span',-2493,23,-910,976,-.548,36,'girder');
   const crossings=ctx.routes.slice();
+  const roads=await roadways(ctx);
   traffic(ctx);beacons(ctx);
   const grove=trees(ctx);
   const spawn=mappedStarts[0];
@@ -49,14 +51,14 @@ export async function mappedTaipei(quality='medium',seed=45291,read){
   function update({time=0,x,z,reduced=false}){
     mat.clock.value=reduced?0:time;
     floor.update(x,z);
-    blocks.update(x,z);
+    blocks.update(x,z);roads.update(x,z);
     grove.update(x,z);
   }
   function probe(x,y,z,r=1){
     return collision.probe(x,y,z,r)||grove.probe(x,y,z,r);
   }
   function dispose(){
-    root.removeFromParent();blocks.dispose();grove.dispose();floor.dispose();
+    root.removeFromParent();blocks.dispose();roads.dispose();grove.dispose();floor.dispose();
     const materials=new Set();
     root.traverse(o=>{o.geometry?.dispose();if(o.material)materials.add(o.material);});
     for(const m of materials)m.dispose();
@@ -64,5 +66,5 @@ export async function mappedTaipei(quality='medium',seed=45291,read){
   }
   update(spawn);
   return {root,radius:11760,spawn,places,departures:mappedStarts,crossings,heightAt:field.heightAt,
-    nearWater:field.nearWater,probe,update,dispose,count:blocks.num,routeCount:field.routes};
+    nearWater:field.nearWater,probe,update,dispose,count:blocks.num,routeCount:field.routes,roads:{surface:roads.surface,decks:roads.decks,piers:roads.piers}};
 }

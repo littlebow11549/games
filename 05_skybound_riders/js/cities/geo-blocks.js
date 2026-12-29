@@ -25,7 +25,7 @@ void main(){
   gl_Position=projectionMatrix*mvPosition;
   #include <fog_vertex>
   #ifdef USE_FOG
-    vFogDepth=length(mvPosition.xyz)*1.32;
+    vFogDepth=length(mvPosition.xyz)*1.03;
   #endif
 }`;
 const fragment=`
@@ -54,7 +54,12 @@ void main(){
     float acCover=(1.-smoothstep(.132,.156,ac.x))*(1.-smoothstep(.17,.192,ac.y));
     col=mix(col,vec3(.142,.174,.184),acCover*.56);
     col*=.88+.12*smoothstep(.01,.054,min(seam.x,seam.y));
-    col+=vec3(.024,.036,.069)*seed;
+    vec2 roofEdge=abs(fract(panel/vec2(18.3,26.5)+.23)-.5);
+    float unit=(1.-smoothstep(.12,.138,roofEdge.x))*(1.-smoothstep(.17,.191,roofEdge.y));
+    float grille=.5+.5*cos(panel.y*3.2);
+    col=mix(col,vec3(.031,.052,.075)*(.55+.45*grille),unit*.68);
+    col*=.74;
+    col+=vec3(.016,.024,.043)*seed;
   }else{
     col=facade(world,n,panel,base,kind,seed);
     col*=vec3(.94,.967,1.)*(.39+.54*smoothstep(0.,13.,spec.w*spec.z)+.052*seed);
@@ -64,9 +69,13 @@ void main(){
     col*=1.-.24*louvre;
     col+=rim*illuminated*mix(vec3(.86,.47,.205),vec3(.21,.6,.91),step(.746,seed));
     col+=.044*incident(n)*smoothstep(.24,.92,spec.z);
-    col+=vec3(.019,.031,.053);
+    float windows=texture2D(panes,(panel+floor(seed*vec2(39.,61.)))*(1./32.)).r;
+    col+=vec3(.009,.016,.036)+windows*vec3(1.25,.562,.194)*(.69+.62*seed);
+    vec3 gold=vec3(.94,.47,.16);
+    float lamps=smoothstep(.19,.62,seed)*(1.-smoothstep(.04,.86,spec.z));
+    col+=gold*(.019+.043*seed)*lamps;
   }
-  col=mix(col,vec3(.193,.167,.187),smoothstep(200.,5160.,d)*.5);
+  col=mix(col,vec3(.193,.167,.187),smoothstep(510.,6090.,d)*.31);
   gl_FragColor=vec4(col,1.);
   ${finish}
 }`;

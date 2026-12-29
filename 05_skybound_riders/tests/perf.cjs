@@ -3,12 +3,12 @@ const {launch,newPage,origin,out}=require('./browser.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const targets=[['desktop',1280,720,60,'medium'],['portrait',390,844,30,'low'],['landscape',844,390,30,'low']];
 const frames=Math.max(8,+(process.env.SR_FRAMES||20)),tag=process.env.SR_TAG||'r2';
-const map=process.env.SR_MAP||'taipei';
+const map=process.env.SR_GEO?'streets':process.env.SR_MAP||'taipei';
 const study=!!process.env.SR_STUDY;
 const start=process.env.SR_FROM||'high';
 const measure=async (p,params)=>{
   if(study){
-    await p.goto(origin+'05_skybound_riders/flight/?dev=all&view='+params.view+'&quality='+params.quality+'&from='+start);
+    await p.goto(origin+'05_skybound_riders/flight/?dev=all&view='+params.view+'&quality='+params.quality+'&from='+start+(map==='streets'?'&map=streets':''));
     await p.waitForFunction(()=>document.body.dataset.phase==='ready',null,{timeout:160000});
     await p.evaluate(()=>{srAir.settings.reduced=false;srAir.session.options.reduced=false;});
     await p.locator('[data-action=start]').click({timeout:120000});

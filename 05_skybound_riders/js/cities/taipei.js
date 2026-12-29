@@ -21,6 +21,23 @@ export function tower(ctx,x=76,z=76) {
   a.box(x+59,17,z-5,113,26,140,0x788590,-2);
   c.box(x+59,4,z-5,113,140,30);
   for(let i=0;i<3;i++) a.box(x+59,12+i*9,z-5,116,1.5,143,trim,.42);
+  if(ctx.mapped){
+    // Glazed skylights and continuous parapets break up the broad podium roof.
+    a.box(x+59,30.85,z-5,112,.3,139,0x46515c,.18);
+    for(const side of [-1,1]){
+      a.box(x+59,31.25,z-5+side*69,113,.75,1.5,0xb58e61,.94);
+      a.box(x+59+side*56,31.25,z-5,1.3,.75,138,0xabab9e,.89);
+    }
+    for(let bay=0;bay<3;bay++){
+      const sx=x+67+bay*17;
+      a.box(sx,31.25,z-7,14,.72,78,0x527e89,.27);
+      for(let rib=-6;rib<=6;rib++)a.box(sx,31.8,z-7+rib*6,14.4,.62,.75,0x78858a,.35);
+      for(const side of [-1,1])a.box(sx+side*7,31.8,z-7,.65,.55,79,0xc4a372,.78);
+    }
+    for(let i=0;i<6;i++)a.box(x+53+i*10,32.1,z+44,7,2.8,10,0x737d81,.15);
+    c.box(x+59,30,z-5,113,140,31.95);
+    c.box(x+78,31,z+44,58,10,33.5);
+  }
   drum(5,99,101,69,deep,-1);
   for(let k=0;k<5;k++) plunge(5+k*20,101-6.3*k,20);
   const base=tier(x,z,5,101), neck=tier(x,z,104,69);

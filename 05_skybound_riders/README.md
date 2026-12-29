@@ -51,3 +51,11 @@ node tests/scenes.cjs
 - `node tests/contacts.mjs` 從 16 個方位驗證五位角色正撞塔樓、懸挑樓層、橋下上升、轉向接手和重新起飛。
 - `node tests/water.cjs` 檢查實際水面及地形網格，只改測試片段顏色以判斷前後遮擋，對照 6 km 內海平面射線和飛行高度場。可見河道、陸地取樣與近岸樣本分開統計，畫面驗收另看原圖。
 - `SR_OUT=/tmp/sr-film node tests/capture.cjs` 輸出 24 格／秒的固定時間步實際畫布序列、立體聲 48 kHz 16 位元 PCM 與飛行記錄。用 FFmpeg 合併，風聲增益 6 dB。無畫面插幀，無外加配樂。
+
+### SR-06.2 台北街廓對照
+
+工作分支使用 `flight/?map=streets&from=dive&view=first&lang=zh-Hant`。`from=high` 為高空起飛，`from=river` 為橋下穿越。一般入口維持 R4.3 的藝術化台北。此版使用開放地形、道路和簡化建物，詳見[圖資授權、製作方式及高度限制](tools/taipei/DATA.md)。
+
+- `node tests/geography.mjs` 和 `node tests/geography.mjs --base` 檢查四個場景位置、七條飛行軌跡、地標、河道、邊界及碰撞。
+- `node tests/streets.cjs mobile`、`node tests/streets.cjs pc`、`node tests/streets.cjs base` 檢查不同螢幕、起飛、切視角、暫停、出處連結、三語下載檔及預設入口的請求清單。
+- `SR_GEO=1 SR_OUT=/tmp/sr-streets node tests/scene-survey.cjs` 取得三處各八向鏡位。`SR_STUDY=1 SR_GEO=1 SR_FROM=dive node tests/perf.cjs` 量測三個尺寸的真實動畫回呼間隔。請保留渲染器資訊及原始幀時。

@@ -2,6 +2,8 @@
 
 [SR-01 至 08 天際行者｜第 05 款遊戲中心三語主視覺與 R4.3 公開試飛，第一／第三人稱一鍵切換，AR-122 Kevin 待接件](handoffs/2026-12-29-skybound-riders.md)
 
+[SR-06.2 台北街廓對照｜工作分支與私人測試，正式試玩維持 R4.3](handoffs/2026-12-29-skybound-riders.md#sr-081-與-sr-062-交付核對)
+
 [AR-122 天際行者｜Kevin 五位飛行者建模交接，待接件，SR-02b 先驗飛行姿勢與眼位](handoffs/2026-12-29-skybound-kevin.md) · [需求單及十張原稿](art-requests/2026-12-29_skybound-riders_characters.md)
 
 [AR-121 勇氣超人｜25/25 已接入正式版，0 點](handoffs/2026-12-29-brave-ar121-stage-items.md)
