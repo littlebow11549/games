@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[AR-120 勇氣超人｜15 張主圖、9 張模型貼圖原稿交齊；待認可與預覽接入，0 點](handoffs/2026-12-29-brave-ar120-own-items.md)
+[AR-120 勇氣超人｜15 張主圖、9 張模型貼圖已接入正式版，0 點](handoffs/2026-12-29-brave-ar120-own-items.md)
 
 [EW-AUDIT.3.8 無盡之戰 總監開工單、兩關驗收及量測工具，手機待測](handoffs/ew-audit-r8/README.md)
 

@@ -185,7 +185,7 @@ export function prepareItems(renderer, set = 'campus', language = null) {
   return ready.get(set);
 }
 async function build(renderer, set, language) {
-  const drawn = language ? await loadPrints(set, language) : null;
+  const drawn = language ? await loadPrints(set, language).catch((err) => { console.warn('item art', err); return null; }) : null; // without it the original look steps in
   if (STANDEE[set] && !standees.has(set)) standees.set(set, await new THREE.TextureLoader().loadAsync(new URL(`../assets/runtime/pic/items/brave_guy_item${STANDEE[set]}.webp`, import.meta.url).href).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }));
   await document.fonts?.load(`900 40px ${FONT}`, '期限作業簿急件速回最終版第次修改再一其實好卡紙加班特調中在放空情勒賓果為你好失望變了忍一下隨便沒關係別人都懂泡無奈我很舊帳緒包袱超重心靈雞湯是福利社鮭魚超商御飯糰炸' + (drawn ? LETTERS : '')).catch(() => {});
   // One model per tick, so entering a stage never stalls on the whole set.
