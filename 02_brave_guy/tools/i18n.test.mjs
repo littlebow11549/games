@@ -76,12 +76,19 @@ test('switching language updates a direct link, without changing other parameter
   assert.deepEqual(saved, {'braveguy.save.v1':'unchanged','braveguy.lang':'ja'});
 });
 
-test('Game Center owns hub launches only, including fallback if the language parameter is missing', async () => {
+test('Game Center sets the first language of a hub launch, and a change in the game is handed back to it', async () => {
   const stored = {gamehub_language:'ja', 'braveguy.lang':'zh-Hant'};
   const app = await load('?from=game-center&lang=en', stored);
   assert.equal(app.hubLang,true);
-  app.nextLang();
   assert.equal(app.lang,'en');
   assert.equal((await load('?from=game-center',stored)).lang, 'ja');
   assert.equal((await load('',stored)).lang, 'zh-Hant');
+  const again = await load('?from=game-center&lang=en', stored);
+  again.setLang('zh-Hant');
+  assert.equal(again.lang,'zh-Hant');
+  assert.equal(stored.gamehub_language,'zh-Hant');
+  assert.equal(location.search,'?from=game-center&lang=zh-Hant');
+  const direct = await load('', stored);
+  direct.setLang('en');
+  assert.equal(stored.gamehub_language,'zh-Hant','a direct launch leaves the hub choice alone');
 });

@@ -64,14 +64,14 @@ export function applyStatic() {
       chip.classList.toggle('on', code === lang);
       el.append(chip);
     }
-    el.disabled = hubLang;
-    el.setAttribute('aria-label', hubLang ? t('請在遊戲中心切換語言') : t('切換語言'));
+    el.setAttribute('aria-label', t('切換語言'));
   }
 }
 export function setLang(code) {
   const next = localeCode(code);
-  if (!next || hubLang) return;
-  try { localStorage.setItem(KEY, next); } catch { /* 存不了也沒關係 */ }
+  if (!next) return;
+  // Opened from Game Center: hand the choice back so both show the same language.
+  try { localStorage.setItem(KEY, next); if (hubLang) localStorage.setItem('gamehub_language', next); } catch { /* 存不了也沒關係 */ }
   if (lang === next) return;
   lang = next;
   // A direct link may specify its own initial language. Keep it in sync on reload.

@@ -1,5 +1,5 @@
 // HTML/CSS prologue. Existing portraits remain unmodified; no WebGL dependency.
-import { lang, setLang, hubLang, t } from './i18n.js?v=20261227rush1';
+import { lang, setLang, t } from './i18n.js?v=20261227rush1';
 export const OPENING_SHOTS = [
  ['noise', ['總是說「沒關係」','Always saying “It’s fine”','いつも「大丈夫」'], ['被嘲笑、被責怪時，他總把想說的話吞回去。','When people mocked or blamed him, he swallowed every reply.','笑われても、責められても、言いたいことを飲み込んだ。']],
  ['sleep', ['期中考前夜','The night before midterms','中間試験の前夜'], ['宿舍的燈還亮著。他趴在課本上睡著了，連夢裡都在說：「再五分鐘……」','His dorm light stayed on. He fell asleep over his books. “Five more minutes…”','寮の明かりはついたまま。教科書に突っ伏して眠った。「あと五分……」']],
@@ -16,13 +16,13 @@ export function createOpening(audioProvider, blocked = () => false, refreshLang 
  const $=s=>root.querySelector(s),pick=a=>a[lang==='en'?1:lang==='ja'?2:0];
  const cues=['guilt_tick','ui_back','folaidi_rise','beam_start','punch_clock','boss_warn','courage_full'];
  function draw(sound=false){const shot=OPENING_SHOTS[index];
- $('select').setAttribute('aria-label',hubLang?t('請在遊戲中心切換語言'):t('切換語言'));
+ $('select').setAttribute('aria-label',t('切換語言'));
  root.dataset.scene=shot[0];root.dataset.running=String(running);$('select').value=lang;root.setAttribute('aria-label',pick(['故事開場','Prologue','プロローグ']));$('small').textContent=`${pick(['序章','PROLOGUE','序章'])} · ${index+1} / ${OPENING_SHOTS.length}`;$('h1').textContent=shot[1][lang==='en'?1:lang==='ja'?2:0];$('article p').textContent=pick(shot[2]);$('.opening-skip').textContent=pick(['跳過','Skip','スキップ']);$('.opening-next').textContent=!running?pick(['開始故事','Play story','物語を始める']):index===6?pick(['進入遊戲','Enter game','ゲームへ']):pick(['下一幕','Next','次へ']);$('.opening-words').textContent=pick(['你不行　都是你的錯　沒關係','You can’t.　Your fault.　It’s fine.','お前には無理　お前のせい　大丈夫']);$('.opening-progress').style.setProperty('--progress',`${(index+elapsed/6)/7*100}%`);if(sound)audioProvider()?.sfx(cues[index],{sampleOnly:true});}
  function cancel(){cancelAnimationFrame(raf);root.hidden=true;done=null;running=false;document.body.classList.remove('in-opening');}
  function finish(){if(root.hidden||blocked())return;const callback=done;cancel();previousFocus?.focus?.();callback?.();}
  function next(){if(blocked())return;if(!running){running=true;audioProvider()?.unlock();audioProvider()?.playBgm('bgm_talk');draw(true);return;}if(index===6){finish();return;}index++;elapsed=0;draw(true);}
  function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden&&!blocked()&&running){elapsed+=dt;if(elapsed>=6)next();else $('.opening-progress').style.setProperty('--progress',`${(index+elapsed/6)/7*100}%`);}if(!root.hidden)raf=requestAnimationFrame(tick);}
- $('.opening-next').addEventListener('click',next);$('.opening-skip').addEventListener('click',finish);$('select').disabled=hubLang;$('select').addEventListener('change',e=>{setLang(e.target.value);refreshLang();draw();});
+ $('.opening-next').addEventListener('click',next);$('.opening-skip').addEventListener('click',finish);$('select').addEventListener('change',e=>{setLang(e.target.value);refreshLang();draw();});
  root.addEventListener('keydown',e=>{if(e.code==='Escape'){e.preventDefault();e.stopPropagation();finish();}else if(e.code==='Tab'){const controls=[...root.querySelectorAll('button,select:enabled')],i=controls.indexOf(document.activeElement);e.preventDefault();controls[(i+(e.shiftKey?-1:1)+controls.length)%controls.length].focus();}});
  return {play(callback){cancel();previousFocus=document.activeElement;done=callback;index=0;elapsed=0;running=false;root.hidden=false;document.body.classList.add('in-opening');draw();$('.opening-next').focus();last=performance.now();raf=requestAnimationFrame(tick);},cancel,get active(){return !root.hidden;}};
 }
