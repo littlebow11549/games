@@ -4,7 +4,7 @@
 //  - the new hire really copies the hero's last small skill (3-2)
 //  - the last fight: both selves on the field, then every hurtful word comes flying and breaks on the hero (4-1)
 import * as THREE from '../vendor/three/three.module.min.js';
-import {createWordSprite} from './word-sprite.js?v=20261229boss2';
+import {createWordSprite} from './word-sprite.js?v=20261229boss3';
 
 export const BARBS=[['抗壓性低！','Too fragile!','メンタル弱っ！'],['草莓族！','Snowflake!','ゆとりか！'],['不做有的是人做！','You are replaceable!','代わりはいる！'],
  ['這也不會？','You can\'t even do this?','こんなのも無理？'],['裝什麼','Who are you kidding?','何様のつもり'],['不合群','Not a team player','協調性ゼロ'],['愛告狀','Snitch','チクリ魔'],

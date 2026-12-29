@@ -30,8 +30,7 @@ async function prepareScene(id){
   stagePack={id,pack};
 }
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261227rush1';
-import {createBossNext} from './boss-next.js?v=20261229boss2';
-import {askEnding,choiceText} from './ending-choice.js?v=20261229boss2';
+import {createBossNext} from './boss-next.js?v=20261229boss3';
 import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261227rush1';
 import { angelText } from './angel-language.js?v=20261227rush1';
 import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261227rush1';
@@ -3270,12 +3269,10 @@ function finishJourney(){
   if(creditEnding(save))writeSave();
   playEnding(async () => {
     await announceUnlocks();
-    let road='';
-    if(!result.creditsOnly){save.endingChoice=await askEnding(lang,audio);road=()=>choiceText(save.endingChoice,lang);}
     delete save.pendingEnding;writeSave();
     game.phase='over';
     showOverlay({outcome:'ending',title:'醒 來',stats:result.stats,
-        text:()=>t('他知道自己要往哪走了。'),note:()=>(road?tr('你選的路：','Your road: ','選んだ道：')+(lang==='en'?`“${road()}”`:`「${road()}」`)+'\n':'')+t('小天使留下的便利貼：「還行。」'),btn:'再打一次'});
+        text:()=>t('他知道自己要往哪走了。'),note:()=>t('小天使留下的便利貼：「還行。」'),btn:'再打一次'});
   },result.creditsOnly);
 }
 
@@ -4113,5 +4110,5 @@ if (DEV_ALL) {
     state: () => ({ phase: game.phase, stage: STAGES[game.stage]?.id, enemies: enemies.filter(e => e.state !== 'dead').length, fighting: enemies.filter(alive).length, time: +game.time.toFixed(2), dialog: !!dialog }),
   });
   if (new URLSearchParams(location.search).has('check')) import('./scene-check.js?v=20261229view2');
-  if (new URLSearchParams(location.search).get('boss') === 'next') import('./boss-check.js?v=20261229boss2');
+  if (new URLSearchParams(location.search).get('boss') === 'next') import('./boss-check.js?v=20261229boss3');
 }
