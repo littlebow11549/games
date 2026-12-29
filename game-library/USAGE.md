@@ -188,3 +188,4 @@
 | M53 | 台北街廓、道路與來源署名 | - | skybound-map-streets | 研究 | 適用 | 適用 | 適用 | 實作 | 研究 | SR-08.2 遊戲中心三語入口直接試飛台北街廓。保留 ODbL 與完整下載。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M54 | 台北盆地 32 公尺高程 | - | skybound-map-terrain | 研究 | 適用 | 適用 | 適用 | 實作 | 研究 | SR-08.2 獨立 SRTM 高度網格與水岸修整，僅供遊戲。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M55 | 開放街廓自由飛行、圖資介面與三組幀時 | - | skybound-qa-streets | 研究 | 適用 | 適用 | 適用 | 評測 | 研究 | E59、VIS02 視角、署名、下載及入口負載。實體 GPU 待驗。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M56 | 公開遊戲中心到台北街廓的實玩查驗 | - | skybound-qa-streets-live | 適用 | 適用 | 適用 | 適用 | 評測 | 研究 | 正式根首頁三語、卡片與主按鈕、切視角、起飛及下載路徑。其他遊戲僅沿用入口與部署檢查。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |

@@ -54,6 +54,12 @@
 
 依玩家最新指示，[遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders) 改由 R4.4 直接導向 SR-06.2 台北街廓。M53、M54 從評測改為實作，M55 留作原版取景、授權及畫面回歸基準。保留原檔、首發版次、網址與授權，不重複收件。詳見[本作最新交接](2026-12-29-skybound-riders.md)。
 
+## M56　R4.4 正式站驗證結果
+
+- [d33ccdc](https://github.com/littlebow11549/games/commit/d33ccdc3090e965568b5f1248bb2a50daa9c56eb) 的 [GitHub Pages 發布](https://github.com/littlebow11549/games/actions/runs/52542409869) 成功。根首頁、三種語系與兩種視角網址、程式、樣式、授權頁及兩份二進位資料共 27 項公開回應逐位元組相符。[正式試玩](https://littlebow11549.github.io/games/05_skybound_riders/flight/?map=streets&from=dive&view=first&lang=zh-Hant) 無需私人帳號。
+- [M56 公開站留證](../../game-library/records/skybound-qa-streets-live/asset.zip) SHA-256 `c86faacf0de4ab61e5f1d43f9d52dc4d4cf398d295562748687642b55445d4e2`。Chromium 1024×576 及 390×844 觸控模擬從無參數首頁進入，繁中、英文、日文各核對卡片與主按鈕，再從繁中「立即遊玩」開啟試飛。兩種視窗皆核對 15 個圖資與版本相關請求，從信義俯衝起飛，第一人稱切第三人稱再返回，暫停後改從橋下起飛。軟體繪圖用於驗功能，仍未量測真機長時效能。
+- 全站 Pages 封包 1,476,333,644 bytes，有超過 1 GB 的警告，並有舊版 Actions 的 Node 20 相容性提醒。本次已成功部署。此為所有遊戲的打包總量，台北兩份圖資合計 4,378,000 bytes。其餘遊戲沿用原入口。M56 適用介面、工程、發行、品管的正式入口測試。各作依自己的操作流程及授權範圍重新查驗，不移用台北美術。
+
 ## 貼到新對話
 
-接手 littlebow11549/games 第 05 款天際行者。依預設分支 AGENTS.md、game-library/README.md、docs/HANDOFF.md 和共用技能庫查表開始。2b04979 已依玩家授權在正式遊戲中心上線，75005af 已修正水面及碰撞，M52 完成第一輪 VIS02 抽測。M46–51 是橙衣飛台北的橫直圖、icon 和三語白橘字標，R4 試飛保留雙視角和第三個頭後選項。M53–55 和 E59 已存入兩庫。codex/skybound-riders-r1 的 SR-06.2 台北街廓 e6aadac 依 SR-08.2 改由正式中心直接帶入 ?map=streets，保留署名及來源下載。接續 AR-122、VIS02 台北實景與實機複測，勿把中心定調或軟體測試當成實機核定。
+接手 littlebow11549/games 第 05 款天際行者。依預設分支 AGENTS.md、game-library/README.md、docs/HANDOFF.md 和共用技能庫查表開始。2b04979 已依玩家授權在正式遊戲中心上線，75005af 已修正水面及碰撞，M52 完成第一輪 VIS02 抽測。M46–51 是橙衣飛台北的橫直圖、icon 和三語白橘字標，R4 試飛保留雙視角和第三個頭後選項。M53–55 和 E59 已存入兩庫。codex/skybound-riders-r1 的 SR-06.2 台北街廓 e6aadac 依 SR-08.2 改由正式中心直接帶入 ?map=streets，保留署名及來源下載。R4.4 d33ccdc 已上線，M56 留存正式站驗證。接續 AR-122、VIS02 台北實景與實機複測，勿把中心定調或軟體測試當成實機核定。

@@ -1724,6 +1724,20 @@
       "sha256": "97124b77593f9f649018b16ea29923715f9b83beabcca817874dcc254913137f"
     },
     {
+      "path": "game-library/records/skybound-qa-streets-live/record.json",
+      "git": "70d954fe936beefcc6c760371ecb58b1722bf75b",
+      "asset": "game-library/records/skybound-qa-streets-live/asset.zip",
+      "id": "skybound-qa-streets-live",
+      "date": "2026-12-29",
+      "title": "天際行者｜R4.4 公開遊戲中心到台北街廓的實玩驗證",
+      "source": "https://github.com/littlebow11549/games/actions/runs/52542409869",
+      "use": "M56。SR-08.2 實測公開站首頁、三語入口、起飛、雙視角、重新從橋下出發。含 10 張原始截圖及公開網址核對紀錄。街廓 © OpenStreetMap contributors，ODbL 1.0。地勢 Mapzen Terrain Tiles / USGS SRTM。轉用請完整保留來源及資料下載。電腦、手機觸控模擬為軟體繪圖，未驗硬體效能。",
+      "tags": "天際行者 台北街廓 公開試玩 GitHub Pages 3D 手機 視角 發布 QA E59",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "c86faacf0de4ab61e5f1d43f9d52dc4d4cf398d295562748687642b55445d4e2"
+    },
+    {
       "path": "game-library/records/skybound-qa-streets/record.json",
       "git": "5019037e30f4376e00720c482ffc4be470c31c8a",
       "asset": "game-library/records/skybound-qa-streets/asset.zip",
