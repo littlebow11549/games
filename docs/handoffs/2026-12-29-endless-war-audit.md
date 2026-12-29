@@ -27,3 +27,21 @@
 ## 驗證
 
 Chromium 桌面及 390 像素視窗，搜尋、篩選、放大、翻頁、備註含引號與換行、重載、匯出及匯入。616 項 Node 測試，593 通過。原分支同環境 610 項、587 通過，23 項失敗名稱完全一致，含既有劇情、決戰、語系、檔案大小、版本與祝福規格。未修改原測試。E53 方法已同步共用技能庫，並補齊既有 E50、E51 在 USAGE 表已引用但索引漏收的兩筆來源。檢視台增修後應重跑 art/build.mjs、fx/build.mjs 和 tools/tests/ew-review.test.mjs。
+
+## 2026-12-29 發布與驗收清單
+
+[4e9095c8](https://github.com/littlebow11549/games/commit/4e9095c814bbee60ddc9b00764758a86cd9abfc9) 的 [部署成功](https://github.com/littlebow11549/games/actions/runs/52437376538)。29 份公開檔與 Git 逐位元比對一致，包括 12 張候選與三份檢視頁入口。互動測試使用本地 Chromium。雲端瀏覽器無法建立連線，未實測部署站點操作。一般遊戲入口不開啟三個候選開關。
+
+[總監分工與基準](../../03_endless_war/PLAN.md) · [E53](https://github.com/littlebow11549/skill-library/blob/6e9085fc89a0b1957d7b67e3b5bf2b77d10122ec/notes/games/handoffs/2026-12-29-auditable-art-review.md)。中央整合分支 release/ew-four，下列為交付檢查點，未以抽樣推論玩家通過。
+
+| 編號 | 已交付 | 待驗收 |
+|---|---|---|
+| EW-AUDIT.1 插畫 | 清單、疑慮理由、畢方三版本對照、公開頁 | 玩家判讀 |
+| EW-AUDIT.2 石破 | 定稿核對、過場盤點、重繪、候選接入 | 玩家驗收連戲與同框人物 |
+| EW-AUDIT.3 動作 | 片段表、中斷檢測、修正、比較器 | 整場戰鬥、手機驗收 |
+| EW-AUDIT.4 特效 | 目錄、動態播放、評審備註、匯出匯入、公開頁 | 模型與多層效果實機複核、玩家驗收 |
+| EW-AUDIT.5 場景 | 逐關檢查、補圖、外牆、同鏡位比較 | 實體手機效能、玩家驗收 |
+
+## 貼到新對話
+
+接手 littlebow11549/games 的無盡之戰總監，先 fetch 預設分支 claude/fervent-ride-4h0vjm，讀 AGENTS.md、game-library/README.md、03_endless_war/PLAN.md 和 docs/handoffs/2026-12-29-endless-war-audit.md。EW-AUDIT.1–5 已發布檢視版 4e9095c8，先核對 https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/ 與熊隊長匯出的紀錄。沿用 E46、E47、E53 和成年石破 V4，續查未拆特效、實戰動作與手機效能。保留畫幅、介面及正式預設，待驗收再套用。
