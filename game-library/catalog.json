@@ -1386,6 +1386,20 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/skybound-cover-v3/record.json",
+      "git": "5716357442dec35e1b7691b59e883ea30e989536",
+      "asset": "game-library/records/skybound-cover-v3/asset.png",
+      "id": "skybound-cover-v3",
+      "date": "2026-12-29",
+      "title": "天際行者｜五人飛行封面定稿",
+      "source": "玩家回貼選定本輪五人原創圖，收錄相應原生生成檔 skybound_riders_title01_launch_v3.png，1672×941。",
+      "use": "金黃飛行器居中、白紗天使上方、青年在右、劍仙在左、戰甲右下，保留左側暗區放互動文字。依最後指定原圖不再改，取消雙人替代圖。GTA 僅為美式都市氛圍文字提及，未使用其地圖人物、圖案或音樂。其他作只參考構圖與遮擋驗收。",
+      "tags": "天際行者 入口 五人 封面 遊戲中心 主選單 女天使 美國青年 GTA",
+      "status": "原件",
+      "file": "asset.png",
+      "sha256": "64c86f8e0e4eb001ca9fc7141ead0b8dcb84ded8307d20c5a0663753e25a6ecf"
+    },
+    {
       "path": "game-library/records/skybound-flight-20261229/record.json",
       "git": "c5d6a1830bf3c57be83906ae4bcc82a9e32197d5",
       "id": "skybound-flight-20261229",
@@ -1397,6 +1411,34 @@
       "status": "筆記",
       "file": "",
       "sha256": ""
+    },
+    {
+      "path": "game-library/records/skybound-psy-v1/record.json",
+      "git": "aea24e516685806a26f86d4c095701bf8f35765e",
+      "asset": "game-library/records/skybound-psy-v1/asset.png",
+      "id": "skybound-psy-v1",
+      "date": "2026-12-29",
+      "title": "天際行者 04｜超能力者舊版，禁止回換",
+      "source": "玩家兩次回貼本輪 1024×1536 角色圖。重複提供視覺對應同一份原生生成檔 skybound_riders_charactor04_psy_portrait.png。",
+      "use": "只做前後比對。舊版紫長衣及側分髮已退件，現以美國潮流青年為準，見 skybound-psy-v3。收到畫面沒有另一份可核的附件位元組，收錄本輪生成母檔。",
+      "tags": "天際行者 舊版 立繪 修訂 超能力者",
+      "status": "原件",
+      "file": "asset.png",
+      "sha256": "9d1249e9b796266e57ec3432f22a8feb279d5a39a4a7f024d966da561f5fc058"
+    },
+    {
+      "path": "game-library/records/skybound-psy-v3/record.json",
+      "git": "19bef6441d48c903d133cbd81742e7041f1aeae4",
+      "asset": "game-library/records/skybound-psy-v3/asset.png",
+      "id": "skybound-psy-v3",
+      "date": "2026-12-29",
+      "title": "天際行者 04｜美國超能青年角色卡",
+      "source": "玩家指定美國潮流青年，本輪原創角色卡 1024×1536，skybound_riders_charactor04_psy_portrait_v3.png。",
+      "use": "替換 skybound-psy-v1，短捲銀髮與紫色帽衫、白袖棒球夾克、工裝褲、高筒鞋、念力碎石。近景核對手指，背後看帽與星芒。其他遊戲只參考輪廓分區及姿態。",
+      "tags": "天際行者 美式街頭 角色卡 立繪 棒球夾克 念力 造型",
+      "status": "原件",
+      "file": "asset.png",
+      "sha256": "97124b77593f9f649018b16ea29923715f9b83beabcca817874dcc254913137f"
     },
     {
       "path": "game-library/records/skybound-trail-20261229/record.json",
