@@ -155,5 +155,13 @@
 | E54 | 高速自由飛行、相機與地表分級 | - | skybound-flight-20261229 | 不適用 | 適用 | 適用 | 適用 | 評測 | 不適用 | 天際行者同秒比較岩層三角。動作及冒險可取鏡位、避障與幾何量測。平面遊戲與庭院不開飛行相機。 [SR-01](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M29 | 超能力者舊立繪辨識 | - | skybound-psy-v1 | 不適用 | 不適用 | 不適用 | 不適用 | 研究 | 不適用 | 只供天際行者回溯更換前的紫長衣輪廓，舊圖不可載入，其他遊戲無此人。[SR-04](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M30 | 美式超能青年角色卡 | - | skybound-psy-v3 | 研究 | 適用 | 適用 | 適用 | 製作 | 研究 | 需角色近景的遊戲參考手部檢查、衣料與輪廓。解謎及庭院只研究色塊，原人物專用。[SR-04](../docs/handoffs/2026-12-29-library-skybound.md) |
-| M31 | 五人橫向封面與可操作留白 | - | skybound-cover-v3 | 適用 | 適用 | 適用 | 適用 | 製作 | 適用 | 共用橫屏安全區與留白驗收，天際行者採玩家選定五人稿。原圖不供其他遊戲直接挪用。[SR-05](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M31 | 五人橫向封面與可操作留白 | - | skybound-cover-v3 | 適用 | 適用 | 適用 | 適用 | 研究 | 適用 | 共用橫屏安全區與留白驗收，五人版保存歷史，主背景改為劍仙飛越台北。原圖不供其他遊戲直接挪用。[SR-05](../docs/handoffs/2026-12-29-library-skybound.md) |
 | E55 | 喵大師三視角循環及直橫向 | - | skybound-camera-20261229 | 不適用 | 適用 | 適用 | 適用 | 製作 | 適用 | 天際行者 SR-02a 參照喵來神掌選項、V 及觸控切換，探索類取鏡位退讓與轉屏驗收，固定棋盤不套用。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M32 | 銀藍水花與立體切面字標參考 | - | skybound-logo-guide | 適用 | 適用 | 適用 | 適用 | 製作 | 適用 | 各作取對比與字體厚度。只收到內嵌參考，另設自有品牌字形，不移植異作標誌。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M33 | 劍仙近景分享圖退件 | - | skybound-xian-close-retired | 不適用 | 研究 | 研究 | 研究 | 研究 | 不適用 | 人物搶去場景層次，動作類可對照取景，棋盤與庭院不套用。只供追溯。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M34 | 玩家指定一體的天際行者字標 | - | skybound-title-master | 適用 | 適用 | 適用 | 適用 | 製作 | 適用 | 繁中採用完整原圖，其他語系同一張圖取劍。其餘遊戲僅用定位與保存方式。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M35 | 分離細劍退件 | - | skybound-sword-draft-retired | 研究 | 研究 | 研究 | 研究 | 研究 | 研究 | 跨作對照把圖案拆離字標導致的留白與輪廓問題。此劍退出遊戲與選單。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M36 | 御劍天門試作 | - | skybound-cloud-gate | 研究 | 適用 | 適用 | 適用 | 研究 | 研究 | 動作遊戲查天空、瀑布和高低層次，棋盤與庭院僅查色溫。主景改為台北。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| E56 | 多語共用圖案 | - | skybound-wordmark-20261229 | 適用 | 適用 | 適用 | 適用 | 製作 | 適用 | 各作可共用相同原件及比例驗收，本案繁英日三語同源測試已完成。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M37 | 劍仙飛越台北桌面 | - | skybound-taipei-wide | 適用 | 適用 | 適用 | 適用 | 研究 | 適用 | 各作只取留白與剪影驗收。天際行者退回原畫風，改日系動畫。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M38 | 直幅台北與御劍 | - | skybound-taipei-phone | 適用 | 適用 | 適用 | 適用 | 研究 | 適用 | 各作可使用裝置轉向、獨立畫幅與按鍵留白檢查。天際行者保留退件對照。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |

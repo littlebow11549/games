@@ -1399,6 +1399,20 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/skybound-cloud-gate/record.json",
+      "git": "0181588ced71e3ce4603b530c19a5aaf188af9c1",
+      "asset": "game-library/records/skybound-cloud-gate/asset.png",
+      "id": "skybound-cloud-gate",
+      "date": "2026-12-29",
+      "title": "天際行者｜遠望天門的御劍方向",
+      "source": "同輪遠景美術原創。後續主背景改為台北，這張保留作大世界試作。",
+      "use": "大世界地景的明暗、比例與目的地取景回看。勿宣稱此插畫為實際 3D 遊戲畫面。",
+      "tags": "天際行者 天門 大世界 仙山 雲海 追尾 目的地",
+      "status": "原件",
+      "file": "asset.png",
+      "sha256": "a0c22f1aa7853d73a10214970bde1f51fca6b89dc1340b856787cd67def48a1d"
+    },
+    {
       "path": "game-library/records/skybound-cover-v3/record.json",
       "git": "5716357442dec35e1b7691b59e883ea30e989536",
       "asset": "game-library/records/skybound-cover-v3/asset.png",
@@ -1422,6 +1436,19 @@
       "use": "天際行者自有試作。採公尺與秒、追尾阻尼、掠地避障、分級地形與同秒實測，分離幾何量與裝置幀率。",
       "tags": "天際行者 飛行 3D 地形 鏡頭 效能 高速 場景 追尾 光影",
       "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/skybound-logo-guide/record.json",
+      "git": "832deeaa6163a6bdf23c95255d443dc2dd7223cc",
+      "id": "skybound-logo-guide",
+      "date": "2026-12-29",
+      "title": "天際行者｜銀白切面、深藍投影與兩翼水花字標參考",
+      "source": "玩家在對話貼入銀藍水花運動字標，原圖顯示 1200×800 白底，未提供可獨立下載的原始檔，無外部再散布授權。",
+      "use": "只取正向斜體受光切面、厚暗色外邊與藍色動勢。針對御劍重設劍形下緣、劍氣，逐字查天際行者及英日文，於 140 與 270px 核對，不沿用參考名稱及圖案。",
+      "tags": "遊戲中心 字標 logo 立體 藝術字 斜體 銀藍 天際行者 入口",
+      "status": "待補原件",
       "file": "",
       "sha256": ""
     },
@@ -1454,6 +1481,62 @@
       "sha256": "97124b77593f9f649018b16ea29923715f9b83beabcca817874dcc254913137f"
     },
     {
+      "path": "game-library/records/skybound-sword-draft-retired/record.json",
+      "git": "988f1f9676f3ddeb0ca32dd59d037ffce59ff699",
+      "asset": "game-library/records/skybound-sword-draft-retired/asset.png",
+      "id": "skybound-sword-draft-retired",
+      "date": "2026-12-29",
+      "title": "天際行者｜分離式細劍試稿退回",
+      "source": "2026-12-29 同輪三語落版後玩家退回。原件為試作透明劍。",
+      "use": "保留失敗對照。單獨描劍導致原有字面、劍光和浪花不連貫。禁止把它作為運行檔。",
+      "tags": "天際行者 退件 遊戲中心 語系 劍 字標",
+      "status": "原件",
+      "file": "asset.png",
+      "sha256": "321a47539ee0e2fb954d8622392f137a812fb49e97987661c5e43a8d79512b32"
+    },
+    {
+      "path": "game-library/records/skybound-taipei-phone/record.json",
+      "git": "1d669e57deca075f4d6096d853f8c8adb84b30b7",
+      "asset": "game-library/records/skybound-taipei-phone/asset.png",
+      "id": "skybound-taipei-phone",
+      "date": "2026-12-29",
+      "title": "天際行者｜御劍台北手機直幅",
+      "source": "本輪原始 941×1672 手機主選插畫。",
+      "use": "畫風已退，僅按下列原先設計核對留白，勿直接載入。上半張保留劍仙腳底、劍尖與 101，下面留疊標及按鈕。另測平板較寬長寬比與小螢幕。",
+      "tags": "天際行者 台北 101 手機 直向 選單",
+      "status": "原件",
+      "file": "asset.png",
+      "sha256": "33a4e1b5151f5a11ea7bd83581303075bb13dbea72dbfa601ed6a88cd887dbd9"
+    },
+    {
+      "path": "game-library/records/skybound-taipei-wide/record.json",
+      "git": "5743ae9cd5c18ae4ea3024770cecd3e80710d3d4",
+      "asset": "game-library/records/skybound-taipei-wide/asset.png",
+      "id": "skybound-taipei-wide",
+      "date": "2026-12-29",
+      "title": "天際行者｜御劍飛越台北橫幅",
+      "source": "本輪原始 1672×941 桌面主選插畫，玩家指定修仙主角與台北主背景。",
+      "use": "畫風已退，僅按下列原先設計核對留白，勿直接載入。左側留按鈕空間，101 置於右側，劍仙背影及劍身清楚，光線銜接河流與街廓。用於場景方向參考及主選，實飛另驗。",
+      "tags": "天際行者 台北 101 修仙 橫向 背景 介面",
+      "status": "原件",
+      "file": "asset.png",
+      "sha256": "d14e83d71f78d2fd8668fb53a4ddedc2e397af0feb87a2a8f91eba05d48d3363"
+    },
+    {
+      "path": "game-library/records/skybound-title-master/record.json",
+      "git": "6dabe76300931955c20e513ed5169ff8a8b5d2bb",
+      "asset": "game-library/records/skybound-title-master/asset.png",
+      "id": "skybound-title-master",
+      "date": "2026-12-29",
+      "title": "天際行者｜天際行者銀藍字劍指定原稿",
+      "source": "玩家回貼明確指定「用這張」。同輪對應創作原件，1536×1024 透明 PNG。未收到可獨立比對的第二個附件。",
+      "use": "繁中顯示完整字劍浪花。英日讀取同一張圖的劍與下緣浪花。不可拿回被退的分離式細劍版本。其他遊戲只取原稿保留與定位驗收方法。",
+      "tags": "天際行者 核准 指定 字標 玉劍 繁中 日文 英文",
+      "status": "原件",
+      "file": "asset.png",
+      "sha256": "c2e2516a9c53ca237e4e3968b2b9e37932c9200633c6a90fb3aa7a4d53b358bb"
+    },
+    {
       "path": "game-library/records/skybound-trail-20261229/record.json",
       "git": "e5a6fa0f772560f11280170d749f6c60cfaec016",
       "id": "skybound-trail-20261229",
@@ -1478,6 +1561,33 @@
       "status": "筆記",
       "file": "",
       "sha256": ""
+    },
+    {
+      "path": "game-library/records/skybound-wordmark-20261229/record.json",
+      "git": "1d1b2e07d9f8982414f03c15490b086c5f600d23",
+      "id": "skybound-wordmark-20261229",
+      "date": "2026-12-29",
+      "title": "天際行者｜E56 多語字標與一體原件的套用",
+      "source": "https://github.com/littlebow11549/skill-library/blob/093eeede3472fe37ec09b0e0ab1c0ba42d895d17/notes/games/E56-localized-title.md",
+      "use": "本庫留各作採用表，做法與檢查項集中至共用技能庫 E56。",
+      "tags": "天際行者 語系 字標 透明 資產 E56",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/skybound-xian-close-retired/record.json",
+      "git": "63c0259f2f5a7380238ea66e2c04939238400105",
+      "asset": "game-library/records/skybound-xian-close-retired/asset.png",
+      "id": "skybound-xian-close-retired",
+      "date": "2026-12-29",
+      "title": "天際行者｜御劍蹲姿近景退件",
+      "source": "玩家回貼 1734×907 單人正面蹲伏並退件。同輪本作取得對應生成原件，無第二份附件可比對。",
+      "use": "只供退回對照，不載入。飛行主題改以追尾方向及可辨識目的地傳達尺度，取消正面手勢近照。",
+      "tags": "天際行者 修仙 御劍 分享 退件 近景",
+      "status": "原件",
+      "file": "asset.png",
+      "sha256": "e12f8a02e470e9f27812cd45d96d81d8ba8e4a143095ae5718f79688cefbdae4"
     },
     {
       "path": "game-library/records/spatial-roll-once/record.json",

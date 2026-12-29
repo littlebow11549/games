@@ -61,12 +61,20 @@
 - [有號遮罩分離邊光與場景景深](../game-library/records/signed-focus-mask/record.json) · 筆記
 - [骨架表面漸細毛束](../game-library/records/skinned-taper-locks/record.json) · 筆記
 - [E55 喵大師三視角、直橫向及飛行驗收](../game-library/records/skybound-camera-20261229/record.json) · 筆記
+- [天際行者｜遠望天門的御劍方向](../game-library/records/skybound-cloud-gate/record.json) · 原件 · [下載](../game-library/records/skybound-cloud-gate/asset.png)
 - [天際行者｜五人飛行封面定稿](../game-library/records/skybound-cover-v3/record.json) · 原件 · [下載](../game-library/records/skybound-cover-v3/asset.png)
 - [E54 高速自由飛行的鏡頭、地貌與實測](../game-library/records/skybound-flight-20261229/record.json) · 筆記
+- [天際行者｜銀白切面、深藍投影與兩翼水花字標參考](../game-library/records/skybound-logo-guide/record.json) · 待補原件
 - [天際行者 04｜超能力者舊版，禁止回換](../game-library/records/skybound-psy-v1/record.json) · 原件 · [下載](../game-library/records/skybound-psy-v1/asset.png)
 - [天際行者 04｜美國超能青年角色卡](../game-library/records/skybound-psy-v3/record.json) · 原件 · [下載](../game-library/records/skybound-psy-v3/asset.png)
+- [天際行者｜分離式細劍試稿退回](../game-library/records/skybound-sword-draft-retired/record.json) · 原件 · [下載](../game-library/records/skybound-sword-draft-retired/asset.png)
+- [天際行者｜御劍台北手機直幅](../game-library/records/skybound-taipei-phone/record.json) · 原件 · [下載](../game-library/records/skybound-taipei-phone/asset.png)
+- [天際行者｜御劍飛越台北橫幅](../game-library/records/skybound-taipei-wide/record.json) · 原件 · [下載](../game-library/records/skybound-taipei-wide/asset.png)
+- [天際行者｜天際行者銀藍字劍指定原稿](../game-library/records/skybound-title-master/record.json) · 原件 · [下載](../game-library/records/skybound-title-master/asset.png)
 - [天際行者｜高速追尾與沙丘視差 REF-01](../game-library/records/skybound-trail-20261229/record.json) · 筆記
 - [天際行者｜逆光花坡、河谷與林地 REF-02](../game-library/records/skybound-wild-20261229/record.json) · 筆記
+- [天際行者｜E56 多語字標與一體原件的套用](../game-library/records/skybound-wordmark-20261229/record.json) · 筆記
+- [天際行者｜御劍蹲姿近景退件](../game-library/records/skybound-xian-close-retired/record.json) · 原件 · [下載](../game-library/records/skybound-xian-close-retired/asset.png)
 - [位置觸發的一次性試算](../game-library/records/spatial-roll-once/record.json) · 筆記
 - [角色對話框與表情分層](../game-library/records/speech-layer/record.json) · 筆記
 - [多語按鈕換膚與互動區複測](../game-library/records/theme-control-layout/record.json) · 筆記
