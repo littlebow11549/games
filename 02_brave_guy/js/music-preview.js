@@ -1,4 +1,4 @@
-// The game plays its earlier soundtrack (the user's choice on 2026-12-29). ?music=new plays the eleven AR-093 songs, cut to loop.
+// The game plays its earlier soundtrack, with the new song only while transformed (the user's choice on 2026-12-29). ?music=new plays all eleven AR-093 songs; ?music=old none.
 const at=f=>'assets/runtime/audio/music/brave_guy_'+f+'.ogg';
 const corridor=at('bgm22_stage_1_1_school_corridor_ar093_loop_v02');
 export const NEW_MUSIC={
@@ -15,6 +15,10 @@ export const NEW_MUSIC={
   bgm_boss_midKing:at('bgm11_boss_midKing_ar093_loop_v02'),
   bgm_boss_guan:at('bgm06_boss_guan_ar093_loop_v02'),
 };
+const CHOSEN=['bgm_brave'];
 export function previewMusic(manifest,search=globalThis.location?.search??''){
-  return new URLSearchParams(search).get('music')==='new'?{...manifest,audio:{...manifest.audio,...NEW_MUSIC}}:manifest;
+  const pick=new URLSearchParams(search).get('music');
+  if(pick==='old')return manifest;
+  const songs=pick==='new'?NEW_MUSIC:Object.fromEntries(CHOSEN.map(k=>[k,NEW_MUSIC[k]]));
+  return {...manifest,audio:{...manifest.audio,...songs}};
 }

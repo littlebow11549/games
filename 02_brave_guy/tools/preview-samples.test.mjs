@@ -7,9 +7,10 @@ import {NEW_MUSIC,previewMusic} from '../js/music-preview.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const manifest=JSON.parse(readFileSync(root+'assets/manifest.json','utf8'));
 
-test('the earlier soundtrack is the default, ?music=new plays the new songs, and the shipped list is never edited',()=>{
+test('the earlier soundtrack plays with only the transformed song new, ?music=new and =old switch all, and the shipped list is never edited',()=>{
   const before=JSON.stringify(manifest);
-  assert.equal(previewMusic(manifest,''),manifest);
+  assert.equal(previewMusic(manifest,'?music=old'),manifest);
+  assert.deepEqual(previewMusic(manifest,'').audio,{...manifest.audio,bgm_brave:NEW_MUSIC.bgm_brave});
   const on=previewMusic(manifest,'?music=new');
   for(const [slot,file] of Object.entries(NEW_MUSIC))assert.equal(on.audio[slot],file);
   assert.equal(on.audio.bgm_victory,manifest.audio.bgm_victory);
