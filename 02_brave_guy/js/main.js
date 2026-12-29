@@ -20,6 +20,7 @@ import {paintCampusRadar} from './stage-art/campus-radar.js?v=20261226duo';
 const useBraveQuake=new URLSearchParams(location.search).get('vfx')!=='legacy';
 // The approved update is the default. Keep an explicit no-storage comparison switch.
 const motionRoutePreview = new URLSearchParams(location.search).get('polish') !== '0';
+const BOSS_NEXT = new URLSearchParams(location.search).get('boss') === 'next'; // unfinished boss mechanics, for review
 const musouPreview = motionRoutePreview && new URLSearchParams(location.search).get('musou') !== 'off';
 // The scene of the stage being entered; the next stage replaces it.
 let stagePack=null;
@@ -726,7 +727,7 @@ function resetHero() {
 }
 
 function clearField() {
-  guestCombat.clear();partnerAssist.clear();fieldItems?.clear();nightmareBossSkills.clear();
+  guestCombat.clear();partnerAssist.clear();fieldItems?.clear();nightmareBossSkills.clear();bossNext?.clear();
   lockTargetEnemy = null;
   manualLockTarget = null;
   for (const e of enemies) { scene.remove(e.visual.root); e.visual.dispose(); if (e.bar) e.bar.remove();if(e.controlBadge)e.controlBadge.remove(); }
@@ -810,7 +811,7 @@ function startStage(index, character=null) {
   if (st.boss==='duo') stageVisualKinds.push(...BOSS_GROUPS.duo);
   if(st.waves.some(wave=>wave.kaban)||(st.boss&&BOSS_FODDER_KIND[st.map]==='kaban'))stageVisualKinds.push('kaban');
   if(st.boss==='kabanKing')stageVisualKinds.push('kabanKing');
-  if (st.boss==='incubus') stageVisualKinds.push('incubus','incubus_final');
+  if (st.boss==='incubus') {stageVisualKinds.push('incubus','incubus_final');if(BOSS_NEXT&&selectedCharacter==='brave')stageVisualKinds.push('student');}
   const pendingModels=stageVisualKinds.filter(kind=>deferredModels.has(kind));
   const needsNightmareSpirit=selectedCharacter==='nightmare'&&!nightmareSpiritIsReady();
   if(!pack||!gameplayIsReady(selectedCharacter)||pendingModels.length||needsNightmareSpirit){
@@ -2037,13 +2038,13 @@ function disposeShot(mesh){if(mesh.name==='Dragon breath')disposeBreath(mesh);el
 function hostileShot(from, yaw, o = {}) {
   if(o.pan)audio.sfx('pan_fly');
   const r = o.radius || 0.3;
-  const mesh = o.breath !== undefined ? breathShot(r,yaw,o.breath) : o.pan ? buildJiamangPan(THREE,r*.95) : o.pua !== undefined ? createPuaProjectile(o.pua) : new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), new THREE.MeshBasicMaterial({ color: o.color || 0xff5a4f }));
+  const mesh = o.breath !== undefined ? breathShot(r,yaw,o.breath) : o.pan ? buildJiamangPan(THREE,r*.95) : o.word ? bossNext.word(o.word) : o.pua !== undefined ? createPuaProjectile(o.pua) : new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), new THREE.MeshBasicMaterial({ color: o.color || 0xff5a4f }));
   mesh.position.set(from.x, 1.2, from.z);
   if(o.pan){mesh.rotation.x=.23;mesh.rotation.y=yaw;}
   scene.add(mesh);
   const vel=forward(yaw).multiplyScalar(o.speed||11);
-  shots.push({ mesh, vel, life: o.life || 2.4, radius: r + 0.3, dmg: o.dmg || 80, hostile: true, owner:o.owner, pan: o.pan, silence: o.silence });
-  if(o.pua===undefined&&o.breath===undefined)fx.projectileWake(mesh,vel,Math.max(r,.38),o.pan?0xffae67:(o.color||0xff5a4f));
+  shots.push({ mesh, vel, life: o.life || 2.4, radius: r + 0.3, dmg: o.dmg || 80, hostile: true, owner:o.owner, thrower:o.thrower, pan: o.pan, silence: o.silence });
+  if(!o.word&&o.pua===undefined&&o.breath===undefined)fx.projectileWake(mesh,vel,Math.max(r,.38),o.pan?0xffae67:(o.color||0xff5a4f));
 }
 function addHazard(type, pos, r, warn, life) {
   const color = { fire: 0x9b3bd6, meeting: 0x8a8f96, pie: 0xffd98a }[type];
@@ -2149,7 +2150,8 @@ const MOVES = {
         hostileShot(e.pos, e.cast.yaw0 - 0.6 + e.cast.n * 0.11, { dmg: 70, speed: 13, radius: 0.5, breath: e.cast.n, silence: 2 });
         e.cast.n++;
       }
-      return t >= 1.9;
+      if (t >= 1.9) { bossNext?.breathEnd(e); return true; }
+      return false;
     } },
   dive: { cd: 8,               // 冠老闆飛起來打不到，俯衝落地後才有空檔
     start(e) { if(e.visual.actions?.guanDive)e.visual.play('guanDive',2.2); bossLine(e); e.fly = true; e.aim = null; },
@@ -2198,6 +2200,15 @@ const MOVES = {
       return false;
     } },
 };
+
+const bossNext = BOSS_NEXT ? (await import('./boss-next.js?v=20261229boss1')).createBossNext({ scene, hero, game, fx, tr, popup, alive, audio, addCourage, damageEnemy, tally, heroSay, enemySay, banner, bossLine, guest,
+  enemies: () => enemies, shots: () => shots, dist: dist2d, shot: hostileShot, hurt: hurtHero, knock: knockHero, boom: boomAt, clamp: (p, r, from) => clampArena(p, r, from), angelSay: line => { angel.sayT = 2.8; angel.quiet = 5; renderSupportLine(line); },
+  hush: () => { hero.sayNext = null; taunt.backT = 4; taunt.t = 4; }, screenPos, selfMax: GAUGE.courageMax, dragonPose: e => ganqiaoMove(e, 'breath'), lowQuality: () => quality === 0 }) : null;
+if (bossNext) {
+  const sheet = document.createElement('link'); sheet.rel = 'stylesheet'; sheet.href = 'css/boss-next.css?v=20261229boss1'; document.head.append(sheet);
+  Object.assign(MOVES, { pot: bossNext.pot, replyAll: bossNext.replyAll, copy: bossNext.mimic });
+  BOSSES.jiamangKing.moves = ['pot', ...BOSSES.jiamangKing.moves]; BOSSES.ganqiaoFull.moves = ['replyAll', ...BOSSES.ganqiaoFull.moves];
+}
 
 // 守關者決定下一招。回傳 true 表示開始出招
 function bossThink(e, d, dx, dz) {
@@ -2390,7 +2401,8 @@ function updateEnemy(e, dt, attackers) {
     e.state = 'chase';
     e.cool -= dt*(game.pressure?1.7:1)*(e.def.incubus&&game.awakened?1.2:1)*(e.def.boss?roundRush():1);
     e.yaw = Math.atan2(dx, dz);
-    if (e.untouchable && hero.courage >= GAUGE.courageMax) {
+    if (e.untouchable && (hero.courage >= GAUGE.courageMax || bossNext?.state.sea)) {
+      if (bossNext?.sea(e, dt, d)) return;
       // 等主角走上前
       e.strideMode = 'idle';
       if (d < 3.2 && game.phase === 'playing') { e.hp = 0; e.state = 'dead'; e.t = 0; playBossKO(); e.visual.play('die', 0.9); fx.pillar(e.pos, 2, 14, 0xffffff, 0.9); fx.ring(e.pos, 1, 12, 0x9be564, 0.9); }
@@ -2437,7 +2449,7 @@ function updateEnemy(e, dt, attackers) {
       if (def.ranged) {
         // 假忙森丟的是鍋：被砸到要揹著走（緩速）
         if(def.pan)e.visual.releasePan?.();
-        hostileShot(e.pos, e.yaw, { dmg: def.dmg, pan: def.pan, color: def.pan ? 0x39404f : 0xff5a4f, radius: def.pan ? 0.5 : 0.3 });
+        hostileShot(e.pos, e.yaw, { dmg: def.dmg, pan: def.pan, color: def.pan ? 0x39404f : 0xff5a4f, radius: def.pan ? 0.5 : 0.3, thrower: e });
         audio.sfx('shoot');
       } else {
         fx.slash(e.pos,e.yaw,def.reach+.6,1.8,0xff6f56,1,.76);
@@ -2793,7 +2805,7 @@ function startSkill(name, mv) {
   }
   const def = SKILLS[name];
   if (name === 'ult') { if (hero.qi < GAUGE.qiMax) return; hero.qi = 0; game.ultUsed = true; }
-  else { if ((hero.cds[name] || 0) > 0) return; hero.cds[name] = def.cd; }
+  else { if ((hero.cds[name] || 0) > 0) return; hero.cds[name] = def.cd; bossNext?.skill(name); }
   faceForAction(mv, 12);
   hero.state = name; hero.t = 0; hero.data = { step: 0, hitSet: new Set(), from: hero.pos.clone(), tick: 0 };
   hero.visual.play(name, def.dur);
@@ -3096,7 +3108,9 @@ function updateShots(dt) {
       ?x<bounds.minX-3||x>bounds.maxX+3||z<bounds.minZ-3||z>bounds.maxZ+3
       :Math.hypot(x,z)>ARENA_RADIUS+3;
     if (s.hostile && maze && maze.blocked(s.mesh.position)) s.life = 0; // 敵人的子彈會被牆擋下
-    if (s.hostile) {
+    if (s.hostile && s.pan) bossNext?.deflect(s);
+    if (s.returned) bossNext.returned(s, dt);
+    else if (s.hostile) {
       if (dist2d(s.mesh.position, hero.pos) < s.radius + HERO.radius && hero.invuln <= 0 && hero.state !== 'transforming') {
         if(s.pan)audio.sfx('pan_hit');
         if (s.pan && hero.form !== 'brave') { hero.slowT = 2.5; popup(hero.pos, 2.9, '（揹鍋）', 'guard'); }
@@ -3258,10 +3272,12 @@ function finishJourney(){
   if(creditEnding(save))writeSave();
   playEnding(async () => {
     await announceUnlocks();
+    let road='';
+    if(BOSS_NEXT&&!result.creditsOnly){const {askEnding,choiceText}=await import('./ending-choice.js?v=20261229boss1');save.endingChoice=await askEnding(lang,audio);road=()=>choiceText(save.endingChoice,lang);}
     delete save.pendingEnding;writeSave();
     game.phase='over';
     showOverlay({outcome:'ending',title:'醒 來',stats:result.stats,
-        text:()=>t('他知道自己要往哪走了。'),note:()=>t('小天使留下的便利貼：「還行。」'),btn:'再打一次'});
+        text:()=>t('他知道自己要往哪走了。'),note:()=>(road?tr('你選的路：','Your road: ','選んだ道：')+(lang==='en'?`“${road()}”`:`「${road()}」`)+'\n':'')+t('小天使留下的便利貼：「還行。」'),btn:'再打一次'});
   },result.creditsOnly);
 }
 
@@ -3283,7 +3299,7 @@ function update(dt) {
   burstAura.update(hero,game);
   if((guest()||guestCombat.busy)&&hero.state!=='dead')guestCombat.update(dt);
   updateItems(dt);
-  nightmareBossSkills.update(dt);
+  nightmareBossSkills.update(dt);bossNext?.update(dt);
   if(game.phase!=='playing'&&game.phase!=='ending')return;
   if (maze) maze.updateFlow(hero.pos);
   updateDebuffs(dt);
@@ -4051,7 +4067,7 @@ addEventListener('keydown', (e) => {
 document.addEventListener('visibilitychange', () => { if (document.hidden && game.phase === 'playing') setPaused(true); });
 
 // 供自動化測試與除錯讀取狀態
-window.__game = { get foes() { return enemies.filter(alive); }, routeTarget, camera, renderer, scene, fx, get follow() { return follow; }, updateHud, nightmareBossSkills, COMBO, guestCombat, fieldItems, bond, rosterPicker, partnerAssist, get support(){return {name:supportName(),visual:angel.visual}}, game, hero, save, STAGES, setDiff, get maze() { return maze; }, hurt: (n) => hurtHero(n), get diff() { return diff; }, get quality() { return quality; }, get lockOn() { return lockOn; }, get lockTarget() { return lockTargetEnemy; }, setLock, cycleLockTarget, get audio() { return audio; }, get enemies() { return enemies; }, get dialog() { return dialog; }, get hazards() { return hazards; },
+window.__game = { get foes() { return enemies.filter(alive); }, get shots() { return shots; }, bossNext, routeTarget, camera, renderer, scene, fx, get follow() { return follow; }, updateHud, nightmareBossSkills, COMBO, guestCombat, fieldItems, bond, rosterPicker, partnerAssist, get support(){return {name:supportName(),visual:angel.visual}}, game, hero, save, STAGES, setDiff, get maze() { return maze; }, hurt: (n) => hurtHero(n), get diff() { return diff; }, get quality() { return quality; }, get lockOn() { return lockOn; }, get lockTarget() { return lockTargetEnemy; }, setLock, cycleLockTarget, get audio() { return audio; }, get enemies() { return enemies; }, get dialog() { return dialog; }, get hazards() { return hazards; },
   onHit, addRescues, get lockMarker() { return lockMarker; }, runs, prepareGameplay, startAwakening, endGame, startSkill, startGame, startStage, spawnEnemy, spawnBoss, clearStage, guiltBurst, cinematics, hurtHero, advanceDialog, showMenu, damageEnemy, MOVES, HERO, GAUGE, SKILLS,
   // 測試用：不經過畫面更新直接推進模擬
   step(n = 1, dt = 1 / 30) { for (let i = 0; i < n; i++) { if (game.phase === 'playing' || game.phase === 'ending') { update(dt); updateAngel(dt); } } } };
@@ -4092,9 +4108,12 @@ if (DEV_ALL) {
     warp: (a, b) => { const p = typeof a === 'string' ? maze?.[a] : { x: a, z: b }; if (!p) return false; hero.pos.set(p.x, 0, p.z); clampArena(hero.pos, HERO.radius); snapStageCamera(); return { x: hero.pos.x, z: hero.pos.z }; },
     // The middle of every fight area, in order; the last one is the boss area.
     spots: () => { const at = k => rushRoute ? rushRoute.objective(k) : hallArt?.objective?.(k), out = []; for (let k = rushRoute ? 0 : 1; k < 5; k++) { const p = at(k); if (p && !out.some(o => Math.hypot(o.x - p.x, o.z - p.z) < 3)) out.push({ x: p.x, z: p.z }); } return out; },
+    bossHp: k => { const e = enemies.find(x => x.def.boss && alive(x)); if (e) { e.shield = false; e.hp = Math.max(1, e.maxHp * k); } return !!e; },
+    ending: () => { save.pendingEnding = { stats: { id: '4-1', name: '董事長室', time: '0', kills: 0 }, creditsOnly: false, credited: true }; finishJourney(); },
     ambush: () => { game.ambushT = 0; game.ambushes = 0; game.ambushForce = true; return !!game.rules.junxiong; },
     hero: () => { const p = screenPos(hero.pos, 1.1); return { x: p.x, y: p.y, wx: hero.pos.x, wz: hero.pos.z, hp: hero.hp, form: hero.form, character: hero.character || 'brave', burst: hero.guestBurstT || 0 }; },
     state: () => ({ phase: game.phase, stage: STAGES[game.stage]?.id, enemies: enemies.filter(e => e.state !== 'dead').length, fighting: enemies.filter(alive).length, time: +game.time.toFixed(2), dialog: !!dialog }),
   });
   if (new URLSearchParams(location.search).has('check')) import('./scene-check.js?v=20261229view2');
+  if (BOSS_NEXT) import('./boss-check.js?v=20261229boss1');
 }
