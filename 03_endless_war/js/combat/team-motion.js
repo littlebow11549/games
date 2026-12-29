@@ -1,7 +1,7 @@
 import { MiracleCircle } from './miracle-circle.js';
 import { SpiritEffects, spiritInk } from './spirit-effects.js';
 import { SCREEN } from './screen-light.js';
-import { ADD } from './ink-fx.js';
+import { ADD, battleLight } from './ink-fx.js';
 // One pooled, depth-tested ribbon batch for the entire team. World-space
 // centrelines use camera-facing edges so a slash stays legible at both FOVs.
 import * as THREE from 'three';
@@ -146,6 +146,10 @@ export class TeamMotion {
     this.palette={...color,...spiritInk};
     this.signature=new SpiritEffects(this.lines);
     this.ink=this.signature.ink=g.fx?.ink;
+    if (battleLight && this.ink) this.ink.battleStage = () => {
+      const id = g.stage?.id;
+      return id === '1-1' || id === '1-2' ? id : null;
+    };
     this.path=[];
     this.arcs=[];
     this.links=[];

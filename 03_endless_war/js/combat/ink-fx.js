@@ -4,6 +4,11 @@
 // 因此技能與大招爆發時先壓暗場景（dim），再疊上光。
 import * as THREE from 'three';
 
+// EW-AUDIT.3.8C. No new shader path or stage binding for the r34 look.
+export const battleLight = typeof location !== 'undefined' &&
+  new URLSearchParams(location.search).get('look') === 'film' &&
+  new URLSearchParams(location.search).get('battle') === '1';
+
 export const INK = { FLAME: 0, SMOKE: 1, STAR: 2, SHARD: 3, FEATHER: 4, BOLT: 5, RING: 6, CRACK: 7, SLASH: 8, LANCE: 9, SPLASH: 10, TAIL: 11, SIGIL: 12, CREST: 13, BEAM: 14, POOL: 15 };
 const MODE = { FACE: 0, FLOOR: 1, AXIS: 2 };
 const FLOOR_LOOK = new Set([INK.RING, INK.CRACK, INK.SIGIL, INK.POOL]);
@@ -188,6 +193,10 @@ const FRAGMENT = /* glsl */`
       o *= (1.-smoothstep(.8, .98, abs(q.x)))*(misc.z > .5 ? smoothstep(0., .22, u) : 1.); // 從天而降時源頭淡入
     } else if (type == 6) { // 地面衝擊波：毛筆邊
       float R = mix(.2, .9, ease(p*1.15)), n = texture2D(tex, vec2(a/PI*1.5 + sd, r*.5 - p*.6)).r, m = texture2D(tex, vec2(a/PI*4. + sd, .3)).g;
+      ${battleLight ? `
+      // The drum starts at the inner boundary, never at the boss's feet.
+      if (misc.z > 0.) R = mix(misc.z, .9, ease(p*1.15));
+      ` : ''}
       if (misc.y > .5) { // 電環：細折線繞圈
         float t = a/(2.*PI)+.5, f = floor(p*10.), px = fwidth(r), W = max(.0055, px*.8), seam = min(1., min(t, 1.-t)*18.), l = 0., g = 0.;
         for (int i = 0; i < 3; i++) { float k = float(i), e = abs(r - R - (zig(t, 26.+k*9., f*7.+k*13.+sd*40.)*.13 + zig(t, 71., f*3.+k*5.+sd*9.)*.05)*seam), on = k < .5 ? 1. : smoothstep(.4, .6, texture2D(tex, vec2(t*2.+k*.3, f*.13+sd)).r+.08); l = max(l, (1.-smoothstep(W*.3, W*(k < .5 ? 1. : .7), e))*on*(1.-k*.25)); g += on*exp(-e*(k < .5 ? 22. : 40.))*.6; }
@@ -200,6 +209,12 @@ const FRAGMENT = /* glsl */`
       float keep = 1.-smoothstep(.3, 1., p*(.7+n*.6));
       float gust = smoothstep(.42, .72, n*.6+m*.45);
       o = vec4((c1*.09*in_*in_*gust + (c2*.7+c3*.2)*st*in_*(.12+gust) + (c2*.5+c3*.6+.08)*line*(.35+.65*gust) + c3*.6*second + c1*.28*exp(-abs(d)*20.)*(.4+.6*gust))*keep, 0.);
+      ${battleLight ? `
+      if (misc.z > 0.) {
+        float border = hair(r - misc.z, .007, px) * (1.-p);
+        o.rgb = (o.rgb + (.48*c3 + .4*c2)*border) * step(misc.z,r) * step(r,.9);
+      }
+      ` : ''}
     } else if (type == 7) { // 裂地：裂縫先亮後冷卻
       float n = misc.x, k = (a/(2.*PI)+.5)*n + texture2D(tex, vec2(r*.7+sd, a*.16)).r*.55, i = floor(k), f = (fract(k)-.5)/n*2.*PI*r;
       float L = mix(.5, .98, hash(mod(i, n)+sd*17.))*ease(p*7.), W = misc.y*.42*(1.-r/max(.02, L))*(.35+.65*smoothstep(0., .25, r));
@@ -211,6 +226,28 @@ const FRAGMENT = /* glsl */`
       o = vec4((c1*.7*smoothstep(0., .3, h) + c2*.6*smoothstep(.2, .55, h)*heat + (c3+.25)*.7*smoothstep(.45, .85, h)*heat*heat) * heat * (1.-smoothstep(L*.55, L*.9, r)) + c1*heat*.22*exp(-r*2.6), 0.);
     } else if (type == 8) { // 斬擊：外緣最亮，內側沿刀路撕裂
       float arc = misc.x, sg = misc.y, t = (a*sg + arc*.5)/arc;
+      ${battleLight ? `
+      // A moving white-hot edge, a feather split and a short ember tail.
+      // Reuse the existing texture and calm value instead of drawing another ribbon.
+      if (misc.w > .5) {
+        float head = .11 + .96*ease(p*1.68), tail = max(0., head - misc.w*(1.-smoothstep(.4,.98,p)));
+        float px = fwidth(r);
+        if (t > tail && t < head && t < 1. && r > .45) {
+          float u = (t-tail)/max(.001,head-tail);
+          float taper = u*(1.-smoothstep(.78,1.,u))*smoothstep(.0,.08,1.-t);
+          float d = .87 + .04*u - r;
+          float streak = texture2D(tex, vec2(t*arc*.52-p*.45+sd,d*4.+sd)).g;
+          float w = taper*misc.z;
+          float core = hair(d,.004+.025*taper,px);
+          float blade = 1.-smoothstep(.0,w*(.7+.5*streak)+.001,abs(d-.32*w));
+          float split = hair(d-w*(.95+.18*streak),.012*taper,px)*smoothstep(.25,.73,streak);
+          float heat = exp(-abs(d)*18.);
+          vec3 ink = c1*.34*heat + (c2*.52+c3*.24)*blade + c3*.86*split + vec3(1.,.92,.7)*core;
+          o = vec4(ink*smoothstep(.0,.19,taper)*(1.-smoothstep(.32,.93,p))*(.66+.34*calm),0.);
+        }
+      } else
+      ` : ''}
+      {
       float head = ease(p*2.6)*1.04, tail = smoothstep(.3, 1., p)*1.02;
       if (t > -.02 && t < 1.02 && r > .12) {
         float s = clamp((t-tail)/max(.02, head-tail), 0., 1.);
@@ -221,6 +258,7 @@ const FRAGMENT = /* glsl */`
         float in_ = step(0., d)*max(0., 1.-v*(.75+tear*.6))*smoothstep(0., .02, taper);
         float line = hair(d, .011*taper+.002, px), second = hair(d - T*.16 - (tear-.5)*.04, .005, px)*smoothstep(.3, .55, tear), live = 1.-p*p;
         o = vec4((c1*.42*in_*in_ + (c2*.65+c3*.22)*st*in_ + (c3*.75+.15)*line*smoothstep(0., .15, taper) + c3*.7*second*in_ + c1*.4*exp(-abs(d)*24.)*smoothstep(0., .2, taper))*live, 0.);
+      }
       }
     } else if (type == 9) { // 突刺：槍形光錐
       float u = q.y*.5+.5, n = texture2D(tex, vec2(q.x*.5+sd, u*.7 - p*1.6)).r;
@@ -532,10 +570,37 @@ export class InkFx {
   crack(pal, x, z, r, o = {}) { this.add(INK.CRACK, pal, { x, y: .06, z, size: r, life: o.life ?? 1.3, misc: [o.n ?? 9, Math.min(.085, .2 / r), 0, 0], at: o.at }); }
   bolt(pal, a, b, o = {}) { this.add(INK.BOLT, pal, { x: a[0], y: a[1], z: a[2], axis: [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w: o.w ?? .8, life: o.life ?? .3, misc: [o.n ?? 7, o.thick ?? .2, a[1] > 6 ? 1 : 0, 0], at: o.at, bias: 1 }); }
 
+  // Keep the same hit origin, direction and alternating hand. The outer arc
+  // lands at the reach of the strike, with a clear centre for the silhouette.
+  fireArc(x, z, face, r, arc, sign, heavy, kick) {
+    const life = kick ? .38 : heavy ? .29 : .21;
+    this.dim(kick || heavy ? .21 : .12, .045, .15);
+    this.add(INK.SLASH, 'fire', {
+      floor:true, x, y:kick ? .56 : .92, z, dir:face, size:r/.91, tilt:sign*(kick ? .1 : .21),
+      pitch:kick ? 0 : .085, misc:[arc,sign,heavy ? .33 : .235,kick ? .55 : .77], life, bias:.16,
+    });
+    const a = Math.atan2(face.x,face.z), n = kick ? 6 : heavy ? 4 : 2;
+    for (let i=0;i<n;i++) {
+      const u=(i+.5)/n, angle=a+sign*(u-.5)*arc, dx=Math.sin(angle), dz=Math.cos(angle);
+      const tx=Math.cos(angle)*sign, tz=-Math.sin(angle)*sign;
+      this.add(INK.FEATHER,'fire',{
+        x:x+dx*r*.85,y:kick ? .43 : .8,z:z+dz*r*.85,
+        axis:[(dx*.23-tx*.41)*r,kick ? .6 : .32,(dz*.23-tz*.41)*r],
+        vx:tx*1.9,vz:tz*1.9,vy:1.1,w:kick ? .27 : .21,
+        life:kick ? .24 : .16,at:u*u*life*.38,misc:[sign*.36,6,0,0],bias:.12,
+      });
+    }
+    if (kick) {
+      this.ring('fire',x,z,r,{life:.32,thick:.13});
+      this.sparks('fire',x,.18,z,8,7,{scale:.8,time:.75});
+    } else if (heavy) this.ring('fire',x+face.x*r*.56,z+face.z*r*.56,r*.5,{life:.23,thick:.14});
+  }
   // ---------- 普攻 ----------
   sweep(h, hit) {
     if (this.reduce()) return;
     const hb = hit.hitbox, pal = inkPal(h.id), reach = hb.r ?? hb.len, f = h.face, heavy = !!hit.heavy, side = h.combo % 2 ? -1 : 1;
+    if (this.battleStage?.() && h.id === 'weiyan' && hb.shape === 'cone')
+      return this.fireArc(h.x,h.z,f,reach,(hb.arc+24)*Math.PI/180,side,heavy,false);
     if (hb.shape === 'rect') {
       const len = reach * 1.16, y = 1.05;
       this.dim(heavy ? .42 : .26, .07, .22);
@@ -557,6 +622,12 @@ export class InkFx {
   hit(id, f, dir, heavy = false) {
     if (this.reduce()) return;
     const pal = inkPal(id), y = Math.min(1.25, (f.def?.height ?? 1.6) * .6), s = heavy ? 1.45 : 1;
+    if (this.battleStage?.() && id === 'weiyan') {
+      this.star(pal,f.x,y,f.z,.82*s,{life:heavy ? .18 : .14,n:heavy ? 11 : 8});
+      this.sparks(pal,f.x,y,f.z,heavy ? 6 : 3,7.6*s,{dir,cone:.88,scale:s,time:.65});
+      this.flames(pal,f.x,y-.18,f.z,heavy ? 2 : 1,.51*s,{size:.55*s,time:.52});
+      return;
+    }
     this.star(pal, f.x, y, f.z, 1.15 * s, { life: heavy ? .26 : .2 });
     this.sparks(pal, f.x, y, f.z, heavy ? 9 : 5, 8.5 * s, { dir, cone: 1.05, scale: s });
     if (pal === 'fire') this.flames(pal, f.x, y - .2, f.z, heavy ? 5 : 2, .7 * s, { size: .7 * s });
@@ -587,6 +658,10 @@ export class InkFx {
   }
   spin(id, x, z, r, face) {
     if (this.reduce()) return false;
+    if (this.battleStage?.() && id === 'weiyan') {
+      this.fireArc(x,z,face,r,TAU,1,true,true);
+      return true;
+    }
     this.dim(.4, .22, .3);
     const pal = inkPal(id);
     for (let i = 0; i < 2; i++) this.add(INK.SLASH, pal, { floor: true, x, y: .75 + i * .45, z, dir: { x: i ? -face.x : face.x, z: i ? -face.z : face.z }, size: r * (1.06 - i * .16), tilt: i ? -.12 : .12, misc: [6.1, 1, .95, 0], life: .46, at: i * .07, bias: .9 });

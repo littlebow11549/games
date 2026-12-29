@@ -1,0 +1,33 @@
+[
+  {
+    "action": "zhuyan_drum",
+    "mode": "windup",
+    "seconds": 0.3499999999999085,
+    "hp": 130,
+    "dist": 1.75,
+    "rim": 7,
+    "enemies": 1,
+    "draws": 76,
+    "tris": 123398
+  },
+  {
+    "action": "zhuyan_drum",
+    "mode": "recover",
+    "seconds": 1.3999999999999924,
+    "hp": 130,
+    "dist": 1.75,
+    "enemies": 3,
+    "draws": 73,
+    "tris": 127784
+  },
+  {
+    "action": "zhuyan_drum",
+    "mode": "recover",
+    "seconds": 1.0999999999999694,
+    "hp": 130,
+    "dist": 1.7428976899224489,
+    "enemies": 3,
+    "draws": 71,
+    "tris": 127760
+  }
+]

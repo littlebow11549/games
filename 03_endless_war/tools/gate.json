@@ -122,6 +122,19 @@
     }
    ]
   },
+  "12": {
+   "name": "效能載入",
+   "owner": "game-performance",
+   "checks": [
+    {
+     "id": "city-view",
+     "cmd": "node --test 03_endless_war/tools/tests/city-view.test.mjs"
+    }
+   ],
+   "manual": [
+    "EW-AUDIT.3.8：步態回歸用 node tools/tests/battle-weiyan.cjs，實體手機另量首次施放及重播。"
+   ]
+  },
   "11": {
    "name": "音訊",
    "owner": "game-audio",

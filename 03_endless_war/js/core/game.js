@@ -336,6 +336,7 @@ export class Game {
       this.sun.target.position.set(h.x, 0, h.z);
       this.hud.update(real);
       this.foeOverlays?.draw(this.foes, this.camera, this.party.targetLock.target, h);
+      this.stage?.scenery?.updateView?.(this.camera);
       this.renderer.render(this.scene, this.camera);
       this.stats.frames++; this.stats.drawCalls = this.renderer.info.render.calls; this.stats.maxDrawCalls = Math.max(this.stats.maxDrawCalls, this.stats.drawCalls);
     }

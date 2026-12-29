@@ -63,6 +63,7 @@ export function serviceTier(group,map,reactor,owned,scene) {
   for(const {geo,mat,items} of batches.values()){
     const mesh=new THREE.InstancedMesh(geo,mat,items.length);
     items.forEach(([m,c],i)=>{mesh.setMatrixAt(i,m);mesh.setColorAt(i,new THREE.Color(c));});
+    mesh.userData.staticCityBatch=true;
     group.add(mesh);owned.push(mesh);
   }
 }
@@ -256,10 +257,65 @@ export function shoreRelief(root,map,keep) {
     if(!list.length)return;
     const mat=keep(new THREE.MeshStandardMaterial({color:mirror?0x3d7791:0xb5c9c9}));
     const batch=keep(new THREE.InstancedMesh(shape,mat,list.length));
+    batch.userData.staticCityBatch=true;
     batch.name='ShoreRelief_'+kind+'_'+i;
     batch.castShadow=false;
     batch.userData.finish=i?(mirror?'crystal':port?'timber':'bronze'):roles[kind];
     list.forEach((m,k)=>batch.setMatrixAt(k,m));
     root.add(batch);
   });
+}
+
+// Static, non-shadow-casting pipes, train trim and shore pieces span the whole map.
+// Three culls each InstancedMesh as a single object. Compact its visible members
+// instead, retaining the original order, colours and a small margin at screen edges.
+export function prepareCityView(root) {
+  const matrix=new THREE.Matrix4(), view=new THREE.Matrix4(), frustum=new THREE.Frustum();
+  const batches=[];
+  root.updateWorldMatrix(true,true);
+  for (const mesh of root.children) {
+    if (!mesh.isInstancedMesh || !mesh.userData.staticCityBatch || mesh.castShadow) continue;
+    const {geometry,instanceMatrix,instanceColor}=mesh;
+    geometry.computeBoundingBox();
+    const bounds=Array.from({length:mesh.count},(_,i)=>{
+      mesh.getMatrixAt(i,matrix);
+      matrix.premultiply(mesh.matrixWorld);
+      return geometry.boundingBox.clone().applyMatrix4(matrix).expandByScalar(.15);
+    });
+    // The compacted prefix can be empty on one frame and full on the next.
+    mesh.frustumCulled=false;
+    const matrices=instanceMatrix.array.slice(), colors=instanceColor?.array.slice();
+    instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    instanceColor?.setUsage(THREE.DynamicDrawUsage);
+    const ids=Int32Array.from(bounds.keys());
+    batches.push(()=>{
+      let count=0,changed=false;
+      for(let i=0;i<bounds.length;i++){
+        if(!frustum.intersectsBox(bounds[i])) continue;
+        const slot=count++;
+        if(ids[slot]===i) continue;
+        ids[slot]=i;
+        changed=true;
+        for(let k=0;k<16;k++) instanceMatrix.array[slot*16+k]=matrices[i*16+k];
+        if(colors) for(let k=0;k<3;k++) instanceColor.array[slot*3+k]=colors[i*3+k];
+      }
+      mesh.count=count;
+      if(!changed) return;
+      for(const attr of [instanceMatrix,instanceColor]){
+        if(!attr) continue;
+        attr.clearUpdateRanges();
+        attr.addUpdateRange(0,count*attr.itemSize);
+        attr.needsUpdate=true;
+      }
+    });
+  }
+  const previous=new THREE.Matrix4().multiplyScalar(0);
+  return camera=>{
+    camera.updateMatrixWorld();
+    view.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+    if(view.equals(previous))return;
+    previous.copy(view);
+    frustum.setFromProjectionMatrix(view);
+    for(const update of batches) update();
+  };
 }

@@ -360,6 +360,19 @@ export class InkArts extends InkFx {
   /** 敵方命中：形狀與實際判定範圍一致。 */
   strike({ x, z }, dir, q, boss) {
     if (this.reduce()) return false;
+    if (boss && this.battleStage?.() === '1-2' && q.shape === 'ring' && q.rIn > 0) {
+      const r = q.rOut, inner = q.rIn;
+      this.add(INK.RING, 'foe', {x,y:.07,z,size:r/.9,life:.43,misc:[.18,0,.9*inner/r,0]});
+      // Tangent-free outward shards keep the drum's central refuge open.
+      for (let i=0;i<10;i++) {
+        const a = TAU*(i+.5)/10, dx = Math.sin(a), dz = Math.cos(a);
+        this.add(INK.SHARD,'foe',{x:x+dx*(inner+.45),y:.1,z:z+dz*(inner+.45),
+          vx:dx*(r-inner)*2.6,vz:dz*(r-inner)*2.6,vy:this.span(1,3),g:10,drag:1.6,
+          w:.08,h:.64,along:true,life:.32,bias:.15});
+      }
+      this.dim(.19,.065,.19);
+      return true;
+    }
     const big = boss ? 1 : .6;
     if (q.shape === 'rect' || q.shape === 'trail') {
       this.add(INK.LANCE, 'foe', { x, y: .8, z, axis: [dir.x * q.len, .1, dir.z * q.len], w: Math.max(.5, q.w * .55), life: boss ? .42 : .3, bias: .8 });

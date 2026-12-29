@@ -1,0 +1,5 @@
+ {"sweep":9,"impact":18,"kick":22,"drum":14,"rim":4,"draws":7,"finite":true,"remaining":0,"other":9}
+?battle=1 {"sweep":9,"impact":18,"kick":22,"drum":14,"rim":4,"draws":7,"finite":true,"remaining":0,"other":9}
+?look=film {"sweep":9,"impact":18,"kick":22,"drum":14,"rim":4,"draws":7,"finite":true,"remaining":0,"other":9}
+?look=film&battle=1 {"sweep":6,"impact":9,"kick":16,"drum":11,"rim":7,"draws":7,"finite":true,"remaining":0,"other":9}
+errors 0

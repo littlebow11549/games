@@ -99,7 +99,12 @@ export class Fx {
       contrast.position.y = -.003;
       contrast.renderOrder = 1;
       rim.position.y = .016;
-      rim.renderOrder = 4;
+      // Keep the true danger contour above additive foreground fire only.
+      // Depth testing still clips it behind actors, props and terrain.
+      if (this.ink?.battleStage?.() === '1-2') {
+        rim.renderOrder = 7;
+        rim.material.color.setHex(0xff463c);
+      } else rim.renderOrder = 4;
       grp.add(contrast, rim);
     }
     grp.userData.assetId = `fx_telegraph_${TELE_KIND[shape.shape] ?? shape.shape}`;
