@@ -9,6 +9,7 @@ import {createStore} from './goals.js';
 import {preferences,translate} from './i18n.js';
 
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
+const streets=q.get('map')==='streets';
 const dev=q.get('dev')==='all', storage=createStore(dev);
 const prefs=preferences(q,storage),settings={...prefs,soar:true,view:'first'};
 const mobile=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1;
@@ -30,6 +31,23 @@ const playing=()=>phase==='flying';
 document.documentElement.lang=lang;
 document.title=t('soarName')+' · SKYBOUND RIDERS';
 document.body.classList.toggle('mobile',mobile);
+if(streets){
+  // The OSM attribution stays visible in clean flight and paused views.
+  document.body.classList.add('withMap');
+  const info=document.createElement('footer');
+  info.id='mapCredit';
+  const label=lang==='en'?'Map data':lang==='ja'?'地図データ':'圖資下載';
+  const link=(text,href)=>{
+    const a=document.createElement('a');
+    a.textContent=text;a.href=href;a.target='_blank';a.rel='noopener noreferrer';
+    a.addEventListener('click',()=>{if(playing())pause();});
+    info.append(a);
+  };
+  link('© OpenStreetMap contributors','https://www.openstreetmap.org/copyright');
+  link('ODbL','https://opendatacommons.org/licenses/odbl/1-0/');
+  link(label,'./data.html?lang='+encodeURIComponent(lang));
+  document.body.append(info);
+}
 document.body.classList.toggle('reduced',settings.reduced);
 const control=new Controller(touch,playing,pause);
 const name=(id)=>t(startLabels[id]);
@@ -249,7 +267,7 @@ async function load(){
   install();
   renderer=createRenderer(canvas);
   const options={map:'taipei',mode:'free',id:'blade',zone:'dunes',quality:settings.quality,
-    soar:true,seed:45291,reduced:settings.reduced,view:settings.view};
+    soar:true,streets,seed:45291,reduced:settings.reduced,view:settings.view};
   session=await createSession(renderer,options,emit);
   depart(session,selected);resize();
   if(dev)window.srAir={

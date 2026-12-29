@@ -51,7 +51,7 @@ export function express(ctx, name, x,y,z, length,angle=0, width=28, style='road'
   const n = Math.round(length/96);
   for(let i=1;i<n;i++) {
     const s=length*(i/n-.5);
-    if(bridge && Math.abs(s)<span*.49) continue;
+    if(bridge && Math.abs(s)<(style==='girder'?42:span*.49)) continue;
     const [px,py,pz]=axis(s,0,-2);
     slab(s,0,-y*.51-8,7,y+12,10,column);
     slab(s,0,-4.35,10,3,width*.75,column);
@@ -80,7 +80,7 @@ export function express(ctx, name, x,y,z, length,angle=0, width=28, style='road'
         if(i%4===0 && i>0 && side>0) a.beam(node(i),axis((i/24-.5)*span,-side*edge,height*sin(i*PI/24)),1.6,0xcf4640,.3);
       }
     }
-  } else if(bridge) {
+  } else if(bridge&&style!=='girder') {
     const gate=style==='suspension';
     const height=gate?125:139;
     for(const end of [-1,1]) {

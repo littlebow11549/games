@@ -1,0 +1,40 @@
+SKYBOUND RIDERS  /  TAIPEI  /  SR-06.2
+本試飛場景採用簡化的地形和街廓。高度包含依樓層或用途推算的數值。限遊戲使用情境，請勿用於導航。
+This scene generalizes buildings, ground elevations and bridge heights for flight. Unsuitable for navigation.
+飛行用に地形や高さを調整した地図です。実際のナビゲーションには使えません。
+
+Map data © OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+The public Taiwan extract was provided by Geofabrik.
+https://download.geofabrik.de/asia/taiwan.html
+2026-12-28 snapshot. The derived city database including land cover, estimated shadows, simplified
+oriented building volumes, and road segments is available as skybound_riders_map01_taipei.bin.
+That database is offered under the Open Database License 1.0 (ODbL).
+https://opendatacommons.org/licenses/odbl/1-0/
+The scene's original characters, game code and artwork are separate from the database.
+
+Relief, in a separate file skybound_riders_map01_relief.bin, uses resampled and smoothed heights from
+Mapzen Terrain Tiles / AWS Open Data. The elevation database does not contain OSM features.
+https://registry.opendata.aws/terrain-tiles/
+USGS SRTM. Source tiles N25E121 and N24E121. This area is in Taiwan.
+Full Mapzen terrain attribution notice follows for completeness.
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+* ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and
+  funded under National Science Foundation awards 1043681, 1559691, and 1542736;
+* Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017;
+* Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM)
+  Österreich;
+* Canada terrain data contains information licensed under the Open Government
+  Licence – Canada;
+* Europe terrain data produced using Copernicus data and information funded by the
+  European Union - EU-DEM layers;
+* Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration
+* Mexico terrain data source: INEGI, Continental relief, 2016;
+* New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New
+  Zealand and the New Zealand Government (All rights reserved);
+* Norway terrain data © Kartverket;
+* United Kingdom terrain data © Environment Agency copyright and/or database right
+  2015. All rights reserved;
+* United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data
+  courtesy of the U.S. Geological Survey.

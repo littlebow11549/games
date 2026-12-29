@@ -217,6 +217,7 @@ const palette={
 for(const key in palette) palette[key]=palette[key].map(rgb=>new T.Color(rgb));
 function parks(ctx,plant) {
   const {id}=ctx;
+  if(ctx.mapped)return;
   if(id==='tokyo'){
     // A clear walk along the three gates with flowering branches above both sides.
     for(let i=-10;i<=20;i++) for(const side of [-1,1]){
@@ -324,6 +325,7 @@ export function trees(ctx) {
   // Resolve these once instead of re-querying the tower girders every refresh.
   function seedTree(x,z,h,kind) {
     const y=field.heightAt(x,z);
+    if(ctx.mapped&&field.land(x,z)>175)return null;
     if(y<(id==='taipei'?1:2) || collision.probe(x,y+h*.7,z,1.1))return null;
     if(collision.probe(x,y+h,z,1.6))return null;
     const phase=hash(floor(x),floor(z),seed+106),options=palette[kind];
@@ -358,7 +360,7 @@ export function trees(ctx) {
         const y=field.heightAt(px,pz);
         if(y<1 || y>1460 || (px-x)**2+(pz-z)**2>range**2)continue;
         const hilly=y>5.2;
-        const groups=hilly?8:6;
+        const groups=ctx.mapped?(field.land(px,pz)<110?39:hilly?19:7):hilly?8:6;
         for(let k=0;k<groups;k++) {
           const u=hash(i*8+k,j,seed+7),v=hash(i*8+k,j,seed+13);
           if(u<.19)continue;
@@ -366,7 +368,7 @@ export function trees(ctx) {
           const s=u>.56?12:-12;
           const h=8+10*u;
           const woody=id==='hollywood'&& !hilly ? 'palm' : id==='tokyo'&&k<3?'blossom':'oak';
-          if(hilly)plant(px+u*block,pz+v*block,h,id==='hollywood'?'brush':'oak');
+          if(hilly||ctx.mapped)plant(px+u*block,pz+v*block,h,id==='hollywood'?'brush':'oak');
           else if(k%2)plant(px+offset,pz+s,h,woody);
           else plant(px+s,pz+offset,h,woody);
         }

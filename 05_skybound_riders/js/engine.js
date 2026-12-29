@@ -23,7 +23,8 @@ export async function createSession(renderer,options,emit=()=>{}){
   const camera=new T.PerspectiveCamera(60,1,.22,26700);
   const scene=new T.Scene();
   const sky=await makeSky(scene,map,quality);
-  const world=map==='wild' ? (await import('./wild/index.js')).createWild(quality,sky,zone) :
+  const world=options.streets?await (await import('./cities/geo-city.js')).mappedTaipei(quality,seed):
+    map==='wild' ? (await import('./wild/index.js')).createWild(quality,sky,zone) :
     await (await import('./cities/index.js')).createCity(map,quality,seed,options.soar);
   if(world.ready)await world.ready;
   const ocean=makeOcean(scene,map,sky,quality,world);

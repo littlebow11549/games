@@ -135,3 +135,19 @@ body[data-phase=flying]{--x:max(2.4vw,env(safe-area-inset-left));--r:max(2.4vw,e
   :lang(en) .viewBar button{font-size:11px;padding:0 5px}
   .viewBar{margin-right:4px}
 }
+
+/* Street-scale comparison only. Credits remain reachable beyond the flight HUD. */
+#mapCredit{position:absolute;bottom:env(safe-area-inset-bottom,0px);right:env(safe-area-inset-right,0px);display:flex;align-items:center;
+  background:#071729cb;color:#f4f8ff;border-radius:6px 0 0;font:11px/1.2 system-ui,sans-serif;z-index:4}
+#mapCredit a{font-weight:450;min-height:23px;padding:0 6px;text-decoration:underline;text-underline-offset:2px}
+#mapCredit a:focus-visible{outline-offset:-2px}
+.withMap{--b:max(6svh,calc(26px + env(safe-area-inset-bottom)))}
+@media(max-width:720px),(max-height:490px){
+  #mapCredit{font-size:10px}
+  #mapCredit a{padding:0 4px}
+  .withMap{--b:calc(27px + env(safe-area-inset-bottom))}
+}
+@media(orientation:portrait){
+  #mapCredit{right:auto;left:50%;transform:translateX(-50%);border-radius:6px 6px 0 0}
+  .withMap{--b:max(5svh,calc(27px + env(safe-area-inset-bottom)))}
+}

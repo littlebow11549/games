@@ -9,7 +9,7 @@ export const departures=[
 ];
 
 export function depart(session,index){
-  const p=departures[index];
+  const p=(session.world?.departures||departures)[index];
   const {f,chase,options}=session;
   if(!options.soar||options.map!=='taipei'||!p)throw Error('Invalid departure');
   f.reset(p);

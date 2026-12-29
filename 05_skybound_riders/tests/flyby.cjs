@@ -18,7 +18,7 @@ const steps={
    p.setDefaultTimeout(160000);
    p.on('pageerror',e=>console.error(e.message));
    p.on('console',msg=>{if(msg.type()==='error')console.error(msg.text());});
-   await p.goto(origin+'05_skybound_riders/flight/?dev=all&lang=zh-Hant&quality='+quality+'&view='+view);
+   await p.goto(origin+'05_skybound_riders/flight/?dev=all&lang=zh-Hant'+(process.env.SR_GEO?'&map=streets':'')+'&quality='+quality+'&view='+view);
    await p.waitForFunction(()=>document.body.dataset.phase==='ready');
    await p.evaluate(()=>{srAir.freeze();srAir.settings.audio=false;srAir.session.options.reduced=false;});
    for(const name of (process.argv.length>2?process.argv.slice(2):Object.keys(steps))){

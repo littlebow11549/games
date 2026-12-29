@@ -23,8 +23,10 @@ uniform float clock;
 uniform float haze;
 #ifdef ESTUARY
 uniform vec4 spans[2];
-float bridge(vec4 deck,vec2 p,float offset){
-  vec2 q=abs(p-deck.xy-vec2(0.,offset))-deck.zw;
+uniform vec2 bearings[2];
+float bridge(vec4 deck,vec2 axes,vec2 p,float offset){
+  vec2 delta=p-deck.xy;
+  vec2 q=abs(mat2(axes.x,axes.y,-axes.y,axes.x)*delta-vec2(0.,offset))-deck.zw;
   return (1.-smoothstep(-7.,5.,q.x))*(1.-smoothstep(-1.8,2.6,q.y));
 }
 #endif
@@ -49,8 +51,8 @@ void main(){
  float lee=.0;
  float cover=.0;
  for(int i=0;i<2;i++){
-   cover+=bridge(spans[i],p,0.);
-   lee+=bridge(spans[i],p,14.);
+   cover+=bridge(spans[i],bearings[i],p,0.);
+   lee+=bridge(spans[i],bearings[i],p,14.);
  }
  #endif
  vec3 N=normalize(vec3(wave.x*.225,1.,wave.y*.17));
@@ -90,8 +92,10 @@ export function makeOcean(scene,map,sky,quality,world){
   const size=quality==='high'?640:384;
   const rt=quality==='low'?null:new T.WebGLRenderTarget(size,Math.round(size*.62),{depthBuffer:true});
   const spans=world.crossings?.map(r=>new T.Vector4(r.x,r.z,r.length*.5,r.width*.5));
+  const bearings=world.crossings?.map(r=>new T.Vector2(Math.cos(r.angle),Math.sin(r.angle)));
+  if(spans?.length===1){spans.push(new T.Vector4(1e5,1e5,1,1));bearings.push(new T.Vector2(1,0));}
   const uniforms={
-    spans:{value:spans},
+    spans:{value:spans},bearings:{value:bearings},
     surface:{value:sky.weather},sun:{value:sky.sun},water:{value:new T.Color(config.base)},
     sky:{value:new T.Color(config.fog)},shine:{value:new T.Color(config.warm).multiplyScalar(map==='tokyo'?.45:1)},
     clock:{value:0},haze:{value:config.density},reflective:{value:0},

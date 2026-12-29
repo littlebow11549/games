@@ -10,10 +10,9 @@ function tier(x,z,y,w) {
   const r=w*.5,b=r*.77;
   return [[-b,r],[b,r],[r,b],[r,-b],[b,-r],[-b,-r],[-r,-b],[-r,b]].map(([i,j])=>[x+i*Math.cos(theta)+j*Math.sin(theta),y,z+j*Math.cos(theta)-i*Math.sin(theta)]);
 }
-function tower(ctx) {
+export function tower(ctx,x=76,z=76) {
   const a=architecture(ctx,'Taipei 101 · eight bamboo sections');
   const {collision:c}=ctx;
-  const x=76,z=76;
   function drum(y,h,w,top,paint,mode=0) {
     a.shell(tier(x,z,y,w),tier(x,z,y+h,top),paint,mode);
   }
@@ -97,8 +96,11 @@ function centre(ctx) {
   }
   a.finish();
 
+  stadium(ctx);
+}
+export function stadium(ctx,dx=-1340,dz=-228){
+  const {collision:c}=ctx;
   const dome=architecture(ctx,'Taipei Dome · ribbed stadium');
-  const dx=-1340,dz=-228;
   dome.orb(dx,21,dz,154,0xc1d0d2,.12,32,66);
   dome.ring(dx,20,dz,158,32,0x576a76,-1,32);
   dome.ring(dx,37,dz,159,2,0xffd18a,1.6,32);
