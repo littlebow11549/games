@@ -1,18 +1,14 @@
 // Items that belong to one character (Little Angel, Nightmare) and the healing food all three share.
 // Same workbench, inks and finishes as the other sets.
 import * as THREE from '../vendor/three/three.module.min.js';
-import { sheet, tongue, word as say } from './item-prints.js?v=20261229prints1';
+import { sheet, word as say, printShop } from './item-prints.js?v=20261229stage1';
 
 const PI = Math.PI, INK = '#1d1426';
 
 export function ownModels({ lathe, tube, plane, slab, paint, text, standee }) {
   const at = (p, r) => new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)), new THREE.Vector3(1, 1, 1));
   const group = (b, p = [0, 0, 0], r = [0, 0, 0]) => { const P = at(p, r), put = (g, { at: a = [0, 0, 0], r: q = [0, 0, 0], ...o } = {}) => { b.add(g.applyMatrix4(at(a, q)).applyMatrix4(P), o); return put; }; return put; };
-  const maps = new Map(), once = (key, make) => { key += tongue(); if (!maps.has(key)) maps.set(key, make()); return maps.get(key); };
-  /** Text that shrinks to fit its label; \n starts a new line. */
-  const letter = (g, s, x, y, w, size, color, stroke) => { const L = s.split('\n'); g.font = `900 100px "BG Black","Noto Sans TC",sans-serif`; const fit = Math.min(size, w / Math.max(...L.map((l) => g.measureText(l).width)) * 100); L.forEach((l, i) => text(g, l, x, y + (i - (L.length - 1) / 2) * fit * 1.08, fit, color, stroke)); };
-  /** A drawn print at its master size W x H, with words added on top; null while the original look is in use. */
-  const print = (name, W, H, words = () => {}, key = name, turn = 0) => sheet(name) ? once('print' + key, () => { const i = sheet(name), m = paint(i.naturalWidth, i.naturalHeight, (g, w, h) => { g.drawImage(i, 0, 0, w, h); g.scale(w / W, h / H); words(g); }); if (turn) { m.wrapS = THREE.RepeatWrapping; m.offset.x = turn; } return m; }) : null;
+  const { once, letter, print } = printShop({ paint, text });
   const heart = (g, x, y, s) => { g.beginPath(); g.moveTo(x, y + s * .9); g.bezierCurveTo(x - s * 1.5, y - s * .1, x - s * .8, y - s * 1.1, x, y - s * .35); g.bezierCurveTo(x + s * .8, y - s * 1.1, x + s * 1.5, y - s * .1, x, y + s * .9); g.closePath(); };
   const star = (g, x, y, r) => { g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * PI / 5 - PI / 2, k = i % 2 ? r * .46 : r; g[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * k, y + Math.sin(a) * k); } g.closePath(); };
   const steam = (b, list, y = .3, c = '#ffffff') => { for (const [x, h] of list) b.add(tube([[x, y, .04], [x + .06, y + h * .35, .04], [x - .04, y + h * .7, .04], [x + .03, y + h, .04]], .022, 18), { k: 'paper', c, o: .01 }).add(new THREE.SphereGeometry(.024, 10, 8), { k: 'paper', c, at: [x + .03, y + h, .04], o: .01 }); };

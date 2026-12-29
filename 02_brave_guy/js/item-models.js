@@ -2,9 +2,9 @@
 // bevelled parts, ink outlines, printed labels, and painted light (matcaps) that reads in any stage.
 import * as THREE from '../vendor/three/three.module.min.js';
 import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
-import { themedModels } from './item-models-themed.js?v=20261226duo';
-import { ownModels } from './item-models-own.js?v=20261229prints1';
-import { loadPrints, tongue, LETTERS } from './item-prints.js?v=20261229prints1';
+import { themedModels } from './item-models-themed.js?v=20261229stage1';
+import { ownModels } from './item-models-own.js?v=20261229stage1';
+import { loadPrints, sheet, tongue, word as say, printShop, LETTERS } from './item-prints.js?v=20261229stage1';
 
 const PI = Math.PI, INK = '#1d1426', FONT = '"BG Black","Noto Sans TC",sans-serif';
 const canvas = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; };
@@ -73,17 +73,20 @@ function pencil(b, at = [0, 0, 0], r = [0, 0, 0], tone = '#ffc21f') {
   put(wood.translate(0, .385, 0), { k: 'paper', c: '#f3cd97', o: .012 }); put(new THREE.ConeGeometry(.023, .06, 8).translate(0, .488, 0), { c: '#33303c', o: .008 });
   put(lathe([[.062, -.40], [.068, -.39], [.062, -.37], [.068, -.35], [.062, -.33], [.066, -.31]], 16), { k: 'metal', c: '#dfe6ee', o: .012 }); put(lathe([[0, -.50], [.045, -.495], [.06, -.47], [.06, -.40]], 16), { k: 'rubber', c: '#ff7fa8', o: .012 });
 }
+const shop = printShop({ paint, text });
 let notebookLabel, rulerMap, sleeveMap;
 function notebook(b) {
+  const drawn = shop.print('notebook', 736, 960, (g) => { shop.letter(g, say('notebook'), 393, 412, 450, 128, '#1c4f7a'); shop.letter(g, say('slogan'), 392, 806, 400, 58, '#17603f'); });
   notebookLabel ??= paint(256, 320, (g, w, h) => { g.fillStyle = '#2f9e74'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff18'; for (let i = -10; i < 20; i++) { g.save(); g.translate(i * 34, 0); g.rotate(.5); g.fillRect(0, -200, 13, 700); g.restore(); } g.fillStyle = '#fffaf0'; g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.roundRect(44, 52, 178, 120, 12); g.fill(); g.stroke(); text(g, '作業簿', 133, 92, 44, '#1c4f7a'); g.strokeStyle = '#8fb0c8'; g.lineWidth = 4; for (const y of [130, 152]) { g.beginPath(); g.moveTo(66, y); g.lineTo(200, y); g.stroke(); } text(g, '明天再寫', 133, 250, 34, '#ffe27a', '#17603f'); });
   b.add(slab(.50, .64, .028, .04), { c: '#2f9e74', at: [0, 0, .062] }).add(slab(.50, .64, .028, .04), { c: '#25835f', at: [0, 0, -.062] }).add(slab(.47, .60, .10, .02), { k: 'paper', c: '#fff6df', at: [.012, 0, 0], o: 0 });
   for (let i = -2; i <= 2; i++) b.add(new THREE.BoxGeometry(.003, .59, .004), { k: 'paper', c: '#c9b894', at: [.249, 0, i * .018], o: 0 });
-  b.add(plane(.46, .60), { map: notebookLabel, at: [.012, 0, .078], o: 0 }); for (let i = 0; i < 8; i++) b.add(new THREE.TorusGeometry(.078, .011, 6, 14), { k: 'metal', c: '#e6ecf4', at: [-.25, -.26 + i * .074, 0], r: [PI / 2, 0, 0], o: 0 });
+  b.add(plane(.46, .60), { map: drawn || notebookLabel, at: [.012, 0, .078], o: 0 }); for (let i = 0; i < 8; i++) b.add(new THREE.TorusGeometry(.078, .011, 6, 14), { k: 'metal', c: '#e6ecf4', at: [-.25, -.26 + i * .074, 0], r: [PI / 2, 0, 0], o: 0 });
 }
 function eraser(b, at = [0, 0, 0], r = [0, 0, 0]) {
+  const sleeve = sheet('notebook') && shop.once('sleeve', () => paint(256, 128, (g, w, h) => { g.fillStyle = '#2f6fe0'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.fillRect(0, 42, w, 44); g.fillStyle = INK; g.fillRect(0, 38, w, 5); g.fillRect(0, 85, w, 5); shop.letter(g, say('eraser'), 128, 65, 236, 34, INK); }));
   sleeveMap ??= paint(256, 128, (g, w, h) => { g.fillStyle = '#2f6fe0'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.fillRect(0, 42, w, 44); g.fillStyle = INK; g.fillRect(0, 38, w, 5); g.fillRect(0, 85, w, 5); text(g, '擦掉黑歷史', 128, 65, 34, INK); });
   const P = new THREE.Matrix4().compose(new THREE.Vector3(...at), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)), new THREE.Vector3(1, 1, 1)), put = (g, o) => b.add(g.applyMatrix4(P), o);
-  put(slab(.40, .20, .13, .05, .03), { k: 'rubber', c: '#fffdf8' }); put(slab(.27, .215, .145, .02), { k: 'paper', c: '#2f6fe0', at: [0, 0, 0] }); for (const s of [1, -1]) put(plane(.255, .20).rotateY(s < 0 ? PI : 0).translate(0, 0, .0745 * s), { k: 'paper', map: sleeveMap, o: 0 });
+  put(slab(.40, .20, .13, .05, .03), { k: 'rubber', c: '#fffdf8' }); put(slab(.27, .215, .145, .02), { k: 'paper', c: '#2f6fe0', at: [0, 0, 0] }); for (const s of [1, -1]) put(plane(.255, .20).rotateY(s < 0 ? PI : 0).translate(0, 0, .0745 * s), { k: 'paper', map: sleeve || sleeveMap, o: 0 });
 }
 function ruler(b, at = [0, 0, 0], r = [0, 0, 0]) {
   rulerMap ??= paint(512, 80, (g, w, h) => { g.fillStyle = '#ffe9a6'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff70'; g.fillRect(0, 50, w, 12); g.strokeStyle = INK; for (let i = 0; i <= 60; i++) { const x = 16 + i * 8; g.lineWidth = i % 5 ? 2 : 3.5; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, i % 10 ? i % 5 ? 14 : 22 : 30); g.stroke(); } for (let i = 0; i <= 6; i++) text(g, String(i), 22 + i * 78, 46, 24, INK); });
@@ -93,7 +96,7 @@ function ruler(b, at = [0, 0, 0], r = [0, 0, 0]) {
 
 // ---- hero props
 function clock(b) {
-  const face = paint(320, 320, (g) => {
+  const face = shop.print('clockface', 1024, 1024) || paint(320, 320, (g) => {
     const q = g.createRadialGradient(140, 120, 20, 160, 160, 165); q.addColorStop(0, '#ffffff'); q.addColorStop(1, '#f3e4c2'); g.fillStyle = q; g.fillRect(0, 0, 320, 320); g.lineCap = 'round';
     for (let i = 0; i < 60; i++) { const a = i * PI / 30, l = i % 5 ? 6 : 15; g.strokeStyle = i % 5 ? '#8d7c6c' : INK; g.lineWidth = i % 5 ? 3 : 7; g.beginPath(); g.moveTo(160 + Math.sin(a) * 146, 160 - Math.cos(a) * 146); g.lineTo(160 + Math.sin(a) * (146 - l), 160 - Math.cos(a) * (146 - l)); g.stroke(); }
     for (const [s, x, y] of [['12', 160, 44], ['3', 278, 162], ['6', 160, 282], ['9', 42, 162]]) text(g, s, x, y, 36, INK);
@@ -127,7 +130,7 @@ function basketball(b) {
   bg.putImageData(bi, 0, 0); b.add(new THREE.SphereGeometry(.5, 40, 28), { k: 'rubber', map, bump: new THREE.CanvasTexture(bump), o: .028 });
 }
 function bucket(b) {
-  const label = paint(256, 128, (g) => { g.clearRect(0, 0, 256, 128); g.fillStyle = '#ffd22e'; g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.roundRect(8, 10, 240, 108, 16); g.fill(); g.stroke(); text(g, '小心地滑', 128, 52, 50, INK); g.fillStyle = INK; for (let i = 0; i < 9; i++) { g.save(); g.translate(26 + i * 26, 96); g.transform(1, 0, -.6, 1, 0, 0); g.fillRect(-7, -9, 13, 18); g.restore(); } });
+  const label = shop.print('bucketlabel', 512, 256, (g) => shop.letter(g, say('bucket'), 256, 88, 430, 92, INK)) || paint(256, 128, (g) => { g.clearRect(0, 0, 256, 128); g.fillStyle = '#ffd22e'; g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.roundRect(8, 10, 240, 108, 16); g.fill(); g.stroke(); text(g, '小心地滑', 128, 52, 50, INK); g.fillStyle = INK; for (let i = 0; i < 9; i++) { g.save(); g.translate(26 + i * 26, 96); g.transform(1, 0, -.6, 1, 0, 0); g.fillRect(-7, -9, 13, 18); g.restore(); } });
   const water = paint(256, 256, (g) => { const q = g.createRadialGradient(110, 100, 10, 128, 128, 140); q.addColorStop(0, '#d9fbff'); q.addColorStop(.55, '#7fdcf5'); q.addColorStop(1, '#3aa3d8'); g.fillStyle = q; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#ffffffc8'; g.lineCap = 'round'; for (const [r, a, l, w] of [[92, 3.4, 1.2, 10], [70, 3.7, .7, 7], [96, .4, .9, 8], [50, .8, .8, 5]]) { g.lineWidth = w; g.beginPath(); g.arc(128, 128, r, a, a + l); g.stroke(); } });
   b.add(lathe([[0, -.31], [.25, -.31], [.275, -.29], [.292, -.14], [.306, -.13], [.300, -.11], [.335, .13], [.349, .14], [.343, .16], [.365, .27], [.392, .275], [.396, .30], [.38, .315], [.35, .30], [.335, .20], [.30, -.05]], 40), { c: '#3f8fe8', hull: lathe([[0, -.336], [.272, -.336], [.300, -.30], [.332, -.10], [.390, .25], [.420, .275], [.424, .31], [.39, .342], [.35, .32]], 40) })
     .add(new THREE.CircleGeometry(.345, 36), { map: water, at: [0, .215, 0], r: [-PI / 2, 0, 0], o: 0 }).add(new THREE.CylinderGeometry(.342, .305, .21, 24, 1, true, -.62, 1.24), { k: 'paper', map: label, alpha: true, at: [0, -.005, 0], o: 0 });
@@ -138,7 +141,7 @@ function bucket(b) {
 }
 const standees = new Map(), STANDEE = { campus: '05_紙板人立牌', office: '05_上班族紙板人立牌', angel: '06_小天使請稍候立牌' };
 function decoy(b, who = 'campus', line = '上課中', aside = '本人有在聽') {
-  const T = standees.get(who), sign = paint(320, 150, (g) => { g.fillStyle = '#c99859'; g.fillRect(0, 0, 320, 150); g.strokeStyle = '#b3813f'; g.lineWidth = 3; for (let i = 0; i < 14; i++) { g.beginPath(); g.moveTo(0, i * 11 + 4); g.lineTo(320, i * 11 + 4); g.stroke(); } g.fillStyle = '#fffaf0'; g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.roundRect(16, 14, 288, 122, 8); g.fill(); g.stroke(); text(g, line, 160, 56, 58, '#24406e'); text(g, aside, 160, 110, 32, '#c24a3a'); });
+  const T = standees.get(who), sign = shop.print('board', 1140, 516, (g) => { shop.letter(g, say(who), 570, 200, 860, 190, '#24406e'); shop.letter(g, say(who + '2'), 570, 372, 860, 100, '#c24a3a'); }, 'board' + who) || paint(320, 150, (g) => { g.fillStyle = '#c99859'; g.fillRect(0, 0, 320, 150); g.strokeStyle = '#b3813f'; g.lineWidth = 3; for (let i = 0; i < 14; i++) { g.beginPath(); g.moveTo(0, i * 11 + 4); g.lineTo(320, i * 11 + 4); g.stroke(); } g.fillStyle = '#fffaf0'; g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.roundRect(16, 14, 288, 122, 8); g.fill(); g.stroke(); text(g, line, 160, 56, 58, '#24406e'); text(g, aside, 160, 110, 32, '#c24a3a'); });
   const kraft = '#c08a4c'; for (let i = 0; i < 6; i++) b.add(plane(1.3, 1.3), { k: 'paper', c: i % 2 ? '#a97638' : '#d3a264', map: T, alpha: true, at: [0, .16, -.018 * (i + 1)], o: 0 });
   b.add(plane(1.3, 1.3), { k: 'paper', map: T, alpha: true, at: [0, .16, 0], o: 0 });
   b.add(slab(.98, .46, .05, .03), { k: 'paper', c: kraft, at: [0, -.50, .05], o: .02 }).add(plane(.95, .43), { k: 'paper', map: sign, at: [0, -.50, .078], o: 0 });
@@ -180,12 +183,12 @@ export function puddleTexture(set = 'campus') {
 const ready = new Map();
 /** Loads the print and builds one place's items ahead of its first drop. Resolves to the button icons.
     `language` turns on the drawn art (AR-120), with its labels in that language. */
-export function prepareItems(renderer, set = 'campus', language = null) {
-  if (!ready.has(set)) ready.set(set, build(renderer, set, language).catch((err) => { ready.delete(set); throw err; }));
+export function prepareItems(renderer, set = 'campus', language = null, stage = false) {
+  if (!ready.has(set)) ready.set(set, build(renderer, set, language, stage).catch((err) => { ready.delete(set); throw err; }));
   return ready.get(set);
 }
-async function build(renderer, set, language) {
-  const drawn = language ? await loadPrints(set, language).catch((err) => { console.warn('item art', err); return null; }) : null; // without it the original look steps in
+async function build(renderer, set, language, stage) {
+  const drawn = language ? await loadPrints(set, language, stage).catch((err) => { console.warn('item art', err); return null; }) : null; // without it the original look steps in
   if (STANDEE[set] && !standees.has(set)) standees.set(set, await new THREE.TextureLoader().loadAsync(new URL(`../assets/runtime/pic/items/brave_guy_item${STANDEE[set]}.webp`, import.meta.url).href).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }));
   await document.fonts?.load(`900 40px ${FONT}`, '期限作業簿急件速回最終版第次修改再一其實好卡紙加班特調中在放空情勒賓果為你好失望變了忍一下隨便沒關係別人都懂泡無奈我很舊帳緒包袱超重心靈雞湯是福利社鮭魚超商御飯糰炸' + (drawn ? LETTERS : '')).catch(() => {});
   // One model per tick, so entering a stage never stalls on the whole set.
