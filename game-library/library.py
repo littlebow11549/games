@@ -29,7 +29,7 @@ TERMS = {
     '企劃 交接 新作 新遊戲 歸檔 技能庫': 'game-library game-workflow threejs-game-director',
 }
 GAMES = {'01_memory_crash':'記憶水晶','02_brave_guy':'勇氣超人','03_endless_war':'無盡之戰','04_idle_party':'星之旅途',
-         'garden-preview':'庭院試玩'}  # External evaluation only. No player build is stored here.
+         '05_skybound_riders':'天際行者','garden-preview':'庭院試玩'}  # External evaluation only. No player build is stored here.
 EXTRA = ('game-dev-skills','department-skills','brave-guy-walk-route-perspective','brave-guy-battle-fx',
          'game02-music-v3-rock','star-journey-expeditions','scene-review')
 FACTORY = {

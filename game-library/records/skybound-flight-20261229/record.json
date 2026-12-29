@@ -1,0 +1,11 @@
+{
+  "id": "skybound-flight-20261229",
+  "date": "2026-12-29",
+  "title": "E54 高速自由飛行的鏡頭、地貌與實測",
+  "source": "https://github.com/littlebow11549/skill-library/blob/97c7a37b7f95eb924d32b2c8e73bc4aa64b74f44/notes/games/E54-flight-camera-terrain.md",
+  "use": "天際行者自有試作。採公尺與秒、追尾阻尼、掠地避障、分級地形與同秒實測，分離幾何量與裝置幀率。",
+  "tags": "天際行者 飛行 3D 地形 鏡頭 效能 高速 場景 追尾 光影",
+  "status": "筆記",
+  "file": "",
+  "sha256": ""
+}

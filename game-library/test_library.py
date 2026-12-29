@@ -93,7 +93,9 @@ class LibraryTest(unittest.TestCase):
             cli('build')
             git('add','game-library')
             cli('check',ok=False)  # Missing review of the new record
-            prefix = '| R999 | 星橋走法 | - | test-only | 不適用 | 暫緩 | 暫緩 | 暫緩 | '
+            from library import GAMES
+            # Leave the last, external project as the field under test.
+            prefix = '| R999 | 星橋走法 | - | test-only | ' + '暫緩 | ' * (len(GAMES) - 1)
             for bad in ['實作 | 缺證據', '未知 | 狀態錯誤', '評測 | 壞連結 [圖](../missing.md)',
                         '製作 | 只有技能 [技能](../.claude/skills/game-library/SKILL.md)']:
                 matrix.write_text(current+prefix+bad+' |\n')
@@ -103,6 +105,7 @@ class LibraryTest(unittest.TestCase):
             git('add','game-library/USAGE.md')
             cli('check')
             self.assertIn('庭院試玩／適用',cli('find','庭院試玩 星橋走法'))
+            self.assertIn('天際行者',matrix.read_text())
             complete = matrix.read_text()
             matrix.write_text(re.sub(r'^\| M11 .*\n', '', complete, flags=re.M))
             git('add','game-library/USAGE.md')

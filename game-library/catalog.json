@@ -1386,6 +1386,45 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/skybound-flight-20261229/record.json",
+      "git": "c5d6a1830bf3c57be83906ae4bcc82a9e32197d5",
+      "id": "skybound-flight-20261229",
+      "date": "2026-12-29",
+      "title": "E54 高速自由飛行的鏡頭、地貌與實測",
+      "source": "https://github.com/littlebow11549/skill-library/blob/97c7a37b7f95eb924d32b2c8e73bc4aa64b74f44/notes/games/E54-flight-camera-terrain.md",
+      "use": "天際行者自有試作。採公尺與秒、追尾阻尼、掠地避障、分級地形與同秒實測，分離幾何量與裝置幀率。",
+      "tags": "天際行者 飛行 3D 地形 鏡頭 效能 高速 場景 追尾 光影",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/skybound-trail-20261229/record.json",
+      "git": "e5a6fa0f772560f11280170d749f6c60cfaec016",
+      "id": "skybound-trail-20261229",
+      "date": "2026-12-29",
+      "title": "天際行者｜高速追尾與沙丘視差 REF-01",
+      "source": "玩家提供 ssstwitter.com_1797946492081.mp4，1280×720，60 fps，37.99 秒，SHA256 90643c25b0ee13850ae6d3af82861d73d0fb105b831fcc0d899e94c3ec402b4b",
+      "use": "已核原檔，公開再散布權未核，原片私存。0秒觀察地平線及機身占比，4秒比對危險方向與距離，12秒量低空障礙視差，24秒檢查尾流與速度弧；只取運動與資訊層級，避免移植原作人物、敵人、聲畫或標題。",
+      "tags": "天際行者 3D 場景 飛行 第三人稱 速度 慣性 風沙 尾焰 鏡頭 介面 影片",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/skybound-wild-20261229/record.json",
+      "git": "9c4d60ec4b0a9518f6bca56c42533e6456526964",
+      "id": "skybound-wild-20261229",
+      "date": "2026-12-29",
+      "title": "天際行者｜逆光花坡、河谷與林地 REF-02",
+      "source": "玩家提供 _iamfounder-DhVkgf5DGHm-1.mp4，1280×720，30 fps，34.41 秒，SHA256 d472d22055ab837ba4ef05175f0c5944a11de7f3668fd587880f14722c4a57d4",
+      "use": "已核原檔，公開再散布權未核，原片私存。0秒觀察背光河口、山峰層次，4秒看風吹草坡紅花密度，16秒比長投影與光暈，28秒看逆光雲層與橋，32秒看紅葉林輪廓。只研究光線、風與空氣透視。",
+      "tags": "天際行者 3D 山脈 森林 飛行 風場 花海 地形 植被 逆光 自然 光影 水面 影片",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/spatial-roll-once/record.json",
       "git": "7236cb140c62d1ea1359595979170c062ec7c15c",
       "id": "spatial-roll-once",
