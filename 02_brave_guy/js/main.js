@@ -38,9 +38,9 @@ import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile
 import { angelText } from './angel-language.js?v=20261227rush1';
 import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261227rush1';
 import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261227rush1';
-import { createFieldItems, ITEMS, ITEM_STAGES } from './field-items.js?v=20261229food1';
+import { createFieldItems, ITEMS, ITEM_STAGES } from './field-items.js?v=20261229prints1';
 import { createItemGuide } from './item-guide.js?v=20261229food1';
-import { prepareItems } from './item-models.js?v=20261229food1';
+import { prepareItems } from './item-models.js?v=20261229prints1';
 import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261229pick1';
 import { createPartnerAssist, PARTNERS, HERO_MOVES } from './partner-assist.js?v=20261226assist1';
 import { createGuestCombat } from './guest-combat.js?v=20261227rush1';
@@ -550,6 +550,7 @@ let hitSource = null; // 'item'：道具打中；'assist'：夥伴打中。用�
 function asSource(source, run) { const was = hitSource; hitSource = source; try { return run(); } finally { hitSource = was; } }
 const ITEMS_ON = new URLSearchParams(location.search).get('items') !== 'old';
 const ITEM_UI = new URLSearchParams(location.search).get('itemui') !== 'old';
+const ITEM_PRINTS = new URLSearchParams(location.search).get('itemprint') === 'new'; // AR-120 正式美術，熊隊長認可前只在 item-check.html 開
 const ITEM_SOUND = { pickup_drop: 'combo_10', pickup: 'ui_confirm', item_throw: 'swing', bomb_tick: 'guilt_tick', ball_bounce: 'guard' };
 const bond = createBond();
 let itemIcons = null; // 模型與按鍵圖準備好之後才開始掉道具
@@ -580,7 +581,7 @@ const partnerAssist = createPartnerAssist({ scene, hero, pos: angel.pos, skills:
 function startItems(id) {
   if (!fieldItems) return;
   bond.reset(); fieldItems.start(id, guest() ? hero.character : 'brave'); itemIcons = null; delete $('btn-item').dataset.item;
-  const theme = fieldItems.theme; if (theme) prepareItems(renderer, theme).then(icons => { if (fieldItems.theme === theme) itemIcons = icons; }).catch(err => console.warn('items', err));
+  const theme = fieldItems.theme; if (theme) prepareItems(renderer, theme, ITEM_PRINTS ? () => lang : null).then(icons => { if (fieldItems.theme === theme) itemIcons = icons; }).catch(err => console.warn('items', err));
   boolIfChanged($('bond'), 'hidden', !bondActive()); $('hud').classList.toggle('with-bond', bondActive());
 }
 function useItem() {
@@ -4215,4 +4216,5 @@ if (DEV_ALL) {
   if (new URLSearchParams(location.search).has('check')) import('./scene-check.js?v=20261229view2');
   if (new URLSearchParams(location.search).get('boss') === 'next') import('./boss-check.js?v=20261229boss3');
   if (BOONS_ON) import('./pick-check.js?v=20261229pick3');
+  if (new URLSearchParams(location.search).get('itemcheck') === 'on') import('./item-check.js?v=20261229prints1');
 }

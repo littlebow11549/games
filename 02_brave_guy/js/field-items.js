@@ -1,7 +1,7 @@
 // Random items: defeated enemies drop them, the player carries one and uses it with one button.
 // Drops, throws and traps live here; damage goes through the callbacks supplied by main.js.
 import * as THREE from '../vendor/three/three.module.min.js';
-import { itemModel, tossedModel, puddleTexture, fuseSpark, glides } from './item-models.js?v=20261229food1';
+import { itemModel, tossedModel, puddleTexture, fuseSpark, glides } from './item-models.js?v=20261229prints1';
 
 export const ITEMS = Object.freeze({
   toss: { count: 6, spread: 1.15, range: 7, speed: 17, mult: .8, kb: 5, width: .55 },

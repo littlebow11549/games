@@ -22,3 +22,11 @@
 
 ## 貼到新對話
 請接手 AR-120 勇氣超人道具美術接入。倉庫 littlebow11549/games，分支 claude/fervent-ride-4h0vjm；先 fetch 並合併最新，不可 force push。先讀 docs/art-requests/2026-12-29_brave-guy-own-items.md、docs/handoffs/2026-12-29-brave-ar120-own-items.md、02_brave_guy/assets/source/pic/items/own-items/README.md 與 QA.json，並查技能庫 game-ui-art / threejs-game-ui-designer。15 個圖示及 9 張平面貼圖為候選原稿，0 點；先接預覽，實機核對 58px、模型 UV、三語文字由程式呈現、三位角色專屬與共用道具，不動玩法、不覆蓋原檔、不生成 3D。附日夜實機截圖，熊隊長認可後才換正式。
+
+## 接入預覽（2026-12-29，待熊隊長認可）
+- 預覽頁：`02_brave_guy/item-check.html`（可切三位角色、日夜景、中英日、新圖／現在的圖）。使用評測存檔，不影響正式進度。
+- 正式版未變：`main.js` 的 `ITEM_PRINTS` 只在 `?itemprint=new` 開啟；預設不會載入任何新圖。認可後把這一行改成預設開啟即可，舊外觀保留作回退。
+- 執行檔：`assets/runtime/pic/items/own/` 24 張 webp，共約 276 KB，只載入當下角色需要的。原稿未改動。
+- `js/item-prints.js`：載圖與三語標籤；`js/item-models-own.js`：貼到模型。P01 的藍綠卡由程式換色；P02 貼面改成正方形以免星星變形；P07、P08 水平位移，讓圖案朝正面。
+- 已測：390×844、320×640、844×390；日景 1-2、夜景 2-1；中英日；三位角色；10 種道具的撿取、使用、補血 25%、滿血不撿。實體手機未測。
+- 實拍：[日夜](brave-own-items/ar120-day-night.jpg)、[模型](brave-own-items/ar120-models.jpg)、[58px 新舊對照](brave-own-items/ar120-58px.jpg)。

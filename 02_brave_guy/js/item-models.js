@@ -3,7 +3,8 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
 import { themedModels } from './item-models-themed.js?v=20261226duo';
-import { ownModels } from './item-models-own.js?v=20261229food1';
+import { ownModels } from './item-models-own.js?v=20261229prints1';
+import { loadPrints, tongue, LETTERS } from './item-prints.js?v=20261229prints1';
 
 const PI = Math.PI, INK = '#1d1426', FONT = '"BG Black","Noto Sans TC",sans-serif';
 const canvas = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; };
@@ -154,8 +155,8 @@ const KINDS = Object.keys(MODELS), FOODS = ['riceball', 'chicken', 'bento', 'bun
 const SETS = { campus: { ...MODELS, tossed: TOSSED, puddle: { inner: '#d6fbffd8', mid: '#78d8f2c8', outer: '#3f9fe0d8', shore: '#f2ffffee', deep: '#2f86c890' } }, ...themedModels({ lathe, tube, plane, slab, paint, text, decoy }) }; const own = ownModels({ lathe, tube, plane, slab, paint, text, standee: (who) => standees.get(who) }); Object.assign(SETS, { angel: own.angel, nightmare: own.nightmare });
 const built = new Map();
 const model = (key, build) => { if (!built.has(key)) { const b = bench(); build(b); built.set(key, b.done()); } return built.get(key).clone(); };
-export const itemModel = (kind, set = 'campus') => own.food[kind] ? model('food' + kind, own.food[kind]) : model(set + kind, SETS[set][kind]);
-export const tossedModel = (i, set = 'campus') => { const list = SETS[set].tossed, k = i % list.length; return model(set + 'toss' + k, list[k]); };
+export const itemModel = (kind, set = 'campus') => own.food[kind] ? model('food' + kind + tongue(), own.food[kind]) : model(set + kind + tongue(), SETS[set][kind]);
+export const tossedModel = (i, set = 'campus') => { const list = SETS[set].tossed, k = i % list.length; return model(set + 'toss' + k + tongue(), list[k]); };
 /** Things on casters glide and turn; round things tumble and bounce. */
 export const glides = (set) => !!SETS[set].glide;
 
@@ -177,25 +178,28 @@ export function puddleTexture(set = 'campus') {
   return puddles.get(set);
 }
 const ready = new Map();
-/** Loads the print and builds one place's items ahead of its first drop. Resolves to the button icons. */
-export function prepareItems(renderer, set = 'campus') {
-  if (!ready.has(set)) ready.set(set, build(renderer, set).catch((err) => { ready.delete(set); throw err; }));
+/** Loads the print and builds one place's items ahead of its first drop. Resolves to the button icons.
+    `language` turns on the drawn art (AR-120), with its labels in that language. */
+export function prepareItems(renderer, set = 'campus', language = null) {
+  if (!ready.has(set)) ready.set(set, build(renderer, set, language).catch((err) => { ready.delete(set); throw err; }));
   return ready.get(set);
 }
-async function build(renderer, set) {
+async function build(renderer, set, language) {
+  const drawn = language ? await loadPrints(set, language) : null;
   if (STANDEE[set] && !standees.has(set)) standees.set(set, await new THREE.TextureLoader().loadAsync(new URL(`../assets/runtime/pic/items/brave_guy_item${STANDEE[set]}.webp`, import.meta.url).href).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }));
-  await document.fonts?.load(`900 40px ${FONT}`, '期限作業簿急件速回最終版第次修改再一其實好卡紙加班特調中在放空情勒賓果為你好失望變了忍一下隨便沒關係別人都懂泡無奈我很舊帳緒包袱超重心靈雞湯是福利社鮭魚超商御飯糰炸').catch(() => {});
+  await document.fonts?.load(`900 40px ${FONT}`, '期限作業簿急件速回最終版第次修改再一其實好卡紙加班特調中在放空情勒賓果為你好失望變了忍一下隨便沒關係別人都懂泡無奈我很舊帳緒包袱超重心靈雞湯是福利社鮭魚超商御飯糰炸' + (drawn ? LETTERS : '')).catch(() => {});
   // One model per tick, so entering a stage never stalls on the whole set.
   const rest = () => new Promise((go) => setTimeout(go));
   for (const k of [...KINDS, ...FOODS]) { itemModel(k, set); await rest(); } for (let i = 0; i < SETS[set].tossed.length; i++) { tossedModel(i, set); await rest(); } puddleTexture(set);
-  return renderer ? itemIcons(renderer, set) : null;
+  return renderer ? { ...itemIcons(renderer, set, drawn), ...drawn } : null;
 }
 /** Button icons are photographs of the models, so the button always matches the pickup. */
-function itemIcons(renderer, set, S = 160) {
+function itemIcons(renderer, set, drawn, S = 160) {
   const target = new THREE.WebGLRenderTarget(S, S, { samples: 4 }), scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, .1, 20), px = new Uint8Array(S * S * 4), out = {};
   const old = { t: renderer.getRenderTarget(), c: renderer.getClearColor(new THREE.Color()), a: renderer.getClearAlpha(), tone: renderer.toneMapping };
   target.texture.colorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;
   for (const kind of [...KINDS, ...FOODS]) {
+    if (drawn?.[kind]) continue;
     const m = itemModel(kind, set), box = new THREE.Box3().setFromObject(m), r = box.getSize(new THREE.Vector3()).length() / 2, mid = box.getCenter(new THREE.Vector3()); m.rotation.y = kind === 'decoy' ? 0 : SETS[set].view?.[kind] ?? -.35; scene.add(m);
     cam.position.copy(mid).add(new THREE.Vector3(0, r * .9, r * 4.1)); cam.lookAt(mid); renderer.setRenderTarget(target); renderer.setClearColor(0, 0); renderer.clear(); renderer.render(scene, cam); renderer.readRenderTargetPixels(target, 0, 0, S, S, px); scene.remove(m);
     out[kind] = canvas(S, S, (g) => { const im = g.createImageData(S, S); for (let y = 0; y < S; y++) im.data.set(px.subarray((S - 1 - y) * S * 4, (S - y) * S * 4), y * S * 4); for (let i = 0; i < im.data.length; i += 4) { const a = im.data[i + 3] / 255; if (a > 0 && a < 1) for (let n = 0; n < 3; n++) im.data[i + n] = Math.min(255, im.data[i + n] / a); } g.putImageData(im, 0, 0); }).toDataURL('image/png');
