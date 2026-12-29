@@ -1,4 +1,4 @@
-import {createRenderer,createSession} from './engine.js';
+import {createRenderer,createSession} from './engine.js?v=r4.2';
 import {Controller} from './controls.js';
 import {AudioBus} from './audio.js';
 import {neutral} from './flight.js';

@@ -97,7 +97,10 @@ export function makeOcean(scene,map,sky,quality,world){
     clock:{value:0},haze:{value:config.density},reflective:{value:0},
     mirror:{value:rt?.texture??sky.weather},reflectionVP:{value:new T.Matrix4()}
   };
-  const plane=new T.Mesh(new T.PlaneGeometry(58000,58000),new T.ShaderMaterial({
+  // A pair of 58 km triangles loses enough depth precision when clipped at
+  // a grazing angle to cover dry terrain. Subdivide without changing the
+  // sea level, plane extent, river path, reflection pass or draw-call count.
+  const plane=new T.Mesh(new T.PlaneGeometry(58000,58000,16,16),new T.ShaderMaterial({
     vertexShader:vertex,fragmentShader:fragment,uniforms,defines:spans?.length===2?{ESTUARY:1}:{}
   }));
   plane.rotation.x=-Math.PI/2;

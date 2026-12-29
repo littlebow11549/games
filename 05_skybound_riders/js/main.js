@@ -206,7 +206,7 @@ async function launch(){
   const options={...pick,view:settings.view,quality:settings.quality,reduced:settings.reduced,
     seed:dev?45291:crypto.getRandomValues(new Uint32Array(1))[0]};
   try{
-    const js=import('./engine.js');
+    const js=import('./engine.js?v=r4.2');
     await nextFrame();await nextFrame();
     const {createRenderer,createSession}=await js;
     if(!renderer)renderer=createRenderer(canvas);

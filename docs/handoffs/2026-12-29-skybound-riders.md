@@ -10,6 +10,14 @@
 
 [部署 52503680198](https://github.com/littlebow11549/games/actions/runs/52503680198) 成功。公開網址實跑桌機 1366×768、觸控模擬 390×844。切三語 → 點立即遊玩 → 起飛 → 第一／第三人稱往返，畫質自動降低時另外發現一幀只剩 HUD。已將動態解析度變更移到畫面重繪之前，並指定試玩分頁圖示。原 2b04979 可由 `node tests/resize.cjs` 覆蓋測試，先前第六次回呼畫布取樣一色，修正後同次取樣 3045 色，橫直向共十四次正常。此測試只用來重現畫布清空，勿用測試回呼估算 FPS。後續依 VIS02 驗場景。
 
+### SR-06.1a　R4.2 台北水面
+
+正式中心 [R4.1 部署 52506053738](https://github.com/littlebow11549/games/actions/runs/52506053738) 成功。c13beb3 的公開頁面與試飛程式已逐檔比對。正式首頁以 Chromium 觸控模擬 390×844 及桌機 1024×576 分別切換三語、立即遊玩、起飛、第一／第三人稱往返，兩次零載入及 JavaScript 錯誤。
+
+場景與工程依共用技能庫 [VIS02](https://github.com/littlebow11549/skill-library/tree/7b644cb8e79f8b2c8600782ee6e25c9595fdca0c/skills/game-3d-scene-qa) 執行 3 處 × 8 方位。先前在 K06（高空、225°）發現水面蓋住西南街區。原本 58 km 水面僅兩個三角形。改為 16×16 網格，繪製呼叫數、海平面、鏡頭近裁切面與碰撞均維持原設定。取景與診斷分開。`tests/water.cjs` 在 768×432、24 位深度、每軸隔一像素取樣，6 km 內、飛行地形高於 4.9 m 記為乾地，排除海岸緩坡。連續八向版 K06 的 43,808 個乾地樣本中，藍色誤覆 28,254 → 0，河道仍有 7,140 個藍色樣本。八向合計 363,394 個乾地樣本誤覆 0。單獨冷啟動同角度 28,196，與連續取景分開保留。
+
+實際著色回歸由 `tests/scene-survey.cjs` 取得高空、101 旁、東側邊界各 8 張。中等品質、WebGL 2 軟體繪圖、未加 HUD，24 幀無 WebGL 錯誤與起始碰撞。四座城市 × 三畫質 × 五人、三個試飛起點、橋下淨空、轉向聲場皆通過。東界山坡植被明暗與邊緣仍有精修空間，未做實機或人工核定，禁止用入口宣傳圖評遊戲鏡位 A1–A3。這輪只修水面，不更換入口設計、人物或 SR-06.2 街廓。要還原此輪請以 c13beb3 的 05_skybound_riders 為準。
+
 ## 先前各輪紀錄
 
 `littlebow11549/games` 目錄 `05_skybound_riders/`，候選分支 `codex/skybound-riders-r1`。在中心選第 05 款或從 `/05_skybound_riders/` 進入，`?dev=all` 是隔離資料的測試入口。正式環境沒有接入新遊戲。私測連結只在玩家對話提供。原有四作遊戲內容保持不動。測試中心原作連回各自正式網址。
@@ -63,4 +71,4 @@
 
 ## 貼到新對話
 
-接手 littlebow11549/games 第 05 款《天際行者》。先看預設分支 AGENTS.md、game-library/README.md、docs/HANDOFF.md、技能庫及最新交接。玩家已確認橙衣飛越台北的橫直主視覺、繁中橘白 Logo 和英日延伸，已授權更新正式遊戲中心及公開目前試玩版。首頁第 05 款連到 05_skybound_riders/flight/?from=dive&view=first&lang=zh-Hant，V 或直接點選第一／第三人稱。舊 R2 造型仍在遊戲內，Kevin 的 AR-122、正式 3D 角色、真機與 REF-03 仍待驗證。依 game-3d-scene-qa 另檢 SR-06.2，未通過的場景請勿替換試玩版。
+接手 littlebow11549/games 第 05 款《天際行者》。先看預設分支 AGENTS.md、game-library/README.md、docs/HANDOFF.md、技能庫及最新交接。玩家已確認橙衣飛越台北的橫直主視覺、繁中橘白 Logo 和英日延伸，已授權更新正式遊戲中心及公開目前試玩版。首頁第 05 款連到 05_skybound_riders/flight/?from=dive&view=first&lang=zh-Hant，V 或直接點選第一／第三人稱。舊 R2 造型仍在遊戲內，Kevin 的 AR-122、正式 3D 角色、真機與 REF-03 仍待驗證。SR-06.1a 已修正高空回望街區遭水面遮蓋。依 game-3d-scene-qa 另檢 SR-06.2，未通過的場景請勿替換試玩版。
