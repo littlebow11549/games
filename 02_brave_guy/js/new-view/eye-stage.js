@@ -8,23 +8,23 @@ import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=
 import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226duo';
 import {traceOutline} from './outline.js?v=20261226duo';
 import {canopy,rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
-import {toneOf,shared,resetShared,setMood,setLamps,setDusk,setRoom,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261229gold2';
-import {backing,buildRoom,surfaceTexture} from './eye-room.js?v=20261229gold2';
-import {outlook} from './eye-view.js?v=20261229gold2';
+import {toneOf,shared,resetShared,setMood,setLamps,setDusk,setRoom,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261229walls1';
+import {backing,buildRoom,surfaceTexture} from './eye-room.js?v=20261229walls1';
+import {outlook} from './eye-view.js?v=20261229walls1';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
-import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261229gold2';
-import {EYE_THEMES} from './eye-themes.js?v=20261229gold2';
+import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261229walls1';
+import {EYE_THEMES} from './eye-themes.js?v=20261229walls1';
 
-import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261229gold2';
-import {loadSceneArt,selectPropArt} from './scene-art-v2.js?v=20261229gold2';
-import {dressSceneAtmosphere} from './scene-atmosphere-v2.js?v=20261229gold2';
+import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261229walls1';
+import {loadSceneArt,selectPropArt} from './scene-art-v2.js?v=20261229walls1';
+import {dressSceneAtmosphere} from './scene-atmosphere-v2.js?v=20261229walls1';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
 const PI=Math.PI,DAIS=.24;
-import {loadTreasury,dressTreasury,mirrorFloor,haloMaterial,calmBrass,brassTrim,buildCounter,buildStrongbox,BUILT_COUNTER,BUILT_STRONGBOX} from './treasury.js?v=20261229gold2';
-import {litFloor,sunShafts,backWash,beamCone,lampCells} from './room-light.js?v=20261229gold2';
-import {duskFloor,fallenLeaves} from './dusk.js?v=20261229gold2';
+import {loadTreasury,dressTreasury,mirrorFloor,haloMaterial,calmBrass,brassTrim,buildCounter,buildStrongbox,BUILT_COUNTER,BUILT_STRONGBOX} from './treasury.js?v=20261229walls1';
+import {litFloor,sunShafts,backWash,beamCone,lampCells} from './room-light.js?v=20261229walls1';
+import {duskFloor,fallenLeaves} from './dusk.js?v=20261229walls1';
 const BUILT_VAULT='built/vault-door',BUILT=new Set([BUILT_VAULT,BUILT_COUNTER,BUILT_STRONGBOX]);
 const isTree=p=>/campus-cherry/.test(p.glb),isPlanter=p=>/planter/.test(p.glb);
 
@@ -206,7 +206,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
     const lifted=p.collisionPolicy!=='fixture'&&p.collisionPolicy!=='portal'&&p.collisionPolicy!=='bridge'&&solid(p.x,p.z)&&(p.y??0)<.1;
     return {...p,y:(p.y??0)+(lifted?DAIS:0)};
   });
-  const backs=theme.room?backing(placed.map(p=>({...span(p),h:p.h,glb:p.glb||''})),rect,taken):{};
+  const walls=()=>backing(placed.map(p=>({...span(p),h:p.h,glb:p.glb||''})),rect,taken);let backs=theme.room?walls():{};
   for(const item of theme.decor||[])placed.push(...lineUp(item,rect,{solid,taken}).map(p=>({...p,y:DAIS+(item.y||0)})));
   if(theme.islands)holes.forEach((h,i)=>{
     const xs=h.points.map(p=>p.x),zs=h.points.map(p=>p.y),x=(Math.min(...xs)+Math.max(...xs))/2,z=(Math.min(...zs)+Math.max(...zs))/2,W=Math.max(...xs)-Math.min(...xs),D=Math.max(...zs)-Math.min(...zs);
@@ -215,6 +215,8 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
     const turn=o.w>=o.d!==W>=D,room=Math.min(1.5,.74*W/(turn?o.d:o.w),.74*D/(turn?o.w:o.d));
     placed.push({...o,x,z,w:o.w*room,d:o.d*room,h:o.h*Math.min(1.25,room),yaw:turn?PI/2:0,y:DAIS});taken.push({x,z,hw:W/2,hd:D/2});
   });
+  // Once more with everything the stage has added: no tall bookcase in front of a window.
+  if(theme.room)backs=walls();
   // Tall pieces standing against a wall come and go with that wall.
   const wallOf=p=>{if(outdoor||p.h<2||isPlanter(p))return '';const q=span(p),near=[['West',q.x-q.hw-rect[0]],['North',q.z-q.hd-rect[1]],['East',rect[2]-q.x-q.hw],['South',rect[3]-q.z-q.hd]].sort((a,b)=>a[1]-b[1])[0];return near[1]<1.1?near[0]:'';};
   const attached=[],byModel=new Map();for(const p of placed)if(!isPlanter(p)){const k=p.glb+'|'+wallOf(p);byModel.set(k,[...(byModel.get(k)||[]),p]);}

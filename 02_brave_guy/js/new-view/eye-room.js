@@ -11,7 +11,7 @@ const DELIVERED={...PAINTED,rows:5,wall:[0,2,2,3],accent:[2,2,1,1],banner:[3,2,1
 // Authored atlas stays <= 2048 x 4096; wall UVs retain the full 1024 x 1536 source.
 const AUTHORED={rows:8,wall:[0,0,2,3],pillar:[2,0,1,3],banner:[3,0,1,2],glow:[3,2,1,1],
  wainscot:[0,3,3,1],trim:[3,3,1,1],cornice:[0,4,3,1],accent:[3,4,1,1],
- ceiling:[0,5,2,2],beam:[2,5,2,2],lockers:[0,7,1,1],lightPanel:[1,7,1,1],art:[2,7,1,1]};
+ ceiling:[0,5,2,2],beam:[2,5,2,2],lockers:[0,7,1,1],lightPanel:[1,7,1,1],art:[2,7,1,1],door:[3,7,1,1]};
 const cellsOf=p=>p.sceneArt?AUTHORED:p.maps?DELIVERED:PAINTED;
 const mix=(a,b,t)=>'#'+new T.Color(a).lerp(new T.Color(b),t).getHexString();
 
@@ -78,6 +78,7 @@ function paintAtlas(p){
     cell('beam',(w,h)=>{if(authored('beamCeiling',w,h,p.ceiling)||authored('cornice',w,h,p.trim))return;brush(g,w,h,p.trim,2);});
     cell('lightPanel',(w,h)=>{if(!authored('lightPanel',w,h)){g.fillStyle=p.lamp||'#ffe2a6';g.fillRect(0,0,w,h);}if(a?.beamCeiling){g.globalCompositeOperation='multiply';g.fillStyle='#ffdc91';g.globalAlpha=.76;g.fillRect(0,0,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-over';}});
     cell('lockers',(w,h)=>ARTS.lockers(g,p.wall,p.accent));
+    cell('door',(w,h)=>{brush(g,w,h,'#8a5636',23,{vertical:true});for(let x=1;x<6;x++)line(g,x*w/6,0,x*w/6,h,'#3a1f14',5,.55);shade(g,w,h,[[0,'#ffe0b030'],[.4,'#00000000'],[1,'#1a080860']]);});
   }
   const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;
   for(const name of ['wall','trim','ceiling']){const [x,y,w,h]=CELL[name];t.userData[name+'Region']=new T.Vector4(x/COLS,1-(y+h)/CELL.rows,(x+w)/COLS,1-y/CELL.rows);}
@@ -98,7 +99,9 @@ function sheetBuilder(CELL){
 // A wall is drawn in its own frame: u runs along it, y up, d out into the room.
 // `plain` lists stretches with furniture against them: no window, lamp or picture there.
 // `cores` are wall blocks standing out to the back of a lift or a counter.
-function wallSide(origin,along,inward,length,p,seed,{plain=[],cores=[]}={}){
+// `inner`: this wall has a door or a lift in it, so the building goes on behind it. No window anywhere along it.
+// `doors` are places for a painted double door, in metres along the wall.
+function wallSide(origin,along,inward,length,p,seed,{plain=[],cores=[],inner=false,doors=[]}={}){
   const {quad,build}=sheetBuilder(cellsOf(p)),panes=[],paneUvs=[],sconces=[],r=rng(seed),H=p.height,at=(u,y,d)=>[origin[0]+along[0]*u+inward[0]*d,y,origin[1]+along[1]*u+inward[1]*d];
   const N=[inward[0],0,inward[1]],A=[along[0],0,along[1]],B=[-along[0],0,-along[1]];
   const flat=(u0,u1,y0,y1,d,cell,glow,uvs)=>quad(at(u0,y0,d),at(u1,y0,d),at(u1,y1,d),at(u0,y1,d),N,cell,glow,uvs);
@@ -110,8 +113,10 @@ function wallSide(origin,along,inward,length,p,seed,{plain=[],cores=[]}={}){
   const n=Math.max(1,Math.round(length/p.bay)),w=length/n,sill=p.sill??1.15,head=H-(p.head??1.0),deep=.34;
   // Around a focus (the vault) the wall is planned from its centre outwards: stone, lamp, boxes, lamp ...
   const planned=u=>{const far=Math.round(Math.abs(u-p.focus)/w);return far<1?'plain':far%2?'lamp':'lockers';};
+  // On an inner wall lamps and pictures take turns where windows would have been.
+  const pick=i=>{const k=p.bays[(i+seed)%p.bays.length];return k==='window'&&inner?(i%2?'lamp':'art'):k;};
   for(let i=0;i<n;i++){
-    const u0=i*w,u1=u0+w,kind=plain.some(([m,n])=>m<u1-.3&&n>u0+.3)?'plain':p.focus==null?p.bays[(i+seed)%p.bays.length]:planned(u0+w/2),a=u0+w*.13,b=u1-w*.13;
+    const u0=i*w,u1=u0+w,kind=plain.some(([m,n])=>m<u1-.3&&n>u0+.3)?'plain':p.focus==null?pick(i):planned(u0+w/2),a=u0+w*.13,b=u1-w*.13;
     if(kind==='window'){
       flat(u0,u1,0,sill,0,'wall',0,[0,0,1,sill/H]);flat(u0,u1,head,H,0,'wall',0,[0,head/H,1,1]);flat(u0,a,sill,head,0,'wall',0,[0,sill/H,.13,head/H]);flat(b,u1,sill,head,0,'wall',0,[.87,sill/H,1,head/H]);
       panes.push(at(a,sill,-deep),at(b,sill,-deep),at(b,head,-deep),at(a,sill,-deep),at(b,head,-deep),at(a,head,-deep));
@@ -136,7 +141,11 @@ function wallSide(origin,along,inward,length,p,seed,{plain=[],cores=[]}={}){
     }
     if(p.gilt){box(u0,u1,0,.90,.07,'wall');box(u0,u1,.90,.98,.10,'accent');box(u0,u1,0,.14,.10,'accent');}else box(u0,u1,0,p.wainscot??.95,.07,p.sceneArt?'wainscot':'trim');
   }
-  for(let i=0;i<=n;i++){const u=Math.min(length-.24,Math.max(.24,i*w));box(u-.24,u+.24,0,H-.3,.24,p.sceneArt?'pillar':'trim');box(u-.32,u+.32,0,.38,.32,'accent');box(u-.32,u+.32,H-.72,H-.46,.32,'accent');}
+  for(let i=0;i<=n;i++){const u=Math.min(length-.24,Math.max(.24,i*w)),over=doors.some(d=>Math.abs(u-d)<1.5);if(over)continue;box(u-.24,u+.24,0,H-.3,.24,p.sceneArt?'pillar':'trim');box(u-.32,u+.32,0,.38,.32,'accent');box(u-.32,u+.32,H-.72,H-.46,.32,'accent');}
+  for(const u of doors){
+    const top=2.75,half=1.05,wood=p.sceneArt?'door':'trim';box(u-half-.18,u+half+.18,0,top+.20,.12,'accent',.12);
+    for(const k of[-1,0]){const a=u+k*half+.02,b=a+half-.04;box(a,b,.04,top,.17,wood);for(const [y0,y1] of[[.28,1.02],[1.36,2.50]])box(a+.16,b-.16,y0,y1,.22,wood,.10);box(k?b-.13:a+.05,k?b-.05:a+.13,1.06,1.32,.27,'glow',.25);}
+  }
   for(const [a,b,d] of cores){box(a,b,0,H,d,'wall');box(a-.07,b+.07,0,p.wainscot??.95,d+.07,p.sceneArt?'wainscot':'trim');box(a-.10,b+.10,H-.52,H,d+.10,p.sceneArt?'cornice':'trim');}
   box(0,length,H-.42,H,.38,p.sceneArt?'cornice':'trim');
   if(r()<2)box(0,length,H-.52,H-.42,.42,'accent');
@@ -184,12 +193,20 @@ export function surfaceTexture(kind,color,accent='#ffffff'){
 // so those two get a block of wall reaching their back; nothing is lined up inside it.
 // OPEN lists what may have a window behind it. Never add anything with doors, whatever the target picture shows.
 const SHAFT=/elevator|kitchenette|pantry/,OPEN=/crystal|partition|frosted|rail|city-window|dorm-window|gate|planter/;
+const DOOR=/elevator|gold-counter|vault-door|gate-frame/;
 export function backing(items,[x0,z0,x1,z1],taken=[]){
-  const out={North:{plain:[],cores:[]},South:{plain:[],cores:[]},West:{plain:[],cores:[]},East:{plain:[],cores:[]}};
+  const out={};for(const k of['North','South','West','East'])out[k]={plain:[],cores:[],inner:false,doors:[]};
   for(const o of items){
+    // The wall nearest to a door leads further into the building: solid from corner to corner.
+    if(DOOR.test(o.glb)){
+      const [side,gap]=[['North',o.z-o.hd-z0],['South',z1-o.z-o.hd],['West',o.x-o.hw-x0],['East',x1-o.x-o.hw]].sort((a,b)=>a[1]-b[1])[0];
+      if(gap<6){out[side].inner=true;if(/gate-frame/.test(o.glb)){const u=side==='North'?o.x-x0:side==='South'?x1-o.x:side==='West'?z1-o.z:o.z-z0;out[side].doors.push(u);out[side].plain.push([u-1.3,u+1.3]);}}
+    }
     if(o.h<1.8||OPEN.test(o.glb))continue;
-    const [side,gap]=[['North',o.z-o.hd-z0],['South',z1-o.z-o.hd],['West',o.x-o.hw-x0],['East',x1-o.x-o.hw]].sort((a,b)=>a[1]-b[1])[0];
+    const [[side,gap],...rest]=[['North',o.z-o.hd-z0],['South',z1-o.z-o.hd],['West',o.x-o.hw-x0],['East',x1-o.x-o.hw]].sort((a,b)=>a[1]-b[1]);
     if(gap>3)continue;
+    // In a corner a tall piece stands close to two walls.
+    for(const [name,g] of rest)if(g<1.6){const flat=name==='North'||name==='South',mid=name==='North'?o.x-x0:name==='South'?x1-o.x:name==='West'?z1-o.z:o.z-z0,half=flat?o.hw:o.hd;out[name].plain.push([mid-half,mid+half]);}
     const flat=side==='North'||side==='South',mid=side==='North'?o.x-x0:side==='South'?x1-o.x:side==='West'?z1-o.z:o.z-z0,half=flat?o.hw:o.hd,shaft=SHAFT.test(o.glb),grow=shaft?.45:0;
     out[side].plain.push([mid-half-grow,mid+half+grow]);
     if(!shaft)continue;

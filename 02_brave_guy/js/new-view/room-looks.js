@@ -43,7 +43,7 @@ export const ROOM_LOOKS={
     panelGain:1.1,
     mood:{"hazeLow":"#7a6c5c","hazeHigh":"#6a6460","haze":150},
     lights:{"background":"#3a342e","sun":"#fff0d2","fill":"#a8b0c8","ground":"#6c5c4c","sunIntensity":1.7,"fillIntensity":1.0},
-    shell:{"ceilingLight":0.95,"view":"clearDay"},
+    shell:{"ceilingLight":0.95,"view":"street"},
     painted:false,
     sconceTone:"#ffc878",
     mark:{"color":"#3a5078","trim":"#d8a24a","pane":0},

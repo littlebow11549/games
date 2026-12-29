@@ -1,6 +1,6 @@
 import {useNewMaterials} from './material-mode.js';
-import {ROOM_LOOKS} from './room-looks.js?v=20261229gold2';
-import {YARD_LOOKS} from './yard-looks.js?v=20261229gold2';
+import {ROOM_LOOKS} from './room-looks.js?v=20261229walls1';
+import {YARD_LOOKS} from './yard-looks.js?v=20261229walls1';
 // Look of each eye-level stage. Sizes are metres; decor stands on the raised ground only,
 // so nothing here can change where the hero walks. Floor marks avoid red and orange:
 // those hues belong to attack warnings.
@@ -153,7 +153,7 @@ const MORE_PROPS={
     islands:['a','b','c'].map(k=>({glb:`eye-props/forest-rock-${k}.glb`,w:4.2,d:2.2,h:2,min:3.2}))},
   '1-3':{swap:{'1-3-tripo-dais':'eye-props/assembly-stage.glb'}},
   '1-4':{swap:{'1-4-tripo-mirror':'eye-props/gate-mirror.glb'}},
-  '1-0':{skip:['dorm-rail'],swap:{'cloud-bed':'eye-props/dorm-bed.glb'}},
+  '1-0':{skip:['dorm-rail'],swap:{'cloud-bed':'eye-props/dorm-bed.glb','west-window':{glb:'eye-props/bookcase.glb',z:-9.15,d:.62}}},
   // The counter stands against the east wall and the south lift looks back into the room, so both are turned.
   '3-0':{swap:{south_elevator_facade:{glb:'eye-props/elevator.glb',yaw:Math.PI},'camera-set-0-2':PLANTER}},
   '3-2':{swap:{'pantry-counter':{glb:'eye-props/kitchenette.glb',w:3.1,d:1.1,yaw:-Math.PI/2}}},

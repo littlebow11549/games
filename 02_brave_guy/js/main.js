@@ -25,8 +25,8 @@ const musouPreview = motionRoutePreview && new URLSearchParams(location.search).
 let stagePack=null;
 async function prepareScene(id){
   const pack=id==='1-1'
-    ? await (await import('./new-view/campus-stage.js?v=20261229gold2')).prepareCampusView({renderer,quality:Q()})
-    : await (await import('./new-view/eye-stage.js?v=20261229gold2')).prepareEyeStage(id,{renderer,quality:Q()});
+    ? await (await import('./new-view/campus-stage.js?v=20261229walls1')).prepareCampusView({renderer,quality:Q()})
+    : await (await import('./new-view/eye-stage.js?v=20261229walls1')).prepareEyeStage(id,{renderer,quality:Q()});
   stagePack={id,pack};
 }
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261227rush1';
@@ -4086,8 +4086,11 @@ if (DEV_ALL) {
     clearWave: () => { game.queue = []; clearField(); return game.wave; },
     walkTest: () => { game.walkTest = true; clearField(); return true; }, // QA: walk the map with gates open and no enemies
     warp: (a, b) => { const p = typeof a === 'string' ? maze?.[a] : { x: a, z: b }; if (!p) return false; hero.pos.set(p.x, 0, p.z); clampArena(hero.pos, HERO.radius); snapStageCamera(); return { x: hero.pos.x, z: hero.pos.z }; },
+    // The middle of every fight area, in order; the last one is the boss area.
+    spots: () => { const at = k => rushRoute ? rushRoute.objective(k) : hallArt?.objective?.(k), out = []; for (let k = rushRoute ? 0 : 1; k < 5; k++) { const p = at(k); if (p && !out.some(o => Math.hypot(o.x - p.x, o.z - p.z) < 3)) out.push({ x: p.x, z: p.z }); } return out; },
     ambush: () => { game.ambushT = 0; game.ambushes = 0; game.ambushForce = true; return !!game.rules.junxiong; },
     hero: () => { const p = screenPos(hero.pos, 1.1); return { x: p.x, y: p.y, wx: hero.pos.x, wz: hero.pos.z, hp: hero.hp, form: hero.form, character: hero.character || 'brave', burst: hero.guestBurstT || 0 }; },
     state: () => ({ phase: game.phase, stage: STAGES[game.stage]?.id, enemies: enemies.filter(e => e.state !== 'dead').length, fighting: enemies.filter(alive).length, time: +game.time.toFixed(2), dialog: !!dialog }),
   });
+  if (new URLSearchParams(location.search).has('check')) import('./scene-check.js?v=20261229walls1');
 }
