@@ -60,6 +60,7 @@
 - [沿用場景材質的載入動畫與目的地指示](../game-library/records/shared-load-frames/record.json) · 筆記
 - [有號遮罩分離邊光與場景景深](../game-library/records/signed-focus-mask/record.json) · 筆記
 - [骨架表面漸細毛束](../game-library/records/skinned-taper-locks/record.json) · 筆記
+- [E55 喵大師三視角、直橫向及飛行驗收](../game-library/records/skybound-camera-20261229/record.json) · 筆記
 - [天際行者｜五人飛行封面定稿](../game-library/records/skybound-cover-v3/record.json) · 原件 · [下載](../game-library/records/skybound-cover-v3/asset.png)
 - [E54 高速自由飛行的鏡頭、地貌與實測](../game-library/records/skybound-flight-20261229/record.json) · 筆記
 - [天際行者 04｜超能力者舊版，禁止回換](../game-library/records/skybound-psy-v1/record.json) · 原件 · [下載](../game-library/records/skybound-psy-v1/asset.png)

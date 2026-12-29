@@ -1386,6 +1386,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/skybound-camera-20261229/record.json",
+      "git": "c31218637a284741a02304107c9adaef10b6976b",
+      "id": "skybound-camera-20261229",
+      "date": "2026-12-29",
+      "title": "E55 喵大師三視角、直橫向及飛行驗收",
+      "source": "https://github.com/littlebow11549/skill-library/blob/b8f3aba3a0730553e6bbe2f779fdd8393814aa83/notes/games/E55-camera-modes.md",
+      "use": "依玩家點名查同帳號喵來神掌，原件在 mootech@55082b8 的 cms_system/event/20261223_meow_palm。共享三段循環、記憶選項、避免遮擋、直橫向驗收。原角色與按鍵圖檔留原作。",
+      "tags": "喵來神掌 喵大師 3D 第一人稱 頭後 追尾 視角 V 鏡頭 手機 直屏 天際行者",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/skybound-cover-v3/record.json",
       "git": "5716357442dec35e1b7691b59e883ea30e989536",
       "asset": "game-library/records/skybound-cover-v3/asset.png",
