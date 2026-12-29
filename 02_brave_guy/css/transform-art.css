@@ -32,7 +32,17 @@
  .tf-art[data-shot="silhouette"] .tf-picture img{object-fit:cover}
 }
 
-/* Waiting imps react over the current stage, including in the costume replay. */
-.game-art .dialog.stars:has(.tf-art[data-shot^="waiting_"]:not([hidden])){background:linear-gradient(transparent 55%,#0009)}
-.game-art .tf-art[data-shot^="waiting_"]{background:none!important;box-shadow:none;border:0}
-.tf-art[data-shot^="waiting_"] .tf-picture img{width:auto;height:78%;max-width:85%;filter:drop-shadow(0 .4em .2em #12152366)}
+/* One full-screen backdrop per shot, so no drawing floats on an empty or unrelated background. */
+.game-art .dialog.stars.has-transform-art{isolation:isolate;overflow:hidden}
+.tf-back{position:absolute;inset:0;z-index:-1;background:#100f21 center/cover no-repeat;pointer-events:none}
+.tf-back[hidden]{display:none}
+.tf-art[data-shot="bg_stars"],.tf-art[data-shot="sign"],.tf-art[data-shot="silhouette"],.tf-art[data-shot^="waiting_"]{background:none;border:0;box-shadow:none;overflow:visible}
+.tf-art[data-shot="bg_stars"] .tf-picture{visibility:hidden}
+.tf-art[data-shot="outfit"],.tf-art[data-shot="pose"]{aspect-ratio:1672/941;flex:0 1 auto;width:min(100%,1100px,calc((100dvh - 190px)*1.777));border:3px solid #ffe14a;border-radius:12px;box-shadow:0 0 0 3px #17211d,0 12px 34px #0009}
+.game-art .dialog.stars.has-transform-art{justify-content:center}
+.tf-art[data-shot="sign"] .tf-picture,.tf-art[data-shot="silhouette"] .tf-picture{filter:drop-shadow(0 8px 14px #0007)}
+.tf-art[data-shot^="waiting_"] .tf-picture{align-items:flex-end}
+.tf-art[data-shot^="waiting_"] .tf-picture img{width:100%;height:auto;max-width:100%;max-height:92%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 7px #1a0c2a99)}
+@media(orientation:portrait){.tf-art[data-shot^="waiting_"]:not([data-shot="sign"]):not([data-shot="silhouette"]){flex:0 1 auto;aspect-ratio:auto;height:46dvh;max-height:none;width:calc(100% + 24px)}
+.game-art .dialog.stars.has-transform-art:has(.tf-art[data-shot^="waiting_"]){justify-content:flex-end;padding-bottom:calc(9dvh + var(--safe-b))}}
+@media(orientation:landscape) and (max-height:500px){.game-art .dialog.stars .tf-art[data-shot="outfit"],.game-art .dialog.stars .tf-art[data-shot="pose"]{flex:0 1 auto;width:min(62%,calc((100dvh - 24px)*1.777));align-self:center}}

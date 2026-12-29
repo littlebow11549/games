@@ -58,3 +58,4 @@ html[data-item-art=new] .game-art .act.item.ready .item-verb{background:none;col
 html[data-item-art=new] .game-art .act.item .item-verb[data-long="3"]{font-size:12.5px;letter-spacing:-.3px}
 html[data-item-art=new] .game-art .act.item .item-verb[data-long="4"]{font-size:11px;letter-spacing:-.6px}
 html[data-item-art=new] #item-card em{white-space:nowrap;padding:1px 5px 2px;letter-spacing:-.2px;font-size:13px}
+#world-ui .dmg.worry{font-size:15px;color:#d9b3ff;text-shadow:0 2px 0 #2b1746;-webkit-text-stroke:0}

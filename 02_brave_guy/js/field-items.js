@@ -76,7 +76,7 @@ export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constr
       const d = ITEMS.toss; if (c.t < 0) return false;
       const was = c.pos.clone(), move = Math.min(c.left, d.speed * dt); c.left -= move; c.pos.x += Math.sin(c.yaw) * move; c.pos.z += Math.cos(c.yaw) * move;
       const k = 1 - c.left / d.range; c.root.position.set(c.pos.x, 1.2 + Math.sin(k * Math.PI) * .5 - k * .9, c.pos.z); c.root.rotation.set(c.t * 14, c.yaw, c.t * 9);
-      const e = around(c.pos, d.width)[0]; if (e) { strike([e], d.mult, { from: was, kb: d.kb }); fx.burst(e.pos, SAFE, 4, 5, 1, .16); return true; }
+      const e = around(c.pos, d.width)[0]; if (e) { strike([e], d.mult, { from: was, kb: d.kb, ail: 'slow' }); fx.burst(e.pos, SAFE, 4, 5, 1, .16); return true; }
       return c.left <= 0 || !open(was, c.pos);
     },
     bomb(c, dt) {
@@ -84,7 +84,7 @@ export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constr
       c.root.rotation.z = k < 1 ? c.t * 10 : Math.sin(c.t * 60) * .16; c.root.children[1].scale.setScalar(1 + .45 * Math.sin(c.t * 47)); c.root.children[1].rotation.z = c.t * 9; c.root.scale.setScalar(1 + Math.max(0, c.t - .7) * .45); c.mark.material.opacity = .14 + .12 * (Math.sin(c.t * 26) > 0);
       c.beep -= dt; if (c.beep <= 0) { c.beep = .3; sfx('bomb_tick'); }
       if (c.t < d.fuse) return false;
-      strike(around(c.pos, d.radius), d.mult, { from: c.pos, kb: d.kb, launch: d.launch, heavy: true });
+      strike(around(c.pos, d.radius), d.mult, { from: c.pos, kb: d.kb, launch: d.launch, heavy: true, ail: 'worry' });
       fx.dome(c.pos, d.radius, 0xffe08a, .45); fx.ring(c.pos, .5, d.radius, SAFE, .5); fx.burst(c.pos, 0xffe08a, 26, 12, .8, .3); sfx('boom'); return true;
     },
     roll(c, dt) {
@@ -99,18 +99,18 @@ export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constr
       }
       const glide = glides(theme); c.root.position.set(c.pos.x, .5 + (glide ? 0 : Math.abs(Math.sin(c.t * 9)) * .28), c.pos.z); c.root.rotation.y = Math.atan2(c.vx, c.vz);
       if (glide) c.root.children[0].rotation.y += dt * 11; else c.root.children[0].rotation.x += d.speed * dt / .5;
-      const fresh = around(c.pos, d.width).filter((e) => !c.hit.has(e)); if (fresh.length) { fresh.forEach((e) => c.hit.add(e)); strike(fresh, d.mult, { from: was, kb: d.kb, launch: d.launch }); }
+      const fresh = around(c.pos, d.width).filter((e) => !c.hit.has(e)); if (fresh.length) { fresh.forEach((e) => c.hit.add(e)); strike(fresh, d.mult, { from: was, kb: d.kb, launch: d.launch, ail: 'dizzy' }); }
       return c.t >= d.life;
     },
     slip(c, dt) {
       const d = ITEMS.slip, k = Math.min(1, c.t / .25), fade = Math.min(1, (d.life - c.t) / .8); c.pool.scale.setScalar(k); const wave = (c.t * .7) % 1; c.rim.scale.setScalar(.3 + wave * d.radius * .8); c.pool.material.opacity = fade; c.rim.material.opacity = (1 - wave) * .5 * fade;
       const slid = around(c.pos, d.radius * k * .85).filter((e) => c.t >= (c.slid.get(e) ?? 0)); for (const e of slid) c.slid.set(e, c.t + d.rest);
-      if (slid.length) strike(slid, d.mult, { from: c.pos, stun: d.stun, quiet: true }); return c.t >= d.life;
+      if (slid.length) strike(slid, d.mult, { from: c.pos, stun: d.stun, quiet: true, ail: 'slip' }); return c.t >= d.life;
     },
     decoy(c, dt) {
       const d = ITEMS.decoy, mobbed = around(c.pos, 2).length; c.root.rotation.set(0, c.yaw + Math.sin(c.t * 22) * Math.min(.2, mobbed * .05), Math.sin(c.t * 17) * Math.min(.16, mobbed * .04)); c.root.position.y = .8 + Math.max(0, .25 - c.t) * 3 + .06;
       if (c.t < d.life) return false;
-      strike(around(c.pos, d.radius), d.mult, { from: c.pos, kb: d.kb, launch: d.launch, heavy: true }); fx.dome(c.pos, d.radius, SAFE, .4); fx.burst(c.pos, 0xd8ab74, 18, 9, .9, .28); sfx('boom'); return true;
+      strike(around(c.pos, d.radius), d.mult, { from: c.pos, kb: d.kb, launch: d.launch, heavy: true, ail: 'open' }); fx.dome(c.pos, d.radius, SAFE, .4); fx.burst(c.pos, 0xd8ab74, 18, 9, .9, .28); sfx('boom'); return true;
     },
   };
   const drain = (list, end) => { for (const c of list.splice(0)) end(c); };

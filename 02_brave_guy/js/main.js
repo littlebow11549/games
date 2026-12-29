@@ -32,13 +32,14 @@ async function prepareScene(id){
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261227rush1';
 import { NONE as NO_BOON, POINTS as BOON_POINTS, cleanBoons, owed as boonOwed, deal as dealBoons, take as takeBoon, effects as boonEffects, separateRecords } from './boons.js?v=20261229pick3';
 import { askBoon, boonName, warmBoonArt } from './boon-pick.js?v=20261229pick3';
+import { AILMENTS, afflict, tickAilments, ailSpeed, ailHurt, shownAilment } from './ailments.js?v=20261229ail1';
 import {createBossNext} from './boss-next.js?v=20261229boss3';
 import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261227rush1';
 import { angelText } from './angel-language.js?v=20261227rush1';
 import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261227rush1';
 import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261227rush1';
-import { createFieldItems, ITEMS, ITEM_STAGES } from './field-items.js?v=20261229pick1';
-import { createItemGuide } from './item-guide.js?v=20261228uiart3';
+import { createFieldItems, ITEMS, ITEM_STAGES } from './field-items.js?v=20261229ail1';
+import { createItemGuide } from './item-guide.js?v=20261229ail1';
 import { prepareItems } from './item-models.js?v=20261226duo';
 import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261229pick1';
 import { createPartnerAssist, PARTNERS, HERO_MOVES } from './partner-assist.js?v=20261226assist1';
@@ -82,7 +83,7 @@ import { createOpening } from './opening.js?v=20261227rush1';
 import { createMenuMotion } from './menu-motion.js?v=20261226duo';
 import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261226duo';
 import { Input, lockViewport } from './input.js?v=20261226duo';
-import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261226duo';
+import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261229tf2';
 import { GameAudio } from './audio.js?v=20261226duo';
 import {previewMusic} from './music-preview.js?v=20261226duo';
 import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261226duo';
@@ -936,9 +937,10 @@ function showLine() {
   $('dialog').hidden = false;
   const [who, text, art] = dialog.lines[dialog.i];
   const transformation = dialog.lines === FIRST_TRANSFORM;
-  transformArt.show(transformation ? art : null,
+  // A line without its own drawing keeps the last one, instead of flashing back to the stage in the middle of the show.
+  if (!transformation || art) transformArt.show(transformation ? art : null,
     transformation ? dialog.lines[dialog.i + 1]?.[2] : null);
-  $('dialog').classList.toggle('has-transform-art', transformation && Boolean(art));
+  $('dialog').classList.toggle('has-transform-art', transformation && (Boolean(art) || dialog.i > 0));
   $('dlg-name').textContent = t(who);
   $('dlg-name').hidden = !who;
   $('dlg-text').textContent = t(deviceLine(text));
@@ -1199,6 +1201,7 @@ function updateHud() {
   }
 
   updateBossHealth();
+  ailBadges=0;
   let controlTop; // Read layout only if a visible control badge needs the Boss-bar floor.
   for (const e of enemies) {
     if(e.crowdDrawOmit){
@@ -1797,9 +1800,9 @@ function damageEnemy(e, mult, o = {}) {
   if (hero.character === 'angel' && e.def.boss) dmg *= 1.35; // Angel boss-only balance; keep all boss phase rules below.
   if(godMode())dmg/=2; // 天下無敵：承傷由1/3提高至1/2，相較上一版增加50%。
   if (e.def.boss && game.pressure) dmg *= PRESSURE_DAMAGE;
-  const guarded = e.def.armored && e.y === 0 && e.stun <= 0 && (e.state === 'chase' || e.state === 'spawn');
+  const guarded = e.def.armored && e.y === 0 && e.stun <= 0 && !e.ail?.open && (e.state === 'chase' || e.state === 'spawn');
   if (guarded) {dmg *= 0.35;audio.sfx('guard');} // 假森：平常打不動，出手後或被打飛時才打得痛
-  dmg *= game.counterT>0?1.5:game.combo>=20?1.25:1;
+  dmg *= (game.counterT>0?1.5:game.combo>=20?1.25:1)*ailHurt(e);
   dmg = Math.round(dmg);
   if (e.def.incubus && !game.final) {
     // 套用反擊／連擊倍率後仍保留轉場門檻，避免重擊跳過最終收尾。
@@ -1835,6 +1838,7 @@ function damageEnemy(e, mult, o = {}) {
     if (o.stun) e.stun = Math.max(e.stun, o.stun);
   }
   const killed = e.hp <= 0;
+  if (o.ail && !killed) afflict(e, o.ail);
   if (killed) {
     e.state = 'dead';
     updateLockMarker(0); // Release the killed target in the damage event, even during hitstop.
@@ -2296,16 +2300,24 @@ function startFinalPhase(e) {
   game.shake = 0.7;
 }
 
+// 道具留下的狀態：人多時只標最近的幾隻，字才不會蓋滿畫面
+let ailBadges=0;
+function itemAilment(e){
+ const id=shownAilment(e);if(!id)return null;
+ if(!e.def.boss&&(ailBadges>=8||dist2d(e.pos,hero.pos)>10))return null;
+ ailBadges++;return id;
+}
 function updateControlBadge(e,bottom){
- const kind=e.guestHold>0?(e.guestStatus||'stun'):e.guestKnockT>0?'knock':e.guestPullT>0?'pull':e.def.boss&&e.guestControlCooldown>0?'resist':null;
+ let kind=e.guestHold>0?(e.guestStatus||'stun'):e.guestKnockT>0?'knock':e.guestPullT>0?'pull':e.def.boss&&e.guestControlCooldown>0?'resist':null, ail=kind?null:itemAilment(e);
+ if(ail)kind=ail;
  if(!kind||!alive(e)||!e.shown||e.hp<=0){e.controlBadge?.remove();e.controlBadge=null;return;}
  const point=screenPos(e.pos,e.def.height+.75+e.y);if(!point.visible){if(e.controlBadge)e.controlBadge.hidden=true;return;}
  const bossBar=$('boss-bar');bottom??=bossBar.hidden?12:bossBar.getBoundingClientRect().bottom+12;
  if(!e.controlBadge){e.controlBadge=document.createElement('span');e.controlBadge.className='control-badge';$('world-ui').append(e.controlBadge);}
  const badge=e.controlBadge;badge.hidden=false;badge.dataset.status=kind;
  const names={freeze:['❄ 凍結','❄ Frozen','❄ 凍結'],paralyze:['ϟ 麻痺','ϟ Paralyzed','ϟ 麻痺'],stun:['✦ 震懾','✦ Stunned','✦ スタン'],knock:['↗ 吹飛','↗ Blown away','↗ 吹き飛ばし'],pull:['◎ 聚攏','◎ Pulled','◎ 引き寄せ'],resist:['控制抗性','Control resist','制御耐性']};
- const seconds=kind==='resist'?e.guestControlCooldown:e.guestHold;
- badge.textContent=names[kind][lang==='en'?1:lang==='ja'?2:0]+(seconds>0&&kind!=='pull'&&kind!=='knock'?` ${seconds.toFixed(1)}s`:'');
+ const seconds=ail?e.ail[ail].t:kind==='resist'?e.guestControlCooldown:e.guestHold;
+ badge.textContent=(ail?AILMENTS[ail].name:names[kind])[lang==='en'?1:lang==='ja'?2:0]+(seconds>0&&kind!=='pull'&&kind!=='knock'?` ${seconds.toFixed(1)}s`:'');
  badge.style.left=`${Math.max(65,Math.min(innerWidth-65,point.x))}px`;badge.style.top=`${Math.max(bottom,Math.min(innerHeight-30,point.y))}px`;
  return bottom;
 }
@@ -2393,6 +2405,10 @@ function updateEnemy(e, dt, attackers) {
     if (e.t > 0.9) { scene.remove(e.visual.root); e.visual.dispose(); e.gone = true; }
     return;
   }
+  if (e.ail) {
+    const lost = tickAilments(e, dt);
+    if (lost && !e.shield && !e.untouchable && !e.castInvuln) { e.hp -= lost; popup(e.pos, e.def.height + e.y, `-${lost}`, 'worry'); }
+  }
   if (e.y > 0 && !e.fly) return; // 被打飛時無法行動
   if (e.stun > 0 && !e.cast) { e.stun -= dt; e.visual.play('stun'); if (!def.boss) { e.state = 'stagger'; e.t = 0; } return; }
   if (e.haste > 0) e.haste -= dt;
@@ -2401,7 +2417,7 @@ function updateEnemy(e, dt, attackers) {
   const dx = goal.x - e.pos.x, dz = goal.z - e.pos.z;
   const d = Math.hypot(dx, dz) || 0.001;
   const heroAlive = hero.state !== 'dead';
-  let speed = def.speed * (e.haste > 0 ? 1.5 : 1);
+  let speed = def.speed * (e.haste > 0 ? 1.5 : 1) * ailSpeed(e);
   if (def.enrage) speed *= 1 + (1 - e.hp / e.maxHp) * 0.7;      // 血越少越快
   if (def.fear) {                                               // 玩家越逃，黑影越強
     e.fear = Math.max(0, Math.min(6, e.fear + (d > 9 ? dt : -dt * 0.5)));

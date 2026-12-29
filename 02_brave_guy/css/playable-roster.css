@@ -32,6 +32,9 @@
 .control-badge[data-status="paralyze"],.control-badge[data-status="stun"]{color:#ffed79;border-color:#ffe15b;background:#342513ed}
 .control-badge[data-status="pull"]{color:#efc5ff;border-color:#d58df9;background:#2f1640ed}
 .control-badge[data-status="resist"]{color:#eee;border-color:#aaa;background:#222d}
+.control-badge[data-status="slow"],.control-badge[data-status="slip"]{color:#bff7ff;border-color:#5ff2e0;background:#0b3338ed}
+.control-badge[data-status="dizzy"],.control-badge[data-status="open"]{color:#fff0a0;border-color:#ffd84f;background:#33290bed}
+.control-badge[data-status="worry"]{color:#e9c9ff;border-color:#b98bff;background:#2b1746ed}
 .control-badge[hidden]{display:none}
 /* Guest burst gems reuse the native courage gem; color and crest identify the character. */
 #hud:is([data-character="angel"],[data-character="nightmare"]) #courage{display:none!important}

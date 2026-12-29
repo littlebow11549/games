@@ -4,11 +4,11 @@ import * as THREE from '../vendor/three/three.module.min.js';
 
 // verb: the word on the button. how: one line on the card. [zh, en, ja]
 export const GUIDE = Object.freeze({
-  toss: { verb: ['撒出去', 'Throw', 'ばらまく'], how: ['往前撒成一片，打中前方的敵人。', 'Scatters forward and hits enemies in front.', '前方に広がって、敵に当たる。'], used: ['撒出去！', 'Throw!', 'ばらまけ！'] },
-  bomb: { verb: ['丟炸彈', 'Bomb', '爆弾'], how: ['丟到前面，一秒後爆炸，炸飛圈內的敵人。', 'Lands ahead and blows up a second later.', '前に投げると、1秒後に爆発する。'], used: ['快閃，要炸了！', 'Fire in the hole!', '爆発するぞ！'] },
-  roll: { verb: ['滾出去', 'Roll', 'ころがす'], how: ['沿直線滾出去撞人，碰到牆會彈回來。', 'Rolls straight through enemies and bounces off walls.', 'まっすぐ転がって体当たり。壁で跳ね返る。'], used: ['滾出去！', 'Roll out!', 'ころがれ！'] },
-  slip: { verb: ['灑地上', 'Spill', 'こぼす'], how: ['灑在前面的地上，踩到的敵人會滑倒。', 'Spills on the floor. Enemies slip on it.', '床にこぼす。踏んだ敵は転ぶ。'], used: ['小心地滑！', 'Wet floor!', '足もと注意！'] },
-  decoy: { verb: ['當誘餌', 'Decoy', 'おとり'], how: ['放在前面引開敵人，四秒後爆開。', 'Draws enemies away, then bursts after 4 seconds.', '敵を引きつけ、4秒後に破裂する。'], used: ['換你顧著！', 'Hold them off!', 'あとは任せた！'] },
+  toss: { verb: ['撒出去', 'Throw', 'ばらまく'], how: ['往前撒成一片，打中的敵人會變慢。', 'Scatters forward and slows whoever it hits.', '前方に広がり、当たった敵が鈍足になる。'], used: ['撒出去！', 'Throw!', 'ばらまけ！'] },
+  bomb: { verb: ['丟炸彈', 'Bomb', '爆弾'], how: ['一秒後爆炸，炸飛圈內的敵人，還會焦慮扣血。', 'Blows up a second later. Survivors get anxious and lose health.', '1秒後に爆発。生き残った敵は不安で体力が減る。'], used: ['快閃，要炸了！', 'Fire in the hole!', '爆発するぞ！'] },
+  roll: { verb: ['滾出去', 'Roll', 'ころがす'], how: ['直線滾出去把敵人撞暈，碰到牆會彈回來。', 'Rolls straight, leaves enemies dizzy and bounces off walls.', 'まっすぐ転がって敵をめまいにする。壁で跳ね返る。'], used: ['滾出去！', 'Roll out!', 'ころがれ！'] },
+  slip: { verb: ['灑地上', 'Spill', 'こぼす'], how: ['灑在前面的地上，踩到的敵人會滑倒，爬起來也變慢。', 'Enemies slip on it and stay slow after getting up.', '踏んだ敵は転び、起きても鈍足になる。'], used: ['小心地滑！', 'Wet floor!', '足もと注意！'] },
+  decoy: { verb: ['當誘餌', 'Decoy', 'おとり'], how: ['引開敵人，四秒後爆開，被騙的會破防，更好打。', 'Draws enemies away, then bursts and leaves them exposed.', '敵を引きつけ、4秒後に破裂。敵が無防備になる。'], used: ['換你顧著！', 'Hold them off!', 'あとは任せた！'] },
 });
 const WORDS = {
   item: ['道具', 'Item', 'アイテム'],
