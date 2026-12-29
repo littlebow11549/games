@@ -18,7 +18,7 @@
 |04 超能力者 `psy`|[三視 v2](refs/skybound-riders/skybound_riders_charactor04_psy_turnaround_v2.png) · [立繪 v3](refs/skybound-riders/skybound_riders_charactor04_psy_portrait_v3.png)|**美國潮流超能青年**，銀色短捲髮、深色漸層短鬢、暖棕膚、紫帽衫、黑底米白袖棒球外套、銀鏈、工裝寬褲、高筒球鞋。裸手施展紫色念力，身體獨立懸浮。停用舊長袍法師造型，禁止加入龍騎士。|
 |05 極光戰神 `armor`|[三視](refs/skybound-riders/skybound_riders_charactor05_armor_turnaround.png) · [立繪](refs/skybound-riders/skybound_riders_charactor05_armor_portrait.png)|銀髮、黑銀藍動力甲，背、雙掌與雙足各有發光噴口，前傾高速飛行。無坐騎或座艙。衝刺、受擊時肩甲及前臂可動，不遮第一人稱。|
 
-建議先交 02 與 04，確認兩次改稿的關鍵造型。其餘三位可並行。玩家保留五人封面，本單只動遊戲內人物及隨身裝備。
+建議先交 02 與 04，確認兩次改稿的關鍵造型。其餘三位可並行。玩家最新決議改為凌霄劍仙御劍主視覺。主開發另行處理封面和場景，本單只動遊戲內人物及隨身裝備，五人都保留。
 
 ## 匯出與動畫
 
