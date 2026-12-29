@@ -74,6 +74,10 @@ Chromium 桌面及 390 像素視窗，搜尋、篩選、放大、翻頁、備註
 
 全套 Node 623 項，600 過，23 項失敗名稱與本輪前一致。場景清單、高清尺寸、無底圖材質分類、拾取物材質、配件、動作測試及共用部門檢查通過。Chromium 390 像素與桌機測試檢視台，新增與全部兩頁共用評審紀錄。是否設為預設仍待決定。
 
+### 第二輪發布回讀
+
+2026-12-29 已發布 [db44afa3](https://github.com/littlebow11549/games/commit/db44afa352a2150d567dd9d50541a886335eb338)，[Pages 部署成功](https://github.com/littlebow11549/games/actions/runs/52441693891)。回讀本次更新的遊戲程式與檢視介面、清單、圖片及影片共 380 個路徑，均與提交內容逐位元組一致。另外驗證入口、三個子頁、特效清單與遊戲首頁。發布為檢視版，玩家驗收仍保留。原 400 筆特效逐列相同，74 筆新增項目均通過播放測試。
+
 ## 貼到新對話
 
-接手 littlebow11549/games《無盡之戰》EW-AUDIT.3–5。先 fetch 預設分支 claude/fervent-ride-4h0vjm，讀 AGENTS.md、game-library/README.md、03_endless_war/PLAN.md 與 docs/handoffs/2026-12-29-endless-war-audit.md 第二輪。以檢視版 20261229audit2 和熊隊長的 JSON 逐項複查，待真機驗收，保留正式預設。
+接手 littlebow11549/games《無盡之戰》EW-AUDIT.3–5。先 fetch 預設分支 claude/fervent-ride-4h0vjm，讀 AGENTS.md、game-library/README.md、03_endless_war/PLAN.md 與 docs/handoffs/2026-12-29-endless-war-audit.md 第二輪。以檢視版 db44afa3 和熊隊長的 JSON 逐項複查，待真機驗收，保留正式預設。
