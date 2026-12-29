@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1024" viewBox="0 0 1280 1024">
+<defs><clipPath id="triangle"><path d="M640 68L1149 900Q1166 931 1130 931H150Q114 931 131 900Z"/></clipPath></defs>
+<rect width="1280" height="1024" fill="#19392d"/>
+<path d="M640 34L1187 918Q1201 947 1162 961H118Q79 947 93 918Z" fill="#f8e6b8" stroke="#3a271e" stroke-width="9" stroke-linejoin="round"/>
+<path d="M640 68L1149 900Q1166 931 1130 931H150Q114 931 131 900Z" fill="#f36b16"/>
+<g clip-path="url(#triangle)" fill="#ffb725">
+<path d="M640 538L110 319L238 122Z"/><path d="M640 538L410 0H535Z"/>
+<path d="M640 538L727 0H842Z"/><path d="M640 538L1099 127L1209 285Z"/>
+<path d="M640 538L1280 427V525Z"/>
+</g>
+<path d="M600 38H680V217Q680 233 664 233H616Q600 233 600 217Z" fill="#ffd140" stroke="#302419" stroke-width="7"/>
+<path d="M626 171L640 185L654 171" fill="none" stroke="#302419" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#3c231c" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+<path d="M563 467Q657 365 743 402L778 467Z" fill="#ed871e"/>
+<path d="M651 646L718 708Q752 707 776 658Z" fill="#ed871e"/>
+<path d="M380 547Q498 447 639 454Q753 457 866 521L941 474L924 556L945 642L868 601Q784 667 626 678Q468 685 385 604Q363 585 386 572L421 587Z" fill="#f08b32"/>
+<path d="M381 572Q474 626 578 611Q646 602 709 626Q791 648 867 601Q784 667 626 678Q468 685 385 604Q363 585 386 572Z" fill="#ffe2aa" stroke="none"/>
+<path d="M537 610L608 624L579 669Z" fill="#e76e16"/>
+<path d="M470 529Q498 560 473 599" fill="none" stroke-width="9"/>
+<path d="M499 510Q543 554 506 603" fill="none" stroke-width="7"/>
+<circle cx="435" cy="535" r="20" fill="#fff0cf" stroke-width="4"/>
+<circle cx="435" cy="535" r="10" fill="#35251d" stroke="none"/>
+</g>
+<g fill="#c65a10">
+<path d="M570 466L594 469L577 533Z"/><path d="M612 463L634 466L618 535Z"/>
+<path d="M654 468L674 471L658 537Z"/><path d="M695 478L716 484L693 543Z"/>
+<path d="M736 493L753 501L726 551Z"/><path d="M770 511L786 519L758 552Z"/>
+</g>
+<rect x="266" y="746" width="748" height="135" rx="27" fill="#fff0cf" stroke="#913c11" stroke-width="9"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="960" viewBox="0 0 768 960">
+<rect width="768" height="960" fill="#4b147c"/>
+<rect x="21" y="21" width="726" height="918" rx="32" fill="#7122b5" stroke="#170f25" stroke-width="17"/>
+<rect x="47" y="47" width="674" height="866" rx="20" fill="#54118f" stroke="#9437d5" stroke-width="10"/>
+<rect x="68" y="68" width="632" height="824" rx="12" fill="#6218a8" stroke="#c7f545" stroke-width="7"/>
+<path d="M90 90h70l-26 26H90zm588 0h-70l26 26h44zM90 870h70l-26-26H90zm588 0h-70l26-26h44z" fill="#9e57e4"/>
+<!-- blank cartouche -->
+<path d="M166 148h438l30 24v102l-30 24H166l-30-24V172z" fill="#35104e" stroke="#170f25" stroke-width="13" stroke-linejoin="round"/>
+<path d="M178 164h412l25 17v85l-25 16H178l-25-16v-85z" fill="#fff3d3" stroke="#be83eb" stroke-width="7" stroke-linejoin="round"/>
+<!-- angular nightmare eyes -->
+<path d="M118 374 Q218 380 346 468 Q282 513 216 475 Q151 448 118 374Z" fill="#c7f545" stroke="#170f25" stroke-width="15" stroke-linejoin="round"/>
+<path d="M650 374 Q550 380 422 468 Q486 513 552 475 Q617 448 650 374Z" fill="#c7f545" stroke="#170f25" stroke-width="15" stroke-linejoin="round"/>
+<path d="M235 416l27 18-18 51q-12-9-19-15zm298 0l-27 18 18 51q12-9 19-15z" fill="#170f25"/>
+<path d="M129 352L328 447M639 352L440 447" fill="none" stroke="#38114e" stroke-width="15" stroke-linecap="round"/>
+<!-- broad grin and tooth silhouettes -->
+<path d="M149 573Q384 683 619 573Q594 727 384 799Q174 727 149 573Z" fill="#170f25" stroke="#170f25" stroke-width="13" stroke-linejoin="round"/>
+<path d="M167 592L255 626L214 694Z M267 632L348 649L301 724Z M362 651L450 649L409 744Z M464 645L543 626L513 714Z M555 621L601 590L570 674Z" fill="#fff3d3" stroke="#170f25" stroke-width="7" stroke-linejoin="round"/>
+<path d="M263 771Q384 816 505 771" stroke="#ae62ee" stroke-width="8" fill="none" stroke-linecap="round"/>
+</svg>

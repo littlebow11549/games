@@ -1,0 +1,539 @@
+{
+  "request": "AR-120",
+  "checks": [
+    {
+      "id": "A01",
+      "file": "brave_guy_item_own_angel_toss_v1.png",
+      "name": "情勒賓果卡",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        108,
+        72,
+        916,
+        952
+      ],
+      "margins": [
+        108,
+        72,
+        108,
+        72
+      ],
+      "sha256": "e1abbf3d4ddb71c64a5fe30fd1c2776e23d5dde71d373e847073a837894e25ba",
+      "source_bytes": 611456
+    },
+    {
+      "id": "A02",
+      "file": "brave_guy_item_own_angel_bomb_v1.png",
+      "name": "小丑驚喜盒",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        84,
+        72,
+        940,
+        952
+      ],
+      "margins": [
+        84,
+        72,
+        84,
+        72
+      ],
+      "sha256": "0addff1ae1bc1b1e3a40072861cd7db924eca4da4ce9492e924371bfa59a4752",
+      "source_bytes": 456407
+    },
+    {
+      "id": "A03",
+      "file": "brave_guy_item_own_angel_roll_v1.png",
+      "name": "馬戲團大彩球",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        75,
+        72,
+        949,
+        952
+      ],
+      "margins": [
+        75,
+        72,
+        75,
+        72
+      ],
+      "sha256": "6d502201cffe30ca93bd3a3cfb6d53986b7423e1f45f61965189fe1d22b24e53",
+      "source_bytes": 498834
+    },
+    {
+      "id": "A04",
+      "file": "brave_guy_item_own_angel_slip_v1.png",
+      "name": "打翻的泡泡水",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        72,
+        74,
+        952,
+        950
+      ],
+      "margins": [
+        72,
+        74,
+        72,
+        74
+      ],
+      "sha256": "27691544b73dca7b9854ab3d3f6aff63f41dbd5ebf4aab1ae3953b2d95eb2aad",
+      "source_bytes": 518577
+    },
+    {
+      "id": "A05",
+      "file": "brave_guy_item_own_angel_decoy_v1.png",
+      "name": "請稍候立牌",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        73,
+        72,
+        950,
+        952
+      ],
+      "margins": [
+        73,
+        72,
+        74,
+        72
+      ],
+      "sha256": "4cb6db912db2d851adad28e812505a19873edbdebbf4df8abe56ddbb0eeb5f48",
+      "source_bytes": 551359
+    },
+    {
+      "id": "B01",
+      "file": "brave_guy_item_own_nightmare_toss_v1.png",
+      "name": "我很失望便條",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        100,
+        68,
+        923,
+        956
+      ],
+      "margins": [
+        100,
+        68,
+        101,
+        68
+      ],
+      "sha256": "f3bf915291b2372dd394328b3b7548b1626b73c40ba8f863bb90a945d6a95534",
+      "source_bytes": 689361
+    },
+    {
+      "id": "B02",
+      "file": "brave_guy_item_own_nightmare_bomb_v1.png",
+      "name": "翻舊帳帳本",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        155,
+        68,
+        869,
+        956
+      ],
+      "margins": [
+        155,
+        68,
+        155,
+        68
+      ],
+      "sha256": "3718a8013c1a5ca378617814eb81ca9edd4f4e8a15f4d4b524fc1e6d21f5c2b6",
+      "source_bytes": 767712
+    },
+    {
+      "id": "B03",
+      "file": "brave_guy_item_own_nightmare_roll_v1.png",
+      "name": "情緒包袱行李箱",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        199,
+        68,
+        825,
+        956
+      ],
+      "margins": [
+        199,
+        68,
+        199,
+        68
+      ],
+      "sha256": "fc1a1b47c5837de5714f1d7960ad65379c39485b167e18c4c3249401a9af2dec",
+      "source_bytes": 549856
+    },
+    {
+      "id": "B04",
+      "file": "brave_guy_item_own_nightmare_slip_v1.png",
+      "name": "打翻的心靈雞湯",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        146,
+        68,
+        877,
+        956
+      ],
+      "margins": [
+        146,
+        68,
+        147,
+        68
+      ],
+      "sha256": "bb6e297b0a12b466a8acdac5fc483fd0aab70e0517cf08a39a172c73d09a1936",
+      "source_bytes": 623297
+    },
+    {
+      "id": "B05",
+      "file": "brave_guy_item_own_nightmare_decoy_v1.png",
+      "name": "都是為你好禮物",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        126,
+        68,
+        897,
+        956
+      ],
+      "margins": [
+        126,
+        68,
+        127,
+        68
+      ],
+      "sha256": "ccae8f7e8066f60ae2ef2a015d00fb304d1710c5e11dae0b575fa6024b4b8998",
+      "source_bytes": 656065
+    },
+    {
+      "id": "C01",
+      "file": "brave_guy_item_own_food_riceball_v1.png",
+      "name": "超商鮭魚飯糰",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        88,
+        150,
+        936,
+        873
+      ],
+      "margins": [
+        88,
+        150,
+        88,
+        151
+      ],
+      "sha256": "ece0d9976a82a63ae561408987b7822dd9b933fae1bca48bdf11785ddaf6bccf",
+      "source_bytes": 556352
+    },
+    {
+      "id": "C02",
+      "file": "brave_guy_item_own_food_chicken_v1.png",
+      "name": "得來速炸雞桶",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        215,
+        88,
+        809,
+        936
+      ],
+      "margins": [
+        215,
+        88,
+        215,
+        88
+      ],
+      "sha256": "c288b4ae786bbe77edf3d091e08348cbc8cd6ad8e61275a40d0cf5594b18ac71",
+      "source_bytes": 537080
+    },
+    {
+      "id": "C03",
+      "file": "brave_guy_item_own_food_bento_v1.png",
+      "name": "雞腿便當",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        125,
+        88,
+        899,
+        936
+      ],
+      "margins": [
+        125,
+        88,
+        125,
+        88
+      ],
+      "sha256": "93a15bf68b42d66a0c4ea17768581668d40e289ec975a1f6979e53cd7c802a12",
+      "source_bytes": 617033
+    },
+    {
+      "id": "C04",
+      "file": "brave_guy_item_own_food_bun_v1.png",
+      "name": "福利社麵包",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        88,
+        154,
+        936,
+        869
+      ],
+      "margins": [
+        88,
+        154,
+        88,
+        155
+      ],
+      "sha256": "5c963a6a20d5c5d2392b62eac36cefdbe1ce8db3aa323662813ade86d64de299",
+      "source_bytes": 658130
+    },
+    {
+      "id": "C05",
+      "file": "brave_guy_item_own_food_cocoa_v1.png",
+      "name": "熱可可",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        135,
+        88,
+        888,
+        936
+      ],
+      "margins": [
+        135,
+        88,
+        136,
+        88
+      ],
+      "sha256": "29653db38f81b579fa2366b1bbfb25298f84ff244ada5758eacdc2a291e78cfb",
+      "source_bytes": 514695
+    },
+    {
+      "id": "P01",
+      "file": "brave_guy_item_print_bingo_v1.png",
+      "name": "賓果卡正面",
+      "width": 640,
+      "height": 800,
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {},
+      "sha256": "90dc094bea8c1582c63f3ce5b6f60927deca0b24f2658148fc85a6ccf1209724",
+      "source_bytes": 34766
+    },
+    {
+      "id": "P02",
+      "file": "brave_guy_item_print_jackbox_v1.png",
+      "name": "驚喜盒側面",
+      "width": 512,
+      "height": 512,
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {},
+      "sha256": "3a61bfdab5e400c854d057a603d18ba92da96012a2deb70705dd6397cdc1e580",
+      "source_bytes": 27966
+    },
+    {
+      "id": "P03",
+      "file": "brave_guy_item_print_circusball_v1.png",
+      "name": "彩球圓柱展開",
+      "width": 2048,
+      "height": 1024,
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {
+        "left_right_max": 0
+      },
+      "sha256": "6fd2975171d0e3aa7a39935a055e76985123baab57fa161d35c69b3bfb8846e8",
+      "source_bytes": 58358
+    },
+    {
+      "id": "P04",
+      "file": "brave_guy_item_print_ledger_v1.png",
+      "name": "帳本封面",
+      "width": 768,
+      "height": 960,
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {},
+      "sha256": "2a38217cc41c790081ced4dcc63042bd7c072fc5417ddc0445aad0d00b717fb2",
+      "source_bytes": 48817
+    },
+    {
+      "id": "P05",
+      "file": "brave_guy_item_print_suitcase_v1.png",
+      "name": "行李箱正面",
+      "width": 768,
+      "height": 640,
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {},
+      "sha256": "a43f7526247ed984852b6414cd7e4e7292df68e3a9f9afbae78c08e2889a957e",
+      "source_bytes": 20414
+    },
+    {
+      "id": "P06",
+      "file": "brave_guy_item_print_giftwrap_v1.png",
+      "name": "禮物包裝紙",
+      "width": 512,
+      "height": 512,
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {
+        "left_right_max": 0,
+        "top_bottom_max": 0
+      },
+      "sha256": "fa19d2cc972f29c3829a704b370078d830c33c34f57eefe66904db6f4d439ff3",
+      "source_bytes": 11596
+    },
+    {
+      "id": "P07",
+      "file": "brave_guy_item_print_mug_v1.png",
+      "name": "馬克杯",
+      "width": 1024,
+      "height": 512,
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {
+        "left_right_max": 0
+      },
+      "sha256": "05bb9460c98528c5d4ac5bde4a473fdcdd1733c76a295008665715784525b44b",
+      "source_bytes": 20662
+    },
+    {
+      "id": "P08",
+      "file": "brave_guy_item_print_chickenbucket_v1.png",
+      "name": "炸雞桶",
+      "width": 1024,
+      "height": 256,
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {
+        "left_right_max": 0
+      },
+      "sha256": "e588e9daded18ef251f095e37ef065117ad75ced28a599a2461b0ee231da7f80",
+      "source_bytes": 8130
+    },
+    {
+      "id": "P09",
+      "file": "brave_guy_item_print_riceball_v1.png",
+      "name": "飯糰包裝正面",
+      "width": 1280,
+      "height": 1024,
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {},
+      "sha256": "e5a56b38c34463d9270bc7ee7ed56fa3cba070a57713fe83242c639bf22dc46d",
+      "source_bytes": 93702
+    }
+  ],
+  "visual_scope": "新美術原稿／靜態合成；尚未接入模型或 runtime",
+  "review_sizes": {
+    "AR120_items_overview.jpg": [
+      1600,
+      1290
+    ],
+    "AR120_prints_overview.jpg": [
+      1536,
+      1335
+    ],
+    "day/night": [
+      390,
+      844
+    ]
+  },
+  "counts": {
+    "icons": 15,
+    "prints": 9
+  },
+  "points": 0,
+  "visual_review": {
+    "art_direction": "中央複核 15 道具與 9 貼圖總覽：形狀、配色、無字、58px 可辨；封裝飯糰、原角色立牌、無品牌炸雞桶符合作品需求",
+    "day_night": "靜態示意，以 AR-116 已存在 390×844 場景底圖與 ready frame 組合，非新遊戲執行截圖",
+    "model_uv": "未驗，須由接入者按既有模型 UV 實機檢查",
+    "physical_phone": "未驗",
+    "approval": "候選待使用者驗收"
+  }
+}
