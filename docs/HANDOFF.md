@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[SR-01 至 08 天際行者｜第 05 款遊戲中心三語主視覺與 R4 公開試飛，第一／第三人稱一鍵切換，AR-122 Kevin 待接件](handoffs/2026-12-29-skybound-riders.md)
+[SR-01 至 08 天際行者｜第 05 款遊戲中心三語主視覺與 R4.3 公開試飛，第一／第三人稱一鍵切換，AR-122 Kevin 待接件](handoffs/2026-12-29-skybound-riders.md)
 
 [AR-122 天際行者｜Kevin 五位飛行者建模交接，待接件，SR-02b 先驗飛行姿勢與眼位](handoffs/2026-12-29-skybound-kevin.md) · [需求單及十張原稿](art-requests/2026-12-29_skybound-riders_characters.md)
 

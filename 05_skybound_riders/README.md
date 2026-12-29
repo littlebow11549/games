@@ -3,7 +3,7 @@
 這是 littlebow11549/games 遊戲中心第 05 款公開試玩版。中心入口為 [台北試飛](flight/)，站內可切換至全部模式。用靜態 HTTP 服務掛載整個 repo，從 `/05_skybound_riders/` 或 `/?game=skybound-riders` 進入。請保留上層共用的中心圖示和三語字標。支援 WebGL 2、ES 模組，無線上套件依賴。
 
 - 遊戲內選自由飛行、競速、任務或生存。自由飛行可在暫停時指定景點，從大世界七個區域中的任何一處起飛。排行榜保存在目前瀏覽器。
-- A／D 轉向，W 加速、S 煞車，E 上升、Shift 俯衝，空白鍵衝刺。也可拖曳或用方向鍵控制。Q 暫看後方。V 切換全身追尾、第一人稱與頭後近景。Esc 或 P 暫停。
+- A／D 轉向，W 加速、S 煞車，E 上升、Shift 俯衝，空白鍵衝刺。也可拖曳或用方向鍵控制。Q 暫看後方。V 在第一人稱和第三人稱之間切換。頭後近景請從試飛的「操作」或完整遊戲的「設定」選取。Esc 或 P 暫停。
 - 手機可隨時直橫切換。左手搖桿轉彎及升降，右手控制油門、煞車、爬升、俯衝與衝刺，右上角有視角和暫停。設定能改語系、畫質、30／60 FPS、音效、視角與降低動態。
 - `?lang=zh-Hant`、`?lang=en`、`?lang=ja` 選語言。`?dev=all` 使用相同遊戲和完整選單，固定種子、隔離存檔，提供 `srReview` 及飛行時的 `review3D`。測試控制只在這個入口開放。
 
@@ -25,6 +25,10 @@ node tests/flight.cjs pc
 node tests/flight.cjs phone
 node tests/flight.cjs portrait
 node tests/camera.cjs
+node tests/contacts.mjs
+node tests/impact.cjs
+node tests/water.cjs
+node tests/resize.cjs
 node tests/matrix.cjs
 node tests/scenes.cjs
 ```
@@ -33,7 +37,7 @@ node tests/scenes.cjs
 
 `python3 tools/pack.py <獨立輸出目錄>` 產生隔離私測包。僅打包中心與第 05 款的執行內容，其他四作連回原站。正式環境不會因打包而改動。
 
-## 飛越台北　R4
+## 飛越台北　R4.3
 
 在 `/05_skybound_riders/flight/` 直接從空中起飛，或傳 `?from=high`、`?from=dive`、`?from=river`。可加 `lang=zh-Hant|en|ja` 或 `view=first|head|third`，以 & 連接。支援觸控、方向鍵、V 在第一人稱和第三人稱間直接切換、H 收儀表、M 風聲、Esc 暫停。初次使用以第一人稱開始。`?view=first` 與 `?view=third` 均支援直接開場。試飛上方兩個文字按鈕或鍵盤 V 即時切換。頭後近景留在「操作」，原五人版從「設定」選擇。第一人稱依側傾及拉起加速度帶入雙臂。畫面上的「全部模式」返回五角色版本。此入口不寫入分數。
 
@@ -43,4 +47,7 @@ node tests/scenes.cjs
 - `node tests/soar.mjs` 驗證庇蔽、風聲方向、三起點、飛行及抬頭接手。
 - `node tests/air.cjs pc`，另以 `phone`、`portrait` 模擬手機。`tests/flyby.cjs` 取同機位場景。
 - `SR_STUDY=1 node tests/perf.cjs` 量測實際 requestAnimationFrame 間隔。若使用測試啟動器，其 SwiftShader 結果只代表軟體轉譯。
+- `SR_OUT=/tmp/sr-taipei node tests/scene-survey.cjs` 使用 VIS02 自由鏡位，在初始高空、信義俯衝 5.60 秒、東側邊界分別拍八個方向，輸出畫布原圖、取景表與鏡頭數據。先用共用庫 `game-3d-scene-qa/scripts/scene.js init /tmp/sr-taipei taipei free` 建立空白底表，每輪換新資料夾，勿覆蓋既有紀錄。
+- `node tests/contacts.mjs` 從 16 個方位驗證五位角色正撞塔樓、懸挑樓層、橋下上升、轉向接手和重新起飛。
+- `node tests/water.cjs` 檢查實際水面及地形網格，只改測試片段顏色以判斷前後遮擋，對照 6 km 內海平面射線和飛行高度場。可見河道、陸地取樣與近岸樣本分開統計，畫面驗收另看原圖。
 - `SR_OUT=/tmp/sr-film node tests/capture.cjs` 輸出 24 格／秒的固定時間步實際畫布序列、立體聲 48 kHz 16 位元 PCM 與飛行記錄。用 FFmpeg 合併，風聲增益 6 dB。無畫面插幀，無外加配樂。

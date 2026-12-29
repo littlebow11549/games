@@ -19,7 +19,7 @@ export class Flight {
       throttle:86, vertical:0, energy:100, dry:false, burn:false, boost:0, boom:0,
       distance:0, peak:0, time:0, takeoff:0, alt:0, hit:0, shieldHit:0, invincible:0,
       collected:0, hits:0, nearMiss:0, effects:{}, recall:0, rebound:0, sonic:false,
-      edge:0, edgeWarning:false
+      edge:0, edgeWarning:false, slideSide:0, slideTime:0
     });
     this.alt=this.y-this.ground();
   }
@@ -56,6 +56,8 @@ export class Flight {
     this.hit=Math.max(0,this.hit-dt*1.65);
     this.shieldHit=Math.max(0,this.shieldHit-dt*2.25);
     this.invincible=Math.max(0,this.invincible-dt);
+    this.slideTime=Math.max(0,this.slideTime-dt);
+    if(!this.slideTime)this.slideSide=0;
     this.boom=Math.max(0,this.boom-dt*1.45);
     for (const key in this.effects) {
       this.effects[key]-=dt;
@@ -102,7 +104,10 @@ export class Flight {
     if(this.edge>.05 && !this.edgeWarning) { this.edgeWarning=true;this.emit('edge'); }
     if(this.edge<.014) this.edgeWarning=false;
     const home=angleDiff(Math.atan2(-this.x,this.z),this.yaw);
-    const steer=mix(input.turn*enabled,clamp(home*2.5,-1,1),this.edge);
+    // Ease off a wall even when a protruding floor interrupted the climb.
+    // Any deliberate steering immediately takes priority over this nudge.
+    const assist=input.turn===0?this.slideSide*smooth(0,.38,this.slideTime)*.82:0;
+    const steer=mix(input.turn*enabled+assist,clamp(home*2.5,-1,1),this.edge);
     this.turn=damp(this.turn,steer,this.flow?5.8:this.id==='pilot'?5.6:8.2,dt);
     this.yaw+=this.turn*st.yaw*speedTurn*(input.brake?1.47:1)*dt;
     this.track+=angleDiff(this.yaw,this.track)*(1-Math.exp(-dt*(this.id==='pilot'?5:8)));
@@ -115,6 +120,41 @@ export class Flight {
     this.pitch=damp(this.pitch,pitch,rate,dt);
     // Hover controls remain effective even with the throttle closed.
     this.vertical=damp(this.vertical,Math.sin(this.pitch)*Math.max(36,this.speed),10,dt);
+  }
+  // The highest collider can belong to a stacked floor or a bridge deck.
+  // Prefer a checked tangent over snapping the rider to its roof.
+  slide(x,z,dt,span){
+    const free=(px,py,pz)=>py>=this.ground(px,pz)+2.55 &&
+      !this.world.probe(px,py,pz,1.6);
+    if(free(x,this.y,z)){
+      // Keep horizontal motion under a ceiling or along the top of a roof.
+      this.x=x;this.z=z;
+      this.rebound=this.vertical<0?.28:0;
+      this.vertical=0;
+    }else{
+      // Find the first open tangent on either side. Keep the contact side
+      // between ticks to avoid flickering at corners. Deflect gradually so the
+      // forward camera and the player's steering stay in sync.
+      const step=Math.min(span,this.speed*dt)*.84;
+      const rise=Math.min(1.45,(20+Math.max(0,this.vertical))*dt);
+      const sign=Math.abs(this.turn)>.2?Math.sign(this.turn):this.slideSide||1;
+      outer:for(const up of [rise,0]){
+        const py=Math.min(5800,this.y+up);
+        for(let i=1;i<=5;i++){
+          for(const side of [sign,-sign]){
+            const angle=this.track+side*i*Math.PI/6;
+            const px=this.x+step*Math.sin(angle),pz=this.z-step*Math.cos(angle);
+            if(!free(px,py,pz))continue;
+            this.x=px;this.z=pz;this.y=py;
+            this.slideSide=side;
+            this.slideTime=.49;
+            break outer;
+          }
+        }
+      }
+      this.rebound=.28;
+    }
+    this.alt=this.y-this.ground();
   }
   move(dt){
     const span=this.speed*dt*Math.cos(this.pitch);
@@ -137,7 +177,11 @@ export class Flight {
     const wall=this.world.probe(x,y,z,1.6);
     if(wall){
       this.collide(wall.kind);
-      // Hard geometry cannot be traversed, even during invulnerability. Preserve tangential velocity.
+      if(wall.kind==='building'){
+        this.slide(x,z,dt,span);
+        return false;
+      }
+      // Trees and rocks have tapered canopies. Retain their vertical escape.
       const top=wall.top+2.4;
       if(y>top-8) y=Math.max(y,top);
       else {

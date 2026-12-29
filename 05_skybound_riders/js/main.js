@@ -2,8 +2,8 @@ import {screen} from './views.js';
 import {translate,preferences} from './i18n.js';
 import {PREFS_KEY,nextView} from './config.js';
 import {createStore,saveFlight,records} from './goals.js';
-import {Controller} from './controls.js';
-import {neutral} from './flight.js';
+import {Controller} from './controls.js?v=r4.3';
+import {neutral} from './flight.js?v=r4.3';
 import {Hud} from './hud.js';
 import {AudioBus} from './audio.js';
 
@@ -206,7 +206,7 @@ async function launch(){
   const options={...pick,view:settings.view,quality:settings.quality,reduced:settings.reduced,
     seed:dev?45291:crypto.getRandomValues(new Uint32Array(1))[0]};
   try{
-    const js=import('./engine.js');
+    const js=import('./engine.js?v=r4.3');
     await nextFrame();await nextFrame();
     const {createRenderer,createSession}=await js;
     if(!renderer)renderer=createRenderer(canvas);
