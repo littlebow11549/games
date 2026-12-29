@@ -1,0 +1,11 @@
+{
+  "id": "skybound-map-streets",
+  "date": "2026-12-29",
+  "title": "天際行者｜台北街廓與道路衍生資料庫",
+  "source": "https://github.com/littlebow11549/games/blob/dcb11393643631554d7c02807dfe3e72d8e7af1e/05_skybound_riders/assets/runtime/models/skybound_riders_map01_taipei.bin",
+  "use": "M53。© OpenStreetMap contributors，ODbL 1.0。街廓、地表、地物陰影及道路，用於 SR-06.2 獨立試飛，正式 R4.3 未採用。衍生原檔保存在 dcb1139，3,309,246 bytes。SHA-256 d462ca5edff21ba97f78da4a1434c67f45b01671b941d6b49f4af3296bd50e8f。另見該版 tools/taipei/DATA.md；沿用須保留署名、下載及授權。",
+  "tags": "天際行者 街廓 開放資料 OpenStreetMap 3D 飛行 地圖 道路 ODbL",
+  "status": "筆記",
+  "file": "",
+  "sha256": ""
+}

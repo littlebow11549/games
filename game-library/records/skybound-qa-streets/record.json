@@ -1,0 +1,11 @@
+{
+  "id": "skybound-qa-streets",
+  "date": "2026-12-29",
+  "title": "天際行者｜台北街廓 24 組鏡位與 16 張介面實測",
+  "source": "https://github.com/littlebow11549/games/blob/dcb11393643631554d7c02807dfe3e72d8e7af1e/05_skybound_riders/tools/taipei/DATA.md",
+  "use": "M55。SR-06.2 自由鏡頭飛行對照，含 24 張畫布、16 張操作及旋轉截圖、逐幀數據和碰撞資料。© OpenStreetMap contributors，ODbL 1.0。Mapzen Terrain Tiles / USGS SRTM。分享需附同包 README 與 CREDITS 的署名和下載方式。軟體 WebGL 供評測，未經正式美術核定。",
+  "tags": "天際行者 場景 圖資 航線 3D QA VIS02 飛行 E59 遊戲截圖",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "3e9466c50e329e3f8c49b2f61629a8c557659e721e7e9523bcb75fb23ab0c805"
+}

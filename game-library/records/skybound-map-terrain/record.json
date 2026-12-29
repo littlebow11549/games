@@ -1,0 +1,11 @@
+{
+  "id": "skybound-map-terrain",
+  "date": "2026-12-29",
+  "title": "天際行者｜台北盆地 32 公尺高程網格",
+  "source": "https://github.com/littlebow11549/games/blob/dcb11393643631554d7c02807dfe3e72d8e7af1e/05_skybound_riders/assets/runtime/models/skybound_riders_map01_relief.bin",
+  "use": "M54。Mapzen Terrain Tiles / USGS SRTM，原磚 N25E121、N24E121，先平滑後取遊戲高度。dcb1139 保留原始輸出、獨立署名及工具。1,068,754 bytes，SHA-256 5de18fbcbf6f980bd11aeb46f95ea1eb4f10102ff3a69c8b1fe8d4c210dc150c。SR-06.2 評測，無導航用途。",
+  "tags": "天際行者 地形 台北 山脈 SRTM Mapzen 高程 3D",
+  "status": "筆記",
+  "file": "",
+  "sha256": ""
+}
