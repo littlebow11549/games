@@ -6,7 +6,7 @@
 import * as T from '../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../vendor/three/addons/loaders/GLTFLoader.js';
 import {rng,dark,bush,cherryTree,greenTree,barkTexture} from '../js/new-view/stage-kit.js?v=20261226duo';
-import {shared,resetShared,setMood,SUN,propMaterial} from '../js/new-view/campus-material.js?v=20261229view1';
+import {shared,resetShared,setMood,SUN,propMaterial} from '../js/new-view/campus-material.js?v=20261229view2';
 const PI=Math.PI,R=PI/180,art=f=>'../assets/runtime/stage-art/'+f;
 const tl=new T.TextureLoader(),tex=async f=>{const t=await tl.loadAsync(art(f));t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t;};
 const model=async f=>{const g=await new GLTFLoader().loadAsync(art('campus-view/'+f+'.glb')),o=[];g.scene.updateMatrixWorld(true);g.scene.traverse(m=>{if(m.isMesh){m.geometry.applyMatrix4(m.matrixWorld);if(!m.geometry.attributes.color)dark(m.geometry);o.push(m);}});o[0].material.map.anisotropy=8;return {parts:Object.fromEntries(o.map(m=>[m.name,m.geometry])),map:o[0].material.map,mat:propMaterial(o[0].material.map)};};

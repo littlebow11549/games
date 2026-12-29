@@ -13,7 +13,7 @@ export const OUTLOOKS={
   lateNight:{file:'night',horizon:.45,sun:true,drop:4},
   lateDusk:{file:'dusk',horizon:.47,drop:4},
   lateSunset:{file:'sunset',horizon:.49,sun:true,drop:4},
-  clearDay:{file:'day',horizon:.27,drop:3},
+  clearDay:{file:'cityDay',horizon:.47,drop:4},
   rift:{file:'rift',horizon:.45,drop:4},
   street:{file:'street',sheet:true,drop:5.5},
   campusDay:{file:'campusDay',sheet:true,open:true},

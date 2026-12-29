@@ -3,28 +3,28 @@
 import * as T from '../../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from '../../vendor/three/addons/utils/BufferGeometryUtils.js';
-import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stage-art/route-data.js?v=20261229view1';
+import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stage-art/route-data.js?v=20261229view2';
 import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261226duo';
 import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226duo';
 import {traceOutline} from './outline.js?v=20261226duo';
 import {canopy,rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
-import {toneOf,shared,resetShared,setMood,setLamps,setDusk,setRoom,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261229view1';
-import {backing,buildRoom,surfaceTexture} from './eye-room.js?v=20261229view1';
-import {outlook,loadOutlook,countryside} from './eye-view.js?v=20261229view1';
+import {toneOf,shared,resetShared,setMood,setLamps,setDusk,setRoom,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261229view2';
+import {backing,buildRoom,surfaceTexture} from './eye-room.js?v=20261229view2';
+import {outlook,loadOutlook,countryside} from './eye-view.js?v=20261229view2';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
-import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261229view1';
-import {EYE_THEMES} from './eye-themes.js?v=20261229view1';
+import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261229view2';
+import {EYE_THEMES} from './eye-themes.js?v=20261229view2';
 
-import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261229view1';
-import {loadSceneArt,selectPropArt} from './scene-art-v2.js?v=20261229view1';
-import {dressSceneAtmosphere} from './scene-atmosphere-v2.js?v=20261229view1';
+import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261229view2';
+import {loadSceneArt,selectPropArt} from './scene-art-v2.js?v=20261229view2';
+import {dressSceneAtmosphere} from './scene-atmosphere-v2.js?v=20261229view2';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
 const PI=Math.PI,DAIS=.24;
-import {loadTreasury,dressTreasury,mirrorFloor,haloMaterial,calmBrass,brassTrim,buildCounter,buildStrongbox,BUILT_COUNTER,BUILT_STRONGBOX} from './treasury.js?v=20261229view1';
-import {litFloor,sunShafts,backWash,beamCone,lampCells} from './room-light.js?v=20261229view1';
-import {duskFloor,fallenLeaves} from './dusk.js?v=20261229view1';
+import {loadTreasury,dressTreasury,mirrorFloor,haloMaterial,calmBrass,brassTrim,buildCounter,buildStrongbox,BUILT_COUNTER,BUILT_STRONGBOX} from './treasury.js?v=20261229view2';
+import {litFloor,sunShafts,backWash,beamCone,lampCells} from './room-light.js?v=20261229view2';
+import {duskFloor,fallenLeaves} from './dusk.js?v=20261229view2';
 const BUILT_VAULT='built/vault-door',BUILT=new Set([BUILT_VAULT,BUILT_COUNTER,BUILT_STRONGBOX]);
 const isTree=p=>/campus-cherry/.test(p.glb),isPlanter=p=>/planter/.test(p.glb);
 

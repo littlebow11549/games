@@ -20,7 +20,7 @@ def without(im,spots):
         base=low(left)*(1-t)+low(right)*t;side=right if cx<.5 else left
         out=out*(1-k)+(base+(side-low(side)) if cx>.3 else right)*k
     return Image.fromarray(np.clip(out,0,255).astype(np.uint8))
-for name in('campus','day','dusk','night','rift','sunset'):
+for name in('campus','dusk','night','rift','sunset'):
     im=Image.open(SRC%name).convert('RGB');w,h=im.size
     if name in COVER:
         o=Image.new('RGB',(w*2,h));o.paste(im,(0,0));o.paste(without(im,COVER[name]),(w,0));im=o
@@ -82,3 +82,51 @@ def day_sky(name,top,low,tint):
     Image.fromarray((np.clip(base,0,1)*255+.5).astype(np.uint8)).save(ROOT+'/assets/runtime/stage-art/scene-art-v2/textures/'+name+'.webp',quality=90,method=6);print(name)
 day_sky('sky_1-1_yard',(.36,.56,.88),(.86,.90,.97),(1.,.965,.945))
 day_sky('sky_1-3_yard',(.18,.46,.86),(.80,.91,.99),(1.,1.,1.))
+
+# ---- cityDay: the modern city of the dusk painting at noon, for 3-7, so that every office floor looks out on the same town. Clouds from the painted day view
+def city_day():
+    im=Image.open(SRC%'dusk').convert('RGB');a=np.asarray(im,np.float32);H,W,_=a.shape
+    s=np.asarray(im.filter(ImageFilter.GaussianBlur(.8)),np.float32);d=s[...,1]-s[...,0]
+    y=np.arange(H)[:,None];wall=(d>-9)|(s[...,2]<118);wall[:282]=False                 # facades are greener or duller than the violet sky
+    top=np.zeros(W,int)
+    for x in range(W):                                                               # highest row from which the column stays city down to the horizon
+        k=np.cumsum(wall[:508,x][::-1])/np.arange(1,509);ok=np.nonzero((k>.86)&wall[:508,x][::-1])[0];top[x]=507-(ok[-1] if len(ok) else 0)
+    # left half traced by hand, (first column, roof row); each roof then snaps to the nearest painted edge
+    TRACE=[(0,438),(25,432),(39,438),(59,470),(68,466),(77,470),(85,457),(125,400),(139,392),(161,378),(163,392),(168,399),(185,370),(187,399),(200,402),(212,413),(224,317),
+      (255,301),(267,292),(277,300),(286,296),(315,307),(367,470),(381,455),(402,445),(410,425),(412,445),(418,440),(429,445),(437,479),(450,473),(466,479),(471,467),(488,458),
+      (505,453),(525,412),(537,409),(600,392),(641,473),(653,460),(674,490),(680,479),(688,490),(698,440),(710,437),(726,440),(740,486),(759,465),(799,461),(840,500),(848,488),(858,None),(1367,433),(1379,428),(1399,429),(1420,None)]
+    lum=s.mean(-1);edge=np.abs(np.diff(lum,axis=0,prepend=lum[:1]))
+    for (x0,r0),(x1,_) in zip(TRACE,TRACE[1:]):
+        if r0 is None:continue
+        for x in range(x0,x1):
+            q=r0
+            if x0==224:q=317-(x-224)*10/84                                            # the tall tower is drawn in perspective
+            if x0==315:q=307+(x-315)*10/52
+            q=int(round(q));top[x]=q-3+int(edge[q-3:q+4,x].argmax())
+    city=np.clip((y-top[None,:])+.5,0,1).astype(np.float32);city=np.asarray(Image.fromarray((city*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.7)),np.float32)/255
+    c=a/255;l=c@np.array([.35,.45,.20],np.float32)
+    lamp=np.clip((c[...,0]-c[...,2]-.045)/.06,0,1)*np.clip((c[...,0]-.36)/.10,0,1)          # lit windows go dark by day: glass with a little sky
+    w=c[...,0]-c[...,2];soft=np.asarray(Image.fromarray(((w+1)*127).astype(np.uint8)).filter(ImageFilter.MedianFilter(15)),np.float32)/127-1
+    wall=np.ones((H,W));wall[500:560,604:700]=0;wall[505:600,1118:1205]=0;wall[545:775,585:790]=0   # sunlit concrete
+    lamp=np.maximum(lamp,np.clip((w-soft-.05)/.05,0,1)*np.clip((c[...,0]-.33)/.06,0,1)*(y<700)*wall)                 # small far windows, warmer than the wall around them
+    lamp[545:775,704:784]=0;lamp[890:,858:918]=0                                     # two walls in full sun are no lamps
+    lamp=np.asarray(Image.fromarray((lamp*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(.8)),np.float32)/255
+    leaf=np.clip((c[...,1]-np.maximum(c[...,0],c[...,2]))/.03+.6,0,1)*(l<.32)
+    g=np.clip(c*np.array([1.50,1.70,1.12]),0,1.7);day=1-np.exp(-(g/.55)**1.5)            # white balance, then a bright shoulder
+    m=day.mean(-1,keepdims=True);day=m+(day-m)*1.25;day=np.clip(day,0,1)**.86*np.array([1.03,1.,.955]);day[...,2]=np.maximum(day[...,2],day[...,0]-.13);day[...,1]=np.maximum(day[...,1],day[...,0]-.05)
+    glass=np.array([.45,.54,.60])+(l[...,None]-.6)*.55+.16*np.clip((600-y)/80,0,1)[...,None];day=day+(glass-day)*lamp[...,None]
+    green=np.array([.30,.50,.24])*(.55+2.3*l[...,None]);day=day+(green-day)*(leaf*.8)[...,None]
+    far=np.clip((640-y)/190,0,1)*np.clip((c[...,2]-c[...,0]-.10)/.16,0,1);day=day+(np.array([.70,.83,.95])-day)*(.52*far)[...,None]   # noon haze over the far blocks
+    v=np.clip(y/505,0,1)[...,None]**1.1;out=np.ones((H,W,3))*(np.array([.20,.51,.90])*(1-v)+np.array([.80,.92,.99])*v)
+    sky=Image.open(SRC%'day').convert('RGB')
+    def clouds(box,at,size,flip=False,gain=1):                                       # lift the painted clouds off their blue
+        p=sky.crop(box);p=(p.transpose(Image.FLIP_LEFT_RIGHT) if flip else p).resize(size,Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2,50,2))
+        p=np.asarray(p,np.float32)/255;row=np.percentile(p[...,0],25,axis=1)[:,None];k=np.clip((p[...,0]-row-.04)/np.maximum(.90-row,.1),0,1)**.8*gain
+        h=size[1];u=np.arange(h)[:,None]/h;k=k*np.clip((1-u)/.12,0,1)
+        if at[1]>0:k=k*np.clip(u/.12,0,1)
+        if size[0]<W:w=np.arange(size[0])[None,:]/size[0];k=k*np.clip(np.minimum(w,1-w)/.06,0,1)
+        part=out[at[1]:at[1]+h,at[0]:at[0]+size[0]];part+=(np.clip(p*1.03,0,1)-part)*k[...,None]
+    clouds((318,0,1240,146),(0,0),(W,243));clouds((636,70,962,152),(930,262),(456,115),True,.9);clouds((636,70,962,152),(400,300),(326,82),False,.7)
+    out=out*(1-city[...,None])+np.clip(day,0,1)*city[...,None]
+    Image.fromarray((np.clip(out,0,1)*255+.5).astype(np.uint8)).save(OUT+'cityDay.webp',quality=86,method=6);print('cityDay')
+city_day()

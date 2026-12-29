@@ -1,6 +1,6 @@
 import {useNewMaterials} from './material-mode.js';
-import {ROOM_LOOKS} from './room-looks.js?v=20261229view1';
-import {YARD_LOOKS} from './yard-looks.js?v=20261229view1';
+import {ROOM_LOOKS} from './room-looks.js?v=20261229view2';
+import {YARD_LOOKS} from './yard-looks.js?v=20261229view2';
 // Look of each eye-level stage. Sizes are metres; decor stands on the raised ground only,
 // so nothing here can change where the hero walks. Floor marks avoid red and orange:
 // those hues belong to attack warnings.
