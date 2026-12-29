@@ -1,0 +1,633 @@
+{
+  "request": "AR-121",
+  "counts": {
+    "icons": 15,
+    "prints": 10,
+    "total": 25
+  },
+  "points": 0,
+  "source_only": true,
+  "checks": [
+    {
+      "id": "A01",
+      "name": "亂丟文具",
+      "file": "brave_guy_item_stage_campus_toss_v1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        89,
+        69,
+        935,
+        955
+      ],
+      "margins": [
+        89,
+        69,
+        89,
+        69
+      ],
+      "long_edge": 886,
+      "sha256": "fb100b629033f1249af268293ddf7716cfa0522bd55ff48ee92d25e5a489420e",
+      "bytes": 664330
+    },
+    {
+      "id": "A02",
+      "name": "期限鬧鐘",
+      "file": "brave_guy_item_stage_campus_bomb_v1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        131,
+        69,
+        892,
+        955
+      ],
+      "margins": [
+        131,
+        69,
+        132,
+        69
+      ],
+      "long_edge": 886,
+      "sha256": "2566caf3903e549322001d832d1bfce2e0320fed85be5e059116bf51f6aababc",
+      "bytes": 740169
+    },
+    {
+      "id": "A03",
+      "name": "籃球",
+      "file": "brave_guy_item_stage_campus_roll_v1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        107,
+        88,
+        916,
+        936
+      ],
+      "margins": [
+        107,
+        88,
+        108,
+        88
+      ],
+      "long_edge": 848,
+      "sha256": "b2a6457a9c804a93b5aaffc857e8758a38b48e2adccb5b69c9cfb06719ee7ce0",
+      "bytes": 905723
+    },
+    {
+      "id": "A04",
+      "name": "打翻的水桶",
+      "file": "brave_guy_item_stage_campus_slip_v1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        101,
+        69,
+        922,
+        955
+      ],
+      "margins": [
+        101,
+        69,
+        102,
+        69
+      ],
+      "long_edge": 886,
+      "sha256": "a0bf534014af3949c0bf43b1e0e2feb75a17416da13deaacf02c799579215b69",
+      "bytes": 683977
+    },
+    {
+      "id": "A05",
+      "name": "上課紙板人",
+      "file": "brave_guy_item_stage_campus_decoy_v1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        211,
+        69,
+        812,
+        955
+      ],
+      "margins": [
+        211,
+        69,
+        212,
+        69
+      ],
+      "long_edge": 886,
+      "sha256": "866479446ff327037d1d63bf941e9df7e5379f1f1d8c997e335b0d5eb995093d",
+      "bytes": 640386
+    },
+    {
+      "id": "B01",
+      "name": "松果石頭",
+      "file": "brave_guy_item_stage_night_toss_v1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        68,
+        108,
+        956,
+        915
+      ],
+      "margins": [
+        68,
+        108,
+        68,
+        109
+      ],
+      "long_edge": 888,
+      "sha256": "ffc05a780df67aaa13e395837a8e7529cbe8be4660c19f6dead664fb4d61ab2c",
+      "bytes": 771659
+    },
+    {
+      "id": "B02",
+      "name": "南瓜燈",
+      "file": "brave_guy_item_stage_night_bomb_v1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        105,
+        68,
+        919,
+        956
+      ],
+      "margins": [
+        105,
+        68,
+        105,
+        68
+      ],
+      "long_edge": 888,
+      "sha256": "62db8357500e40099ae131b4c2340c1a7f94a3d84e2a3969372aa002bd93572c",
+      "bytes": 686012
+    },
+    {
+      "id": "B03",
+      "name": "木桶",
+      "file": "brave_guy_item_stage_night_roll_v1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        68,
+        164,
+        956,
+        859
+      ],
+      "margins": [
+        68,
+        164,
+        68,
+        165
+      ],
+      "long_edge": 888,
+      "sha256": "1cad9257d9fa31b36fef2983c2420b57ee90bfa330a57ef956f97fcc6d7a52b6",
+      "bytes": 696085
+    },
+    {
+      "id": "B04",
+      "name": "黏樹液",
+      "file": "brave_guy_item_stage_night_slip_v1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        208,
+        68,
+        815,
+        956
+      ],
+      "margins": [
+        208,
+        68,
+        209,
+        68
+      ],
+      "long_edge": 888,
+      "sha256": "0d46b90ecd03b8e86c98d4d6d4b310e7f972e4fa72d36f0590c68cd3630fcc9d",
+      "bytes": 574755
+    },
+    {
+      "id": "B05",
+      "name": "稻草人",
+      "file": "brave_guy_item_stage_night_decoy_v1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        138,
+        68,
+        885,
+        956
+      ],
+      "margins": [
+        138,
+        68,
+        139,
+        68
+      ],
+      "long_edge": 888,
+      "sha256": "c145a54a4714c38b099a54aa609829952de21f6c79f7cb8471b0163221a2bca3",
+      "bytes": 483758
+    },
+    {
+      "id": "C01",
+      "name": "亂丟文件",
+      "file": "brave_guy_item_stage_office_toss_v1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        98,
+        72,
+        925,
+        952
+      ],
+      "margins": [
+        98,
+        72,
+        99,
+        72
+      ],
+      "long_edge": 880,
+      "sha256": "2ab12cb6fb56651a364b65b01491b17305d7e8513aa3c50bba1d360f115adfb8",
+      "bytes": 706709
+    },
+    {
+      "id": "C02",
+      "name": "過熱印表機",
+      "file": "brave_guy_item_stage_office_bomb_v1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        129,
+        72,
+        895,
+        952
+      ],
+      "margins": [
+        129,
+        72,
+        129,
+        72
+      ],
+      "long_edge": 880,
+      "sha256": "6b0489fbc4c2e76d8b355b608d55daa8e92c4aab68c916791967c5a6538b4a0a",
+      "bytes": 590351
+    },
+    {
+      "id": "C03",
+      "name": "辦公椅",
+      "file": "brave_guy_item_stage_office_roll_v1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        236,
+        72,
+        787,
+        952
+      ],
+      "margins": [
+        236,
+        72,
+        237,
+        72
+      ],
+      "long_edge": 880,
+      "sha256": "2db29c3263e5838bf37d06b9f589c3ea12287bb9bba71c8e19da902870683c03",
+      "bytes": 433266
+    },
+    {
+      "id": "C04",
+      "name": "打翻的咖啡",
+      "file": "brave_guy_item_stage_office_slip_v1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        95,
+        72,
+        928,
+        952
+      ],
+      "margins": [
+        95,
+        72,
+        96,
+        72
+      ],
+      "long_edge": 880,
+      "sha256": "74a92d8dfbb21a34e3ebfb69c406afa1f29cce45304b4f1a6d6535b91f10dd52",
+      "bytes": 576097
+    },
+    {
+      "id": "C05",
+      "name": "加班紙板人",
+      "file": "brave_guy_item_stage_office_decoy_v1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "bbox": [
+        216,
+        72,
+        808,
+        952
+      ],
+      "margins": [
+        216,
+        72,
+        216,
+        72
+      ],
+      "long_edge": 880,
+      "sha256": "3d219968f327e5495e50531ae68824139d9887bf2075bb1bcdc5c9e0df76ca72",
+      "bytes": 628397
+    },
+    {
+      "id": "P01",
+      "name": "作業簿封面",
+      "file": "brave_guy_item_print_notebook_v1.png",
+      "size": [
+        736,
+        960
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {},
+      "sha256": "989208c901e77f3d3c8968c82bf4acc2f7e8ef6c257f8bd217168509316d7910",
+      "bytes": 8340
+    },
+    {
+      "id": "P02",
+      "name": "鐘面",
+      "file": "brave_guy_item_print_clockface_v1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {},
+      "sha256": "2e354083754dad1c368e9a648f80504e6be2f7e77a5afe2a6a703fd578ad0fdc",
+      "bytes": 150621
+    },
+    {
+      "id": "P03",
+      "name": "水桶警示牌",
+      "file": "brave_guy_item_print_bucketlabel_v1.png",
+      "size": [
+        512,
+        256
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {},
+      "sha256": "703773eb11270d7c01dac84d93ff23409f2f4bb05590a30472dbe38bbad80dfb",
+      "bytes": 3361
+    },
+    {
+      "id": "P04",
+      "name": "紙箱板（共用）",
+      "file": "brave_guy_item_print_board_v1.png",
+      "size": [
+        1140,
+        516
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {},
+      "sha256": "7109e63514ca93eab00214df169b42d5f562274f817036102242364c5f48c43e",
+      "bytes": 7707
+    },
+    {
+      "id": "P05",
+      "name": "南瓜一圈展開",
+      "file": "brave_guy_item_print_pumpkin_v1.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {
+        "left_right_max_rgb_delta": 0
+      },
+      "sha256": "a5bdbe9ac709d5e223a7da523526741e5940fbfe8510c020ea078067a260490f",
+      "bytes": 42924
+    },
+    {
+      "id": "P06",
+      "name": "稻草人藍格子",
+      "file": "brave_guy_item_print_plaid_v1.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {
+        "left_right_max_rgb_delta": 0,
+        "top_bottom_max_rgb_delta": 0
+      },
+      "sha256": "74cb279d99a6a26c904d44ca51ef8bca4ada0114ad7dc60119b827922c8a3f8d",
+      "bytes": 3154
+    },
+    {
+      "id": "P07",
+      "name": "資料夾正面",
+      "file": "brave_guy_item_print_folder_v1.png",
+      "size": [
+        960,
+        672
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {},
+      "sha256": "f5c5ec8921107127385fb5a78809dc86c489a72fa490d214ff09a6ec565f076c",
+      "bytes": 8529
+    },
+    {
+      "id": "P08",
+      "name": "便利貼",
+      "file": "brave_guy_item_print_sticky_v1.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {},
+      "sha256": "77698b59fffb702c547ddb37f961f8546af1748efbb6a5ddcf1befecd3e75912",
+      "bytes": 1953
+    },
+    {
+      "id": "P09",
+      "name": "印表機正面",
+      "file": "brave_guy_item_print_printer_v1.png",
+      "size": [
+        1032,
+        636
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {},
+      "sha256": "708864e63f137d4d41acbc0f83a84f36c94ec4c58891f9f9b8d816fc31f0cb29",
+      "bytes": 27288
+    },
+    {
+      "id": "P10",
+      "name": "咖啡杯套一圈",
+      "file": "brave_guy_item_print_coffeecup_v1.png",
+      "size": [
+        1280,
+        256
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "seam": {
+        "left_right_max_rgb_delta": 0
+      },
+      "sha256": "754cf1799191a8868b8af9edd21c5efbd8b4a2f4c83791b9cbf2b732231463c4",
+      "bytes": 4083
+    }
+  ],
+  "visual_scope": "原稿及 58 px 靜態對照；未套用模型、未執行 runtime 或真機試玩；參考舊圖為現況模型截圖縮圖。",
+  "texture_geometry": {
+    "P05": {
+      "face_center": [
+        512,
+        524
+      ],
+      "face_width_approx": 500,
+      "ridge_count": 10,
+      "face_ink_bbox": [
+        268,
+        352,
+        756,
+        696
+      ],
+      "measured_center": [
+        512.0,
+        524.0
+      ],
+      "measured_width": 488
+    },
+    "P10": {
+      "blank_label_center_x": 640,
+      "label_fill_bbox": [
+        422,
+        52,
+        858,
+        204
+      ],
+      "measured_label_center_x": 640.0
+    }
+  },
+  "reference_commit": "57d0dea2dadfe224e3af27748174c0f0c7ab8e42",
+  "skill_library_commit": "f455a2b307aa709cfeb0206f7f6caea81b069dd2",
+  "visual_review": {
+    "main_images": "15/15 visually inspected at 1024 and/or overview and actual-size 58 px; no text, brands or lit fuses; existing two portraits retained in design",
+    "prints": "10/10 flat SVG previews inspected; P05 width 488 actual; P05/P06/P10 seams exact",
+    "reference": "models.jpg existing model screenshot crops; AR120 source icons at same 58px on #0f5058, not gameplay test"
+  }
+}

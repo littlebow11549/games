@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <pattern id="plaid" patternUnits="userSpaceOnUse" width="128" height="128">
+  <rect width="128" height="128" fill="#194F9A"/>
+  <path d="M14 0H42V128H14ZM78 0H106V128H78Z" fill="#10366D"/>
+  <path d="M0 14H128V42H0ZM0 78H128V106H0Z" fill="#0E397D" fill-opacity=".64"/>
+  <path d="M17 0H23V128H17ZM81 0H87V128H81Z" fill="#4C90E4"/>
+  <path d="M38 0H42V128H38ZM102 0H106V128H102Z" fill="#2F78D2"/>
+  <path d="M0 17H128V23H0ZM0 81H128V87H0Z" fill="#4C90E4"/>
+  <path d="M0 38H128V42H0ZM0 102H128V106H0Z" fill="#2F78D2"/>
+  <path d="M63 0H66V128H63Z M0 63H128V66H0Z" fill="#D3DCB3"/>
+ </pattern>
+</defs>
+<rect width="512" height="512" fill="url(#plaid)"/>
+</svg>

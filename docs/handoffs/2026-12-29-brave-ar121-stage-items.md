@@ -1,0 +1,19 @@
+# AR-121｜勇氣超人三組場景道具 V1 原稿
+
+**25 張來源候選，0 點；不改程式、玩法、正式檔，不生成 3D。**
+
+需求單：[AR-121](../art-requests/2026-12-29_brave-guy-stage-items.md)，現況：[15 種模型](brave-stage-items/models.jpg)，視覺：[AR-120 已正式版 58 px 對照](brave-own-items/ar120-58px.jpg)。
+原稿目錄：[stage-items](../../02_brave_guy/assets/source/pic/items/stage-items/)；[QA](../../02_brave_guy/assets/source/pic/items/stage-items/QA.json)、[總覽](../../02_brave_guy/assets/source/pic/items/stage-items/AR121_items_overview.jpg)、[58 px 對照](../../02_brave_guy/assets/source/pic/items/stage-items/AR121_58px_comparison.png)、[印刷稿](../../02_brave_guy/assets/source/pic/items/stage-items/AR121_prints_overview.jpg)。
+
+- 校園 A01–05：亂丟文具、期限鬧鐘、籃球、打翻的水桶、上課的紙板人。
+- 夜景 B01–05：松果石頭、南瓜燈、木桶、黏樹液、稻草人。
+- 辦公室 C01–05：亂丟文件、過熱印表機、辦公椅、打翻的咖啡、加班的紙板人。
+- P01–10 模型印刷貼圖：保持原需求實際寬高比例；P04 紙箱板共用。P05 南瓜臉中心 (512,524)，十道瓜稜；P10 杯套留白標籤中心 x=640；P05/P10 水平接縫與 P06 四方接縫需零差。
+
+## 下一步 Claude 接入
+1. 先 fetch 並合併最新，不可 force push，不覆蓋原圖及正式檔。照 AR-120 的 `js/item-prints.js`/ `js/item-models-own.js` 流程，把三組 stage icons 與 P01–P10 轉至獨立 runtime 候選（保持 ID、功能、數值、碰撞、判定、掉落與動畫）。校園與辦公室共用紙箱板 P04，黃色資料夾可由程式換色為藍色。
+2. 先接現有 `item-check.html` 隔離預覽，新舊可切換；正常入口暫不啟用新圖。模型 UV 不能被拉伸、翻轉或錯位；保留現有紙板人臉髮衣，確認南瓜臉方向、咖啡杯標籤方向、藍格衣紋理接縫，鐘面、尺無任何數字。文字、火花由程式放，未啟動時引線不點燃。
+3. 390 / 320 px、橫式、中英日、校園／夜景／辦公室，確認 15 道具使用、撿取、舊版切回與 58px 小圖辨識，附實際模型與按鍵對照；使用者認可後才換正式。原稿 QA 不是實機 QA，實體手機未測。
+
+## 貼到新對話
+請接手 AR-121《勇氣超人》場景道具美術接入。倉庫 littlebow11549/games，分支 claude/fervent-ride-4h0vjm；先 fetch 並合併最新版，不可 force push。先讀 docs/art-requests/2026-12-29_brave-guy-stage-items.md、docs/handoffs/2026-12-29-brave-ar121-stage-items.md 和 02_brave_guy/assets/source/pic/items/stage-items/README.md、QA.json。15 張 1024² 透明主圖與 10 張尺寸固定平面貼圖、提示詞、總覽已交，0 點。比照 AR-120 接入 item-check.html 預覽，維持原模型與玩法，校園／夜景／辦公室三組完整比對，檢查南瓜及咖啡杯套展開方向、接縫、58 px、新舊及三語，熊隊長認可後上正式。不要生成 3D，不覆蓋舊檔。

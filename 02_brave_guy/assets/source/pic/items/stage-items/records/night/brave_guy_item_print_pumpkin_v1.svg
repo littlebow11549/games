@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1024" viewBox="0 0 2048 1024">
+<rect width="2048" height="1024" fill="#F78627"/>
+<rect x="-13.000" y="0" width="26" height="1024" rx="0" fill="#C95313"/><rect x="13.000" y="0" width="7" height="1024" fill="#DF6722"/><rect x="191.800" y="0" width="26" height="1024" rx="0" fill="#C95313"/><rect x="217.800" y="0" width="7" height="1024" fill="#DF6722"/><rect x="396.600" y="0" width="26" height="1024" rx="0" fill="#C95313"/><rect x="422.600" y="0" width="7" height="1024" fill="#DF6722"/><rect x="601.400" y="0" width="26" height="1024" rx="0" fill="#C95313"/><rect x="627.400" y="0" width="7" height="1024" fill="#DF6722"/><rect x="806.200" y="0" width="26" height="1024" rx="0" fill="#C95313"/><rect x="832.200" y="0" width="7" height="1024" fill="#DF6722"/><rect x="1011.000" y="0" width="26" height="1024" rx="0" fill="#C95313"/><rect x="1037.000" y="0" width="7" height="1024" fill="#DF6722"/><rect x="1215.800" y="0" width="26" height="1024" rx="0" fill="#C95313"/><rect x="1241.800" y="0" width="7" height="1024" fill="#DF6722"/><rect x="1420.600" y="0" width="26" height="1024" rx="0" fill="#C95313"/><rect x="1446.600" y="0" width="7" height="1024" fill="#DF6722"/><rect x="1625.400" y="0" width="26" height="1024" rx="0" fill="#C95313"/><rect x="1651.400" y="0" width="7" height="1024" fill="#DF6722"/><rect x="1830.200" y="0" width="26" height="1024" rx="0" fill="#C95313"/><rect x="1856.200" y="0" width="7" height="1024" fill="#DF6722"/><rect x="2035.000" y="0" width="26" height="1024" rx="0" fill="#C95313"/><rect x="2061.000" y="0" width="7" height="1024" fill="#DF6722"/>
+<!-- Face center 512,524: 500px wide including 13px outline. -->
+<g stroke="#32171E" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M274 358 Q363 404 487 472 Q397 507 325 478 Q284 448 274 358Z" fill="#FFE45B"/>
+ <path d="M750 358 Q661 404 537 472 Q627 507 699 478 Q740 448 750 358Z" fill="#FFE45B"/>
+ <path d="M364 410 Q391 420 414 439 Q412 465 394 468 Q374 470 372 449Z" fill="#32171E" stroke-width="2"/>
+ <path d="M660 410 Q633 420 610 439 Q612 465 630 468 Q650 470 652 449Z" fill="#32171E" stroke-width="2"/>
+ <path d="M512 494L479 547H545Z" fill="#FFE45B"/>
+ <path d="M280 565Q337 590 383 605L411 641L438 597Q512 618 586 597L613 641L641 605Q687 590 744 565Q714 637 669 660L633 690L600 656Q512 689 424 656L391 690L355 660Q310 637 280 565Z" fill="#FFE45B"/>
+</g>
+</svg>
