@@ -1698,6 +1698,20 @@
       "sha256": "97124b77593f9f649018b16ea29923715f9b83beabcca817874dcc254913137f"
     },
     {
+      "path": "game-library/records/skybound-qa-taipei/record.json",
+      "git": "5c3981f3eb06e540de9b14456206279dd27a18f4",
+      "asset": "game-library/records/skybound-qa-taipei/asset.zip",
+      "id": "skybound-qa-taipei",
+      "date": "2026-12-29",
+      "title": "天際行者｜三處八向回歸與街區遮擋、分層碰撞檢查",
+      "source": "https://github.com/littlebow11549/games/tree/75005af69ca86e8b2fd8b2ce7d85f65abc896476/05_skybound_riders/tests",
+      "use": "M52。SR-06.1a、06.1b 採 VIS02 和 E58。公尺尺度與遮擋門檻只作專案樣例。24 張實拍、8 張撞塔、7 張 HUD、3 組軟體幀距均無實機或全面核定聲明。",
+      "tags": "天際行者 VIS02 E58 水面 相機 深度 3D 遮擋 取景 量測 驗收 碰撞 橋樑 效能 公尺",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "361a471aba0028c4e16cf4f3cb76d1c78823891b70effbe87a7d57976d9e01d2"
+    },
+    {
       "path": "game-library/records/skybound-sword-draft-retired/record.json",
       "git": "988f1f9676f3ddeb0ca32dd59d037ffce59ff699",
       "asset": "game-library/records/skybound-sword-draft-retired/asset.png",

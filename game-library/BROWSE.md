@@ -83,6 +83,7 @@
 - [天際行者｜銀白切面、深藍投影與兩翼水花字標參考](../game-library/records/skybound-logo-guide/record.json) · 待補原件
 - [天際行者 04｜超能力者舊版，禁止回換](../game-library/records/skybound-psy-v1/record.json) · 原件 · [下載](../game-library/records/skybound-psy-v1/asset.png)
 - [天際行者 04｜美國超能青年角色卡](../game-library/records/skybound-psy-v3/record.json) · 原件 · [下載](../game-library/records/skybound-psy-v3/asset.png)
+- [天際行者｜三處八向回歸與街區遮擋、分層碰撞檢查](../game-library/records/skybound-qa-taipei/record.json) · 原件 · [下載](../game-library/records/skybound-qa-taipei/asset.zip)
 - [天際行者｜分離式細劍試稿退回](../game-library/records/skybound-sword-draft-retired/record.json) · 原件 · [下載](../game-library/records/skybound-sword-draft-retired/asset.png)
 - [天際行者｜御劍台北手機直幅](../game-library/records/skybound-taipei-phone/record.json) · 原件 · [下載](../game-library/records/skybound-taipei-phone/asset.png)
 - [天際行者｜御劍飛越台北橫幅](../game-library/records/skybound-taipei-wide/record.json) · 原件 · [下載](../game-library/records/skybound-taipei-wide/asset.png)

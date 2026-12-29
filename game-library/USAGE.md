@@ -184,3 +184,4 @@
 | M50 | 英文橘白航跡字標 | - | skybound-hub-en | 適用 | 適用 | 適用 | 適用 | 實作 | 研究 | 本作遊戲中心採用，其他作品僅取疊合與小圖測試。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M51 | 日文橘白航跡字標 | - | skybound-hub-ja | 適用 | 適用 | 適用 | 適用 | 實作 | 研究 | 本作遊戲中心採用，其他作品僅取疊合與小圖測試。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | VIS02 | 3D 場景製作及量化驗收 | - | game-3d-scene-qa | 適用 | 適用 | 適用 | 適用 | 評測 | 適用 | 固定、捲軸及自由鏡頭按場景選擇。全遊戲與場景、角色、介面、工程、驗收同用。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M52 | 台北三處八向、分層建築與水面深度 | - | skybound-qa-taipei | 適用 | 適用 | 適用 | 適用 | 評測 | 研究 | VIS02、E58 的完整案例，3D 遊戲按自己的相機與地表重設分母。軟體繪圖無實機資格。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
