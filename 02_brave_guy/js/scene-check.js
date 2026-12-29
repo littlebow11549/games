@@ -30,7 +30,7 @@ const spots=()=>[['入口',home],...D.spots().map((p,i)=>[i===2?'魔王':'第 '+
 function buttons(){$('[data-spots]').innerHTML=spots().map(([n],i)=>`<button data-spot="${i}">${n}</button>`).join('');}
 async function open(next){
   if(busy)return;busy=true;ready=false;id=next;pick.value=id;location.replace('#'+id);label.textContent='載入 '+id+' …';
-  const c=$('[data-counter]');c.hidden=id!=='3-1';c.textContent=q.get('counter')==='gold'?'換回電梯':'看金色櫃台';
+  const c=$('[data-counter]');c.hidden=id!=='3-1';c.textContent=q.get('counter')==='lift'?'換回金色櫃台':'看舊電梯';
   try{await D.start(id);}catch(e){label.textContent=id+' 載入失敗：'+e.message;}
   busy=false;
 }
@@ -49,7 +49,7 @@ bar.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.data
   else if('fold' in d){const f=bar.dataset.fold==='1';bar.dataset.fold=f?'':'1';b.textContent=f?'收起':'更多';}
   else if('hud' in d){bare=!bare;document.body.classList.toggle('sc-bare',bare);b.textContent=bare?'顯示介面':'隱藏介面';}
   else if('foes' in d){peace=!peace;bare=peace;document.body.classList.toggle('sc-peace',peace);document.body.classList.toggle('sc-bare',bare);b.textContent=peace?'開啟敵人':'關閉敵人';b.classList.toggle('on',!peace);$('[data-hud]').textContent=bare?'顯示介面':'隱藏介面';open(id);}
-  else if('counter' in d){q.get('counter')==='gold'?q.delete('counter'):q.set('counter','gold');location.href=location.pathname+'?'+q+'#3-1';}
+  else if('counter' in d){q.get('counter')==='lift'?q.delete('counter'):q.set('counter','lift');location.href=location.pathname+'?'+q+'#3-1';}
   else if(!ready)return;
   else if(d.face)place(null,null,DIRS[d.face][1]);
   else if(d.spot){const p=spots()[d.spot]?.[1];if(p)place(p.x,p.z,turn);}

@@ -1,6 +1,6 @@
 import {useNewMaterials} from './material-mode.js';
-import {ROOM_LOOKS} from './room-looks.js?v=20261229waves1';
-import {YARD_LOOKS} from './yard-looks.js?v=20261229waves1';
+import {ROOM_LOOKS} from './room-looks.js?v=20261229gold3';
+import {YARD_LOOKS} from './yard-looks.js?v=20261229gold3';
 // Look of each eye-level stage. Sizes are metres; decor stands on the raised ground only,
 // so nothing here can change where the hero walks. Floor marks avoid red and orange:
 // those hues belong to attack warnings.
@@ -176,8 +176,8 @@ for(const [id,t] of Object.entries(EYE_THEMES)){
   Object.assign(over,{swap},(over.decor||t.decor)&&{decor:line(over.decor||t.decor)},(over.islands||t.islands)&&{islands:line(over.islands||t.islands)});
 }
 if(typeof location==='undefined'||new URLSearchParams(location.search).get('props')!=='old')for(const [id,over] of Object.entries(MORE_PROPS))Object.assign(EYE_THEMES[id],over);
-// Preview, ?counter=gold: the counter of the approved picture stands where the two lifts are. Same blocked spot.
-if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('counter')==='gold')EYE_THEMES['3-1'].swap={...EYE_THEMES['3-1'].swap,elevator:{glb:'eye-props/gold-counter.glb',w:5.4,h:3.5,d:1.04}};
+// The gold counter of the approved picture stands where the two lifts were, on the same blocked spot. ?counter=lift shows the lifts for comparison.
+if(EYE_THEMES['3-1'].swap&&(typeof location==='undefined'||new URLSearchParams(location.search).get('counter')!=='lift'))EYE_THEMES['3-1'].swap={...EYE_THEMES['3-1'].swap,elevator:{glb:'eye-props/gold-counter.glb',w:5.4,h:3.5,d:1.04}};
 
 // AR-075 2B-1 night village, released 2026-12-28. ?atmo=old goes back; colours stay off the red and orange of the warnings.
 const ATMO={'2-2':{

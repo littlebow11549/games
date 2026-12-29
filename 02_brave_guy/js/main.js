@@ -3,13 +3,13 @@ import {useNewMotion} from './motion-transition.js?v=20261226motion2';
 const NEW_ACTOR_MOTION=useNewMotion(location.search);
 import {useNewMaterials} from './new-view/material-mode.js';
 import {renderSkillCallout,placeSkillCallouts} from './skill-callout.js?v=20261227cast1';
-import {createRushRoute,makeRushBarrier,rushWaves,useThreeRush} from './rush-route.js?v=20261229waves1';
+import {createRushRoute,makeRushBarrier,rushWaves,useThreeRush} from './rush-route.js?v=20261229gold3';
 import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261226duo';
-import {hordeHp,musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261229waves1';
+import {hordeHp,musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261229gold3';
 import {palmLabelFor} from './palm-art.js?v=20261226duo';
 import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261226duo';
 import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261226duo';
-import {makeEnemySeparation} from './crowd-separation.js?v=20261229waves1';
+import {makeEnemySeparation} from './crowd-separation.js?v=20261229gold3';
 import {bossHealthRows} from './boss-health.js?v=20261226duo';
 import {showSupportBubble} from './support-bubble.js?v=20261226duo';
 import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261227rush1';
@@ -25,8 +25,8 @@ const musouPreview = motionRoutePreview && new URLSearchParams(location.search).
 let stagePack=null;
 async function prepareScene(id){
   const pack=id==='1-1'
-    ? await (await import('./new-view/campus-stage.js?v=20261229waves1')).prepareCampusView({renderer,quality:Q()})
-    : await (await import('./new-view/eye-stage.js?v=20261229waves1')).prepareEyeStage(id,{renderer,quality:Q()});
+    ? await (await import('./new-view/campus-stage.js?v=20261229gold3')).prepareCampusView({renderer,quality:Q()})
+    : await (await import('./new-view/eye-stage.js?v=20261229gold3')).prepareEyeStage(id,{renderer,quality:Q()});
   stagePack={id,pack};
 }
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261227rush1';
@@ -4096,5 +4096,5 @@ if (DEV_ALL) {
     hero: () => { const p = screenPos(hero.pos, 1.1); return { x: p.x, y: p.y, wx: hero.pos.x, wz: hero.pos.z, hp: hero.hp, form: hero.form, character: hero.character || 'brave', burst: hero.guestBurstT || 0 }; },
     state: () => ({ phase: game.phase, stage: STAGES[game.stage]?.id, enemies: enemies.filter(e => e.state !== 'dead').length, fighting: enemies.filter(alive).length, time: +game.time.toFixed(2), dialog: !!dialog }),
   });
-  if (new URLSearchParams(location.search).has('check')) import('./scene-check.js?v=20261229waves1');
+  if (new URLSearchParams(location.search).has('check')) import('./scene-check.js?v=20261229gold3');
 }

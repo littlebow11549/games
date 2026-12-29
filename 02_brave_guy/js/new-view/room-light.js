@@ -2,7 +2,7 @@
 // the shafts it draws in the air. Each stage brings its own colours (`look` in eye-themes.js).
 // The floor stays clear of the red and orange of the attack warnings.
 import * as T from '../../vendor/three/three.module.min.js';
-import {shared,toneOf} from './campus-material.js?v=20261229waves1';
+import {shared,toneOf} from './campus-material.js?v=20261229gold3';
 
 const cells=([x0,z0,x1,z1])=>{const nx=Math.max(1,Math.round((x1-x0)/4.6)),nz=Math.max(1,Math.round((z1-z0)/4.6));return new T.Vector4(x0,z0,(x1-x0)/nx,(z1-z0)/nz);};
 export const lampCells=cells;

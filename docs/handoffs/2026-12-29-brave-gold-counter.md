@@ -1,6 +1,6 @@
 # 勇氣超人 3-1 金色櫃台：用 Sculta 試做（2026-12-29）
-- 狀態：預覽。`02_brave_guy/play.html?counter=gold` 才看得到，正式畫面仍是電梯，等熊隊長確認。版本 `20261229gold2`，0 點。
-- 對照圖，由左到右是目標圖、正式版、預覽、預覽近看：[3-1](brave-atmo/3-1-gold-counter.jpg)
+- 狀態：熊隊長核准，已是正式版，版本 `20261229gold3`，0 點。舊電梯只留作對照：`02_brave_guy/play.html?counter=lift`，或檢查版 3-1 的「看舊電梯」。
+- 正式版畫面，由左到右是入口、走道、正面、側面：[3-1](brave-atmo/3-1-gold-counter.jpg)
 
 ## 做法
 - 造型：`02_brave_guy/tools/props/gold-counter.sculta`，用 Sculta 0.6.0（npm `sculta-3d`，MIT 授權）產生。工具不進遊戲，只放造型原稿和成品。
