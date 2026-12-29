@@ -6,6 +6,10 @@
 
 [遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders) → [台北自由試玩](https://littlebow11549.github.io/games/05_skybound_riders/flight/?from=dive&view=first&lang=zh-Hant) → 全部模式。試玩採 b5088ea 的 R4 程式和風聲，入口定調不等於遊戲人物已換裝。試玩期保留現有 3D 與地形，不送出開發中街廓。實體裝置效能未驗收。以 GitHub Actions 及實際網址確認部署結果。
 
+### SR-08.1a 公開實測與修正
+
+[部署 52503680198](https://github.com/littlebow11549/games/actions/runs/52503680198) 成功。公開網址實跑桌機 1366×768、觸控模擬 390×844。切三語 → 點立即遊玩 → 起飛 → 第一／第三人稱往返，畫質自動降低時另外發現一幀只剩 HUD。已將動態解析度變更移到畫面重繪之前，並指定試玩分頁圖示。原 2b04979 可由 `node tests/resize.cjs` 覆蓋測試，先前第六次回呼畫布取樣一色，修正後同次取樣 3045 色，橫直向共十四次正常。此測試只用來重現畫布清空，勿用測試回呼估算 FPS。後續依 VIS02 驗場景。
+
 ## 先前各輪紀錄
 
 `littlebow11549/games` 目錄 `05_skybound_riders/`，候選分支 `codex/skybound-riders-r1`。在中心選第 05 款或從 `/05_skybound_riders/` 進入，`?dev=all` 是隔離資料的測試入口。正式環境沒有接入新遊戲。私測連結只在玩家對話提供。原有四作遊戲內容保持不動。測試中心原作連回各自正式網址。

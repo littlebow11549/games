@@ -151,13 +151,17 @@ function resize(){
   hud?.resize();
   if(!playing()||frozen)draw(0,0);
 }
+function scheduleResize(){
+  if(playing()&&!frozen)resizePending=true;
+  else resize();
+}
 // A turn of the device changes the projection and controls, never the active flight.
 portrait.addEventListener('change',()=>{
   controller.clear();last=windowStart=painted=0;
   if(state.session)state.session.chase.reset=true;
-  resize();
+  scheduleResize();
 });
-window.addEventListener('resize',resize);
+window.addEventListener('resize',scheduleResize);
 function pause(){
   if(!playing())return;
   cancelAnimationFrame(frame);controller.clear();sound.stop();

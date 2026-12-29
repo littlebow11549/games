@@ -24,7 +24,7 @@ const startLabels=['soarA','soarB','soarC'];
 let selected=Math.max(0,['high','dive','river'].indexOf(q.get('from')));
 let session,renderer,phase='load',help=false,restart=false;
 let last=0,frame=0,accumulator=0,scaled=1,frozen=false,hide=false,clearMsg,ui;
-let hits=0,startFrame=0,since=0,debounce;
+let hits=0,startFrame=0,since=0,debounce,resizePending=false;
 const tick=1/90, durations=[], touch=$('touch'),deck=$('deck'),tools=$('tools'),canvas=$('sky');
 const playing=()=>phase==='flying';
 document.documentElement.lang=lang;
@@ -123,10 +123,14 @@ function emit(event,key){
   if(event==='edge')notify(t('edge'));
   sound.play(event,key);
 }
+// Changing the drawing buffer size clears it. Never do that after the last
+// draw of a frame. A running game consumes the request just before drawing.
 function resize(){
   if(!session)return;
+  if(playing()&&!frozen){resizePending=true;return;}
+  resizePending=false;
   session.resize(innerWidth,innerHeight,scaled);
-  if(frozen||!playing())paint(0);
+  paint(0);
 }
 function paint(dt,look=0){
   session.draw(dt,look);
@@ -167,7 +171,13 @@ function loop(now){
   const delta=last?now-last:1000/settings.fps;
   if(delta<1000/settings.fps-.78){frame=requestAnimationFrame(loop);return;}
   last=now;
-  try{step(Math.min(.135,delta*.001),control.read());}
+  try{
+    if(resizePending){
+      resizePending=false;
+      session.resize(innerWidth,innerHeight,scaled);
+    }
+    step(Math.min(.135,delta*.001),control.read());
+  }
   catch(error){fail(error);return;}
   if(dev){durations.push(delta);if(durations.length>360)durations.shift();}
   if(!since)since=now;
@@ -175,7 +185,7 @@ function loop(now){
     const rate=(startFrame-1)*1000/(now-since),prev=scaled;
     if(rate<settings.fps*.74)scaled=Math.max(.64,scaled-.09);
     else if(rate>settings.fps*.946)scaled=Math.min(1,scaled+.04);
-    if(prev!==scaled)resize();
+    if(prev!==scaled)resizePending=true;
     startFrame=1;since=now;
   }
   if(playing())frame=requestAnimationFrame(loop);
