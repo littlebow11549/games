@@ -9,6 +9,7 @@
 - [Astra 16 項開發效率與 Token 節省方法](../game-library/records/astra-efficiency/record.json) · 筆記
 - [Astra 3D Studio 與 VIS-01](../game-library/records/astra/record.json) · 筆記
 - [指定音效來源自動搜尋與對時試聽](../game-library/records/audio-source-inventory/record.json) · 筆記
+- [特效逐項決策與同鏡位驗收](../game-library/records/auditable-art-review/record.json) · 筆記
 - [放置 RPG 戰鬥演出與切換英雄](../game-library/records/battle-video-20261221/record.json) · 原件 · [下載](../game-library/records/battle-video-20261221/asset.mp4)
 - [綁定姿勢局部待機及尾部遮罩](../game-library/records/bind-idle-local/record.json) · 筆記
 - [Lummox 日本城堡與 HD-2D 場景教學](../game-library/records/blender-castle/record.json) · 待補原件
@@ -26,6 +27,7 @@
 - [定鏡快取下的植栽微風](../game-library/records/garden-wind-phase/record.json) · 筆記
 - [GLB 匯出後的材質底色、相機與定位檢查](../game-library/records/glb-tint-roundtrip/record.json) · 筆記
 - [逐顆抽取、場景遮擋與分片啟動](../game-library/records/ground-marker-batch/record.json) · 筆記
+- [多尾多肢守護獸截面驗數與零點修正](../game-library/records/guardian-branch-count-rig/record.json) · 筆記
 - [H5 小遊戲發行平台條件對照](../game-library/records/h5-distribution/record.json) · 筆記
 - [Hollowcore 俯視射擊與程序地圖](../game-library/records/hollowcore/record.json) · 筆記
 - [分段遭遇、清場與通路驗證](../game-library/records/horde-gates/record.json) · 筆記
@@ -64,6 +66,7 @@
 - [Flyff 廣告與星宮立繪修訂](../game-library/records/travel-portraits/record.json) · 待補原件
 - [抽卡、圖鑑與養成介面範例](../game-library/records/travel-ui/record.json) · 筆記
 - [定鏡後持續流動的分層噴泉](../game-library/records/water-hold-clock/record.json) · 筆記
+- [核准高模無裂縫減面、單次綁骨與動作證據](../game-library/records/welded-mesh-rig-qa/record.json) · 筆記
 - [微動區與固定對照區複測](../game-library/records/wind-control-sampling/record.json) · 筆記
 - [可重複碎瓷地坪](../game-library/records/wrap-mosaic/record.json) · 筆記
 

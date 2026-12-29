@@ -1,3 +1,5 @@
+import { auditOn, installSceneAudit } from './scene-audit.js';
+import { auditSource } from './terrain-art.js';
 // Material finishing pass over the existing scenery. GLB materials are shared
 // with future stages, so all replacements belong to the current scenery owner.
 import * as THREE from 'three';
@@ -255,6 +257,7 @@ export function finishScenery(stage, root, keep) {
     mesh.material = replacements.get(key);
   }
   root.traverse(finish);
+  stage.sceneAudit?.add(root);
   return finish; // Also finish reinforcement units spawned after the room loads.
 }
 
@@ -303,7 +306,9 @@ export function installRims(stage) {
     }
   }
   stage.g.scene.add(group);
+  if (auditOn()) stage.sceneAudit = installSceneAudit(stage,auditSource);
   return ()=>{
+    stage.sceneAudit?.dispose();
     if(stage.pickupArt)stage.pickupArt.finishFallback=null;
     group.removeFromParent();
     for(const item of owned)item.dispose();

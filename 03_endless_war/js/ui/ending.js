@@ -1,3 +1,4 @@
+import { auditArt } from './art-audit.js';
 // Hidden review only. The last train stays on screen as credits give way to thanks.
 import { t } from '../core/i18n.js';
 
@@ -12,7 +13,10 @@ export async function showEnding(game, preview = false) {
   const figure = box.querySelector('figure'), caption = box.querySelector('p'), skip = box.querySelector('button');
   const images = endingPlates.map(file => {
     const image = new Image();
-    image.src = 'assets/runtime/pic/mirror/'+file+'?v='+globalThis.EW.VERSION;
+    const original = 'assets/runtime/pic/mirror/'+file+'?v='+globalThis.EW.VERSION;
+    const alt = auditArt(file.split('.')[0]);
+    if (alt) image.addEventListener('error', () => { image.src = original; }, {once:true});
+    image.src = alt || original;
     image.alt = '';
     return image;
   });
