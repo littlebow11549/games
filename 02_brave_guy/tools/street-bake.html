@@ -1,0 +1,65 @@
+<!doctype html><meta charset="utf-8"><title>3-1 street panorama</title>
+<!-- Photographs the street outside 3-1 with the game's own campus models, trees and materials.
+     Served from 02_brave_guy; window.bake() resolves to a 120 degree webp sheet (see eye-view.js). -->
+<canvas id="c"></canvas>
+<script type="module">
+import * as T from '../vendor/three/three.module.min.js';
+import {GLTFLoader} from '../vendor/three/addons/loaders/GLTFLoader.js';
+import {rng,dark,bush,cherryTree,greenTree,barkTexture} from '../js/new-view/stage-kit.js?v=20261226duo';
+import {shared,resetShared,setMood,SUN,propMaterial} from '../js/new-view/campus-material.js?v=20261229view1';
+const PI=Math.PI,R=PI/180,art=f=>'../assets/runtime/stage-art/'+f;
+const tl=new T.TextureLoader(),tex=async f=>{const t=await tl.loadAsync(art(f));t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t;};
+const model=async f=>{const g=await new GLTFLoader().loadAsync(art('campus-view/'+f+'.glb')),o=[];g.scene.updateMatrixWorld(true);g.scene.traverse(m=>{if(m.isMesh){m.geometry.applyMatrix4(m.matrixWorld);if(!m.geometry.attributes.color)dark(m.geometry);o.push(m);}});o[0].material.map.anisotropy=8;return {parts:Object.fromEntries(o.map(m=>[m.name,m.geometry])),map:o[0].material.map,mat:propMaterial(o[0].material.map)};};
+window.bake=async(o={})=>{
+  const FW=o.fast?1200:2400,FH=Math.round(FW*Math.tan(30*R)/Math.tan(25*R)),OW=2560,OH=900,EYE=2.5;
+  const renderer=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});renderer.setSize(FW,FH,false);
+  const [paver,checker,foliage,far,wing,tower,green,kit]=await Promise.all([tex('campus-view/ground_paver.webp'),tex('campus-view/ground_checker.webp'),tex('campus-view/foliage.webp'),tex('scene-art-v2/textures/view_day.webp'),model('campus_wing'),model('campus_clock_tower'),model('campus_greenhouse'),model('campus_kit')]);
+  resetShared();setMood({key:'#ffeec4',sky:'#aebdf0',bounce:'#cf9c8a',hazeLow:'#ffe8d0',hazeHigh:'#c6dcf6',haze:230});shared.wind.value=0;
+  const scene=new T.Scene(),fixed=new T.Group();scene.add(fixed);const d=new T.Object3D(),r=rng(23);
+  // [azimuth in degrees, distance, turn, scale, height] ; everything stands three times round the circle
+  const put=(g,m,list)=>{const i=new T.InstancedMesh(g,m,list.length*3);let n=0;for(const k of[-120,0,120])for(const [a,D,turn=0,s=1,y=0] of list){const q=(a+k)*R;d.position.set(D*Math.sin(q),y,-D*Math.cos(q));d.rotation.set(0,-q+turn,0);d.scale.setScalar(s);d.updateMatrix();i.setMatrixAt(n++,d.matrix);}i.frustumCulled=false;fixed.add(i);};
+  const only=m=>Object.values(m.parts)[0];
+  const paint=tone=>propMaterial(wing.map,{tone});
+  put(only(wing),wing.mat,[[-22,40],[45,40],[24,66,0,1.2]]);put(only(wing),paint('#dfe6ff'),[[-49,41],[-36,62,0,1.15]]);put(only(wing),paint('#fff3d2'),[[5,39],[60,64,0,1.15]]);
+  put(only(tower),tower.mat,[[25.5,47,0,.92]]);put(only(green),green.mat,[[-8.5,60,PI/2,1.5]]);
+  const lamps=[],planters=[],benches=[],cherries=[],greens=[],back=[],beds={white:[],pink:[],leaf:[]};
+  for(let a=-56;a<60;a+=20){lamps.push([a,26.5]);planters.push([a+3.4,27.2],[a-3.4,27.2]);benches.push([a+10,28.4]);}
+  [-55,-35.5,-15.5,14.5,34.5].forEach((a,i)=>(i%2?greens:cherries).push([a,31+r(),r()*6.28,.74+r()*.14]));
+  for(let a=-60;a<60;a+=5.2)back.push([a+r()*3,52+r()*5,r()*6.28,.95+r()*.5]);
+  for(let a=-60;a<60;a+=2.1){const k=['white','leaf','pink'][Math.floor((a+60)/14)%3];beds[k].push([a+r(),32.6+r()*.5,r()*6.28,1.15+r()*.5,.1]);if(r()<.5)beds.leaf.push([a+r(),33.6,r()*6.28,1.4+r()*.5,.1]);}
+  for(let a=-60;a<60;a+=4.6){const k=['leaf','white','leaf','pink'][Math.floor((a+60)/9.2)%4];beds[k].push([a+r()*2,11.2+r()*.5,r()*6.28,.8+r()*.3,.05]);}
+  put(kit.parts.lamp,kit.mat,lamps);put(kit.parts.planter,kit.mat,planters);put(kit.parts.bench,kit.mat,benches);
+  const leaf=propMaterial(foliage,{card:true}),bark=propMaterial(barkTexture()),ct=cherryTree(),gt=greenTree();
+  put(ct.trunk,bark,cherries);put(ct.top,leaf,cherries);put(gt.trunk,bark,[...greens,...back]);put(gt.top,leaf,[...greens,...back]);
+  for(const k in beds)put(bush(k,k.length*7),leaf,beds[k]);
+  const ring=(r0,r1,y,map,tile,tone)=>{const g=new T.RingGeometry(r0,r1,240,Math.ceil((r1-r0)/1.5)).rotateX(-PI/2).translate(0,y,0),p=g.attributes.position,uv=g.attributes.uv,mid=(r0+r1)/2,turns=Math.round(2*PI*mid/tile/3)*3;for(let i=0;i<p.count;i++){const q=Math.atan2(p.getX(i),-p.getZ(i));uv.setXY(i,q/(2*PI)*turns,Math.hypot(p.getX(i),p.getZ(i))/tile);}
+    // the seam of the ring lies behind the camera
+    const idx=g.index.array,out=[];for(let i=0;i<idx.length;i+=3){const u=[0,1,2].map(k=>uv.getX(idx[i+k]));if(Math.max(...u)-Math.min(...u)<turns/2)out.push(idx[i],idx[i+1],idx[i+2]);}g.setIndex(out);
+    fixed.add(new T.Mesh(dark(g),propMaterial(map,{tone})));};
+  ring(3,14.5,.14,paver,3.2);ring(14.5,24,0,paver,2.2,'#a7a2bc');ring(24,33,.14,checker,4.8);ring(33,120,.10,paver,4,'#c9c2b4');
+  for(const r0 of[14.2,23.9]){ring(r0,r0+.42,.2,paver,1.1,'#fff2dc');const g=new T.CylinderGeometry(r0+(r0<20?.42:0),r0+(r0<20?.42:0),.3,360,1,true).translate(0,.06,0),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*Math.round(2*PI*r0/1.1/3)*3,uv.getY(i)*.25);const m=propMaterial(paver,{tone:'#d9cbb8',side:T.DoubleSide});fixed.add(new T.Mesh(dark(g),m));}
+  // sky and far hills from the painted day view
+  far.wrapS=T.MirroredRepeatWrapping;far.wrapT=T.ClampToEdgeWrapping;far.generateMipmaps=false;far.minFilter=T.LinearFilter;
+  const dome=new T.Mesh(new T.SphereGeometry(300,64,32),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{map:{value:far}},vertexShader:'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
+    fragmentShader:`varying vec3 d;uniform sampler2D map;void main(){vec3 n=normalize(d);float el=degrees(asin(n.y)),az=degrees(atan(n.x,-n.z));vec3 c=texture2D(map,vec2(az/120.+.5,1.-max(.004,.285-(el-3.)/80.))).rgb;gl_FragColor=vec4(c,1.);
+#include <colorspace_fragment>
+}`}));dome.frustumCulled=false;dome.renderOrder=-10;scene.add(dome);
+  // sun map
+  const size=4096,target=new T.WebGLRenderTarget(size,size,{depthTexture:new T.DepthTexture(size,size,T.UnsignedIntType),generateMipmaps:false});
+  {const cam=new T.OrthographicCamera(-74,74,60,-60,1,320);cam.position.addScaledVector(SUN,150);cam.lookAt(0,0,0);cam.updateMatrixWorld();cam.updateProjectionMatrix();dome.visible=false;renderer.setRenderTarget(target);renderer.clear();renderer.render(scene,cam);renderer.setRenderTarget(null);dome.visible=true;
+   shared.sunMatrix.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);shared.sunMap.value=target.depthTexture;shared.sunReady.value=1;}
+  const cam=new T.PerspectiveCamera(60,FW/FH,.3,600),faces=[],c2=document.createElement('canvas');c2.width=FW;c2.height=FH;const g2=c2.getContext('2d',{willReadFrequently:true});
+  for(const yaw of[-45,0,45]){cam.position.set(0,EYE,0);cam.rotation.set(0,-yaw*R,0);cam.updateMatrixWorld();renderer.render(scene,cam);g2.drawImage(renderer.domElement,0,0);faces.push(g2.getImageData(0,0,FW,FH).data);}
+  if(o.face)return c2.toDataURL('image/webp',.9);
+  // resample to azimuth x elevation; the outer 8 degrees fade into the opposite end
+  const tx=Math.tan(25*R),ty=Math.tan(30*R),HI=26,LO=-10,out=new ImageData(OW,OH),px=[0,0,0];
+  const look=(az,el)=>{const f=az<-22.5?0:az<22.5?1:2,q=(az-[-45,0,45][f])*R,x=(Math.tan(q)/tx*.5+.5)*FW-.5,y=(.5-Math.tan(el*R)/Math.cos(q)/ty*.5)*FH-.5,x0=Math.max(0,Math.min(FW-2,Math.floor(x))),y0=Math.max(0,Math.min(FH-2,Math.floor(y))),u=x-x0,v=y-y0,D=faces[f];
+    for(let c=0;c<3;c++){const i=(y0*FW+x0)*4+c;px[c]=(D[i]*(1-u)+D[i+4]*u)*(1-v)+(D[i+FW*4]*(1-u)+D[i+FW*4+4]*u)*v;}return px;};
+  for(let y=0;y<OH;y++)for(let x=0;x<OW;x++){const i=(y*OW+x)*4,s=[0,0,0];
+    for(const [dx,dy] of[[.25,.25],[.75,.25],[.25,.75],[.75,.75]]){const az=-60+(x+dx)/OW*120,el=HI-(y+dy)/OH*(HI-LO),a=look(az,el);let k=1;const e=60-Math.abs(az);if(e<8)k=.5+.5*e/8;const p=[a[0]*k,a[1]*k,a[2]*k];if(k<1){const b=look(az-Math.sign(az)*120,el);p[0]+=b[0]*(1-k);p[1]+=b[1]*(1-k);p[2]+=b[2]*(1-k);}for(let c=0;c<3;c++)s[c]+=p[c]/4;}
+    // the sheet starts at azimuth 0, like the shader's lookup
+    const j=(y*OW+(x+OW/2)%OW)*4;out.data[j]=s[0];out.data[j+1]=s[1];out.data[j+2]=s[2];out.data[j+3]=255;}
+  const oc=document.createElement('canvas');oc.width=OW;oc.height=OH;oc.getContext('2d').putImageData(out,0,0);return oc.toDataURL('image/webp',.88);
+};
+window.ready=true;
+</script>

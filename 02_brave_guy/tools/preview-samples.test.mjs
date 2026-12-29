@@ -35,7 +35,7 @@ test('the vault room is dressed by default, ?tex=old goes back, and its sheets e
 test('the open-air stages change light and colour only, and never use a warning colour',async()=>{
   const {YARD_LOOKS}=await import('../js/new-view/yard-looks.js');const fs=await import('node:fs');
   assert.deepEqual(Object.keys(YARD_LOOKS).sort(),['1-1','1-3','1-4','2-1','2-2']);
-  const allowed=['sky','sceneSwap','night','paving','pavingGain','turf','mood','dusk','lights','backTrees','kerbGain','propGain','windowGlow','lampPower','lampTone','pools','water','cherry','atmo'];
+  const allowed=['sky','sceneSwap','night','paving','pavingGain','turf','mood','dusk','lights','backTrees','kerbGain','propGain','windowGlow','lampPower','lampTone','pools','water','cherry','atmo','land','belt']; // land and belt: scenery beyond the wall, without collision
   const red=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return r>200&&g<120&&b<110;};
   for(const [id,l] of Object.entries(YARD_LOOKS)){
     assert.deepEqual(Object.keys(l).filter(k=>!allowed.includes(k)),[],id);
@@ -206,4 +206,15 @@ test('walls behind lifts, counters and tall furniture are solid; windows elsewhe
   assert.deepEqual(backing([{glb:'dorm-gate-frame',x:0,z:-8.4,hw:1.6,hd:.3,h:3}],rect).North.doors,[10],'the arch has a real door behind it');
   // A bookcase in a corner keeps the windows of both walls clear.
   const corner=backing([{glb:'eye-props/bookcase.glb',x:9.5,z:-8.2,hw:.35,hd:1.3,h:2.5}],rect);assert.equal(corner.East.plain.length,1);assert.equal(corner.North.plain.length,1);
+});
+test('every window and every open horizon has its picture, and the sun stands on one wall only',async()=>{
+  const {EYE_THEMES}=await import('../js/new-view/eye-themes.js');const fs=await import('node:fs');
+  const src=fs.readFileSync(new URL('../js/new-view/eye-view.js',import.meta.url),'utf8'),at=name=>src.match(new RegExp('\\n  '+name+':\\{([^}]*)\\}'))?.[1];
+  const have=f=>fs.existsSync(new URL('../assets/runtime/stage-art/outlook/'+f,import.meta.url));
+  for(const [id,t] of Object.entries(EYE_THEMES)){
+    const view=t.room?.view||t.land?.view;if(!view||id==='3-6')continue;const o=at(view);assert.ok(o,id+' has no outlook '+view);
+    assert.ok(have(o.match(/file:'(\w+)'/)[1]+'.webp'),id+' '+view);if(/open:true/.test(o))assert.ok(have(view+'-sky.png'),view+' mask');
+  }
+  for(const name of['dormDusk','lateNight','lateSunset'])assert.match(at(name),/sun:true/);
+  assert.match(at('street'),/sheet:true/);assert.equal(EYE_THEMES['3-1'].room.view,'street');
 });

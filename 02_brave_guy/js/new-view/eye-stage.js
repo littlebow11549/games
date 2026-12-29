@@ -3,28 +3,28 @@
 import * as T from '../../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from '../../vendor/three/addons/utils/BufferGeometryUtils.js';
-import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stage-art/route-data.js?v=20261229gold3';
+import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stage-art/route-data.js?v=20261229view1';
 import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261226duo';
 import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226duo';
 import {traceOutline} from './outline.js?v=20261226duo';
 import {canopy,rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
-import {toneOf,shared,resetShared,setMood,setLamps,setDusk,setRoom,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261229gold3';
-import {backing,buildRoom,surfaceTexture} from './eye-room.js?v=20261229gold3';
-import {outlook} from './eye-view.js?v=20261229gold3';
+import {toneOf,shared,resetShared,setMood,setLamps,setDusk,setRoom,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261229view1';
+import {backing,buildRoom,surfaceTexture} from './eye-room.js?v=20261229view1';
+import {outlook,loadOutlook,countryside} from './eye-view.js?v=20261229view1';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
-import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261229gold3';
-import {EYE_THEMES} from './eye-themes.js?v=20261229gold3';
+import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261229view1';
+import {EYE_THEMES} from './eye-themes.js?v=20261229view1';
 
-import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261229gold3';
-import {loadSceneArt,selectPropArt} from './scene-art-v2.js?v=20261229gold3';
-import {dressSceneAtmosphere} from './scene-atmosphere-v2.js?v=20261229gold3';
+import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261229view1';
+import {loadSceneArt,selectPropArt} from './scene-art-v2.js?v=20261229view1';
+import {dressSceneAtmosphere} from './scene-atmosphere-v2.js?v=20261229view1';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
 const PI=Math.PI,DAIS=.24;
-import {loadTreasury,dressTreasury,mirrorFloor,haloMaterial,calmBrass,brassTrim,buildCounter,buildStrongbox,BUILT_COUNTER,BUILT_STRONGBOX} from './treasury.js?v=20261229gold3';
-import {litFloor,sunShafts,backWash,beamCone,lampCells} from './room-light.js?v=20261229gold3';
-import {duskFloor,fallenLeaves} from './dusk.js?v=20261229gold3';
+import {loadTreasury,dressTreasury,mirrorFloor,haloMaterial,calmBrass,brassTrim,buildCounter,buildStrongbox,BUILT_COUNTER,BUILT_STRONGBOX} from './treasury.js?v=20261229view1';
+import {litFloor,sunShafts,backWash,beamCone,lampCells} from './room-light.js?v=20261229view1';
+import {duskFloor,fallenLeaves} from './dusk.js?v=20261229view1';
 const BUILT_VAULT='built/vault-door',BUILT=new Set([BUILT_VAULT,BUILT_COUNTER,BUILT_STRONGBOX]);
 const isTree=p=>/campus-cherry/.test(p.glb),isPlanter=p=>/planter/.test(p.glb);
 
@@ -61,6 +61,7 @@ export async function prepareEyeStage(id,{renderer,quality}){
   const decor=theme.decor||[],glbs=[...new Set([...props.filter(p=>!isTree(p)),...decor,...(theme.islands||[])].filter(p=>!isPlanter(p)&&!BUILT.has(p.glb)).map(p=>p.glb))];
   const outdoor=!theme.room,tex=theme.textures,sheet=f=>textures.loadAsync(new URL('eye-textures/'+f,art).href);
   const layers=theme.atmo?loadNightAtmo(art,theme.atmo):theme.treasury?loadTreasury(art):null;
+  const farAway=theme.room?loadOutlook(theme.room.view):theme.land?loadOutlook(theme.land.view):null;
   const loads=await Promise.allSettled([
     tex?sheet(tex.floor):textures.loadAsync(new URL(data.floor.map,cinema).href),
     textures.loadAsync(new URL('foliage.webp',campus).href),
@@ -72,16 +73,17 @@ export async function prepareEyeStage(id,{renderer,quality}){
     ...glbs.map(f=>models.loadAsync(new URL(f,/^(night-tripo|eye-props)\//.test(f)?art:cinema).href)),
   ]);
   const bad=loads.find(l=>l.status==='rejected');
-  if(bad){layers?.then(l=>l&&Object.values(l).forEach(t=>t.dispose()));for(const l of loads)if(l.status==='fulfilled'&&l.value){if(l.value.scene)freeModel(l.value);else l.value.dispose();}throw bad.reason;}
+  if(bad){farAway?.then(v=>{v?.map.dispose();v?.sky?.dispose();});layers?.then(l=>l&&Object.values(l).forEach(t=>t.dispose()));for(const l of loads)if(l.status==='fulfilled'&&l.value){if(l.value.scene)freeModel(l.value);else l.value.dispose();}throw bad.reason;}
   const detailArt=MATERIAL_DETAIL?await loadStageSurfaces(renderer,id,theme.surface):null;
   const got=await layers,atmo=theme.atmo?got:null,gilt=theme.treasury?got:null;
   // The treasury brings its own stone, kerb and light; from the shared set it only takes what hangs in the room.
   const sceneArt=theme.room&&renderer.capabilities.maxTextureSize<4096?null:await loadSceneArt(renderer,id,theme.treasury?.sceneArt,theme.sceneSwap);
   const [floorMap,foliage,horizon,grass,wallMap,brassMap,...rest]=loads.map(l=>l.value);
   const kits=Object.fromEntries((theme.campus||[]).map((f,i)=>[f,rest[i]])),gltf=new Map(glbs.map((f,i)=>[f,rest[(theme.campus||[]).length+i]]));
+  const farView=await farAway;
   let used=false;
   return {meta,get available(){return !used;},dress(world,sun,camera,hero,fx){
-    used=true;return dress({id,theme,data,props,game,ground,outdoor,scene:world,sun,camera,hero,fx,renderer,quality,floorMap,foliage,horizon,grass,wallMap,brassMap,kits,gltf,detailArt,atmo,sceneArt,gilt});
+    used=true;return dress({id,theme,data,props,game,ground,outdoor,scene:world,sun,camera,hero,fx,renderer,quality,floorMap,foliage,horizon,grass,wallMap,brassMap,kits,gltf,detailArt,atmo,sceneArt,gilt,farView});
   }};
 }
 function freeModel(m){m.scene.traverse(o=>{if(!o.isMesh)return;o.geometry.dispose();for(const mat of[].concat(o.material)){for(const v of Object.values(mat))if(v?.isTexture)v.dispose();mat.dispose();}});}
@@ -123,13 +125,14 @@ export function lineUp(item,rect,{solid,taken}){
 }
 const span=p=>{const c=Math.abs(Math.cos(p.yaw||0)),s=Math.abs(Math.sin(p.yaw||0));return {x:p.x,z:p.z,hw:(p.w*c+p.d*s)/2,hd:(p.w*s+p.d*c)/2};};
 
-function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx,renderer,quality,floorMap,foliage,horizon,grass,wallMap,brassMap,kits,gltf,detailArt,atmo,sceneArt,gilt}){
+function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx,renderer,quality,floorMap,foliage,horizon,grass,wallMap,brassMap,kits,gltf,detailArt,atmo,sceneArt,gilt,farView}){
   const tex=theme.textures;resetShared();setMood(theme.mood);setDusk(theme.dusk);if(theme.dusk?.pane)shared.paneTone.value.set(theme.dusk.pane).multiplyScalar(theme.dusk.paneGain??1);shared.seeThrough.value=1;
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;shared.wind.value=calm?.25:1;
   const root=new T.Group();root.name=id+' | Eye level';
   const own=[],keep=o=>(own.push(o),o),low=quality?.shadows===false;
   new Set(Object.values(detailArt||{}).filter(t=>t?.isTexture)).forEach(keep);
   new Set(Object.values(sceneArt||{}).filter(t=>t?.isTexture)).forEach(keep);
+  if(farView){keep(farView.map);if(farView.sky)keep(farView.sky);}
   const roomArt=sceneArt;if(theme.treasury)sceneArt=null;
   // Keep all legacy textures owned even after switching references.
   if(wallMap)keep(wallMap);
@@ -284,12 +287,13 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
       mat=keep(propMaterial(keep(room.atlas),{detail:sceneArt||theme.treasury&&roomArt?null:detailArt?.wall,trim:sceneArt||theme.treasury&&roomArt?null:detailArt?.trim||detailArt?.metal,wallGlow:sceneArt?.wallGlow}));
     sides=room.sides.map(s=>({mesh:add(s.geometry,mat,'Wall '+s.name),name:s.name,seen:s.seen}));
     // The panes hang on their wall, so they come and go with it.
-    if(room.sides.some(s=>s.glass)){const view=outlook(theme.room.view,look?.painted===false?null:sceneArt?.view,look?.view);if(view.map!==sceneArt?.view)keep(view.map);keep(view.material);room.sides.forEach((s,i)=>{if(s.glass)add(s.glass,view.material,'Outlook '+s.name,sides[i].mesh);});}
+    if(room.sides.some(s=>s.glass)){const view=outlook(theme.room.view,look?.view,farView);if(view.map!==farView?.map)keep(view.map);keep(view.material);room.sides.forEach((s,i)=>{if(s.glass)add(s.glass,view.material,'Outlook '+s.name,sides[i].mesh);});}
     if(room.sides.some(s=>s.halo)){const m=keep(haloMaterial(theme.treasury||{lamp:look.sconceTone||look.lamp,sconce:look.sconce}));room.sides.forEach((s,i)=>{if(s.halo)add(s.halo,m,'Sconce light '+s.name,sides[i].mesh).renderOrder=2;});}
     add(room.ceiling,mat,'Ceiling');
     if(look){backWash(look.floor,{rect,height:theme.room.height,add,keep,wall:sides[0].mesh});if(!low){sunShafts(look.floor,{rect,height:theme.room.height,add,keep});beamCone(look.floor,{height:theme.room.height,add,keep});}}
   }else{
     dome=new T.Mesh(keep(new T.SphereGeometry(60,48,24)),keep(skyMaterial(horizon,theme.night,!!sceneArt?.sky)));dome.name='Horizon';dome.frustumCulled=false;dome.renderOrder=-10;root.add(dome);
+    if(farView?.sky){const land=add(new T.SphereGeometry(58,48,24),keep(countryside(farView,theme.land)),'Countryside');land.frustumCulled=false;land.renderOrder=-9;}
     dressYard(env);
   }
   // The hidden forest cache heals once, exactly as in the high-camera view.
@@ -477,6 +481,10 @@ function dressYard({sceneArt,detailArt,root,arenas,start,ponds,add,keep,own,rect
   for(const h of holes)if(h.area>30&&!ponds.includes(h)){const xs=h.points.map(p=>p.x),zs=h.points.map(p=>p.y),x=(Math.min(...xs)+Math.max(...xs))/2,z=(Math.min(...zs)+Math.max(...zs))/2;if(clear(x,z,1.4))plant(x,z,h.area>90?.95:.72,kind());}
   const want=theme.trees??16,room=theme.treeRoom??2.1;for(let i=0;i<1600&&spots.length<want;i++){const x=x0-7+r()*(x1-x0+14),z=z0-7+r()*(z1-z0+14);if(clear(x,z,room)&&(inside(x,z,2)||!inside(x,z,-2)))plant(x,z,(theme.treeSize??.85)+r()*.5,kind());}
   // A wooded slope behind the far buildings, where nobody walks; it closes the bare lawn under the sky.
+  // A loose belt of trees on the lawn beyond the wall, in clumps, so open yards do not end in bare grass.
+  if(theme.belt){const q=rng(31),cx=(x0+x1)/2,cz=(z0+z1)/2,n=low?theme.belt>>1:theme.belt;for(let i=0;i<n;i++){
+    const a=(i+q()*1.6)/n*2*PI,o=13+q()*q()*26,c=Math.cos(a),s=Math.sin(a),m=Math.min((x1-x0)/2/Math.max(Math.abs(c),.01),(z1-z0)/2/Math.max(Math.abs(s),.01))+o,x=cx+c*m,z=cz+s*m,e=Math.max(Math.abs(x-cx)-(x1-x0)/2,Math.abs(z-cz)-(z1-z0)/2);
+    if(e>8&&!spots.some(p=>Math.hypot(p[0]-x,p[1]-z)<4)&&!(theme.buildings||[]).some(b=>b[2].some(([u,w])=>Math.hypot(u-x,w-z)<12)))(q()<.22?cherries:greens).push([x,z,q()*6.28,.7+q()*.45,DAIS-.3+T.MathUtils.smoothstep(e,0,46)*(theme.hills??6)]);}}
   if(theme.backTrees&&!low){const [a,b,n]=theme.backTrees,q=rng(9),cz=(z0+z1)/2,half=(z1-z0)/2;for(let i=0;i<n;i++){const x=(i/(n-1)-.5)*124+(q()-.5)*3,z=a+(b-a)*(i%2?q()*.35:.55+q()*.45),k=T.MathUtils.smoothstep(Math.abs(z-cz)-half,0,46);if(Math.abs(x)>5)greens.push([x,z,q()*6.28,.62+q()*.26,DAIS-1.5+k*(theme.hills??6)]);}}
   const ct=cherryTree(),gt=greenTree();
   for(const g of[ct.trunk,ct.top,gt.trunk,gt.top])keep(g);

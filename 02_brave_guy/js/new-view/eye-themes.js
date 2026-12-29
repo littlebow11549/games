@@ -1,6 +1,6 @@
 import {useNewMaterials} from './material-mode.js';
-import {ROOM_LOOKS} from './room-looks.js?v=20261229gold3';
-import {YARD_LOOKS} from './yard-looks.js?v=20261229gold3';
+import {ROOM_LOOKS} from './room-looks.js?v=20261229view1';
+import {YARD_LOOKS} from './yard-looks.js?v=20261229view1';
 // Look of each eye-level stage. Sizes are metres; decor stands on the raised ground only,
 // so nothing here can change where the hero walks. Floor marks avoid red and orange:
 // those hues belong to attack warnings.
@@ -26,7 +26,7 @@ export const EYE_THEMES={
     mark:{color:'#6f63ad',trim:'#fff3dc',size:.92,runner:1.6},
     margin:7,trees:22,cherry:.62,beds:['white','pink','leaf'],fence:{gate:[[0,60,5]]},buildings:[['campus_wing',null,[[-21,-68,0],[0,-70,0],[21,-68,0]]],['campus_clock_tower',null,[[0,-84,0,1.25]]],['campus_kit','bench',[[-15,3,1.57],[16,4,-1.57],[-4.6,30,1.57],[4.6,34,-1.57]]],['campus_kit','lamp',[[-5,36],[5,24],[-17,-8],[17,-7]]]]},
   '1-3':{ // assembly yard, clear morning
-    skip:['office-window-wall'],hedge:['azure-arcade'],
+    skip:['office-window-wall'],hedge:['azure-arcade'],land:{view:'campusDay',lift:4.2,turn:40,veil:.35},belt:84,
     mark:{color:'#7f78b8',trim:'#fff1dc',size:.92,runner:1.5},
     campus:['campus_kit','campus_wing','campus_greenhouse'],
     mood:{sunDir:dir(.55,.66,.52),key:'#ffeec4',sky:'#aebdf0',bounce:'#cf9c8a',hazeLow:'#ffe2c4',hazeHigh:'#c6dcf6',haze:190},sunFrom:[.55,.70,.50],kerb:'#d8bfae',
@@ -192,7 +192,7 @@ if(typeof location==='undefined'||new URLSearchParams(location.search).get('atmo
 
 // AR-075 2B-3 court at golden hour, after the approved entry and boss views. ?atmo=old goes back.
 const court=()=>({
-  skip:[...EYE_THEMES['1-2'].skip,'court-floodlight'],sceneSwap:{sky:'sky_1-2_dusk'},
+  skip:[...EYE_THEMES['1-2'].skip,'court-floodlight'],sceneSwap:{sky:'sky_1-2_dusk'},land:{view:'campusDay',lift:3.6,turn:-20,tone:'#d08c94',haze:'#d98f92',veil:.9,sunAt:-6},belt:60,
   night:{...EYE_THEMES['1-2'].night,authored:{amount:1,moon:[-.080,.088,-1],disc:'#ffa84a',halo:.30}},
   mood:{...EYE_THEMES['1-2'].mood,key:'#ffae6a',sky:'#7c74a0',bounce:'#8c6058',hazeLow:'#e89a62',hazeHigh:'#c08aa0',haze:430},
   dusk:{sun:[-.080,.088,-1],tone:'#ffb050',shade:'#a87870',mist:'#c08474',glare:.13,rim:.42,contrast:.85,leaf:1.5,far:[90,230,.34,7],pane:'#ffd45a',paneGain:1.25,

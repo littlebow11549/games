@@ -1,18 +1,19 @@
 // 1-1 rebuilt for an eye-level camera. The walkable outline, rooms and encounters are the
 // ones the original stage uses; only what stands around them is new.
+import {loadOutlook,countryside} from './eye-view.js?v=20261229view1';
 import * as T from '../../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from '../../vendor/three/addons/utils/BufferGeometryUtils.js';
 import {campusLayout,mapPoint,routeRings,bellBase} from '../stage-art/campus-route-layout.js?v=20261226duo';
-import {makeCampusEncounters} from '../stage-art/route-data.js?v=20261229gold3';
+import {makeCampusEncounters} from '../stage-art/route-data.js?v=20261229view1';
 import {rng,inRing,normals,strip,dark,shapeOf,cards,barkTexture,bush,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
-import {YARD_LOOKS} from './yard-looks.js?v=20261229gold3';
-import {shared,resetShared,setMood,setDusk,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261229gold3';
+import {YARD_LOOKS} from './yard-looks.js?v=20261229view1';
+import {shared,resetShared,setMood,setDusk,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261229view1';
 
-import {MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261229gold3';
-import {loadSceneArt} from './scene-art-v2.js?v=20261229gold3';
-import {dressCampusAtmosphere} from './scene-atmosphere-v2.js?v=20261229gold3';
+import {MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261229view1';
+import {loadSceneArt} from './scene-art-v2.js?v=20261229view1';
+import {dressCampusAtmosphere} from './scene-atmosphere-v2.js?v=20261229view1';
 
 const base=new URL('../../assets/runtime/stage-art/campus-view/',import.meta.url);
 const url=f=>new URL(f,base).href;
@@ -65,22 +66,24 @@ function soilTexture(){
 export async function prepareCampusView({renderer,quality}){
   const tl=new T.TextureLoader(),gl=new GLTFLoader();
   const tex=async(f,rep=true)=>{const t=await tl.loadAsync(url(f));t.colorSpace=T.SRGBColorSpace;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t;};
+  const country=loadOutlook('campusDay').catch(()=>null);
   const [horizon,foliage,paver,checker,grass,tower,wing,green,kit]=await Promise.all([
     tex('horizon.webp'),tex('foliage.webp',false),tex('ground_paver.webp'),tex('ground_checker.webp'),tex('ground_grass.webp'),
     ...['campus_clock_tower.glb','campus_wing.glb','campus_greenhouse.glb','campus_kit.glb'].map(f=>gl.loadAsync(url(f)))]);
   const detailArt=MATERIAL_DETAIL?await loadStageSurfaces(renderer,'1-1'):null;
   const sceneArt=await loadSceneArt(renderer,'1-1',null,LOOK&&{sky:LOOK.sky});
   let used=false;
-  return {meta:campusLayout(),get available(){return !used;},dress(scene,sun,camera,hero,fx){used=true;return dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,checker,grass,tower,wing,green,kit,detailArt,sceneArt});}};
+  const farView=await country;
+  return {meta:campusLayout(),get available(){return !used;},dress(scene,sun,camera,hero,fx){used=true;return dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,checker,grass,tower,wing,green,kit,detailArt,sceneArt,farView});}};
 }
 
-function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,checker,grass,tower,wing,green,kit,detailArt,sceneArt}){
+function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,checker,grass,tower,wing,green,kit,detailArt,sceneArt,farView}){
   resetShared();if(LOOK){setMood(LOOK.mood);setDusk(LOOK.dusk);}
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   shared.wind.value=calm?.25:1;
   const root=new T.Group();root.name='1-1 | Campus at eye level';
   const fixed=new T.Group();root.add(fixed);
-  const own=[horizon,foliage,paver,checker,grass],keep=o=>(own.push(o),o);
+  const own=[horizon,foliage,paver,checker,grass],keep=o=>(own.push(o),o);if(farView){keep(farView.map);if(farView.sky)keep(farView.sky);}
   new Set(Object.values(detailArt||{}).filter(t=>t?.isTexture)).forEach(keep);
   new Set(Object.values(sceneArt||{}).filter(t=>t?.isTexture)).forEach(keep);
   checker=sceneArt?.checker||checker;grass=sceneArt?.grass||grass;
@@ -189,6 +192,7 @@ function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,
   const alarms=[[-12.1,-15.2,.95,1.15],[-10.4,27.2,2.1,.95],[11.0,-54.4,-1.0,1.1]].map(([x,z,yaw,s])=>{const m=new T.Mesh(pieces.alarm,mats.kit);m.position.set(x,.12,z);m.rotation.y=yaw;m.scale.setScalar(s);m.userData.yaw=yaw;fixed.add(m);return m;});
   const petals=petalField(calm);root.add(petals.mesh);own.push(petals);
   const dome=new T.Mesh(keep(new T.SphereGeometry(60,48,24)),keep(skyMaterial(LOOK&&sceneArt?.sky||horizon,null,!!(LOOK&&sceneArt?.sky))));dome.name='Horizon';dome.frustumCulled=false;dome.renderOrder=-10;root.add(dome);
+  const land=farView?.sky?new T.Mesh(keep(new T.SphereGeometry(58,48,24)),keep(countryside(farView,{lift:5.5,turn:46,tone:'#fff1e6',haze:'#fbeee6',veil:.4}))):null;if(land){land.name='Countryside';land.frustumCulled=false;land.renderOrder=-9;root.add(land);}
   // Actors keep their own moving shadow on top of the static sun map.
   const catcher=new T.Mesh(keep(new T.CircleGeometry(17,40).rotateX(-PI/2)),keep(new T.ShadowMaterial({color:0x3c2146,opacity:.40,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-1})));catcher.receiveShadow=true;catcher.name='Actor shadow catcher';root.add(catcher);
   scene.add(root);
@@ -199,9 +203,9 @@ function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,
   {
     const cam=new T.OrthographicCamera(-62,62,44,-44,1,220);cam.position.set(0,0,-7).addScaledVector(SUN,110);cam.lookAt(0,0,-7);cam.updateMatrixWorld();cam.updateProjectionMatrix();
     const old={t:renderer.getRenderTarget(),auto:renderer.shadowMap.autoUpdate},vis=scene.children.map(o=>o.visible);
-    scene.children.forEach(o=>o.visible=o===root);for(const o of[dome,catcher,petals.mesh,hands])o.visible=false;
+    scene.children.forEach(o=>o.visible=o===root);for(const o of[dome,land,catcher,petals.mesh,hands])if(o)o.visible=false;
     renderer.shadowMap.autoUpdate=false;renderer.setRenderTarget(target);renderer.clear();renderer.render(scene,cam);renderer.setRenderTarget(old.t);renderer.shadowMap.autoUpdate=old.auto;
-    scene.children.forEach((o,i)=>o.visible=vis[i]);for(const o of[dome,catcher,petals.mesh,hands])o.visible=true;
+    scene.children.forEach((o,i)=>o.visible=vis[i]);for(const o of[dome,land,catcher,petals.mesh,hands])if(o)o.visible=true;
     shared.sunMatrix.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);shared.sunMap.value=target.depthTexture;shared.sunReady.value=1;shared.seeThrough.value=1;
   }
   own.push(target,target.depthTexture);
