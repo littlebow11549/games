@@ -1,0 +1,32 @@
+mini.json r31 3.7839867446643893 compressed 1905
+mini.json r4 <0.3 74
+mini.json 21 poses, proper non-adjacent triangle pairs beyond bind: 1220 -> 69
+mini.json minimum 0.3918963865244146
+mini.json adjusted vertices 3264 max 1.963416917933871 compressed 0 clip peaks {'idle': 1.7435, 'move': 1.8793, 'attack': 1.9634, 'skill': 1.7821, 'hit': 1.7075, 'death': 1.7075}
+mini-far.json r31 2.5775033933946436 compressed 975
+mini-far.json r4 <0.3 6
+mini-far.json 21 poses, proper non-adjacent triangle pairs beyond bind: 669 -> 55
+mini-far.json minimum 0.40207015747142266
+mini-far.json adjusted vertices 1743 max 1.7845199476177163 compressed 0 clip peaks {'idle': 1.6163, 'move': 1.7845, 'attack': 1.7268, 'skill': 1.7319, 'hit': 1.6117, 'death': 1.6682}
+pao.json r31 3.497256219706335 compressed 1460
+pao.json r4 <0.3 291
+pao.json 21 poses, proper non-adjacent triangle pairs beyond bind: 2983 -> 1110
+pao.json minimum 0.30598212971253064
+pao.json adjusted vertices 3843 max 1.8598461498208412 compressed 0 clip peaks {'idle': 1.5323, 'move': 1.7255, 'attack': 1.7086, 'skill': 1.6358, 'hit': 1.5706, 'death': 1.8582}
+pao-far.json r31 3.410946374656522 compressed 704
+pao-far.json r4 <0.3 8
+pao-far.json 21 poses, proper non-adjacent triangle pairs beyond bind: 974 -> 294
+pao-far.json minimum 0.3067567268566132
+pao-far.json adjusted vertices 2235 max 1.7375689995629222 compressed 0 clip peaks {'idle': 1.4499, 'move': 1.5853, 'attack': 1.7119, 'skill': 1.5969, 'hit': 1.5415, 'death': 1.7363}
+kui.json r31 1.9901816226799607 compressed 48
+kui.json r4 <0.3 48
+kui.json 21 poses, proper non-adjacent triangle pairs beyond bind: 17 -> 17
+kui.json minimum 0.32204608676177787
+kui.json adjusted vertices 28 max 1.9901816226799607 compressed 0 clip peaks {'idle': 1.2111, 'move': 1.5557, 'attack': 1.5501, 'skill': 1.9322, 'hit': 1.7272, 'death': 1.9902}
+kui-far.json r31 1.9620656992690453 compressed 20
+kui-far.json r4 <0.3 20
+kui-far.json 21 poses, proper non-adjacent triangle pairs beyond bind: 10 -> 10
+kui-far.json minimum 0.32265516672355404
+kui-far.json adjusted vertices 17 max 1.9620656992690453 compressed 0 clip peaks {'idle': 1.1684, 'move': 1.4953, 'attack': 1.5205, 'skill': 1.812, 'hit': 1.6771, 'death': 1.9621}
+di.json r31 1.6917744659594802 compressed 0
+di-far.json r31 1.5446951348545515 compressed 0

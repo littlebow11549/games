@@ -30,6 +30,11 @@ const assert=require('node:assert/strict');
               original=geo;originalWeight=w.array.slice();originalIndex=j.array.slice();
               jawWeights=v.map((_,i)=>jawWeight(i));
             }else{
+              history.replaceState(null,'',location.pathname);
+              const released=beasts.make(key,null);
+              let live;
+              released.root.traverse(node=>{if(node.isSkinnedMesh)live=node.geometry});
+              check(live===geo,'default geometry differs from rig4=1');
               check(originalWeight.every((n,i)=>n===original.attributes.skinWeight.array[i]),'source skin mutated');
               check(originalIndex.every((n,i)=>n===j.array[i]),'joints changed');
               check(originalIndex.every((n,i)=>n===original.attributes.skinIndex.array[i]),'source joints mutated');
@@ -81,10 +86,11 @@ const assert=require('node:assert/strict');
         return metrics;
       },far);
       console.log(JSON.stringify({far,...result}));
-      for(const key of ['pao','mini']){
-        assert.ok(result[key+'true'].max < result[key+'false'].max,key+' peak');
+      for(const key of ['pao','mini','kui']){
+        const before=result[key+'false'].max,after=result[key+'true'].max;
+        assert.ok(key==='kui'?after<=before:after<before,key+' peak');
         assert.equal(result[key+'true'].heavy,0,key+' stretches');
-        assert.ok(result[key+'true'].compressed < result[key+'false'].compressed,key+' compression');
+        assert.equal(result[key+'true'].compressed,0,key+' compression');
       }
       assert.equal(result.kuitrue.heavy+result.ditrue.heavy,0);
       await page.close();

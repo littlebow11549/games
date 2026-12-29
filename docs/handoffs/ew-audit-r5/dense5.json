@@ -1,0 +1,152 @@
+[
+  {
+    "id": "weiyan",
+    "bones": 65,
+    "vertices": 7160,
+    "changed": 1485,
+    "error": 5.21540641784668e-8,
+    "frames": 240,
+    "newSeams": 0,
+    "faceSamples": 596160,
+    "collapsed": [
+      94,
+      8
+    ],
+    "reversed": [
+      8254,
+      3037
+    ],
+    "before": 35.22,
+    "after": 14.83,
+    "originalEdge": [
+      5134,
+      5136
+    ],
+    "sameEdgeAfter": 14.83
+  },
+  {
+    "id": "shenting",
+    "bones": 65,
+    "vertices": 6808,
+    "changed": 951,
+    "error": 4.842877388000488e-8,
+    "frames": 240,
+    "newSeams": 0,
+    "faceSamples": 409440,
+    "collapsed": [
+      32,
+      2
+    ],
+    "reversed": [
+      2046,
+      975
+    ],
+    "before": 13.69,
+    "after": 7.41,
+    "originalEdge": [
+      5654,
+      5938
+    ],
+    "sameEdgeAfter": 3.6
+  },
+  {
+    "id": "baizhi",
+    "bones": 65,
+    "vertices": 7354,
+    "changed": 966,
+    "error": 5.21540641784668e-8,
+    "frames": 240,
+    "newSeams": 0,
+    "faceSamples": 402000,
+    "collapsed": [
+      119,
+      0
+    ],
+    "reversed": [
+      2954,
+      1230
+    ],
+    "before": 13.74,
+    "after": 5.63,
+    "originalEdge": [
+      549,
+      130
+    ],
+    "sameEdgeAfter": 5.63
+  },
+  {
+    "id": "yueli",
+    "bones": 65,
+    "vertices": 22048,
+    "changed": 1493,
+    "error": 4.470348358154297e-8,
+    "frames": 240,
+    "newSeams": 0,
+    "faceSamples": 237840,
+    "collapsed": [
+      9,
+      5
+    ],
+    "reversed": [
+      664,
+      350
+    ],
+    "before": 9.66,
+    "after": 3.5,
+    "originalEdge": [
+      8343,
+      8340
+    ],
+    "sameEdgeAfter": 2.54
+  },
+  {
+    "id": "hailan",
+    "bones": 65,
+    "vertices": 21906,
+    "changed": 2373,
+    "error": 4.470348358154297e-8,
+    "frames": 240,
+    "newSeams": 0,
+    "faceSamples": 342240,
+    "collapsed": [
+      19,
+      2
+    ],
+    "reversed": [
+      2608,
+      455
+    ],
+    "before": 14.28,
+    "after": 4.93,
+    "originalEdge": [
+      10721,
+      10718
+    ],
+    "sameEdgeAfter": 2.67
+  },
+  {
+    "id": "shipo",
+    "bones": 65,
+    "vertices": 9733,
+    "changed": 2735,
+    "error": 4.470348358154297e-8,
+    "frames": 300,
+    "newSeams": 0,
+    "faceSamples": 1125300,
+    "collapsed": [
+      648,
+      44
+    ],
+    "reversed": [
+      13254,
+      4975
+    ],
+    "before": 11.53,
+    "after": 4.82,
+    "originalEdge": [
+      6778,
+      7062
+    ],
+    "sameEdgeAfter": 4.5
+  }
+]

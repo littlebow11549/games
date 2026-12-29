@@ -1,0 +1,134 @@
+[
+  {
+    "id": "weiyan",
+    "frames": 240,
+    "editedFaces": 2484,
+    "before": {
+      "folded": 5817,
+      "collapsed": 115,
+      "compressed": 1904,
+      "peakCm": 15.052,
+      "intersections": 50576,
+      "depthSumM": 126.441
+    },
+    "after": {
+      "folded": 3037,
+      "collapsed": 8,
+      "compressed": 992,
+      "peakCm": 14.828,
+      "intersections": 45633,
+      "depthSumM": 108.636
+    }
+  },
+  {
+    "id": "shipo",
+    "frames": 300,
+    "editedFaces": 3751,
+    "before": {
+      "folded": 7511,
+      "collapsed": 130,
+      "compressed": 1407,
+      "peakCm": 5.012,
+      "intersections": 77369,
+      "depthSumM": 281.166,
+      "rearCollarFolded": 1111,
+      "rearCollarCollapsed": 5,
+      "rearCollarIntersections": 5222
+    },
+    "after": {
+      "folded": 4975,
+      "collapsed": 44,
+      "compressed": 1017,
+      "peakCm": 4.82,
+      "intersections": 73003,
+      "depthSumM": 262.195,
+      "rearCollarFolded": 148,
+      "rearCollarCollapsed": 0,
+      "rearCollarIntersections": 4541
+    }
+  },
+  {
+    "id": "hailan",
+    "frames": 240,
+    "editedFaces": 1426,
+    "before": {
+      "folded": 786,
+      "collapsed": 12,
+      "compressed": 153,
+      "peakCm": 5.219,
+      "intersections": 95741,
+      "depthSumM": 255.253
+    },
+    "after": {
+      "folded": 455,
+      "collapsed": 2,
+      "compressed": 73,
+      "peakCm": 4.93,
+      "intersections": 95304,
+      "depthSumM": 246.934
+    }
+  },
+  {
+    "id": "yueli",
+    "frames": 240,
+    "editedFaces": 991,
+    "before": {
+      "folded": 578,
+      "collapsed": 7,
+      "compressed": 24,
+      "peakCm": 3.52,
+      "intersections": 72321,
+      "depthSumM": 219.739
+    },
+    "after": {
+      "folded": 350,
+      "collapsed": 5,
+      "compressed": 7,
+      "peakCm": 3.502,
+      "intersections": 72200,
+      "depthSumM": 206.99
+    }
+  },
+  {
+    "id": "baizhi",
+    "frames": 240,
+    "editedFaces": 1675,
+    "before": {
+      "folded": 1777,
+      "collapsed": 10,
+      "compressed": 446,
+      "peakCm": 5.981,
+      "intersections": 30397,
+      "depthSumM": 73.913
+    },
+    "after": {
+      "folded": 1230,
+      "collapsed": 0,
+      "compressed": 364,
+      "peakCm": 5.629,
+      "intersections": 27981,
+      "depthSumM": 67.477
+    }
+  },
+  {
+    "id": "shenting",
+    "frames": 240,
+    "editedFaces": 1706,
+    "before": {
+      "folded": 1814,
+      "collapsed": 63,
+      "compressed": 482,
+      "peakCm": 7.879,
+      "intersections": 18567,
+      "depthSumM": 41.337
+    },
+    "after": {
+      "folded": 975,
+      "collapsed": 2,
+      "compressed": 186,
+      "peakCm": 7.412,
+      "intersections": 17407,
+      "depthSumM": 36.942
+    }
+  }
+]

@@ -1,3 +1,4 @@
+import { softenBeastSkin } from '../world/tripo4.js';
 import { refineSkin, rig4 } from '../world/rig4-weights.js';
 import { startPose } from '../world/pose-transition.js';
 import { auditMotion, advancePose, discardPose } from '../world/hero-pose.js';
@@ -107,6 +108,7 @@ export class BeastForm {
     const fail = (e) => { console.warn('Beast form art fallback: ' + id, e); };
     if (m) this.loadModel('assets/runtime/models/' + m.file + v).then((data) => {
       refineSkin(data.scene,m.file);
+      if (rig4 && m.file === MODELS.shenting.file) softenBeastSkin(data.scene,'kui');
       const model = data.scene; model.updateMatrixWorld(true); model.rotation.y = m.yaw;
       if (!m.asIs) {
         const box = new THREE.Box3().setFromObject(model, true), size = box.getSize(new THREE.Vector3()), s = m.height / Math.max(.01, size.y);

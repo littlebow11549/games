@@ -1,0 +1,677 @@
+[
+ {
+  "id": "weiyan",
+  "motion": "待機",
+  "counts": [
+   431,
+   401,
+   385
+  ]
+ },
+ {
+  "id": "weiyan",
+  "motion": "跑步",
+  "counts": [
+   521,
+   371,
+   421
+  ]
+ },
+ {
+  "id": "weiyan",
+  "motion": "普攻 1",
+  "counts": [
+   316,
+   289,
+   419
+  ]
+ },
+ {
+  "id": "weiyan",
+  "motion": "普攻 2",
+  "counts": [
+   284,
+   283,
+   419
+  ]
+ },
+ {
+  "id": "weiyan",
+  "motion": "普攻 3",
+  "counts": [
+   315,
+   330,
+   279
+  ]
+ },
+ {
+  "id": "weiyan",
+  "motion": "受擊",
+  "counts": [
+   715,
+   1085,
+   419
+  ]
+ },
+ {
+  "id": "weiyan",
+  "motion": "閃避",
+  "counts": [
+   854,
+   310,
+   409
+  ]
+ },
+ {
+  "id": "weiyan",
+  "motion": "爆炎衝刺",
+  "counts": [
+   550,
+   397,
+   419
+  ]
+ },
+ {
+  "id": "weiyan",
+  "motion": "焰羽迴踢",
+  "counts": [
+   922,
+   689,
+   782
+  ]
+ },
+ {
+  "id": "weiyan",
+  "motion": "落焰拳",
+  "counts": [
+   685,
+   697,
+   719
+  ]
+ },
+ {
+  "id": "weiyan",
+  "motion": "畢方焚天",
+  "counts": [
+   550,
+   901,
+   662
+  ]
+ },
+ {
+  "id": "weiyan",
+  "motion": "合體技主施放",
+  "counts": [
+   550,
+   901,
+   662
+  ]
+ },
+ {
+  "id": "shenting",
+  "motion": "待機",
+  "counts": [
+   203,
+   182,
+   145
+  ]
+ },
+ {
+  "id": "shenting",
+  "motion": "跑步",
+  "counts": [
+   460,
+   311,
+   326
+  ]
+ },
+ {
+  "id": "shenting",
+  "motion": "普攻 1",
+  "counts": [
+   196,
+   81,
+   113
+  ]
+ },
+ {
+  "id": "shenting",
+  "motion": "普攻 2",
+  "counts": [
+   196,
+   81,
+   113
+  ]
+ },
+ {
+  "id": "shenting",
+  "motion": "普攻 3",
+  "counts": [
+   123,
+   211,
+   83
+  ]
+ },
+ {
+  "id": "shenting",
+  "motion": "受擊",
+  "counts": [
+   765,
+   780,
+   197
+  ]
+ },
+ {
+  "id": "shenting",
+  "motion": "閃避",
+  "counts": [
+   488,
+   213,
+   182
+  ]
+ },
+ {
+  "id": "shenting",
+  "motion": "連鎖閃電",
+  "counts": [
+   509,
+   593,
+   537
+  ]
+ },
+ {
+  "id": "shenting",
+  "motion": "夔足雷踏",
+  "counts": [
+   509,
+   593,
+   537
+  ]
+ },
+ {
+  "id": "shenting",
+  "motion": "落雷",
+  "counts": [
+   720,
+   580,
+   636
+  ]
+ },
+ {
+  "id": "shenting",
+  "motion": "雷霆萬鈞",
+  "counts": [
+   465,
+   461,
+   634
+  ]
+ },
+ {
+  "id": "shenting",
+  "motion": "合體技主施放",
+  "counts": [
+   357,
+   653,
+   688
+  ]
+ },
+ {
+  "id": "baizhi",
+  "motion": "待機",
+  "counts": [
+   221,
+   221,
+   217
+  ]
+ },
+ {
+  "id": "baizhi",
+  "motion": "跑步",
+  "counts": [
+   676,
+   702,
+   589
+  ]
+ },
+ {
+  "id": "baizhi",
+  "motion": "普攻 1",
+  "counts": [
+   433,
+   473,
+   217
+  ]
+ },
+ {
+  "id": "baizhi",
+  "motion": "普攻 2",
+  "counts": [
+   437,
+   485,
+   219
+  ]
+ },
+ {
+  "id": "baizhi",
+  "motion": "普攻 3",
+  "counts": [
+   450,
+   474,
+   534
+  ]
+ },
+ {
+  "id": "baizhi",
+  "motion": "受擊",
+  "counts": [
+   530,
+   804,
+   221
+  ]
+ },
+ {
+  "id": "baizhi",
+  "motion": "閃避",
+  "counts": [
+   677,
+   353,
+   221
+  ]
+ },
+ {
+  "id": "baizhi",
+  "motion": "治療區・淨化",
+  "counts": [
+   497,
+   474,
+   599
+  ]
+ },
+ {
+  "id": "baizhi",
+  "motion": "狐火散華",
+  "counts": [
+   497,
+   474,
+   599
+  ]
+ },
+ {
+  "id": "baizhi",
+  "motion": "狐火護身",
+  "counts": [
+   448,
+   481,
+   566
+  ]
+ },
+ {
+  "id": "baizhi",
+  "motion": "九尾天狐",
+  "counts": [
+   337,
+   468,
+   469
+  ]
+ },
+ {
+  "id": "baizhi",
+  "motion": "合體技主施放",
+  "counts": [
+   379,
+   442,
+   487
+  ]
+ },
+ {
+  "id": "yueli",
+  "motion": "待機",
+  "counts": [
+   1129,
+   1121,
+   1116
+  ]
+ },
+ {
+  "id": "yueli",
+  "motion": "跑步",
+  "counts": [
+   1520,
+   1427,
+   1569
+  ]
+ },
+ {
+  "id": "yueli",
+  "motion": "普攻 1",
+  "counts": [
+   933,
+   827,
+   1133
+  ]
+ },
+ {
+  "id": "yueli",
+  "motion": "普攻 2",
+  "counts": [
+   919,
+   840,
+   1133
+  ]
+ },
+ {
+  "id": "yueli",
+  "motion": "普攻 3",
+  "counts": [
+   911,
+   892,
+   940
+  ]
+ },
+ {
+  "id": "yueli",
+  "motion": "受擊",
+  "counts": [
+   941,
+   1085,
+   1127
+  ]
+ },
+ {
+  "id": "yueli",
+  "motion": "閃避",
+  "counts": [
+   1163,
+   963,
+   1122
+  ]
+ },
+ {
+  "id": "yueli",
+  "motion": "晝之盾",
+  "counts": [
+   785,
+   755,
+   691
+  ]
+ },
+ {
+  "id": "yueli",
+  "motion": "瞑之幕",
+  "counts": [
+   773,
+   794,
+   691
+  ]
+ },
+ {
+  "id": "yueli",
+  "motion": "晨光降臨",
+  "counts": [
+   988,
+   998,
+   1136
+  ]
+ },
+ {
+  "id": "yueli",
+  "motion": "聖女的奇蹟",
+  "counts": [
+   785,
+   849,
+   923
+  ]
+ },
+ {
+  "id": "yueli",
+  "motion": "合體技主施放",
+  "counts": [
+   1181,
+   1266,
+   985
+  ]
+ },
+ {
+  "id": "hailan",
+  "motion": "待機",
+  "counts": [
+   942,
+   933,
+   905
+  ]
+ },
+ {
+  "id": "hailan",
+  "motion": "跑步",
+  "counts": [
+   1145,
+   1016,
+   1038
+  ]
+ },
+ {
+  "id": "hailan",
+  "motion": "普攻 1",
+  "counts": [
+   876,
+   946,
+   882
+  ]
+ },
+ {
+  "id": "hailan",
+  "motion": "普攻 2",
+  "counts": [
+   876,
+   946,
+   882
+  ]
+ },
+ {
+  "id": "hailan",
+  "motion": "普攻 3",
+  "counts": [
+   889,
+   887,
+   968
+  ]
+ },
+ {
+  "id": "hailan",
+  "motion": "受擊",
+  "counts": [
+   1165,
+   1292,
+   937
+  ]
+ },
+ {
+  "id": "hailan",
+  "motion": "閃避",
+  "counts": [
+   1392,
+   974,
+   941
+  ]
+ },
+ {
+  "id": "hailan",
+  "motion": "潮汐突進",
+  "counts": [
+   762,
+   745,
+   779
+  ]
+ },
+ {
+  "id": "hailan",
+  "motion": "飛魚躍",
+  "counts": [
+   707,
+   694,
+   779
+  ]
+ },
+ {
+  "id": "hailan",
+  "motion": "浪湧登場",
+  "counts": [
+   815,
+   845,
+   970
+  ]
+ },
+ {
+  "id": "hailan",
+  "motion": "文鰩潮嘯",
+  "counts": [
+   1009,
+   950,
+   1086
+  ]
+ },
+ {
+  "id": "hailan",
+  "motion": "合體技主施放",
+  "counts": [
+   1130,
+   1116,
+   986
+  ]
+ },
+ {
+  "id": "shipo",
+  "motion": "待機",
+  "counts": [
+   377,
+   387,
+   391
+  ]
+ },
+ {
+  "id": "shipo",
+  "motion": "跑步",
+  "counts": [
+   542,
+   500,
+   482
+  ]
+ },
+ {
+  "id": "shipo",
+  "motion": "普攻 1",
+  "counts": [
+   528,
+   523,
+   465
+  ]
+ },
+ {
+  "id": "shipo",
+  "motion": "普攻 2",
+  "counts": [
+   531,
+   520,
+   488
+  ]
+ },
+ {
+  "id": "shipo",
+  "motion": "普攻 3",
+  "counts": [
+   2639,
+   1515,
+   1315
+  ]
+ },
+ {
+  "id": "shipo",
+  "motion": "受擊",
+  "counts": [
+   157,
+   366,
+   456
+  ]
+ },
+ {
+  "id": "shipo",
+  "motion": "閃避",
+  "counts": [
+   1653,
+   1653,
+   412
+  ]
+ },
+ {
+  "id": "shipo",
+  "motion": "玄甲盾",
+  "counts": [
+   522,
+   618,
+   403
+  ]
+ },
+ {
+  "id": "shipo",
+  "motion": "旋龜震地",
+  "counts": [
+   515,
+   1146,
+   1151
+  ]
+ },
+ {
+  "id": "shipo",
+  "motion": "龜甲落地",
+  "counts": [
+   1194,
+   1412,
+   856
+  ]
+ },
+ {
+  "id": "shipo",
+  "motion": "旋龜鎮岳",
+  "counts": [
+   414,
+   337,
+   315
+  ]
+ },
+ {
+  "id": "shipo",
+  "motion": "合體技主施放",
+  "counts": [
+   414,
+   337,
+   315
+  ]
+ },
+ {
+  "id": "shipo",
+  "motion": "舉盾",
+  "counts": [
+   738,
+   643,
+   645
+  ]
+ },
+ {
+  "id": "shipo",
+  "motion": "持盾跑步",
+  "counts": [
+   690,
+   698,
+   679
+  ]
+ },
+ {
+  "id": "shipo",
+  "motion": "收盾反擊",
+  "counts": [
+   608,
+   647,
+   371
+  ]
+ }
+]

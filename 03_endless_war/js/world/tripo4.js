@@ -1,3 +1,4 @@
+import { useFittedRig } from './rig-policy.js';
 import { localWeights } from './tripo4-weights.js';
 import { finishTrim } from './scene-trim.js';
 import { stateBridge } from './pose-transition.js';
@@ -115,11 +116,11 @@ function softenSeams(mesh,key) {
 }
 
 export function softenBeastSkin(root,key) {
-  if(key!=='mini'&&key!=='pao')return;
-  const fit=new URLSearchParams(globalThis.location?.search).get('rig4')==='1';
+  if(key!=='mini'&&key!=='pao'&&key!=='kui')return;
+  const fit=useFittedRig();
   root.traverse(obj=>{
     if(!obj.isSkinnedMesh)return;
-    softenSeams(obj,key);
+    if(key!=='kui')softenSeams(obj,key);
     if(fit)obj.geometry=localWeights(obj.geometry,key);
   });
 }
