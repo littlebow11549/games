@@ -85,7 +85,7 @@ import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } f
 import { Input, lockViewport } from './input.js?v=20261226duo';
 import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261229tf2';
 import { GameAudio } from './audio.js?v=20261226duo';
-import {previewMusic} from './music-preview.js?v=20261226duo';
+import {previewMusic} from './music-preview.js?v=20261229ost1';
 import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261226duo';
 import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261227rush1';
 import { moveEnemyStride, finishEnemyStride, turnEnemyFacing } from './enemy-stride.js?v=20261226duo';

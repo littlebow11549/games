@@ -1,4 +1,4 @@
-// AR-093: the first eleven approved songs, cut to loop, are the default. ?music=old plays the previous ones.
+// The game plays its earlier soundtrack (the user's choice on 2026-12-29). ?music=new plays the eleven AR-093 songs, cut to loop.
 const at=f=>'assets/runtime/audio/music/brave_guy_'+f+'.ogg';
 const corridor=at('bgm22_stage_1_1_school_corridor_ar093_loop_v02');
 export const NEW_MUSIC={
@@ -16,5 +16,5 @@ export const NEW_MUSIC={
   bgm_boss_guan:at('bgm06_boss_guan_ar093_loop_v02'),
 };
 export function previewMusic(manifest,search=globalThis.location?.search??''){
-  return new URLSearchParams(search).get('music')!=='old'?{...manifest,audio:{...manifest.audio,...NEW_MUSIC}}:manifest;
+  return new URLSearchParams(search).get('music')==='new'?{...manifest,audio:{...manifest.audio,...NEW_MUSIC}}:manifest;
 }
