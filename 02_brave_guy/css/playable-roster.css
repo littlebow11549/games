@@ -53,3 +53,6 @@
 @media(prefers-reduced-motion:reduce){#hud:is([data-character="angel"],[data-character="nightmare"]) .act.transform.ready::before{animation:none}}
 /* Skill R now depicts five-point bombardment and a repelling barrier. Native lossless art. */
 #hud[data-character="angel"] .act[data-action="skill3"] .guest-icon{background-image:url('../assets/runtime/pic/icons/brave_guy_ui24_小天使五點結界.webp');background-size:contain;background-position:center!important}
+/* These two carry items as well: their gem sits above the swap and lock keys, clear of the item key. */
+#hud:is([data-character="angel"],[data-character="nightmare"]) .act.transform{right:58px;bottom:288px}
+@media(orientation:landscape) and (max-height:460px){#hud:is([data-character="angel"],[data-character="nightmare"]) .act.transform{right:154px;bottom:224px}}

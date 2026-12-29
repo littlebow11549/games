@@ -9,10 +9,11 @@ export const AILMENTS = Object.freeze({
 });
 const of = (e, id) => e.def.boss ? { ...AILMENTS[id], ...AILMENTS[id].boss } : AILMENTS[id];
 
-export function afflict(e, id) {
-  const a = of(e, id); if (a.as) return void add(e, a.as, a.time);
-  add(e, id, a.time); if (a.stun) e.stun = Math.max(e.stun || 0, a.time);
-  if (a.after) add(e, a.after, a.time + AILMENTS[a.after].time);
+/** linger stretches how long it lasts (items in Little Angel's hands). */
+export function afflict(e, id, linger = 1) {
+  const a = of(e, id), time = a.time * linger; if (a.as) return void add(e, a.as, time);
+  add(e, id, time); if (a.stun) e.stun = Math.max(e.stun || 0, time);
+  if (a.after) add(e, a.after, time + AILMENTS[a.after].time * linger);
 }
 function add(e, id, time) { const had = (e.ail ??= {})[id]; e.ail[id] = { t: Math.max(time, had?.t || 0), next: had?.next ?? AILMENTS[id].every ?? 0 }; }
 /** Runs the clocks. Returns the health lost to worry this step; it never takes the last point, so the finishing blow stays with the player. */

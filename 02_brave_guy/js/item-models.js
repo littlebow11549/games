@@ -3,6 +3,7 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
 import { themedModels } from './item-models-themed.js?v=20261226duo';
+import { ownModels } from './item-models-own.js?v=20261229own1';
 
 const PI = Math.PI, INK = '#1d1426', FONT = '"BG Black","Noto Sans TC",sans-serif';
 const canvas = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; };
@@ -134,7 +135,7 @@ function bucket(b) {
   for (const s of [-1, 1]) b.add(new THREE.SphereGeometry(.036, 12, 8), { k: 'metal', c: '#dfe6ee', at: [.385 * s, .25, 0], o: .012 });
   b.add(tube([[-.385, .25, 0], [-.36, .45, -.05], [-.2, .60, -.09], [0, .65, -.10], [.2, .60, -.09], [.36, .45, -.05], [.385, .25, 0]], .015, 36), { k: 'metal', c: '#dfe6ee', o: .01 }).add(new THREE.CapsuleGeometry(.036, .16, 6, 12), { c: '#ff6f91', at: [0, .648, -.10], r: [0, 0, PI / 2], o: .014 });
 }
-const standees = new Map(), STANDEE = { campus: '紙板人立牌', office: '上班族紙板人立牌' };
+const standees = new Map(), STANDEE = { campus: '05_紙板人立牌', office: '05_上班族紙板人立牌', angel: '06_小天使請稍候立牌' };
 function decoy(b, who = 'campus', line = '上課中', aside = '本人有在聽') {
   const T = standees.get(who), sign = paint(320, 150, (g) => { g.fillStyle = '#c99859'; g.fillRect(0, 0, 320, 150); g.strokeStyle = '#b3813f'; g.lineWidth = 3; for (let i = 0; i < 14; i++) { g.beginPath(); g.moveTo(0, i * 11 + 4); g.lineTo(320, i * 11 + 4); g.stroke(); } g.fillStyle = '#fffaf0'; g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.roundRect(16, 14, 288, 122, 8); g.fill(); g.stroke(); text(g, line, 160, 56, 58, '#24406e'); text(g, aside, 160, 110, 32, '#c24a3a'); });
   const kraft = '#c08a4c'; for (let i = 0; i < 6; i++) b.add(plane(1.3, 1.3), { k: 'paper', c: i % 2 ? '#a97638' : '#d3a264', map: T, alpha: true, at: [0, .16, -.018 * (i + 1)], o: 0 });
@@ -149,8 +150,8 @@ const MODELS = {
   bomb: clock, roll: basketball, slip: bucket, decoy: (b) => decoy(b),
 };
 const TOSSED = [(b) => pencil(b), (b) => eraser(b), notebook, (b) => pencil(b, [0, 0, 0], [0, 0, 0], '#ff7d6e'), (b) => ruler(b)];
-const KINDS = Object.keys(MODELS);
-const SETS = { campus: { ...MODELS, tossed: TOSSED, puddle: { inner: '#d6fbffd8', mid: '#78d8f2c8', outer: '#3f9fe0d8', shore: '#f2ffffee', deep: '#2f86c890' } }, ...themedModels({ lathe, tube, plane, slab, paint, text, decoy }) };
+const KINDS = [...Object.keys(MODELS), 'heal'];
+const SETS = { campus: { ...MODELS, tossed: TOSSED, puddle: { inner: '#d6fbffd8', mid: '#78d8f2c8', outer: '#3f9fe0d8', shore: '#f2ffffee', deep: '#2f86c890' } }, ...themedModels({ lathe, tube, plane, slab, paint, text, decoy }) }; const own = ownModels({ lathe, tube, plane, slab, paint, text, standee: (who) => standees.get(who) }); for (const [set, food] of Object.entries(own.food)) SETS[set].heal = food; Object.assign(SETS, { angel: own.angel, nightmare: own.nightmare });
 const built = new Map();
 const model = (key, build) => { if (!built.has(key)) { const b = bench(); build(b); built.set(key, b.done()); } return built.get(key).clone(); };
 export const itemModel = (kind, set = 'campus') => model(set + kind, SETS[set][kind]);
@@ -182,8 +183,8 @@ export function prepareItems(renderer, set = 'campus') {
   return ready.get(set);
 }
 async function build(renderer, set) {
-  if (STANDEE[set] && !standees.has(set)) standees.set(set, await new THREE.TextureLoader().loadAsync(new URL(`../assets/runtime/pic/items/brave_guy_item05_${STANDEE[set]}.webp`, import.meta.url).href).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }));
-  await document.fonts?.load(`900 40px ${FONT}`, '期限作業簿急件速回最終版第次修改再一其實好卡紙加班特調中在放空').catch(() => {});
+  if (STANDEE[set] && !standees.has(set)) standees.set(set, await new THREE.TextureLoader().loadAsync(new URL(`../assets/runtime/pic/items/brave_guy_item${STANDEE[set]}.webp`, import.meta.url).href).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }));
+  await document.fonts?.load(`900 40px ${FONT}`, '期限作業簿急件速回最終版第次修改再一其實好卡紙加班特調中在放空情勒賓果為你好失望變了忍一下隨便沒關係別人都懂泡無奈我很舊帳緒包袱超重心靈雞湯是福利社').catch(() => {});
   // One model per tick, so entering a stage never stalls on the whole set.
   const rest = () => new Promise((go) => setTimeout(go));
   for (const k of KINDS) { itemModel(k, set); await rest(); } for (let i = 0; i < SETS[set].tossed.length; i++) { tossedModel(i, set); await rest(); } puddleTexture(set);

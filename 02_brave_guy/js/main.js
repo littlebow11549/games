@@ -32,15 +32,15 @@ async function prepareScene(id){
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261227rush1';
 import { NONE as NO_BOON, POINTS as BOON_POINTS, cleanBoons, owed as boonOwed, deal as dealBoons, take as takeBoon, effects as boonEffects, separateRecords } from './boons.js?v=20261229pick3';
 import { askBoon, boonName, warmBoonArt } from './boon-pick.js?v=20261229pick3';
-import { AILMENTS, afflict, tickAilments, ailSpeed, ailHurt, shownAilment } from './ailments.js?v=20261229ail1';
+import { AILMENTS, afflict, tickAilments, ailSpeed, ailHurt, shownAilment } from './ailments.js?v=20261229own1';
 import {createBossNext} from './boss-next.js?v=20261229boss3';
 import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261227rush1';
 import { angelText } from './angel-language.js?v=20261227rush1';
 import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261227rush1';
 import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261227rush1';
-import { createFieldItems, ITEMS, ITEM_STAGES } from './field-items.js?v=20261229ail1';
-import { createItemGuide } from './item-guide.js?v=20261229ail1';
-import { prepareItems } from './item-models.js?v=20261226duo';
+import { createFieldItems, ITEMS, ITEM_STAGES } from './field-items.js?v=20261229own1';
+import { createItemGuide } from './item-guide.js?v=20261229own1';
+import { prepareItems } from './item-models.js?v=20261229own1';
 import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261229pick1';
 import { createPartnerAssist, PARTNERS, HERO_MOVES } from './partner-assist.js?v=20261226assist1';
 import { createGuestCombat } from './guest-combat.js?v=20261227rush1';
@@ -558,13 +558,15 @@ const fieldItems = ITEMS_ON ? createFieldItems({ scene, hero, fx, sfx: name => a
   open: (a, b) => !maze || maze.lineClear(a, b, .2),
   strike: (list, mult, o) => asSource('item', () => tally(list.map(e => damageEnemy(e, mult * plainForm(), { ...o, src: 'item', power: 'skill' })), o.heavy, o.quiet)),
   ready: () => Boolean(itemIcons), notice: (name, extra) => extra ? popup(hero.pos, 3, tr(`收好：${t(name)}`, `Pocketed: ${t(name)}`, `しまった：${t(name)}`), 'good') : itemGuide ? itemGuide.picked() : popup(hero.pos, 3, tf('撿到：{0}', t(name)), 'good'),
-  full: () => itemGuide?.full(), tag: ITEM_UI ? () => itemGuide.tag() : null }) : null;
+  full: () => itemGuide?.full(), tag: ITEM_UI ? kind => itemGuide.tag(kind) : null,
+  whole: () => itemGuide ? itemGuide.whole() : popup(hero.pos, 2.6, tr('血還是滿的', 'Health is full', '体力は満タン'), 'guard'),
+  mend(share) { const was = hero.hp; hero.hp = Math.min(hero.maxHp, hero.hp + Math.round(hero.maxHp * share)); popup(hero.pos, 3.6, `+${Math.round(hero.hp - was)} HP`, 'good heal'); fx.ring(hero.pos, .4, 3, 0x9dff7a, .5); audio.sfx('ui_confirm'); } }) : null;
 // 道具說明卡、用途字、落點範圍：正式外觀；?itemui=old 看回舊版
 const itemGuide = ITEM_UI && fieldItems ? createItemGuide({ art: new URLSearchParams(location.search).get('itemart') !== 'old', scene, hero, items: fieldItems, specs: ITEMS, tr, name: () => t(fieldItems.name || ''), icons: () => itemIcons,
   known: id => save.tips.includes(id), learn: id => { if (!save.tips.includes(id)) { save.tips.push(id); writeSave(); } },
   touch: () => touchUi, still: () => reducedBattleMotion.matches, say: text => popup(hero.pos, 2.8, text, 'good item-word') }) : null;
 const plainForm = () => hero.form === 'brave' ? 1 : 1.9; // 平常型態的拳頭很弱，道具與助陣不能跟著變弱
-const itemsActive = () => Boolean(fieldItems?.active) && !guest();
+const itemsActive = () => Boolean(fieldItems?.active);
 const bondActive = () => ITEMS_ON && Boolean(ITEM_STAGES[stage().id]);
 const assistFoes = () => enemies.filter(e => alive(e) && !e.fly && !e.untouchable && !e.castInvuln);
 // 操作小天使或惡夢超人時，換主角、勇氣超人來幫忙；招式與特效都用他自己原本的
@@ -577,7 +579,7 @@ const partnerAssist = createPartnerAssist({ scene, hero, pos: angel.pos, skills:
   place(name) { const v = angel.vis?.[name]; if (!v || v === angel.visual) return; angel.visual = v; for (const x of Object.values(angel.vis)) x.root.visible = x === v; v.play('idle'); } });
 function startItems(id) {
   if (!fieldItems) return;
-  bond.reset(); fieldItems.start(guest() ? null : id); itemIcons = null; delete $('btn-item').dataset.item;
+  bond.reset(); fieldItems.start(id, guest() ? hero.character : 'brave'); itemIcons = null; delete $('btn-item').dataset.item;
   const theme = fieldItems.theme; if (theme) prepareItems(renderer, theme).then(icons => { if (fieldItems.theme === theme) itemIcons = icons; }).catch(err => console.warn('items', err));
   boolIfChanged($('bond'), 'hidden', !bondActive()); $('hud').classList.toggle('with-bond', bondActive());
 }
@@ -1838,7 +1840,7 @@ function damageEnemy(e, mult, o = {}) {
     if (o.stun) e.stun = Math.max(e.stun, o.stun);
   }
   const killed = e.hp <= 0;
-  if (o.ail && !killed) afflict(e, o.ail);
+  if (o.ail && !killed) afflict(e, o.ail, o.linger);
   if (killed) {
     e.state = 'dead';
     updateLockMarker(0); // Release the killed target in the damage event, even during hitstop.
