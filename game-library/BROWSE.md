@@ -60,6 +60,9 @@
 - [沿用場景材質的載入動畫與目的地指示](../game-library/records/shared-load-frames/record.json) · 筆記
 - [有號遮罩分離邊光與場景景深](../game-library/records/signed-focus-mask/record.json) · 筆記
 - [骨架表面漸細毛束](../game-library/records/skinned-taper-locks/record.json) · 筆記
+- [天際行者｜日系動畫直向試作，退件](../game-library/records/skybound-anime-phone-retired/record.json) · 原件 · [下載](../game-library/records/skybound-anime-phone-retired/asset.png)
+- [天際行者｜動畫雲層試作，停用](../game-library/records/skybound-anime-sky-retired/record.json) · 原件 · [下載](../game-library/records/skybound-anime-sky-retired/asset.png)
+- [天際行者｜日系動畫橫向試作，退件](../game-library/records/skybound-anime-wide-retired/record.json) · 原件 · [下載](../game-library/records/skybound-anime-wide-retired/asset.png)
 - [E55 喵大師三視角、直橫向及飛行驗收](../game-library/records/skybound-camera-20261229/record.json) · 筆記
 - [天際行者｜遠望天門的御劍方向](../game-library/records/skybound-cloud-gate/record.json) · 原件 · [下載](../game-library/records/skybound-cloud-gate/asset.png)
 - [天際行者｜五人飛行封面定稿](../game-library/records/skybound-cover-v3/record.json) · 原件 · [下載](../game-library/records/skybound-cover-v3/asset.png)

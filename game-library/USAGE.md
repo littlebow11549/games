@@ -159,9 +159,12 @@
 | E55 | 喵大師三視角循環及直橫向 | - | skybound-camera-20261229 | 不適用 | 適用 | 適用 | 適用 | 製作 | 適用 | 天際行者 SR-02a 參照喵來神掌選項、V 及觸控切換，探索類取鏡位退讓與轉屏驗收，固定棋盤不套用。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M32 | 銀藍水花與立體切面字標參考 | - | skybound-logo-guide | 適用 | 適用 | 適用 | 適用 | 製作 | 適用 | 各作取對比與字體厚度。只收到內嵌參考，另設自有品牌字形，不移植異作標誌。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M33 | 劍仙近景分享圖退件 | - | skybound-xian-close-retired | 不適用 | 研究 | 研究 | 研究 | 研究 | 不適用 | 人物搶去場景層次，動作類可對照取景，棋盤與庭院不套用。只供追溯。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
-| M34 | 玩家指定一體的天際行者字標 | - | skybound-title-master | 適用 | 適用 | 適用 | 適用 | 製作 | 適用 | 繁中採用完整原圖，其他語系同一張圖取劍。其餘遊戲僅用定位與保存方式。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M34 | 玩家指定一體的天際行者字標 | - | skybound-title-master | 適用 | 適用 | 適用 | 適用 | 研究 | 適用 | SR-05.3 重新討論。舊提案曾採用完整原圖，其他語系同一張圖取劍。其餘遊戲僅用定位與保存方式。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M35 | 分離細劍退件 | - | skybound-sword-draft-retired | 研究 | 研究 | 研究 | 研究 | 研究 | 研究 | 跨作對照把圖案拆離字標導致的留白與輪廓問題。此劍退出遊戲與選單。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M36 | 御劍天門試作 | - | skybound-cloud-gate | 研究 | 適用 | 適用 | 適用 | 研究 | 研究 | 動作遊戲查天空、瀑布和高低層次，棋盤與庭院僅查色溫。主景改為台北。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | E56 | 多語共用圖案 | - | skybound-wordmark-20261229 | 適用 | 適用 | 適用 | 適用 | 製作 | 適用 | 各作可共用相同原件及比例驗收，本案繁英日三語同源測試已完成。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
-| M37 | 劍仙飛越台北桌面 | - | skybound-taipei-wide | 適用 | 適用 | 適用 | 適用 | 研究 | 適用 | 各作只取留白與剪影驗收。天際行者退回原畫風，改日系動畫。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M37 | 劍仙飛越台北桌面 | - | skybound-taipei-wide | 適用 | 適用 | 適用 | 適用 | 研究 | 適用 | 各作只取留白與剪影驗收。天際行者退回原畫風及後續動畫稿。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M38 | 直幅台北與御劍 | - | skybound-taipei-phone | 適用 | 適用 | 適用 | 適用 | 研究 | 適用 | 各作可使用裝置轉向、獨立畫幅與按鍵留白檢查。天際行者保留退件對照。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M39 | 日系動畫橫向試作，退件 | - | skybound-anime-wide-retired | 研究 | 研究 | 研究 | 研究 | 研究 | 研究 | 供跨作對照人物尺度與城市可讀性。原圖已退，勿採用。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M40 | 日系動畫直向試作，退件 | - | skybound-anime-phone-retired | 研究 | 研究 | 研究 | 研究 | 研究 | 研究 | 供跨作查獨立手機構圖。原圖已退，勿採用。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M41 | 動畫雲層試作，停用 | - | skybound-anime-sky-retired | 研究 | 研究 | 研究 | 研究 | 研究 | 研究 | 各作僅對照大氣層次。原圖已退，勿採用。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
