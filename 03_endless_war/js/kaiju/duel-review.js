@@ -276,7 +276,7 @@ export async function reviewLayer(key,surface) {
 }
 
 export function revisedDuelLayer(battle,still){
-  if(typeof location==='undefined'||new URLSearchParams(location.search).get('auditReview')!=='3')return null;
+  if(typeof location==='undefined'||new URLSearchParams(location.search).get('auditReview')==='0')return null;
   const {v}=battle, images={};
   let alive=true, canvas, active;
   const prime=key=>atlas(key).then(image=>{if(alive)images[key]=image}).catch(()=>{});

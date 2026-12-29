@@ -303,7 +303,7 @@ export class InkArts extends InkFx {
     // Only the six requested casts. Leave approved pairs, beast forms,
     // common skills and free-standing wing/tail layers alone.
     const review = b.auditReview ?? (typeof location !== 'undefined' &&
-      new URLSearchParams(location.search).get('auditReview') === '3');
+      new URLSearchParams(location.search).get('auditReview') !== '0');
     const revise = review === 3 || review === true;
     const near = (r) => foes.filter((f) => !f.dead && Math.hypot(f.x - x, f.z - z) <= r);
     // 白芷與月璃的編排自帶聖印；有守護獸法陣時改用法陣，不再疊聖印。

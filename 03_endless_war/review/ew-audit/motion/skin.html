@@ -3,16 +3,16 @@
 <style>
 *{box-sizing:border-box}body{background:#0b1019;color:#e7f1ff;max-width:1010px;margin:0 auto;font:16px/1.68 system-ui,sans-serif;padding:20px}nav,header{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}h1{font-size:clamp(24px,5vw,36px);margin:24px 0 6px}h2{font-size:19px;margin:0}a,b{color:#87f4dd}strong{color:#ffd783}small,p{color:#b6c8df}section{margin:20px 0 42px;border-top:1px solid #354556;padding-top:18px}img{display:block;width:100%;height:auto;background:#142235}figure{margin:12px 0}figcaption{display:grid;grid-template-columns:1fr 1fr;text-align:center;background:#172336;padding:8px 0}p{margin:10px 0}header a{font-size:14px} @media print{body{padding:0}section{break-inside:avoid;margin:12px 0}img{max-height:66vh;object-fit:contain}nav{display:none}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
-<nav><a href="./?bones=1">← 骨架與慢動作</a><a href="../../../?auditMotion=1&amp;lang=zh-Hant">試玩動作修正 ↗</a></nav>
+<nav><a href="./?bones=1">← 骨架與慢動作</a><a href="../../../?lang=zh-Hant">正式遊戲 ↗</a></nav>
 <h1>關節與蒙皮複查</h1>
-<p>取自遊戲 3D 模型的同姿勢對照。左邊為原版，右邊為試玩版。六名主角共取樣 75 條指令、525 個時間點。「最大拉長」是網格單邊相對綁定姿勢增加的長度，取全身最高值。點圖可放大。</p>
+<p>取自遊戲 3D 模型的同姿勢對照。左邊為原版，右邊為正式版。六名主角共取樣 75 條指令、525 個時間點。「最大拉長」是網格單邊相對綁定姿勢增加的長度，取全身最高值。點圖可放大。</p>
 <main></main>
 <script type="module">
 const main=document.querySelector('main');
 const heroes=await fetch('skin.json').then(r=>r.json());
 function show(id,title,description,link){
  const el=document.createElement('section');el.id=id;
- el.innerHTML='<header><h2>'+title+'</h2><a href="'+link+'">查看動作 ↗</a></header><p>'+description+'</p><figure><figcaption><strong>原版</strong><b>修正候選</b></figcaption><a href="skin/'+id+'.png"><img alt="'+title+'" src="skin/'+id+'.png"></a></figure>';
+ el.innerHTML='<header><h2>'+title+'</h2><a href="'+link+'">查看動作 ↗</a></header><p>'+description+'</p><figure><figcaption><strong>原版</strong><b>正式版</b></figcaption><a href="skin/'+id+'.png"><img alt="'+title+'" src="skin/'+id+'.png"></a></figure>';
  main.append(el);
 }
 for(const [id,name,note] of [

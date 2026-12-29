@@ -11,27 +11,19 @@ fs.mkdirSync(out,{recursive:true});
  p.setDefaultTimeout(18000);
  const base=process.argv[2]+'/review/ew-audit/?v=3';
  await p.goto(base+'#pilot');
- await p.waitForSelector('a.source[href^="blob:"]');
- const source=await p.evaluate(()=>{
-   const c=document.querySelector('.player canvas');
-   const old=document.querySelector('.player img');
-   const ref=document.createElement('canvas');ref.width=c.width;ref.height=c.height;
-   ref.getContext('2d').drawImage(old,0,0);
-   const data=v=>new Uint32Array(v.getContext('2d').getImageData(0,0,c.width,c.height).data.buffer);
-   const a=data(ref),b=data(c);let changes=0;
-   for(let j=0;j<a.length;j++)if(a[j]!==b[j]){
-     if(j/c.width<80||j/c.width>730)throw Error('Background mismatch');
-     changes++;
-   }
-   return [c.toDataURL(),changes,c.width,c.height];
- });
- console.log('new pixels',...source.slice(1));assert(source[1]>100000);
- fs.writeFileSync(out+'/Bifang.png',Buffer.from(source[0].split(',')[1],'base64'));
+ await p.waitForSelector('article img');
+ assert.equal(await p.locator('#grid article').count(),2);
+ for(const card of await p.locator('#grid article').all()){
+  await card.evaluate(e=>e.scrollIntoView({block:'center'}));await card.locator('img').nth(1).waitFor();
+  await card.evaluate(e=>Promise.all([...e.querySelectorAll('img')].map(img=>img.decode())));
+  assert.match(await card.getAttribute('data-id'),/avatar_shipo|cg16_brief/);
+ }
+ await p.evaluate(()=>scrollTo(0,0));
  const snap=async name=>p.screenshot({path:out+'/'+name+'.jpg',quality:92});
  await snap('desktop');
  await p.setViewportSize({width:390,height:844});await snap('mobile');
- await p.locator('.choices button').last().click();assert.equal(await p.locator('.player img:visible').count(),0);
- await p.click('#grid .maximize');await p.waitForSelector('#detail a.source[href^="blob:"]');await p.click('#close');
+ await p.locator('#grid article').first().locator('.choices button').last().click();assert.equal(await p.locator('#grid article').first().locator('.player img:visible').count(),1);
+ await p.click('#grid .maximize');await p.waitForSelector('#detail a.source[href*="avatar_shipo"]');await p.click('#close');
  await p.click('a[href="#fixes"]');await p.waitForSelector('canvas');
  assert.match(await p.innerText('#done'),/0 \/ 10/);
  const prev=process.argv[4]?JSON.parse(fs.readFileSync(process.argv[4])):{schema:'ew.studio.1',records:{'kaiju-bifang-big':{state:'fix',note:'prior',time:''}}};

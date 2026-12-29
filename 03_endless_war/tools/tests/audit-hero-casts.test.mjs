@@ -76,7 +76,7 @@ test('海瀾捲浪跟隨攻擊朝向與長寬，雙人保留裂地，暫停定�
 test('遊戲網址開關可由檢視台顯式覆寫，尊重減少動態與中途重播', () => {
   const previous = globalThis.location;
   try {
-    globalThis.location = { search: '?auditReview=3&circle=old' };
+    globalThis.location = { search: '?circle=old' };
     const { scene, ink, cue } = play('hailan_ult');
     const wave = scene.getObjectByName('TidalSurge');
     assert.ok(wave);

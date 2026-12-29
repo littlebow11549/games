@@ -1,7 +1,7 @@
 import { auditOn, detailMaterial } from './scene-audit.js';
 import { auditSource } from './terrain-art.js';
 import { startPose, soleSamples, supportFoot } from './pose-transition.js';
-import { repairHeroSkin, auditMotion, capturePose, discardPose, advancePose, polishMotion, settleMazeActor } from './hero-pose.js';
+import { repairHeroSkin, releasedMotion, auditMotion, capturePose, discardPose, advancePose, polishMotion, settleMazeActor } from './hero-pose.js';
 import { lightHero, spiritInk } from '../combat/spirit-effects.js';
 import { castClips,castCue } from './cast-motion.js';
 // Optional 1-1 visual layer. The dungeon, collision, input and combat still own gameplay.
@@ -490,7 +490,7 @@ function mazeCue(style,cue) {
   if(cue.name==='ult' && style==='moon' && cue.miracle) clip='revive_prayer';
   return clip ? [clip,0,Infinity,.07] : null;
 }
-export function enableHero(hero, data, review = false, motion = false, candidate = auditMotion) {
+export function enableHero(hero, data, review = false, motion = false, candidate = releasedMotion) {
   const m = hero.mesh;
   const cached = m.userData.artHero;
   if (data && cached && cached.review !== review) {

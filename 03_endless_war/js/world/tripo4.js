@@ -1,6 +1,6 @@
 import { finishTrim } from './scene-trim.js';
 import { stateBridge } from './pose-transition.js';
-import { auditMotion } from './hero-pose.js';
+import { releasedMotion } from './hero-pose.js';
 // The rig owns only geometry and state sampling. No timers or combat events.
 import * as T from 'three';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
@@ -119,7 +119,7 @@ export function softenBeastSkin(root,key) {
 }
 
 const clamp=x=>Math.max(0,Math.min(1,x));
-export function make(key,fallback,candidate=auditMotion) {
+export function make(key,fallback,candidate=releasedMotion) {
   const asset=assets.get(key);
   if(!asset) return fallback();
   const root=clone(asset.scene);

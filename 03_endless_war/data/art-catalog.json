@@ -13,8 +13,8 @@
   "icon_skill_weiyan_featherkick"
  ],
  "totals": {
-  "bytesSource": 175946426,
-  "bytesRuntime": 12312012
+  "bytesSource": 173394159,
+  "bytesRuntime": 12358826
  },
  "items": [
   {
@@ -1529,13 +1529,13 @@
    "id": "avatar_shipo",
    "kind": "avatar",
    "runtime": "assets/runtime/pic/portraits/avatar_shipo.webp",
-   "source": "assets/source/pic/sheet/endless_war_sheet06_shipo_v3_textless.png",
+   "source": "assets/source/pic/ar119/avatar_shipo.png",
    "px": [
-    128,
-    128
+    384,
+    384
    ],
-   "bytesSource": 4408943,
-   "bytesRuntime": 5302,
+   "bytesSource": 1856676,
+   "bytesRuntime": 52116,
    "status": "現役"
   },
   {

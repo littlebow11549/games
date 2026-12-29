@@ -70,22 +70,22 @@ function describe(c){
   $('title').textContent=row.nameZh+'　'+(c?.label||'無內嵌動畫');
   if(!c){$('stats').innerHTML='';$('info').textContent='請切換至完整片段。';return;}
   const pair=(!file||paired(file))&&!c.raw;
-  $('stage').classList.toggle('dual',pair);$('right').hidden=!pair;
-  $('left').textContent=pair?'現行':c.raw?'GLB 原片':'模型片段';
+  $('stage').classList.toggle('dual',pair);$('right').hidden=!pair;$('right').textContent=file==='ar114/xuangui.glb'?'流暢度候選':'正式版';
+  $('left').textContent=pair?'更新前':c.raw?'GLB 原片':'模型片段';
   let stats;
   if(c.combo){
     const before=row.before.stress,after=row.after.stress;
     $('info').textContent='先看快速連擊，再看受擊後切閃避。下列數字是另外連續打斷 80 次的最大值，排除刻意瞬切的命中姿勢。';
-    stats=[['切換首幀・現行',deg(before.delta.degrees)],['切換首幀・候選',deg(after.delta.degrees)],['同時播放',before.active+' → '+after.active]];
+    stats=[['切換首幀・更新前',deg(before.delta.degrees)],['切換首幀・更新後',deg(after.delta.degrees)],['同時播放',before.active+' → '+after.active]];
   }else if(c.raw){
     $('info').textContent='檔案原始動畫。未裁切或套用實戰速度。';
     stats=[['片段長度',c.sec+' s'],['軌道',c.tracks],['來源',def.model]];
   }else{
     $('info').textContent=(c.event?'使用遊戲指令播放，前後加入待機以觀察過渡。':'按完整時長播放，未套用戰鬥裁切或特效。')+
-      ' 現行最大轉角出現在 '+(c.peak.bone.replace(/^mixamorig/,'')||'無轉動')+'。'+
+      ' 更新前最大轉角出現在 '+(c.peak.bone.replace(/^mixamorig/,'')||'無轉動')+'。'+
       (c.seam?' 循環首尾差 '+deg(c.seam.degrees)+(pair?' → '+deg(c.after.seam.degrees):'')+'。':'')+
       (c.name.startsWith('QA_')?' 這是驗證片段，相柳實戰使用程式姿態。':'');
-    stats=[['現行單步',deg(c.peak.degrees)],pair?['候選單步',deg(c.after.peak.degrees)]:['軌道',c.tracks],['時長',c.sec+' s']];
+    stats=[['更新前單步',deg(c.peak.degrees)],pair?['更新後單步',deg(c.after.peak.degrees)]:['軌道',c.tracks],['時長',c.sec+' s']];
   }
   $('stats').innerHTML=stats.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
 }

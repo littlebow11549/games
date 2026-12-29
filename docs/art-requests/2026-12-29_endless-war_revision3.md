@@ -1,7 +1,7 @@
-# AR-119 無盡之戰｜畢方大招單張試稿
+# AR-119 無盡之戰｜石破正式更新
 
-2026-12-29。原先十張計畫已撤回。依最新回覆只重試畢方大招，沿用「破曉」的暖白羽、橙紅火冠與深青飛羽。原版火焰漩渦、紫紅雲、城樓、水面作底，鳥身及輪廓邊緣採局部新圖。禁止把灰底版或其他過場一併套入。只在檢視台 #pilot 複審，遊戲與試玩皆不換插圖。
+2026-12-29 最終指示優先。畢方試稿撤下，既有歷史檔案留存。除石破外，所有遊戲插畫沿用原檔。中央美術依成年 V4 及中性立繪製作，無付費建模。
 
-- 原版 assets/runtime/pic/strikes/bifang-big.webp。風格參考與圖層原稿在 03_endless_war/assets/source/pic/ar119/。新圖使用對話內參考及遊戲原圖以圖像工具製作，保留 1774×887。禁止以圖層取代合成結果。
-- 檢視站 revisions/bird.js 在原版上合成，保留輪廓以外的像素。可於檢視頁開啟合成 PNG。比對見 [上原版、下試稿](../../03_endless_war/review/ew-audit/revisions/proof/bifang.jpg)。
-- tools/tests/audit-review3.cjs 檢查上下固定區域的原版像素及兩項切換。原始審核和試稿決策獨立，仍待熊隊長確認。
+- avatar_shipo.png 為透明頭像原稿，遊戲圖 384×384。保留琥珀眼、黑短髮、粗眉、方下顎、黃兜帽與岩甲。
+- shipo-brief-overlay.png 為 5-2 簡報局部修正版的原始圖層。只合成右側石破頭部，禁止整張直接取代。工具 tools/art/shipo-brief.cjs 使用原圖作底，輸出 941×1672 無損 WebP，逐像素核對，28,544 個變動像素均在指定區內。
+- 原稿於 03_endless_war/assets/source/pic/ar119，更新前素材於 review/ew-audit/revisions/art/prior。審核 ID 沿用 v3/ 前綴。官方插畫清單及遊戲預載同步更新，驗證預載 1,033 項只有兩張改變。
