@@ -1,3 +1,7 @@
+import { auditOn, detailMaterial } from '../world/scene-audit.js';
+import { readDetail } from '../world/scene-trim.js';
+import { poseBridge } from '../world/pose-transition.js';
+import { auditMotion } from '../world/hero-pose.js';
 import * as THREE from 'three';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
 
@@ -29,7 +33,7 @@ function alignBone(b, child, to) {
   b.updateWorldMatrix(false,true);
 }
 // Two-bone IK keeps segment lengths fixed and lets the planted leg stay put.
-function reach(a,b,c,target,pole) {
+function reach(a,b,c,target,pole,previous) {
   if (!a || !b || !c) return;
   const start = a.getWorldPosition(V()), mid = b.getWorldPosition(V()), end = c.getWorldPosition(V());
   const A = start.distanceTo(mid), B = mid.distanceTo(end);
@@ -40,6 +44,13 @@ function reach(a,b,c,target,pole) {
   if (pole) bend.lerp(pole.clone().addScaledVector(line,-pole.dot(line)).normalize().multiplyScalar(Math.max(.04,bend.length())),.68);
   if (bend.lengthSq()<1e-6) bend = UP.clone().cross(line);
   if (bend.lengthSq()<1e-6) bend.set(1,0,0);
+  if(previous){
+    // Transport the prior bend onto the next reach plane. This prevents a
+    // pole crossing at the top of the throw from reversing the elbow.
+    const p=previous.clone().addScaledVector(line,-previous.dot(line));
+    if(p.lengthSq()>1e-5)bend.normalize().lerp(p.normalize(),.72);
+    previous.copy(bend).normalize();
+  }
   const along = (A*A-B*B+len*len)/(2*len);
   const knee = start.clone().addScaledVector(line,along).addScaledVector(bend.normalize(),Math.sqrt(Math.max(0,A*A-along*along)));
   const goal = start.clone().addScaledVector(line,len);
@@ -116,7 +127,9 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
   const makeRenderer = deps.makeRenderer ?? (() => new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' }));
   const load = deps.load ?? (url => new GLTFLoader().loadAsync(url));
   let renderer, scene, camera, canvas, mixer, gltf, frameWidth, frameHeight, disposed = false;
-  let defeated = false, activeAction, signature = null, rock;
+  const candidate=deps.candidate ?? auditMotion;
+  let bridge;
+  let defeated = false, activeAction, signature = null, rock, mineral;
   const bones = new Map();
   const find = id => bones.get(id);
   function resetSignature() {
@@ -131,6 +144,7 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
   }
   function playSignature(kind) {
     if (disposed || !gltf || reduce || !SIGNATURE_MOVES[player?'p':'c']?.[kind]) return false;
+    bridge?.start(.085); bridge?.restore();
     resetSignature();
     const def = SIGNATURE_MOVES[player?'p':'c'][kind];
     signature = { kind, def, elapsed:0, pose:new Map(), lastAnchor:null };
@@ -156,7 +170,8 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
       signature.footQ = find('L_Foot')?.getWorldQuaternion(Q());
       signature.hand = find('R_Hand')?.getWorldPosition(V());
       if (!rock) {
-        rock = new THREE.Mesh(new THREE.IcosahedronGeometry(.091,0),new THREE.MeshStandardMaterial({color:0x80624b,roughness:.98}));
+        const base = new THREE.MeshStandardMaterial({color:0x80624b,roughness:.98});
+        rock = new THREE.Mesh(new THREE.IcosahedronGeometry(.091,0),mineral ? detailMaterial(base,'basalt',mineral,.62) : base);
         rock.scale.set(1, .83,.94); scene.add(rock); rock.visible=false;
       }
       slot.dataset.modelClip = kind === 'big' ? 'stomp' : 'rock-throw';
@@ -179,7 +194,12 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
     s.elapsed=Math.min(s.def.ms,s.elapsed+dt);
     const t=s.elapsed;
     if (player) {
+      if (candidate && s.wings) for (const [bone,q] of s.wings) bone.quaternion.copy(q);
       mixer?.update(dt/1000);
+      if(candidate){
+        s.wings??=['bone_10','bone_22'].map(find).filter(Boolean).map(bone=>[bone,Q()]);
+        for(const [bone,q] of s.wings) q.copy(bone.quaternion);
+      }
       const [dip,dart,pitch] = poseAt(t, s.kind === 'big'
         ? [[0,0,0,0],[225,-.15,-.026,.19],[390,-.09,-.014,.14],[480,.006,.075,-.17],[610,.027,.055,-.08],[795,0,.016,-.02],[1050,0,0,0]]
         : [[0,0,0,0],[190,-.035,-.025,.08],[320,.018,.065,-.10],[515,0,.025,0],[760,0,0,0]]);
@@ -216,12 +236,13 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
         const [lift,ext,lean,bank] = poseAt(t,[[0,0,0,0,0],[225,-.23,.14,.48,-.06],[470,.31,-.11,-.34,.08],[650,.13,.37,.29,-.09],[820,.07,.24,.17,-.05],[1040,0,0,0,0]]);
         worldRotation(find('Waist'),side,lean);
         const goal = s.hand.clone().addScaledVector(UP,lift).addScaledVector(fwd,ext).addScaledVector(side,bank);
-        reach(find('R_Upperarm'),find('R_Forearm'),find('R_Hand'),goal,side.clone().addScaledVector(UP,.35));
+        reach(find('R_Upperarm'),find('R_Forearm'),find('R_Hand'),goal,side.clone().addScaledVector(UP,.35),candidate?(s.elbow??=V()):null);
         rock.visible = t>=205 && t<s.def.cue;
         if (rock.visible) rock.position.copy(find('R_Hand').getWorldPosition(V())).addScaledVector(UP,-.016);
       }
     }
     if (s.elapsed >= s.def.ms) {
+      bridge?.start(.12);
       resetSignature();
       delete slot.dataset.signature;
     }
@@ -264,18 +285,30 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
         camera.updateProjectionMatrix();
       }
       if (!resized && !mixer && !signature && slot.classList.contains('has-model')) return;
-      if (signature) animateSignature(dt);
+      const wasSignature=!!signature;
+      if (signature) {
+        bridge?.restore();
+        animateSignature(dt);
+      }
       else if (mixer) {
         const state = defeated ? 'fall' : slot.classList.contains('hit') ? 'hurt' : (slot.classList.contains('lunge-c') || slot.classList.contains('lunge-p')) ? 'slash' : 'idle';
         const action = actions.get(state) ?? actions.get('idle');
         if (action && action !== activeAction) {
           slot.dataset.modelClip = action.getClip().name;
-          activeAction?.fadeOut(.12);
-          action.reset().setEffectiveWeight(1).fadeIn(.12).play();
+          if(bridge){
+            if(activeAction)bridge.start(.095);
+            bridge.restore();
+            mixer.stopAllAction();
+            action.reset().setEffectiveWeight(1).play();
+          } else {
+            activeAction?.fadeOut(.12);
+            action.reset().setEffectiveWeight(1).fadeIn(.12).play();
+          }
           activeAction = action;
         }
-        mixer.update(dt / 1000);
+        bridge?.restore(); mixer.update(dt / 1000);
       }
+      bridge?.render(wasSignature&&!signature?0:dt/1000);
       renderer.render(scene, camera);
       slot.classList.add('has-model');
     } catch {
@@ -294,7 +327,9 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
     canvas.setAttribute('aria-hidden', 'true');
     canvas.addEventListener('webglcontextlost', dispose);
     slot.appendChild(canvas);
-    const loaded = await load(url.href);
+    const stone = key==='zhuyan' && auditOn() ? readDetail('basalt') : null;
+    const [loaded, tile] = await Promise.all([load(url.href),stone]);
+    mineral = tile;
     if (disposed) { disposeTree(loaded.scene); return false; }
     gltf = loaded;
     gltf.scene.traverse(o => {
@@ -312,8 +347,8 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
     spin.add(feet);
     scene = new THREE.Scene();
     scene.add(spin, new THREE.HemisphereLight(0xe1ebff, 0x59473f, slug === 'zhuyan' ? 1.30 : 1.9));
-    const key = new THREE.DirectionalLight(0xffddad, 2.25);
-    key.position.set(-3, 4, 4); scene.add(key);
+    const keyLight = new THREE.DirectionalLight(0xffddad, 2.25);
+    keyLight.position.set(-3, 4, 4); scene.add(keyLight);
     const cool = new THREE.DirectionalLight(0x91c9ff, slug === 'zhuyan' ? 1.55 : 1.05);
     cool.position.set(2, 2, -3); scene.add(cool);
     camera = new THREE.OrthographicCamera(-.8, .8, .65, -.65, .1, 15);
@@ -345,6 +380,7 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
       }
       if (actions.size === 0) mixer = null;
     }
+    if(candidate && mixer)bridge=poseBridge(spin,spin);
     tick();
     return !disposed;
   }).catch(() => { dispose(); return false; });

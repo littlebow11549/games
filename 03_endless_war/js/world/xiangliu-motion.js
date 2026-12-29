@@ -1,3 +1,5 @@
+import { stateBridge } from './pose-transition.js';
+import { auditMotion } from './hero-pose.js';
 // AR-052 maze rig. Poses are offsets from the native bind pose, in the
 // creature's coordinate system (+Z towards its target). AI owns the root.
 import { Euler, Quaternion } from 'three';
@@ -11,7 +13,7 @@ const wave = Math.sin;
 // answers, then the last three unfurl to the right for the final chorus.
 const order = [0,1,5,2,6,3,7,4,8];
 
-export function createXiangliuMotion(model) {
+export function createXiangliuMotion(model,candidate=auditMotion) {
   const nodes = new Map();
   model.updateMatrixWorld(true);
   model.traverse(node => { if (node.isBone) nodes.set(node.name,node); });
@@ -40,6 +42,7 @@ export function createXiangliuMotion(model) {
   });
   if (!body || !tail || chains.some(c=>!c.base||!c.mid||!c.end||!c.face)) return null;
 
+  const bridge=candidate?stateBridge(model):null;
   let clock=0, glide=0, injury=0, sink=0, hit=false, first=true, opacity=1;
   const materials=new Set();
   model.traverse(o=>{ if(o.isMesh) for(const m of [o.material].flat()) materials.add(m); });
@@ -47,6 +50,7 @@ export function createXiangliuMotion(model) {
   for(const m of materials) { m.transparent=true; m.depthWrite=true; }
 
   return function pose(f,dt,moving,behind,reduced) {
+    bridge?.enter(f.down?'down':f.flash>0?'hit':/^(windup|multi|recover)$/.test(f.state)?f.atk.id:'free');
     const count=f.def.phases[f.phase].heads;
     if (first) opacity=behind ? .36 : 1;
     opacity+=((behind ? .36 : 1)-opacity)*(1-Math.exp(-26*dt));
@@ -148,6 +152,7 @@ export function createXiangliuMotion(model) {
       face.turn(.29*curl+(.1*drift-.15*listen)*life+.30*tuck,
         (.16*look+.19*ripple-side*.19*listen)*life, .13*drift*life+.15*side*tuck);
     }
+    bridge?.finish(dt,multi || (returning && elapsed<.05) || (winding && progress>.95));
     first=false;
   };
 }

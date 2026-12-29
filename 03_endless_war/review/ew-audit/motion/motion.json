@@ -3381,7 +3381,7 @@
       "name": "first",
       "sec": 0.3,
       "peak": {
-       "degrees": 81.81,
+       "degrees": 55.43,
        "bone": "mixamorigRightHand"
       }
      },
@@ -3390,7 +3390,7 @@
       "name": "second",
       "sec": 0.3,
       "peak": {
-       "degrees": 80.79,
+       "degrees": 55.15,
        "bone": "mixamorigLeftHand"
       }
      },
@@ -3470,7 +3470,7 @@
     "stress": {
      "delta": {
       "degrees": 0,
-      "bone": "mixamorigRightForeArm"
+      "bone": "mixamorigRightHand"
      },
      "frame": {
       "degrees": 11.26,
@@ -3492,14 +3492,14 @@
        "cut": false,
        "to": "first",
        "initial": 0,
-       "step": 10.27
+       "step": 9.66
       },
       {
        "from": "first",
        "cut": false,
        "to": "first",
        "initial": 0,
-       "step": 8.66
+       "step": 8.15
       },
       {
        "from": "first",
@@ -3534,28 +3534,28 @@
        "cut": false,
        "to": "arrival",
        "initial": 0,
-       "step": 8.82
+       "step": 8.99
       },
       {
        "from": "arrival",
        "cut": false,
        "to": "second",
        "initial": 0,
-       "step": 6.67
+       "step": 5.85
       },
       {
        "from": "second",
        "cut": false,
        "to": "fan",
        "initial": 0,
-       "step": 6.73
+       "step": 7
       },
       {
        "from": "fan",
        "cut": false,
        "to": "fan",
        "initial": 0,
-       "step": 5.67
+       "step": 5.91
       },
       {
        "from": "fan",
@@ -3583,14 +3583,14 @@
        "cut": false,
        "to": "invoke",
        "initial": 0,
-       "step": 6.88
+       "step": 6.99
       },
       {
        "from": "invoke",
        "cut": false,
        "to": "idle",
        "initial": 0,
-       "step": 1.62
+       "step": 1.64
       }
      ]
     }
@@ -3609,6 +3609,28 @@
       "degrees": 0,
       "bone": "mixamorigRightForeArm"
      }
+    },
+    {
+     "name": "first",
+     "sec": 1,
+     "tracks": 17,
+     "derived": false,
+     "peak": {
+      "degrees": 20.18,
+      "bone": "mixamorigRightHand"
+     },
+     "seam": null
+    },
+    {
+     "name": "second",
+     "sec": 1,
+     "tracks": 17,
+     "derived": false,
+     "peak": {
+      "degrees": 19.95,
+      "bone": "mixamorigLeftHand"
+     },
+     "seam": null
     },
     {
      "name": "veil",
@@ -4955,7 +4977,7 @@
     "stress": {
      "delta": {
       "degrees": 0,
-      "bone": "mixamorigRightHand"
+      "bone": "mixamorigRightForeArm"
      },
      "frame": {
       "degrees": 15.97,
@@ -5005,77 +5027,77 @@
        "cut": false,
        "to": "guard_up",
        "initial": 0,
-       "step": 5.87
+       "step": 3.01
       },
       {
        "from": "guard_up",
        "cut": false,
        "to": "quake",
        "initial": 0,
-       "step": 6.31
+       "step": 6.37
       },
       {
        "from": "quake",
        "cut": false,
        "to": "arrival",
        "initial": 0,
-       "step": 11.88
+       "step": 12.04
       },
       {
        "from": "arrival",
        "cut": false,
        "to": "punch_left",
        "initial": 0,
-       "step": 11.82
+       "step": 11.76
       },
       {
        "from": "punch_left",
        "cut": false,
        "to": "punch_finish",
        "initial": 0,
-       "step": 14.78
+       "step": 14.72
       },
       {
        "from": "punch_finish",
        "cut": false,
        "to": "punch_finish",
        "initial": 0,
-       "step": 12.47
+       "step": 12.42
       },
       {
        "from": "punch_finish",
        "cut": false,
        "to": "roll",
        "initial": 0,
-       "step": 11.96
+       "step": 11.9
       },
       {
        "from": "roll",
        "cut": false,
        "to": "hurt",
        "initial": 0,
-       "step": 13.3
+       "step": 6.8
       },
       {
        "from": "hurt",
        "cut": false,
        "to": "invoke",
        "initial": 0,
-       "step": 6.03
+       "step": 5.45
       },
       {
        "from": "invoke",
        "cut": false,
        "to": "invoke",
        "initial": 0,
-       "step": 5.09
+       "step": 4.6
       },
       {
        "from": "invoke",
        "cut": false,
        "to": "idle",
        "initial": 0,
-       "step": 1.18
+       "step": 1.07
       }
      ]
     }
@@ -7490,7 +7512,7 @@
       "name": "first",
       "sec": 0.3,
       "peak": {
-       "degrees": 81.81,
+       "degrees": 55.43,
        "bone": "mixamorigRightHand"
       }
      },
@@ -7499,7 +7521,7 @@
       "name": "second",
       "sec": 0.3,
       "peak": {
-       "degrees": 80.79,
+       "degrees": 55.15,
        "bone": "mixamorigLeftHand"
       }
      },
@@ -7579,7 +7601,7 @@
     "stress": {
      "delta": {
       "degrees": 0,
-      "bone": "mixamorigRightForeArm"
+      "bone": "mixamorigRightHand"
      },
      "frame": {
       "degrees": 11.26,
@@ -7601,14 +7623,14 @@
        "cut": false,
        "to": "first",
        "initial": 0,
-       "step": 10.27
+       "step": 9.66
       },
       {
        "from": "first",
        "cut": false,
        "to": "first",
        "initial": 0,
-       "step": 8.66
+       "step": 8.15
       },
       {
        "from": "first",
@@ -7643,28 +7665,28 @@
        "cut": false,
        "to": "arrival",
        "initial": 0,
-       "step": 8.82
+       "step": 8.99
       },
       {
        "from": "arrival",
        "cut": false,
        "to": "second",
        "initial": 0,
-       "step": 6.67
+       "step": 5.85
       },
       {
        "from": "second",
        "cut": false,
        "to": "fan",
        "initial": 0,
-       "step": 6.73
+       "step": 7
       },
       {
        "from": "fan",
        "cut": false,
        "to": "fan",
        "initial": 0,
-       "step": 5.67
+       "step": 5.91
       },
       {
        "from": "fan",
@@ -7692,14 +7714,14 @@
        "cut": false,
        "to": "invoke",
        "initial": 0,
-       "step": 6.88
+       "step": 6.99
       },
       {
        "from": "invoke",
        "cut": false,
        "to": "idle",
        "initial": 0,
-       "step": 1.62
+       "step": 1.64
       }
      ]
     }
@@ -7718,6 +7740,28 @@
       "degrees": 0,
       "bone": "mixamorigRightForeArm"
      }
+    },
+    {
+     "name": "first",
+     "sec": 1,
+     "tracks": 17,
+     "derived": false,
+     "peak": {
+      "degrees": 20.18,
+      "bone": "mixamorigRightHand"
+     },
+     "seam": null
+    },
+    {
+     "name": "second",
+     "sec": 1,
+     "tracks": 17,
+     "derived": false,
+     "peak": {
+      "degrees": 19.95,
+      "bone": "mixamorigLeftHand"
+     },
+     "seam": null
     },
     {
      "name": "veil",
@@ -9064,7 +9108,7 @@
     "stress": {
      "delta": {
       "degrees": 0,
-      "bone": "mixamorigRightHand"
+      "bone": "mixamorigRightForeArm"
      },
      "frame": {
       "degrees": 15.97,
@@ -9114,77 +9158,77 @@
        "cut": false,
        "to": "guard_up",
        "initial": 0,
-       "step": 5.87
+       "step": 3.01
       },
       {
        "from": "guard_up",
        "cut": false,
        "to": "quake",
        "initial": 0,
-       "step": 6.31
+       "step": 6.37
       },
       {
        "from": "quake",
        "cut": false,
        "to": "arrival",
        "initial": 0,
-       "step": 11.88
+       "step": 12.04
       },
       {
        "from": "arrival",
        "cut": false,
        "to": "punch_left",
        "initial": 0,
-       "step": 11.82
+       "step": 11.76
       },
       {
        "from": "punch_left",
        "cut": false,
        "to": "punch_finish",
        "initial": 0,
-       "step": 14.78
+       "step": 14.72
       },
       {
        "from": "punch_finish",
        "cut": false,
        "to": "punch_finish",
        "initial": 0,
-       "step": 12.47
+       "step": 12.42
       },
       {
        "from": "punch_finish",
        "cut": false,
        "to": "roll",
        "initial": 0,
-       "step": 11.96
+       "step": 11.9
       },
       {
        "from": "roll",
        "cut": false,
        "to": "hurt",
        "initial": 0,
-       "step": 13.3
+       "step": 6.8
       },
       {
        "from": "hurt",
        "cut": false,
        "to": "invoke",
        "initial": 0,
-       "step": 6.03
+       "step": 5.45
       },
       {
        "from": "invoke",
        "cut": false,
        "to": "invoke",
        "initial": 0,
-       "step": 5.09
+       "step": 4.6
       },
       {
        "from": "invoke",
        "cut": false,
        "to": "idle",
        "initial": 0,
-       "step": 1.18
+       "step": 1.07
       }
      ]
     }
@@ -11599,7 +11643,7 @@
       "name": "first",
       "sec": 0.3,
       "peak": {
-       "degrees": 85.8,
+       "degrees": 58.71,
        "bone": "mixamorigRightHand"
       }
      },
@@ -11608,7 +11652,7 @@
       "name": "second",
       "sec": 0.3,
       "peak": {
-       "degrees": 84.62,
+       "degrees": 58.3,
        "bone": "mixamorigLeftHand"
       }
      },
@@ -11691,7 +11735,7 @@
       "bone": "mixamorigHead"
      },
      "frame": {
-      "degrees": 10.61,
+      "degrees": 10.86,
       "bone": "mixamorigRightHand"
      },
      "idx": 3,
@@ -11710,105 +11754,105 @@
        "cut": false,
        "to": "first",
        "initial": 0,
-       "step": 9.92
+       "step": 9.34
       },
       {
        "from": "first",
        "cut": false,
        "to": "first",
        "initial": 0,
-       "step": 8.37
+       "step": 7.88
       },
       {
        "from": "first",
        "cut": false,
        "to": "recoil",
        "initial": 0,
-       "step": 10.61
+       "step": 10.86
       },
       {
        "from": "recoil",
        "cut": false,
        "to": "evade",
        "initial": 0,
-       "step": 8.51
+       "step": 8.72
       },
       {
        "from": "evade",
        "cut": false,
        "to": "guard",
        "initial": 0,
-       "step": 7.36
+       "step": 7.5
       },
       {
        "from": "guard",
        "cut": false,
        "to": "veil",
        "initial": 0,
-       "step": 6.21
+       "step": 6.33
       },
       {
        "from": "veil",
        "cut": false,
        "to": "arrival",
        "initial": 0,
-       "step": 5.24
+       "step": 5.34
       },
       {
        "from": "arrival",
        "cut": false,
        "to": "second",
        "initial": 0,
-       "step": 2.92
+       "step": 2.36
       },
       {
        "from": "second",
        "cut": false,
        "to": "fan",
        "initial": 0,
-       "step": 3.58
+       "step": 3.8
       },
       {
        "from": "fan",
        "cut": false,
        "to": "fan",
        "initial": 0,
-       "step": 3.02
+       "step": 3.21
       },
       {
        "from": "fan",
        "cut": false,
        "to": "evade",
        "initial": 0,
-       "step": 3.1
+       "step": 3.22
       },
       {
        "from": "evade",
        "cut": false,
        "to": "recoil",
        "initial": 0,
-       "step": 3.05
+       "step": 3.15
       },
       {
        "from": "recoil",
        "cut": false,
        "to": "invoke",
        "initial": 0,
-       "step": 3.2
+       "step": 3.26
       },
       {
        "from": "invoke",
        "cut": false,
        "to": "invoke",
        "initial": 0,
-       "step": 2.69
+       "step": 2.74
       },
       {
        "from": "invoke",
        "cut": false,
        "to": "idle",
        "initial": 0,
-       "step": 0.64
+       "step": 0.65
       }
      ]
     }
@@ -11827,6 +11871,28 @@
       "degrees": 0,
       "bone": "mixamorigRightHand"
      }
+    },
+    {
+     "name": "first",
+     "sec": 1,
+     "tracks": 17,
+     "derived": false,
+     "peak": {
+      "degrees": 20.18,
+      "bone": "mixamorigRightHand"
+     },
+     "seam": null
+    },
+    {
+     "name": "second",
+     "sec": 1,
+     "tracks": 17,
+     "derived": false,
+     "peak": {
+      "degrees": 19.95,
+      "bone": "mixamorigLeftHand"
+     },
+     "seam": null
     },
     {
      "name": "veil",
@@ -13162,7 +13228,7 @@
     "stress": {
      "delta": {
       "degrees": 0,
-      "bone": "mixamorigRightHand"
+      "bone": "mixamorigRightForeArm"
      },
      "frame": {
       "degrees": 15.97,
@@ -13212,77 +13278,77 @@
        "cut": false,
        "to": "guard_up",
        "initial": 0,
-       "step": 5.87
+       "step": 3.01
       },
       {
        "from": "guard_up",
        "cut": false,
        "to": "quake",
        "initial": 0,
-       "step": 6.31
+       "step": 6.37
       },
       {
        "from": "quake",
        "cut": false,
        "to": "arrival",
        "initial": 0,
-       "step": 11.88
+       "step": 12.04
       },
       {
        "from": "arrival",
        "cut": false,
        "to": "punch_left",
        "initial": 0,
-       "step": 11.82
+       "step": 11.76
       },
       {
        "from": "punch_left",
        "cut": false,
        "to": "punch_finish",
        "initial": 0,
-       "step": 14.78
+       "step": 14.72
       },
       {
        "from": "punch_finish",
        "cut": false,
        "to": "punch_finish",
        "initial": 0,
-       "step": 12.47
+       "step": 12.42
       },
       {
        "from": "punch_finish",
        "cut": false,
        "to": "roll",
        "initial": 0,
-       "step": 11.96
+       "step": 11.9
       },
       {
        "from": "roll",
        "cut": false,
        "to": "hurt",
        "initial": 0,
-       "step": 13.3
+       "step": 6.8
       },
       {
        "from": "hurt",
        "cut": false,
        "to": "invoke",
        "initial": 0,
-       "step": 6.03
+       "step": 5.45
       },
       {
        "from": "invoke",
        "cut": false,
        "to": "invoke",
        "initial": 0,
-       "step": 5.09
+       "step": 4.6
       },
       {
        "from": "invoke",
        "cut": false,
        "to": "idle",
        "initial": 0,
-       "step": 1.18
+       "step": 1.07
       }
      ]
     }

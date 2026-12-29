@@ -1,3 +1,6 @@
+import { finishTrim } from './scene-trim.js';
+import { stateBridge } from './pose-transition.js';
+import { auditMotion } from './hero-pose.js';
 // The rig owns only geometry and state sampling. No timers or combat events.
 import * as T from 'three';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
@@ -15,6 +18,7 @@ export async function prepare(key,far) {
   url.searchParams.set('v',globalThis.EW.VERSION);
   const asset = await loader.loadAsync(url.href);
   if (!clips.every(n=>asset.animations.some(a=>a.name===n))) throw Error('missing clips');
+  if(key==='kui') await finishTrim(asset.scene);
   assets.set(key,asset);
 }
 
@@ -41,7 +45,7 @@ function lightning(root) {
 }
 
 const clamp=x=>Math.max(0,Math.min(1,x));
-export function make(key,fallback) {
+export function make(key,fallback,candidate=auditMotion) {
   const asset=assets.get(key);
   if(!asset) return fallback();
   const root=clone(asset.scene);
@@ -56,15 +60,20 @@ export function make(key,fallback) {
     action.play();
     return [clip.name,action];
   }));
+  const bridge=candidate?stateBridge(root):null;
   const bolt=key==='kui'?lightning(root):null;
   let move=0,previousHit=0,striking=false,phase=0,skill=false,clock=0;
   function animate(p) {
     const dt=Math.min(.1,p.dt);
+    const contact=p.hit>0 && p.hit>previousHit+.08;
+    bridge?.enter(p.down>0?'down':p.hurt>.2?'hurt':p.wind>0||contact||striking?'strike':'free');
     if (!p.still) clock+=dt;
     move+=(clamp(p.move)-move)*Math.min(1,dt*11);
     if (p.wind>0) {
       striking=false;
-      phase=.38*p.wind;
+      // Keep a distinct pre-contact silhouette. The final .04 is still
+      // reserved for the simulation's exact strike tick (.5).
+      phase=(candidate?.46:.38)*p.wind;
       skill=/big|skill|slam|brood|devour|cannon|rage/.test(p.id);
     } else if(p.hit>0 && p.hit>previousHit+.08) {
       // The impact key is sampled on the simulation frame that deals damage.
@@ -91,6 +100,7 @@ export function make(key,fallback) {
     play('hit',.25+.75*(1-p.hurt),hurt);
     play('death',p.down,fall);
     mixer.update(0);
+    bridge?.finish(dt,contact);
     root.updateMatrixWorld(true);
     if(bolt)bolt(p.still?0:active*clamp(1-Math.abs(phase-.49)*4));
   }

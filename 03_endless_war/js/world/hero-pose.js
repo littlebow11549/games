@@ -122,7 +122,7 @@ export function polishMotion(source) {
           b.fromArray(prev,i*4+4).normalize();
           q.fromArray(prev,i*4).normalize();
           const speed=Math.max(q.angleTo(a)/(times[i]-times[i-1]),q.angleTo(b)/(times[i+1]-times[i]));
-          const weight=THREE.MathUtils.smoothstep(speed,12,24)*.5;
+          const weight=/^(first|second)$/.test(clip.name)?THREE.MathUtils.smoothstep(speed,4,9)*.45:THREE.MathUtils.smoothstep(speed,12,24)*.5;
           if (weight) q.slerp(a.slerp(b,.5),weight).normalize().toArray(values,i*4);
         }
       }

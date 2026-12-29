@@ -1,3 +1,4 @@
+import {appendRound2} from "./round2.mjs";
 import {moveSource,moveTitle} from '../../../js/kaiju/move-art.js';
 import {ultimateTitle} from '../../../js/ui/ultimate.js';
 // 執行 node build.mjs 即依目前的遊戲招式資料重建審查表，識別碼不依排序。
@@ -192,6 +193,7 @@ for(const [source,role,entries] of [
  ['css/game.css','劇情轉場',{rays:'衝擊放射線與震動',ignition:'覺醒點燃',awakening:'覺醒爆裂波',mirror:'鏡中淡入',rupture:'鏡面破裂與震動',flare:'鏡中閃光',ending:'結局淡入'}]
 ])for(const [key,name] of Object.entries(entries))
  add('選單與轉場',role,'transition-'+key,name,'extra',source,'載入遊戲關鍵影格。以單一按鈕、圖示或示例劇照呈現，不含完整場景與劇情。',{key,mode:'transition'},'原樣式示範');
+appendRound2(add,heroes);
 const ids=new Set();
 for(const row of rows){
  if(ids.has(row.id)||!row.name||!row.role||!existsSync(file(row.source))) throw Error(JSON.stringify(row));

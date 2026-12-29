@@ -1,4 +1,5 @@
 # EW-AUDIT.1–5　無盡之戰美術檢視與候選
+> 本頁上半部為第一輪封存資料，最新狀態見下方第二輪。
 
 基準 37fd68b0，開發時已同步 ea41a169。20261229audit1 公開[檢視台](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/)與[候選試玩](https://littlebow11549.github.io/games/03_endless_war/?auditScene=1&auditMotion=1&auditArt=1&lang=zh-Hant)。入口三個開關分別控制場景、動作和石破。省略即為既有預設，不修改存檔、玩法、操作或畫幅。無 Tripo 支出。待熊隊長驗收。
 
@@ -42,6 +43,37 @@ Chromium 桌面及 390 像素視窗，搜尋、篩選、放大、翻頁、備註
 | EW-AUDIT.4 特效 | 目錄、動態播放、評審備註、匯出匯入、公開頁 | 模型與多層效果實機複核、玩家驗收 |
 | EW-AUDIT.5 場景 | 逐關檢查、補圖、外牆、同鏡位比較 | 實體手機效能、玩家驗收 |
 
+## 第二輪 · EW-AUDIT.3–5
+
+2026-12-29。無盡之戰總監在 release/ew-four 整合。預設分支 claude/fervent-ride-4h0vjm。遊戲基準 a68240ff，檢視版號 20261229audit2。中央製作 AR-118、物件與入口，場景部 scene、動作部 motion、特效部 fx 各負責下列工作。共用技法 E46、E47、E53，第二輪補記共用庫 99e17ed5。保留第一輪的插畫及石破過場設定。未使用付費生成、調整正式預設、變更戰鬥判定或更換介面尺寸。
+
+[檢視台](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/?v=20261229audit2#fresh) · [整合試玩](https://littlebow11549.github.io/games/03_endless_war/?auditScene=1&auditMotion=1&auditArt=1&lang=zh-Hant)
+
+|工單|進度|以五個檢查點計算|
+|---|---|---|
+|EW-AUDIT.3 動作|████████░░ 80% 4/5|骨架片段、連續狀態、同指令錄影、接地複查完成，待實機驗收|
+|EW-AUDIT.4 特效|████████░░ 80% 4/5|目錄、媒體拆分、播放器、判定存取完成，待逐項評審|
+|EW-AUDIT.5 場景|████████░░ 80% 4/5|清單、材質、逐房重拍、高清抽查完成，待手機驗收|
+
+### 動作
+[六人前後影片](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/motion/combat.html?id=shipo) · [26 組連招](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/motion/combat.html?mode=rig) · [個別量測及重錄方法](../../03_endless_war/review/ew-audit/motion/phase2.md)
+
+在 1-1 無敵人的月台出口，以每秒 60 步檢查每人 156 步的同一組輸入。六人候選身體頂點在此路線未穿地，觸發步和移動座標一致。石破改善腳尖和翻滾轉拳，單步最大轉角 84.95° 降至 52.69°。月璃調整手腕過渡。白芷快速翻滾仍有較大的垂直起伏。12 支影片採每秒 12 格、無聲、未疊 DOM，局部有前景遮擋。26 組補查以原播放器測試巨靈、變身、敵人及礦工等。保留第一輪單一片段比較。未窮舉實際 AI 交戰、穿裝和碰撞組合。
+
+### 特效
+[本輪新增](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/?v=20261229audit2#fresh) · [錄製方法](../../03_endless_war/review/ew-audit/fx/README.md)
+
+保留前 400 項 ID 和既有審核儲存鍵，增加 74 項至 474。包含 59 段新錄無聲影片、10 支原影片、5 項即時模組，涵蓋 11 關 23 房、四獸、角色大招、鏡淵、巨靈戰、介面及 6 個機關情境。新增項目逐項通過 Chromium 播放測試，並未代替玩家勾選通過。換房水跡以進房事件跨過乾道。未逐一錄完每個參數、每段行走或音畫同步。審核結果存在瀏覽器，請用 JSON 移轉，CSV 供閱讀。
+
+### 場景
+[122 房](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/scene/#4-1/conveyor) · [材質近看](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/materials/) · [AR-118 原稿及實裝](../art-requests/2026-12-29_endless-war_surfaces.md) · [擷取與驗證](../../03_endless_war/review/ew-audit/scene/README.md)
+
+11 關 122 房，366 張一般對照含第一版、22 張 720 × 1280 高清。盤點 2,169 筆材質槽，含 1,443 筆地景（17,261 個網格實例）。247 筆原未掛底圖補上投影，1,052 筆加強，144 筆沿用。包含後載漁船、列車、透明實體和被替換掉的 21 筆地景備援。其餘 726 筆另列用途，包括指示、氛圍、特效及角色。保留各關原圖並共用六種表面紋理。拾取物進關前預載，另處理巢核切面、盾框、腰帶、投石。城市 568 件為獨立原型。輸送帶第一次高清抽查有顆粒，調低法線和反光後全數重拍。每房的原材質及候選攝影機、光照及繪製次數相同，單一視角不代表所有方向和時間。真機耗電、熱降頻及幀率待測。
+
+### 驗證
+
+全套 Node 623 項，600 過，23 項失敗名稱與本輪前一致。場景清單、高清尺寸、無底圖材質分類、拾取物材質、配件、動作測試及共用部門檢查通過。Chromium 390 像素與桌機測試檢視台，新增與全部兩頁共用評審紀錄。是否設為預設仍待決定。
+
 ## 貼到新對話
 
-接手 littlebow11549/games 的無盡之戰總監，先 fetch 預設分支 claude/fervent-ride-4h0vjm，讀 AGENTS.md、game-library/README.md、03_endless_war/PLAN.md 和 docs/handoffs/2026-12-29-endless-war-audit.md。EW-AUDIT.1–5 已發布檢視版 4e9095c8，先核對 https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/ 與熊隊長匯出的紀錄。沿用 E46、E47、E53 和成年石破 V4，續查未拆特效、實戰動作與手機效能。保留畫幅、介面及正式預設，待驗收再套用。
+接手 littlebow11549/games《無盡之戰》EW-AUDIT.3–5。先 fetch 預設分支 claude/fervent-ride-4h0vjm，讀 AGENTS.md、game-library/README.md、03_endless_war/PLAN.md 與 docs/handoffs/2026-12-29-endless-war-audit.md 第二輪。以檢視版 20261229audit2 和熊隊長的 JSON 逐項複查，待真機驗收，保留正式預設。

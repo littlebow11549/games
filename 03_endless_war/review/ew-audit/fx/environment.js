@@ -33,7 +33,36 @@ export async function environment({key}){
   const d=span/3.2/Math.tan(Math.PI/10);
   focus.set(x,y,z);camera.position.set(x,y+Math.sin(pitch)*d,z+Math.cos(pitch)*d);camera.lookAt(focus);
  }
+ if(key.startsWith('frag')||key==='bell'){
+  const light=new THREE.DirectionalLight(0xffe2bf,2.4);light.position.set(-3,4,5);
+  scene.add(light,new THREE.HemisphereLight(0xf9fbff,0x927bcb,1.65));
+ }
  switch(key){
+ case 'frag2':case 'frag3':case 'frag4':case 'frag5':{
+  const {installFragments}=await import('../../../js/world/mirror-fragments.js');
+  const byId=Object.fromEntries([1,2,3,4,5].map(i=>['frag'+i,{id:'frag'+i,cx:0,cz:4}]));
+  const active={x:0,z:9},g={foes:[],party:{active},reduceMotion:false};
+  const group=new THREE.Group();scene.add(group);
+  const update=installFragments({map:{byId},g},group,keep);
+  for(const piece of group.children)piece.visible=piece.name==='Memory_'+key;
+  view(0,key==='frag5'?0:.9,0,13,key==='frag5'?1.54:.79);
+  run=t=>{active.z=5.2+3.9*Math.cos(t*1.7);update(t)};
+  break;
+ }
+ case 'bell':{
+  const {bellCasting}=await import('../../../js/world/mirror-bell.js');
+  const texture=keep(await new THREE.TextureLoader().loadAsync(new URL('../../../assets/runtime/pic/mirror/bell-taotie.png',import.meta.url).href));
+  texture.colorSpace=THREE.SRGBColorSpace;
+  const b=bellCasting(keep,texture),bell=new THREE.Group();
+  bell.add(new THREE.Mesh(b.shell,b.face),new THREE.Mesh(b.crown,b.face));
+  const bail=new THREE.Mesh(b.bail,b.gilt);bail.position.y=2.93;bell.add(bail);
+  for(const [y,r] of [[.32,1.44],[.43,1.46],[.935,1.185],[2.06,.962],[2.38,.897],[2.44,.846],[2.66,.4]]){
+   const rim=new THREE.Mesh(keep(new THREE.TorusGeometry(r,.022,7,72)),b.gilt);
+   rim.position.y=y;rim.rotation.x=Math.PI/2;bell.add(rim);
+  }
+  scene.add(bell);view(0,1.65,0,6.7,.12);
+  run=t=>{bell.rotation.z=Math.sin(t*1.5)*.07};break;
+ }
  case 'clouds':{
   const sky=cloudSea(keep,clock,noise);
   view(60,-13,76,92);scene.add(sky.sea);run=(t,dt)=>sky.update(dt,focus,false);break;

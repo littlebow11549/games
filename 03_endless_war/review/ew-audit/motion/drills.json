@@ -1,0 +1,444 @@
+{
+ "bird": {
+  "name": "巨靈戰 · 畢方",
+  "current": {
+   "peak": 11.77,
+   "frame": 65,
+   "bone": "bone_10",
+   "travel": 288.99,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 11.77,
+   "frame": 65,
+   "bone": "bone_10",
+   "travel": 265.62,
+   "count": 192
+  }
+ },
+ "ape": {
+  "name": "巨靈戰 · 朱厭",
+  "current": {
+   "peak": 86.51,
+   "frame": 39,
+   "bone": "R_Forearm",
+   "travel": 1234.64,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 55.59,
+   "frame": 70,
+   "bone": "L_Calf",
+   "travel": 1153.19,
+   "count": 192
+  }
+ },
+ "snake": {
+  "name": "迷宮 · 相柳",
+  "current": {
+   "peak": 18.88,
+   "frame": 109,
+   "bone": "tail_coil",
+   "travel": 360.29,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 18.88,
+   "frame": 109,
+   "bone": "tail_coil",
+   "travel": 350.53,
+   "count": 192
+  }
+ },
+ "dragon": {
+  "name": "迷宮 · 燭龍",
+  "current": {
+   "peak": 8.02,
+   "frame": 135,
+   "bone": "spine02",
+   "travel": 213.14,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 4.35,
+   "frame": 46,
+   "bone": "neck",
+   "travel": 210.76,
+   "count": 192
+  }
+ },
+ "guard": {
+  "name": "核心守衛",
+  "current": {
+   "peak": 59.26,
+   "frame": 8,
+   "bone": "shield_mount",
+   "travel": 806.95,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 26.2,
+   "frame": 20,
+   "bone": "mixamorigLeftToeBase",
+   "travel": 634.01,
+   "count": 192
+  }
+ },
+ "miner": {
+  "name": "礦工",
+  "current": {
+   "peak": 103.76,
+   "frame": 2,
+   "bone": "mixamorigRightLeg",
+   "travel": 1208.85,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 44.26,
+   "frame": 120,
+   "bone": "mixamorigLeftForeArm",
+   "travel": 1117.87,
+   "count": 192
+  }
+ },
+ "yanlie": {
+  "name": "嚴烈",
+  "current": {
+   "peak": 6.65,
+   "frame": 18,
+   "bone": "mixamorigRightForeArm",
+   "travel": 282.1,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 6.65,
+   "frame": 18,
+   "bone": "mixamorigRightForeArm",
+   "travel": 282.1,
+   "count": 192
+  }
+ },
+ "enemy01": {
+  "name": "異化衝撞獸",
+  "current": {
+   "peak": 5.38,
+   "frame": 86,
+   "bone": "tripo0_Left_Limb_1",
+   "travel": 263.64,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 4.43,
+   "frame": 45,
+   "bone": "tripoHead_0",
+   "travel": 239.78,
+   "count": 192
+  }
+ },
+ "enemy02": {
+  "name": "腐蝕吐息獸",
+  "current": {
+   "peak": 4.84,
+   "frame": 45,
+   "bone": "tripoHead_0",
+   "travel": 225.86,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 4.84,
+   "frame": 45,
+   "bone": "tripoHead_0",
+   "travel": 212.03,
+   "count": 192
+  }
+ },
+ "enemy03": {
+  "name": "噬群幼獸",
+  "current": {
+   "peak": 2.78,
+   "frame": 86,
+   "bone": "tripo0_Left_Limb_1",
+   "travel": 143.52,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 2.16,
+   "frame": 12,
+   "bone": "tripo0_Left_Limb_1",
+   "travel": 131.17,
+   "count": 192
+  }
+ },
+ "enemy04": {
+  "name": "爆核獸",
+  "current": {
+   "peak": 2.42,
+   "frame": 45,
+   "bone": "tripoSpine_1",
+   "travel": 121.68,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 2.42,
+   "frame": 45,
+   "bone": "tripoSpine_1",
+   "travel": 112.71,
+   "count": 192
+  }
+ },
+ "enemy05": {
+  "name": "異化翼獸",
+  "current": {
+   "peak": 3.94,
+   "frame": 24,
+   "bone": "bone_36",
+   "travel": 183.78,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 2.72,
+   "frame": 28,
+   "bone": "bone_36",
+   "travel": 168.83,
+   "count": 192
+  }
+ },
+ "enemy06": {
+  "name": "鎧殼巨獸",
+  "current": {
+   "peak": 5.84,
+   "frame": 45,
+   "bone": "tripoSpine_2",
+   "travel": 242.6,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 5.84,
+   "frame": 45,
+   "bone": "tripoSpine_2",
+   "travel": 229.51,
+   "count": 192
+  }
+ },
+ "enemy07": {
+  "name": "獵獸部隊・覺醒者士兵",
+  "current": {
+   "peak": 11.77,
+   "frame": 77,
+   "bone": "R_Upperarm",
+   "travel": 420.58,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 10.85,
+   "frame": 32,
+   "bone": "R_Upperarm",
+   "travel": 382.2,
+   "count": 192
+  }
+ },
+ "enemy09": {
+  "name": "獵獸部隊・精英",
+  "current": {
+   "peak": 11.77,
+   "frame": 77,
+   "bone": "R_Upperarm",
+   "travel": 420.51,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 10.85,
+   "frame": 32,
+   "bone": "R_Upperarm",
+   "travel": 382.1,
+   "count": 192
+  }
+ },
+ "beast01": {
+  "name": "迷宮 · 朱厭",
+  "current": {
+   "peak": 13.01,
+   "frame": 77,
+   "bone": "R_Upperarm",
+   "travel": 379.39,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 11.13,
+   "frame": 32,
+   "bone": "R_Upperarm",
+   "travel": 346.9,
+   "count": 192
+  }
+ },
+ "kui": {
+  "name": "夔",
+  "current": {
+   "peak": 27.61,
+   "frame": 50,
+   "bone": "Knee",
+   "travel": 531.28,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 8.87,
+   "frame": 99,
+   "bone": "Knee",
+   "travel": 518.92,
+   "count": 192
+  }
+ },
+ "pao": {
+  "name": "狍鴞",
+  "current": {
+   "peak": 101.85,
+   "frame": 110,
+   "bone": "upperR",
+   "travel": 875.57,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 22.92,
+   "frame": 50,
+   "bone": "upperR",
+   "travel": 840.4,
+   "count": 192
+  }
+ },
+ "mini": {
+  "name": "小型巨獸",
+  "current": {
+   "peak": 85.79,
+   "frame": 110,
+   "bone": "HumerusL",
+   "travel": 594.73,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 20.18,
+   "frame": 110,
+   "bone": "HumerusL",
+   "travel": 582.83,
+   "count": 192
+  }
+ },
+ "di": {
+  "name": "帝江",
+  "current": {
+   "peak": 63.7,
+   "frame": 110,
+   "bone": "Dial",
+   "travel": 1043.78,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 21.4,
+   "frame": 110,
+   "bone": "Dial",
+   "travel": 1007.71,
+   "count": 192
+  }
+ },
+ "weiyan": {
+  "name": "變身 · 畢方",
+  "current": {
+   "peak": 23.49,
+   "frame": 40,
+   "bone": "tripoHead_0",
+   "travel": 296.58,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 11.18,
+   "frame": 35,
+   "bone": "tripoHead_0",
+   "travel": 295.8,
+   "count": 192
+  }
+ },
+ "shenting": {
+  "name": "變身 · 夔",
+  "current": {
+   "peak": 15.36,
+   "frame": 39,
+   "bone": "Knee",
+   "travel": 596.27,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 15.36,
+   "frame": 39,
+   "bone": "Knee",
+   "travel": 574.15,
+   "count": 192
+  }
+ },
+ "baizhi": {
+  "name": "變身 · 九尾狐",
+  "current": {
+   "peak": 23.58,
+   "frame": 17,
+   "bone": "hind_R_lower",
+   "travel": 513.84,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 23.58,
+   "frame": 17,
+   "bone": "hind_R_lower",
+   "travel": 501.04,
+   "count": 192
+  }
+ },
+ "yueli": {
+  "name": "變身 · 燭龍",
+  "current": {
+   "peak": 15.54,
+   "frame": 40,
+   "bone": "head",
+   "travel": 319.2,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 10.48,
+   "frame": 38,
+   "bone": "neck",
+   "travel": 306.67,
+   "count": 192
+  }
+ },
+ "hailan": {
+  "name": "變身 · 文鰩",
+  "current": {
+   "peak": 25.09,
+   "frame": 40,
+   "bone": "chest_fin01_L",
+   "travel": 508.34,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 13.05,
+   "frame": 43,
+   "bone": "chest_fin01_L",
+   "travel": 483.2,
+   "count": 192
+  }
+ },
+ "shipo": {
+  "name": "變身 · 旋龜",
+  "current": {
+   "peak": 112.16,
+   "frame": 21,
+   "bone": "hind_R_lower",
+   "travel": 1403.02,
+   "count": 192
+  },
+  "candidate": {
+   "peak": 31.32,
+   "frame": 21,
+   "bone": "fore_L_lower",
+   "travel": 885.71,
+   "count": 192
+  }
+ }
+}

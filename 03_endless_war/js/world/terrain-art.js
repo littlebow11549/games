@@ -1,4 +1,4 @@
-import { auditOn, auditTiles } from './scene-audit.js';
+import { auditOn, auditTiles, isAuditTile } from './scene-audit.js';
 // Material masters are independent of gameplay masks. Composite each deck once,
 // below its original inlays, tracks and room-specific warnings.
 import * as THREE from 'three';
@@ -11,6 +11,7 @@ export const surfaces = {
   '4-2':['forge-plate'], '5-1':sky, '5-2':[...sky,'scale-red'], '6-1':['lake-enamel'],
 };
 export function texturePath(name) {
+  if (isAuditTile(name)) return 'review/ew-audit/materials/'+name+'.webp';
   if (name.startsWith('ar107-')) return 'assets/runtime/pic/terrain-ar107-v2/'+name+'.webp';
   if (name === 'heavens') return 'assets/runtime/pic/terrain-v2/ew5_sky.webp';
   const zone = name === 'lake-enamel' ? 6 : sky.includes(name) || name === 'scale-red' ? 5 :

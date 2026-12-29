@@ -8,7 +8,7 @@ const planes = [
   ['gravel', 310, 8, true, 1.11, -49],
 ];
 const D = 1600, PITCH = Math.PI * 14 / 180;
-export function attachKaijuCity(slug, slot) {
+export function attachKaijuCity(slug, slot, finish = null) {
   if (slug !== 'zhuyan' || !slot) return null;
   const mats = [], geos = [], textures = [];
   let canvas, renderer, scene, camera, w = 0, h = 0, closed = false;
@@ -76,7 +76,8 @@ export function attachKaijuCity(slug, slot) {
       amber: base(0xe3b766, 0, .72, { emissive: 0xffa64a, emissiveIntensity: .49 }),
     };
     const cube = new THREE.BoxGeometry(1, 1, 1), tmp = new THREE.Object3D(); geos.push(cube);
-    for (const [id, material] of Object.entries(palette)) {
+    for (const [id, original] of Object.entries(palette)) {
+      const material=finish?.(id,original) ?? original;
       mats.push(material);
       const items = records.filter(q => q.m === id), batch = new THREE.InstancedMesh(cube, material, items.length);
       batch.frustumCulled = false;

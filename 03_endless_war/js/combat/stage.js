@@ -18,6 +18,7 @@ import { resolveDef, Foe } from './foes.js';
 import { COLORS, WORLD } from '../core/config.js';
 import { t } from '../core/i18n.js';
 import { maxConcurrent } from './difficulty.js';
+import { auditOn } from '../world/scene-audit.js';
 import { mountPickupArt, unmountPickupArt } from '../world/pickup-art.js';
 import { playBeat, CITY_BEFORE, MIRROR_BEATS } from '../ui/story.js';
 
@@ -88,7 +89,9 @@ export class Stage {
     m.userData.assetId = kind === 'shard' ? 'shard' : 'key_item';
     this.finishPickup?.(m);
     this.g.scene.add(m);
-    this.pickups.push({ m, kind, tag, x: room.cx, z: room.cz, got: false });
+    const item={ m, kind, tag, x: room.cx, z: room.cz, got: false };
+    this.pickups.push(item);
+    if (auditOn()) void mountPickupArt(item);
   }
 
   canWalk(x, z, r, who) {

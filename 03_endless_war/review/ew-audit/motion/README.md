@@ -1,5 +1,7 @@
 # 無盡之戰　角色動作複查 EW-AUDIT.3
 
+第二輪新增 [六人 1-1 實戰影片](combat.html)、[26 組連續動作](combat.html?mode=rig)與[第二輪量測報告](phase2.md)。以下保留第一輪紀錄。
+
 基準為 games 的 `37fd68b0`。在 [動作檢視](./) 選角色、模式及招式，可轉視角、拖曳時間、慢放至四分之一速。左側是現行動作，右側是候選。一般網址維持原設定，另用 [候選入口](../../../?auditMotion=1) 進遊戲。建議先看衛焰連續打斷中第二次重播普攻的 2.27 秒，再看 [石破震地](./?hero=shipo&clip=quake) 及 [海瀾跑步循環](./?hero=hailan&clip=run)。
 
 [衛焰重播同招](interrupt.png) · [沈霆窄螢幕](mobile.png) · [石破震地](quake.png) · [旋龜跑步](turtle.png) · [完整資料](motion.json)

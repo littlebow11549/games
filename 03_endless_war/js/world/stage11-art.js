@@ -1,3 +1,6 @@
+import { auditOn, detailMaterial } from './scene-audit.js';
+import { auditSource } from './terrain-art.js';
+import { startPose, soleSamples, supportFoot } from './pose-transition.js';
 import { auditMotion, capturePose, discardPose, advancePose, polishMotion, settleMazeActor } from './hero-pose.js';
 import { lightHero, spiritInk } from '../combat/spirit-effects.js';
 import { castClips,castCue } from './cast-motion.js';
@@ -10,9 +13,7 @@ import { prepareMirrorArt } from './mirror-depths.js';
 import { warmTerrain } from './terrain-maps.js';
 import { equipThunderSpear, updateThunderSpear } from './hero-spear.js';
 import { RUN_PACE, guardRun, mountShield, rockCue, updateShield } from './rock-rig.js';
-
 import { retargetZhuyan, fitZhuyan, groundZhuyan } from './zhuyan-maze-art.js';
-
 const loader = new GLTFLoader();
 const home = new URL('../../assets/runtime/models/', import.meta.url);
 const loading = new Map();
@@ -176,7 +177,6 @@ export async function levelArt(id) {
   ]);
   return { stage, prop_nestcore };
 }
-
 // Warm only the models used in this dungeon. Reuse the parsed GLBs when
 // spawning waves, including on retries. Failed reads must surface in Loading.
 const warmedEnemies = new Map();
@@ -207,7 +207,6 @@ export async function prepareStageArt(id, party = []) {
   })]);
   if ((await Promise.all(bodies)).some(model=>!model)) throw new Error('Could not load the stage party');
 }
-
 let zhuyanMaze;
 function loadZhuyanMaze() {
   if (!zhuyanMaze) zhuyanMaze=Promise.all([load('beast01'),load('beast01-maze')])
@@ -520,14 +519,14 @@ export function enableHero(hero, data, review = false, motion = false, candidate
     const animatedMaze=!!data.mazeStyle && !rock && (motion || !data.mazeActions) && clips.has('invoke');
     for (const clip of makeBasicAttackClips(hero, model, review)) clips.set(clip.name,clip);
     if (candidate) for (const [name,clip] of clips) {
-      if (name==='run' || /^(punch_right|punch_left|punch_finish|quake|guard|veil|evade)$/.test(name)) clips.set(name,polishMotion(clip));
+      if (name==='run' || (hero.id==='yueli' && /^(first|second)$/.test(name)) || /^(punch_right|punch_left|punch_finish|quake|guard|veil|evade)$/.test(name)) clips.set(name,polishMotion(clip));
     }
     let left, right;
     model.traverse(node => {
       if (node.isBone && /LeftHand$/i.test(node.name)) left=node;
       if (node.isBone && /RightHand$/i.test(node.name)) right=node;
     });
-    m.userData.artHero = { model, mixer, clips, review, auditMotion:candidate, personalIdle:authored.length>0, animatedMaze, left, right, current:null, mode:null, cue:null, mazeStyle:data.mazeStyle, mazeActions:data.mazeActions, restY:model.position.y, bodyHeight:hero.def.stats.height*1.32,
+    m.userData.artHero = { model, mixer, clips, review, auditMotion:candidate, lift:0, support:candidate?soleSamples(model,hero.def.stats.height*1.32,rock,hero.id):null, personalIdle:authored.length>0, animatedMaze, left, right, current:null, mode:null, cue:null, mazeStyle:data.mazeStyle, mazeActions:data.mazeActions, restY:model.position.y, bodyHeight:hero.def.stats.height*1.32,
       activeFor:0, speed:0, weapon: equipThunderSpear(model, hero.id), shell };
     if (!motion && data.mazeStyle==='sea' && data.mazeActions) {
       void loadTidalClip(data).then(result=>{
@@ -546,7 +545,7 @@ export function enableHero(hero, data, review = false, motion = false, candidate
       a.mixer.update(0);
       updateShield(a.shell, 'idle', 0, 0, true);
     }
-    if (!a.on) { a.mixer.stopAllAction(); discardPose(a); a.current = null; a.mode = null; a.cue = null; a.activeFor = 0; a.speed = 0; if (a.mazeStyle) a.model.position.y=a.restY; }
+    if (!a.on) { a.mixer.stopAllAction(); discardPose(a); a.current = null; a.mode = null; a.cue = null; a.activeFor = 0; a.speed = 0; if (a.mazeStyle || a.support) a.model.position.y=a.restY; a.lift=0; }
   }
 }
 export function tickHero(hero, party, dt) {
@@ -595,7 +594,7 @@ export function tickHero(hero, party, dt) {
     const clip = a.clips.get(raw);
     if (!clip) return;
     const next = a.mixer.clipAction(clip);
-    const blend = (hasCue ? spec[3] : null) ?? (mode === 'run' ? .13 : .16);
+    const blend = a.auditMotion && a.mode==='dodge' && a.mazeStyle==='rock' ? .115 : (hasCue ? spec[3] : null) ?? (mode === 'run' ? .13 : .16);
     if(a.mazeStyle && !a.current) a.mixer.stopAllAction();
     const contact = a.review && hasCue && mode==='attack' && (cue.contact || hero.id==='baizhi') && a.clips.has('link_cast');
     // Keep uninterrupted fades and their authored timing. Only replace a
@@ -654,10 +653,12 @@ export function tickHero(hero, party, dt) {
     a.retiring.stop();
     a.retiring=null;
   }
+  if (a.support && a.mazeActions) { a.model.position.y-=a.lift; a.lift=0; }
   if (a.mazeActions && !(a.animatedMaze && a.mazeStyle==='moon')) settleMazeActor(a,dt);
+  if (a.support && !a.shell) supportFoot(a,dt);
   a.activeFor = Math.max(0,a.activeFor - dt);
   updateThunderSpear(a.weapon, hero.mesh, mode, dt);
-  if (a.shell && a.current) updateShield(a.shell, a.current.getClip().name, a.current.time, dt);
+  if (a.shell && a.current) {updateShield(a.shell, a.current.getClip().name, a.current.time, dt); if(a.support)supportFoot(a,dt);}
 }
 
 export function mountCore(foe, data) {
@@ -677,7 +678,8 @@ export function mountCore(foe, data) {
     o.geometry = o.geometry.clone();
     o.castShadow = true; o.receiveShadow = true;
     const copy = m => {
-      const n = m.clone();
+      const tile = auditOn() && !m.map && auditSource('basalt');
+      const n = tile ? detailMaterial(m.clone(),'basalt',tile,.48) : m.clone();
       if (n.emissive) materials.push({ mat:n, glow:n.emissive.clone(), strength:n.emissiveIntensity });
       return n;
     };
@@ -708,7 +710,7 @@ const enemyClips = {
 };
 
 // Let the existing Foe own position, combat timing and collision. These models are a visual layer only.
-export function enableEnemy(foe) {
+export function enableEnemy(foe, candidate=auditMotion) {
   const stage = foe.g.stage;
   const key = foe.def.model;
   const spec = enemyClips[key];
@@ -740,11 +742,11 @@ export function enableEnemy(foe) {
     mesh.add(model);
     const mixer = new THREE.AnimationMixer(model);
     const clips = new Map(data.animations.map(c => [c.name,c]));
-    const f = {mixer,clips,spec,mats,mazeModel:data.mazeZhuyan?model:null,mazeZhuyan:!!data.mazeZhuyan,action:null,name:null,x:foe.x,z:foe.z,flash:false};
+    const f = {model,auditMotion:candidate,mixer,clips,spec,mats,mazeModel:data.mazeZhuyan?model:null,mazeZhuyan:!!data.mazeZhuyan,action:null,name:null,x:foe.x,z:foe.z,flash:false};
     mesh.userData.enemyArt3D = f;
     mesh.addEventListener('removed', () => {
       mixer.stopAllAction();
-      mixer.uncacheRoot(model);
+      discardPose(f); mixer.uncacheRoot(model);
       for (const {n} of mats) n.dispose();
       if(data.mazeZhuyan) model.traverse(o=>{ if(o.isSkinnedMesh) o.skeleton.dispose(); });
     });
@@ -772,8 +774,11 @@ export function tickEnemy(foe, dt) {
     const next = art.mixer.clipAction(art.clips.get(name));
     if (attack || name === 'hurt' || name === 'fall') { next.setLoop(THREE.LoopOnce,1); next.clampWhenFinished = true; }
     else { next.setLoop(THREE.LoopRepeat,Infinity); next.clampWhenFinished = false; }
-    next.reset().setEffectiveTimeScale(1).fadeIn(.09).play();
-    if (art.action && art.action !== next) art.action.fadeOut(.09);
+    if (art.auditMotion) startPose(art,next.setEffectiveTimeScale(1),foe.state==='windup'?Math.min(.15,Math.max(.025,foe.t)):.15);
+    else {
+      next.reset().setEffectiveTimeScale(1).fadeIn(.09).play();
+      if (art.action && art.action !== next) art.action.fadeOut(.09);
+    }
     art.action = next; art.name = name;
   }
   if (!foe.down && attack && art.action && foe.state === 'windup' && foe.w > 0) {
@@ -788,6 +793,7 @@ export function tickEnemy(foe, dt) {
     }
     art.flash=flash;
   }
+  if (art.auditMotion) advancePose(art,dt);
   art.mixer.update(dt);
   if(art.mazeModel && art.action) groundZhuyan(art.mazeModel,art.name,art.action.getClip().duration,art.action.time,dt);
 }

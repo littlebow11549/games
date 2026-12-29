@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>無盡之戰 · 材質近看</title>
+<link rel="icon" href="../../../assets/runtime/pic/ui/bifang-32.png">
+<link rel="stylesheet" href="../studio.css?v=2">
+<link rel="stylesheet" href="bench.css">
+<script type="importmap">{"imports":{"three":"../../../vendor/three/three.module.min.js"}}</script>
+<script type="module" src="bench.js"></script>
+</head>
+<body>
+<header><div class="wrap mast"><div class="brand"><img src="../../../assets/runtime/pic/ui/bifang-180.png" alt="">無盡之戰 <span>材質近看</span></div>
+<div class="files"><a href="../">← 美術檢視台</a><a href="../scene/">場景對照 ↗</a></div></div></header>
+<main class="wrap">
+<small>ENDLESS WAR &nbsp; / &nbsp; MATERIALS</small>
+<h1>物件細節比對</h1>
+<p>拖曳模型可轉動，移動分隔線查看同一角度的差異。此處統一使用展台燈光，關卡內的光色請看<a href="../scene/">場景對照</a>。</p>
+<section class="bench">
+<div>
+<div id="stage"><canvas id="view" aria-label="可旋轉的物件"></canvas><div id="split"></div><div class="tags"><b id="before">現行版</b><b id="after">第二輪</b></div><div id="loading" role="status">載入模型中…</div></div>
+<div class="rails"><label>分隔線<input type="range" id="cut" min="0" max="100" value="45"></label><label>放大<input type="range" id="zoomIn" min="75" max="280" value="100"></label></div>
+</div>
+<aside><small id="no"></small><h2 id="name"></h2><p id="desc"></p>
+<div class="actions"><button id="spin">暫停旋轉</button><button id="resetView">回到正面</button></div>
+<h3>遊戲模型</h3><div id="props"></div>
+<h3>表面試樣</h3><div id="tiles"></div></aside>
+</section>
+<details><summary>加看 · 朱厭戰場的城市原型</summary>
+<p>AR-043 獨立 3D 測試場，包含 568 件結構。保留石板的原有凹凸，替鐵架、銅飾、玉石和燈槽補細節。正式戰鬥沿用原有分層插畫。</p>
+<div id="city"><div class="world"></div></div><button id="toggleCity">切換至原型</button><span id="cityState"></span></details>
+<section class="tail"><small>AR-118 &nbsp; / &nbsp; 1024 × 1024</small><h2>六種材質底圖</h2><p>點選可看原尺寸。遊戲採用鏡射平鋪與三軸投影，隨表面方向調整紋理。</p><div id="raw"></div></section>
+</main></body></html>

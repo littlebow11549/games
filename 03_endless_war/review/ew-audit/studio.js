@@ -1,8 +1,8 @@
-import { mount } from './fx/player.js';
+import { mount } from './fx/player.js?v=2';
 
 const $ = s => document.querySelector(s);
 async function list(path) {
-  const response=await fetch(path+'/catalog.json');
+  const response=await fetch(path+'/catalog.json?v=2');
   if (!response.ok) throw Error(response.status+' '+path);
   return response.json();
 }
@@ -13,6 +13,7 @@ const [fx,art]=await Promise.all([list('fx'),list('art')]).catch(e=>{
 const all=fx.concat(art), byId=new Map(all.map(i=>[i.id,i]));
 const key='ew.studio.1', labels={todo:'待審',pass:'通過',fix:'需調整'};
 const section={
+  fresh:['本輪新增特效','FX   /   NEW',fx.filter(i=>i.fresh),'新增的獨立預覽會在這裡集中顯示。與全部特效共用通過、需調整及備註紀錄。'],
   fx:['特效檢視','FX',fx,'自動循環播放可見項目。遊戲模組以固定機位重播，模擬走位、片段與原始素材各自標註。點 ⤢ 放大檢查。'],
   risk:['插畫疑慮','ART DIRECTION',art.filter(i=>i.risk),'依角色輪廓、描線、材質、光色和相鄰鏡頭篩選。列入疑慮只是建議，審核狀態由你決定。'],
   shipo:['石破 · 成年 V4','CHARACTER',art.filter(i=>i.shipo).sort((a,b)=>Number(!!b.alt)-Number(!!a.alt)),'左為現行圖，右為修訂候選。另見 <a target="_blank" href="art/v4.webp">成年 V4 設定稿 ↗</a>。相同圖像在各頁共用紀錄。'],

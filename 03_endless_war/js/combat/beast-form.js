@@ -1,3 +1,5 @@
+import { startPose } from '../world/pose-transition.js';
+import { auditMotion, advancePose, discardPose } from '../world/hero-pose.js';
 // 共鳴技變身：大招放完後化為山海守護獸。普攻與技能依角色定位更換（resonance.json beastForm.kits），共鳴值條倒數剩餘時間。
 // 六位守護獸都用模型換身；`?guardian=old` 時除畢方外退回守護靈原畫附身。
 import * as THREE from 'three';
@@ -88,6 +90,7 @@ export function turtleMotion(model, source) {
 export class BeastForm {
   constructor(g, deps = {}) {
     this.g = g; this.hero = null; this.left = 0; this.jobs = []; this.bank = 0; this.combo = 0;
+    this.candidate=deps.candidate ?? auditMotion;
     this.loadModel = deps.loadModel ?? (url => new GLTFLoader().loadAsync(url));
     this.loadArt = deps.loadArt ?? (url => new THREE.TextureLoader().loadAsync(url));
     this.bodies = new Map();
@@ -109,11 +112,15 @@ export class BeastForm {
       }
       model.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.castShadow = true; for (const x of [o.material].flat()) if (x.map && x.emissive && !/Emissive/.test(x.name)) { x.emissive.set(0xffffff); x.emissiveMap = x.map; x.emissiveIntensity = m.glow ?? .42; } });
       body.root.add(model); body.mixer = new THREE.AnimationMixer(model);
-      const fixKnees=id==='shipo' && typeof location!=='undefined' && new URLSearchParams(location.search).get('auditMotion')==='1';
+      const fixKnees=id==='shipo' && this.candidate;
       body.actions = Object.fromEntries(Object.entries(m.clips).map(([k, name]) => {
         const c = data.animations.find((a) => a.name === name);
         return [k, c && body.mixer.clipAction(fixKnees?turtleMotion(model,c):c)];
       }));
+      if (this.candidate) {
+        body.model=model;
+        body.clips=new Map(Object.values(body.actions).filter(Boolean).map(a=>[a.getClip().name,a.getClip()]));
+      }
       body.pace = m.pace; body.ready = true;
     }).catch(fail);
     else this.loadArt('assets/runtime/pic/ui/ult-gallery/spirit_' + id + '.webp' + v).then((map) => {
@@ -134,7 +141,7 @@ export class BeastForm {
   }
   stop() {
     const h = this.hero; if (!h) return;
-    const body = this.bodies.get(h.id); if (body) { body.root.visible = false; body.mixer?.stopAllAction(); body.now = null; }
+    const body = this.bodies.get(h.id); if (body) { body.root.visible = false; body.mixer?.stopAllAction(); if(this.candidate){discardPose(body);body.current=body.last=null;} body.now = null; }
     this.hero = null; this.jobs.length = 0;
     if (!this.g.evaluating) this.g.meter = Math.min(100, this.bank);
     h.mesh.visible = h === this.g.party.active;
@@ -263,12 +270,15 @@ export class BeastForm {
     if (this.act && (this.act.t -= dt) <= 0) this.act = null;
     const want = this.act?.name ?? (moving ? 'run' : 'idle');
     if (body.now !== want && body.actions[want]) {
-      const next = body.actions[want]; next.reset().setEffectiveWeight(1).fadeIn(.08).play();
+      const next = body.actions[want];
+      if(this.candidate)startPose(body,next,.08);
+      else next.reset().setEffectiveWeight(1).fadeIn(.08).play();
       next.timeScale = this.act ? next.getClip().duration / Math.max(.2, this.act.sec) : 1;
-      if (body.last && body.last !== next) body.last.fadeOut(.08);
+      if (!this.candidate && body.last && body.last !== next) body.last.fadeOut(.08);
       body.last = next; body.now = want;
     }
     if (body.pace && body.now === 'run') body.last.timeScale = Math.min(body.pace.max, Math.max(.8, Math.hypot(h.vx, h.vz) / body.pace.speed));
+    if(this.candidate)advancePose(body,dt);
     body.mixer.update(dt);
   }
 

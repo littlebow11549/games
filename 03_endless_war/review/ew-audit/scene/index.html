@@ -32,11 +32,28 @@ figcaption{padding:4px;color:var(--muted);font-size:.86rem;text-align:center}
 summary{cursor:pointer;font-weight:700}details{margin:14px 0}details p{margin:9px 0;color:var(--muted);font-size:.9rem}
 .table{overflow:auto}table{font-size:.92rem;border-collapse:collapse;min-width:100%;white-space:nowrap;text-align:right}th,td{padding:8px 11px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
 @media(max-width:850px){.board{grid-template-columns:1fr}.pair{max-width:570px;margin:10px auto 0}#summary{grid-template-columns:1fr 1fr}#summary div{padding:9px 12px}.panel{padding:11px}#levels button{padding:6px 10px}.toolbar{gap:6px}main{margin-top:16px}}
+
+#swatches{display:flex;gap:7px;overflow-x:auto;padding:8px 0}
+#swatches a{display:grid;align-content:start;justify-content:center;min-width:60px;flex:1;padding:5px 4px;text-align:center;font-size:.76rem}
+#swatches img{width:100%;height:47px;object-fit:cover;border-radius:4px}
+#swatches span{font-variant-numeric:tabular-nums}
+#compare{color:var(--gold);max-width:100%}
+#hd,#compare,#zoom{font-size:.86rem;padding:5px 9px}
+figure img{cursor:zoom-in}
+dialog{max-width:98vw;max-height:99dvh;padding:10px 14px;background:#0a101a;border:1px solid var(--line);border-radius:12px}
+dialog::backdrop{background:#000c}dialog button{padding:3px 10px}
+.overlay{position:relative;width:min(86vw,calc(43dvh - 12px));margin:9px auto 0}
+.overlay img{display:block;width:100%;aspect-ratio:9/16}
+#zoomB{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))}
+.overlay:after{content:'';position:absolute;top:0;bottom:0;width:1px;background:white;left:var(--cut);pointer-events:none}
+#hd{color:var(--sea);border-color:#398e88}#fullLinks a{padding:3px 10px;font-size:.82rem}#range{padding:0;width:100%;accent-color:var(--sea)}
+#legend{color:var(--muted);font-size:.88rem}
+@media(max-width:500px){#summary b{font-size:1.3rem}#summary{gap:6px;margin:10px 0}main{margin-top:14px}#summary small{font-size:.78rem}}
 </style>
 </head>
 <body><main>
-<header><div class="flex"><div class="eyebrow">無盡之戰　／　EW-AUDIT.5</div><a class="small" href="../index.html" id="overview">盤點總覽 ↗</a></div><h1>迷宮材質比對</h1>
-<p class="small">候選版 · 同一鏡位切換細節貼圖，正式遊戲維持原樣。</p></header>
+<header><div class="flex"><div class="eyebrow">無盡之戰　／　EW-AUDIT.5</div><div class="toolbar"><a class="small" href="../materials/" id="materials">材質近看 ↗</a><a class="small" href="../index.html" id="overview">盤點總覽 ↗</a></div></div><h1>迷宮材質比對</h1>
+<p class="small">第二版候選 · 原有精修地板予以保留，請一併查看欄杆、橋板、外牆與機械。預設遊戲維持原樣。</p></header>
 <div id="summary"></div>
 <nav id="levels" aria-label="切換關卡"></nav>
 <div class="flex"><h2 id="title"></h2><a id="game" target="_blank" rel="noopener">評測模式試玩 ↗</a></div>
@@ -44,75 +61,142 @@ summary{cursor:pointer;font-weight:700}details{margin:14px 0}details p{margin:9p
 <div class="board">
 <section class="panel">
 <div class="toolbar"><button id="prev" aria-label="上一房">←</button><select aria-label="房間" id="room"></select><button id="next" aria-label="下一房">→</button></div>
-<div class="pair"><figure><figcaption>原材質</figcaption><img id="base" alt="原材質實機圖"></figure><figure><figcaption class="candidate">細節貼圖候選</figcaption><img id="after" alt="加上細節層的實機圖"></figure></div>
+<div class="flex" style="margin-top:10px"><select id="compare" aria-label="左側版本"><option value="0">原材質對照</option><option value="1">第一版對照</option></select><button id="zoom">滑動比對</button><button id="hd" title="開啟本關精選房間高清比對">本關 HD</button></div><div class="pair"><figure><figcaption id="baseline">原材質</figcaption><img id="base" alt="原材質實機圖"></figure><figure><figcaption class="candidate">第二版 · AR118</figcaption><img id="after" alt="加上細節層的實機圖"></figure></div>
 <p id="camera" class="evidence"></p>
 </section>
 <section class="panel">
-<h3>物件與材質</h3>
+<h3>物件與材質</h3><div id="swatches"></div><p class="small">圖樣下方為此鏡位的材質槽數。點選可開啟 1024² 紋理。</p>
 <div id="filter">
 <select id="scope" aria-label="盤點範圍"><option value="room">本鏡位送繪</option><option value="stage">全關建模清單</option></select>
-<select id="kind" aria-label="處理方式"><option value="all">全部實體表面</option><option value="missing">原無底圖</option><option value="facade">程序外牆</option><option value="enhance">已有底圖再加強</option><option value="keep">保留原材質</option><option value="skip">排除項目</option></select>
+<select id="kind" aria-label="處理方式"><option value="all">全部實體表面</option><option value="missing">原無底圖</option><option value="facade">程序外牆</option><option value="translucent">透明地景</option><option value="treads">橋踏板</option><option value="late">後載模型</option><option value="fallback">已被替換的備援</option><option value="enhance">已有底圖再加強</option><option value="keep">保留原材質</option><option value="native">原生細節</option><option value="skip">其他分類</option><option value="everything">含所有分類</option></select>
 <input type="search" placeholder="搜尋物件、材質或紋理" aria-label="搜尋物件、材質或紋理" id="search"></div>
 <div id="count" aria-live="polite" class="small"></div>
 <div id="list"></div>
 </section>
 </div>
 <details open><summary>各關盤點</summary><div class="table"><table>
-<thead><tr><th>關卡</th><th>房間</th><th>實體材質槽</th><th>原無底圖</th><th>已補投影</th><th>既有加強</th><th>原樣保留</th><th>排除</th></tr></thead><tbody id="totals"></tbody>
+<thead><tr><th>關卡</th><th>房間</th><th>地景材質槽</th><th>原無底圖</th><th>已補投影</th><th>既有加強</th><th>原樣保留</th><th>其他</th></tr></thead><tbody id="totals"></tbody>
 </table></div></details>
-<details><summary>排除項目 · 756 筆</summary>
-<p>這些材質有各自的畫法與用途。選「全關建模清單」與「排除項目」可查看逐筆資料。</p>
-<p><b>399 筆無光照材質</b>　253 筆已有貼圖，包括門框光縫、橋踏板與鏡面亮部。另 146 筆用於燈號、雷鼓啟動光、管線閥門狀態、危險邊緣與互動標記。</p>
-<p><b>231 筆透明材質</b>　涵蓋水霧、倒影、光束、晶體、日夜玻璃與記憶殘影。直接加厚紋理會影響透光度與戰鬥提示。</p>
-<p><b>87 筆自訂著色器</b>　56 組上層建築裝飾與 12 組鏡淵外牆已自行取樣圖像。其餘 19 筆處理水面、漩渦、雲海或熔岩。</p>
-<p><b>39 筆角色</b>　礦工與嚴烈等角色及備援幾何另行管理，保留專用貼圖。</p>
+<details><summary>從第一版到第二版，哪些物件有變化？</summary>
+<p id="coverage"></p>
+<p><b>地景表面</b>　六種紋理按物件用途套用，提供亮度、起伏與粗糙度變化。接縫、刮痕和燈光保留原有畫法。九個 AR107 房間的既有地板不重疊加紋。水晶及刻紋鏡面亦保留原圖。</p>
+<p><b>透明地景與橋面</b>　日夜玻璃、光橋、環形地板與鏡淵浮船等另加細節。保持透明度、晝夜變換與危險提示。光橋等無光照表面僅調整紋理色調，不增加物理反射。</p>
+<p><b>後載模型</b>　2-1 漁船保留 2048² 原圖加木紋。3-1 列車與雕像以原生 1024² 底圖、512² 法線接替備援網格。列為「已被替換的備援」的項目只計入建關清單，不與後載模型同時呈現。</p>
+<p><b>其餘項目</b>　包括自帶圖片取樣的挑簷、鏡淵外牆、浮雕及記憶投影，按原設計發光的門框、指示燈與警示標記，水、雲、煙、氣泡、熔岩和礦工等角色。掉落物 AR061、巢核與巨靈戰另行管理，不納入迷宮地景總數。搜尋「含所有分類」可看逐筆用途。</p>
 </details>
 <details><summary>計算方式與驗收限制</summary>
-<p>涵蓋 levels 下全部 3D 迷宮。每關從 Three.js 場景根節點讀取網格與材質槽，含關門、邊沿與暫時隱藏的批次。每個 Mesh 的一個材質槽算一筆，共用材質會依網格分開列。合併網格不拆成零件，實例數是建關時該批次的數量。</p>
-<p>實體包括 1,361 筆不透明標準地景材質與 44 筆程序外牆。第一、二章外牆增加紋理取樣，保留原接縫、刮痕、光澤與燈光。原無底圖表示沒有獨立的 map，仍可能有頂點色或程序著色。已補投影代表套用實際紋理取樣，未改原始模型的 UV。共用物件若進入已有 AR107 精修效果的房間，會先讓原本的紋理接手，避免兩層重疊。水面、透明層、其餘自訂著色器、無光照層與辨識出的角色另列，未納入補圖統計。動態生成的敵人、技能、劇情畫面與巨靈戰不在這份清單。</p>
-<p>同一場景關閉與啟用候選層各渲染一幀，透過 Chromium 與 SwiftShader 在 390 × 693 直式視窗擷取遊戲畫布，縮成 234 × 416 的 WebP。每房一個視角，沒有遍歷所有角度與日夜變化。送繪表示有列進該幀的渲染清單，可能包含被遮擋、跨房間共用或鏡外實例。送繪次數相同不代表手機幀率相同。</p>
-<p>實機試玩使用評測模式與 auditScene=1。第六章依遊戲流程從序幕進入，圖片由測試程式直接載入鏡淵。離線報告不含遊戲本體。</p>
+<p>每個網格的一個材質槽算一筆，共用材質依網格分列，合併網格不拆成零件。實例數為載入時的批次數。原無底圖表示未掛 map，部分仍有頂點色或程序紋理。送繪為進入該幀的 WebGL 渲染清單，可能包含被遮擋、跨房共用或鏡位之外的實例。</p>
+<p>第二版與原材質在相同遊戲狀態及鏡位各渲染一次，透過 Chromium 與 SwiftShader，以 390 × 693 直式視窗擷取，縮存為 270 × 480 WebP。第一版為先前同鏡位的 234 × 416 留檔，動態時序與載入進度可能不同。「本關 HD」開啟一間精選房的 720 × 1280 對照，可另開原圖。每房一個視角，未遍歷所有角度、日夜及戰鬥時點。亮度為壓縮前每像素 RGB 的加權平均，範圍 0–255。繪製次數相同不代表手機幀率相同。</p>
+<p>評測連結使用 auditScene=1。第六章依遊戲流程從序幕進入，圖片由測試程式直接載入鏡淵。離線報告不含遊戲本體。</p>
 </details>
+<dialog id="viewer"><div class="flex"><span id="legend"></span><button id="close">關閉</button></div>
+<div class="overlay" style="--cut:50%"><img id="zoomA" alt="左側原圖"><img id="zoomB" alt="右側候選"></div>
+<input aria-label="比較區域" id="range" type="range" value="50" min="0" max="100">
+<div id="fullLinks" class="flex"><a id="rawA" target="_blank" rel="noopener">原圖 ↗</a><a id="rawB" target="_blank" rel="noopener">第二版原圖 ↗</a></div></dialog>
 </main><script src="inventory.js"></script>
 <script>
 const by=id=>document.getElementById(id), fmt=n=>n.toLocaleString('zh-TW');
-const tiles={'ar107-indigo':'靛青石紋','ar107-iron':'氧化金屬','ar107-schist':'礦岩層理','cedar':'杉木','lake-enamel':'琺瑯紋'};
-const skip={actor:'角色',unlit:'無光照材質',shader:'自訂著色器',alpha:'透明層'};
+const hdRooms={'1-1':'plaza','1-2':'market','2-1':'boathouse','2-2':'coral','3-1':'train','3-2':'drumhall','4-1':'conveyor','4-2':'forge','5-1':'lightbridge','5-2':'outerN','6-1':'belltower'};
+const tiles={steel:'青鋼',bronze:'銅金',basalt:'熔岩',jade:'冰玉',wood:'船木',ceramic:'靛瓷'};
+const tags={actor:'角色',pbr:'細節法線',native:'原生細節',facade:'程序外牆',translucent:'透明地景',treads:'橋踏板',indicator:'燈號提示',atmosphere:'場景著色',effect:'透明特效',authored:'既有圖像',preserved:'原生紋理'};
+const tracked=i=>i[6]==='solid'||!!i[7];
 const count=items=>{
-  const solid=items.filter(i=>i[6]==='solid'),missing=solid.filter(i=>!i[3]);
+  const solid=items.filter(tracked),missing=solid.filter(i=>!i[3]);
   return [solid.length,missing.length,missing.filter(i=>i[7]).length,solid.filter(i=>i[3]&&i[7]).length,solid.filter(i=>i[3]&&!i[7]).length,items.length-solid.length];
 };
-const scenes=window.SCENES,all=scenes.flatMap(d=>d.items),[total,missing,filled,enhanced]=count(all);
+const scenes=window.SCENES,all=scenes.flatMap(d=>d.items),[total,missing,filled,enhanced,kept,other]=count(all);
+const nType=k=>all.filter(i=>i[11]===k).length;
+const late=all.filter(i=>i[12]==='late').length;
 let current,room;
-by('summary').innerHTML=[[scenes.length+' 關',scenes.reduce((n,d)=>n+d.rooms.length,0)+' 個房間'],[fmt(total),'實體材質槽'],[fmt(missing),'原無獨立底圖 · 已補 '+fmt(filled)],[fmt(enhanced),'既有底圖再加強']].map(([v,k])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join('');
+by('summary').innerHTML=[[scenes.length+' 關',scenes.reduce((n,d)=>n+d.rooms.length,0)+' 個房間'],[fmt(total),'地景材質槽'],[fmt(filled),'補上獨立紋理'],[fmt(enhanced),'既有底圖再加強']].map(([v,k])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join('');
+by('coverage').textContent='第一版記錄 1,405 筆地景與 756 筆其他項目。本次從其他項目納入 '+nType('translucent')+' 筆透明地景、'+nType('treads')+' 筆橋踏板，另有 '+late+' 筆後載模型。共 '+fmt(total)+' 筆地景，當中 '+fmt(kept)+' 筆保留原材質。其他分類共 '+fmt(other)+' 筆。';
 for(const d of scenes){
   const b=document.createElement('button');b.innerHTML=d.id+'<span>'+d.title.split('・').at(-1)+'</span>';b.onclick=()=>select(d); by('levels').append(b);
   const tr=by('totals').insertRow();tr.insertCell().textContent=d.id+'　'+d.title;
   for(const n of [d.rooms.length,...count(d.items)])tr.insertCell().textContent=fmt(n);
 }
+const aliases={
+  'stage-gates':'關卡閘門',DistrictRims:'平台邊沿',BridgeTreads:'橋面踏板',EW_Walkable_Union:'車站地坪',
+  prop_stormtrain_head:'浮空列車車頭',prop_stormtrain_car:'浮空列車車廂',prop_stormguardian:'守衛雕像',
+  LightSpans:'晝夜光橋',LightFloors:'光橋地板',DayGlass:'白晝玻璃',WalkRails:'棧道護欄',LightRails:'光橋護欄',
+  Parapets:'矮牆',ParapetCaps:'矮牆壓頂',DrumSkin:'雷鼓鼓面',Belt:'礦石輸送帶',CausewayTrim:'堤道包邊',
+  MirrorBell_Relief:'鏡鐘浮雕',SuspendedHull:'懸浮船身',ReverseEngine:'倒行列車',InvertedOreSkip:'傾覆礦車',RisingOre:'浮礦',
+  station_dome:'車站穹頂',traffic_tower:'交通管制塔',canal_broken_bank:'運河斷岸',monorail_segment:'單軌橋段',neon_arch:'霓虹拱門',
+  station_gate:'車站入口',twin_pressure_tanks:'雙壓力槽',western_condensers:'西側冷凝器',market_canopy:'市集棚架',
+  rooftop_greenhouse:'屋頂溫室',reactor_dome:'反應爐穹頂',cooling_tower:'冷卻塔',pipe_gantry:'管線架',release_valve_a:'洩壓閥 A',release_valve_b:'洩壓閥 B'
+};
+function labelFor(i){
+  const key=i[2].replace(/^1-[12]_/,'').replace(/_albedo$/,'');
+  if(i[2].includes('Boathouse-Boat'))return '船塢漁船';
+  if(i[0].startsWith('Facade_'))return '建築外牆';
+  if(i[0].startsWith('Deck_'))return '房間地坪';
+  if(i[0].startsWith('GateFrame_'))return '閘門外框';
+  if(i[0].startsWith('GateSeal_'))return '閘門門扇';
+  return aliases[i[0]]||aliases[key]||'';
+}
 function renderList(){
   const mode=by('kind').value,query=by('search').value.trim().toLowerCase();
   const items=by('scope').value==='room'?room.drawn.map(i=>current.items[i]):current.items;
   const matches=items.filter(i=>{
-    if(query&&!i.concat(tiles[i[7]]||'').join(' ').toLowerCase().includes(query))return false;
-    if(mode==='skip')return i[6]!=='solid';
-    return i[6]==='solid'&&({all:true,facade:i[0].startsWith('Facade_'),missing:!i[3],enhance:i[3]&&i[7],keep:i[3]&&!i[7]})[mode];
+    if(query&&!i.concat(labelFor(i),tiles[i[7]]||'',tags[i[11]]||'').join(' ').toLowerCase().includes(query))return false;
+    if(mode==='everything')return true;
+    if(mode==='skip')return !tracked(i);
+    if(['late','fallback'].includes(mode))return mode===i[12];
+    if(['facade','translucent','treads','native'].includes(mode))return mode===i[11];
+    return tracked(i)&&({all:true,missing:!i[3],enhance:i[3]&&i[7],keep:i[3]&&!i[7]})[mode];
   }).sort((a,b)=>Number(!!a[3])-Number(!!b[3])||Number(!!b[7])-Number(!!a[7]));
-  by('count').textContent=matches.length+' 筆 · 建關時共 '+fmt(matches.reduce((n,i)=>n+i[5],0))+' 個網格實例';
-  by('list').innerHTML=matches.map(([name,geo,tex,w,h,n,k,role,root,id,mat])=>{
-    const label=skip[k]||(role?(w?'加強':'補圖')+' · '+tiles[role]:w?'保留':'仍缺底圖');
-    return '<article><div class="flex"><b>'+name+'</b><span class="'+(w?'candidate':'gold')+'">'+label+'</span></div><code>#'+id+' / M'+mat+'　'+root+' · '+geo+' × '+n+'</code><br>'+(w?(tex||'未命名底圖')+' '+w+' × '+h:'無獨立底圖')+(role?' ＋ '+role+' 1024²':'')+'</article>';
+  by('count').textContent=matches.length+' 筆 · 載入時共 '+fmt(matches.reduce((n,i)=>n+i[5],0))+' 個網格實例';
+  by('list').innerHTML=matches.map(([name,geo,tex,w,h,n,k,role,root,id,mat,type,state,normal,rough])=>{
+    const alias=labelFor([name,geo,tex]);
+    const label=(state==='late'?'後載 · ':state==='fallback'?'備援 · ':'')+(role?(w?'加強':'補圖')+' · '+tiles[role]:tags[type]);
+    const info=(w?(tex||'未命名底圖')+' '+w+' × '+h:'無獨立底圖')+(role?' ＋ '+tiles[role]+' 1024²':'');
+    const native=(type==='pbr'?' · 法線與粗糙度':'')+(normal?' · 法線 '+normal+'px':'')+(rough?' · 粗糙度 '+rough+'px':'');
+    return '<article><div class="flex"><b>'+(alias||name)+'</b><span class="'+(w?'candidate':'gold')+'">'+label+'</span></div><code>#'+id+' / M'+mat+'　'+(alias?name:root)+' · '+geo+' × '+n+'</code><br>'+info+native+'</article>';
   }).join('')||'<p>這個範圍沒有符合的物件。</p>';
   by('list').scrollTop=0;
 }
+function compare(){
+  const file='frames/'+current.id+'-'+room.id+'-';
+  by('baseline').textContent=by('compare').value==='1'?'第一版留檔':'原材質';
+  by('base').src=file+by('compare').value+'.webp';
+  by('after').src=file+'2.webp';
+}
 function show(i){
   const rooms=current.rooms; i=(i+rooms.length)%rooms.length;room=rooms[i];by('room').selectedIndex=i;
-  const file='frames/'+current.id+'-'+room.id+'-';
-  by('base').src=file+'0.webp';by('after').src=file+'1.webp';
-  const [solid,,added,extra]=count(room.drawn.map(j=>current.items[j]));
-  by('camera').textContent='本鏡位送繪 '+solid+' 個實體材質槽，補圖 '+added+' 筆，加強 '+extra+' 筆。全畫面繪製呼叫 '+room.calls.join(' → ')+' 次。';
-  location.hash=current.id+'/'+room.id; renderList();
+  compare();
+  const items=room.drawn.map(j=>current.items[j]);
+  const [solid,,added,extra]=count(items);
+  by('camera').textContent='本鏡位 '+solid+' 個地景材質槽，補圖 '+added+' 筆，加強 '+extra+' 筆。原材質與第二版的繪製呼叫 '+room.calls.join(' → ')+' 次，平均亮度 '+room.light.join(' → ')+'。';
+  by('swatches').innerHTML=Object.entries(tiles).map(([key,label])=>{
+    const n=items.filter(i=>i[7]===key).length;
+    const path='../materials/'+key+'.webp';
+    return n?'<a href="'+path+'" target="_blank" rel="noopener"><img alt="'+label+'" src="'+path+'"><span>'+label+' '+n+'</span></a>':'';
+  }).join('');
+  const hash='#'+current.id+'/'+room.id;
+  if(location.hash!==hash)history.replaceState(null,'',hash);
+  renderList();
 }
+function openZoom(hd=false){
+  const file='hd/'+current.id+'-'+room.id+'-';
+  const urlA=hd?file+'0.webp':by('base').src;
+  const urlB=hd?file+'2.webp':by('after').src;
+  by('zoomA').src=by('rawA').href=urlA;
+  by('zoomB').src=by('rawB').href=urlB;
+  by('rawA').textContent=by('baseline').textContent+'原圖 ↗';
+  by('legend').textContent=hd?'HD · '+room.name:by('baseline').textContent+'　／　第二版';
+  by('range').value=50;by('range').oninput();by('viewer').showModal();
+}
+by('compare').onchange=compare;
+by('zoom').onclick=by('base').onclick=by('after').onclick=()=>openZoom();
+by('hd').onclick=()=>{
+  const i=current.rooms.findIndex(r=>r.id===hdRooms[current.id]);
+  if(i===-1)return;
+  by('compare').value='0';
+  show(i);
+  openZoom(true);
+};
+by('range').oninput=()=>by('zoomB').parentNode.style.setProperty('--cut',by('range').value+'%');
+by('close').onclick=()=>by('viewer').close();
 function select(d,id){
   current=d;
   for(const [i,b] of [...by('levels').children].entries()){
@@ -121,15 +205,18 @@ function select(d,id){
   }
   const [solid,n,added,extra]=count(d.items);
   by('title').textContent=d.id+'　'+d.title;
-  by('stage').textContent='全關 '+d.rooms.length+' 房 · 實體材質槽 '+solid+' 筆 · 原無底圖 '+n+' 筆 · 補圖 '+added+' 筆 · 加強 '+extra+' 筆';
+  by('stage').textContent='全關 '+d.rooms.length+' 房 · 地景材質槽 '+solid+' 筆 · 原無底圖 '+n+' 筆 · 補圖 '+added+' 筆 · 加強 '+extra+' 筆';
   by('game').href='../../../?dev=all&stage='+d.id+'&auditScene=1&lang=zh-Hant';
-  by('game').hidden=location.protocol==='file:'; by('overview').hidden=location.protocol==='file:';
+  by('game').hidden=location.protocol==='file:'; by('materials').hidden=location.protocol==='file:'; by('overview').hidden=location.protocol==='file:';
   by('room').replaceChildren(...d.rooms.map((r,i)=>new Option((i+1)+'　'+r.name,r.id)));
   show(Math.max(0,d.rooms.findIndex(r=>r.id===id)));
 }
 by('room').onchange=e=>show(e.target.selectedIndex);
 by('prev').onclick=()=>show(by('room').selectedIndex-1);by('next').onclick=()=>show(by('room').selectedIndex+1);
-for(const id of ['kind','scope','search'])by(id).oninput=renderList;
+for(const id of ['kind','scope','search'])by(id).oninput=e=>{
+  if(id==='kind'&&['late','fallback'].includes(e.target.value))by('scope').value='stage';
+  renderList();
+};
 function fromHash(){
   const [id,r]=location.hash.slice(1).split('/');const d=scenes.find(s=>s.id===id)||scenes[0];
   if(current!==d||room.id!==r)select(d,r);

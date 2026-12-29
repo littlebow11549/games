@@ -8,6 +8,7 @@ import { loadAll, localizeRecords, localizeLevel, browserFetchJson, STAGES } fro
 import { Input, keyCodeOf, systemKey, lockTouchZoom } from './core/input.js';
 import { Save } from './core/save.js';
 import { Game } from './core/game.js';
+import { preparePickups } from './world/pickup-art.js';
 import { prepareStageArt } from './world/stage11-art.js';
 import { prepare as prepareAr112 } from './world/ar112.js';
 import { installDev } from './core/dev.js';
@@ -24,7 +25,6 @@ import { KEYART, mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
 import { guide } from './ui/guide.js';
 import { harbourFilm } from './ui/harbour.js';
 import { primeStory, playStory, operationScore, showLoading, loadStory, loadCityScript, loadExtraChapter, OPENING_SCENES, STORY_FLOW } from './ui/story.js';
-
 import {fourOn, ar112Mode} from './core/config.js';
 const q = new URLSearchParams(location.search);
 const quickPass = q.get('quickpass') === '1';
@@ -46,7 +46,6 @@ const review = {
   numberArt: combatReview === 'numbers', rotateArt: combatReview === 'rotate',
 };
 const $ = (s) => document.querySelector(s);
-
 async function boot() {
   if (mountH5()) return;
   if(fourOn()){
@@ -168,7 +167,6 @@ async function boot() {
   const order = combat.progression.stageOrder;
   game.stageIds = order;
   globalThis.__game = flags.dev ? game : undefined;
-
   // 演出（劇情卡、載入、暫停中的字卡與結算）一律直式；只有巨靈決戰可橫式。
   const show = () => !!document.getElementById('story') || !document.getElementById('loading').hidden;
   game.portraitMaze = isHandheld;
@@ -200,7 +198,6 @@ async function boot() {
       host.removeEventListener('resize', syncGate);
     }, {once:true});
   }
-
   const root = document.body, V = encodeURIComponent(version);
   const keyart = mountKeyart($('#menu'), { version: V, reduce: () => game.reduceMotion });
   $('#menu .logo').src = logo.src;
@@ -237,7 +234,7 @@ async function boot() {
     const team = teamFor(save, combat.heroes.heroes, levels, id);
     const shipo = (id === '4-1' || team.includes('shipo')) && heroReady(combat.heroes.heroes, 'shipo');
     return Promise.all([
-      prepareStageArt(id, team), flags.four?.prepareStage(id), prepareAr112(id),
+      prepareStageArt(id, team), preparePickups(), flags.four?.prepareStage(id), prepareAr112(id),
       shipo && decodeAhead(['assets/runtime/pic/portraits/avatar_shipo.webp?v=' + version]),
     ]);
   };
@@ -592,7 +589,6 @@ async function boot() {
       }, { area: areaOf(id) });
     } finally { entering = false; }
   }
-
   const mountPass = () => mountQuickPass({ onBoss: reviewEncounter, root, title: title.querySelector('.title-poster'), game, levels, order, enabled: evaluating, picked: () => picked,
     stageLabel: id => hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : levels[id]?.title.split('・').pop(),
     onEnter: enterReview });
@@ -645,7 +641,6 @@ async function boot() {
   const firstStage = flags.autostart || q.get('chapter') || order.find(id => unlocked(id) && !save.data.cleared.includes(id)) || picked;
   void startDownloads(firstStage, lang);
   video.poster = poster.src;
-
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (directStage) picked = flags.autostart;
   if (directStage && levels[flags.autostart] && !flags.dev && !blessingPreview && !(quickPass && ['skills','cast'].includes(q.get('show')))) {

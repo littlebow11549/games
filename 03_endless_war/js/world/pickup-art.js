@@ -1,6 +1,7 @@
 // AR-061: render-only replacement. Stage owns proximity, rewards and save data.
 import * as THREE from 'three';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
+import { auditOn } from './scene-audit.js';
 import { assetPath } from '../core/assets.js';
 
 const HEIGHT = { loot: .96, supply: 1.02, shard: .94 };
@@ -12,6 +13,22 @@ export function pickupModelUrl(kind) {
   url.search = new URL(import.meta.url).search;
   return url.href;
 }
+// Retain the baked paint even on the shadow side. Reuse its fine pattern
+// for height so every new drop shares one cached texture and material.
+export function pickupFinish(map, kind, detailed = auditOn()) {
+  if (!detailed) return new THREE.MeshBasicMaterial({ map, toneMapped:false });
+  const [metalness,roughness,bumpScale] = {
+    loot:[.27,.48,.013], supply:[.15,.56,.009], shard:[.11,.28,.006]
+  }[kind];
+  map.anisotropy=4;
+  return new THREE.MeshStandardMaterial({
+    map, metalness, roughness, bumpMap:map, bumpScale, color:0xb9b9b9,
+    emissiveMap:map, emissive:0xffffff, emissiveIntensity:.58, toneMapped:false
+  });
+}
+export function preparePickups() {
+  if (auditOn()) return Promise.all(Object.keys(HEIGHT).map(prototypeFor));
+}
 async function loadPrototype(kind) {
   const { scene:model } = await loader.loadAsync(pickupModelUrl(kind));
   let count = 0;
@@ -19,7 +36,7 @@ async function loadPrototype(kind) {
     if (!obj.isMesh) return;
     const map = obj.material?.map;
     if (!map) throw new Error('Pickup missing base color');
-    obj.material = new THREE.MeshBasicMaterial({ map, toneMapped:false });
+    obj.material = pickupFinish(map,kind);
     count++;
   });
   const box = new THREE.Box3().setFromObject(model);
