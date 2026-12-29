@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[AR-121 勇氣超人｜25/25 原稿與 QA 交齊，待認可與預覽接入，0 點](handoffs/2026-12-29-brave-ar121-stage-items.md)
+[AR-121 勇氣超人｜25/25 已接入正式版，0 點](handoffs/2026-12-29-brave-ar121-stage-items.md)
 
 [AR-120 勇氣超人｜15 張主圖、9 張模型貼圖已接入正式版，0 點](handoffs/2026-12-29-brave-ar120-own-items.md)
 

@@ -6,7 +6,7 @@ test('every drawn picture and print is there and light',()=>{const names=[...['a
   assert.equal(names.length,24);for(const n of names){assert.ok(existsSync(file(n)),n);assert.ok(statSync(file(n)).size<40000,n);}});
 test('the stage sets have their pictures and prints too',()=>{const at=n=>new URL(`../assets/runtime/pic/items/stage/brave_guy_item_${n}_v1.webp`,import.meta.url),names=[...['campus','night','office'].flatMap(s=>['toss','bomb','roll','slip','decoy'].map(k=>`stage_${s}_${k}`)),...['notebook','clockface','bucketlabel','board','pumpkin','plaid','folder','sticky','printer','coffeecup'].map(k=>'print_'+k)];
   assert.equal(names.length,25);for(const n of names){assert.ok(existsSync(at(n)),n);assert.ok(statSync(at(n)).size<60000,n);}
-  assert.match(main,/STAGE_PRINTS = new URLSearchParams\(location\.search\)\.get\('stageprint'\) === 'new'/);});
+  assert.match(main,/STAGE_PRINTS = new URLSearchParams\(location\.search\)\.get\('stageprint'\) !== 'old'/);});
 test('drawn art is on in the game, with the original look as the way back',()=>{assert.match(main,/ITEM_PRINTS = new URLSearchParams\(location\.search\)\.get\('itemprint'\) !== 'old'/);assert.match(main,/prepareItems\(renderer, theme, ITEM_PRINTS \? \(\) => lang : null, STAGE_PRINTS\)/);assert.match(main,/get\('itemcheck'\) === 'on'\) import\('\.\/item-check\.js/);
   assert.match(read('js/item-models.js'),/loadPrints\(set, language, stage\)\.catch/);assert.equal(P.sheet('bingo'),undefined);assert.equal(P.tongue(),'zh');});
 test('every label used on a model has its words in three languages',()=>{const table=src.slice(src.indexOf('const WORDS = {'),src.indexOf('export const word'));const rows=[...table.matchAll(/(\w+|失望|無奈): \[((?:'[^']*'|"[^"]*")(?:, (?:'[^']*'|"[^"]*"))*)\]/g)];

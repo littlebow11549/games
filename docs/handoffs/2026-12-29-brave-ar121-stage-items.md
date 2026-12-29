@@ -18,9 +18,12 @@
 ## 貼到新對話
 請接手 AR-121《勇氣超人》場景道具美術接入。倉庫 littlebow11549/games，分支 claude/fervent-ride-4h0vjm；先 fetch 並合併最新版，不可 force push。先讀 docs/art-requests/2026-12-29_brave-guy-stage-items.md、docs/handoffs/2026-12-29-brave-ar121-stage-items.md 和 02_brave_guy/assets/source/pic/items/stage-items/README.md、QA.json。15 張 1024² 透明主圖與 10 張尺寸固定平面貼圖、提示詞、總覽已交，0 點。比照 AR-120 接入 item-check.html 預覽，維持原模型與玩法，校園／夜景／辦公室三組完整比對，檢查南瓜及咖啡杯套展開方向、接縫、58 px、新舊及三語，熊隊長認可後上正式。不要生成 3D，不覆蓋舊檔。
 
-## 接入預覽（2026-12-29，待熊隊長認可）
+## 已換正式版（2026-12-29，熊隊長認可「三組新圖換正式版」）
+- `STAGE_PRINTS` 正式預設開啟；`?stageprint=old` 可看舊外觀，新圖抓不到時自動退回。
+
+## 接入預覽紀錄（2026-12-29）
 - 預覽頁：`02_brave_guy/item-check.html`（校園 1-2、夜景 2-1、辦公室 3-1；三位角色；中英日；新圖／現在）。使用評測存檔。
-- 正式版未變：`main.js` 的 `STAGE_PRINTS` 只在 `?stageprint=new` 開啟。認可後改成 `!== 'old'` 即可，舊外觀保留作回退。
+- 當時正式版未變：`main.js` 的 `STAGE_PRINTS` 只在 `?stageprint=new` 開啟。認可後改成 `!== 'old'` 即可，舊外觀保留作回退。
 - 執行檔：`assets/runtime/pic/items/stage/` 25 張 webp，共約 281 KB，只載入當下場景需要的。原稿未改動。
 - 貼圖與三語標籤工具集中在 `js/item-prints.js` 的 `printShop`；藍色資料夾、粉紅便利貼由程式換色。
 - 已核對：南瓜臉朝正面、咖啡杯套標籤朝正面、格紋與兩張環繞圖接縫、鐘面圓心；籃球沿用原本的貼圖。

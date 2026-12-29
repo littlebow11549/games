@@ -551,7 +551,7 @@ function asSource(source, run) { const was = hitSource; hitSource = source; try 
 const ITEMS_ON = new URLSearchParams(location.search).get('items') !== 'old';
 const ITEM_UI = new URLSearchParams(location.search).get('itemui') !== 'old';
 const ITEM_PRINTS = new URLSearchParams(location.search).get('itemprint') !== 'old'; // AR-120 正式美術；?itemprint=old 看回舊圖
-const STAGE_PRINTS = new URLSearchParams(location.search).get('stageprint') === 'new'; // AR-121 三組場景道具，熊隊長認可前只在 item-check.html 開
+const STAGE_PRINTS = new URLSearchParams(location.search).get('stageprint') !== 'old'; // AR-121 三組場景道具；?stageprint=old 看舊外觀
 const ITEM_SOUND = { pickup_drop: 'combo_10', pickup: 'ui_confirm', item_throw: 'swing', bomb_tick: 'guilt_tick', ball_bounce: 'guard' };
 const bond = createBond();
 let itemIcons = null; // 模型與按鍵圖準備好之後才開始掉道具
@@ -4217,5 +4217,5 @@ if (DEV_ALL) {
   if (new URLSearchParams(location.search).has('check')) import('./scene-check.js?v=20261229view2');
   if (new URLSearchParams(location.search).get('boss') === 'next') import('./boss-check.js?v=20261229boss3');
   if (BOONS_ON) import('./pick-check.js?v=20261229pick3');
-  if (new URLSearchParams(location.search).get('itemcheck') === 'on') import('./item-check.js?v=20261229stage1');
+  if (new URLSearchParams(location.search).get('itemcheck') === 'on') import('./item-check.js?v=20261229stage2');
 }
