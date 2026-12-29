@@ -2,6 +2,8 @@
 
 [AR-120 勇氣超人｜15 張主圖、9 張模型貼圖原稿交齊；待認可與預覽接入，0 點](handoffs/2026-12-29-brave-ar120-own-items.md)
 
+[EW-AUDIT.3.8 無盡之戰 總監開工單、兩關驗收及量測工具，手機待測](handoffs/ew-audit-r8/README.md)
+
 [EW-AUDIT.3.7 無盡之戰 戰場光影及流暢度雙影片參考，尚待實機驗收](handoffs/2026-12-29-endless-war-audit.md#ew-audit37)
 
 [EW-AUDIT.3.6 無盡之戰 20261229r34 角色光影候選、13 組實機對照、保留 r33 預設](handoffs/2026-12-29-endless-war-audit.md)

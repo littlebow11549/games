@@ -123,3 +123,11 @@ Chromium 桌面及 390 像素視窗，搜尋、篩選、放大、翻頁、備註
 ## 貼到新對話
 
 接手 littlebow11549/games 預設 claude/fervent-ride-4h0vjm 的無盡之戰 EW-AUDIT.3.7，先 fetch 並讀 AGENTS.md、game-library/README.md、本交接末節和 E53。M24 看畫面，M25 看流暢度，從 r33 預設與 r34 的 look=film 對照，優先測手機原速走位、閃避接攻擊與首領密集戰。未驗收，不動插畫、介面、遊戲規則及正式預設，不扣點。
+
+## EW-AUDIT.3.8
+
+[總監開工單與採樣資料](ew-audit-r8/README.md)承接 1f16e462。ew_director 規劃、Codex 準備，ew38_qa 獨立核對 1-1 波次和同場上限、1-2 首領房及紀錄限制。M24、M25 依共用技能庫 E53 的 f455a2b3 分列驗收。r34 兩種外觀已在雲端採到連拳，僅驗證工具。下一步取手機原速實測，現有遊戲、插畫和正式設定均未更動。
+
+## 貼到新對話
+
+接手 littlebow11549/games 預設 claude/fervent-ride-4h0vjm 的無盡之戰 EW-AUDIT.3.8A。先 fetch 並讀 AGENTS.md、game-library/README.md、本交接與 ew-audit-r8/README.md，再量 1-1、1-2 雙外觀。未驗收手機，不改正式預設、插畫、介面與戰鬥規則，不扣點。
