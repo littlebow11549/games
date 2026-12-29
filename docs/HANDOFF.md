@@ -2,7 +2,7 @@
 
 [SR-01 至 08 天際行者｜第 05 款私人候選，直橫向及三種視角，AR-122 Kevin 待接件](handoffs/2026-12-29-skybound-riders.md)
 
-[AR-122 天際行者｜Kevin 五位飛行者建模交接，待接件](handoffs/2026-12-29-skybound-kevin.md) · [需求單及十張原稿](art-requests/2026-12-29_skybound-riders_characters.md)
+[AR-122 天際行者｜Kevin 五位飛行者建模交接，待接件，SR-02b 先驗飛行姿勢與眼位](handoffs/2026-12-29-skybound-kevin.md) · [需求單及十張原稿](art-requests/2026-12-29_skybound-riders_characters.md)
 
 [AR-121 勇氣超人｜25/25 已接入正式版，0 點](handoffs/2026-12-29-brave-ar121-stage-items.md)
 

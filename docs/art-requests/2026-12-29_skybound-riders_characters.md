@@ -4,7 +4,9 @@
 - **本單已核准的付費額度為 0 點。** 可直接做離線建模、減面、手工綁骨和動畫。需扣點的項目請先列工具、角色、各步驟單價、重送風險及合計，取得本單明確授權後才送出。舊作額度不沿用。
 - [交接文本](../handoffs/2026-12-29-skybound-kevin.md)　[十張原稿與掛點](refs/skybound-riders/)　[逐檔 SHA-256 和目前水平飛行參考座標](refs/skybound-riders/skybound_riders_record02_kevin.json)
 - 交件以 `claude/fervent-ride-4h0vjm` 的 `docs/art-requests/deliveries/AR-122/<id>/` 收件，先同步最新分支，保留其他人的變更，勿 force push。未核准的資產留在收件區。主開發負責整合到 `codex/skybound-riders-r1`，無需修改入口、正式站或場景。
-- 先讀共用技能庫、AGENTS、LIB-01、E14、E54 與 E55。人物專單，無關卡母圖。角色美術以表內三視為結構基準，立繪補臉、服飾、材質與氣質，文字為最新決議。
+- 先讀共用技能庫、AGENTS、LIB-01、E14、E54 與 E55。人物專單，無關卡母圖。角色美術以表內三視為結構基準，立繪補臉、服飾、材質與氣質，依下段更新判斷適用範圍。
+
+**SR-02b／05.3 補充**　目前先驗證「我真的在飛」。主角和畫風重新開放討論。以下舊稿保留比例、綁骨、眼位與掛點用途，請優先測試滑翔、俯衝、轉彎時身體如何帶動鏡頭，以及近景是否被服裝遮擋。材質、服裝細節與首頁主角均待定。
 
 ## 五份製作清單
 
@@ -18,7 +20,7 @@
 |04 超能力者 `psy`|[三視 v2](refs/skybound-riders/skybound_riders_charactor04_psy_turnaround_v2.png) · [立繪 v3](refs/skybound-riders/skybound_riders_charactor04_psy_portrait_v3.png)|**美國潮流超能青年**，銀色短捲髮、深色漸層短鬢、暖棕膚、紫帽衫、黑底米白袖棒球外套、銀鏈、工裝寬褲、高筒球鞋。裸手施展紫色念力，身體獨立懸浮。停用舊長袍法師造型，禁止加入龍騎士。|
 |05 極光戰神 `armor`|[三視](refs/skybound-riders/skybound_riders_charactor05_armor_turnaround.png) · [立繪](refs/skybound-riders/skybound_riders_charactor05_armor_portrait.png)|銀髮、黑銀藍動力甲，背、雙掌與雙足各有發光噴口，前傾高速飛行。無坐騎或座艙。衝刺、受擊時肩甲及前臂可動，不遮第一人稱。|
 
-建議先交 02 與 04，確認兩次改稿的關鍵造型。其餘三位可並行。玩家最新決議改為凌霄劍仙御劍主視覺。主開發另行處理封面和場景，本單只動遊戲內人物及隨身裝備，五人都保留。
+建議先交 02 與 04，確認兩次改稿的關鍵造型。其餘三位可並行。原御劍主視覺提議暫存。主開發另行處理封面和場景，本單只動遊戲內人物及隨身裝備，五人都保留。
 
 ## 匯出與動畫
 

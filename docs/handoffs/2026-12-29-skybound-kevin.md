@@ -5,7 +5,9 @@ Kevin 你好，玩家已指定由你做《天際行者 SKYBOUND RIDERS》五位�
 - [AR-122 建模、綁骨與動作需求單](../art-requests/2026-12-29_skybound-riders_characters.md)
 - [原生 PNG 十張及螢幕特效掛點](../art-requests/refs/skybound-riders/) · [骨架對位與雜湊](../art-requests/refs/skybound-riders/skybound_riders_record02_kevin.json)
 
-玩家最新決議改以凌霄劍仙御劍作主視覺，五位飛行者全部保留。曦光聖翼用柔美金髮、輕紗和白羽，超能力者改為銀髮美式潮流青年。逐風駕駛是開放座艙飛行器上的真人，極光戰神穿動力甲獨自飛行。凌霄劍仙要踏劍，髮尾與衣袍要隨速飄動。這一輪不做地景、封面或角色選單。
+**SR-02b／05.3 更新**　目前重點是自由飛行時的身體感、風聲與城市尺度。主角、封面、畫風和最終材質都回到討論階段。請先按原有五組比例檢查骨架、眼位、掛點、起落與傾身，確認三視角下不遮擋視線。現有圖稿只供建模結構參考。
+
+上一輪角色方向保留備查。曦光聖翼用柔美金髮、輕紗和白羽，超能力者改為銀髮美式潮流青年。逐風駕駛是開放座艙飛行器上的真人，極光戰神穿動力甲獨自飛行。凌霄劍仙要踏劍，髮尾與衣袍要隨速飄動。這一輪不做地景、封面或角色選單。
 
 ## 接手順序
 
@@ -23,4 +25,4 @@ Kevin 你好，玩家已指定由你做《天際行者 SKYBOUND RIDERS》五位�
 
 ## 貼到新對話
 
-Kevin 你好，請接 littlebow11549/games 的 AR-122（SR-04.4）《天際行者》五位飛行角色 3D 模型、骨架與飛行動作。先更新預設分支 claude/fervent-ride-4h0vjm，讀 AGENTS.md、game-library/README.md、docs/HANDOFF.md、docs/handoffs/2026-12-29-skybound-kevin.md 和 docs/art-requests/2026-12-29_skybound-riders_characters.md。五份 T 字三視圖、五張立繪、掛點和雜湊都在 docs/art-requests/refs/skybound-riders/。先看 02 曦光聖翼和 04 美國超能青年，另外做 01 凌霄劍仙、03 逐風駕駛與雙引擎飛行器、05 極光戰神。天使用輕紗白羽，青年穿紫帽衫和棒球外套。主視覺已改凌霄劍仙御劍，主開發另行處理。請交可編輯來源、遊戲 GLB、動作、三視角預覽與檢查紀錄。可直接做零點工作，任何付費建模或綁骨先報價取得玩家明確同意。場景和遊戲接入由主開發負責，不改正式版。接單及交件請在 AR-122 留下日期、狀態、路徑與提交編號。
+Kevin 你好，請接 littlebow11549/games 的 AR-122（SR-04.4）《天際行者》五位飛行角色 3D 模型、骨架與飛行動作。先更新預設分支 claude/fervent-ride-4h0vjm，讀 AGENTS.md、game-library/README.md、docs/HANDOFF.md、docs/handoffs/2026-12-29-skybound-kevin.md 和 docs/art-requests/2026-12-29_skybound-riders_characters.md。五份 T 字三視圖、五張立繪、掛點和雜湊都在 docs/art-requests/refs/skybound-riders/。先看 02 曦光聖翼和 04 美國超能青年，另外做 01 凌霄劍仙、03 逐風駕駛與雙引擎飛行器、05 極光戰神。天使用輕紗白羽，青年穿紫帽衫和棒球外套。這些衣裝僅作舊版參考。玩家重新討論整體美術，請先做零點的比例、骨架、掛點、飛行姿勢及三視角遮擋檢查，先別鎖定主角、材質與細節。請交可編輯來源、遊戲 GLB、動作、三視角預覽與檢查紀錄。可直接做零點工作，任何付費建模或綁骨先報價取得玩家明確同意。場景和遊戲接入由主開發負責，不改正式版。接單及交件請在 AR-122 留下日期、狀態、路徑與提交編號。
