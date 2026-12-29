@@ -8,23 +8,23 @@ import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=
 import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226duo';
 import {traceOutline} from './outline.js?v=20261226duo';
 import {canopy,rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
-import {toneOf,shared,resetShared,setMood,setLamps,setDusk,setRoom,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261228light2';
-import {backing,buildRoom,surfaceTexture} from './eye-room.js?v=20261228light2';
-import {outlook} from './eye-view.js?v=20261228light2';
+import {toneOf,shared,resetShared,setMood,setLamps,setDusk,setRoom,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261229gold1';
+import {backing,buildRoom,surfaceTexture} from './eye-room.js?v=20261229gold1';
+import {outlook} from './eye-view.js?v=20261229gold1';
 import {buildVaultDoor} from './vault-door.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
-import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261228light2';
-import {EYE_THEMES} from './eye-themes.js?v=20261228light2';
+import {loadNightAtmo,dressNight,nightLamps,litWindows,wetFloor} from './night-atmo.js?v=20261229gold1';
+import {EYE_THEMES} from './eye-themes.js?v=20261229gold1';
 
-import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261228light2';
-import {loadSceneArt,selectPropArt} from './scene-art-v2.js?v=20261228light2';
-import {dressSceneAtmosphere} from './scene-atmosphere-v2.js?v=20261228light2';
+import {dressSurface,shoreTexture,MATERIAL_DETAIL,loadStageSurfaces} from './surface-detail.js?v=20261229gold1';
+import {loadSceneArt,selectPropArt} from './scene-art-v2.js?v=20261229gold1';
+import {dressSceneAtmosphere} from './scene-atmosphere-v2.js?v=20261229gold1';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
 const PI=Math.PI,DAIS=.24;
-import {loadTreasury,dressTreasury,mirrorFloor,haloMaterial,calmBrass,brassTrim,buildCounter,buildStrongbox,BUILT_COUNTER,BUILT_STRONGBOX} from './treasury.js?v=20261228light2';
-import {litFloor,sunShafts,backWash,beamCone,lampCells} from './room-light.js?v=20261228light2';
-import {duskFloor,fallenLeaves} from './dusk.js?v=20261228light2';
+import {loadTreasury,dressTreasury,mirrorFloor,haloMaterial,calmBrass,brassTrim,buildCounter,buildStrongbox,BUILT_COUNTER,BUILT_STRONGBOX} from './treasury.js?v=20261229gold1';
+import {litFloor,sunShafts,backWash,beamCone,lampCells} from './room-light.js?v=20261229gold1';
+import {duskFloor,fallenLeaves} from './dusk.js?v=20261229gold1';
 const BUILT_VAULT='built/vault-door',BUILT=new Set([BUILT_VAULT,BUILT_COUNTER,BUILT_STRONGBOX]);
 const isTree=p=>/campus-cherry/.test(p.glb),isPlanter=p=>/planter/.test(p.glb);
 
@@ -238,7 +238,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
     source.traverse(o=>{
       if(!o.isMesh)return;
       for(const m of[].concat(o.material)){if(!m.userData.eye){m.userData.eye=true;if(m.userData.gain)m.color.multiplyScalar(m.userData.gain);const oldMap=m.map,propMap=selectPropArt(m,sceneArt,file);if(propMap){keep(propMap);if(oldMap)keep(oldMap);}
-        else if(brassMap&&m.name==='bronze'){m.map?.dispose();m.map=brassMap;}m.metalness=0;m.metalnessMap=null;m.roughness=Math.max(.7,m.roughness);if(theme.propGain)for(const [k,v] of Object.entries(theme.propGain))if((file+' '+m.name).includes(k)){m.color.multiply(toneOf(v));break;}if(/rock|stone|slate/i.test(file)&&(!sceneArt||!file.startsWith('eye-props/')))dressSurface(m,keep,{rock:true,albedo:sceneArt?.mat_stone||detailArt?.rock});else if(m.map&&!m.transparent)dressSurface(m,keep,{size:256});seeThrough(m);const lift=Object.entries(theme.lift||{}).find(([k])=>file.includes(k))?.[1]??theme.modelLift;if(m.emissiveMap&&/crystal-ribs|obsidian-throne/.test(file))m.emissiveIntensity=1.6;else if(lift){m.emissiveMap=m.map;m.emissive=new T.Color(lift);m.emissiveIntensity=1;}}}
+        else if(brassMap&&m.name==='bronze'){m.map?.dispose();m.map=brassMap;}m.metalness=0;m.metalnessMap=null;m.roughness=Math.max(.7,m.roughness);if(theme.propGain)for(const [k,v] of Object.entries(theme.propGain))if((file+' '+m.name).includes(k)){m.color.multiply(toneOf(v));break;}if(/rock|stone|slate/i.test(file)&&(!sceneArt||!file.startsWith('eye-props/')))dressSurface(m,keep,{rock:true,albedo:sceneArt?.mat_stone||detailArt?.rock});else if(m.map&&!m.transparent)dressSurface(m,keep,{size:256});seeThrough(m);const lift=Object.entries(theme.lift||{}).find(([k])=>file.includes(k))?.[1]??theme.modelLift;if(m.emissiveMap&&/crystal-ribs|obsidian-throne|gold-counter/.test(file))m.emissiveIntensity=1.6;else if(lift){m.emissiveMap=m.map;m.emissive=new T.Color(lift);m.emissiveIntensity=1;}}}
       const batch=new T.InstancedMesh(o.geometry,o.material,list.length);batch.name='Model / '+file.split('/').pop();
       list.forEach((p,i)=>{pivot.position.set(p.x,p.y,p.z);pivot.rotation.set(0,p.yaw||0,0);pivot.scale.set(p.w/size.x,p.h/size.y,p.d/size.z);pivot.updateMatrix();batch.setMatrixAt(i,part.multiplyMatrices(pivot.matrix,shift).multiply(o.matrixWorld));});
       batch.castShadow=!low;batch.receiveShadow=true;batch.computeBoundingSphere();root.add(batch);own.push(batch);if(wall)attached.push([wall,batch]);

@@ -135,6 +135,21 @@ test('the approved props are the default, ?props=old goes back, they keep their 
     assert.ok(scene.props.some(p=>p.id===old||p.glb.includes(old)),id+' '+old);
   }
 });
+test('the gold counter of 3-1 only shows on request, changes nothing but the two lifts and stays light',async()=>{
+  globalThis.location={search:''};
+  const off=(await import('../js/new-view/eye-themes.js?counter-off')).EYE_THEMES;
+  globalThis.location={search:'?counter=gold'};
+  const on=(await import('../js/new-view/eye-themes.js?counter-on')).EYE_THEMES;
+  delete globalThis.location;
+  assert.ok(!JSON.stringify(off).includes('gold-counter'));
+  const {elevator:a,...restA}=on['3-1'].swap,{elevator:b,...restB}=off['3-1'].swap;
+  assert.equal(a.glb,'eye-props/gold-counter.glb');assert.equal(b.glb,'eye-props/elevator.glb');assert.deepEqual(restA,restB);
+  for(const id of Object.keys(on)){const plain=(v,swap)=>JSON.parse(JSON.stringify({...v,swap}));assert.deepEqual(plain(on[id],id==='3-1'?0:on[id].swap),plain(off[id],id==='3-1'?0:off[id].swap),id);}
+  const f=readFileSync(`${root}assets/runtime/stage-art/eye-props/gold-counter.glb`),doc=JSON.parse(f.subarray(20,20+f.readUInt32LE(12)).toString()),p=doc.meshes[0].primitives[0],box=doc.accessors[p.attributes.POSITION];
+  assert.ok(doc.accessors[p.indices].count/3<=6000);assert.ok(f.length<=4e5);assert.ok(Math.abs(box.min[1])<.01);
+  // The collision data still names the lifts, so the walk area cannot have changed.
+  assert.ok(JSON.parse(readFileSync(`${root}assets/runtime/stage-art/cinematic/3-1/scene.json`,'utf8')).props.some(q=>q.id==='elevator'));
+});
 test('the night-village layers are the default, ?atmo=old goes back, every sheet ships and keep marks on the paving',async()=>{
   globalThis.location={search:'?atmo=old'};
   const off=(await import('../js/new-view/eye-themes.js?atmo-off')).EYE_THEMES;
