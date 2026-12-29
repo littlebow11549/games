@@ -178,6 +178,7 @@
 | AR-115 | 勇氣超人 | 默契量表：外框、填色、全滿填色、遮罩共 4 張，對齊血量、勇氣、罪惡感 | **已交並上線（2026-12-28；`?bond=old` 退回）** | [需求單](2026-12-28_brave-guy-bond-meter.md) | `02_brave_guy/assets/source/pic/gui_v2/components/ar115-bond/` |
 | AR-116 | 勇氣超人 | 道具介面：道具鍵三態、空袋圖示、說明卡框、掉落名牌共 6 張 | **6/6 正式接入；I04 V3 立體漫畫道具袋，保留 V1/V2，配合危機襲來V3** | [需求單](2026-12-28_brave-guy-item-ui.md) | `02_brave_guy/assets/source/pic/gui_v2/components/ar116-item/` |
 | AR-120 | 勇氣超人 | 小天使、惡夢超人專屬道具與共用補血道具：主圖 15 張、模型貼圖 9 張 | **已接入正式版（0 點）** | [需求單](2026-12-29_brave-guy-own-items.md) | `02_brave_guy/assets/source/pic/items/own-items/` |
+| AR-121 | 勇氣超人 | 校園、夜景、辦公室三組道具，對齊 AR-120 風格：主圖 15 張、模型貼圖 10 張 | **待製作（0 點）** | [需求單](2026-12-29_brave-guy-stage-items.md) | `02_brave_guy/assets/source/pic/items/stage-items/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。

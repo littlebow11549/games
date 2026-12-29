@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[AR-121 勇氣超人｜三組場景道具 15 張主圖、10 張模型貼圖，待 GPT 製作，0 點](art-requests/2026-12-29_brave-guy-stage-items.md)
+
 [AR-120 勇氣超人｜15 張主圖、9 張模型貼圖已接入正式版，0 點](handoffs/2026-12-29-brave-ar120-own-items.md)
 
 [EW-AUDIT.3.8 無盡之戰 總監開工單、兩關驗收及量測工具，手機待測](handoffs/ew-audit-r8/README.md)
