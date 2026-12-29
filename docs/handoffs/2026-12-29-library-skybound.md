@@ -43,6 +43,13 @@
 - [M52 原封包](../../game-library/records/skybound-qa-taipei/asset.zip) SHA-256 `361a471aba0028c4e16cf4f3cb76d1c78823891b70effbe87a7d57976d9e01d2`。解壓後讀 brief.md、report.md 與取景表，可將 review.json 匯入原版場景技能。原樣保留幀時間及硬體狀態。四個東界林帶、實機和人工核定未結案。
 - [E58 視距、水和地表的深度定位](https://github.com/littlebow11549/skill-library/blob/1d386e46bdbda34e32fb1b79cd16df7d6cc940ad/notes/games/E58-water-depth.md) 已入共用技能庫，技能 70、筆記 24、連結 659、錯誤 0。美術、技術美術、場景工程及品質部依實際座標調整，其他作品不可直接照搬門檻。
 
+## SR-06.2　M53–55 及 E59
+
+- 玩家要求更新的公開入口已於 [75005af](https://github.com/littlebow11549/games/commit/75005af69ca86e8b2fd8b2ce7d85f65abc896476) 發布。另核對 13 個正式檔案與路徑。直接開啟 [遊戲中心](https://littlebow11549.github.io/games/) 的首張卡為本作。桌機與觸控模擬均完成三語、立即遊玩、起飛及雙視角往返。接下來的 M53–55 僅供獨立選用開發分支和共用驗收學習，沒有替換公開版。
+- 場景、圖資及工程以 [dcb1139 的來源、格式及重製說明](https://github.com/littlebow11549/games/blob/dcb11393643631554d7c02807dfe3e72d8e7af1e/05_skybound_riders/tools/taipei/DATA.md) 為準。M53 [街廓及道路](https://github.com/littlebow11549/games/blob/dcb11393643631554d7c02807dfe3e72d8e7af1e/05_skybound_riders/assets/runtime/models/skybound_riders_map01_taipei.bin) © OpenStreetMap contributors，ODbL 1.0。M54 [地形高程](https://github.com/littlebow11549/games/blob/dcb11393643631554d7c02807dfe3e72d8e7af1e/05_skybound_riders/assets/runtime/models/skybound_riders_map01_relief.bin) 為 Mapzen Terrain Tiles / USGS SRTM。兩個輸出檔已在 Git，以固定版本路徑及雜湊收錄，皆可免費下載。確認用途和完整傳遞義務後才可轉用。未納入原始全台 PBF、編輯者資料、私測站存取憑證或私有文件。
+- [M55 實測原封包](../../game-library/records/skybound-qa-streets/asset.zip) SHA-256 `3e9466c50e329e3f8c49b2f61629a8c557659e721e7e9523bcb75fb23ab0c805`。採 VIS02，分三處八向、直橫切換與暫停。遊戲相機擷取 24 張，介面 16 張，另存 4 個探針、7 種飛行軌跡及三個尺寸的軟體繪圖幀時。測試碼 [e6aadac](https://github.com/littlebow11549/games/blob/e6aadac859561b8502713762f8f1eb7f1925402a/05_skybound_riders/tests/streets.cjs) 覆蓋出處及兩個檔案的三語連結與雜湊。私人版已部署 `5bc88db`，本機已驗打包輸出。未做真機測試或美術核定。
+- [E59 城市飛行圖資驗證](https://github.com/littlebow11549/skill-library/blob/829966b95d89b50cf5191c83aa7a89b941c46e53/notes/games/E59-public-map.md) 已同步到共用技能庫，站內 661 條連結、0 錯誤。《天際行者》測試街道、高程、橋梁、地圖署名與普通入口零額外請求。《勇氣超人》《無盡之戰》《星之旅途》於 3D 城市或地景任務按需參考地面及碰撞檢查。《記憶水晶》及庭院試玩先研究出處、圖層與入口成本。各作不直接混用地圖檔。角色與特效檢查近地遮擋，介面與 QA 負責直橫翻轉和資料取得。
+
 ## 貼到新對話
 
-接手 littlebow11549/games 第 05 款天際行者。依預設分支 AGENTS.md、game-library/README.md、docs/HANDOFF.md 和共用技能庫查表開始。2b04979 已依玩家授權在正式遊戲中心上線，75005af 已修正水面及碰撞，M52 完成第一輪 VIS02 抽測。M46–51 是橙衣飛台北的橫直圖、icon 和三語白橘字標，R4 試飛保留雙視角和第三個頭後選項。接續 AR-122、VIS02 台北實景與實機複測，勿把中心定調或軟體測試當成實機核定。
+接手 littlebow11549/games 第 05 款天際行者。依預設分支 AGENTS.md、game-library/README.md、docs/HANDOFF.md 和共用技能庫查表開始。2b04979 已依玩家授權在正式遊戲中心上線，75005af 已修正水面及碰撞，M52 完成第一輪 VIS02 抽測。M46–51 是橙衣飛台北的橫直圖、icon 和三語白橘字標，R4 試飛保留雙視角和第三個頭後選項。M53–55 和 E59 已存入兩庫。codex/skybound-riders-r1 的 SR-06.2 台北街廓 e6aadac 僅供 ?map=streets 測試，保留署名及來源下載。接續 AR-122、VIS02 台北實景與實機複測，勿把中心定調或軟體測試當成實機核定。

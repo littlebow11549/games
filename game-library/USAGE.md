@@ -185,3 +185,6 @@
 | M51 | 日文橘白航跡字標 | - | skybound-hub-ja | 適用 | 適用 | 適用 | 適用 | 實作 | 研究 | 本作遊戲中心採用，其他作品僅取疊合與小圖測試。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | VIS02 | 3D 場景製作及量化驗收 | - | game-3d-scene-qa | 適用 | 適用 | 適用 | 適用 | 評測 | 適用 | 固定、捲軸及自由鏡頭按場景選擇。全遊戲與場景、角色、介面、工程、驗收同用。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M52 | 台北三處八向、分層建築與水面深度 | - | skybound-qa-taipei | 適用 | 適用 | 適用 | 適用 | 評測 | 研究 | VIS02、E58 的完整案例，3D 遊戲按自己的相機與地表重設分母。軟體繪圖無實機資格。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M53 | 台北街廓、道路與來源署名 | - | skybound-map-streets | 研究 | 適用 | 適用 | 適用 | 評測 | 研究 | SR-06.2 選用路徑測試。保留 ODbL 與完整下載。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M54 | 台北盆地 32 公尺高程 | - | skybound-map-terrain | 研究 | 適用 | 適用 | 適用 | 評測 | 研究 | 獨立 SRTM 高度網格與水岸修整，僅供遊戲。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M55 | 開放街廓自由飛行、圖資介面與三組幀時 | - | skybound-qa-streets | 研究 | 適用 | 適用 | 適用 | 評測 | 研究 | E59、VIS02 視角、署名、下載及入口負載。實體 GPU 待驗。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |

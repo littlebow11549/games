@@ -1670,6 +1670,32 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/skybound-map-streets/record.json",
+      "git": "1bea653f7c9fb948b763d81e3febaa2911e3120f",
+      "id": "skybound-map-streets",
+      "date": "2026-12-29",
+      "title": "天際行者｜台北街廓與道路衍生資料庫",
+      "source": "https://github.com/littlebow11549/games/blob/dcb11393643631554d7c02807dfe3e72d8e7af1e/05_skybound_riders/assets/runtime/models/skybound_riders_map01_taipei.bin",
+      "use": "M53。© OpenStreetMap contributors，ODbL 1.0。街廓、地表、地物陰影及道路，用於 SR-06.2 獨立試飛，正式 R4.3 未採用。衍生原檔保存在 dcb1139，3,309,246 bytes。SHA-256 d462ca5edff21ba97f78da4a1434c67f45b01671b941d6b49f4af3296bd50e8f。另見該版 tools/taipei/DATA.md；沿用須保留署名、下載及授權。",
+      "tags": "天際行者 街廓 開放資料 OpenStreetMap 3D 飛行 地圖 道路 ODbL",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/skybound-map-terrain/record.json",
+      "git": "687b4394a5f8b9e529eaa64b08823006ce88a0f1",
+      "id": "skybound-map-terrain",
+      "date": "2026-12-29",
+      "title": "天際行者｜台北盆地 32 公尺高程網格",
+      "source": "https://github.com/littlebow11549/games/blob/dcb11393643631554d7c02807dfe3e72d8e7af1e/05_skybound_riders/assets/runtime/models/skybound_riders_map01_relief.bin",
+      "use": "M54。Mapzen Terrain Tiles / USGS SRTM，原磚 N25E121、N24E121，先平滑後取遊戲高度。dcb1139 保留原始輸出、獨立署名及工具。1,068,754 bytes，SHA-256 5de18fbcbf6f980bd11aeb46f95ea1eb4f10102ff3a69c8b1fe8d4c210dc150c。SR-06.2 評測，無導航用途。",
+      "tags": "天際行者 地形 台北 山脈 SRTM Mapzen 高程 3D",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/skybound-psy-v1/record.json",
       "git": "aea24e516685806a26f86d4c095701bf8f35765e",
       "asset": "game-library/records/skybound-psy-v1/asset.png",
@@ -1696,6 +1722,20 @@
       "status": "原件",
       "file": "asset.png",
       "sha256": "97124b77593f9f649018b16ea29923715f9b83beabcca817874dcc254913137f"
+    },
+    {
+      "path": "game-library/records/skybound-qa-streets/record.json",
+      "git": "5019037e30f4376e00720c482ffc4be470c31c8a",
+      "asset": "game-library/records/skybound-qa-streets/asset.zip",
+      "id": "skybound-qa-streets",
+      "date": "2026-12-29",
+      "title": "天際行者｜台北街廓 24 組鏡位與 16 張介面實測",
+      "source": "https://github.com/littlebow11549/games/blob/dcb11393643631554d7c02807dfe3e72d8e7af1e/05_skybound_riders/tools/taipei/DATA.md",
+      "use": "M55。SR-06.2 自由鏡頭飛行對照，含 24 張畫布、16 張操作及旋轉截圖、逐幀數據和碰撞資料。© OpenStreetMap contributors，ODbL 1.0。Mapzen Terrain Tiles / USGS SRTM。分享需附同包 README 與 CREDITS 的署名和下載方式。軟體 WebGL 供評測，未經正式美術核定。",
+      "tags": "天際行者 場景 圖資 航線 3D QA VIS02 飛行 E59 遊戲截圖",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "3e9466c50e329e3f8c49b2f61629a8c557659e721e7e9523bcb75fb23ab0c805"
     },
     {
       "path": "game-library/records/skybound-qa-taipei/record.json",
