@@ -19,6 +19,8 @@ for(let i=0;i<2;i++){
  const two=await p.locator('video').evaluate(v=>v.currentTime);
  console.log(one,two,await p.locator("video").evaluate(v=>[v.seekable.length,v.seekable.length&&v.seekable.end(0)]))
  assert(one[4]&&one[0]>two);
+ await cuts.first().click();
+ await p.waitForFunction(()=>{const v=document.querySelector("video");return !v.paused&&!v.seeking&&v.currentTime>.1&&v.currentTime<2});
  assert(Math.abs(one[1]-(i?16:28.2))<.1);
  assert(await p.evaluate(()=>document.body.scrollWidth<=window.innerWidth));
  console.log(i,one,two);

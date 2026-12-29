@@ -30,7 +30,7 @@ function openSet(i){
  document.querySelector('#desc').innerHTML='<b>左側為原版，右側為修正後。</b>'+desc;
  cuts.replaceChildren();
  names.forEach((name,j)=>{const btn=document.createElement('button');btn.textContent=name;
- btn.onclick=()=>{v.currentTime=(frames[j]+.1)/fps;v.play()};cuts.append(btn)});
+ btn.onclick=()=>{v.currentTime=(frames[j]+.1)/fps;v.play().catch(err=>{if(err.name!=="AbortError")throw err})};cuts.append(btn)});
  mark();
 }
 function mark(){const j=starts.findLastIndex(n=>n<=v.currentTime*fps+.02);[...cuts.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===j))}

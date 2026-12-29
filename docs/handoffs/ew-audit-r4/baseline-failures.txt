@@ -2,7 +2,6 @@
 ✖ Confirmed hits burst individually. Misses, decoys, expired and duplicate taps give no impact
 ✖ Same board: first claimant breaks an orb; CPU never scores twice or takes a decoy
 ✖ effects run on confirmed pickup and confirmed blessing, not offer or duplicate
-✖ failing tests:
 ✖ js/ 底下不得再有中文字面字串
 ✖ normal play and preview both reserve the stained-glass seal for Moon and the healing storm for Fox
 ✖ t()：代入變數、缺 key 回傳 key、字典沒有空字串
