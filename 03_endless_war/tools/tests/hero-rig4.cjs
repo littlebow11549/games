@@ -12,12 +12,12 @@ const assert = require('node:assert/strict');
       const M = await import('./motion.js'), T = await import('three');
       const v = new T.Vector3(), u = v.clone(), all = [];
       for(const def of M.heroes) {
-        history.replaceState(null,'','?scan=1');
-        const old=await M.actor(def,'game',true);
-        history.replaceState(null,'','?scan=1&rig4=1');
-        const actor=await M.actor(def,'game',true);
         history.replaceState(null,'','?scan=1&rig4=0');
-        const disabled=await M.actor(def,'game',true);
+        const old=await M.actor(def,'game',true);
+        history.replaceState(null,'','?scan=1');
+        const actor=await M.actor(def,'game',true);
+        history.replaceState(null,'','?scan=1&rig4=1');
+        const enabled=await M.actor(def,'game',true);
         const body = a => a.a.model.getObjectByProperty('isSkinnedMesh',true);
         const mesh=body(actor), geometries=[body(old).geometry,mesh.geometry];
         const { position:pos, skinWeight:w, skinIndex:ix } = mesh.geometry.attributes;
@@ -27,8 +27,8 @@ const assert = require('node:assert/strict');
         const seen=new Map(), edited=new Uint8Array(n), collapsed=[0,0], reversed=[0,0];
         const attrs=geometries[0].attributes;
         for(const key of ['position','skinIndex','skinWeight']){
-          const ref=attrs[key].array, off=body(disabled).geometry.attributes[key].array;
-          if(!ref.every((x,i)=>x===off[i]))throw Error('rig4=0 drift '+key);
+          const ref=mesh.geometry.attributes[key].array, on=body(enabled).geometry.attributes[key].array;
+          if(!ref.every((x,i)=>x===on[i]))throw Error('rig4=1 drift '+key);
         }
         const seam=(attrs,i,b)=>[attrs.skinWeight,attrs.skinIndex].some(a=>
           [0,1,2,3].some(k=>a.getComponent(i,k)!==a.getComponent(b,k)));

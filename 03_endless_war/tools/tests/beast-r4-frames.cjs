@@ -9,6 +9,7 @@ fs.mkdirSync(out,{recursive:true});
   const page=await browser.newPage();
   await page.route('**/extract',route=>route.fulfill({contentType:'text/html',body:'<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script><script>window.EW={VERSION:"r31"}</script>'}));
   await page.goto(base+'/extract');
+  await page.evaluate(()=>history.replaceState(null,'','?rig4=0'));
   for(const key of ['mini','pao','kui','di'])for(const far of [false,true]){
    const data=await page.evaluate(async({key,far})=>{
     const T=await import('three'),beasts=await import('./js/world/tripo4.js');

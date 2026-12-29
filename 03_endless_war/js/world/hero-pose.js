@@ -1,3 +1,4 @@
+import { useFittedRig } from './rig-policy.js';
 import * as THREE from 'three';
 import { bind4 } from './hero-bind4.js';
 
@@ -217,7 +218,7 @@ function releasedSkin(model,id) {
 const fitted = new WeakMap();
 export function repairHeroSkin(model,id) {
   releasedSkin(model,id);
-  if(typeof location==='undefined' || new URLSearchParams(location.search).get('rig4')!=='1')return;
+  if(!useFittedRig())return;
   const spec=bind4[id];
   if(!spec)return;
   const [count,hash,records]=spec;

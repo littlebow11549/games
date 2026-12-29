@@ -100,6 +100,10 @@ Chromium 桌面及 390 像素視窗，搜尋、篩選、放大、翻頁、備註
 
 20261229r32 新增 [檢視頁](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/motion/rig4/) 和 [試玩](https://littlebow11549.github.io/games/03_endless_war/?rig4=1&lang=zh-Hant)。基準 511eb0ed，無參數維持 r31 行為。六位主角、兩種巨獸各兩級細節、其餘十一份共 21/34 份模型資料有修正。未改插畫、GLB 或戰鬥規則。詳見 [影片、量測及重現步驟](ew-audit-r4/README.md)。
 
+## 第五輪 EW-AUDIT.3.5 正式版 20261229r33
+
+熊隊長授權修好直接上正式，禁止修改插畫。承接 d8e160b8。無參數使用修正，第四輪的 rig4=1 同樣進入最新版，rig4=0 只供對照 r31。前節兩支錄影是第四輪史料。未修改資產、戰鬥數據或介面。可從[正式入口](https://littlebow11549.github.io/games/03_endless_war/?v=20261229r33&lang=zh-Hant)與[本次複驗](ew-audit-r5/README.md)查核。
+
 ## 貼到新對話
 
-接手 littlebow11549/games 無盡之戰 EW-AUDIT.3.4。先 fetch 預設分支，讀 AGENTS.md、game-library/README.md、03_endless_war/PLAN.md、本交接與 ew-audit-r4/README.md。最新指示不要再動任何插畫。骨架修正僅 rig4=1，等熊隊長看完影片回覆。追蹤衛焰、沈霆面積縮小、石破後領、朱厭既有交叉及巨獸局部擠壓。不可擅自扣點。遵守 LIB-01。
+接手 littlebow11549/games 的無盡之戰 EW-AUDIT.3.5，預設 claude/fervent-ride-4h0vjm。先 fetch、讀 AGENTS.md、game-library/README.md、本交接末節與 ew-audit-r5/README.md。20261229r33 已設定預設使用第五輪權重，核對 Pages 狀態。禁止更動插畫及追加扣點。後續留意石破右肘、狍鴞軀幹、朱厭及旋龜剩餘交疊，依 LIB-01 歸檔，不覆蓋舊證據。
