@@ -10,6 +10,7 @@ const asset=game+'assets/';
 const json=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 const own=json(asset+'records/skybound_riders_record01_art.json');
 const hub=json('assets/records/game_center_record03_skybound_riders.json');
+const flightArt=json('assets/records/game_center_record04_skybound_riders_flight.json');
 const catalog={ticket:own.ticket,build:own.release,relativeTo:'littlebow11549/games',images:[],sounds:[],licenses:[]};
 function file(path){
   const content=fs.readFileSync(path);
@@ -35,7 +36,7 @@ function wave(p){
 }
 async function run(){
   const seen=new Set();
-  for(const e of [...hub.originals,...own.originals]){
+  for(const e of [...hub.originals,...own.originals,...flightArt.originals]){
     assert(!seen.has(e.id));seen.add(e.id);
     for(const f of e.consumer.split(' / '))assert(fs.existsSync(f),f);
     const target={id:e.id,source:await image(e.path),consumer:e.consumer};
@@ -57,7 +58,7 @@ async function run(){
       assert.equal(diff,0,e.id+' pixel changes');
       target.difference={visiblePixels:diff,fullyTransparentRGB:transparentRGB};
       if(e.id.startsWith('logo'))assert(right.hasAlpha&&right.width===1536&&right.height===1024);
-      if(e.id==='icon')assert(right.width===1024&&right.height===1024);
+      if(e.id==='icon'||e.id==='flightIcon')assert(right.width===1024&&right.height===1024);
     }else assert(e.id.startsWith('sheet'));
     catalog.images.push(target);
   }

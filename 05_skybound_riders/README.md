@@ -1,6 +1,6 @@
 # 天際行者 SKYBOUND RIDERS
 
-這是 littlebow11549/games 遊戲中心第 05 款私人測試候選。用靜態 HTTP 服務掛載整個 repo，從 `/05_skybound_riders/` 或 `/?game=skybound-riders` 進入。請保留上層共用的中心圖示和三語字標。支援 WebGL 2、ES 模組，無線上套件依賴。
+這是 littlebow11549/games 遊戲中心第 05 款公開試玩版。中心入口為 [台北試飛](flight/)，站內可切換至全部模式。用靜態 HTTP 服務掛載整個 repo，從 `/05_skybound_riders/` 或 `/?game=skybound-riders` 進入。請保留上層共用的中心圖示和三語字標。支援 WebGL 2、ES 模組，無線上套件依賴。
 
 - 遊戲內選自由飛行、競速、任務或生存。自由飛行可在暫停時指定景點，從大世界七個區域中的任何一處起飛。排行榜保存在目前瀏覽器。
 - A／D 轉向，W 加速、S 煞車，E 上升、Shift 俯衝，空白鍵衝刺。也可拖曳或用方向鍵控制。Q 暫看後方。V 切換全身追尾、第一人稱與頭後近景。Esc 或 P 暫停。

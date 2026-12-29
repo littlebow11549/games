@@ -657,6 +657,171 @@
         "visiblePixels": 0,
         "fullyTransparentRGB": 0
       }
+    },
+    {
+      "id": "flightDesktop",
+      "source": {
+        "path": "assets/source/pic/hub-stage/game_center_stage_skybound-riders_desktop_flight_v1.png",
+        "bytes": 2406073,
+        "sha256": "d2a76b7547cec4d2a55a7e85a2eb53ee1fd4071358f041d365ee5a80cebb9f35",
+        "width": 1536,
+        "height": 1024,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "assets/js/stage.js",
+      "runtime": {
+        "path": "assets/runtime/pic/stage/skybound-riders_flight_desktop.webp",
+        "bytes": 1695794,
+        "sha256": "df41dfe20d9c45b1f9d23816a89676a9d6d843d90fea5b4b6ff02f05d737e384",
+        "width": 1536,
+        "height": 1024,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "flightMobile",
+      "source": {
+        "path": "assets/source/pic/hub-stage/game_center_stage_skybound-riders_mobile_flight_v1.png",
+        "bytes": 2386465,
+        "sha256": "209b2435866c6ba3ce23e285eaa71d7b4c5ee18f0050ff1a5918aa49f5c5122e",
+        "width": 1024,
+        "height": 1536,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "assets/js/stage.js",
+      "runtime": {
+        "path": "assets/runtime/pic/stage/skybound-riders_flight_mobile.webp",
+        "bytes": 1669140,
+        "sha256": "e26d2f95ca4f3156cd5dde350c10a45a7e4d01606161c384883326eae10ce5d6",
+        "width": 1024,
+        "height": 1536,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "flightIcon",
+      "source": {
+        "path": "assets/source/pic/hub-refresh/game_center_game05_skybound_riders_icon_base_flight_v1.png",
+        "bytes": 1996427,
+        "sha256": "320e884d826e09e13e6c1223495964f447b14a467689e7c00d305e850ef29d58",
+        "width": 1254,
+        "height": 1254,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "assets/js/stage.js",
+      "spec": {
+        "path": "assets/source/pic/hub-refresh/game_center_game05_skybound_riders_icon_base_flight_v1_spec.png",
+        "bytes": 2163424,
+        "sha256": "11d80744e056e96f29db626d9fa69d074bb264a2c95b23941395e7f89532a9c1",
+        "width": 1024,
+        "height": 1024,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "runtime": {
+        "path": "assets/runtime/pic/stage/skybound-riders_flight_icon.webp",
+        "bytes": 1074522,
+        "sha256": "710b9f65f9b79da733feccf65b97826c3511b8aaea5b303d3df0c57e812697ae",
+        "width": 1024,
+        "height": 1024,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "logoFlightZh",
+      "source": {
+        "path": "assets/source/pic/hub-refresh/game_center_game05_skybound_riders_logo_zh_flight_v1.png",
+        "bytes": 1181917,
+        "sha256": "d7185638ac306eabf838e36067d47e719125a0f2be44edef1b3eafcdd671ab33",
+        "width": 1536,
+        "height": 1024,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "consumer": "assets/js/stage.js",
+      "runtime": {
+        "path": "assets/runtime/pic/stage/skybound-riders_flight_logo_zh.webp",
+        "bytes": 817636,
+        "sha256": "3a418402b665eb1ca207064bd033dc336b8d0d8fd4f986226f40eee13566239a",
+        "width": 1536,
+        "height": 1024,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "logoFlightEn",
+      "source": {
+        "path": "assets/source/pic/hub-refresh/game_center_game05_skybound_riders_logo_en_flight_v1.png",
+        "bytes": 1185319,
+        "sha256": "5adc298e84a06934d1f1ce216d63c2e8a976d65e9086d705d40871a590b565fa",
+        "width": 1536,
+        "height": 1024,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "consumer": "assets/js/stage.js",
+      "runtime": {
+        "path": "assets/runtime/pic/stage/skybound-riders_flight_logo_en.webp",
+        "bytes": 829774,
+        "sha256": "ff8e4c853a54cc339770758064a9d551498eb4aa7a8baf83a1812b5829fda64f",
+        "width": 1536,
+        "height": 1024,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "logoFlightJa",
+      "source": {
+        "path": "assets/source/pic/hub-refresh/game_center_game05_skybound_riders_logo_ja_flight_v1.png",
+        "bytes": 1164498,
+        "sha256": "a89b5024d5425f9e69802e6280916e86392cd8c09ea73f3ef828090bbefb4b4d",
+        "width": 1536,
+        "height": 1024,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "consumer": "assets/js/stage.js",
+      "runtime": {
+        "path": "assets/runtime/pic/stage/skybound-riders_flight_logo_ja.webp",
+        "bytes": 816042,
+        "sha256": "aae03a350ba404470c3c47545267cf7e16aec078b6bd18befa93c90948a7a302",
+        "width": 1536,
+        "height": 1024,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
     }
   ],
   "sounds": [

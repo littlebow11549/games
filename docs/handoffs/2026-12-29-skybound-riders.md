@@ -1,4 +1,12 @@
-# 天際行者｜2026-12-29 私測交接
+# 天際行者｜2026-12-29 遊戲中心試玩版
+
+## SR-05.1e、SR-05.2c、SR-08.1 最新決議
+
+玩家選定台北橙衣主視覺、繁中白字橘色航跡，授權延伸英文、日文及直接更新正式遊戲中心，取代下列僅限私測的舊決議。主開發負責接入與部署。新圖以 assets/records/game_center_record04_skybound_riders_flight.json 追溯。桌機、手機獨立畫面，1024 方形入口，三張 1536×1024 透明字標。390×844、1440×900 三語及 270 / 140 px 預覽已自測。舊入口 ?art=classic 可對照。
+
+[遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders) → [台北自由試玩](https://littlebow11549.github.io/games/05_skybound_riders/flight/?from=dive&view=first&lang=zh-Hant) → 全部模式。試玩採 b5088ea 的 R4 程式和風聲，入口定調不等於遊戲人物已換裝。試玩期保留現有 3D 與地形，不送出開發中街廓。實體裝置效能未驗收。以 GitHub Actions 及實際網址確認部署結果。
+
+## 先前各輪紀錄
 
 `littlebow11549/games` 目錄 `05_skybound_riders/`，候選分支 `codex/skybound-riders-r1`。在中心選第 05 款或從 `/05_skybound_riders/` 進入，`?dev=all` 是隔離資料的測試入口。正式環境沒有接入新遊戲。私測連結只在玩家對話提供。原有四作遊戲內容保持不動。測試中心原作連回各自正式網址。
 
@@ -51,4 +59,4 @@
 
 ## 貼到新對話
 
-接手 littlebow11549/games 第 05 款《天際行者》SR-01～08。先看預設分支 AGENTS.md、game-library/README.md、docs/HANDOFF.md、共用技能與最新交接，再讀 codex/skybound-riders-r1 的 PLAN.md 及 2026-12-29-skybound-riders.md。以 SR-02b／05.3 為準，先談自由飛行的身體感、立體風聲和真實城市的尺度。R4 在 05_skybound_riders/flight/，三個起點與直橫向。第一人稱、第三人稱一鍵互切，頭後近景留選單。平飛保持乾淨，轉彎和拉起時雙臂適度入鏡。R2 全模式留作基準。所有畫風提案均可討論。查 Kevin 的 AR-122、LIB-01 M27～41、E54～57 和 SR-06.2 對照，仍待真機、原 REF-03 與玩家驗收。只做私測，不花點數、不改正式站。
+接手 littlebow11549/games 第 05 款《天際行者》。先看預設分支 AGENTS.md、game-library/README.md、docs/HANDOFF.md、技能庫及最新交接。玩家已確認橙衣飛越台北的橫直主視覺、繁中橘白 Logo 和英日延伸，已授權更新正式遊戲中心及公開目前試玩版。首頁第 05 款連到 05_skybound_riders/flight/?from=dive&view=first&lang=zh-Hant，V 或直接點選第一／第三人稱。舊 R2 造型仍在遊戲內，Kevin 的 AR-122、正式 3D 角色、真機與 REF-03 仍待驗證。依 game-3d-scene-qa 另檢 SR-06.2，未通過的場景請勿替換試玩版。

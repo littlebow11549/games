@@ -39,6 +39,13 @@ async function encode(master,dest,w,h) {
   }
 }
 async function build() {
+  if(process.argv.includes('--flight-art')){
+    const samples=require('../../assets/records/game_center_record04_skybound_riders_flight.json');
+    for(const e of samples.originals){
+      await encode(path.join(root,e.path),path.join(root,e.runtime),e.width,e.height);
+    }
+    return;
+  }
   if(!process.argv.includes('--game')){
     for(const id of ['desktop','mobile']){
       await encode(path.join(source,'hub-stage/game_center_stage_skybound-riders_'+id+'.png'),path.join(stage,'skybound-riders_'+id+'.webp'));

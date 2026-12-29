@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-29",
+  "release": "SR-H1",
+  "ticket": "AR-SR01",
+  "preview": "?game=skybound-riders&art=flight",
+  "originals": [
+    {
+      "id": "flightDesktop",
+      "code": "SR05-H1",
+      "use": "電腦首屏，追拍向台北 101 傾身的飛行者",
+      "path": "assets/source/pic/hub-stage/game_center_stage_skybound-riders_desktop_flight_v1.png",
+      "sha256": "d2a76b7547cec4d2a55a7e85a2eb53ee1fd4071358f041d365ee5a80cebb9f35",
+      "generator": "OpenAI ImageGen",
+      "source": "exec-18372076-8a2b-4171-9164-5155ce550267.png",
+      "native": [
+        1536,
+        1024
+      ],
+      "prompt": "Create a new original spectacular photoreal cinematic action photograph for the full-screen cover of a premium human-flight video game. LANDSCAPE, horizontal 3:2 ratio, 1536×1024, edge to edge. NO text of any kind. Concept \"How it feels to carve through the sky above Taipei, free as a swallow.\" Sheer joyous sense of weightless flight and vertigo. One single uninterrupted moment that looks like an impossible real aerial stunt photographed by a pro adventure cameraman, NOT illustration. \n\nCompose a breathtaking dynamic close third-person tracking shot looking from slightly ABOVE and behind the flying person's right shoulder, camera banking on a diagonal, looking forward DOWN into a massive real Taipei basin beyond. One athletic Taiwanese male 24, short black windswept hair with bright sun picking out individual strands, three-quarter back and just a sliver of a sharp handsome cheek in profile, looking away into the flight path toward Taipei 101. His gliding body is prone, completely suspended over open air, making a deep sweeping banking turn like a bird, both arms spread wide on either side for balance, fingers natural loosely splayed. The near arm sweeps outwards and back diagonally toward the bottom right, receding arm out to left. His head is the leading end of a strong diagonal from lower right into the brilliant open sky towards the city. Proper legs trailing naturally behind in perspective toward lower right. A sense of very fast clear forward motion. No roof, no foothold. He flies by his own power, absolutely NO gear. A single strong graphic shape of intense signal orange against deep petrol blue: an ultralight bright burnt orange technical hooded windbreaker with small charcoal panels and cuffs, hood DOWN, beautifully air-filled with crisp twisting wind ripples, short slim orange cord lifts off the back collar in the slipstream; fitted graphite technical trousers and discreet trainers. No gloves, no bag, no logos. His silhouette must be striking and legible even as a thumbnail. Naturalistic, grounded, thrilling, human. Do not have him look at the viewer.\n\nAn exact and recognizable Taipei 101 with its eight stacked green-blue pagoda tiers and fine spire rises clearly in the lit valley ahead, LEFT of his face, around x=50%, seen from a little above its tip on a nearby swoop, separate from him. A real intricate, densely built Taiwanese metropolis with teal glass roof facades racing directly below, low angular rooftop tanks, city artery receding past distant hills and a winding glint of river. At sunrise just after a downpour. Majestic sculpted cloud mass parting on the right to reveal clear blue sky above layers of misty verdant ridges, broken soft glowing apricot sunlight sweeps the city ahead, breathtaking luminous aerial depth with a few small wisps of torn low cloud that the man is flying between. Deep cool ocean blue shadows, polished reflective highlights on glass and pavement, warm cream gold rim light outlining his body. The valley and lighter sunlit clouds open up to RIGHT and center. Keep blue upper LEFT and lower left city in quiet deep cool natural shadow. City extends all the way to bottom edge. Palpable distance at several scales, very close glass building corner gliding past far bottom right with subtle radial speed blur confined to near edges, face and jacket in razor focus and landmark clear. 20mm wide corrected lens, high latitude cinema color, extraordinary tactile detail, restrained film grain, real-world exposure. No artificial magic, no speed lines, no light trails, no extra people, no glider, no cape, wings, parachute, vehicle, aircraft or fantasy costume.\n\nIMPORTANT game hub framing: the flyer must be quite LARGE and close to the camera, anchored on the RIGHT, centered head at x=68%, y=34% of the frame, torso at x=72%, y=50%; spreading arms spanning from x=40% to x=94%, banked so one arm is higher than the head, full shape ascends to y=14%, legs toward y=94%. His head and arms within frame. The whole left 38 percent is quieter darker clouds and moody distant blue city with nothing important there so it can be used for interface later. No actual overlay, title, gradient mat, border, signs, watermark, typography, collage or frame. No anime, no drawing, no flat graphic shapes. Make it feel like you could lean forward and join him right now.",
+      "width": 1536,
+      "height": 1024,
+      "locale": "all",
+      "status": "2026-12-29 玩家確認主視覺、繁中字標沿用",
+      "consumer": "assets/js/stage.js",
+      "runtime": "assets/runtime/pic/stage/skybound-riders_flight_desktop.webp"
+    },
+    {
+      "id": "flightMobile",
+      "code": "SR05-H2",
+      "use": "手機首屏，獨立直構圖，保留雙手和腳下高度",
+      "path": "assets/source/pic/hub-stage/game_center_stage_skybound-riders_mobile_flight_v1.png",
+      "sha256": "209b2435866c6ba3ce23e285eaa71d7b4c5ee18f0050ff1a5918aa49f5c5122e",
+      "generator": "OpenAI ImageGen",
+      "source": "exec-a683360f-44cc-4cd7-9c41-c3251632b3e0.png",
+      "native": [
+        1024,
+        1536
+      ],
+      "prompt": "Make a NEW independent portrait photograph in the same original campaign. Vertical 2:3 PORTRAIT format 1024×1536 for a phone game cover, full bleed and no typography of any sort. Use the supplied picture as continuity reference for the athletic Taiwanese adult man, orange shell windbreaker with its dark inset panel on back of sleeves, graphite trousers, windblown black hair, scale of Taipei, sunrise after rain, the silhouette of Taipei 101 and blue/copper color grading. Re-shoot from a NEW camera position. No extending or cropping the horizontal image.\n\nAn astonishing real-life aerial action photo of buoyant HUMAN FLIGHT. Camera chase perspective close behind and slightly ABOVE this ONE flying protagonist, looking ahead and down over an enormous height drop, like the player is right behind him. He is banking and gliding into the deep-wide valley with his own body unsupported, like a swallow on the wind. He wears the exact vivid signal orange windbreaker, loose hood down and pushed back, black arm insets and graphite trouser legs and slate trainers. The material catches wind with large believable taut folds at speed. No gloves, no pack, no devices. Beautiful short textured black windswept hair with delicate sunlit tips. Back of his head visible and a sliver of cheek, looking ahead toward the tower. Entire human figure anatomically clean, both arms out to his sides like wings for balance, each hand anatomically correct with five fingers, no more or less. One arm banks up toward RIGHT with that hand near x=89%, y=15%, other reaches out and down towards left with hand by x=10%, y=47%. BOTH hands fully inside canvas with safety margin, fingers relaxed, far enough from side edges to survive a 6% crop. His head at x=52%, y=33%, shoulders and orange torso at x=53%, y=40%, waist at x=61%, y=53%, both legs trail weightlessly diagonally behind toward lower right and shoes descend to y=84%. A singular sculptural, very readable foreshortened silhouette. His jacket is the brightest bold splash of color in the picture.\n\nThe vertical shot captures the sensation of coming out of a wisp of fog into glorious open air. In the opening to the LEFT of his head let a very unmistakable and accurately detailed green-blue Taipei 101 with 8 tiers and needle spire rise clearly on the skyline around x=26%, y=29%, not obscured by arms or hair. The city fills the whole frame below the mountains. Towering dramatic clouds overhead, cool blue at the top. A streak of honey morning sun through clouds at upper right over misty forested ridgelines, glints off a serpentine river and the city's many detailed glass and concrete roofs. Warm shaft lighting skimming the tower and framing the flying man's hair and sleeve with sun. Crisp atmospheric perspective. Taipei dense urban neighborhoods all the way to the bottom. A vertiginous single nearby glass skyscraper edge with subtle motion blur about to pass below at lower left. The BOTTOM 30 percent falls into deep cool navy blue city shadows with low contrast, negative space for an interface to be overlaid later. No black gradient mat or bands. Top 9% sky must also be cool blue and quiet. No text, no logo, no signage, no buttons, no interface, no watermark, no title, no other people. No glider, parachute, jet pack, wings, magic or trails. Real photographic skin and fabric, pristine expensive movie photography, soaring freedom and thrilling realism. NO illustration, no anime, no videogame screenshots, no split-screen or border.",
+      "reference": "d2a76b7547cec4d2a55a7e85a2eb53ee1fd4071358f041d365ee5a80cebb9f35",
+      "width": 1024,
+      "height": 1536,
+      "locale": "all",
+      "status": "2026-12-29 玩家確認主視覺、繁中字標沿用",
+      "consumer": "assets/js/stage.js",
+      "runtime": "assets/runtime/pic/stage/skybound-riders_flight_mobile.webp"
+    },
+    {
+      "id": "flightIcon",
+      "code": "SR05-I1",
+      "use": "無字入口，金色日出與橙衣飛行者",
+      "path": "assets/source/pic/hub-refresh/game_center_game05_skybound_riders_icon_base_flight_v1.png",
+      "sha256": "320e884d826e09e13e6c1223495964f447b14a467689e7c00d305e850ef29d58",
+      "generator": "OpenAI ImageGen",
+      "source": "exec-9a17b17c-7204-4004-9eb1-db6c17f8093c.png",
+      "native": [
+        1254,
+        1254
+      ],
+      "prompt": "Create the companion SQUARE 1:1 artwork for this original sky-flight game's clickable ICON tile, 1024 x 1024, FULL BLEED OPAQUE. Absolutely NO lettering, NO logo, no text of any kind, NO frame or round corners. Use the referenced photograph for character identity, costume and color continuity only. Compose an entirely NEW photograph specifically optimized for the tiny square icon, not a crop. A dynamic strong, immediately striking silhouette readable at phone-thumbnail size. Realistic high-end aerial action photograph.\n\nSame young adult 24-year-old athletic Taiwanese male with short tousled black hair and a glowing vivid orange nylon windbreaker (hood down, charcoal strip on sleeves). Back three-quarter view, head turned just slightly to the left with a handsome sharp side profile, body gliding on air banking into a glowing skyline, one arm sweeping up on right and the other out to the left like a free bird. He flies with his own body, horizontal in mid-flight. Human anatomy. His head and shoulders are large as the primary readable motif in the TOP half, centered x=53%, head center at y=24%, bright orange shoulders at y=36%, spread arms flanking head, air-filled folds and sunlit windblown hair streaming. To the LEFT at x=24%, make the distinctive spire and teal stacked silhouette of Taipei 101 large and readable against brilliantly sunlit warm clouds, in clean separation from his head. Sky is navy blue at top with radiant pearl and gold sunrise opening above rimlit mountains. Strong, clear light-dark contrast, realistic, rich, cinematic and iconic. \n\nThe entire action, face, arms, landmark and orange silhouette concentrated ABOVE 55 percent of the image. His jacket shadows at waist and natural dark trousers recede on a diagonal on right into deep dark blue city at bottom edge. The BOTTOM 44% of the square is particularly calm low-detail dark midnight-blue rooftops far below in soft focus and deep shadow to accept a separate title overlay after delivery, quiet but continuous scene to the bottom, no bar, panel or blank space. Please draw NO logo yourself! No readable lettering, black rectangle, type, frame, split images or UI at all. Just this photograph. No wings, no helmet, no machinery or magical effects, nobody else, no anime, no drawing.",
+      "reference": "d2a76b7547cec4d2a55a7e85a2eb53ee1fd4071358f041d365ee5a80cebb9f35",
+      "spec": "assets/source/pic/hub-refresh/game_center_game05_skybound_riders_icon_base_flight_v1_spec.png",
+      "width": 1024,
+      "height": 1024,
+      "locale": "all",
+      "status": "SR-05.1e / 05.2c 同方向延伸，私人候選",
+      "consumer": "assets/js/stage.js",
+      "runtime": "assets/runtime/pic/stage/skybound-riders_flight_icon.webp"
+    },
+    {
+      "id": "logoFlightZh",
+      "code": "SR05-L1",
+      "use": "繁中透明字標，天際行者",
+      "path": "assets/source/pic/hub-refresh/game_center_game05_skybound_riders_logo_zh_flight_v1.png",
+      "sha256": "d7185638ac306eabf838e36067d47e719125a0f2be44edef1b3eafcdd671ab33",
+      "generator": "OpenAI ImageGen",
+      "source": "exec-57faa771-7b80-4d96-ae89-7cd0a1d15ea4.png",
+      "native": [
+        1536,
+        1024
+      ],
+      "prompt": "Design one masterful bespoke four-character Traditional Chinese wordmark logo for an original premium next-gen urban free-flight game, in a HORIZONTAL LANDSCAPE 1536x1024 transparent RGBA image. One standalone finished production vector-like logo graphic. Pure transparent background with real alpha, NO background color and NO mockup. This is professional custom Chinese type design. The ONLY lettering in the entire image MUST be the exact four fully legible TRADITIONAL Chinese characters on ONE single line left-to-right: 「天際行者」. Print just 天際行者 without those quote marks. Pay rigorous attention to every stroke especially the traditional 際 with 阝 on left and 祭 on right, then 行, then 者 with lower 日. No Latin text, no small type, no subtitle, no other text of any sort. Please proofread. \n\nDesign concept: \"open sky / a banked human turn leaving a single burnt-orange contrail\". The typography itself is the hero, enormous, powerful, confident, youthful, premium, clean silhouette, evokes the breathless speed and infinite freedom of big-budget open world sports game box typography. Harmonize with photoreal aerial photography of a soaring urban freeflyer in a safety orange shell jacket against a blue Taipei city at dawn. Strong intelligent modern Taiwanese design. Not an imitation of any existing brand. \n\nCommission a lettering artist to cut custom ultra-bold geometric italic logotypes with a forward lean of 14 degrees and precise chamfered corners. Horizontals on a consistent slight rising baseline from left to right. The 4 characters are solid crisp warm WHITE, flat clean surfaces, tight controlled spacing, carved negative spaces and diagonal speed cuts. Make them exactly readable at small sizes. The top of the 天 has a long sharp wing-shaped stroke elegantly reaching out left, and the final 者 leans into the sky, with tight typographic integrity. Very thin midnight petrol navy keyline and a minimal sharp offset navy underside ONLY to lift the white strokes over bright scenery. No heavy extrusion. Make this a distinctive custom typographic mark, not a line of typed font. \n\nOne signature element only: a single striking flat vermilion ORANGE aerodynamic curve like a painted jet stream born in a narrow sharp point slightly below the first character, sweeping under the entire title in a low rising banked curve, getting bolder and accelerating into an elegant folded angular abstract dart / soaring bird / upturned flight arrow at the bottom right. A refined cutout in the arrow makes one small white triangular highlight. This accent visually interlocks with the type but never crosses the Chinese strokes. A precise, minimalist, instantly identifiable silhouette. No literal airplanes, feathers or wings. Absolutely no clip art, badge, border box, sword, metal, bevel, water, waves, swirls, fire, sparks, glows, neon, gray gradient or surface textures. Palette entirely restrained to bright white ink, deep midnight navy linework and saturated signal orange. Flat opaque ink with razor crisp professional antialiasing on alpha. \n\nFrame the complete relatively wide logo with ALL tips inside canvas and no cropping. Optically centered. Use 94% of canvas width, overall visible lettering plus underline height about 47% of this landscape canvas. Fully transparent empty space above and below. No shadows outside the fine dark outline, no grid or checkerboard. This must look like beautiful, expensive game identity art.",
+      "width": 1536,
+      "height": 1024,
+      "locale": "zh-Hant",
+      "status": "2026-12-29 玩家確認主視覺、繁中字標沿用",
+      "consumer": "assets/js/stage.js",
+      "runtime": "assets/runtime/pic/stage/skybound-riders_flight_logo_zh.webp"
+    },
+    {
+      "id": "logoFlightEn",
+      "code": "SR05-L2",
+      "use": "英文透明字標，SKYBOUND RIDERS",
+      "path": "assets/source/pic/hub-refresh/game_center_game05_skybound_riders_logo_en_flight_v1.png",
+      "sha256": "5adc298e84a06934d1f1ce216d63c2e8a976d65e9086d705d40871a590b565fa",
+      "generator": "OpenAI ImageGen",
+      "source": "exec-c7e2b81b-97ef-4b29-b42a-4413f7e028ce.png",
+      "native": [
+        1536,
+        1024
+      ],
+      "prompt": "A very precise language localization edit of the supplied finished game title logo. Keep the wide 1536x1024 HORIZONTAL LANDSCAPE image, native resolution, transparent PNG with TRUE RGBA alpha. Keep the TRANSPARENT background fully transparent around the entire wordmark and inside the counters. One flat standalone crisp logotype only, no scene. Output 1536 by 1024.\n\nIMPORTANT: Keep the exact original single ORANGE aerodynamic underline with its white arrowhead highlight, black-navy edge and upswept tail. It is a shared fixed brand graphic. It starts at x=3% y=73%, rises gently to run under the title and ends with that precise dart tip on the far right reaching x=98% y=54%. Copy the provided lower accent exactly in shape, dimensions, color, proportions and position. No new decorative elements. Replace JUST the white Chinese lettering above the orange streak with the following localized type:\n\nOnly the precise English text \"SKYBOUND RIDERS\" in capitals. SKYBOUND is the first word, then a distinct, clear single word space, then RIDERS. Spell letter by letter: S K Y B O U N D   R I D E R S. All 14 letters, no duplication or omission. Arrange this on ONE strong, slightly rising line. Use powerful, tall, condensed extra-bold italic Latin design (professional racing team livery with immaculate clear counters) so the letters occupy height as well as width. Do not stack. Same size and weight for both words. No punctuation.\n\nReplicate the identity of the reference in each letter: very bold custom white geometric racing lettering, tightly fitted (not touching), punchy dynamic forward slant at the exact angle of the reference, crisp sharp speed cuts, small corner chamfers, an aerodynamic wing-like extension at the upper left, white faces with the exact thin deep midnight navy contour keyline and tiny offset navy underside for separation over photography. Clear WHITE letter faces and counters. Four-color flat screenprinted ink look. No grays or gradients. Imagine the very same type designer made both. Ensure the letters follow the original rising baseline, white letter area fills essentially the same width and visually similar weight. Clear space between the bottom of the letters and the single orange stroke. Centered vertically, overall logo occupies 95% of canvas width with all tips safely inside, plentiful 20 to 25% transparent empty space above and below. No cropping. Absolutely NO writing outside the requested title, no Chinese letters left, no subtitle, no quotation marks, no second version, no background rectangle, no black matte, NO fog, glow, shadows, gradients, texture, debris, illustrations, sparkles or checkerboard. True transparent RGBA. Make this a real production quality localization of the supplied mark.",
+      "reference": "d7185638ac306eabf838e36067d47e719125a0f2be44edef1b3eafcdd671ab33",
+      "width": 1536,
+      "height": 1024,
+      "locale": "en",
+      "status": "SR-05.1e / 05.2c 同方向延伸，私人候選",
+      "consumer": "assets/js/stage.js",
+      "runtime": "assets/runtime/pic/stage/skybound-riders_flight_logo_en.webp"
+    },
+    {
+      "id": "logoFlightJa",
+      "code": "SR05-L3",
+      "use": "日文透明字標，スカイバウンド ライダーズ",
+      "path": "assets/source/pic/hub-refresh/game_center_game05_skybound_riders_logo_ja_flight_v1.png",
+      "sha256": "a89b5024d5425f9e69802e6280916e86392cd8c09ea73f3ef828090bbefb4b4d",
+      "generator": "OpenAI ImageGen",
+      "source": "exec-ae604fbe-8b5e-454d-86ec-05c0e55ba1ea.png",
+      "native": [
+        1536,
+        1024
+      ],
+      "prompt": "A very precise language localization edit of the supplied finished game title logo. Keep the wide 1536x1024 HORIZONTAL LANDSCAPE image, native resolution, transparent PNG with TRUE RGBA alpha. Keep the TRANSPARENT background fully transparent around the entire wordmark and inside the counters. One flat standalone crisp logotype only, no scene. Output 1536 by 1024.\n\nIMPORTANT: Keep the exact original single ORANGE aerodynamic underline with its white arrowhead highlight, black-navy edge and upswept tail. It is a shared fixed brand graphic. It starts at x=3% y=73%, rises gently to run under the title and ends with that precise dart tip on the far right reaching x=98% y=54%. Copy the provided lower accent exactly in shape, dimensions, color, proportions and position. No new decorative elements. Replace JUST the white Chinese lettering above the orange streak with the following localized type:\n\nOnly the correct Japanese KATAKANA game name, written on two tightly composed, connected lines for maximum readability at tiny sizes. The text must read EXACTLY as follows:\n\nスカイバウンド\nライダーズ\n\nFirst line is ス カ イ バ ウ ン ド (7 full-sized characters with the two dots on バ and ド). Second line is ラ イ ダ ー ズ (5 characters including the long horizontal vowel mark ー after ダ and both dots on ダ and ズ). No spaces between individual characters. Enlarge line two so it has similar width to the upper line. Stagger the lines slightly with the lower line inset from the left to create a fast streamlined silhouette. Neither line touches the orange underline. Each voicing mark is unmistakable in white. Keep the title fully and correctly readable. Check and proof the Japanese carefully, especially the difference between ソ and ン. No Latin letters, no Chinese characters, no punctuation. On the top line allow the leading stroke on ス to extend back toward left edge like the top of 天 in the reference, while maintaining clarity.\n\nReplicate the identity of the reference in each letter: very bold custom white geometric racing lettering, tightly fitted (not touching), punchy dynamic forward slant at the exact angle of the reference, crisp sharp speed cuts, small corner chamfers, an aerodynamic wing-like extension at the upper left, white faces with the exact thin deep midnight navy contour keyline and tiny offset navy underside for separation over photography. Clear WHITE letter faces and counters. Four-color flat screenprinted ink look. No grays or gradients. Imagine the very same type designer made both. Ensure the letters follow the original rising baseline, white letter area fills essentially the same width and visually similar weight. Clear space between the bottom of the letters and the single orange stroke. Centered vertically, overall logo occupies 95% of canvas width with all tips safely inside, plentiful 20 to 25% transparent empty space above and below. No cropping. Absolutely NO writing outside the requested title, no Chinese letters left, no subtitle, no quotation marks, no second version, no background rectangle, no black matte, NO fog, glow, shadows, gradients, texture, debris, illustrations, sparkles or checkerboard. True transparent RGBA. Make this a real production quality localization of the supplied mark.",
+      "reference": "d7185638ac306eabf838e36067d47e719125a0f2be44edef1b3eafcdd671ab33",
+      "width": 1536,
+      "height": 1024,
+      "locale": "ja",
+      "status": "SR-05.1e / 05.2c 同方向延伸，私人候選",
+      "consumer": "assets/js/stage.js",
+      "runtime": "assets/runtime/pic/stage/skybound-riders_flight_logo_ja.webp"
+    }
+  ]
+}

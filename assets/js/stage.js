@@ -1,5 +1,7 @@
 /* Homepage only. Game languages are maintained separately. */
 'use strict';
+const hubParams=new URLSearchParams(location.search);
+const flightSample=hubParams.get('art')!=='classic';
 const COPY = {
  'zh-Hant': {
   'skybound-riders':'天際行者',skyboundDescription:'駕馭五種飛行姿態，掠過台北夜色、林海和沙丘，在雲端突破音障。',
@@ -43,6 +45,7 @@ let storageFailed=false;
 function readStorage(key){try{return localStorage.getItem(key);}catch{return null;}}
 function saveStorage(key,value){try{localStorage.setItem(key,value);return true;}catch{storageFailed=true;return false;}}
 function initialLanguage(){
+ if(flightSample && Object.hasOwn(COPY,hubParams.get('lang')))return hubParams.get('lang');
  const saved=readStorage(LANGUAGE_KEY);
  if(Object.hasOwn(COPY,saved))return saved;
  if(saved==='zh-Hans')return 'zh-Hant';
@@ -85,6 +88,18 @@ const WORLD={
  'star-journey':{bg:PIC+'star-journey-banner.webp',pos:'78% 40%',tint:'#150d24'},
  'lucky-wheel':{tint:'#170503'},'survival-spin':{tint:'#03130f'},'card-pack':{tint:'#070418'},'christmas-star':{tint:'#04110d'},'porter':{tint:'#030a1c'},'meow-palm':{tint:'#050a1c'}
 };
+// SR-05.1e and SR-05.2c. Keep the previous artwork available for comparisons.
+const trialPic=PIC+'stage/skybound-riders_flight_';
+if(flightSample){
+ document.documentElement.dataset.sample='flight';
+ Object.assign(WORLD['skybound-riders'],{
+  bg:trialPic+'desktop.webp',portrait:trialPic+'mobile.webp',tint:'#06172b'
+ });
+ listedGames.find(g=>g.id==='skybound-riders').icon=trialPic+'icon.webp';
+ COPY['zh-Hant'].skyboundDescription='掠過台北 101，沿著河面飛向遠山。';
+ COPY.en.skyboundDescription='Soar past Taipei 101 and skim the river.';
+ COPY.ja.skyboundDescription='台北101をかすめ、川沿いを自由に飛ぼう。';
+}
 const SUFFIX={'zh-Hant':'zh',en:'en',ja:'ja'};
 // Newest first, by the date each game was started. New games go at the front.
 const ORDER=['skybound-riders','memory-crash','meow-palm','porter','star-journey','endless-war','christmas-star','card-pack','survival-spin','lucky-wheel','brave-guy'];
@@ -101,15 +116,20 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let current=0,filter='all';
 // 只有讀得懂 lang 的站內遊戲才帶參數
 const READS_LANG=['05_skybound_riders','01_memory_crash/crew','02_brave_guy','03_endless_war','04_idle_party'];
-function href(g){return g.url?g.url+'?from=game-center&lang='+(language==='zh-Hant'?'zh':'en')+'&hub_lang='+language:g.folder+'/'+(READS_LANG.includes(g.folder)?'?from=game-center&lang='+language:'');}
+function href(g){
+ if(flightSample&&g.id==='skybound-riders')return g.folder+'/flight/?from=dive&view=first&lang='+language;
+ return g.url?g.url+'?from=game-center&lang='+(language==='zh-Hant'?'zh':'en')+'&hub_lang='+language:g.folder+'/'+(READS_LANG.includes(g.folder)?'?from=game-center&lang='+language:'');}
 function logoSrc(g){
+ if(flightSample && g.id==='skybound-riders')return trialPic+'logo_'+SUFFIX[language]+'.webp';
  if(g.url||g.id==='skybound-riders')return PIC+'stage/'+g.id+'_logo_'+SUFFIX[language]+'.webp';
  if(g.id==='star-journey'&&language!=='zh-Hant')return PIC+'stage/star-journey_logo_'+SUFFIX[language]+'.webp';
  return g.id==='star-journey'?'04_idle_party/assets/runtime/pic/branding/star-journey-crest-768.webp':GAME_LOGOS[g.id][language];
 }
 // Transparent margins baked into some logo files, in pixels: width, left, right, top, bottom.
 const LOGO_TRIM={
- 'skybound-riders':{'zh-Hant':[1536,0,0,341,309],en:[1536,0,0,241,170],ja:[1536,0,0,244,164]},
+ 'skybound-riders':flightSample?
+   {'zh-Hant':[1536,0,0,287,249],en:[1536,0,0,287,249],ja:[1536,0,0,287,249]}:
+   {'zh-Hant':[1536,0,0,341,309],en:[1536,0,0,241,170],ja:[1536,0,0,244,164]},
  'brave-guy':{'zh-Hant':[768,8,8,18,15],en:[768,9,9,16,14],ja:[1536,16,17,34,28]},
  'star-journey':{'zh-Hant':[768,47,48,0,0]}
 };
