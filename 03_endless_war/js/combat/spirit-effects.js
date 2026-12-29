@@ -1,3 +1,4 @@
+import { filmOn, finishCast } from '../world/cinematic.js';
 // Review effects borrow TeamMotion's depth-tested ribbon buffer. All positions
 // are cosmetic. Durations of persistent fields come from the actual party.
 import * as THREE from 'three';
@@ -89,6 +90,7 @@ export function lightHero(rig, ink) {
     if (!source.isMeshStandardMaterial) return source;
     if (materials.has(source)) return materials.get(source);
     const mat = source.clone();
+    if(filmOn){materials.set(source,mat);return mat;}
     if(mat.normalMap) mat.normalScale.multiplyScalar(.94);
     else if(mat.map) {
       mat.normalMap=relief(weave(ink));
@@ -137,6 +139,7 @@ export function lightHero(rig, ink) {
   rig.model.traverse(o => {
     if (o.isSkinnedMesh) o.material=Array.isArray(o.material) ? o.material.map(light) : light(o.material);
   });
+  finishCast(rig.model,rig.mazeStyle || 'hero',edge,tint);
 }
 
 export class SpiritEffects {

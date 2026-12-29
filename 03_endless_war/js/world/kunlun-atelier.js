@@ -13,7 +13,7 @@ export function sunCourt(g) {
       if(!actor || last===actor)return;
       last=actor;
       actor.traverse(m=>{
-        if(m.isSkinnedMesh && !saved.has(m)){
+        if(m.isSkinnedMesh && m.name!=='EW_Ink' && !saved.has(m)){
           saved.set(m,m.castShadow);m.castShadow=true;
         }
       });

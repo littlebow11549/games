@@ -1,5 +1,5 @@
 # EW-AUDIT.1–5　無盡之戰美術檢視與候選
-> 本頁上半部為第一輪封存資料，最新狀態見下方第二輪。
+> 本頁上半部為第一輪封存資料，最新狀態見下方第六輪。
 
 基準 37fd68b0，開發時已同步 ea41a169。20261229audit1 公開[檢視台](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/)與[候選試玩](https://littlebow11549.github.io/games/03_endless_war/?auditScene=1&auditMotion=1&auditArt=1&lang=zh-Hant)。入口三個開關分別控制場景、動作和石破。省略即為既有預設，不修改存檔、玩法、操作或畫幅。無 Tripo 支出。待熊隊長驗收。
 
@@ -104,6 +104,10 @@ Chromium 桌面及 390 像素視窗，搜尋、篩選、放大、翻頁、備註
 
 熊隊長授權修好直接上正式，禁止修改插畫。承接 d8e160b8。無參數使用修正，第四輪的 rig4=1 同樣進入最新版，rig4=0 只供對照 r31。前節兩支錄影是第四輪史料。未修改資產、戰鬥數據或介面。可從[正式入口](https://littlebow11549.github.io/games/03_endless_war/?v=20261229r33&lang=zh-Hant)與[本次複驗](ew-audit-r5/README.md)查核。
 
+## 第六輪 EW-AUDIT.3.6 角色材質與過場對照
+
+20261229r34 從 8dc95f0c 接續。技術美術已實裝，獨立驗收 others4。僅在 [光影試玩](https://littlebow11549.github.io/games/03_endless_war/?look=film&lang=zh-Hant) 啟用，原入口維持第五輪外觀及關節修正。附[實機近拍與戰鬥鏡頭](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/motion/film/)和[測試、成本與限制](ew-audit-r6/README.md)。無新增付費或插畫修改。
+
 ## 貼到新對話
 
-接手 littlebow11549/games 的無盡之戰 EW-AUDIT.3.5，預設 claude/fervent-ride-4h0vjm。先 fetch、讀 AGENTS.md、game-library/README.md、本交接末節與 ew-audit-r5/README.md。20261229r33 已設定預設使用第五輪權重，核對 Pages 狀態。禁止更動插畫及追加扣點。後續留意石破右肘、狍鴞軀幹、朱厭及旋龜剩餘交疊，依 LIB-01 歸檔，不覆蓋舊證據。
+接手 littlebow11549/games 預設 claude/fervent-ride-4h0vjm 無盡之戰 EW-AUDIT.3.6。先 fetch、讀 AGENTS.md、game-library/README.md、本交接末節與 ew-audit-r6/README.md。20261229r34 角色分階光影只開放 look=film，待熊隊長看過後再決定預設。保留 r33 骨架與操作、插畫和 UI，不得重生或扣點。實體手機效能與獵獸精英原始低面數仍待評估。

@@ -1,3 +1,4 @@
+import { finishCast } from './cinematic.js';
 import { useFittedRig } from './rig-policy.js';
 import { localWeights } from './tripo4-weights.js';
 import { finishTrim } from './scene-trim.js';
@@ -130,6 +131,7 @@ export function make(key,fallback,candidate=releasedMotion) {
   const asset=assets.get(key);
   if(!asset) return fallback();
   const root=clone(asset.scene);
+  finishCast(root,key);
   root.name='Tripo4_'+key;
   root.traverse(obj=>{if(obj.isSkinnedMesh)obj.frustumCulled=false});
   if(candidate)softenBeastSkin(root,key);

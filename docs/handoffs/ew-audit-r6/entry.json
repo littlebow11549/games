@@ -1,0 +1,16 @@
+{
+  "ready": "1",
+  "version": "20261229r34",
+  "rig4": true,
+  "releasedMotion": true,
+  "defaultEnabled": true,
+  "off": false,
+  "dev": false,
+  "modules": [
+    "hero-bind4.js",
+    "rig-policy.js",
+    "rig4-weights.js",
+    "tripo4-weights.js"
+  ],
+  "stale": 0
+}

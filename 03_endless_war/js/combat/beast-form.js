@@ -1,3 +1,4 @@
+import { finishCast } from '../world/cinematic.js';
 import { softenBeastSkin } from '../world/tripo4.js';
 import { refineSkin, rig4 } from '../world/rig4-weights.js';
 import { startPose } from '../world/pose-transition.js';
@@ -115,6 +116,7 @@ export class BeastForm {
         model.scale.multiplyScalar(s); model.position.y -= box.min.y * s;
       }
       model.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.castShadow = true; for (const x of [o.material].flat()) if (x.map && x.emissive && !/Emissive/.test(x.name)) { x.emissive.set(0xffffff); x.emissiveMap = x.map; x.emissiveIntensity = m.glow ?? .42; } });
+      finishCast(model,m.file);
       body.root.add(model); body.mixer = new THREE.AnimationMixer(model);
       const fixKnees=id==='shipo' && this.candidate;
       body.actions = Object.fromEntries(Object.entries(m.clips).map(([k, name]) => {

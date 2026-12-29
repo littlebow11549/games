@@ -1,3 +1,4 @@
+import { finishCast } from './cinematic.js';
 import { reviewScenery } from './review-scenery.js';
 import { shoreRelief } from './city-props.js';
 import { clone } from '../../vendor/three/utils/SkeletonUtils.js';
@@ -235,6 +236,7 @@ export function installTideArt(sys) {
         return null;
       }
       model.name='MazeXiangliu3D';
+      finishCast(model,'xiangliu');
       model.scale.setScalar(scale);
       model.position.set(-center.x*scale,.04-bounds.min.y*scale,-center.z*scale);
       model.visible=false;
