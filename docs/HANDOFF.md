@@ -1172,3 +1172,5 @@
 - 2026-12-28：[勇氣超人全對話框 V2](handoffs/2026-12-28-brave-dialogue-v2.md) 46 張原稿、SVG、盤點與 opt-in 視覺預覽；不改正式預設。
 
 - 2026-12-28：[AR-116 道具 GUI 6/6 原稿及 QA](handoffs/2026-12-28-brave-ar116-item-art.md)，I05 已正式，其餘五件待 Claude 接預覽。
+
+- 2026-12-29｜巨鯊狂襲 Shark Rush： [胖鯊與快艇 3D V2／原件歸檔、三動作及九秒預演](handoffs/2026-12-29-sharkrush-models-v2.md)。僅交件，未接入正式遊戲。

@@ -165,3 +165,8 @@
 | E56 | 多語共用圖案 | - | skybound-wordmark-20261229 | 適用 | 適用 | 適用 | 適用 | 製作 | 適用 | 各作可共用相同原件及比例驗收，本案繁英日三語同源測試已完成。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M37 | 劍仙飛越台北桌面 | - | skybound-taipei-wide | 適用 | 適用 | 適用 | 適用 | 研究 | 適用 | 各作只取留白與剪影驗收。天際行者退回原畫風，改日系動畫。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M38 | 直幅台北與御劍 | - | skybound-taipei-phone | 適用 | 適用 | 適用 | 適用 | 研究 | 適用 | 各作可使用裝置轉向、獨立畫幅與按鍵留白檢查。天際行者保留退件對照。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+
+| SHARK01 | 胖鯊三道鰓與真實下顎骨架 | - | sharkrush-fatshark-v2 | 不適用 | 適用 | 適用 | 適用 | 適用 | 適用 | Shark Rush 實際製作：局部拓撲與 UV 修正、真實下顎及三段動作；其它 3D 只取方法，平面棋盤不適用。 [交接](../docs/handoffs/2026-12-29-sharkrush-models-v2.md) |
+| SHARK02 | 快艇雙座引擎蓋與 UV 保護減面 | - | sharkrush-speedboat-v2 | 不適用 | 適用 | 適用 | 適用 | 適用 | 適用 | Shark Rush 實際製作：保留兩具閉合網格、條紋 UV 與投影；其它遊戲只在新硬表面模型有需求時採用。 [交接](../docs/handoffs/2026-12-29-sharkrush-models-v2.md) |
+| SHARK03 | 模型原件／候選工程歸檔 | - | sharkrush-3d-source-v2 | 適用 | 適用 | 適用 | 適用 | 適用 | 適用 | 本案實際歸檔，母模、衍生件和證據分開。既有各作不移植模型，只沿用驗收方法。 [交接](../docs/handoffs/2026-12-29-sharkrush-models-v2.md) |
+| SHARK04 | 三段追逐模型預演 | - | sharkrush-chase-preview-v2 | 不適用 | 適用 | 適用 | 適用 | 適用 | 適用 | 本作 9 秒實際 GLB 連續預演和重新匯入驗證，未接正式遊戲，其他 3D 作品可取同尺度動作驗證方法。 [交接](../docs/handoffs/2026-12-29-sharkrush-models-v2.md) |

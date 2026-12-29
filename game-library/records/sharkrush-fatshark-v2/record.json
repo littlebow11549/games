@@ -1,0 +1,11 @@
+{
+  "id": "sharkrush-fatshark-v2",
+  "date": "2026-12-29",
+  "title": "巨鯊狂襲｜胖鯊 V2 真實模型及三動作",
+  "source": "熊隊長核准三視圖、Tripo H3.5 Task 4840e610-0124-4515-85dc-9f2ecb090803；Blender V2",
+  "use": "本作候選 GLB：29,640 面、18 骨節點、3 段動作、2K PBR；實際 GLB 重匯驗收，未接入正式遊戲。",
+  "tags": "巨鯊狂襲 Shark Rush 胖鯊 3D 角色 骨架 動作 下顎 GLB",
+  "status": "原件",
+  "file": "asset.glb",
+  "sha256": "0e92d8fffe5d42919b96232db253058a8488bc742c2be097594320a18855d524"
+}
