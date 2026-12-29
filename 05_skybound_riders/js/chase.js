@@ -1,0 +1,123 @@
+import * as T from '../vendor/three/three.module.js';
+import {mix,clamp,damp,smooth,angleDiff} from './math.js';
+
+export class Chase {
+  constructor(camera,flight,world){
+    this.camera=camera;
+    this.world=world;
+    this.heading=flight.yaw;this.pitch=flight.pitch;
+    this.bank=0;this.reset=true;this.range=flight.stats.range;
+    this.target=new T.Vector3();
+    this.center=new T.Vector3();
+    this.trail=new T.Vector3();
+    this.eyes=new T.Vector3();
+    this.view='third';
+  }
+  update(f,rider,dt,reduced,look,view='third'){
+    const {world,camera,target,center,trail}=this;
+    // Rear look is momentary and never changes the saved camera.
+    const mode=look?'third':view;
+    if(mode!==this.view){this.reset=true;this.view=mode;}
+    const t=f.time;
+    const slow=reduced?.25:1;
+    const level=smooth(0,1,f.takeoff);
+    const speed=smooth(35,390,f.speed);
+    const widen=(f.boost*.65+speed*.35)*slow;
+    const narrow=smooth(1.24,.54,camera.aspect);
+    const spread=1+narrow*(.17+.25*clamp((.74-camera.aspect)*3.1));
+    const zoom=mix(.77,1,level)*f.stats.range*(1+.20*widen)*spread;
+    this.range=this.reset?zoom:damp(this.range,zoom,4.6,dt);
+    this.heading+=angleDiff(f.yaw,this.heading)*(1-Math.exp(-dt*(reduced?12:6)));
+    this.pitch=damp(this.pitch,f.pitch*(reduced?.66:.79),5.6,dt);
+    this.bank=damp(this.bank,f.roll*.135*slow,4.6,dt);
+    const yaw=this.heading-(1-level)*.95*slow+(look||0);
+    const pitch=this.pitch;
+    const sh=Math.sin(yaw),ch=Math.cos(yaw);
+    const cp=Math.cos(pitch),sp=Math.sin(pitch);
+    let y=f.y+Math.sin(t*2.1)*.04*slow;
+    if(f.takeoff<1)y+=(Math.sin(level*3.14159)*1.15-(1-level)*1.14)*slow;
+    center.set(f.x,y,f.z);
+    rider.position.copy(center);
+    rider.rotation.set(f.pitch,-f.yaw,f.roll,'YXZ');
+    rider.visible=true;
+    if(mode!=='third'){
+      this.closeup(f,rider,mode,widen,narrow,dt,reduced);
+      return;
+    }
+    const r=this.range;
+    const high=(f.id==='pilot'?.237:.204)+(1-level)*.1;
+    trail.set(-sh*cp*r,(-sp+high*cp)*r,ch*cp*r);
+    target.copy(center).add(trail);
+    target.y=Math.max(1.6,world.heightAt(target.x,target.z)+1.45,target.y);
+    // Sweep out from the pilot, keeping the line of sight clear near rock and building corners.
+    trail.subVectors(target,center);
+    for(let k=.18;k<=1.04;k+=.075){
+      const x=center.x+trail.x*k,z=center.z+trail.z*k,y=center.y+trail.y*k;
+      const block=world.probe(x,y,z,.37);
+      if(block||y<world.heightAt(x,z)+.55){
+        target.copy(center).addScaledVector(trail,Math.max(.16,k-.12));break;
+      }
+    }
+    const shake=reduced?0:.145*f.hit+.04*f.boom+.007*f.boost;
+    target.x+=Math.sin(t*77.7)*shake;
+    target.y+=Math.cos(t*95.1)*shake;
+    camera.position.copy(target);
+    const fov=(camera.aspect<1.45?64:58)+narrow*15+widen*(16-6*narrow)+speed*4*slow+f.boom*4*slow;
+    camera.near=.22;
+    camera.fov=this.reset?fov:damp(camera.fov,fov,6,dt);
+    camera.updateProjectionMatrix();
+    // Low central silhouette leaves room for the horizon and warning area.
+    const framing=((f.id==='pilot'?.18:.15)-.059*narrow)*r+(1-level)*-.65;
+    target.copy(center);
+    target.y+=framing;
+    target.x+=ch*f.turn*.46;
+    target.z+=sh*f.turn*.46;
+    camera.up.set(0,1,0);
+    camera.lookAt(target);
+    camera.rotateZ(this.bank);
+    camera.updateMatrixWorld();
+    this.reset=false;
+  }
+
+  closeup(f,rider,mode,widen,narrow,dt,reduced){
+    const {camera,world,eyes,center,target,trail}=this;
+    // Use the animated head joint for position. Gaze follows the horizon independently
+    // of the costume and the character's idle, impact and wing animations.
+    this.head??=rider.getObjectByName('Head');
+    this.head.getWorldPosition(eyes);
+    eyes.y+=.095;
+    const first=mode==='first';
+    const yaw=f.yaw+angleDiff(this.heading,f.yaw)*(first?.22:.51);
+    const pitch=f.pitch*.73+this.pitch*.27;
+    const sh=Math.sin(yaw),ch=Math.cos(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+    const lift=first?.025:.51;
+    const distance=first?-.057:((f.id==='pilot'?1.47:f.id==='angel'?1.24:1.11)+narrow*.52)*(1+widen*.13);
+    trail.set(-sh*cp*distance+sh*sp*lift,sp*(-distance)+cp*lift,ch*cp*distance-ch*sp*lift);
+    target.copy(eyes).add(trail);
+    if(!first){
+      trail.subVectors(target,center);
+      for(let i=1;i<=9;i++){
+        const k=i/9;
+        const x=center.x+trail.x*k,z=center.z+trail.z*k,y=center.y+trail.y*k;
+        if(world.probe(x,y,z,.19)||y<world.heightAt(x,z)+.23){
+          target.copy(center).addScaledVector(trail,Math.max(.15,k-.15));break;
+        }
+      }
+    }
+    target.y=Math.max(.43,world.heightAt(target.x,target.z)+.34,target.y);
+    const shake=reduced?0:.019*f.hit+.008*f.boom;
+    target.x+=shake*Math.sin(f.time*77);
+    target.y+=shake*Math.cos(f.time*68);
+    camera.position.copy(target);
+    const angle=first?pitch-.073:pitch-.09;
+    target.set(sh*Math.cos(angle),Math.sin(angle),-ch*Math.cos(angle)).add(camera.position);
+    camera.up.set(0,1,0);
+    camera.lookAt(target);
+    camera.rotateZ(this.bank*(first?1.62:1.21));
+    const fov=(first?74:65)+narrow*(first?13:18)+(first?12:13)*widen;
+    camera.fov=this.reset?fov:damp(camera.fov,fov,6,dt);
+    camera.near=first?.21:.154;
+    camera.updateProjectionMatrix();camera.updateMatrixWorld();
+    this.reset=false;
+  }
+}

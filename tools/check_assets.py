@@ -8,7 +8,7 @@ from pathlib import Path
 import json, re, sys
 
 ROOT = Path(__file__).resolve().parents[1]
-GAMES = ('01_memory_crash', '02_brave_guy', '03_endless_war', '04_idle_party')
+GAMES = ('01_memory_crash', '02_brave_guy', '03_endless_war', '04_idle_party', '05_skybound_riders')
 ASSET_DIRS = {'source', 'runtime', 'records', '_alternate'}
 RUNTIME_DIRS = {'audio', 'pic', 'video', 'fonts', 'models', 'stage-art'}
 MEDIA = {'.png', '.webp', '.jpg', '.jpeg', '.avif', '.gif', '.mp3', '.ogg', '.wav', '.mp4'}

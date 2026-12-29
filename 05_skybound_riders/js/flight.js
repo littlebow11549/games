@@ -1,0 +1,152 @@
+import {craft, items, SONIC} from './config.js';
+import {angleDiff, clamp, damp, mix, smooth} from './math.js';
+
+export const neutral = () => ({turn:0, pitch:0, throttle:0, brake:false, burst:false});
+
+export class Flight {
+  constructor(id,world,spawn,emit){
+    this.id=id;
+    this.stats=craft[id];
+    this.world=world;
+    this.emit=emit;
+    this.reset(spawn);
+  }
+  reset(p){
+    this.spawn={...p};
+    Object.assign(this, {
+      x:p.x, y:p.y, z:p.z, yaw:p.yaw, track:p.yaw, pitch:0, turn:0, roll:0, speed:0,
+      throttle:86, vertical:0, energy:100, dry:false, burn:false, boost:0, boom:0,
+      distance:0, peak:0, time:0, takeoff:0, alt:0, hit:0, shieldHit:0, invincible:0,
+      collected:0, hits:0, nearMiss:0, effects:{}, recall:0, rebound:0, sonic:false,
+      edge:0, edgeWarning:false
+    });
+    this.alt=this.y-this.ground();
+  }
+  ground(x=this.x,z=this.z){
+    return Math.max(0,this.world.heightAt(x,z));
+  }
+  collect(key) {
+    this.collected++;
+    if(key==='energy') this.energy=Math.min(100,this.energy+48);
+    if(key==='slow') delete this.effects.turbo;
+    if(key==='turbo') delete this.effects.slow;
+    this.effects[key]=items[key].duration;
+    this.emit('collect',key);
+  }
+  collide(kind){
+    if(this.invincible>0 || this.takeoff<1) return;
+    this.invincible=1.65;
+    if(this.effects.shield){
+      delete this.effects.shield;
+      this.shieldHit=1;
+      this.emit('blocked',kind);
+      return;
+    }
+    this.hit=1;
+    this.hits++;
+    this.speed=Math.max(20,this.speed*.39);
+    this.energy=Math.max(0,this.energy-24);
+    this.emit('hit',kind);
+  }
+  update(dt,input){
+    const st=this.stats;
+    this.time+=dt;
+    this.takeoff=clamp(this.time/2.25);
+    this.hit=Math.max(0,this.hit-dt*1.65);
+    this.shieldHit=Math.max(0,this.shieldHit-dt*2.25);
+    this.invincible=Math.max(0,this.invincible-dt);
+    this.boom=Math.max(0,this.boom-dt*1.45);
+    for (const key in this.effects) {
+      this.effects[key]-=dt;
+      if(this.effects[key]<=0) delete this.effects[key];
+    }
+    this.advanceSpeed(dt,input,st);
+    this.steer(dt,input,st);
+    // Even the fastest assisted sprint must not cross a narrow beam between probes.
+    const parts=Math.max(1,Math.ceil(Math.max(this.speed,Math.abs(this.vertical))*dt/2.25));
+    for(let i=0;i<parts;i++)if(this.move(dt/parts)===false)break;
+    this.peak=Math.max(this.peak,this.speed);
+    if(!this.sonic && this.speed>=SONIC) {
+      this.sonic=true; this.boom=1;
+      this.emit('sonic');
+    } else if(this.speed<SONIC-14) this.sonic=false;
+  }
+  advanceSpeed(dt,input,st){
+    const launch=smooth(.05,.95,this.takeoff);
+    if(this.dry && this.energy>20) this.dry=false;
+    const burn=input.burst && !this.dry && this.takeoff>.65 && this.hit<.72;
+    if(burn!==this.burn){this.burn=burn;if(burn)this.emit('boost');}
+    if(burn) {
+      this.energy=Math.max(0,this.energy-st.cost*dt);
+      if(this.energy===0)this.dry=true;
+    } else this.energy=clamp(this.energy+(this.effects.energy?19:7)*dt,0,100);
+    this.boost=damp(this.boost,(burn || this.effects.turbo)?1:0,burn?5:3.8,dt);
+    if(input.brake) this.throttle=Math.max(0,this.throttle-st.accel*2.25*dt);
+    else if(input.throttle>0) this.throttle=Math.min(st.cruise,this.throttle+st.accel*input.throttle*dt);
+    else this.throttle=damp(this.throttle,83,.27,dt);
+    const gravity= -Math.sin(this.pitch)*23;
+    let target=burn?st.max:this.throttle+gravity;
+    if(this.effects.turbo) target=Math.max(target*1.14,st.max*.83);
+    if(this.effects.slow) target*=.46;
+    if(input.brake && !burn) target=Math.min(target,this.throttle);
+    const impulse=target>this.speed?(burn?132:st.accel*1.5):input.brake?175:88;
+    this.speed+=clamp(launch*Math.max(0,target)*(1-.68*this.hit)-this.speed,-dt*impulse,dt*impulse);
+  }
+  steer(dt,input,st){
+    const enabled=smooth(.25,.85,this.takeoff)*(1-.84*this.hit);
+    const speedTurn=mix(1.22,.52,smooth(35,365,this.speed));
+    this.edge=smooth(this.world.radius-2100,this.world.radius-200,Math.hypot(this.x,this.z));
+    if(this.edge>.05 && !this.edgeWarning) { this.edgeWarning=true;this.emit('edge'); }
+    if(this.edge<.014) this.edgeWarning=false;
+    const home=angleDiff(Math.atan2(-this.x,this.z),this.yaw);
+    const steer=mix(input.turn*enabled,clamp(home*2.5,-1,1),this.edge);
+    this.turn=damp(this.turn,steer,this.id==='pilot'?5.6:8.2,dt);
+    this.yaw+=this.turn*st.yaw*speedTurn*(input.brake?1.47:1)*dt;
+    this.track+=angleDiff(this.yaw,this.track)*(1-Math.exp(-dt*(this.id==='pilot'?5:8)));
+    this.roll=damp(this.roll,-this.turn*mix(.48,1.12,smooth(0,200,this.speed)),5,dt);
+    this.rebound=Math.max(0,this.rebound-dt);
+    const pitch=this.rebound>0?.65:input.pitch*enabled*1.09;
+    this.pitch=damp(this.pitch,pitch,this.id==='angel'?5.9:4.9,dt);
+    // Hover controls remain effective even with the throttle closed.
+    this.vertical=damp(this.vertical,Math.sin(this.pitch)*Math.max(36,this.speed),10,dt);
+  }
+  move(dt){
+    const span=this.speed*dt*Math.cos(this.pitch);
+    const dx=Math.sin(this.track)*span,dz=-Math.cos(this.track)*span;
+    const x=this.x+dx,z=this.z+dz;
+    const old=this.ground();
+    const ground=this.ground(x,z);
+    const min=ground+2.55;
+    let y=this.y+this.vertical*dt;
+    // A pressure cushion lets level flight skim dunes. A deliberate steep dive still impacts.
+    if(y<min) {
+      if((this.vertical < -34 && this.alt>1.9) || (ground-old>Math.max(.32,span*.94) && this.alt<4)) {
+        this.collide(ground>0?'ground':'water');
+        this.rebound=.54;
+      }
+      y=min;
+      this.vertical=Math.max(0,this.vertical);
+    }
+    y=Math.min(5800,y);
+    const wall=this.world.probe(x,y,z,1.6);
+    if(wall){
+      this.collide(wall.kind);
+      // Hard geometry cannot be traversed, even during invulnerability. Preserve tangential velocity.
+      const top=wall.top+2.4;
+      if(y>top-8) y=Math.max(y,top);
+      else {
+        const a=this.world.probe(x,y,this.z,1.6), b=this.world.probe(this.x,y,z,1.6);
+        if(!a && (b || Math.abs(dx)>Math.abs(dz))) this.x=x;
+        else if(!b) this.z=z;
+        this.y=clamp(Math.max(this.y,y)+dt*20,this.ground()+2.55,5800);
+        this.alt=this.y-this.ground();
+        this.rebound=.28;
+        return false;
+      }
+    }
+    const travel=Math.hypot(x-this.x,y-this.y,z-this.z);
+    this.x=x; this.z=z; this.y=y;
+    this.alt=y-ground;
+    this.distance+=travel;
+  }
+}

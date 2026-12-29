@@ -1,0 +1,170 @@
+import {VERSION,VIEWS,RIDERS,MAPS,MODES,BIOMES,craft,items} from './config.js';
+import {icon} from './icons.js';
+import {translate,langs} from './i18n.js';
+
+const logo=lang=>'../assets/runtime/pic/stage/skybound-riders_logo_'+(lang==='zh-Hant'?'zh':lang)+'.webp';
+const portrait=id=>'assets/runtime/pic/menu/skybound_riders_charactor0'+(RIDERS.indexOf(id)+1)+'_'+id+'_portrait'+(id==='psy'?'_v3':'')+'.webp';
+const sceneArt=id=>'assets/runtime/pic/menu/skybound_riders_map0'+(MAPS.indexOf(id)+1)+'_'+id+'.webp';
+export const pad=n=>String(n).padStart(2,'0');
+export function duration(time){
+  const seconds=Math.floor(time);
+  return pad(Math.floor(seconds/60))+':'+pad(seconds%60);
+}
+const nice=n=>Math.round(n).toLocaleString('en-US');
+const button=(action,label,symbol,primary=false,attr='')=>`
+<button type="button" class="button ${primary?'gold':''}" data-do="${action}" ${attr}>
+  <i></i>${symbol?icon(symbol):''}<b>${label}</b>${primary?icon('next','edge'):''}
+</button>`;
+const tool=(action,iconName,label,cls='')=>`<button type="button" class="tool ${cls}" data-do="${action}" title="${label}" aria-label="${label}">${icon(iconName)}</button>`;
+const ctrl=(text,id,content)=>`<label><span>${text}</span><div class="field"><select id="${id==='view'?'camera-mode':id}" data-pref="${id}">${content}</select>${icon('down')}</div></label>`;
+const option=(v,txt,active)=>`<option value="${v}" ${v===active?'selected':''}>${txt}</option>`;
+const range=(name,v)=>`<div class="meter"><span>${name}</span><div><i style="width:${Math.round(v*100)}%"></i></div></div>`;
+const dicts=['繁體中文','English','日本語'];
+const signs={free:'01',race:'02',mission:'03',survive:'04',rank:'05'};
+const brand=lang=>`<div class="logo" data-locale="${lang}"><img src="${logo(lang)}" alt="${translate(lang,'title')}"></div>`;
+export function screen(state) {
+  const {page,settings,pick,session,result,board,tab,dev,storage}=state;
+  const {lang}=settings;
+  const t=k=>translate(lang,k);
+  const tools=tool('sound',settings.audio?'audio':'mute',t('audio'))+
+    tool('controls','help',t('controls'))+
+    (document.fullscreenEnabled?tool('full',document.fullscreenElement?'shrink':'expand',t('fullscreen')):'');
+  const row=(title,seq='')=>`
+    <header class="titlebar">
+     ${tool('back','back',t('back'),'return')}
+     <div class="heading"><span class="kicker">SKYBOUND &nbsp; / &nbsp; ${seq||'RIDERS'}</span>
+       <h1>${t(title)}</h1></div>
+     <div class="rule"></div>
+     <div class="tools">${tools}</div>
+    </header>`;
+  const dialog=(key,content,close=true)=>`
+    <section class="veil" data-dialog="${key}">
+     <article class="panel" role="dialog" aria-modal="true" aria-label="${t(key)}">
+       <header><i></i><h2>${t(key)}</h2>${close?tool('back','close',t('back')):''}</header>
+       ${content}
+     </article>
+    </section>`;
+  switch(page){
+    case 'intro':return `<section class="intro" data-do="skip">${brand(lang)}<div class="loader"></div></section>`;
+    case 'main':return `
+      <section class="intro-page">
+       <div class="home-top">
+         <a class="hub-link" href="../?game=skybound-riders">${icon('back')}${t('center')}</a>
+         <div class="tools">${tools}</div>
+       </div>
+       <section class="title-stack">
+         ${brand(lang)}
+         ${lang==='zh-Hant'?'<div class="tagline"><i></i>SKYBOUND RIDERS<i></i></div>':''}
+         <div class="actions">
+           ${button('modes',t('play'),'play',true)}
+           ${button('settings',t('options'),'options')}
+           ${button('exit',t('exit'),'exit')}
+         </div>
+       </section>
+       <div class="version">R1 &nbsp; &nbsp; v${VERSION}${dev?' &nbsp; · &nbsp; '+t('training'):''}</div>
+      </section>`;
+    case 'modes':return `
+      <section class="page modes">${row('modeTitle','01')}
+        <div class="mode-grid">${[...MODES,'rank'].map((m,i)=>`
+          <button type="button" class="mode-cell ${m===pick.mode?'picked':''}" data-do="mode" data-id="${m}" style="--i:${i}">
+            <span class="mode-number">${signs[m]}</span>
+            <div class="crest">${icon(m)}</div>
+            <b>${t(m)}</b><small>${t(m+'Desc')}</small>
+            ${icon('next','jump')}
+          </button>`).join('')}
+        </div>
+      </section>`;
+    case 'riders':
+    case 'maps':{
+      const person=page==='riders',choice=person?pick.id:pick.map;
+      const choices=person?RIDERS:MAPS;
+      const spec=craft[pick.id];
+      return `<section class="page ${page}">
+        ${row(person?'riderTitle':'mapTitle',person?'02':'03')}
+        <aside class="feature" aria-hidden="true" data-id="${choice}">
+          <img alt="" src="${person?portrait(choice):sceneArt(choice)}">
+          <div class="focus-label"><span class="focus-num">${pad(choices.indexOf(choice)+1)}</span>
+            <div><b>${t(choice)}</b><small>${t(choice+(person?'Style':'Desc'))}</small></div>
+          </div>
+        </aside>
+        <section class="choices" role="group" aria-label="${t(person?'riderTitle':'mapTitle')}">
+          ${choices.map((id,i)=>`
+          <button type="button" class="card ${choice===id?'selected':''}" aria-pressed="${choice===id}" data-do="select" data-id="${id}" style="--i:${i}">
+            <img alt="" src="${person?portrait(id):sceneArt(id)}" decoding="async">
+            <div class="fade"></div>
+            <span class="ordinal">${pad(i+1)}</span>
+            <div class="name"><b>${t(id)}</b><small>${person?t(id+'Style'):t(id+'Desc')}</small></div>
+            ${choice===id?'<em>'+icon('check')+'</em>':''}
+          </button>`).join('')}
+        </section>
+        <footer class="picker-foot">
+          ${person?`<div class="stats">${range(t('velocity'),spec.max/465)}${range(t('handling'),spec.yaw/1.89)}${range(t('stamina'),12/spec.cost)}</div>`:
+            pick.map==='wild'?ctrl(t('choosePoint'),'zone',BIOMES.map(k=>option(k,t(k),pick.zone)).join('')):
+            `<div class="place-line">${icon('pin')}<strong>${t(choice)}</strong><span>${t(choice+'Desc')}</span></div>`}
+          ${button(person?'maps':'launch',t(person?'next':'start'),person?'map':'free',true)}
+        </footer>
+      </section>`;
+    }
+    case 'loading':return `<section class="load-screen">
+      <div class="load-text"><span class="kicker">SKYBOUND RIDERS &nbsp; / &nbsp; ${t(pick.mode)}</span>
+      <h2>${t(pick.map)}</h2><p>${t('loadingHelp')}</p>
+      <div class="loader"></div><small>${t('loading')}…</small></div>
+      <img alt="" src="${sceneArt(pick.map)}">
+    </section>`;
+    case 'error':return dialog('title',`<p>${t('failed')}</p><div class="actions">${button('launch',t('retry'),'retry',true)}${button('main',t('home'),'home')}</div>`,false);
+    case 'settings':{
+      const qtys=['low','medium','high'];
+      const toggle=(id,key,val)=>`<label>${t(key)}<button class="switch ${val?'on':''}" data-do="${id}" type="button" role="switch" aria-checked="${val}" aria-label="${t(key)}"><i></i>${t(val?'on':'off')}</button></label>`;
+      const locked=session?'disabled':'';
+      return dialog('options',`<div class="settings">
+        ${ctrl(t('language'),'lang',langs.map((k,i)=>option(k,dicts[i],lang)).join(''))}
+        ${!locked?ctrl(t('graphics'),'quality',qtys.map(k=>option(k,t(k),settings.quality)).join('')):''}
+        ${ctrl(t('view'),'view',VIEWS.map(k=>option(k,t(k),settings.view)).join(''))}
+        ${ctrl(t('fps'),'fps',[30,60].map(k=>option(k,k+' FPS',settings.fps)).join(''))}
+        ${toggle('motion','motion',settings.reduced)}
+        ${toggle('sound','audio',settings.audio)}
+        <label>${t('volume')}<input aria-label="${t('volume')}" type="range" min="0" max="100" data-pref="volume" value="${Math.round(settings.volume*100)}"></label>
+      </div>${button('back',t('apply'),'check',true)}`);
+    }
+    case 'help':return dialog('controls',`
+      <div class="guide"><p>${t('keys')}</p><p>${t('drag')} · ${t('pad')}</p>
+      <p>${t('viewHelp')}</p><p>${t('tips')}</p><p>${t('loadingHelp')}</p>
+      <div class="perks">${Object.keys(items).map(k=>`<span style="--c:${items[k].color}">${icon(k)}${t(k)} &nbsp;${items[k].duration}s</span>`).join('')}</div>
+      </div>${button('back',t('apply'),'check',true)}`);
+    case 'pause':return dialog('paused',`
+      <div class="brief"><span>${t(pick.id)} &nbsp; / &nbsp; ${t(pick.map)}</span><b>${(session.f.distance/1000).toFixed(2)} km</b></div>
+      ${pick.mode==='free'?ctrl(t('waypoint'),'waypoint',option('',t('none'),state.waypoint)+session.world.places.map(p=>option(p.key,t(p.key),state.waypoint)).join('')):''}
+      <div class="actions">
+        ${button('resume',t('continue'),'play',true)}
+        <div class="pair">${button('settings',t('options'),'options')}${button('controls',t('controls'),'help')}</div>
+        ${button('finish',t('finish'),'race')}
+      </div>`);
+    case 'result':return `<section class="page results">
+      <header><div class="heading"><span class="kicker">SKYBOUND RIDERS &nbsp; / &nbsp; ${t(pick.mode)}</span><h1>${t('summary')}</h1></div>
+      <div class="rule"></div><span class="outcome">${t(result.end)}</span></header>
+      <div class="summary">
+        <div class="stamp"><img alt="" src="${portrait(pick.id)}"><strong>${t(pick.id)}</strong></div>
+        <div class="readout">
+         <h3>${icon('pin')}${t(pick.map)}<span>${duration(result.time)}</span></h3>
+         <div class="result-row">${t('distance')}<b>${(result.distance/1000).toFixed(2)} <small>km</small></b></div>
+         <div class="result-row">${t('peak')}<b>${nice(result.peak*3.6)} <small>km/h</small></b></div>
+         <div class="result-row">${t('pickup')}<b>${result.collected}</b></div>
+         <div class="result-row score">${t('score')}<b>${nice(result.score)}</b></div>
+        </div>
+        <div class="badge"><span>${t('rating')}</span><b>${result.grade}</b>${state.best?'<strong>'+t('record')+'</strong>':''}</div>
+      </div>
+      <div class="choices-row">${button('main',t('home'),'home')}${button('changeScene',t('sceneBack'),'map')}${button('launch',t('restart'),'retry',true)}</div>
+    </section>`;
+    case 'board':{
+      const rows=board.filter(r=>r.mode===tab);
+      return `<section class="page board">${row('rank','05')}
+       <div class="tabs">${MODES.map(k=>`<button type="button" class="${tab===k?'active':''}" data-do="tab" data-id="${k}">${t(k)}</button>`).join('')}</div>
+       <h3>${t(storage.ok?'local':'unsaved')}</h3>
+       <div class="ranks">${rows.length?`<table><thead><tr>${['ranked','rider','location','time','score'].map(k=>'<th>'+t(k)+'</th>').join('')}</tr></thead>
+       <tbody>${rows.map((r,i)=>`<tr><td>${pad(i+1)}</td><td>${t(r.id)}</td><td>${t(r.map)}</td><td>${duration(r.time)}</td><td>${nice(r.score)}</td></tr>`).join('')}</tbody></table>`:
+       '<p>'+t('empty')+'</p>'}</div>
+      </section>`;
+    }
+    default:return '';
+  }
+}

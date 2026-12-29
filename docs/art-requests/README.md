@@ -2,6 +2,8 @@
 
 [AR-122 天際行者｜Kevin 五位飛行者建模、綁骨、動作（待製作）](2026-12-29_skybound-riders_characters.md) · [交接文本](../handoffs/2026-12-29-skybound-kevin.md)
 
+[AR-SR01 天際行者｜入口與飛行美術](2026-12-29_skybound-riders.md)
+
 [AR-119 無盡之戰｜石破正式更新](2026-12-29_endless-war_revision3.md)
 
 [AR-118 無盡之戰：三維場景材質](2026-12-29_endless-war_surfaces.md)

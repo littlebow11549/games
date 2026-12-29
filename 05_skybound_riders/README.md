@@ -1,0 +1,34 @@
+# 天際行者 SKYBOUND RIDERS
+
+這是 littlebow11549/games 遊戲中心第 05 款私人測試候選。用靜態 HTTP 服務掛載整個 repo，從 `/05_skybound_riders/` 或 `/?game=skybound-riders` 進入。請保留上層共用的中心圖示和三語字標。支援 WebGL 2、ES 模組，無線上套件依賴。
+
+- 遊戲內選自由飛行、競速、任務或生存。自由飛行可在暫停時指定景點，從大世界七個區域中的任何一處起飛。排行榜保存在目前瀏覽器。
+- A／D 轉向，W 加速、S 煞車，E 上升、Shift 俯衝，空白鍵衝刺。也可拖曳或用方向鍵控制。Q 暫看後方。V 切換全身追尾、第一人稱與頭後近景。Esc 或 P 暫停。
+- 手機可隨時直橫切換。左手搖桿轉彎及升降，右手控制油門、煞車、爬升、俯衝與衝刺，右上角有視角和暫停。設定能改語系、畫質、30／60 FPS、音效、視角與降低動態。
+- `?lang=zh-Hant`、`?lang=en`、`?lang=ja` 選語言。`?dev=all` 使用相同遊戲和完整選單，固定種子、隔離存檔，提供 `srReview` 及飛行時的 `review3D`。測試控制只在這個入口開放。
+
+## 驗證
+
+Node 22.7 以上，不需安裝前端套件。圖像檢查需 Sharp。瀏覽器測試需 Playwright，預設使用 `/usr/bin/chromium`，可用 `CHROME_PATH` 指定。`SR_OUT` 指定輸出資料夾，測試封鎖外部連線。軟體 WebGL 的數值不能推論裝置 GPU 效能。
+
+```sh
+node tools/audit.cjs
+node tests/physics.mjs
+node tests/riders.mjs
+node tests/cities.mjs --timings
+SR_ALL=1 node tests/course.mjs
+SR_ALL=1 SR_SEED=81747 SR_QUALITY=medium node tests/course.mjs
+node tests/hub.cjs
+node tests/menu.cjs
+node tests/layout.cjs
+node tests/flight.cjs pc
+node tests/flight.cjs phone
+node tests/flight.cjs portrait
+node tests/camera.cjs
+node tests/matrix.cjs
+node tests/scenes.cjs
+```
+
+[設計](DESIGN_SYSTEM.md) · [規劃與工單](PLAN.md) · [美術與程式契約](VISUAL_DIRECTION.md) · [來源和交付](assets/ASSETS.md) · [交接](../docs/handoffs/2026-12-29-skybound-riders.md)
+
+`python3 tools/pack.py <獨立輸出目錄>` 產生隔離私測包。僅打包中心與第 05 款的執行內容，其他四作連回原站。正式環境不會因打包而改動。

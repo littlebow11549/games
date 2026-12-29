@@ -1,0 +1,253 @@
+import { Vector3 } from '../../vendor/three/three.module.js';
+import { paint, sides, smooth, clamp, TAU } from './rig.js';
+import { human } from './anatomy.js';
+import { hairGold, flowChain, smoothPath } from './hair.js';
+import { longHair, ribbon, waveChain } from './regalia.js';
+import { wings } from './feathers.js';
+
+const {sin,cos,PI,abs}=Math;
+const blush=paint(0xffdcce,.71,0,.23);
+const silk=paint(0xffeee0,.65,0,.26);
+const satin=paint(0xfff8ec,.53,0,.32);
+const pearl=paint(0xfff8e9,.28,.17,.31);
+const gold=paint(0xe6af65,.35,.41,.23);
+const dew=paint(0xffdfa6,.3,.17,.59);
+const halo=paint(0xffdeb0,.35,.07,2.47);
+const skin=paint(0xffcab1,.71);
+
+function blossom(r,bone,x,y,z,scale) {
+  for(let i=0;i<5;i++) {
+    const a=TAU*i/5,dx=sin(a)*scale,dy=cos(a)*scale;
+    r.stroke(bone,pearl,[
+      [x,y,z,.003,.002],[x+dx*.56,y+dy*.56,z-.004,scale*.39,scale*.18],
+      [x+dx*.86,y+dy*.86,z-.003,scale*.27,scale*.12],
+      [x+dx,y+dy,z+.001,.0004,.0004]
+    ],[cos(a),-sin(a),0],5);
+  }
+  r.form(bone,dew,x,y,z-.006,scale*.24,scale*.25,scale*.24,1,7);
+}
+
+function flowers(r,head) {
+  // A fine tilted luminous hoop is independent of the flower pins.
+  const n=r.low?28:56;
+  const circlet=[];
+  for(let i=0;i<=n;i++) {
+    const a=i/n*TAU;
+    circlet.push([.101*sin(a),.207-.009*cos(a),.023+.098*cos(a),.0027]);
+  }
+  r.stroke(head,halo,circlet,[0,1,0],6);
+  for(const s of sides) {
+    r.stroke(head,gold,[
+      [s*.077,.022,-.041,.0017],[s*.104,.045,-.021,.003],
+      [s*.091,.033,.054,.0025],[s*.072,.027,.099,.0024],
+      [0,.019,.139,.002]
+    ],[0,1,0],5);
+    for(let i=0;i<5;i++) {
+      const a=i*.68-.94;
+      const x=s*.106,y=.051,z=-.032;
+      const u=s*sin(a),v=cos(a);
+      r.stroke(head,gold,[
+        [x,y,z,.0019,.002],[x+u*.029,y+v*.034,z-.003,.007,.004],
+        [x+u*.059,y+v*.059,z-.006,.0002,.001]
+      ],[0,0,1],5);
+    }
+    blossom(r,head,s*.105,.054,-.067,.027);
+    if(!r.low) blossom(r,head,s*.12,.029,-.018,.014);
+    r.stroke(head,gold,[
+      [s*.083,-.022,.003,.0024],[s*.093,-.047,.012,.0016],
+      [s*.096,-.074,.008,.0015]
+    ],[1,0,0],5);
+    r.form(head,pearl,s*.096,-.075,.008,.006,.011,.006,1,8);
+    // Shorter locks frame the cheeks and curl over the shoulders.
+    for(let i=0;i<(r.low?1:3);i++) {
+      const shift=i*.009;
+      const wave=[
+        [s*(.084+shift),.044,-.027,.012,.011],
+        [s*(.09+shift),-.046,-.016,.017,.013],
+        [s*(.081+shift),-.09,-.011,.016,.011],
+        [s*(.096+shift),-.139,.036,.015,.011],
+        [s*(.129+shift),-.172,.029,.012,.008],
+        [s*(.146+shift),-.18,.061,.006,.005],
+        [s*(.138+shift),-.186,.101,.0006,.001]
+      ];
+      r.stroke(head,hairGold[i===0?3:1],r.high?smoothPath(wave):wave,[1,0,0],6);
+    }
+  }
+  blossom(r,head,0,.024,.144,.021);
+}
+
+function bodice(r,h) {
+  const {hips,chest,limbs}=h;
+  // Bias-cut, opaque silk. Soft vertical pleats converge into a gold cord.
+  const n=r.n*2;
+  r.loft(chest,silk,[
+    [-.02,.17,.129,0,.013],[.048,.145,.11,0,.011],[.096,.132,.103,0,.009],
+    [.157,.143,.117,0,-.001],[.22,.163,.136,0,-.009],
+    [.267,.176,.151,0,-.011],[.314,.172,.134,0,-.005],
+    [.321,.154,.119,0,-.004],[.321,.134,.09]
+  ],'y',.829,n);
+  // Hand-sewn flowers connect the neckline to the gathered sleeves.
+  for(const s of sides) {
+    const line=[
+      [0,.276,-.161,.004],[s*.047,.304,-.146,.005],
+      [s*.101,.32,-.116,.005],[s*.161,.321,-.069,.004],
+      [s*.206,.318,-.029,.004],[s*.194,.316,.046,.003],
+      [s*.134,.304,.077,.004],[0,.269,.137,.004]
+    ];
+    r.stroke(chest,gold,line,[0,1,0],6);
+    blossom(r,chest,s*.149,.319,-.079,.018);
+    if (!r.low) {
+      for(let i=0;i<4;i++) {
+        const x=.012+.029*i;
+        r.stroke(chest,satin,[
+          [s*x*.77,.079,-.101+.022*i,.002,.002],
+          [s*x,.144,-.119+.004*i,.006,.004],
+          [s*x,.223,-.148+.009*i,.008,.005],
+          [s*x,.268,-.163+.012*i,.006,.005],
+          [s*x,.283+.011*i,-.156+.011*i,.002,.001]
+        ],[1,0,0],5);
+      }
+    }
+  }
+  for(const {s,arm,fore} of limbs) {
+    r.loft(arm,gold,[[-.061,.072,.076],[-.068,.073,.077]],'y',.97);
+    r.loft(fore,dew,[[-.211,.037,.039],[-.217,.037,.04]],'y',.94);
+    r.form(fore,pearl,s*.032,-.22,0,.006,.007,.006,1,7);
+  }
+  for(let i=0;i<2;i++) {
+    const y=.153+i*.012;
+    r.loft(hips,gold,[[y,.154,.122,0,.011],[y+.009,.154,.122,0,.011]],'y',.95);
+  }
+  for(const s of sides) {
+    r.stroke(hips,gold,[
+      [0,.158,-.12,.003],[s*.041,.13,-.134,.004],
+      [s*.054,.069,-.148,.003],[s*.026,.083,-.156,.004],
+      [0,.155,-.124,.003]
+    ],[1,0,0],5);
+  }
+  blossom(r,hips,0,.151,-.121,.021);
+}
+
+function skirts(r,hips) {
+  const chain=flowChain(r,hips,'Long silk skirt',0,.16,.008,1.068);
+  const {a,control,length}=chain;
+  const cols=r.low?32:r.high?64:48;
+  const rows=r.low?9:r.high?16:13;
+  function pleat(u,t,offset=0) {
+    const angle=u*TAU;
+    const wave=sin(11*angle-.81*t)+.49*sin(16*angle+.41*t);
+    const gathering=1+.086*t*wave+.032*wave;
+    const spread=sin(t*PI*.63);
+    const rx=(.141+.211*spread+.058*t*t+offset)*gathering;
+    const ry=(.114+.169*spread+.07*t*t+offset)*gathering;
+    const fold=t*(1+.036*cos(angle)+.017*wave);
+    const [x,y,z,,,shade,b,w,first]=control(length*fold,rx*sin(angle),ry*cos(angle),
+      0,0,.856+.089*wave+.021*sin(41*angle));
+    return [x,y,z,shade,b,w,first];
+  }
+  r.patch(a,silk,cols,rows,(u,t)=>pleat(u,t),true);
+  r.patch(a,gold,cols,1,(u,t)=>pleat(u,.979+.006*t,.0033),true);
+  for(const s of sides) {
+    // Each overlapping layer has its own hemline and embroidered border.
+    const panel=(u,t,offset=0)=>{
+      const v=(u-.5)*.518;
+      const arc=.247+v+.057*sin(t*PI);
+      return pleat(arc*s,t*(.964-.553*Math.abs(v)*1.28),
+        offset+.006+.022*t+.023*t*sin(12*v+3*t));
+    };
+    r.patch(a,satin,cols/2,rows,(u,t)=>panel(u,t),s>0);
+    r.patch(a,gold,cols/2,1,(u,t)=>panel(u,.976+t*.011,.003),s>0);
+    r.patch(a,gold,1,rows,(u,t)=>panel(.116+u*.007+.017*sin(12*t),t,.004),s>0);
+    if (!r.low) {
+      for(let i=0;i<6;i++) {
+        const t=.146+i*.113;
+        r.patch(a,dew,3,3,(u,v)=>panel(.12+.017*sin(12*t)+v*.023+.021*u*sin(v*PI),
+          t+v*.032,.006),s>0);
+      }
+    }
+  }
+  return {chain,pleat,cols,rows};
+}
+
+// Tulle is one transparent pass over the silk. Sleeve anchors are evaluated
+// from the elbow chain in body space, so they stay on the arms during turns.
+function drapes(r,h,skirt) {
+  r.startVeil();
+  const {pleat,cols,rows}=skirt;
+  for(const s of sides) {
+    r.patch(skirt.chain.a,cols===32?silk:blush,cols/2,rows,(u,t)=>
+      pleat(s*(.051+.387*u),t*(.673+.417*u),
+        .009+.046*t+.022*t*sin(u*21+t*4)),s>0);
+  }
+  const sleeves=[];
+  for(const {s,id,arm,fore} of h.limbs) {
+    r.loft(arm,satin,[
+      [-.031,.077,.079],[-.069,.078,.089],
+      [-.154,.072,.081,0,.009],[-.231,.084,.092,0,.023,.943,fore,.047],
+      [-.304,.081,.094,0,.033,.89,fore,.429],
+      [-.393,.087,.109,0,.044,.927,fore,.975],[-.433,.061,.091,0,.038,1,fore,1]
+    ]);
+    const chain=flowChain(r,r.base,id+'Veil',0,0,0,1.019);
+    ribbon(r,chain,{material:satin,trim:dew,design:false,wave:.028,
+      shape:(t,q)=>[s*.07*sin(4*t),-.039*sin(PI*t),.091+.071*t,
+        s*.047,t*(1-.251*abs(q))]
+    });
+    ribbon(r,chain,{material:blush,trim:dew,design:false,wave:.021,folds:2,
+      shape:(t,q)=>[-s*(.041+.086*sin(3*t)),.034*sin(5*t),.046+.061*t,
+        -s*.074,t*(.818-.18*abs(q))]
+    });
+    sleeves.push(chain);
+  }
+  return sleeves;
+}
+
+export function createAngel(r) {
+  const h=human(r,r.base,{female:true,suit:silk,gloves:skin,
+    hair:hairGold[0],eye:0x6fa8ae,openHand:true});
+  const {hips,chest,head,limbs}=h;
+  const hair=longHair(r,head,true);
+  flowers(r,head);
+  bodice(r,h);
+  const skirt=skirts(r,hips);
+  const flap=wings(r,h);
+  const veils=drapes(r,h,skirt);
+  const anchor=new Vector3();
+  return r.build(({time,speed,turn,pitch,hit,boost,takeoff,reduced})=>{
+    const fly=smooth(takeoff);
+    const wind=clamp(fly*.57+clamp(speed/244)*.346+boost*.18);
+    const open=smooth(clamp(takeoff*1.21));
+    const dive=clamp(-pitch);
+    const impact=hit*(reduced?.27:1);
+    const motion=reduced?.17:1;
+    const breath=.034*sin(time*1.94)*motion;
+    const step=sin(time*2.13)*motion;
+    const tilt=-.018-.302*fly-.263*boost-.084*dive+.131*impact;
+    hips.position.set(.027*turn,-.037+breath+.059*fly-.041*impact,0);
+    hips.rotation.set(tilt,-turn*.114,-turn*.117+impact*.094,'YXZ');
+    chest.rotation.set(-.079*wind+.041*pitch-.12*impact+breath*.56,-turn*.113,
+      -.079*turn+.051*impact);
+    head.rotation.set(-tilt*.751+.018+.06*pitch-.15*impact,
+      -turn*.237+.048*sin(time*1.21),turn*.134+.073*cos(time*.936),'YXZ');
+    flap(time,turn,pitch,boost,wind,open,impact,reduced);
+    for(let i=0;i<limbs.length;i++) {
+      const {s,arm,fore,hand,thigh,shin,foot}=limbs[i];
+      const glide=open*(1-boost*.49-dive*.29);
+      arm.rotation.set(-.111-.359*wind-.116*boost+impact*.311,
+        -.074*s-turn*.227,s*(.417+.562*glide+.057*step)+turn*.187,'YXZ');
+      fore.rotation.set(.183+.101*glide+.171*impact,.333*s,s*.091);
+      hand.rotation.set(-.146-.111*glide+.101*step,-s*.184,s*.137+turn*.122);
+      thigh.rotation.set(.089-.16*wind-s*(.079+.068*fly)+step*.042*s,
+        -.054*s,s*(.03+.031*wind)+turn*.041);
+      shin.rotation.set(-.124-(s<0?.266*fly:.076*fly)-impact*.171+step*.049*s,0,0);
+      foot.rotation.set(-.182-.784*wind-step*.114*s,0,.06*s);
+      anchor.set(0,-.293,0).applyQuaternion(arm.quaternion).add(arm.position)
+        .applyQuaternion(chest.quaternion).add(chest.position)
+        .applyQuaternion(hips.quaternion).add(hips.position);
+      veils[i].a.position.copy(anchor);
+      waveChain(veils[i],time*.627,1.331-.952*wind,
+        s*.344,turn,wind,reduced,s*.86);
+    }
+    waveChain(skirt.chain,time*.614,1.527-.292*wind,0,turn*.316,wind,reduced,.29);
+    waveChain(hair,time*.68,1.171-.739*wind,.016,turn*.574,wind,reduced,.58);
+  });
+}

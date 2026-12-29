@@ -1,0 +1,430 @@
+import { Matrix4, Quaternion, Vector3 } from '../../vendor/three/three.module.js';
+// Aurora Striker. Six independent plasma outlets remain on the animated
+// shoulder blades, gauntlets and soles. The armour is a powered suit.
+import { paint, sides, smooth, clamp } from './rig.js';
+import { human, carbon, ink, silver, steel } from './anatomy.js';
+import { hairSilver, hairline, smoothPath } from './hair.js';
+
+const {sin,cos,PI}=Math;
+const titanium=paint(0x8e9fb7,.29,.78);
+const alloy=paint(0x414f63,.27,.74);
+const dark=paint(0x222a38,.37,.51);
+const cobalt=paint(0x164fb2,.26,.54,.079);
+const azure=paint(0x357beb,.28,.57,.062);
+const seam=paint(0x04caff,.31,.13,1.54);
+const plasma=paint(0x67deff,.23,.13,3.17);
+const core=paint(0xccfaff,.26,.13,3.6);
+
+function crestHair(r,head) {
+  hairline(r,head,hairSilver,.98);
+  const n=r.low?8:r.high?14:11;
+  for(let row=0;row<3;row++) {
+    for(let i=0;i<n;i++) {
+      const p=(i/(n-1)-.5)*2, a=Math.abs(p);
+      const x=p*.082;
+      const rise=.017*cos(i*5.18+row);
+      const z=-.086+row*.058+a*.052;
+      const base=.055+.024*row-.021*a;
+      const tips=.184-.066*a-.012*row+rise;
+      const t=row*.016;
+      const path=[
+        [x,base,z,.012,.013,.68],
+        [x*1.027,base+.023,z-.014,.021,.017,.86],
+        [x*1.173,base+.057,z-.01,.02,.019,1],
+        [x*1.279,tips-.031,z+.019+t,.018,.016,1.17],
+        [x*1.303,tips-.013,z+.038+t,.013,.01,1.08],
+        [x*1.477,tips,z+.077+t,.005,.005],
+        [x*1.541,tips+.014,z+.097+t,.0002,.0002]
+      ];
+      r.stroke(head,hairSilver[i%3===0?3:1],r.high?smoothPath(path):path,[1,0,0],6);
+      if(!r.low) {
+        const stripe=path.map(([x,y,z,w,d],j)=>[
+          x+w*.37,y+d*sin(j*.45),z-d*cos(j*.45),w*.113,d*.1
+        ]);
+        r.stroke(head,hairSilver[i%3===1?2:4],stripe,[1,0,0],4);
+      }
+    }
+  }
+  for(const s of sides) {
+    for(let i=0;i<(r.low?5:10);i++) {
+      const p=i/(r.low?4:9);
+      const x=s*(.087-.073*p), z=.013+p*.09;
+      r.stroke(head,hairSilver[i%3===1?3:0],[
+        [x,.078,z-.016,.023,.022],[x,.037,z,.021,.021],
+        [x*.994,-.002,z+.018,.02,.019],[x*.91,-.034,z+.031,.016,.016],
+        [x*.821,-.055,z+.034,.008,.007],[x*.716,-.077,z+.026,.001,.001]
+      ],[1,0,0],6);
+    }
+  }
+  // A few locks spring from the hairline and break up the silhouette.
+  for (const s of sides) {
+    for(let i=0;i<4;i++) {
+      const k=.015*i;
+      const p=[
+        [s*k,.058+k*.34,-.088+k*.29,.009,.009],
+        [s*(.021+k),.096+k*.16,-.089+k*.39,.013,.014],
+        [s*(.034+k),.128-k*.1,-.077+k*.57,.011,.012],
+        [s*(.056+k),.153-k*.41,-.052+k*.97,.007,.006],
+        [s*(.081+k),.15-k*.37,-.02+k*1.27,.0003,.0003]
+      ];
+      r.stroke(head,hairSilver[i%2===1?3:1],r.high?smoothPath(p):p,[1,0,0],6);
+    }
+  }
+  r.stroke(head,hairSilver[1],[
+    [0,.097,-.095,.012,.009],[.014,.052,-.102,.009,.006],
+    [.011,.031,-.093,.004,.005],[.019,.012,-.089,.0001,.001]
+  ],[1,0,0],6);
+}
+
+function torso(r,{hips,chest,head}) {
+  crestHair(r,head);
+  r.loft(hips,dark,[
+    [-.109,.079,.076],[-.042,.173,.14,0,.012],[.026,.183,.143,0,.012],
+    [.103,.161,.12,0,.011],[.119,.154,.109,0,.011]
+  ],'y',.73);
+  r.loft(hips,alloy,[
+    [.056,.184,.144,0,.009],[.045,.19,.148,0,.009],
+    [-.011,.191,.147,0,.01],[-.028,.169,.136,0,.012]
+  ],'y',.63);
+  r.loft(chest,dark,[
+    [-.013,.16,.114,0,.009],[.091,.163,.116,0,.007],
+    [.208,.196,.134,0,.004],[.285,.223,.144,0,.003],
+    [.364,.207,.133,0,.003],[.401,.15,.114],[.423,.08,.08]
+  ],'y',.78);
+  r.loft(chest,carbon,[
+    [.365,.115,.094],[.426,.099,.079],[.461,.084,.077],
+    [.464,.073,.069],[.463,.068,.063]
+  ],'y',.72);
+  // The abdominal plates overlap when the suit curls into a hard climb.
+  for(const s of sides) {
+    for(let i=0;i<3;i++) {
+      const y=.023+i*.063;
+      const z=-.12-.012*i;
+      r.panel(chest,alloy,[
+        [s*.005,y-.012,z],[s*.054,y-.007,z+.003],[s*.093,y+.056,z+.005],
+        [s*.065,y+.068,z],[s*.017,y+.053,z-.004]
+      ],[0,.005,-.021],.22);
+      r.panel(chest,dark,[
+        [s*.07,y,z+.004],[s*.134,y+.024,z+.017],
+        [s*.16,y+.067,z+.029],[s*.103,y+.052,z+.016]
+      ],[s*.016,0,-.017]);
+      r.panel(chest,alloy,[
+        [s*.016,y-.016,-z],[s*.139,y+.02,-z-.018],
+        [s*.117,y+.057,-z-.017],[s*.012,y+.049,-z+.012]
+      ],[0,0,.022]);
+    }
+    // The two deep blue pectoral shells meet at a fine light-emitting keel.
+    r.panel(chest,alloy,[
+      [s*.019,.191,-.157],[s*.121,.176,-.153],[s*.203,.239,-.116],
+      [s*.192,.357,-.109],[s*.117,.382,-.127],[s*.021,.323,-.163]
+    ],[0,0,-.048]);
+    r.panel(chest,cobalt,[
+      [s*.023,.219,-.191],[s*.093,.219,-.181],[s*.172,.278,-.158],
+      [s*.174,.354,-.146],[s*.125,.363,-.151],[s*.035,.31,-.185]
+    ],[0,0,-.017],.18);
+    r.panel(chest,titanium,[
+      [s*.05,.194,-.182],[s*.121,.18,-.169],[s*.181,.215,-.145],
+      [s*.194,.283,-.129],[s*.116,.244,-.171]
+    ],[s*.009,-.007,-.027]);
+    r.stroke(chest,seam,[
+      [s*.066,.009,-.132,.004],[s*.076,.054,-.142,.005],
+      [s*.074,.079,-.144,.004],[s*.097,.133,-.144,.006],
+      [s*.141,.151,-.144,.004],[s*.176,.173,-.121,.003]
+    ],[1,0,0],6);
+    r.stroke(chest,silver,[
+      [s*.006,.281,-.181,.011,.017],[s*.046,.345,-.159,.014,.017],
+      [s*.123,.389,-.125,.015,.018],[s*.161,.396,-.096,.009,.016]
+    ],[1,0,0],7,.64);
+    r.stroke(chest,seam,[
+      [s*.006,.302,-.187,.007],[s*.049,.403,-.089,.006],
+      [s*.068,.438,-.064,.003]
+    ],[1,0,0],6);
+    r.stroke(chest,seam,[
+      [s*.046,.031,.141,.005],[s*.09,.104,.138,.006],
+      [s*.161,.161,.1,.004],[s*.186,.196,.081,.003]
+    ],[1,0,0],6);
+    for(const t of sides) {
+      r.panel(hips,titanium,[
+        [s*.051,.05,t*.149+.006],[s*.099,-.018,t*.142+.006],
+        [s*.18,-.009,t*.089+.008],[s*.164,.048,t*.089+.007]
+      ],[s*.007,.016,t*.027]);
+      r.stroke(hips,silver,[
+        [s*.004,-.038,t*.154+.007,.019],[s*.034,-.007,t*.157+.012,.021],
+        [s*.062,.031,t*.155+.01,.017]
+      ],[0,1,0],7,.67);
+      r.form(hips,seam,0,-.004,t*.159+.012,.009,.021,.007,.64,8);
+    }
+  }
+  // Floating locking tongues between the segmented spine and the belt.
+  for(let i=0;i<3;i++) {
+    const y=.004+i*.065;
+    r.panel(chest,i===1?steel:alloy,[
+      [0,y-.031,.159],[-.044,y+.031,.154],[0,y+.049,.163],[.044,y+.031,.154]
+    ],[0,0,.026]);
+  }
+  r.stroke(chest,seam,[
+    [0,.173,-.161,.004,.006],[0,.243,-.196,.008,.009],
+    [0,.302,-.193,.006,.007],[0,.333,-.178,.017,.009],
+    [0,.351,-.164,.004,.008]
+  ],[1,0,0],6);
+  r.stroke(chest,steel,[
+    [0,.098,.145,.026,.02],[0,.248,.174,.044,.029],
+    [0,.319,.166,.034,.033],[0,.417,.101,.024,.021]
+  ],[1,0,0],7,.74);
+  r.stroke(chest,seam,[
+    [0,-.005,.145,.004,.006],[0,.126,.176,.006,.007],
+    [0,.232,.205,.006,.008],[0,.279,.206,.014,.007],[0,.339,.202,.002,.003]
+  ],[1,0,0],6);
+}
+
+// Tapered jet cavities have a dark stepped throat and separate hot centre.
+function outlet(r,bone,x,y,z,radius,axis='y') {
+  const n=r.low?8:12;
+  const rings=(mat,sequence)=>r.loft(bone,mat,sequence.map(([h,w])=>
+    [y+h*radius,w*radius,w*radius,x,z]),axis,1,n);
+  rings(alloy,[[.41,1],[.131,1.01],[0,.9],[0,.67],[.17,.65]]);
+  rings(silver,[[.116,1],[-.023,.881],[-.027,.751]]);
+  rings(cobalt,[[.011,.749],[.22,.68],[.26,0]]);
+  rings(plasma,[[-.007,.704],[.027,.61],[.018,.501]]);
+  rings(core,[[.036,.526],[-.013,.316],[-.026,0]]);
+}
+
+function thrusters(r,{s,id},chest) {
+  const pack=r.bone(chest,id+'Vector drive',s*.118,.277,.171);
+  r.loft(pack,carbon,[
+    [-.141,.059,.061,0,.046],[-.111,.074,.081,0,.043],
+    [-.066,.084,.091,0,.038],[.059,.089,.094,0,.017],
+    [.113,.079,.076,0,.011],[.205,.009,.01,0,-.013]
+  ],'y',.68);
+  for(const t of sides) {
+    r.panel(pack,steel,[
+      [t*.052,-.121,.084],[t*.084,-.066,.083],
+      [t*.084,.077,.064],[t*.057,.109,.041],[t*.041,.026,.108]
+    ],[t*.019,0,.012]);
+    r.panel(pack,cobalt,[
+      [t*.068,-.097,.061],[t*.084,-.057,.052],[t*.077,.066,.013],
+      [t*.05,.039,-.039],[t*.058,-.059,-.028]
+    ],[t*.021,0,.006]);
+  }
+  r.panel(pack,titanium,[
+    [-.052,.083,.084],[-.066,.111,.024],[-.027,.163,.001],
+    [0,.219,-.007],[.044,.156,.013],[.049,.096,.092]
+  ],[0,.009,.031]);
+  r.stroke(pack,azure,[
+    [0,-.121,.119,.027,.012],[0,-.087,.138,.042,.018],
+    [0,.023,.121,.047,.021],[0,.08,.106,.029,.014],
+    [0,.098,.092,.009,.004]
+  ],[1,0,0],7,.56);
+  r.stroke(pack,seam,[
+    [0,-.103,.15,.017,.009],[0,-.069,.16,.027,.009],
+    [0,.019,.142,.027,.007],[0,.062,.128,.013,.005]
+  ],[1,0,0],6,.51);
+  r.stroke(pack,core,[
+    [0,-.082,.168,.006],[0,-.049,.164,.008],
+    [0,.013,.15,.007],[0,.034,.146,.003]
+  ],[1,0,0]);
+  outlet(r,pack,0,-.146,.045,.065);
+  r.socket(pack,0,-.15,.045,id+'Back plasma');
+  return pack;
+}
+
+// Embossed, bevel-edged panels follow the underlying limb taper. Their
+// black gaskets keep the overlaps readable under a bright horizon.
+function inlay(r,bone,s,rows,colour) {
+  const cols = r.low ? 4 : 8;
+  function point(t,j,lift) {
+    const [y,rx,rz,offset,half]=rows[j];
+    const a=t*half;
+    return [s*(rx+lift)*sin(a),y-.011*absCurve(t),
+      offset+(rz+lift)*cos(a),1-.27*absCurve(t)];
+  }
+  const absCurve=t=>Math.abs(t);
+  r.patch(bone,carbon,cols,rows.length-1,(u,v,i,j)=>point(u*2-1,j,0),s>0);
+  r.patch(bone,colour,cols,rows.length-1,(u,v,i,j)=>point(u*1.76-.88,j,.004),s>0);
+  for (const q of sides) {
+    r.patch(bone,q===1?steel:alloy,1,rows.length-1,
+      (u,v,i,j)=>point(q*(.83+u*.1),j,.005),s*q>0);
+  }
+}
+
+function suitArm(r,{s,id,arm,fore,hand}) {
+  r.loft(arm,alloy,[
+    [.108,.018,.019],[.081,.082,.089],[.031,.113,.109],[-.033,.112,.101],
+    [-.076,.093,.099],[-.091,.076,.086]
+  ],'y',.81);
+  r.loft(arm,titanium,[
+    [.123,.003,.003],[.113,.051,.052],[.098,.078,.089],[.062,.111,.116],
+    [.021,.123,.122],[-.024,.12,.114],[-.031,.109,.104]
+  ],'y',.83);
+  r.loft(arm,silver,[[-.033,.121,.114],[-.041,.12,.113],[-.053,.105,.106]],'y',.8);
+  r.stroke(arm,alloy,[
+    [s*.07,.04,-.103,.01],[s*.068,.086,-.081,.006],
+    [s*.073,.101,.003,.007],[s*.075,.077,.083,.006],
+    [s*.081,.022,.111,.013]
+  ],[1,0,0]);
+  inlay(r,arm,s,[
+    [.114,.063,.063,0,.45],[.088,.101,.106,0,.76],
+    [.049,.125,.127,0,.97],[.006,.131,.136,0,.877],
+    [-.031,.127,.129,0,.56],[-.069,.104,.107,0,.053]
+  ],steel);
+  r.loft(arm,cobalt,[[-.083,.087,.096],[-.101,.086,.091],
+    [-.136,.076,.086],[-.161,.061,.077]],'y',.89);
+  r.panel(arm,alloy,[
+    [s*.062,-.131,-.049],[s*.071,-.151,.022],[s*.051,-.266,.054],
+    [s*.043,-.264,-.047]
+  ],[s*.018,0,0]);
+  r.form(fore,dark,0,0,0,.061,.068,.064,.8,10);
+  r.form(fore,alloy,s*.056,.003,0,.016,.034,.034,1,8);
+  r.form(fore,titanium,s*.068,.003,0,.01,.025,.025,1,8);
+  r.loft(fore,cobalt,[
+    [-.036,.073,.077],[-.053,.084,.086],[-.11,.078,.079],
+    [-.182,.057,.064],[-.223,.05,.048]
+  ],'y',.77);
+  inlay(r,fore,s,[
+    [-.023,.081,.082,0,.114],[-.057,.092,.096,0,.811],
+    [-.108,.083,.089,0,.924],[-.157,.077,.081,0,.821],
+    [-.201,.062,.069,0,.18]
+  ],azure);
+  r.panel(fore,azure,[
+    [s*.067,-.059,-.043],[s*.084,-.077,.018],[s*.054,-.194,.023],
+    [s*.042,-.219,-.016]
+  ],[s*.013,.004,0]);
+  r.stroke(fore,seam,[
+    [s*.056,-.077,.062,.003],[s*.052,-.13,.056,.005],
+    [s*.037,-.204,.039,.003]
+  ],[1,0,0],5);
+  r.loft(fore,titanium,[[-.199,.058],[-.209,.062],[-.229,.058],[-.242,.046]],'y',.84);
+  r.loft(fore,alloy,[[-.234,.051],[-.259,.049],[-.271,.039]],'y',.82);
+  r.form(hand,alloy,s*.013,-.069,0,.034,.051,.051,.64,10);
+  r.form(hand,steel,s*.029,-.073,0,.024,.042,.041,.63,10);
+  r.form(hand,plasma,s*.052,-.074,0,.007,.024,.024,.82,10);
+  r.form(hand,core,s*.056,-.074,0,.007,.018,.018,.88,8);
+  for(let i=0;i<4;i++) {
+    const z=(i-1.5)*.021;
+    r.form(hand,i%2===0?alloy:cobalt,s*.016,-.106,z,.014,.02,.011,.54,7);
+  }
+  r.socket(hand,s*.063,-.074,0,id+'Palm plasma');
+}
+
+function suitLeg(r,{s,id,thigh,shin,foot}) {
+  r.loft(thigh,alloy,[
+    [-.051,.096,.126,0,.018],[-.107,.103,.124,0,.011],[-.166,.1,.119],
+    [-.211,.095,.103],[-.269,.084,.093]
+  ],'y',.8);
+  r.loft(thigh,cobalt,[
+    [-.172,.094,.103],[-.193,.102,.117],[-.257,.097,.113],
+    [-.327,.085,.095],[-.411,.065,.071]
+  ],'y',.79);
+  for (const t of sides) {
+    r.panel(thigh,titanium,[
+      [s*.067,-.056,t*.093],[s*.097,-.084,t*.023],
+      [s*.104,-.142,t*.027],[s*.067,-.227,t*.093],[s*.024,-.16,t*.116]
+    ],[s*.021,.009,t*.006]);
+    r.stroke(thigh,seam,[
+      [s*.078,-.227,t*.071,.003],[s*.067,-.283,t*.085,.004],
+      [s*.052,-.351,t*.069,.004],[s*.046,-.388,t*.057,.002]
+    ],[1,0,0],5);
+  }
+  inlay(r,thigh,s,[
+    [-.074,.111,.131,.015,.111],[-.124,.109,.129,.011,.717],
+    [-.184,.11,.124,.009,1.121],[-.268,.106,.12,.005,1.103],
+    [-.332,.09,.097,.002,.741],[-.394,.076,.079,0,.132]
+  ],cobalt);
+  r.stroke(thigh,alloy,[
+    [s*.017,-.088,.14,.014,.024],[s*.038,-.131,.139,.013,.024],
+    [s*.089,-.171,.087,.012,.021],[s*.101,-.185,.048,.01,.016]
+  ],[0,1,0],6,.51);
+  r.stroke(thigh,seam,[
+    [s*.014,-.204,.139,.002],[s*.013,-.229,.131,.004],
+    [s*.021,-.314,.116,.004],[s*.037,-.371,.083,.002]
+  ],[1,0,0],5);
+  r.form(shin,dark,0,-.003,-.012,.077,.084,.087,.75,10);
+  r.panel(shin,titanium,[
+    [-.048,.048,-.083],[0,.069,-.08],[.048,.049,-.083],
+    [.042,-.038,-.089],[0,-.102,-.081],[-.043,-.038,-.089]
+  ],[0,0,-.024]);
+  r.form(shin,steel,s*.066,-.009,-.007,.017,.042,.042,.69,10);
+  r.loft(shin,cobalt,[
+    [-.058,.057,.067],[-.079,.078,.086],[-.164,.084,.094,0,.011],
+    [-.223,.079,.081,0,.009],[-.342,.056,.064],[-.392,.051,.057]
+  ],'y',.8);
+  inlay(r,shin,s,[
+    [-.064,.071,.087,0,.73],[-.113,.091,.099,.014,1.01],
+    [-.163,.091,.107,.011,1.12],[-.217,.086,.096,.009,.79],
+    [-.303,.068,.078,0,.168]
+  ],azure);
+  r.stroke(shin,alloy,[
+    [0,-.073,.076,.041,.017],[0,-.159,.109,.043,.016],
+    [0,-.237,.094,.032,.018],[0,-.372,.063,.017,.012]
+  ],[1,0,0],6,.51);
+  r.stroke(shin,seam,[
+    [0,-.104,.106,.004],[0,-.165,.127,.008],
+    [0,-.243,.107,.007],[0,-.354,.078,.003]
+  ],[1,0,0],5);
+  r.loft(shin,titanium,[[-.337,.058,.067],[-.37,.061,.071],[-.398,.054,.064]]);
+  r.form(foot,alloy,0,-.023,-.025,.059,.059,.103,.66,10);
+  r.form(foot,titanium,0,-.06,-.148,.058,.037,.072,.64,10);
+  r.form(foot,cobalt,0,-.049,.044,.059,.048,.041,.72,10);
+  r.form(foot,seam,0,-.065,.077,.033,.012,.008,.54,8);
+  for (let i=0;i<3;i++) {
+    const z=-.119-i*.028;
+    r.stroke(foot,alloy,[[-.036,-.099,z,.006],[0,-.101,z-.01,.006],[.036,-.099,z,.006]],
+      [0,1,0],5,.42);
+  }
+  outlet(r,foot,0,-.107,-.037,.049);
+  r.socket(foot,0,-.112,-.037,id+'Sole plasma');
+}
+
+export function createArmor(r) {
+  const h=human(r,r.base,{suit:carbon,boots:dark,gloves:dark,
+    eye:0x30728f,hair:ink});
+  const {hips,chest,head,limbs}=h;
+  torso(r,h);
+  const jets=limbs.map(limb=>thrusters(r,limb,chest));
+  for(const limb of limbs) suitArm(r,limb);
+  for(const limb of limbs) suitLeg(r,limb);
+  // Orient the gauntlet jets down the slipstream. Projecting the forearm
+  // direction into the glove plane avoids a wrist flip during deployment.
+  const upstream=new Quaternion(), basis=new Matrix4();
+  const x=new Vector3(), y=new Vector3(), z=new Vector3();
+  function vectorPalm(s,arm,fore,hand,fly) {
+    upstream.copy(hips.quaternion).multiply(chest.quaternion)
+      .multiply(arm.quaternion).multiply(fore.quaternion);
+    x.set(-.183*fly,0,s).normalize();
+    y.set(0,1,0).applyQuaternion(upstream);
+    y.x-=s*.183;
+    y.y+=.063;
+    z.crossVectors(x,y).normalize();
+    y.crossVectors(z,x).normalize();
+    hand.quaternion.setFromRotationMatrix(basis.makeBasis(x,y,z))
+      .premultiply(upstream.invert());
+  }
+  return r.build(({time,speed,turn,pitch,hit,boost,takeoff,reduced})=>{
+    const fly=smooth(takeoff);
+    const load=clamp(speed/265);
+    const tuck=clamp(.66*fly+.24*load+.19*boost);
+    const impact=hit*(reduced?.23:1);
+    const motion=reduced?.1:1;
+    const wake=sin(fly*PI);
+    const idle=sin(time*3.47)*motion;
+    const lean=-.029-.793*fly-.29*tuck-.161*boost+.109*pitch+.274*impact;
+    hips.position.set(turn*.071,.039*idle*(1-.83*fly)+.096*wake,.028*impact);
+    hips.rotation.set(lean,-turn*.211,-turn*.157+.13*impact,'YXZ');
+    chest.rotation.set(-.104*fly+.071*impact+.021*idle,-turn*.148,-turn*.116);
+    head.rotation.set(-lean*.776-.077+.127*pitch-.187*impact,
+      -turn*.268+.029*idle,turn*.147+.077*impact,'YXZ');
+    for(let i=0;i<limbs.length;i++) {
+      const {s,arm,fore,hand,thigh,shin,foot}=limbs[i];
+      jets[i].rotation.set(-.062-.216*fly+.173*boost+.039*s*turn,
+        s*.083-.086*turn,-s*(.236+.167*wake+.069*load-.161*boost));
+      arm.rotation.set(-.213-.511*fly-.197*tuck+.13*impact+.097*s*turn,
+        -.234*s-turn*.103,s*(.317+.319*fly-.224*boost+.119*wake)+turn*.137,'YXZ');
+      fore.rotation.set(.61-.109*fly-.241*boost+.113*impact,-.123*s,.191*s);
+      vectorPalm(s,arm,fore,hand,fly);
+      thigh.rotation.set(.146+s*(.193-.113*tuck)+.217*wake-.173*boost+.051*idle*s,
+        -.077*s,s*(.084+.084*tuck-.079*boost)+turn*.094);
+      shin.rotation.set(-.293-.261*s*(1-tuck)-.073*fly+.234*boost-.319*impact,0,0);
+      foot.rotation.set(-.148+.152*tuck+.053*boost-.08*pitch,.042*s,.039*s);
+    }
+  });
+}

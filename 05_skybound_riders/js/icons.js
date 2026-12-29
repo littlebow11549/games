@@ -1,0 +1,48 @@
+// 24-unit emblems, also used on the in-flight controls. All labels are live text.
+const paths={
+ camera:'M3 6.5h4L8.6 4h6.8L17 6.5h4q1 0 1 1V19H2V7.5q0-1 1-1ZM16 12.7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M18.5 9h.3',
+ sight:'M4 9V5h4m8 0h4v4m0 6v4h-4m-8 0H4v-4M9 12h6M12 9v6',
+ head:'M3 8V4h5m8 0h5v4m-9 10a6 6 0 0 1-5-6V9a5 5 0 1 1 10 0v3a6 6 0 0 1-5 6Zm-3-1-6 3m12-3 6 3',
+ third:'M6 3H3v4m15-4h3v4m-15 14H3v-4m15 4h3v-4M12 3l2 4v3l5-2-1 3-4 2v3l1 2-3-1-3 1 1-2v-3l-4-2-1-3 5 2V7Z',
+ play:'M6 3 21 12 6 21Z',
+ close:'M5 5L19 19M19 5L5 19',
+ options:'M10 2h4l1 3 3 1 3-1 2 4-2.5 2v2l2.5 2-2 4-3-1-3 1-1 3h-4l-1-3-3-1-3 1-2-4 2.5-2v-2L1 9l2-4 3 1 3-1Z M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ exit:'M10.5 3H4v18h6.5M9 12h12m-4-5 5 5-5 5',
+ back:'M14 5 7 12l7 7M8 12h13',
+ arrow:'m10 5 7 7-7 7M16 12H3',
+ next:'m5 5 7 7-7 7m8-14 7 7-7 7',
+ up:'m5 15 7-7 7 7',
+ down:'m5 9 7 7 7-7',
+ audio:'M3 8v8h5l6 5V3L8 8H3m14-1q4 5 0 10m3-13q6 8 0 16',
+ mute:'M3 8v8h5l6 5V3L8 8H3m14 1 5 6m0-6-5 6',
+ expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
+ shrink:'M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6',
+ pause:'M6 4h4v16H6zM14 4h4v16h-4z',
+ free:'m12 3 2 4v3l8-5-3 7-5 3v3l2 3-4-1.5L8 21l2-3v-3l-5-3-3-7 8 5V7Z',
+ race:'M5 22V3m1 1c6-4 10 4 16 0v10c-6 4-10-4-16 0M10 4v9m6-8v9M6 9c6-4 10 4 16 0',
+ mission:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0m-4.5 0a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0M12 1v4m0 14v4M1 12h4m14 0h4',
+ survive:'M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6ZM12 7v5m0 3v1',
+ rank:'M7 3h10v5c0 10-10 10-10 0zM7 5H2c0 5 2 7 6 7m9-7h5c0 5-2 7-6 7M12 16v5M7 21h10',
+ map:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17',
+ pin:'M12 22c-8-9-8-11-8-13a8 8 0 0 1 16 0c0 2 0 4-8 13Zm3-13a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 9c0-5 8-5 8 0 0 3-4 3-4 5m0 3v.2',
+ boost:'M14 2 4 14h7l-1 8 10-12h-7Z',
+ check:'m4 12 5 5L20 6',
+ caution:'M12 3 1 21h22ZM12 9v5m0 3v.3',
+ altitude:'M1 20 9 7l4 6 3-4 7 11ZM12 2v7m-3-4 3-3 3 3',
+ distance:'M4 19a2 2 0 1 0 0-.1M20 5a2 2 0 1 0 0-.1M6 19h10a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h8',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',
+ retry:'M3 4v6h6M4 9a9 9 0 1 1 0 7',
+ home:'m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9',
+ slow:'m4 7 8 6 8-6M4 13l8 6 8-6',
+ turbo:'M4 17l8-6 8 6M4 11l8-6 8 6',
+ magnet:'M3 3v10a9 9 0 0 0 18 0V3h-6v10a3 3 0 0 1-6 0V3ZM3 9h6m6 0h6',
+};
+paths.energy=paths.boost;
+paths.shield=paths.survive.split('M12 7')[0];
+export function icon(key,cls=''){
+  return '<svg class="ico '+cls+'" viewBox="0 0 24 24" aria-hidden="true" fill="'+
+    (key==='play'||key==='pause'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+
+    (paths[key]||paths.next)+'"/></svg>';
+}
+export const pathFor=key=>paths[key];

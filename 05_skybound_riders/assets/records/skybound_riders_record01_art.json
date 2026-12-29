@@ -1,0 +1,255 @@
+{
+  "date": "2026-12-29",
+  "release": "SR-R2",
+  "ticket": "AR-SR01",
+  "generator": "OpenAI ImageGen",
+  "paths": "repository relative",
+  "originals": [
+    {
+      "id": "share",
+      "path": "05_skybound_riders/assets/source/pic/branding/skybound_riders_share01_skyline.png",
+      "sha256": "454b1865306763ea8d571f230a04967be8a699e2203449ba78de223c08613815",
+      "prompt": "Create a new beautiful social preview image in a very wide 1.91:1 landscape composition. A cinematic polished key art painting of this original black-haired adult pilot wearing amber goggles and bright golden yellow and black flight suit leaning into a very high-speed diagonal turn on his yellow-black twin blue turbine futuristic hoverbike above Taipei at sunset and electric blue hour. Hands gripping handlebars, black hair swept by wind, closeup, reaching across the right half of the wide banner in a dynamic dramatic swoop. His yellow jetbike nose diving toward the left, blue exhausts streak out behind, electric blue contrails to the upper right. Below him a sparkling golden river and illuminated highways. Taipei 101 in the background, purple red evening sky and a few fine stars. On the upper right in the background include the graceful adult blonde angel in an ethereal flowing ivory chiffon gown with huge open swan wings, soft simple golden flower ornament and slim glowing halo from the first and third references, drifting by. She is a gentle, poetic and delicate celestial woman, no armor. On the LEFT half put ONLY the silver and gold FOUR Chinese characters 天際行者 in the exact winged racing wordmark design shown in second reference, perfect traditional spelling, fully legible, centered in the left half with generous margin and no crop. A very clean, beautiful dynamic composition suitable as a thumbnail. No other text, no other characters, no numbers, no border.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "05_skybound_riders/index.html",
+      "runtime": "05_skybound_riders/assets/runtime/pic/branding/skybound_riders_share01_skyline.webp"
+    },
+    {
+      "id": "portrait01",
+      "path": "05_skybound_riders/assets/source/pic/menu/skybound_riders_charactor01_blade_portrait.png",
+      "sha256": "00b82873e2585ab0d564a1ee536b3e8fac4eb028dd08d267775e2f74278babdd",
+      "prompt": "An independent, gorgeous, textless full-bleed VERTICAL PORTRAIT game selection illustration, aspect 2:3. Show ONE adult character ONLY, a dynamic three-quarter portrait in mid-flight from slightly below, matching the attached character's identity, armor and face exactly, the head and shoulders are large in the foreground. Face centered at 48-51% of image width, eyes about 27% down and top of hair at 10%. DON'T show a full-length body: approximately mid-thigh up. Fierce and confident expression looking slightly to viewer's left. Wind whipping. Luminous, striking rim light, supernatural glow. Very polished detailed Asian next-gen action game key art, painterly realistic, bright dynamic action with fine face details. Brilliant color and sweeping backdrop with stylised light trails. The lower 20 percent falls off into rich dark navy shadow. No text, typography, numbers, borders, graphic panels, symbols, logo, cards or lettering, no other characters. An elegant handsome adult male East Asian sword immortal with an aristocratic angular face, long flowing midnight black hair worn half up high in a traditional golden lotus hair crown, tendrils of loose sleek black hair, layered flying silk xianxia robes in clean white and deep navy, white quilted long sleeves, elegant wide trailing split coat panels with embroidered gold clouds, dark midnight navy belt with embossed gold jade clasp, gold bracers and high white armored boots. Refined blue and gold textile detailing and streaks of light turquoise. Beautiful serene, unflinching expression. He does not have wings.In his right hand a single glowing turquoise longsword sweeps up from the bottom left with a whorl of blue-white sword energy around the immortal. Behind him misty blue mountain peaks, white clouds and long silver wind currents against a deep teal sky.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/menu/skybound_riders_charactor01_blade_portrait.webp"
+    },
+    {
+      "id": "portrait02",
+      "path": "05_skybound_riders/assets/source/pic/menu/skybound_riders_charactor02_angel_portrait.png",
+      "sha256": "e9fcd2749715f2c514de1801988063537fed6237133a1db4a8383f5fc432da9c",
+      "prompt": "Paint a breathtakingly beautiful, dreamlike Asian fantasy illustration, vertical 2:3, independent portrait key art for a character selection screen. A serene, otherworldly celestial angel woman floats as if in a ballet far above the clouds at the first breath of dawn. A divinely graceful, ethereal adult female angel with the radiant and delicate beauty of a celestial muse, a kind, serene, tender expression, gentle luminous translucent skin with a warm blush, delicate refined features, soft natural rose lips, lovely pastel aqua eyes and very long loosely wavy pale honey-gold hair in the wind with tiny dainty white blossoms, a few leaves of fine filigree gold tucked behind one ear. A small floating thin ring of soft light. She wears an exquisite floor-length flowing ivory silk Grecian gown with sheer chiffon fluttering off-the-shoulder draped sleeves, soft fabric folds, fine vine-shaped golden embroidery, tiny pearls and a thin dainty gold ribbon waist. Layers of billowing soft translucent white tulle with delicate peach, lilac and champagne iridescent shadows over a fully opaque silk dress. Barefoot. Two monumental fluffy white angel wings with lovingly painted layers of ivory swan feathers. No armor, no metal garment, no shoulder guards, no breastplate, no gauntlets, no boots, no bulky accessories, no weapons, no aggressive pose. Everything is soft, feminine, poetic and breathtakingly romantic. Frame her as an enchanting close portrait from the hips up with a large beautiful face, center x50%, eyes around 28% down from the top of the canvas, delicate glistening eyes and eyelashes. A slight three-quarter turn, head tilted down toward the viewer with a hint of a gentle smile, her gaze is warm. One arm is softly open, relaxed fingers. The folds of silk and the sweep of her freely drifting sunlit hair and vast fully opened swan wings give a feeling of weightlessness. Soft luminous pastel peach, soft champagne, white, pale sky blue, pearly highlights. Towering dreamlike clouds at sunrise, rays and softly glowing flower petals floating in the air, tiny sparkling particles. Very refined ethereal high fantasy romanticism with exquisite painterly realism and long, impossibly detailed soft wavy hair, luminous against the deep blue sky. Tender celestial elegance and grace. No writing of any kind, no other people, no graphics, no icons, no borders, no letters, no logo. No warrior symbolism whatsoever.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/menu/skybound_riders_charactor02_angel_portrait.webp"
+    },
+    {
+      "id": "portrait03",
+      "path": "05_skybound_riders/assets/source/pic/menu/skybound_riders_charactor03_pilot_portrait.png",
+      "sha256": "0da5264808d14ab740dcbf0b1a7663552350ef5192c83bf8a113d29fa517feb5",
+      "prompt": "An independent, gorgeous, textless full-bleed VERTICAL PORTRAIT game selection illustration, aspect 2:3. Show ONE adult character ONLY, a dynamic three-quarter portrait in mid-flight from slightly below, matching the attached character's identity, armor and face exactly, the head and shoulders are large in the foreground. Face centered at 48-51% of image width, eyes about 27% down and top of hair at 10%. DON'T show a full-length body: approximately mid-thigh up. Fierce and confident expression looking slightly to viewer's left. Wind whipping. Luminous, striking rim light, supernatural glow. Very polished detailed Asian next-gen action game key art, painterly realistic, bright dynamic action with fine face details. Brilliant color and sweeping backdrop with stylised light trails. The lower 20 percent falls off into rich dark navy shadow. No text, typography, numbers, borders, graphic panels, symbols, logo, cards or lettering, no other characters. Match the original male pilot in the uploaded illustration: athletic adult East Asian man with very short tousled black textured hair, transparent wraparound amber flight goggles, dark ear communicator, fitted black graphite textured riding suit with yellow twin stripes on his arms and legs, matching detached golden yellow armored shoulder covers, dark tactical gloves and boots, small cyan-blue LED edging on collar, outside knees and on gauntlets. Leaning forward on his streamlined yellow and graphite jetbike, amber sunset against a soft dark blue metropolis behind him, fast streaks of blue from the engines and yellow sparks.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/menu/skybound_riders_charactor03_pilot_portrait.webp"
+    },
+    {
+      "id": "portrait04v3",
+      "path": "05_skybound_riders/assets/source/pic/menu/skybound_riders_charactor04_psy_portrait_v3.png",
+      "sha256": "97124b77593f9f649018b16ea29923715f9b83beabcca817874dcc254913137f",
+      "prompt": "Extremely precise retouch. This is the final locked original character key art. Keep the artwork exactly as is, same pose, same amazing expression, silver curls, clothes, city, lighting, vortex and composition. The outstretched foreground hand of this American youth currently appears to have only four digits. Please carefully redraw that entire near hand as anatomically correct beautiful RIGHT hand with FIVE clearly visible separated digits -- four slender fingers spread from the knuckles pointing up into the levitating stone vortex, PLUS a thumb sticking out to the right. Ensure FOUR distinct fingertips pointing upwards, each with realistic nail and joints and a darker separate THUMB splayed sideways to the right. Realistic anatomical hands are crucial. No text, no symbols added, full bleed vertical 2:3.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/menu/skybound_riders_charactor04_psy_portrait_v3.webp"
+    },
+    {
+      "id": "portrait05",
+      "path": "05_skybound_riders/assets/source/pic/menu/skybound_riders_charactor05_armor_portrait.png",
+      "sha256": "6a87c32393e068dd1c4e579c26ad9935f415013b3c54e5ffec4f24d3f102c87c",
+      "prompt": "An independent, gorgeous, textless full-bleed VERTICAL PORTRAIT game selection illustration, aspect 2:3. Show ONE adult character ONLY, a dynamic three-quarter portrait in mid-flight from slightly below, matching the attached character's identity, armor and face exactly, the head and shoulders are large in the foreground. Face centered at 48-51% of image width, eyes about 27% down and top of hair at 10%. DON'T show a full-length body: approximately mid-thigh up. Fierce and confident expression looking slightly to viewer's left. Wind whipping. Luminous, striking rim light, supernatural glow. Very polished detailed Asian next-gen action game key art, painterly realistic, bright dynamic action with fine face details. Brilliant color and sweeping backdrop with stylised light trails. The lower 20 percent falls off into rich dark navy shadow. No text, typography, numbers, borders, graphic panels, symbols, logo, cards or lettering, no other characters. A powerful mature adult male elite techno-striker in an imposing black, silver and azure-blue powered flight exosuit, dense chrome mechanical plates on the chest, visible exposed black joints, enamel deep blue elbow and leg armor, athletic silhouette. Short spiky silver hair swept up and back, chiseled youthful East Asian features, stern eyes. No helmet. Fine brilliant luminous cyan circuit paths on gunmetal black chest panels, sleek twin small angular ion jump-jets on back and miniature blue ion thrusters built into palms and soles. His equipment is worn like a suit, he has no external vehicle.Dynamic rushing diagonal flight pose fist aiming diagonally down and outward, striking streamlined blue-black-silver exoskeleton details, palm and jetpack radiate blue plasma, azurite city with cyan energy trails and brilliant sapphire sparks.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/menu/skybound_riders_charactor05_armor_portrait.webp"
+    },
+    {
+      "id": "map01",
+      "path": "05_skybound_riders/assets/source/pic/menu/skybound_riders_map01_taipei.png",
+      "sha256": "355f3b7709dadeb2867344165c21c427e06fd8748053a6fa6682beb270878b8c",
+      "prompt": "A premium open world racing game environment painting, dramatic full-bleed vertical 2:3 selection card artwork. One cohesive shot from an airborne low-angle drone. The most important landmark is centered around X50% and Y35%, side edges may be cropped. A luminous blue hour TAIPEI, Taiwan skyline. An extremely recognizable turquoise green ribbed iconic tiered Taipei 101 in the Xinyi district, the full needle tip visible in upper center, warm gold office windows, red and white vehicle light trails through dense city, a river reflecting the orange sunset bending around the skyline with bridges, the beautiful mountainous basin in depth behind glowing Taipei 101. Dark blue sky and fiery glowing rim light on the clouds. Realistic proportions, extremely detailed and sophisticated premium Asian game art with realistic cinematic lighting and a beautiful color grade, atmospheric perspective, high-contrast bright focal point. Strong foreground leading lines. Keep lowest 22 percent dark and atmospheric. No people, no UI, no captions, no framing borders, no graphic panels, no watermark, no logos, no added words or letters.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/menu/skybound_riders_map01_taipei.webp"
+    },
+    {
+      "id": "map02",
+      "path": "05_skybound_riders/assets/source/pic/menu/skybound_riders_map02_shanghai.png",
+      "sha256": "9cc36b308c3ef12742e7b31f8d32d0533d2d4fcca6fdf3b3495e3bebfa03565d",
+      "prompt": "A premium open world racing game environment painting, dramatic full-bleed vertical 2:3 selection card artwork. One cohesive shot from an airborne low-angle drone. The most important landmark is centered around X50% and Y35%, side edges may be cropped. Shanghai at violet night. The famous luminous Oriental Pearl Tower with its distinctive magenta spheres to left of center across the winding Huangpu River. The twisting Shanghai Tower, Jin Mao tower and World Financial Center to the right very visible, illuminated glass. Bright neon pinks, purples and cool blue skyscraper lights reflected in deep navy water under a starry velvet indigo night, streaks of boat lights, amber Bund in foreground. Realistic proportions, extremely detailed and sophisticated premium Asian game art with realistic cinematic lighting and a beautiful color grade, atmospheric perspective, high-contrast bright focal point. Strong foreground leading lines. Keep lowest 22 percent dark and atmospheric. No people, no UI, no captions, no framing borders, no graphic panels, no watermark, no logos, no added words or letters.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/menu/skybound_riders_map02_shanghai.webp"
+    },
+    {
+      "id": "map03",
+      "path": "05_skybound_riders/assets/source/pic/menu/skybound_riders_map03_tokyo.png",
+      "sha256": "70c1af0fa8f5a4106ef4d0f837eb7eb8215b1aec62a93d73a9c2aff0a904d5a4",
+      "prompt": "A premium open world racing game environment painting, dramatic full-bleed vertical 2:3 selection card artwork. One cohesive shot from an airborne low-angle drone. The most important landmark is centered around X50% and Y35%, side edges may be cropped. Spring in Tokyo. Iconic red and white lattice Tokyo Tower rising high in the center of downtown. The conical snowy summit of Mount Fuji clearly visible in the distance on the left framed in soft lavender streaks of cloud, skyscrapers, distant Tokyo Bay and delicate cherry blossom tree branches with pink fluttering petals seen at bottom corners. Blue sky, blush pink and fresh soft morning light. Realistic proportions, extremely detailed and sophisticated premium Asian game art with realistic cinematic lighting and a beautiful color grade, atmospheric perspective, high-contrast bright focal point. Strong foreground leading lines. Keep lowest 22 percent dark and atmospheric. No people, no UI, no captions, no framing borders, no graphic panels, no watermark, no logos, no added words or letters.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/menu/skybound_riders_map03_tokyo.webp"
+    },
+    {
+      "id": "map04",
+      "path": "05_skybound_riders/assets/source/pic/menu/skybound_riders_map04_hollywood.png",
+      "sha256": "0ae70775ca38930c7703d63b6060f72e8d3c4aa951da618de34b5e2f26062793",
+      "prompt": "A premium open world racing game environment painting, dramatic full-bleed vertical 2:3 selection card artwork. One cohesive shot from an airborne low-angle drone. The most important landmark is centered around X50% and Y35%, side edges may be cropped. Golden California sunset in Los Angeles. The classic hillside tall white capital letters spelling exactly HOLLYWOOD across the rugged chaparral slopes of Mount Lee, centered in upper third, clear view looking down over the vast sprawl of the city beyond with downtown Los Angeles in amber sunlight, palm trees and winding highway leading to the Pacific shore. Dramatic rich orange and peach skies with distant hills bathed in amber haze. The only text in this image is HOLLYWOOD physically on the hillside, not a floating title. Realistic proportions, extremely detailed and sophisticated premium Asian game art with realistic cinematic lighting and a beautiful color grade, atmospheric perspective, high-contrast bright focal point. Strong foreground leading lines. Keep lowest 22 percent dark and atmospheric. No people, no UI, no captions, no framing borders, no graphic panels, no watermark, no logos, no added words or letters.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/menu/skybound_riders_map04_hollywood.webp"
+    },
+    {
+      "id": "map05",
+      "path": "05_skybound_riders/assets/source/pic/menu/skybound_riders_map05_wild.png",
+      "sha256": "2db644a77fb286c993dc1031c25b78cf6fcdf4344eaac1af130426e85e5051b8",
+      "prompt": "A premium open world racing game environment painting, dramatic full-bleed vertical 2:3 selection card artwork. One cohesive shot from an airborne low-angle drone. The most important landmark is centered around X50% and Y35%, side edges may be cropped. A majestic aerial vista of a real-looking vast wilderness, magical warm sunset light from left. Windblown dark emerald pines, lush red maple groves, unforgettable red and pink wildflower meadows, winding aquamarine river leads the eye from the foreground to a great glittering sea and tiny offshore islands. A grand tiered waterfall pour over cliffs on the right into a clear blue alpine lake. Sharp snow-capped mountains rising through golden clouds, glimpse a distant ochre desert beyond the sea. Dappled sun rays and luminous mist. No trace of man or civilization. Realistic proportions, extremely detailed and sophisticated premium Asian game art with realistic cinematic lighting and a beautiful color grade, atmospheric perspective, high-contrast bright focal point. Strong foreground leading lines. Keep lowest 22 percent dark and atmospheric. No people, no UI, no captions, no framing borders, no graphic panels, no watermark, no logos, no added words or letters.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/menu/skybound_riders_map05_wild.webp"
+    },
+    {
+      "id": "menuv3",
+      "path": "05_skybound_riders/assets/source/pic/menu/skybound_riders_title01_launch_v3.png",
+      "sha256": "64c86f8e0e4eb001ca9fc7141ead0b8dcb84ded8307d20c5a0663753e25a6ecf",
+      "prompt": "A localized edit of only ONE SMALL FIGURE of the FIRST image of FIVE flyers over Taipei. Exact same 16:9 wide horizontal image composition, exact same perfect other FOUR characters. Keep the center pilot man and his yellow vehicle, the beautiful woman angel in flowing white dress and the long-haired man on a sword above, the blue armored warrior at the bottom right. Preserve the big dark empty left third. NO letters or logos. Modify ONLY the purple flying man located on the far right in the middle, who is flying between the angel and the armored man. Replace the small long-coat purple man completely by the joyful young AMERICAN psychic in image 2. Smiling young face, short silver curly hair with dark fade, American streetwear in the exact same black varsity jacket with cream white sleeves, electric violet hoodie, chain, baggy black streetwear cargo pants and purple white basketball sneakers, violet telekinetic swirling rocks around his right hand as he flies at the viewer. He is airborne, playful and dynamic like a player about to dunk a basketball, no cape or long coat. Do not change other characters. Keep his dark skin and silver curls and proportions. The new character is SMALL in the background at the far right. Keep the rest of the poster, city and sky intact. Very detailed, sharp and smooth AAA game splash art.",
+      "status": "玩家同意保留原五人封面",
+      "consumer": "05_skybound_riders/index.html",
+      "runtime": "05_skybound_riders/assets/runtime/pic/menu/skybound_riders_title01_launch_v3.webp"
+    },
+    {
+      "id": "sheet01",
+      "path": "05_skybound_riders/assets/source/pic/sheet/skybound_riders_charactor01_blade_turnaround.png",
+      "sha256": "7ae884e14bfacd43d5dbb05620f70df1ba76dfb378c8b72b1a13b365aae5bd25",
+      "prompt": "A polished, clear 3D game character turnaround sheet for professional rigging. Wide horizontal ultra-wide canvas. An exact set of THREE completely separate, perfectly matched FULL LENGTH orthographic views of the SAME original adult human character from head to toe, each in RIGID T-POSE, feet together, both arms STRAIGHT OUT horizontally at shoulder height and fully extended exactly parallel to the floor, palms down, fingers straight. One row, with extremely accurate alignment. Left: exact FRONT T pose with two outstretched arms. Middle: exact 90 degree right-facing SIDE T pose with the near arm pointing directly at the viewer, foreshortened and only the hand-over-shoulder visible. Right: exact BACK T pose with two outstretched arms. Always true orthographic. No overlap of fingers or figures. Canvases should show ALL fingertips, tops of heads and feet all on exactly the same baseline, same body proportions, same color palette and design. No more than those three figures. Fill horizontal width edge to edge. Use a neutral, simple solid pale grey-blue background. Extremely polished realistic stylized cinematic Asian fantasy action game 3D rendering with carefully lit fine details on face, eyes, strands of hair, seams, material density. Clear, clean, detailed modelling reference. Neutral lighting and empty space. No lettering, no watermark, no extra characters, no insets, no shadows on wall, no numbers or labels, no logos, no captions, no typography. An elegant handsome adult male East Asian sword immortal with an aristocratic angular face, long flowing midnight black hair worn half up high in a traditional golden lotus hair crown, tendrils of loose sleek black hair, layered flying silk xianxia robes in clean white and deep navy, white quilted long sleeves, elegant wide trailing split coat panels with embroidered gold clouds, dark midnight navy belt with embossed gold jade clasp, gold bracers and high white armored boots. Refined blue and gold textile detailing and streaks of light turquoise. Beautiful serene, unflinching expression. He does not have wings. T-pose with long sleeves out straight; robe bottom slightly parted at the front and no loose sashes blocking the figure's arms or hands. No sword in hand. No effects. ",
+      "status": "建模母稿 E14，供建模比對",
+      "consumer": "05_skybound_riders/js/riders/blade.js"
+    },
+    {
+      "id": "sheet02v2",
+      "path": "05_skybound_riders/assets/source/pic/sheet/skybound_riders_charactor02_angel_turnaround_v2.png",
+      "sha256": "8b93467f017a666800853110476d880b048cfd8e5e0e5cf62133955f1e367a3a",
+      "prompt": "A polished, clear 3D game character turnaround sheet for professional rigging. Wide horizontal ultra-wide canvas. An exact set of THREE completely separate, perfectly matched FULL LENGTH orthographic views of the SAME original adult human character from head to toe, each in RIGID T-POSE, feet together, both arms STRAIGHT OUT horizontally at shoulder height and fully extended exactly parallel to the floor, palms down, fingers straight. One row, with extremely accurate alignment. Left: exact FRONT T pose with two outstretched arms. Middle: exact 90 degree right-facing SIDE T pose with the near arm pointing directly at the viewer, foreshortened and only the hand-over-shoulder visible. Right: exact BACK T pose with two outstretched arms. Always true orthographic. No overlap of fingers or figures. Canvases should show ALL fingertips, tops of heads and feet all on exactly the same baseline, same body proportions, same color palette and design. No more than those three figures. Fill horizontal width edge to edge. Use a neutral, simple solid pale grey-blue background. Extremely polished realistic stylized cinematic Asian fantasy action game 3D rendering with carefully lit fine details on face, eyes, strands of hair, seams, material density. Clear, clean, detailed modelling reference. Neutral lighting and empty space. No lettering, no watermark, no extra characters, no insets, no shadows on wall, no numbers or labels, no logos, no captions, no typography. A divinely graceful, ethereal adult female angel with the radiant and delicate beauty of a celestial muse, a kind, serene, tender expression, gentle luminous translucent skin with a warm blush, delicate refined features, soft natural rose lips, lovely pastel aqua eyes and very long loosely wavy pale honey-gold hair in the wind with tiny dainty white blossoms, a few leaves of fine filigree gold tucked behind one ear. A small floating thin ring of soft light. She wears an exquisite floor-length flowing ivory silk Grecian gown with sheer chiffon fluttering off-the-shoulder draped sleeves, soft fabric folds, fine vine-shaped golden embroidery, tiny pearls and a thin dainty gold ribbon waist. Layers of billowing soft translucent white tulle with delicate peach, lilac and champagne iridescent shadows over a fully opaque silk dress. Barefoot. Two monumental fluffy white angel wings with lovingly painted layers of ivory swan feathers. No armor, no metal garment, no shoulder guards, no breastplate, no gauntlets, no boots, no bulky accessories, no weapons, no aggressive pose. Everything is soft, feminine, poetic and breathtakingly romantic. Match the precise same heavenly soft flower-adorned face, long hair, soft silk fabric, draping of the sleeves and waist tie in the original image. T pose. No combat gear of any kind. Keep wings folded vertically close to her back to show her figure and fall of ankle length fabric. Bare feet and hands clearly visible. Don't show any props or scenery, no action, no words of any kind. Same height, uncropped, front side and back.",
+      "status": "建模母稿 E14，供建模比對",
+      "consumer": "05_skybound_riders/js/riders/angel.js"
+    },
+    {
+      "id": "sheet03",
+      "path": "05_skybound_riders/assets/source/pic/sheet/skybound_riders_charactor03_pilot_turnaround.png",
+      "sha256": "3aba5c139af7c5df52a77fdd27adec8b6c6579eee467bddbc34a176c36f0f670",
+      "prompt": "A polished, clear 3D game character turnaround sheet for professional rigging. Wide horizontal ultra-wide canvas. An exact set of THREE completely separate, perfectly matched FULL LENGTH orthographic views of the SAME original adult human character from head to toe, each in RIGID T-POSE, feet together, both arms STRAIGHT OUT horizontally at shoulder height and fully extended exactly parallel to the floor, palms down, fingers straight. One row, with extremely accurate alignment. Left: exact FRONT T pose with two outstretched arms. Middle: exact 90 degree right-facing SIDE T pose with the near arm pointing directly at the viewer, foreshortened and only the hand-over-shoulder visible. Right: exact BACK T pose with two outstretched arms. Always true orthographic. No overlap of fingers or figures. Canvases should show ALL fingertips, tops of heads and feet all on exactly the same baseline, same body proportions, same color palette and design. No more than those three figures. Fill horizontal width edge to edge. Use a neutral, simple solid pale grey-blue background. Extremely polished realistic stylized cinematic Asian fantasy action game 3D rendering with carefully lit fine details on face, eyes, strands of hair, seams, material density. Clear, clean, detailed modelling reference. Neutral lighting and empty space. No lettering, no watermark, no extra characters, no insets, no shadows on wall, no numbers or labels, no logos, no captions, no typography. Match the original male pilot in the uploaded illustration: athletic adult East Asian man with very short tousled black textured hair, transparent wraparound amber flight goggles, dark ear communicator, fitted black graphite textured riding suit with yellow twin stripes on his arms and legs, matching detached golden yellow armored shoulder covers, dark tactical gloves and boots, small cyan-blue LED edging on collar, outside knees and on gauntlets. No vehicle, no thruster backpacks. Only the human pilot standing upright on his own feet.",
+      "status": "建模母稿 E14，供建模比對",
+      "consumer": "05_skybound_riders/js/riders/pilot.js"
+    },
+    {
+      "id": "sheet04v2",
+      "path": "05_skybound_riders/assets/source/pic/sheet/skybound_riders_charactor04_psy_turnaround_v2.png",
+      "sha256": "8d9b3a388973f3d9533982b3d9a863833669b75b18721726adf72ca80322c7ae",
+      "prompt": "A polished, clear 3D game character turnaround sheet for professional rigging. Wide horizontal ultra-wide canvas. An exact set of THREE completely separate, perfectly matched FULL LENGTH orthographic views of the SAME original adult human character from head to toe, each in RIGID T-POSE, feet together, both arms STRAIGHT OUT horizontally at shoulder height and fully extended exactly parallel to the floor, palms down, fingers straight. One row, with extremely accurate alignment. Left: exact FRONT T pose with two outstretched arms. Middle: exact 90 degree right-facing SIDE T pose with the near arm pointing directly at the viewer, foreshortened and only the hand-over-shoulder visible. Right: exact BACK T pose with two outstretched arms. Always true orthographic. No overlap of fingers or figures. Canvases should show ALL fingertips, tops of heads and feet all on exactly the same baseline, same body proportions, same color palette and design. No more than those three figures. Fill horizontal width edge to edge. Use a neutral, simple solid pale grey-blue background. Extremely polished realistic stylized cinematic Asian fantasy action game 3D rendering with carefully lit fine details on face, eyes, strands of hair, seams, material density. Clear, clean, detailed modelling reference. Neutral lighting and empty space. No lettering, no watermark, no extra characters, no insets, no shadows on wall, no numbers or labels, no logos, no captions, no typography. The man in this sheet MUST be the exact same American young adult psychic with silver short curly hair, silver chain, gorgeous face and fashionable American streetwear as the reference art. A contemporary AMERICAN young adult male superhero, age 20-22. Very handsome youthful face with a few freckles, confident mischievous half-smile, vivid glowing iris-purple eyes, neat youthful jaw. Warm light bronze skin, short textured curly silver crop with a dark low taper fade at the sides, silver stud earring. Athletic everyday American college and street basketball energy. Wearable real USA streetwear. A cropped oversized black wool varsity baseball jacket open at the front with ivory leather balloon sleeves, double purple and cream stripes at cuffs and hem, electric violet lining, embroidered unique violet lightning starburst patch on the chest. A vibrant deep purple pullover hoodie underneath, hood down, thick hoodie strings flying out, U.S. street style silver Cuban link chain, relaxed baggy washed black cargo pants with violet webbing loop at hip, chunky purple black and white high-top basketball sneakers. Natural bare hands. No gloves, no fantasy costume, regal coat, suit, cape, or armor. No letters, no brand marks. The BACK design of the jacket features a large crisp violet electric eight-point starburst embroidered on black. No shadow, floating rocks, background effects or purple light effects. Arms strictly horizontal and parallel to the ground.",
+      "status": "建模母稿 E14，供建模比對",
+      "consumer": "05_skybound_riders/js/riders/psy.js"
+    },
+    {
+      "id": "sheet05",
+      "path": "05_skybound_riders/assets/source/pic/sheet/skybound_riders_charactor05_armor_turnaround.png",
+      "sha256": "d413315fe1e87fa279490107cbf345fb1e074cc41a1e5772168950ffd7d324fe",
+      "prompt": "A polished, clear 3D game character turnaround sheet for professional rigging. Wide horizontal ultra-wide canvas. An exact set of THREE completely separate, perfectly matched FULL LENGTH orthographic views of the SAME original adult human character from head to toe, each in RIGID T-POSE, feet together, both arms STRAIGHT OUT horizontally at shoulder height and fully extended exactly parallel to the floor, palms down, fingers straight. One row, with extremely accurate alignment. Left: exact FRONT T pose with two outstretched arms. Middle: exact 90 degree right-facing SIDE T pose with the near arm pointing directly at the viewer, foreshortened and only the hand-over-shoulder visible. Right: exact BACK T pose with two outstretched arms. Always true orthographic. No overlap of fingers or figures. Canvases should show ALL fingertips, tops of heads and feet all on exactly the same baseline, same body proportions, same color palette and design. No more than those three figures. Fill horizontal width edge to edge. Use a neutral, simple solid pale grey-blue background. Extremely polished realistic stylized cinematic Asian fantasy action game 3D rendering with carefully lit fine details on face, eyes, strands of hair, seams, material density. Clear, clean, detailed modelling reference. Neutral lighting and empty space. No lettering, no watermark, no extra characters, no insets, no shadows on wall, no numbers or labels, no logos, no captions, no typography. A powerful mature adult male elite techno-striker in an imposing black, silver and azure-blue powered flight exosuit, dense chrome mechanical plates on the chest, visible exposed black joints, enamel deep blue elbow and leg armor, athletic silhouette. Short spiky silver hair swept up and back, chiseled youthful East Asian features, stern eyes. No helmet. Fine brilliant luminous cyan circuit paths on gunmetal black chest panels, sleek twin small angular ion jump-jets on back and miniature blue ion thrusters built into palms and soles. His equipment is worn like a suit, he has no external vehicle. No apparent jet flames or magic effects blocking silhouette. No bulky backpack. No logos.",
+      "status": "建模母稿 E14，供建模比對",
+      "consumer": "05_skybound_riders/js/riders/armor.js"
+    },
+    {
+      "id": "sky",
+      "path": "05_skybound_riders/assets/source/pic/world/skybound_riders_environment01_afterglow.png",
+      "sha256": "d95b59efe01a75c8a9d7cd73a9090fce8d09b7eedd70de2d06e8bd5e7863cd70",
+      "prompt": "Extremely wide 3:1 cinematic panorama of only SKY for an immersive AAA flight simulator hemispherical skydome texture. Uninterrupted photograph of the atmosphere of the most spectacular golden-hour sunset above the Pacific ocean. Show only sky from horizon along the VERY BOTTOM edge to darker zenith at the top. The lower 12% has a pale luminous warm gold and peach sunset haze in the center and steel-blue hazy sides. No actual sun, no bright solar orb. Many realistic, deeply textured and sculptural towering cumulus clouds in the distance along the bottom third, dramatic amber-gold orange edge-light breaking through billowing violet-grey clouds, wisps of swirling cirrus, warm sunlit cotton wool tendrils blush against the deep rich blue of clear sapphire sky. Creamy light scatters gently in the thinner clouds and streaks of beautiful light. Upper third mostly clear very deep dark indigo blue sky with streaks of high altitude cirrus. Immensely detailed, photographic, fine-grained movie quality high dynamic range sky. A flat cylindrical 180 degree panoramic cloudscape, perfectly straight horizon, no warping, no fisheye. Must be ALL SKY to the bottom edge with no visible horizon line and no ground. No ocean or mountains, no sea, no buildings, no silhouettes, no birds, no planets, no letters, no frames, no aircraft, no sun disk, no text.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "05_skybound_riders/js/sky.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/world/skybound_riders_environment01_afterglow.webp"
+    },
+    {
+      "id": "pine",
+      "path": "05_skybound_riders/assets/source/pic/world/skybound_riders_environment02_fir.png",
+      "sha256": "cc1d162026efde3f7ee58a163f32e4bd5a8279de86accf96bad0cb997cb7f306",
+      "prompt": "Produce a premium photorealistic botanical cutout asset for the distance detail in a 3D cinematic landscape. Transparent background, real alpha with only vegetation, no ground, no contact shadows, no soil, no surrounding elements, no sky, no white residue, no mist, no blur. Soft golden hour light just catching the backlit left edges of foliage and held in natural shaded tones elsewhere. Intricate small twig, foliage and bough detail. Straight-on exact elevation orthographic view from a distance, no perspective distortion. Entire specimen from ground line to very top and to farthest branches visible, fills the frame leaving only 2-4% clear edge. Very natural and irregular healthy vegetation, not stylized or cartoon. No letters, no symbols. Tall portrait format, a single gorgeous towering Pacific mountain fir tree with a brown trunk and very dark forest green and sage green needles, naturally asymmetrical feathered spreading branches with air openings between them, pointed elegant top and boughs in many lengths drooping under their weight. Wild old-growth fir in a mountain valley. Full silhouette, bottom eighth of trunk exposed.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "05_skybound_riders/js/wild/forest.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/world/skybound_riders_environment02_fir.webp"
+    },
+    {
+      "id": "maple2",
+      "path": "05_skybound_riders/assets/source/pic/world/skybound_riders_environment03_maple.png",
+      "sha256": "117f4c902395f1524ffc4822e492b15b021dbde94c016b10649633bd90fde280",
+      "prompt": "A single isolated scarlet and orange maple tree object on FULLY TRANSPARENT background. Entire botanical specimen cutout. Zoom way out to show the entire tree with the complete canopy edges inside the square frame. Make it a whole maple tree with a shorter trunk and leafy branches balanced left and right. 5% transparent margin all around. Remove every single element that isn't this tree. Remove the forest, all haze, lights, all other objects and ground. Floating individual tree, no ground or shadow or sky, on real transparent PNG alpha. Every space between the branches is completely transparent, including the entire outer edge and corners, no lighting effects. Retain the detailed glowing scarlet maple leaves and deep natural brown main trunk, with its natural and authentic height and slightly asymmetrical voluminous crown. No text.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "05_skybound_riders/js/wild/forest.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/world/skybound_riders_environment03_maple.webp"
+    },
+    {
+      "id": "flowers2",
+      "path": "05_skybound_riders/assets/source/pic/world/skybound_riders_environment04_meadow.png",
+      "sha256": "49d9a84f6a066abfd597f4f7f42a78e629292761695420a758e5e7f857144c12",
+      "prompt": "Remove ALL the background to make a clean isolated 3D game asset on real PNG transparent alpha. There is no sky, no clouds, no light effects, no backdrop or ground. Keep ONE small isolated CLUMP of green meadow grass with six white daisies, a few pink cosmos and 3 stems of purple lupines. All flowers and grass of the clump are facing us and clearly separated from the empty transparent background. Please show the entire tuft within the frame including the whole grass base just above the bottom. ALL four outer edges MUST be transparent. Canvas 3:2 horizontal. Maintain realistic charming detail, low angle looking across this single isolated tuft of grass and flowers.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "05_skybound_riders/js/wild/forest.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/world/skybound_riders_environment04_meadow.webp"
+    }
+  ],
+  "superseded": [
+    {
+      "id": "sheet02",
+      "sha256": "49deab250d99227884b970592f24a64bf3d53f8eb6c174986f19250dd0fd4f5f",
+      "reason": "羽翼與手臂分離，改用同尺度 T 字三視圖"
+    },
+    {
+      "id": "menu",
+      "sha256": "b323833f42f74ab23c7f85896426f62f0c9409a3296b4079d0992e83e627ce84",
+      "reason": "封面以玩家確認的 v3 為準"
+    },
+    {
+      "id": "sheet04",
+      "sha256": "4981c0f9e7e17ab07707499f20c95efeaa4ab6ad67b1a5bbea92ebd3c1bef4af",
+      "reason": "依最新設定改為美國街頭潮流青年"
+    },
+    {
+      "id": "portrait04",
+      "sha256": "9d1249e9b796266e57ec3432f22a8feb279d5a39a4a7f024d966da561f5fc058",
+      "reason": "依最新設定改為美國街頭潮流青年"
+    },
+    {
+      "id": "menuv2",
+      "sha256": "64f05402cb1a141276bc6d84f84cb32eb2660e4ce1c2b78a6c6bd83e4c9418fc",
+      "reason": "封面以玩家確認的 v3 為準"
+    },
+    {
+      "id": "portrait04v2",
+      "sha256": "7e40b5347c21601ba6ef793e04f1d51b2aa1a4659ff29511fb8ad1f385594cab",
+      "reason": "依最新設定改為美國街頭潮流青年"
+    },
+    {
+      "id": "maple",
+      "sha256": "809911dbdf44c5e552206d6f2337eea207b577b774087d89352c22f83b36a592",
+      "reason": "改用輪廓和邊緣更適合立體植被的版本"
+    },
+    {
+      "id": "flowers",
+      "sha256": "98445fcd79a4077dfb13a88eea5602e8ac6498d6a3735562c7581696b2d18536",
+      "reason": "改用輪廓和邊緣更適合立體植被的版本"
+    }
+  ],
+  "sounds": [
+    {
+      "generator": "OpenAI Sound",
+      "description": "A smooth looping natural rushing high-altitude slipstream as heard on an open glider. Exciting stereo air rippling over the canopy, warm muted low-mid rumbling bed under silky, constantly shifting but quiet wind currents. A beautiful sense of vast open air. No voices, no instruments or music, no vehicles, no alarms, no birds. Very constant volume throughout, no fade, no obvious pulses or cuts, end with matching soft wind for seamless looping.",
+      "seconds": 10,
+      "path": "05_skybound_riders/assets/source/sfx/skybound_riders_sfx01_wind.wav",
+      "consumer": "05_skybound_riders/js/audio.js",
+      "runtime": "05_skybound_riders/assets/runtime/audio/sfx/skybound_riders_sfx01_wind.wav",
+      "edit": "1.3 s 等功率交疊，見 tools/loop.py"
+    },
+    {
+      "generator": "OpenAI Sound",
+      "description": "A bold single cinematic sonic boom from a futuristic racing flyer breaking the sound barrier, heard just behind the pilot. Start instantly with a short sharp double air crack and deep tight powerful bass thump, quickly blowing into a wide stereo rushing air whoosh, then natural rumbling echoes that fade fully to silence in the last third of a second. Clean nonmusical high fidelity sound effect only. No voice, no soundtrack, no gunfire, no melody, no instruments.",
+      "seconds": 3.2,
+      "path": "05_skybound_riders/assets/source/sfx/skybound_riders_sfx02_boom.wav",
+      "consumer": "05_skybound_riders/js/audio.js",
+      "runtime": "05_skybound_riders/assets/runtime/audio/sfx/skybound_riders_sfx02_boom.wav",
+      "edit": "PCM 原樣"
+    }
+  ]
+}

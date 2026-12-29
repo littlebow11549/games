@@ -37,4 +37,8 @@ exclude:
   - 04_idle_party/tools
   - 04_idle_party/server
   - 04_idle_party/ops
+  - 05_skybound_riders/assets/source
+  - 05_skybound_riders/assets/records
+  - 05_skybound_riders/tools
+  - 05_skybound_riders/tests
   - tools

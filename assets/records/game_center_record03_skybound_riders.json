@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-29",
+  "release": "SR-R2",
+  "ticket": "AR-SR01",
+  "generator": "OpenAI ImageGen",
+  "paths": "repository relative",
+  "originals": [
+    {
+      "id": "icon",
+      "path": "assets/source/pic/hub-refresh/game_center_game05_skybound_riders_icon_base.png",
+      "sha256": "7c04a4f8b51359418f77bb0abdcaf1e979ba306ab58e80bc04614685c43a5168",
+      "prompt": "An entirely new composition for a SQUARE 1024x1024 full bleed picture, textless mobile game icon. Use this original adult East Asian pilot with amber goggles, black hair and yellow and black motorcycle suit and luminous blue twin jet trails as reference. A very expressive close-up, portrait from waist upwards in top half. He is leaning on a racing jetbike on the verge of breaking the sound barrier. 3/4 turn to viewer's right, face angled right, dark hair swept back left. Show his striking determined eyes behind amber goggles. Place his entire face and both yellow armor shoulders in the UPPER HALF of the square. Eyes at 27% down from top. Hair starts around 5%. Bright rim light and flying sparks, two cobalt contrails and nearby glowing skyscrapers embellish the silhouette. Photorealistic Asian fantasy game illustration. From exactly 55% down to the very bottom the entire picture is soft deep dark midnight navy blue shadow. Here there is only a subdued impression of a distant detailed night city far below his bike, faint distant city lights and a shadowed river. All bright objects and characters, bike details and glow are COMPLETELY ABOVE the center horizontal line. Full bleed art all the way to all four edges. No text of any kind, no symbols, no letters, no badge, no number, no banner, no ribbons or decorative frame, no border, no rounded corners, no logo, no typography.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "assets/js/stage.js / 05_skybound_riders/index.html",
+      "spec": "assets/source/pic/hub-refresh/game_center_game05_skybound_riders_icon_base_spec.png",
+      "runtime": "assets/runtime/pic/stage/skybound-riders_icon.webp"
+    },
+    {
+      "id": "logoEn",
+      "path": "assets/source/pic/hub-refresh/game_center_game05_skybound_riders_logo_en.png",
+      "sha256": "529da79396c87218790ba90017ec9efcc9cba8d3a65d6394163f924b30f0b313",
+      "prompt": "Use the reference as the exact brand style. Design its standalone transparent English localization. The only lettering is the two English words \"SKYBOUND RIDERS\", spelled exactly S K Y B O U N D and R I D E R S (no quotation marks). No Chinese or Japanese characters, no other words. Two lines, SKYBOUND large in the first row, RIDERS slightly smaller and wide, just below. All letters perfectly legible, forward slanted, as if carved from platinum and gold jet wings, brushed silver white at top blends into a striking bright gold at bottom, mirrored metal razor bevels and dark navy dimensional shadow edge, sleek cyan rim light and ascending gold and silver contrail swash underline. Two symmetrical stack of slender silver and gold swept chrome wing blades at left and right just as reference. Leave transparent margins beyond the wings on both sides. Large, premium, very sharply resolved 3D racing wordmark game logo. Wide landscape 3:2 canvas 1536x1024, genuinely transparent PNG. No backdrop, no framing, no badge or scenery, no characters, no checkerboard or other text, no shadows on a surface.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "assets/js/stage.js / 05_skybound_riders/js/views.js",
+      "runtime": "assets/runtime/pic/stage/skybound-riders_logo_en.webp"
+    },
+    {
+      "id": "logoJa",
+      "path": "assets/source/pic/hub-refresh/game_center_game05_skybound_riders_logo_ja.png",
+      "sha256": "7c419d14cc4e396a78705501ced536acf6e8addd8e34de76f75f3a4660f0c4a1",
+      "prompt": "Transparent background, RGBA PNG, 1536x1024. Replace all written words in this shiny metal racing game logotype by its official JAPANESE KATAKANA lettering, exactly スカイバウンド on the first line and ライダーズ on the second line, clearly spelled ス カ イ バ ウ ン ド   ラ イ ダ ー ズ, all dakuten present, no extra symbols. No Latin text. No Chinese. Two bold rows of slanted metallic chrome Japanese lettering with a wing-like gold, black bevel and silver aerodynamic blade motif. Perfect Japanese font. Keep the fine polished platinum white to bright golden metal gradient, dimensional navy edge and a few thin bright cyan edges, underline in silver and gold as the reference. Well aligned, centered. A compact, wide readable videogame logotype on pure alpha transparency with a clean silhouette. Transparent above and below and on both sides, wings all inside canvas, no backdrop color, no diffuse exterior glow, no fog, absolutely no panel, no text apart from those two lines, no checkerboard, clean cutout.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "assets/js/stage.js / 05_skybound_riders/js/views.js",
+      "runtime": "assets/runtime/pic/stage/skybound-riders_logo_ja.webp"
+    },
+    {
+      "id": "logoZh",
+      "path": "assets/source/pic/hub-refresh/game_center_game05_skybound_riders_logo_zh.png",
+      "sha256": "3e0544cf96ffe2d6963ca5fe99a0f05acb7f3a2914e977fe782c87008788832d",
+      "prompt": "A very wide, clear, beautifully designed original premium 3D game logotype, isolated on a genuinely transparent background. Wide 1536x1024 RGBA. The only words, perfectly readable, exactly these FOUR traditional Chinese characters in a single horizontal row, not simplified: 「天際行者」. Do not paint the quotation marks, only 天際行者. This is a meticulously crafted racing game word mark, iconic, soaring, as if carved out of metal jet wings. The large angular italic speed lettering in the middle, powerful and heavy traditional Chinese brush strokes cut like high tech racing blades, striking platinum white luminous face at the top transitioning to rich warm liquid gold at bottom, layered bright beveled gold and silver, with a very dark navy blue dimensional edge. A thin intense electric cyan reflected light along lower edges. Integrated geometric extended silver and gold speed feather slash wings on both sides and a sleek stylised rising jet trail passing under the title. Crisp, sharp, modern sci-fi, symmetrical and beautifully readable even in a tiny thumbnail. Put all the wordmark and sparse decorative swooshes in the central wide horizontal strip with transparent space above and below, the entire logo fits inside image and is not cut off. No English or other words, no subtitle, no numbers, no signatures, no extra symbols, no large shield or enclosing frame, no badge, no scenery or backgrounds, no characters or people, no glow cloud, no checkerboard pattern, clean transparent sharp edges.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "assets/js/stage.js / 05_skybound_riders/js/views.js",
+      "spec": "assets/source/pic/hub-refresh/game_center_game05_skybound_riders_logo_zh_spec.png",
+      "runtime": "assets/runtime/pic/stage/skybound-riders_logo_zh.webp"
+    },
+    {
+      "id": "desktop2",
+      "path": "assets/source/pic/hub-stage/game_center_stage_skybound-riders_desktop.png",
+      "sha256": "c4e1265a0203976f7bd04a45205a6396967d4b0e595db4294a45c82e069b8593",
+      "prompt": "Produce a fresh standalone wide 3:2 horizontal 1536x1024 game key visual with the exact same original adult hero as the reference. Recompose. The rider should be slightly SMALLER and farther to the right. The head should be LOWER by 11% of the image height. Place the CENTER of his beautiful realistic determined face at X 69% of the canvas and Y 39%. Top of hair at 14%. He grips both handlebars. The image must show a CORRECTLY engineered open-cockpit yellow racing jetbike in a dynamic sweeping turn. Its extremely sharp blade shaped nose is to the LOWER LEFT of the rider, pointing to the left of the viewer. Its two flared thruster exhausts are on the BACK of the vehicle, visibly BEHIND his shoulders to the upper right and behind his back. Sapphire BLUE plasma contrails project REARWARD toward TOP RIGHT ONLY, away from the camera. Front air intakes are fully dark black recesses, no light shooting out of them at all. Narrow swept stub wings. Keep all important parts of the rider and jetbike in the RIGHT 60 percent. IMPORTANT the LEFT 40 percent is very dark, low contrast midnight blue, soft, quiet misty distant city with only a few very faint city lights and no bright light streaks or characters at all. The bottom 20% of the art falls into shadow but has complete atmospheric scenery. Keep full scene continuity from left to right in this artwork of an epic high speed flight ABOVE blue-hour Taipei city with a beautiful Taipei 101 tower lit up ON THE RIGHT behind him and orange sunset on the far right painting a gold outline on him. Detailed semi-real AAA game painting. Golden yellow black flight suit, cyan edging, amber goggles. No text anywhere. No letters. No HUD. No borders. No logos.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "assets/js/stage.js",
+      "runtime": "assets/runtime/pic/stage/skybound-riders_desktop.webp"
+    },
+    {
+      "id": "mobile",
+      "path": "assets/source/pic/hub-stage/game_center_stage_skybound-riders_mobile.png",
+      "sha256": "373a59722bd96f9875f5a8c24c97d4dc09a4c8e1e9544da3b153ae63620da4fd",
+      "prompt": "Paint a completely new VERTICAL portrait 1024x1536 textless game poster composition. Use the original adult man and jetbike shown as the character reference. A breathtaking dynamic LOW CAMERA straight-on view looking up at the pilot banking slightly as he roars OVER the camera. The windswept head of the hero begins at 14 percent from top, the eyes at about 32 percent down, face bright and centered at x50 percent of width, eyebrows furrowed, amber flight goggles, windswept very short black hair, five o'clock shadow. Large head and shoulders, yellow and black race suit, minimal cyan edge lights, gloved hands around grips. Rest of body and golden aerodynamic open bike extend well past the 75 percent height of frame. Distinct double rear turbojet engines whose trails of cyan LIGHT curve behind his back toward top left. The nose of the vehicle points down diagonally, no jets shooting forward. There is no black empty space; a fully rendered detailed neon-blue starry Taipei skyline with dramatic mountains, lit Taipei 101, tiny warm amber lights on his left and right and beautiful cloud shafts at gold dusk reflected in metallic yellow details. Lowermost third has very dark blue low contrast city background and part of the shaded bike nose, very quiet space for overlay. Top 9% midnight blue. A cinematic AAA painterly illustration with huge vignetting into the four corners, crisp brushwork and photorealistic Asian face. Intense motion. A genuinely independent vertical composition, not a crop. No framing, no text anywhere, no numbers, no UI or symbols, no logo or typography.",
+      "status": "私人版採用，待整體視覺驗收",
+      "consumer": "assets/js/stage.js",
+      "runtime": "assets/runtime/pic/stage/skybound-riders_mobile.webp"
+    }
+  ]
+}

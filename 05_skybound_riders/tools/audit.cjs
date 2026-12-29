@@ -1,0 +1,91 @@
+// node tools/audit.cjs [--write] — requires Sharp. Paths are relative to the repository.
+const fs=require('node:fs');
+const crypto=require('node:crypto');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const sharp=require('sharp');
+process.chdir(path.resolve(__dirname,'../..'));
+const game='05_skybound_riders/';
+const asset=game+'assets/';
+const json=file=>JSON.parse(fs.readFileSync(file,'utf8'));
+const own=json(asset+'records/skybound_riders_record01_art.json');
+const hub=json('assets/records/game_center_record03_skybound_riders.json');
+const catalog={ticket:own.ticket,build:own.release,relativeTo:'littlebow11549/games',images:[],sounds:[],licenses:[]};
+function file(path){
+  const content=fs.readFileSync(path);
+  return {path,bytes:content.length,sha256:crypto.createHash('sha256').update(content).digest('hex')};
+}
+async function image(path){
+  const {width,height,space,hasAlpha}=await sharp(path).metadata();
+  return {...file(path),width,height,space,hasAlpha};
+}
+function wave(p){
+  const data=fs.readFileSync(p);
+  assert.equal(data.toString('ascii',8,12),'WAVE');
+  let pos=12,format,bytes;
+  while(pos+8<=data.length){
+    const len=data.readUInt32LE(pos+4),kind=data.toString('ascii',pos,pos+4);
+    if(kind==='fmt ')format={type:data.readUInt16LE(pos+8),channels:data.readUInt16LE(pos+10),
+      rate:data.readUInt32LE(pos+12),bits:data.readUInt16LE(pos+22)};
+    if(kind==='data')bytes=len;
+    pos+=8+len+(len&1);
+  }
+  assert.equal(format.type,1);assert.equal(format.channels,2);assert.equal(format.bits,16);
+  return {...file(p),...format,seconds:bytes/format.rate/4};
+}
+async function run(){
+  const seen=new Set();
+  for(const e of [...hub.originals,...own.originals]){
+    assert(!seen.has(e.id));seen.add(e.id);
+    for(const f of e.consumer.split(' / '))assert(fs.existsSync(f),f);
+    const target={id:e.id,source:await image(e.path),consumer:e.consumer};
+    assert.equal(target.source.sha256,e.sha256,e.id+' master');
+    if(e.spec)target.spec=await image(e.spec);
+    if(e.runtime){
+      target.runtime=await image(e.runtime);
+      const left=target.spec||target.source,right=target.runtime;
+      assert.equal(left.width,right.width);assert.equal(left.height,right.height);
+      const raw=p=>sharp(p).ensureAlpha().raw().toBuffer();
+      const [a,b]=await Promise.all([raw(left.path),raw(right.path)]);
+      let diff=0,transparentRGB=0;
+      for(let i=0;i<a.length;i+=4){
+        if(a[i+3]!==b[i+3])diff++;
+        else if(a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2]){
+          if(a[i+3])diff++;else transparentRGB++;
+        }
+      }
+      assert.equal(diff,0,e.id+' pixel changes');
+      target.difference={visiblePixels:diff,fullyTransparentRGB:transparentRGB};
+      if(e.id.startsWith('logo'))assert(right.hasAlpha&&right.width===1536&&right.height===1024);
+      if(e.id==='icon')assert(right.width===1024&&right.height===1024);
+    }else assert(e.id.startsWith('sheet'));
+    catalog.images.push(target);
+  }
+  for(const s of own.sounds){
+    const source=wave(s.path),runtime=wave(s.runtime);
+    assert.equal(source.seconds,s.seconds);assert.equal(runtime.seconds,s.path.includes('_wind')?8.7:3.2);
+    catalog.sounds.push({source,runtime,consumer:s.consumer});
+  }
+  const fonts=asset+'runtime/fonts/';
+  for(const key of ['barlow-condensed','rajdhani']){
+    const files=fs.readdirSync(fonts).filter(n=>n.startsWith(key));
+    assert.equal(files.length,2);
+    catalog.licenses.push({id:key,license:'OFL-1.1',files:files.sort().map(n=>file(fonts+n))});
+  }
+  const vendor=game+'vendor/three/';
+  catalog.licenses.push({id:'three',version:'0.188.0',license:'MIT',
+    files:['LICENSE','three.module.js','three.core.js'].map(n=>file(vendor+n))});
+  const tracked=new Set([...catalog.images,...catalog.sounds].flatMap(x=>[x.source,x.spec,x.runtime])
+    .filter(Boolean).map(x=>x.path));
+  for(const dir of ['source','runtime']){
+    for(const name of fs.readdirSync(asset+dir,{recursive:true})){
+      if(/\.(png|webp|wav)$/i.test(name))assert(tracked.has(asset+dir+'/'+name),name+' orphan');
+    }
+  }
+  const out=asset+'manifest.json';
+  if(process.argv.includes('--write'))fs.writeFileSync(out,JSON.stringify(catalog,null,2)+'\n');
+  else assert.deepEqual(json(out),catalog);
+  console.log(catalog.images.length,'originals,',catalog.images.filter(x=>x.runtime).length,
+    'lossless deliveries,',catalog.sounds.length,'stereo sounds,',catalog.licenses.length,'licenses');
+}
+run().catch(e=>{console.error(e);process.exitCode=1});
