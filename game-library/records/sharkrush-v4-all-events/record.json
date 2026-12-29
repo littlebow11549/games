@@ -1,0 +1,11 @@
+{
+  "id": "sharkrush-v4-all-events",
+  "date": "2026-12-30",
+  "title": "巨鯊狂襲｜喵來神掌的 All events 頁首對照",
+  "source": "https://mootech-asia.github.io/cms_system/v4/site/meow-palm.html",
+  "use": "SHARK05。使用者提供手機截圖，要求試玩入口同樣顯示左側返回鍵及活動名。原圖只見於對話，附件為另用 430px 行動視窗擷取的喵來神掌頁首。CMS UI-15.1 實作見 44e3848。",
+  "tags": "巨鯊狂襲 喵來神掌 手機 頁首 返回 活動 入口 QA",
+  "status": "待補原件",
+  "file": "asset.png",
+  "sha256": "478eecdb13f47444b6dd7b0d93f78e2925bf43de5411c1eada8069b89c0a1bb6"
+}

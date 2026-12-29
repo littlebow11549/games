@@ -63,6 +63,7 @@
 - [巨鯊狂襲｜9 秒三段動作追逐預演 V2](../game-library/records/sharkrush-chase-preview-v2/record.json) · 原件 · [下載](../game-library/records/sharkrush-chase-preview-v2/asset.mp4)
 - [巨鯊狂襲｜胖鯊 V2 真實模型及三動作](../game-library/records/sharkrush-fatshark-v2/record.json) · 原件 · [下載](../game-library/records/sharkrush-fatshark-v2/asset.glb)
 - [巨鯊狂襲｜快艇 V2 亮橘雙座模型](../game-library/records/sharkrush-speedboat-v2/record.json) · 原件 · [下載](../game-library/records/sharkrush-speedboat-v2/asset.glb)
+- [巨鯊狂襲｜喵來神掌的 All events 頁首對照](../game-library/records/sharkrush-v4-all-events/record.json) · 待補原件 · [下載](../game-library/records/sharkrush-v4-all-events/asset.png)
 - [有號遮罩分離邊光與場景景深](../game-library/records/signed-focus-mask/record.json) · 筆記
 - [骨架表面漸細毛束](../game-library/records/skinned-taper-locks/record.json) · 筆記
 - [天際行者｜E57 立體風聲、視角與淨空](../game-library/records/skybound-airflow-20261229/record.json) · 筆記
