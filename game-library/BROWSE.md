@@ -60,6 +60,9 @@
 - [沿用場景材質的載入動畫與目的地指示](../game-library/records/shared-load-frames/record.json) · 筆記
 - [有號遮罩分離邊光與場景景深](../game-library/records/signed-focus-mask/record.json) · 筆記
 - [骨架表面漸細毛束](../game-library/records/skinned-taper-locks/record.json) · 筆記
+- [E54 高速自由飛行的鏡頭、地貌與實測](../game-library/records/skybound-flight-20261229/record.json) · 筆記
+- [天際行者｜高速追尾與沙丘視差 REF-01](../game-library/records/skybound-trail-20261229/record.json) · 筆記
+- [天際行者｜逆光花坡、河谷與林地 REF-02](../game-library/records/skybound-wild-20261229/record.json) · 筆記
 - [位置觸發的一次性試算](../game-library/records/spatial-roll-once/record.json) · 筆記
 - [角色對話框與表情分層](../game-library/records/speech-layer/record.json) · 筆記
 - [多語按鈕換膚與互動區複測](../game-library/records/theme-control-layout/record.json) · 筆記

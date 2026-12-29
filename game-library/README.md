@@ -12,7 +12,7 @@
 
 **[LIB-02～10 技能採用鐵則](../game-library/ADOPTION.md)**　所有遊戲開工、接手或返工，先查[逐作紀錄](../game-library/USAGE.md)與核准範例。適用時主動採用，不等玩家提醒。工單記錄用途或未用原因，新收件逐作評估，交接更新缺口及證據。發版前複驗，未驗不得宣稱已套用。
 
-本庫供《記憶水晶》《勇氣超人》《無盡之戰》《星之旅途》及後續新作共用。GitHub 預設分支是共用版本。每次收件保留原始來源、版本、可用內容和缺口。
+本庫供《記憶水晶》《勇氣超人》《無盡之戰》《星之旅途》《天際行者》及後續新作共用。GitHub 預設分支是共用版本。每次收件保留原始來源、版本、可用內容和缺口。
 
 **[瀏覽全部技能與範例](BROWSE.md)**　·　[查閱與歸檔鐵則](GUIDE.md)　·　[資料索引](catalog.json)　·　[遊戲參考圖庫](../docs/references/game-images/README.md)
 
@@ -21,6 +21,7 @@
 | 想做的事 | 先看這裡 |
 |---|---|
 | 角色設計、綁骨及動作 | [Character Factory 七份原文](sources/character-factory/) · [八方向規格](records/travel-art09/record.json) · [骨架動畫](../.claude/skills/ozz-animation/SKILL.md) |
+| 高速飛行、掠地、森林與遠景 | [SR-01 參考分析與 E54](../docs/handoffs/2026-12-29-library-skybound.md) · [追尾](records/skybound-trail-20261229/record.json) · [自然](records/skybound-wild-20261229/record.json) |
 | 鏡頭、地形、材質及取景 | [場景複測](../tools/scene-review/SKILL.md) · [無縫關卡](../docs/references/2026-12-04-brave-guy-seamless-stage-maps.md) · [光影材質](../.claude/skills/threejs-materials-lighting/SKILL.md) |
 | 攻擊節奏、特效與辨識度 | [玩家提供的戰鬥短片](records/battle-video-20261221/asset.mp4) · [命中特效實例](../docs/handoffs/2026-12-08-brave-guy-battle-fx.md) |
 | 卡面、角色立繪、介面 | [星之旅途 26 張參考圖](../04_idle_party/assets/source/pic/reference/README.md) · [立繪修訂](records/travel-portraits/record.json) · [介面摘要](records/travel-ui/record.json) |
