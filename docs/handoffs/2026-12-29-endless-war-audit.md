@@ -111,3 +111,15 @@ Chromium 桌面及 390 像素視窗，搜尋、篩選、放大、翻頁、備註
 ## 貼到新對話
 
 接手 littlebow11549/games 預設 claude/fervent-ride-4h0vjm 無盡之戰 EW-AUDIT.3.6。先 fetch、讀 AGENTS.md、game-library/README.md、本交接末節與 ew-audit-r6/README.md。20261229r34 角色分階光影只開放 look=film，待熊隊長看過後再決定預設。保留 r33 骨架與操作、插畫和 UI，不得重生或扣點。實體手機效能與獵獸精英原始低面數仍待評估。
+
+## EW-AUDIT.3.7
+
+中央統籌與總監交由技術美術、動作及品質部門收件。Codex 在 release/ew-four 整理兩段影片，承接 8ac4a9d8。查閱 M20、E42、VIS-01 與 [E53 戰鬥流暢度](https://github.com/littlebow11549/skill-library/blob/799646c39be2998bb8b7c47d2b14e72d095a86ef/notes/games/handoffs/2026-12-29-auditable-art-review.md)，本次採同鏡位和原速比對方法。影片均已抽樣檢視。未取得公開轉載許可，兩項收件只存檔名、規格、時段和觀察，無原片及雜湊。未改遊戲與插畫，未授權更換模型、玩法或正式預設。
+
+- [M24 最終畫面](../../game-library/records/ew-battle-light-v1/record.json)　5.5–6.5 秒，冷色劍光快速回旋，暖光照出路面細節。以現有 1-1 衛焰戰鬥視角為基線，原場景地磚明暗較均一。r34 的角色光影對照未涵蓋多人交戰與全介面，下一次要看原場景材質、受光層次和技能經過人物時的辨識度。保留既有場景與角色設計。
+- [M25 流暢度](../../game-library/records/ew-battle-motion-v1/record.json)　32.85–33.75 秒看移動時攻擊朝向與落腳，36.4–38.15 秒看首領爆炸前後的角色、鏡頭與餘彈。對應本作側移轉向、連攻接閃避再出手、首領範圍技疊加。沿用可取消動作的既有規則。只取動態品質，不引進射擊玩法。
+- 複驗待辦　實體手機同路線、同畫質、保留 HUD 錄原速連續操作，分冷啟首次施放和同場重播，目標為 60 Hz 下幀間隔接近 16.7 ms。附裝置、瀏覽器、P95、P99、超過 33.3 ms 的次數及卡頓時間點。對照 js/core/game.js 的 hitstop、slow、cutActive 和 js/ui/presentation.js 的 impact。命中停頓會令戰鬥時間暫停，鏡頭仍可更新，需逐段比對停頓是否破壞銜接。尚未判定瓶頸，實機效能和獨立 QA 待驗。
+
+## 貼到新對話
+
+接手 littlebow11549/games 預設 claude/fervent-ride-4h0vjm 的無盡之戰 EW-AUDIT.3.7，先 fetch 並讀 AGENTS.md、game-library/README.md、本交接末節和 E53。M24 看畫面，M25 看流暢度，從 r33 預設與 r34 的 look=film 對照，優先測手機原速走位、閃避接攻擊與首領密集戰。未驗收，不動插畫、介面、遊戲規則及正式預設，不扣點。

@@ -845,6 +845,32 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/ew-battle-light-v1/record.json",
+      "git": "7a43145154b3245ee894bc4d61340685150a07b6",
+      "id": "ew-battle-light-v1",
+      "date": "2026-12-29",
+      "title": "無盡之戰｜俯視戰場光影及技能層次",
+      "source": "玩家提供外部參考影片 getmyfb.com_1796093547767.MP4",
+      "use": "720×1280，30 fps，影像約 19.5 秒。5.5–6.5 秒橙色街燈下可辨藍色劍身、白色亮芯及弧形尾跡。14 秒聚向首領，16 秒切入特寫，18 秒回場。玩家指定最終視覺品質。片中有廣告創意提示，作視覺參照。未取得公開轉載授權，未存原片。",
+      "tags": "無盡之戰 3D 美術 材質 技能 影片 光影 E53 M24",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/ew-battle-motion-v1/record.json",
+      "git": "b7c9e0e2fb9fa5be549122b626f6f2c2cd4fa955",
+      "id": "ew-battle-motion-v1",
+      "date": "2026-12-29",
+      "title": "無盡之戰｜移動攻擊與密集戰鬥流暢度",
+      "source": "玩家提供外部參考影片 ssstwitter.com_1796609370542.MP4",
+      "use": "1080×1080，40 秒，標稱 60 fps。32.85–33.75 秒向右移動並向左射擊，爆炸、橙色斜彈與粉色圓彈同場。36.4–38.15 秒首領多圈彈幕擴散，閃光和爆炸後仍能追蹤移動及餘彈。玩家指定流暢度參照。未量測來源遊戲實機性能。未取得公開轉載授權，未存原片。",
+      "tags": "無盡之戰 動作 流暢度 鏡頭 閃避 特效 影片 E53 M25",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/ew-tripo4-highpoly-qa/record.json",
       "git": "9ce0c228333e53f07d1c0186a69fa3ed52a08b9c",
       "asset": "game-library/records/ew-tripo4-highpoly-qa/asset.jpg",

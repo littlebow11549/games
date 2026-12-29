@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[EW-AUDIT.3.7 無盡之戰 戰場光影及流暢度雙影片參考，尚待實機驗收](handoffs/2026-12-29-endless-war-audit.md#ew-audit37)
+
 [EW-AUDIT.3.6 無盡之戰 20261229r34 角色光影候選、13 組實機對照、保留 r33 預設](handoffs/2026-12-29-endless-war-audit.md)
 
 [AR-071 P04–P21｜全18組原稿交齊，待認可後建模](handoffs/2026-12-28-ar071-p04-p21-complete.md)

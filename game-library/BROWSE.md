@@ -19,6 +19,8 @@
 - [Ossuary 角色與 3D 製作流程](../game-library/records/character-factory/record.json) · 筆記
 - [建模角色三視圖固定 T 字站姿](../game-library/records/character-t-pose-views/record.json) · 筆記
 - [直接試聽與走到測試點的音效](../game-library/records/discovery-cue/record.json) · 筆記
+- [無盡之戰｜俯視戰場光影及技能層次](../game-library/records/ew-battle-light-v1/record.json) · 筆記
+- [無盡之戰｜移動攻擊與密集戰鬥流暢度](../game-library/records/ew-battle-motion-v1/record.json) · 筆記
 - [四獸高模正背面與原畫核對](../game-library/records/ew-tripo4-highpoly-qa/record.json) · 原件 · [下載](../game-library/records/ew-tripo4-highpoly-qa/asset.jpg)
 - [四獸近景骨架與六動作正背側展示](../game-library/records/ew-tripo4-r1-motion/record.json) · 原件 · [下載](../game-library/records/ew-tripo4-r1-motion/asset.mp4)
 - [四獸多視圖與獨立配件對照](../game-library/records/ew-tripo4-views/record.json) · 原件 · [下載](../game-library/records/ew-tripo4-views/asset.jpg)
