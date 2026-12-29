@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[EW-AUDIT.1–5 無盡之戰美術檢視台、石破十二幕、動作與場景候選](handoffs/2026-12-29-endless-war-audit.md)
+
 [AR-071 P04–P21｜全18組原稿交齊，待認可後建模](handoffs/2026-12-28-ar071-p04-p21-complete.md)
 
 [AR-071 P10–P15｜12/18組設定圖候選，待認可](handoffs/2026-12-28-ar071-p10-p15.md)

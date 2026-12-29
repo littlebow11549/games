@@ -1,3 +1,4 @@
+import { auditOn, auditTiles } from './scene-audit.js';
 // Material masters are independent of gameplay masks. Composite each deck once,
 // below its original inlays, tracks and room-specific warnings.
 import * as THREE from 'three';
@@ -17,6 +18,7 @@ export function texturePath(name) {
   return 'assets/runtime/pic/terrain-v1/ew' + zone + '_tex_' + name + '.webp';
 }
 const loaded = new Map();
+export const auditSource = name => loaded.get(name);
 let generation = 0, legacyRoomDepth = 0;
 // Formal AR107: prior release is an explicit rollback; batch 2 adds only its named decks.
 const sceneMode=()=>typeof location==='undefined'?null:new URLSearchParams(location.search).get('scene');
@@ -30,9 +32,10 @@ export function surface(name) { return (name.startsWith('ar107-') || terrainOn()
 export async function prepareSurfaces(id) {
   const token=++generation, extra={'3-2':'ar107-indigo','4-1':'ar107-schist','4-2':'ar107-iron'}[id];
   const formal=ar107FormalTerrain()&&!!extra, explicit=typeof location!=='undefined'&&new URLSearchParams(location.search).get('scene')==='ar107-v2';
-  if (!terrainOn()&&!formal&&!explicit){loaded.clear();return;}
+  if (!terrainOn()&&!formal&&!explicit&&!auditOn()){loaded.clear();return;}
   const names=(terrainOn()||formal)?[...(surfaces[id]||[])]:[];
   if(extra&&(formal||explicit))names.push(extra);
+  if (auditOn()) for (const key of auditTiles(id)) if (!names.includes(key)) names.push(key);
   if ((artOn() && names.includes('jade-floor')) || (studioOn() && id.startsWith('3-'))) names.push('heavens');
   for (const name of loaded.keys()) if (!names.includes(name)) loaded.delete(name);
   // Bound concurrent full-size decodes. Only one district's working set survives.

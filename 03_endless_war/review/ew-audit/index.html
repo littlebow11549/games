@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>無盡之戰 · 美術檢視台</title>
+<link rel="icon" href="../../assets/runtime/pic/ui/bifang-32.png">
+<link rel="stylesheet" href="studio.css">
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js"}}</script>
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<header><div class="wrap mast">
+<div class="brand"><img src="../../assets/runtime/pic/ui/bifang-180.png" alt="">無盡之戰 <span>美術檢視台</span></div>
+<div class="files"><button id="read">匯入</button><input type="file" id="upload" accept=".json" hidden><button id="csv">CSV ↓</button><button class="gold" id="save">匯出紀錄 ↓</button></div>
+</div></header>
+<main class="wrap">
+<nav><a href="#fx">特效</a><a href="#risk">插畫疑慮</a><a href="#shipo">石破對照</a><a href="#art">全部圖像</a><a href="motion/">人物動作 ↗</a><a href="scene/">場景貼圖 ↗</a></nav>
+<section class="headline"><div><small id="chapter">ENDLESS WAR &nbsp; / &nbsp; VFX</small><h1 id="title">特效檢視</h1></div>
+<div class="progress"><div><strong id="done"></strong><span id="tally"></span></div><div class="bar"><i></i><b></b></div></div></section>
+<section id="guide"></section>
+<div class="filter"><input id="q" type="search" placeholder="搜尋名稱、角色或檔名" aria-label="搜尋"><select id="group" aria-label="分類"></select><select id="role" aria-label="角色"></select><select id="kind" aria-label="預覽類別"></select><button id="reset">清除篩選</button></div>
+<div class="sub"><div id="tabs"><button data-status="all">全部</button><button data-status="todo">待審</button><button data-status="pass">通過</button><button data-status="fix">需調整</button><button data-status="note">有備註</button></div><div class="ctrl"><button id="pause">暫停全部</button><button id="slow">0.5×</button></div></div>
+<div class="hint"><span id="total"></span><span id="notice" role="status">自動儲存在此瀏覽器，換裝置前請匯出紀錄。</span></div>
+<section id="grid"></section>
+<div id="paging"><button id="prev">← 上一頁</button><select aria-label="跳頁" id="page"></select><button id="next">下一頁 →</button></div>
+</main>
+<dialog id="zoom"><div class="toolbar"><button id="back" aria-label="上一項">←</button><b id="pos"></b><button id="forward" aria-label="下一項">→</button><button id="close">關閉 ×</button></div><div id="detail"></div></dialog>
+</body></html>

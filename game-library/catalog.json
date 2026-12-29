@@ -713,6 +713,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/auditable-art-review/record.json",
+      "git": "b3b0fb7b7ad8d1459642c0a1cf5d5248bdf52308",
+      "id": "auditable-art-review",
+      "date": "2026-12-29",
+      "title": "特效逐項決策與同鏡位驗收",
+      "source": "https://github.com/littlebow11549/skill-library/blob/6e9085fc89a0b1957d7b67e3b5bf2b77d10122ec/notes/games/handoffs/2026-12-29-auditable-art-review.md",
+      "use": "拆開遊戲模組、影片與靜圖，以穩定識別碼分別審核。測動作中斷、腳掌、外牆材質與跨裝置匯出。",
+      "tags": "特效 3D 過場 檢視 動作 材質",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/battle-video-20261221/record.json",
       "git": "531c9f97c2146fb7981dca82517aadbabf5bb412",
       "asset": "game-library/records/battle-video-20261221/asset.mp4",
@@ -934,6 +947,19 @@
       "title": "逐顆抽取、場景遮擋與分片啟動",
       "tags": "機率 保底 批次 重複獎品 遮擋 深度測試 分片 預載 Three.js",
       "use": "演出及紀錄共用有序批次，保底逐顆結算。地面標記接受角色遮擋，獨立模型並行解碼並檢查分片重試。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/guardian-branch-count-rig/record.json",
+      "git": "9382ae626cf2490de380ee06e3ba9d755a564248",
+      "id": "guardian-branch-count-rig",
+      "date": "2026-12-28",
+      "title": "多尾多肢守護獸截面驗數與零點修正",
+      "source": "https://github.com/littlebow11549/skill-library/blob/2d67771cdec74352e452fa7b51207521c50a8e90/notes/games/handoffs/2026-12-28-guardian-branch-count-rig.md",
+      "use": " AR-114 三款；九尾截面10→9、確認27尾骨、單次零點修復、真下顎、飛行地面原點、龜等比限制與15段實際影片。已完成候選、實機待驗。",
+      "tags": "無盡之戰 骨架 3D 動作 驗收 ",
       "status": "筆記",
       "file": "",
       "sha256": ""
@@ -1433,6 +1459,19 @@
       "source": "內部去識別化 Three.js r170 連續動態驗證",
       "use": "獨立環境時間驅動下落、反光、飛沫和漣漪，固定視角檢查水區與靜止對照區。見 E12。",
       "tags": "水面 水柱 漣漪 噴泉 定鏡 環境動畫",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/welded-mesh-rig-qa/record.json",
+      "git": "0941ed0e728e50813cb40c7e8cc6dcaf1978f2df",
+      "id": "welded-mesh-rig-qa",
+      "date": "2026-12-28",
+      "title": "核准高模無裂縫減面、單次綁骨與動作證據",
+      "source": "https://github.com/littlebow11549/skill-library/blob/99ad33772d8574f4e302fa4771f68adf44882b71/notes/games/handoffs/2026-12-28-welded-mesh-rig-qa.md",
+      "use": " AR-112 燭龍、嚴烈、礦工、核心守衛四款候選，28 段 GLB 動作；面數與權重、52°重新匯入、每段影片、腳底／配件高度驗證已交，尚未遊戲接入與真機測試。其他遊戲只評估新3D需求，不重做核准2D/3D。 ",
+      "tags": "無盡之戰 骨架 3D 動作 驗收 ",
       "status": "筆記",
       "file": "",
       "sha256": ""

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>無盡之戰｜迷宮材質比對</title>
+<style>
+:root{color-scheme:dark;--muted:#acbcd1;--line:#304457;--sea:#78e8d5;--gold:#ffca80}
+*{box-sizing:border-box}body{background:#0a101a;color:#f4f6fc;font:15px/1.6 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;margin:0}
+main{width:min(1210px,94vw);margin:28px auto 4em}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(1.6rem,4vw,2.5rem);letter-spacing:.05em}h2{font-size:1.32rem}h3{font-size:1rem}
+.small,small{color:var(--muted);font-size:.85rem}.eyebrow{color:var(--sea);letter-spacing:.16em;font-size:.79rem;font-weight:700}
+.flex,.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.flex{justify-content:space-between}
+#summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+#summary div,.panel,details{background:#111d2c;border:1px solid var(--line);border-radius:10px;padding:14px}
+#summary b{display:block;font:600 1.65rem/1.35 system-ui;color:var(--sea)}#summary div:nth-child(3) b,.gold{color:var(--gold)}
+button,input,select,a{font:inherit;color:inherit;background:#172638;border:1px solid #38516b;border-radius:7px;padding:8px 12px;min-width:0;cursor:pointer;text-decoration:none}
+button:hover,a:hover,select:hover,button[aria-current=true]{border-color:var(--sea);color:var(--sea);background:#183c43}
+select{max-width:100%}input{cursor:text}#levels{display:flex;gap:7px;overflow:auto;padding:9px 0 14px}#levels button{white-space:nowrap;flex:1 0 auto;min-width:max-content;padding:8px 14px;text-align:left}
+#levels span{display:block;font-size:12px;color:var(--muted)}#title{display:inline}#game{color:var(--sea);font-size:.85rem}
+#stage{margin:8px 0 15px}
+.board{display:grid;grid-template-columns:minmax(320px,1.08fr) minmax(320px,1fr);gap:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+figure img{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#091221;border-radius:6px}
+figcaption{padding:4px;color:var(--muted);font-size:.86rem;text-align:center}
+.candidate{color:var(--sea)}#room{flex:1}.pair,.evidence{margin-top:9px}.evidence{font-size:.87rem;color:var(--muted);min-height:3em}
+#filter{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#filter>*{flex:1 auto;max-width:100%;font-size:.86rem;padding:6px 8px}
+#list{overflow:auto;max-height:455px;margin:10px 0 0;font-size:.83rem}
+#list article{border-top:1px solid var(--line);padding:9px 3px;overflow-wrap:anywhere}
+#list b{font-weight:600}#list code{font-size:.8rem;color:var(--muted)}
+summary{cursor:pointer;font-weight:700}details{margin:14px 0}details p{margin:9px 0;color:var(--muted);font-size:.9rem}
+.table{overflow:auto}table{font-size:.92rem;border-collapse:collapse;min-width:100%;white-space:nowrap;text-align:right}th,td{padding:8px 11px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+@media(max-width:850px){.board{grid-template-columns:1fr}.pair{max-width:570px;margin:10px auto 0}#summary{grid-template-columns:1fr 1fr}#summary div{padding:9px 12px}.panel{padding:11px}#levels button{padding:6px 10px}.toolbar{gap:6px}main{margin-top:16px}}
+</style>
+</head>
+<body><main>
+<header><div class="flex"><div class="eyebrow">無盡之戰　／　EW-AUDIT.5</div><a class="small" href="../index.html" id="overview">盤點總覽 ↗</a></div><h1>迷宮材質比對</h1>
+<p class="small">候選版 · 同一鏡位切換細節貼圖，正式遊戲維持原樣。</p></header>
+<div id="summary"></div>
+<nav id="levels" aria-label="切換關卡"></nav>
+<div class="flex"><h2 id="title"></h2><a id="game" target="_blank" rel="noopener">評測模式試玩 ↗</a></div>
+<div id="stage" class="small"></div>
+<div class="board">
+<section class="panel">
+<div class="toolbar"><button id="prev" aria-label="上一房">←</button><select aria-label="房間" id="room"></select><button id="next" aria-label="下一房">→</button></div>
+<div class="pair"><figure><figcaption>原材質</figcaption><img id="base" alt="原材質實機圖"></figure><figure><figcaption class="candidate">細節貼圖候選</figcaption><img id="after" alt="加上細節層的實機圖"></figure></div>
+<p id="camera" class="evidence"></p>
+</section>
+<section class="panel">
+<h3>物件與材質</h3>
+<div id="filter">
+<select id="scope" aria-label="盤點範圍"><option value="room">本鏡位送繪</option><option value="stage">全關建模清單</option></select>
+<select id="kind" aria-label="處理方式"><option value="all">全部實體表面</option><option value="missing">原無底圖</option><option value="facade">程序外牆</option><option value="enhance">已有底圖再加強</option><option value="keep">保留原材質</option><option value="skip">排除項目</option></select>
+<input type="search" placeholder="搜尋物件、材質或紋理" aria-label="搜尋物件、材質或紋理" id="search"></div>
+<div id="count" aria-live="polite" class="small"></div>
+<div id="list"></div>
+</section>
+</div>
+<details open><summary>各關盤點</summary><div class="table"><table>
+<thead><tr><th>關卡</th><th>房間</th><th>實體材質槽</th><th>原無底圖</th><th>已補投影</th><th>既有加強</th><th>原樣保留</th><th>排除</th></tr></thead><tbody id="totals"></tbody>
+</table></div></details>
+<details><summary>排除項目 · 756 筆</summary>
+<p>這些材質有各自的畫法與用途。選「全關建模清單」與「排除項目」可查看逐筆資料。</p>
+<p><b>399 筆無光照材質</b>　253 筆已有貼圖，包括門框光縫、橋踏板與鏡面亮部。另 146 筆用於燈號、雷鼓啟動光、管線閥門狀態、危險邊緣與互動標記。</p>
+<p><b>231 筆透明材質</b>　涵蓋水霧、倒影、光束、晶體、日夜玻璃與記憶殘影。直接加厚紋理會影響透光度與戰鬥提示。</p>
+<p><b>87 筆自訂著色器</b>　56 組上層建築裝飾與 12 組鏡淵外牆已自行取樣圖像。其餘 19 筆處理水面、漩渦、雲海或熔岩。</p>
+<p><b>39 筆角色</b>　礦工與嚴烈等角色及備援幾何另行管理，保留專用貼圖。</p>
+</details>
+<details><summary>計算方式與驗收限制</summary>
+<p>涵蓋 levels 下全部 3D 迷宮。每關從 Three.js 場景根節點讀取網格與材質槽，含關門、邊沿與暫時隱藏的批次。每個 Mesh 的一個材質槽算一筆，共用材質會依網格分開列。合併網格不拆成零件，實例數是建關時該批次的數量。</p>
+<p>實體包括 1,361 筆不透明標準地景材質與 44 筆程序外牆。第一、二章外牆增加紋理取樣，保留原接縫、刮痕、光澤與燈光。原無底圖表示沒有獨立的 map，仍可能有頂點色或程序著色。已補投影代表套用實際紋理取樣，未改原始模型的 UV。共用物件若進入已有 AR107 精修效果的房間，會先讓原本的紋理接手，避免兩層重疊。水面、透明層、其餘自訂著色器、無光照層與辨識出的角色另列，未納入補圖統計。動態生成的敵人、技能、劇情畫面與巨靈戰不在這份清單。</p>
+<p>同一場景關閉與啟用候選層各渲染一幀，透過 Chromium 與 SwiftShader 在 390 × 693 直式視窗擷取遊戲畫布，縮成 234 × 416 的 WebP。每房一個視角，沒有遍歷所有角度與日夜變化。送繪表示有列進該幀的渲染清單，可能包含被遮擋、跨房間共用或鏡外實例。送繪次數相同不代表手機幀率相同。</p>
+<p>實機試玩使用評測模式與 auditScene=1。第六章依遊戲流程從序幕進入，圖片由測試程式直接載入鏡淵。離線報告不含遊戲本體。</p>
+</details>
+</main><script src="inventory.js"></script>
+<script>
+const by=id=>document.getElementById(id), fmt=n=>n.toLocaleString('zh-TW');
+const tiles={'ar107-indigo':'靛青石紋','ar107-iron':'氧化金屬','ar107-schist':'礦岩層理','cedar':'杉木','lake-enamel':'琺瑯紋'};
+const skip={actor:'角色',unlit:'無光照材質',shader:'自訂著色器',alpha:'透明層'};
+const count=items=>{
+  const solid=items.filter(i=>i[6]==='solid'),missing=solid.filter(i=>!i[3]);
+  return [solid.length,missing.length,missing.filter(i=>i[7]).length,solid.filter(i=>i[3]&&i[7]).length,solid.filter(i=>i[3]&&!i[7]).length,items.length-solid.length];
+};
+const scenes=window.SCENES,all=scenes.flatMap(d=>d.items),[total,missing,filled,enhanced]=count(all);
+let current,room;
+by('summary').innerHTML=[[scenes.length+' 關',scenes.reduce((n,d)=>n+d.rooms.length,0)+' 個房間'],[fmt(total),'實體材質槽'],[fmt(missing),'原無獨立底圖 · 已補 '+fmt(filled)],[fmt(enhanced),'既有底圖再加強']].map(([v,k])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join('');
+for(const d of scenes){
+  const b=document.createElement('button');b.innerHTML=d.id+'<span>'+d.title.split('・').at(-1)+'</span>';b.onclick=()=>select(d); by('levels').append(b);
+  const tr=by('totals').insertRow();tr.insertCell().textContent=d.id+'　'+d.title;
+  for(const n of [d.rooms.length,...count(d.items)])tr.insertCell().textContent=fmt(n);
+}
+function renderList(){
+  const mode=by('kind').value,query=by('search').value.trim().toLowerCase();
+  const items=by('scope').value==='room'?room.drawn.map(i=>current.items[i]):current.items;
+  const matches=items.filter(i=>{
+    if(query&&!i.concat(tiles[i[7]]||'').join(' ').toLowerCase().includes(query))return false;
+    if(mode==='skip')return i[6]!=='solid';
+    return i[6]==='solid'&&({all:true,facade:i[0].startsWith('Facade_'),missing:!i[3],enhance:i[3]&&i[7],keep:i[3]&&!i[7]})[mode];
+  }).sort((a,b)=>Number(!!a[3])-Number(!!b[3])||Number(!!b[7])-Number(!!a[7]));
+  by('count').textContent=matches.length+' 筆 · 建關時共 '+fmt(matches.reduce((n,i)=>n+i[5],0))+' 個網格實例';
+  by('list').innerHTML=matches.map(([name,geo,tex,w,h,n,k,role,root,id,mat])=>{
+    const label=skip[k]||(role?(w?'加強':'補圖')+' · '+tiles[role]:w?'保留':'仍缺底圖');
+    return '<article><div class="flex"><b>'+name+'</b><span class="'+(w?'candidate':'gold')+'">'+label+'</span></div><code>#'+id+' / M'+mat+'　'+root+' · '+geo+' × '+n+'</code><br>'+(w?(tex||'未命名底圖')+' '+w+' × '+h:'無獨立底圖')+(role?' ＋ '+role+' 1024²':'')+'</article>';
+  }).join('')||'<p>這個範圍沒有符合的物件。</p>';
+  by('list').scrollTop=0;
+}
+function show(i){
+  const rooms=current.rooms; i=(i+rooms.length)%rooms.length;room=rooms[i];by('room').selectedIndex=i;
+  const file='frames/'+current.id+'-'+room.id+'-';
+  by('base').src=file+'0.webp';by('after').src=file+'1.webp';
+  const [solid,,added,extra]=count(room.drawn.map(j=>current.items[j]));
+  by('camera').textContent='本鏡位送繪 '+solid+' 個實體材質槽，補圖 '+added+' 筆，加強 '+extra+' 筆。全畫面繪製呼叫 '+room.calls.join(' → ')+' 次。';
+  location.hash=current.id+'/'+room.id; renderList();
+}
+function select(d,id){
+  current=d;
+  for(const [i,b] of [...by('levels').children].entries()){
+    b.setAttribute('aria-current',scenes[i]===d);
+    if(scenes[i]===d)by('levels').scrollLeft=Math.max(0,b.offsetLeft-by('levels').offsetLeft-60);
+  }
+  const [solid,n,added,extra]=count(d.items);
+  by('title').textContent=d.id+'　'+d.title;
+  by('stage').textContent='全關 '+d.rooms.length+' 房 · 實體材質槽 '+solid+' 筆 · 原無底圖 '+n+' 筆 · 補圖 '+added+' 筆 · 加強 '+extra+' 筆';
+  by('game').href='../../../?dev=all&stage='+d.id+'&auditScene=1&lang=zh-Hant';
+  by('game').hidden=location.protocol==='file:'; by('overview').hidden=location.protocol==='file:';
+  by('room').replaceChildren(...d.rooms.map((r,i)=>new Option((i+1)+'　'+r.name,r.id)));
+  show(Math.max(0,d.rooms.findIndex(r=>r.id===id)));
+}
+by('room').onchange=e=>show(e.target.selectedIndex);
+by('prev').onclick=()=>show(by('room').selectedIndex-1);by('next').onclick=()=>show(by('room').selectedIndex+1);
+for(const id of ['kind','scope','search'])by(id).oninput=renderList;
+function fromHash(){
+  const [id,r]=location.hash.slice(1).split('/');const d=scenes.find(s=>s.id===id)||scenes[0];
+  if(current!==d||room.id!==r)select(d,r);
+}
+window.onhashchange=fromHash;fromHash();
+</script></body></html>

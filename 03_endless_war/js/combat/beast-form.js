@@ -33,6 +33,58 @@ const SPIRIT_FRAGMENT = /* glsl */`
     gl_FragColor = vec4((c*c*1.25 + tint*l*.3)*smoothstep(.1, .4, l)*mask*rise*min(1., k*1.6)*.68, 0.);
   }`;
 
+// EW-AUDIT.3. The AR-114 rear knees flip through the opposite IK solution
+// during swing. Keep ankle position and world orientation at every authored
+// key. Interpolate the bend pole between known good samples, then solve the
+// two original segment lengths. Only the two audited timelines are eligible.
+export function turtleMotion(model, source) {
+  const run=source.name==='run';
+  if (!run && source.name!=='sweep') return source;
+  const clip=source.clone(), mixer=new THREE.AnimationMixer(model);
+  const action=mixer.clipAction(source).reset().setLoop(THREE.LoopOnce,1).play();
+  action.clampWhenFinished=true;
+  const V=()=>new THREE.Vector3(), Q=()=>new THREE.Quaternion();
+  const position=b=>b.getWorldPosition(V()), rotation=b=>b.getWorldQuaternion(Q()).normalize();
+  const align=(q,bone,direction)=>{
+    const from=bone.position.clone().normalize().applyQuaternion(q);
+    return q.premultiply(Q().setFromUnitVectors(from,direction.normalize())).normalize();
+  };
+  try {
+    for (const side of ['L','R']) {
+      const prefix='hind_'+side+'_';
+      const nodes=['upper','lower','foot'].map(n=>model.getObjectByName(prefix+n));
+      const [hip,knee,foot]=nodes;
+      if (!hip || knee?.parent!==hip || foot?.parent!==knee) return source;
+      const tracks=nodes.map(o=>clip.tracks.find(t=>t.name===o.name+'.quaternion'));
+      if (!tracks.every(t=>t?.times.length===(run?18:20))) return source;
+      const [first,last]=run?(side==='L'?[2,9]:[10,17]):[7,14];
+      const times=tracks[0].times;
+      const sample=i=>{
+        action.paused=false; mixer.setTime(times[i]); model.updateMatrixWorld(true);
+        const a=position(hip), b=position(knee), c=position(foot);
+        const axis=c.clone().sub(a).normalize(), link=b.clone().sub(a);
+        const pole=link.clone().addScaledVector(axis,-link.dot(axis));
+        return {a,b,c,axis,pole,parent:rotation(hip.parent),top:rotation(hip),bottom:rotation(knee),ankle:rotation(foot)};
+      };
+      const start=sample(first),end=sample(last);
+      for (let i=first+1;i<last;i++) {
+        const pose=sample(i),{a,b,c,axis,pole}=pose;
+        const u=(times[i]-times[first])/(times[last]-times[first]);
+        const bend=start.pole.clone().normalize().lerp(end.pole.clone().normalize(),u);
+        bend.addScaledVector(axis,-bend.dot(axis));
+        if (bend.lengthSq()<1e-8) continue;
+        const goal=b.sub(pole).addScaledVector(bend.normalize(),pole.length());
+        const top=align(start.top.clone().slerp(end.top,u),knee,goal.clone().sub(a));
+        const bottom=align(start.bottom.clone().slerp(end.bottom,u),foot,c.sub(goal));
+        pose.parent.invert().multiply(top).toArray(tracks[0].values,i*4);
+        top.invert().multiply(bottom).toArray(tracks[1].values,i*4);
+        bottom.invert().multiply(pose.ankle).toArray(tracks[2].values,i*4);
+      }
+    }
+  } finally {mixer.stopAllAction();mixer.uncacheRoot(model);}
+  return clip;
+}
+
 export class BeastForm {
   constructor(g, deps = {}) {
     this.g = g; this.hero = null; this.left = 0; this.jobs = []; this.bank = 0; this.combo = 0;
@@ -57,7 +109,11 @@ export class BeastForm {
       }
       model.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.castShadow = true; for (const x of [o.material].flat()) if (x.map && x.emissive && !/Emissive/.test(x.name)) { x.emissive.set(0xffffff); x.emissiveMap = x.map; x.emissiveIntensity = m.glow ?? .42; } });
       body.root.add(model); body.mixer = new THREE.AnimationMixer(model);
-      body.actions = Object.fromEntries(Object.entries(m.clips).map(([k, name]) => { const c = data.animations.find((a) => a.name === name); return [k, c && body.mixer.clipAction(c)]; }));
+      const fixKnees=id==='shipo' && typeof location!=='undefined' && new URLSearchParams(location.search).get('auditMotion')==='1';
+      body.actions = Object.fromEntries(Object.entries(m.clips).map(([k, name]) => {
+        const c = data.animations.find((a) => a.name === name);
+        return [k, c && body.mixer.clipAction(fixKnees?turtleMotion(model,c):c)];
+      }));
       body.pace = m.pace; body.ready = true;
     }).catch(fail);
     else this.loadArt('assets/runtime/pic/ui/ult-gallery/spirit_' + id + '.webp' + v).then((map) => {

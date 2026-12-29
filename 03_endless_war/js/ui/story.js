@@ -1,3 +1,4 @@
+import { auditArt } from './art-audit.js';
 // 劇情卡播放器：全畫面 CG＋下方字幕框（說話者名牌、小頭像、進度 n/total）；點擊或 Space／Enter 換下一句，右上「跳過」，結束後 resolve。
 // 開機載入 1–19 幕及擴充對話，鏡淵在隱藏章入口載入。
 // 選關時先準備首張場景與人像，後續圖依劇情順序預下載。
@@ -202,9 +203,10 @@ const V = () => globalThis.EW?.VERSION ?? '0';
 const reviewImages = new Set();
 const masterShot = id => /^cg(?:0[1-9]|1[0-9])$/.test(id);
 // Keep the story ID stable. An image ID ending in _brief also changes the score.
-const url = (id) => id.startsWith('keyart_')
+const originalURL = (id) => id.startsWith('keyart_')
   ? `assets/runtime/pic/bg/${id === 'keyart_5-2' ? 'keyart_5-2_brief' : id}.webp?v=${V()}`
   : `assets/${reviewImages.has(id) ? 'runtime/pic/chapters' : 'runtime/pic/cg'}/${id}.webp?v=${V()}`;
+const url = id => auditArt(id) || originalURL(id);
 export async function loadExtraChapter(fetchJson) {
   if (reviewImages.size) return;
   const [payload, translation] = await Promise.all([
@@ -329,7 +331,11 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
             catch { /* Older installations can still load the original compact plate. */ }
           }
           node.src = url(id);
-          return node.decode().then(() => node, () => null);
+          try { await node.decode(); return node; } catch {
+            if (!auditArt(id)) return null;
+            node.src = originalURL(id);
+            return node.decode().then(() => node, () => null);
+          }
         };
         sceneCache.set(id, decode());
       }

@@ -1,3 +1,4 @@
+import { auditMotion, capturePose, discardPose, advancePose, polishMotion, settleMazeActor } from './hero-pose.js';
 import { lightHero, spiritInk } from '../combat/spirit-effects.js';
 import { castClips,castCue } from './cast-motion.js';
 // Optional 1-1 visual layer. The dungeon, collision, input and combat still own gameplay.
@@ -490,36 +491,12 @@ function mazeCue(style,cue) {
   if(cue.name==='ult' && style==='moon' && cue.miracle) clip='revive_prayer';
   return clip ? [clip,0,Infinity,.07] : null;
 }
-// Precise skinned render bounds at 12 evenly spaced samples; normalized
-// to the approved body height. Correct foot float on the visual pivot only.
-const footGuide = {
-  moon: {
-    run:[.08087,.05929,.06685,.06582,.05935,.10001,.07599,.05374,.07058,.06560,.06243,.09182,.08087],
-    hit_to_body_01:[.04872,.04476,.03726,.02722,.02007,.01884,.02347,.02682,.02683,.02556,.02471,.02539,.02539],
-    football_save:[.04574,.03623,.04556,.07242,.08457,.08864,.09191,.09929,.10804,.11706,.10422,.10626,.10626],
-  },
-  sea: {
-    run:[.07715,.06344,.04241,.05370,.07266,.09600,.06972,.05754,.04616,.05157,.07246,.09895,.07715],
-    hit_to_body_01:[.04908,.04542,.03876,.02986,.02323,.02312,.03009,.03369,.03314,.03020,.02796,.02766,.02766],
-    football_save:[.06303,.05064,.06656,.09325,.11852,.14410,.14312,.14673,.15489,.15879,.15434,.16198,.16198],
-  },
-};
-function settleMazeActor(a, dt) {
-  const clip=a.current?.getClip();
-  const samples=clip && footGuide[a.mazeStyle]?.[clip.name];
-  let offset=0;
-  if(samples) {
-    const i=THREE.MathUtils.clamp(a.current.time/clip.duration,0,1)*(samples.length-1), lo=Math.floor(i);
-    offset=THREE.MathUtils.lerp(samples[lo],samples[Math.min(lo+1,samples.length-1)],i-lo)*a.bodyHeight;
-    offset*=THREE.MathUtils.clamp(a.current.getEffectiveWeight(),0,1);
-  }
-  a.model.position.y=THREE.MathUtils.damp(a.model.position.y,a.restY-offset,34,dt);
-}
-export function enableHero(hero, data, review = false, motion = false) {
+export function enableHero(hero, data, review = false, motion = false, candidate = auditMotion) {
   const m = hero.mesh;
   const cached = m.userData.artHero;
   if (data && cached && cached.review !== review) {
     cached.mixer.stopAllAction();
+    discardPose(cached);
     for (const clip of makeBasicAttackClips(hero,cached.model,review)) cached.clips.set(clip.name,clip);
     cached.review=review;
     cached.current=cached.mode=cached.cue=null;
@@ -542,12 +519,15 @@ export function enableHero(hero, data, review = false, motion = false) {
     }
     const animatedMaze=!!data.mazeStyle && !rock && (motion || !data.mazeActions) && clips.has('invoke');
     for (const clip of makeBasicAttackClips(hero, model, review)) clips.set(clip.name,clip);
+    if (candidate) for (const [name,clip] of clips) {
+      if (name==='run' || /^(punch_right|punch_left|punch_finish|quake|guard|veil|evade)$/.test(name)) clips.set(name,polishMotion(clip));
+    }
     let left, right;
     model.traverse(node => {
       if (node.isBone && /LeftHand$/i.test(node.name)) left=node;
       if (node.isBone && /RightHand$/i.test(node.name)) right=node;
     });
-    m.userData.artHero = { model, mixer, clips, review, personalIdle:authored.length>0, animatedMaze, left, right, current:null, mode:null, cue:null, mazeStyle:data.mazeStyle, mazeActions:data.mazeActions, restY:model.position.y, bodyHeight:hero.def.stats.height*1.32,
+    m.userData.artHero = { model, mixer, clips, review, auditMotion:candidate, personalIdle:authored.length>0, animatedMaze, left, right, current:null, mode:null, cue:null, mazeStyle:data.mazeStyle, mazeActions:data.mazeActions, restY:model.position.y, bodyHeight:hero.def.stats.height*1.32,
       activeFor:0, speed:0, weapon: equipThunderSpear(model, hero.id), shell };
     if (!motion && data.mazeStyle==='sea' && data.mazeActions) {
       void loadTidalClip(data).then(result=>{
@@ -566,7 +546,7 @@ export function enableHero(hero, data, review = false, motion = false) {
       a.mixer.update(0);
       updateShield(a.shell, 'idle', 0, 0, true);
     }
-    if (!a.on) { a.mixer.stopAllAction(); a.current = null; a.mode = null; a.cue = null; a.activeFor = 0; a.speed = 0; if (a.mazeStyle) a.model.position.y=a.restY; }
+    if (!a.on) { a.mixer.stopAllAction(); discardPose(a); a.current = null; a.mode = null; a.cue = null; a.activeFor = 0; a.speed = 0; if (a.mazeStyle) a.model.position.y=a.restY; }
   }
 }
 export function tickHero(hero, party, dt) {
@@ -617,6 +597,13 @@ export function tickHero(hero, party, dt) {
     const next = a.mixer.clipAction(clip);
     const blend = (hasCue ? spec[3] : null) ?? (mode === 'run' ? .13 : .16);
     if(a.mazeStyle && !a.current) a.mixer.stopAllAction();
+    const contact = a.review && hasCue && mode==='attack' && (cue.contact || hero.id==='baizhi') && a.clips.has('link_cast');
+    // Keep uninterrupted fades and their authored timing. Only replace a
+    // restart or an unfinished blend, where fadeOut would jump back to 1.
+    const snapshot = a.auditMotion && a.current && !contact &&
+      (a.current===next || a.mixer.stats.actions.inUse>1);
+    if (a.auditMotion) a.retiring=null;
+    if (snapshot) capturePose(a,Math.max(blend,.08));
     next.reset().setEffectiveWeight(1).setEffectiveTimeScale(1);
     if (hasCue) {
       const [_, first, last] = raw !== requested && raw === 'chop' ? ['chop',1.91,2.82] : spec;
@@ -631,14 +618,19 @@ export function tickHero(hero, party, dt) {
     }
     // Damage resolves on input. Show extension during the same hit-stop,
     // instead of freezing a wind-up and striking air after the victim recoils.
-    if (a.review && hasCue && mode==='attack' && (cue.contact || hero.id==='baizhi') && a.clips.has('link_cast')) {
+    if (contact) {
+      if (a.poseBlend) a.poseBlend.age=a.poseBlend.duration;
       a.mixer.stopAllAction();
       next.reset().setLoop(THREE.LoopOnce,1).setEffectiveWeight(1);
       next.clampWhenFinished=true;
       next.time=hero.id==='baizhi' ? (cue.step===2 ? .40 : .33) : (cue.heavy ? .45 : .38);
       next.setEffectiveTimeScale((1-next.time)/a.activeFor).play();
-    } else if (a.current !== next) {
-      if (a.current) { next.fadeIn(blend); a.current.fadeOut(blend); }
+    } else if (snapshot) next.setEffectiveWeight(0).play();
+    else if (a.current !== next) {
+      if (a.current) {
+        next.fadeIn(blend); a.current.fadeOut(blend);
+        if (a.auditMotion) a.retiring=a.current;
+      }
       next.play();
     } else next.play(); // Same-clip combo attacks still restart at their own contact beat.
     a.current = next; a.mode = mode;
@@ -647,6 +639,7 @@ export function tickHero(hero, party, dt) {
   }
   if (mode==='idle' && a.personalIdle && a.current) a.current.setEffectiveTimeScale(party.g.reduceMotion ? .45 : 1);
   if (/run$/.test(mode) && a.current) a.current.setEffectiveTimeScale(THREE.MathUtils.clamp(a.speed / (a.mazeStyle==='rock' ? RUN_PACE : 4.5),.66,1.65));
+  if (a.auditMotion) advancePose(a,dt);
   // Don't advance past the curated section if the frame crosses its end.
   if (hasCue && a.tidalCast && a.current?.getClip().name==='tidal_cry') {
     // The game finishes the cast before ticking hero art. Follow its
@@ -657,6 +650,10 @@ export function tickHero(hero, party, dt) {
     a.mixer.update(dt);
     if(!casting) a.tidalRecovery=Math.min(.16,a.tidalRecovery+dt);
   } else a.mixer.update(hasCue ? Math.min(dt,a.activeFor) : dt);
+  if (a.retiring && a.retiring.getEffectiveWeight()===0) {
+    a.retiring.stop();
+    a.retiring=null;
+  }
   if (a.mazeActions && !(a.animatedMaze && a.mazeStyle==='moon')) settleMazeActor(a,dt);
   a.activeFor = Math.max(0,a.activeFor - dt);
   updateThunderSpear(a.weapon, hero.mesh, mode, dt);

@@ -1,0 +1,11 @@
+{
+  "id": "welded-mesh-rig-qa",
+  "date": "2026-12-28",
+  "title": "核准高模無裂縫減面、單次綁骨與動作證據",
+  "source": "https://github.com/littlebow11549/skill-library/blob/99ad33772d8574f4e302fa4771f68adf44882b71/notes/games/handoffs/2026-12-28-welded-mesh-rig-qa.md",
+  "use": " AR-112 燭龍、嚴烈、礦工、核心守衛四款候選，28 段 GLB 動作；面數與權重、52°重新匯入、每段影片、腳底／配件高度驗證已交，尚未遊戲接入與真機測試。其他遊戲只評估新3D需求，不重做核准2D/3D。 ",
+  "tags": "無盡之戰 骨架 3D 動作 驗收 ",
+  "status": "筆記",
+  "file": "",
+  "sha256": ""
+}

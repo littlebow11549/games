@@ -1,5 +1,7 @@
 # 美術需求單（給 GPT）
 
+[AR-117 無盡之戰：過場成年石破與戰鬥美術複核](2026-12-29_endless-war_consistency.md)
+
 [AR-076 無盡之戰：守護獸 3D 模型 5 隻](2026-12-25_war-guardian-beasts.md)
 
 [AR-073 無盡之戰：六位角色的守護獸魔法陣](2026-12-25_war-magic-circles.md)
