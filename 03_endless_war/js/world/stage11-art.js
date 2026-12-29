@@ -1,7 +1,7 @@
 import { auditOn, detailMaterial } from './scene-audit.js';
 import { auditSource } from './terrain-art.js';
 import { startPose, soleSamples, supportFoot } from './pose-transition.js';
-import { auditMotion, capturePose, discardPose, advancePose, polishMotion, settleMazeActor } from './hero-pose.js';
+import { repairHeroSkin, auditMotion, capturePose, discardPose, advancePose, polishMotion, settleMazeActor } from './hero-pose.js';
 import { lightHero, spiritInk } from '../combat/spirit-effects.js';
 import { castClips,castCue } from './cast-motion.js';
 // Optional 1-1 visual layer. The dungeon, collision, input and combat still own gameplay.
@@ -503,6 +503,7 @@ export function enableHero(hero, data, review = false, motion = false, candidate
   if (!m.userData.artHero && data) {
     const model = clone(data.scene);
     if (data.mazeStyle && !fitMazeBody(model,hero.def.stats.height)) return;
+    if (candidate) repairHeroSkin(model,hero.id);
     const rock = data.mazeStyle==='rock', shell = rock ? mountShield(model, data.shell) : null;
     setMeshFlags(model, () => true);
     model.name = 'Stage11Hero_' + hero.id;

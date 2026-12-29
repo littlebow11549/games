@@ -99,7 +99,7 @@ function plan(row,fx,ink,camera){
   const x=p.len?-p.len*.44:0;
   frame(p.len?Math.max(19,p.len+9):Math.max(15,(p.r||7)*2.55),1.15,.68);
   h.x=x;
-  ink.ultimate({ids:row.ids,x,z:0,fx:1,fz:0,params:p},foes);
+  ink.ultimate({ids:row.ids,x,z:0,fx:1,fz:0,params:p,auditReview:row.auditReview},foes);
   if(hero==='shipo')rock.fortress(h,p);
   if(hero==='baizhi')ink.heal(h,6,1.28,'storm');
   duration=2.65;break;

@@ -91,3 +91,31 @@ nav .trial{margin-left:auto;color:var(--green)}
   .progress{width:44%}
 }
 @media(max-width:360px){.brand{font-size:14px;gap:2px}.brand img{height:24px;width:24px}.files button{padding:7px 6px}}
+nav .new{color:var(--green)}
+.revisions #grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,510px),1fr));gap:20px}
+.revision .choices{display:flex;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.choices button{flex:1;border-radius:0;border:0;padding:9px;font-size:14px;color:var(--dim)}
+.choices [aria-pressed=true]{background:#173636;color:var(--green);font-weight:750}
+.revision[data-side=left] .player>.slot:last-child,.revision[data-side=right] .player>.slot:first-child{display:none}
+.revision .player>.slot{flex:1 0 0;min-width:0}
+.revision .player>.slot+.slot{border-left:1px solid #465468}
+.revision .player>.slot:last-child span{color:var(--green)}
+.revision .media{aspect-ratio:auto;height:clamp(180px,19vw,300px)}
+.revision.art .media{height:clamp(265px,33vw,480px)}
+.revision:not(.art):is([data-side=left],[data-side=right]) .media{height:auto;aspect-ratio:1.6}
+.revision .description{min-height:0}
+.revision .previous{color:#d0dee9;white-space:pre-wrap;border-left:2px solid #677790;padding:5px 9px;margin:8px 0;font-size:14px;overflow-wrap:anywhere}
+dialog .revision .media{height:min(47dvh,44vw)}
+dialog .revision.art .media{height:63dvh}
+.revision .slot img{cursor:zoom-in}
+@media(max-width:800px){
+  nav .trial{grid-column:1/-1;padding:6px 0}
+  .revision .media,dialog .revision .media{height:clamp(152px,45vw,250px)}
+  .revision.art .media,dialog .revision.art .media{height:clamp(250px,79vw,410px)}
+  .revision.art:is([data-side=left],[data-side=right]) .media{height:54dvh}
+  dialog .revision .row{flex-wrap:wrap}
+}
+
+.revision.art .media,dialog .revision.art .media{height:auto;aspect-ratio:4}
+.revision.art:is([data-side=left],[data-side=right]) .media{height:auto;aspect-ratio:2}
+@media(max-width:800px){.revision.art .player{flex-direction:column}.revision.art .media,dialog .revision.art .media{aspect-ratio:1}.revision.art .player>.slot+.slot{border-left:none;border-top:1px solid var(--line)}}

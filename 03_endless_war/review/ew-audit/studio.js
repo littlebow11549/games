@@ -1,4 +1,6 @@
-import { mount } from './fx/player.js?v=2';
+import {birdProof} from './revisions/bird.js';
+import { mount, mountComparison } from './fx/player.js?v=3';
+import { makeRevisions, attachTools } from './revisions/round3.js';
 
 const $ = s => document.querySelector(s);
 async function list(path) {
@@ -10,9 +12,13 @@ const [fx,art]=await Promise.all([list('fx'),list('art')]).catch(e=>{
   $('#notice').textContent='清單載入失敗，請重新整理。'+e.message;
   throw e;
 });
-const all=fx.concat(art), byId=new Map(all.map(i=>[i.id,i]));
+const revisions=makeRevisions(fx,art);
+const all=fx.concat(art,revisions), byId=new Map(all.map(i=>[i.id,i]));
 const key='ew.studio.1', labels={todo:'待審',pass:'通過',fix:'需調整'};
 const section={
+  pilot:['畢方 · 大招試稿','ART   /   01',revisions.filter(i=>i.url),'原圖在左，試稿在右。手機由上往下對照。可切換原版與修訂，也可開啟<a target="_blank" href="revisions/art/mirror_sunburst.webp">破曉風格參考 ↗</a>。'],
+  fixes:['特效複審','REVIEW   /   03',revisions.filter(i=>!i.url),'左原版、右修訂版。兩邊同步播放，這輪獨立評分。 <a href="revisions/compare.mp4">半速比對影片 ↗</a>　<a href="../../?auditReview=3&amp;lang=zh-Hant" target="_blank" rel="noopener">試玩特效 ↗</a>　<a href="#recheck">相柳小招複核</a>'],
+  recheck:['單項複核','REVIEW   /   01',fx.filter(i=>i.id==='kaiju-xiangliu-small'),'相柳小招沿用原版。這裡與「全部特效」共用同一筆評分和備註。'],
   fresh:['本輪新增特效','FX   /   NEW',fx.filter(i=>i.fresh),'新增的獨立預覽會在這裡集中顯示。與全部特效共用通過、需調整及備註紀錄。'],
   fx:['特效檢視','FX',fx,'自動循環播放可見項目。遊戲模組以固定機位重播，模擬走位、片段與原始素材各自標註。點 ⤢ 放大檢查。'],
   risk:['插畫疑慮','ART DIRECTION',art.filter(i=>i.risk),'依角色輪廓、描線、材質、光色和相鄰鏡頭篩選。列入疑慮只是建議，審核狀態由你決定。'],
@@ -41,6 +47,7 @@ function progress(){
 function loadPage(){
   mode=Object.hasOwn(section,location.hash.slice(1))?location.hash.slice(1):'fx';
   const [title,tag,data,guide]=section[mode];items=data;
+  document.body.classList.toggle('revisions',mode==='fixes'||mode==='pilot');
   if(dlg.open)dlg.close();
   $('#title').textContent=title;$('#guide').innerHTML=guide;$('#chapter').textContent='ENDLESS WAR   /   '+tag;
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+mode));
@@ -79,8 +86,25 @@ function playArt(el,i){
     box.append(a);el.append(box);
     if(label){const tag=document.createElement('span');tag.textContent=label;box.append(tag)}
   }
+  if(i.baseId && i.alt){
+    const [base,layer]=el.querySelectorAll('img'),link=el.closest('article').querySelector('.source');
+    const a=layer.parentElement;
+    a.removeAttribute('href');link.removeAttribute('href');link.textContent='試稿載入中…';
+    layer.style.visibility='hidden';
+    Promise.all([base.decode(),layer.decode()]).then(()=>{
+      if(!a.isConnected)return;
+      const proof=birdProof(base,layer);
+      proof.setAttribute('aria-label',i.name);layer.replaceWith(proof);
+      proof.toBlob(blob=>{
+        if(!a.isConnected||!blob)return;
+        a.href=link.href=URL.createObjectURL(blob);link.textContent='開啟試稿原尺寸 ↗';
+        url=a.href;
+      });
+    }).catch(()=>{if(a.isConnected)link.textContent='試稿未載入，請重新整理。'});
+  }
+  let url;
   const apply=fn=>videos.forEach(fn);
-  return Object.assign(()=>apply(v=>{v.pause();v.removeAttribute('src');v.load()}),{
+  return Object.assign(()=>{if(url)URL.revokeObjectURL(url);apply(v=>{v.pause();v.removeAttribute('src');v.load()})},{
     pause:(p=true)=>apply(v=>p?v.pause():v.play().catch(()=>{})),speed:n=>apply(v=>v.playbackRate=n),
     replay:()=>apply(v=>{v.currentTime=0;v.play().catch(()=>{})})
   });
@@ -89,7 +113,7 @@ function start(el){
   if(active.has(el)||!el.isConnected)return;
   const i=byId.get(el.closest('article').dataset.id);
   try{
-    const p=i.url?playArt(el,i):mount(el,i);
+    const p=i.url?playArt(el,i):i.baseId?mountComparison(el,i):mount(el,i);
     active.set(el,p);p.speed(speed);p.pause(paused);
   }catch(e){el.textContent='無法播放，請重試或開啟來源。';console.error(i.id,e)}
 }
@@ -135,6 +159,7 @@ function card(i,detail=false){
   const note=get('textarea');note.value=record(i).note;
   note.setAttribute('aria-label',i.name+'備註');if(i.url)note.placeholder='備註，例如肩甲與上一幕不同…';
   note.oninput=()=>{save(i,{note:note.value});refresh(i)};
+  if(i.baseId)attachTools(a,i,record(byId.get(i.baseId)));
   return a;
 }
 function render(){
@@ -173,7 +198,7 @@ $('#pause').onclick=()=>{paused=!paused;playback()};$('#slow').onclick=()=>{spee
 document.addEventListener('visibilitychange',playback);
 function download(text,ext,mime){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));
-  a.download='EW-review-'+new Date().toISOString().slice(0,10)+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  a.download=(mode==='fixes'||mode==='pilot'?'EW-review-v3-':'EW-review-')+new Date().toISOString().slice(0,10)+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 $('#save').onclick=()=>download(JSON.stringify({schema:key,records:values},null,2),'json','application/json');
 $('#csv').onclick=()=>{

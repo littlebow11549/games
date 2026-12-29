@@ -44,6 +44,80 @@ function lightning(root) {
   };
 }
 
+// EW-AUDIT.3.3. High gradients at the small beast's shoulder plates and
+// Paoxiao's neck/rib cage stretch short edges when the bones diverge.
+// Diffuse only across connected triangles, joining exact UV duplicates.
+// Keep the jaw, feet, fingers, accessories and the bind geometry untouched.
+const softened = new WeakMap();
+function softenSeams(mesh,key) {
+  const source=mesh.geometry;
+  if(softened.has(source)){mesh.geometry=softened.get(source);return}
+  const {position:p,skinIndex:j,skinWeight:w}=source.attributes;
+  const names=key==='mini'?/^(Basin|Plate|Humerus[LR]|Cuff[LR])$/:/^(barrel|lumbar|thorax|neck|mane|skull|upper[LR])$/;
+  const allowed=mesh.skeleton.bones.flatMap((b,i)=>names.test(b.name)?[i]:[]);
+  const size=allowed.length;
+  const points=new Map(), vertices=[];
+  for(let i=0;i<p.count;i++){
+    const id=p.getX(i)+','+p.getY(i)+','+p.getZ(i);
+    if(!points.has(id)){
+      const weights=new Float64Array(size);
+      let pinned=false;
+      for(let k=0;k<4;k++){
+        const bone=j.getComponent(i,k), value=w.getComponent(i,k);
+        if(!value)continue;
+        const slot=allowed.indexOf(bone);
+        if(slot<0)pinned=true;
+        else weights[slot]=value;
+      }
+      points.set(id,{weights,pinned,at:new T.Vector3().fromBufferAttribute(p,i),adj:new Map()});
+    }
+    vertices.push(points.get(id));
+  }
+  const index=source.index;
+  for(let i=0;i<index.count;i++){
+    const a=vertices[index.getX(i)],b=vertices[index.getX(i%3===2?i-2:i+1)];
+    if(a.pinned||b.pinned||a===b)continue;
+    const weight=1/a.at.distanceToSquared(b.at);
+    a.adj.set(b,weight);b.adj.set(a,weight);
+  }
+  const movable=Array.from(points.values()).filter(v=>v.adj.size);
+  for(const v of movable){
+    v.next=new Float64Array(size);
+    const total=[...v.adj.values()].reduce((a,b)=>a+b,0);
+    v.links=Array.from(v.adj,([other,factor])=>({other,w:.56*factor/total}));
+  }
+  // Wider shoulder plate junctions need more iterations than neck seams.
+  const passes=key==='mini'?12:5;
+  for(let pass=0;pass<passes;pass++){
+    for(const v of movable){
+      for(let k=0;k<size;k++)v.next[k]=.44*v.weights[k];
+      for(const {other,w} of v.links){
+        for(let k=0;k<size;k++)v.next[k]+=w*other.weights[k];
+      }
+    }
+    for(const v of movable){
+      const old=v.weights;v.weights=v.next;v.next=old;
+    }
+  }
+  const copy=source.clone(), {skinIndex,skinWeight}=copy.attributes;
+  vertices.forEach((v,i)=>{
+    if(!v.adj.size)return;
+    const list=allowed.map((bone,k)=>[bone,v.weights[k]]).sort((a,b)=>b[1]-a[1]).slice(0,4);
+    const sum=list.reduce((acc,item)=>acc+item[1],0);
+    for(let k=0;k<4;k++){
+      skinIndex.setComponent(i,k,list[k]?.[0]??0);
+      skinWeight.setComponent(i,k,(list[k]?.[1]??0)/sum);
+    }
+  });
+  softened.set(source,copy);
+  mesh.geometry=copy;
+}
+
+export function softenBeastSkin(root,key) {
+  if(key!=='mini'&&key!=='pao')return;
+  root.traverse(obj=>{if(obj.isSkinnedMesh)softenSeams(obj,key)});
+}
+
 const clamp=x=>Math.max(0,Math.min(1,x));
 export function make(key,fallback,candidate=auditMotion) {
   const asset=assets.get(key);
@@ -51,6 +125,7 @@ export function make(key,fallback,candidate=auditMotion) {
   const root=clone(asset.scene);
   root.name='Tripo4_'+key;
   root.traverse(obj=>{if(obj.isSkinnedMesh)obj.frustumCulled=false});
+  if(candidate)softenBeastSkin(root,key);
   const mixer=new T.AnimationMixer(root);
   const actions=Object.fromEntries(asset.animations.map(clip=>{
     const action=mixer.clipAction(clip);

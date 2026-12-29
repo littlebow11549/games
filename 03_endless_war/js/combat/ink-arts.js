@@ -1,4 +1,5 @@
 // 各角色招式、合力技與敵人的疊加特效編排；元件與繪製在 ink-fx.js。
+import { tidalSurge } from './tidal-surge.js';
 import { InkFx, INK, inkPal, circleOn, CIRCLES } from './ink-fx.js';
 
 const TAU = Math.PI * 2;
@@ -110,9 +111,9 @@ export class InkArts extends InkFx {
   }
 
   // ---------- 白芷 ----------
-  foxfire(x, z, foes, r, seal = true) {
+  foxfire(x, z, foes, r, seal = true, tails = true) {
     this.dim(.66, .55, .5); this.star('jade', x, 1.1, z, 2.4, { life: .3, n: 13 }); if (seal) this.sigil('jade', x, z, Math.min(4.6, r), 1.3);
-    this.ring('jade', x, z, r * .7, { life: .6 }); this.tails(x, z, 9, 4.6, { life: 1.15, fat: .34 });
+    this.ring('jade', x, z, r * .7, { life: .6 }); if (tails) this.tails(x, z, 9, 4.6, { life: 1.15, fat: .34 });
     foes.slice(0, 8).forEach((f, i) => {
       const at = .16 + i * .05;
       this.add(INK.FEATHER, 'jade', { x, y: 2.2, z, axis: [f.x - x, -1.3, f.z - z], w: .6, life: .34, at, misc: [i % 2 ? .4 : -.4, 6, 0, 0], step: 18 });
@@ -278,25 +279,51 @@ export class InkArts extends InkFx {
     for (const [d, k, vy] of [[.7, .84, .9], [.95, .56, 1.7]]) this.sigil(pal, x, z, r * k, 1.15, { at: at + d, y: .15, vy, dir, misc: [1.15 / .9, n, slot, 1] });
     for (let i = 0; i < 26; i++) { const a = i * 2.4, q = r * this.span(.55, 1); this.add(INK.SHARD, pal, { x: x + Math.sin(a) * q, y: .1, z: z + Math.cos(a) * q, vy: this.span(1.6, 3.4), vx: this.span(-.3, .3), vz: this.span(-.3, .3), w: this.span(.035, .06), h: this.span(.28, .55), along: true, life: this.span(.7, 1.2), at: at + this.span(.35, 1.7) }); }
   }
+  update(dt) {
+    super.update(dt);
+    if (this.surge && !this.surge.step(dt)) this.clearSurge();
+  }
+  clearSurge() {
+    this.surge?.dispose();
+    this.surge = null;
+  }
+  clear() {
+    this.clearSurge();
+    super.clear();
+  }
+  outgoingWater(x,z,dir,len,w,bond) {
+    this.clearSurge();
+    this.surge = tidalSurge(this,x,z,dir,len,w,bond);
+    this.dim(.58,.5,.45);
+    return true;
+  }
   ultimate(b, foes) {
     if (this.reduce()) return false;
     const { ids, x, z, fx, fz, params: p } = b, dir = { x: fx, z: fz }, has = (...n) => n.every((i) => ids.includes(i));
+    // Only the six requested casts. Leave approved pairs, beast forms,
+    // common skills and free-standing wing/tail layers alone.
+    const review = b.auditReview ?? (typeof location !== 'undefined' &&
+      new URLSearchParams(location.search).get('auditReview') === '3');
+    const revise = review === 3 || review === true;
     const near = (r) => foes.filter((f) => !f.dead && Math.hypot(f.x - x, f.z - z) <= r);
     // 白芷與月璃的編排自帶聖印；有守護獸法陣時改用法陣，不再疊聖印。
     const ready = (id) => circleOn(id) && !!this.circleSlot(id), own = (id) => (id !== 'baizhi' && id !== 'yueli') || ready(id);
     if (ids.length === 1) {
       if (own(ids[0])) this.guardian(ids[0], x, z);
-      if (has('baizhi')) return this.foxfire(x, z, near(10), 6, !ready('baizhi'));
+      if (revise && has('weiyan')) return this.phoenix(x,z,p.r,false);
+      if (revise && has('hailan')) return this.outgoingWater(x,z,dir,p.len,p.w,false);
+      if (has('baizhi')) return this.foxfire(x, z, near(10), 6, !ready('baizhi'), !revise);
       if (has('yueli')) return this.miracle(x, z, 4.6, !ready('yueli'));
       return super.ultimate(b, foes);
     }
     ids.forEach((id, i) => { if (own(id)) this.guardian(id, x, z, i ? 2.9 : 4.6, i * .1); });
-    if (has('weiyan', 'shenting')) { this.phoenix(x, z, p.r * .8); return this.thunder(x, z, near(p.r).slice(0, 5), p.r); }
-    if (has('shenting', 'baizhi')) { this.foxfire(x, z, near(p.r).slice(0, 4), p.r, !ready('baizhi')); return this.thunder(x, z, near(p.r).slice(0, 5), p.r); }
+    if (has('weiyan', 'shenting')) { this.phoenix(x, z, p.r * .8, !revise); return this.thunder(x, z, near(p.r).slice(0, 5), p.r); }
+    if (has('shenting', 'baizhi')) { this.foxfire(x, z, near(p.r).slice(0, 4), p.r, !ready('baizhi'), !revise); return this.thunder(x, z, near(p.r).slice(0, 5), p.r); }
     if (has('yueli', 'weiyan')) { this.miracle(x, z, p.r * .72, !ready('yueli')); return this.phoenix(x, z, p.r); }
     if (has('weiyan', 'baizhi')) return this.twinFire(x, z, dir, p.len, p.w);
     if (has('hailan', 'shipo')) {
-      this.tide(x, z, dir, p.len, p.w);
+      if (revise) this.outgoingWater(x,z,dir,p.len,p.w,true);
+      else this.tide(x, z, dir, p.len, p.w);
       for (let i = 1; i < 5; i++) { const d = p.len * i / 5; this.crack('earth', x + dir.x * d, z + dir.z * d, p.w * .5, { at: i * .08, n: 8 }); this.sparks('earth', x + dir.x * d, .4, z + dir.z * d, 6, 8, { at: i * .08, scale: 1.7, up: 1.5 }); }
       return true;
     }

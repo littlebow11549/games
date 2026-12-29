@@ -1,0 +1,92 @@
+[
+  {
+    "id": "weiyan",
+    "bones": 65,
+    "vertices": 7160,
+    "changed": 377,
+    "error": 5.21540641784668e-8,
+    "frames": 84,
+    "before": 53.98,
+    "after": 34.74,
+    "originalEdge": [
+      2999,
+      2525
+    ],
+    "sameEdgeAfter": 0.17
+  },
+  {
+    "id": "shenting",
+    "bones": 65,
+    "vertices": 6808,
+    "changed": 0,
+    "error": 5.21540641784668e-8,
+    "frames": 84,
+    "before": 13.69,
+    "after": 13.69,
+    "originalEdge": [
+      5654,
+      5938
+    ],
+    "sameEdgeAfter": 13.69
+  },
+  {
+    "id": "baizhi",
+    "bones": 65,
+    "vertices": 7354,
+    "changed": 0,
+    "error": 5.21540641784668e-8,
+    "frames": 84,
+    "before": 11.66,
+    "after": 11.66,
+    "originalEdge": [
+      549,
+      130
+    ],
+    "sameEdgeAfter": 11.66
+  },
+  {
+    "id": "yueli",
+    "bones": 65,
+    "vertices": 22048,
+    "changed": 326,
+    "error": 4.470348358154297e-8,
+    "frames": 84,
+    "before": 37.83,
+    "after": 9.66,
+    "originalEdge": [
+      6166,
+      6164
+    ],
+    "sameEdgeAfter": 0
+  },
+  {
+    "id": "hailan",
+    "bones": 65,
+    "vertices": 21906,
+    "changed": 3036,
+    "error": 4.470348358154297e-8,
+    "frames": 84,
+    "before": 23.29,
+    "after": 14.28,
+    "originalEdge": [
+      7620,
+      7618
+    ],
+    "sameEdgeAfter": 0.16
+  },
+  {
+    "id": "shipo",
+    "bones": 65,
+    "vertices": 9733,
+    "changed": 206,
+    "error": 4.470348358154297e-8,
+    "frames": 105,
+    "before": 18.62,
+    "after": 11.53,
+    "originalEdge": [
+      3280,
+      3282
+    ],
+    "sameEdgeAfter": 9.11
+  }
+]

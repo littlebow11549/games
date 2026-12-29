@@ -1,5 +1,7 @@
 # 美術需求單（給 GPT）
 
+[AR-119 無盡之戰｜畢方大招單張試稿](2026-12-29_endless-war_revision3.md)
+
 [AR-118 無盡之戰：三維場景材質](2026-12-29_endless-war_surfaces.md)
 
 [AR-117 無盡之戰：過場成年石破與戰鬥美術複核](2026-12-29_endless-war_consistency.md)

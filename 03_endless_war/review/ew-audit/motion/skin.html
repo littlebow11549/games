@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>無盡之戰｜關節與蒙皮複查</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{background:#0b1019;color:#e7f1ff;max-width:1010px;margin:0 auto;font:16px/1.68 system-ui,sans-serif;padding:20px}nav,header{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}h1{font-size:clamp(24px,5vw,36px);margin:24px 0 6px}h2{font-size:19px;margin:0}a,b{color:#87f4dd}strong{color:#ffd783}small,p{color:#b6c8df}section{margin:20px 0 42px;border-top:1px solid #354556;padding-top:18px}img{display:block;width:100%;height:auto;background:#142235}figure{margin:12px 0}figcaption{display:grid;grid-template-columns:1fr 1fr;text-align:center;background:#172336;padding:8px 0}p{margin:10px 0}header a{font-size:14px} @media print{body{padding:0}section{break-inside:avoid;margin:12px 0}img{max-height:66vh;object-fit:contain}nav{display:none}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<nav><a href="./?bones=1">← 骨架與慢動作</a><a href="../../../?auditMotion=1&amp;lang=zh-Hant">試玩動作修正 ↗</a></nav>
+<h1>關節與蒙皮複查</h1>
+<p>取自遊戲 3D 模型的同姿勢對照。左邊為原版，右邊為試玩版。六名主角共取樣 75 條指令、525 個時間點。「最大拉長」是網格單邊相對綁定姿勢增加的長度，取全身最高值。點圖可放大。</p>
+<main></main>
+<script type="module">
+const main=document.querySelector('main');
+const heroes=await fetch('skin.json').then(r=>r.json());
+function show(id,title,description,link){
+ const el=document.createElement('section');el.id=id;
+ el.innerHTML='<header><h2>'+title+'</h2><a href="'+link+'">查看動作 ↗</a></header><p>'+description+'</p><figure><figcaption><strong>原版</strong><b>修正候選</b></figcaption><a href="skin/'+id+'.png"><img alt="'+title+'" src="skin/'+id+'.png"></a></figure>';
+ main.append(el);
+}
+for(const [id,name,note] of [
+ ['weiyan','衛焰 · 大腿','右拇指牽動大腿的邊已降至 0.17 公分。腋下仍有拉伸。'],
+ ['yueli','月璃 · 腰飾','二段普攻時，減少右手指將腰飾扯向前方的情形。'],
+ ['hailan','海瀾 · 腰罐','合體時，讓腰掛配件脫離前臂牽引。'],
+ ['shipo','石破 · 領口','右拳時調整頭肩交界。後領仍有小折角。']
+]){
+ const r=heroes.find(o=>o.id===id);
+ show(id,name,'最大拉長 <b>'+r.before+' → '+r.after+' 公分</b>。'+note,'./?hero='+id+'&bones=1');
+}
+show('comparison','燭龍、巨獸 · 模型對照','燭龍從夜間回到白天，30 幀後眼瞼殘留由 0.975 回到 0。第二、三排是小型巨獸與狍鴞。','./?file=tripo4/mini.glb&bones=1');
+show('strain','燭龍眼部與巨獸拉伸熱圖','頂排為燭龍眼部，下兩排以黃、紅標記超過原長 1.45 倍、2 倍的位置，僅供檢查。近景超過 2 倍的樣本，小型巨獸 21,382 → 6,372，狍鴞 1,966 → 664。兩者仍有局部拉伸。','./?file=tripo4/pao.glb&bones=1');
+</script></html>
