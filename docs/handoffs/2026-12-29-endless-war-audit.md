@@ -94,6 +94,8 @@ Chromium 桌面及 390 像素視窗，搜尋、篩選、放大、翻頁、備註
 
 最新指示停止其他插畫、只動石破，完成後上正式。前節歷史候選狀態由本節取代。保留畢方完整原圖，移除試稿入口。石破透明頭像、5-2 右側臉髮局部合成，對照在 [石破更新](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/?v=20261229r31#pilot)。[十組特效](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/?v=20261229r31#fixes) 與[角色和巨獸](https://littlebow11549.github.io/games/03_endless_war/review/ew-audit/motion/skin.html) 的右欄為本輪正式版本。原本標示候選的影片及 PDF 為歷史驗證證據。六主角動作、四人蒙皮、燭龍與四獸控制器預設啟用，其他人物及場景仍沿用舊設定。?auditReview=0 或 ?auditMotion=0 供追溯，正式版不需參數。沒有改動戰鬥傷害、介面尺寸或付費服務。交付後仍需確認實體裝置效能、關節殘留拉伸。627 項 604 過，23 項舊失敗名單相同，檢視台重測 238 筆均保留。
 
+[正式遊戲](https://littlebow11549.github.io/games/03_endless_war/?v=20261229r31&lang=zh-Hant) 已於 aa0e5278 更新，合併至 e28668ff 後 [GitHub Pages 部署成功](https://github.com/littlebow11549/games/actions/runs/52447795398)。公開入口顯示 20261229r31，23 個檔案回讀逐位元組相同，含 22 筆本次網頁與資源及畢方原版對照。[石破比對](ew-audit-r3/EW-Shipo-Release.png) · [關節複查](ew-audit-r3/EW-Rig-Release.pdf)。
+
 ## 貼到新對話
 
 接手 littlebow11549/games 無盡之戰 EW-AUDIT。先 fetch 預設分支，讀 AGENTS.md、game-library/README.md、03_endless_war/PLAN.md 及本交接最後一節。20261229r31 正式更新，插圖只調整石破，畢方不改。延續實體手機與模型關節驗收，勿重生 Tripo 或另扣點。

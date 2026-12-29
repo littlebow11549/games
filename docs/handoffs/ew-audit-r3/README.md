@@ -7,3 +7,9 @@
 每人兩輪各 156 步，切換動作的幀號、動作、連段編號與位置（小數四位）相同。候選版逐步測得蒙皮未低於地平面。試玩完整關卡與使用者驗收仍待進行。此段測不同版本整體行為，單獨關節修正另見 [對照 PDF](../../../03_endless_war/review/ew-audit/motion/skin/review.pdf)。
 
 重跑可另行複製腳本及相關目錄，避免改寫歷史影片。站根為 03_endless_war，執行 node gameplay.cjs http://127.0.0.1:8069 後用 bash join.sh 串接，需 Chromium、Playwright、ffmpeg、Noto CJK 字型。原尺寸無聲影片各六支在 play/。
+
+## 20261229r31 正式回歸
+
+[石破更新前後](EW-Shipo-Release.png) · [角色與巨獸同姿勢對照](EW-Rig-Release.pdf)
+
+正式版取消右欄的 auditMotion 與 auditReview 參數，左欄設為 auditMotion=0 及 auditReview=0，移除錄影後再跑原有時序、骨架與指令檢查。六人結果與 play/run.json 完全相同。巨獸近遠取樣也與檢視版的 beasts.jsonl 相同。此為 Chromium 的 1-1 固定輸入與隔離模型測試。仍須真機試玩及造型驗收。左欄指前版本，右欄指正式更新。
