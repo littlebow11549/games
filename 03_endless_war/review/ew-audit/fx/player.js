@@ -1,6 +1,6 @@
 // 單一離屏 WebGL 畫布共享所有同時播放中的卡片。圖集、影片與 UI 不需 WebGL。
 import * as THREE from 'three';
-import {createStage} from './stage.js';
+import {createStage} from './stage.js?v=3';
 import {paintFire} from '../../../js/ui/title-fire.js';
 import {createStrike} from '../../../js/ui/strike.js';
 const asset=rel=>new URL('../../../'+rel,import.meta.url).href;
@@ -42,6 +42,7 @@ function fit(ctx,img,aspect,sx=0,sy=0,sw=img.width,sh=img.height){
 async function layer(row,surface){
  const ctx=surface.getContext('2d',{alpha:false}), w=surface.width,h=surface.height;
  backdrop(ctx);
+ if(row.type==='kaiju' && row.revision===3)return (await import('../../../js/kaiju/duel-review.js')).reviewLayer(row.move,surface);
  if(row.type==="extra")return (await import("./extras.js")).makeExtra(row,surface,asset);
  if(row.type==='atlas'){
   const im=await loadImage(row.source);
@@ -147,4 +148,40 @@ export function mount(container,row){
   speed(v){if(Number.isFinite(v)&&v>0)ctl.rate=v},
   replay(){player?.reset();ctl.first=true;ctl.paused=false;wake()}
  });
+}
+
+// Build both sides before advancing either clock. A single controller means
+// simultaneous start, pause, speed changes, and disposal even on slow devices.
+export function mountComparison(container,item) {
+  let dead=false, pair=[];
+  const surfaces=['原版','修訂版'].map(label=>{
+    const box=document.createElement('div');box.className='slot';
+    const canvas=view(box,'canvas');canvas.width=448;canvas.height=280;
+    const tag=document.createElement('span');tag.textContent=label;
+    box.append(tag);container.append(box);return canvas;
+  });
+  const ctl={first:true,paused:false,rate:1,ready:false,
+    render(dt){for(const side of pair)side.frame(dt)},
+    fail(error){
+      active.delete(ctl);console.error(item.id,error);
+      if(!dead)container.textContent='載入失敗，請重新整理或檢查 WebGL。';
+    }
+  };
+  const jobs=surfaces.map((canvas,i)=>layer({...item,id:item.baseId,revision:i*3,auditReview:i*3},canvas));
+  Promise.allSettled(jobs).then(results=>{
+    pair=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
+    const problem=results.find(r=>r.status==='rejected');
+    if(dead||problem){
+      pair.forEach(s=>s.close?.());pair=[];
+      if(!dead)ctl.fail(problem.reason);
+      return;
+    }
+    ctl.ready=true;active.add(ctl);wake();
+  });
+  function dispose(){dead=true;active.delete(ctl);pair.forEach(s=>s.close?.());pair=[]}
+  return Object.assign(dispose,{
+    pause(p=true){ctl.paused=p;ctl.last=performance.now();wake()},
+    speed(n){ctl.rate=n},
+    replay(){pair.forEach(s=>s.reset?.());ctl.first=true;ctl.paused=false;wake()}
+  });
 }

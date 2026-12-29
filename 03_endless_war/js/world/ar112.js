@@ -124,12 +124,18 @@ export function zhulong(candidate=auditMotion) {
   const keep = () => lids.map(b => [b.position.clone(), b.quaternion.clone(), b.scale.clone()]);
   r.pose({ close_eyes: [1, 1] }); const shut = keep();
   r.pose({ open_eyes: [1, 1] });
+  // The mixer skips writes on constant channels. Keep the unmodified lid
+  // transforms so last frame's night overlay cannot feed back into this one.
+  const rawLids = candidate ? keep() : null;
   let drop = 0, heat = 0, step = 0, clock = 0, hurt = 0;
   return {
     root: r.root, head: bones.head, eyes: lids, rig: r,
     animate(f, dt, time, night, still) {
       f.mesh.scale.y = 1;
       bridge?.enter(f.down?'down':/^(windup|multi|recover)$/.test(f.state)?f.atk?.id:'free');
+      rawLids?.forEach(([p,q,s],i) => {
+        const b=lids[i]; b.position.copy(p); b.quaternion.copy(q); b.scale.copy(s);
+      });
       drop = f.down ? Math.min(1, drop + dt / acts.death.getClip().duration) : 0;
       const p = blow(f), busy = Math.min(1, p * 9, (1 - p) * 6), v = speed(f, dt), id = f.atk?.id ?? '';
       const big = /gaze|coil|daynight/.test(id), fall = Math.min(1, drop * 8);
@@ -141,6 +147,9 @@ export function zhulong(candidate=auditMotion) {
       r.pose({
         idle: [(clock / acts.idle.getClip().duration) % 1, rest * (1 - busy) * (1 - walk) * (1 - ache)], move: [step, rest * (1 - busy) * walk * (1 - ache)],
         [big ? 'skill' : 'attack']: [p, rest * busy], hit: [1 - Math.max(0, hurt), rest * ache], death: [drop, fall],
+      });
+      rawLids?.forEach(([p,q,s],i) => {
+        const b=lids[i]; p.copy(b.position); q.copy(b.quaternion); s.copy(b.scale);
       });
       const close = f.down ? 1 : night * (1 - .85 * busy);
       lids.forEach((b, i) => { b.position.lerp(shut[i][0], close); b.quaternion.slerp(shut[i][1], close); b.scale.lerp(shut[i][2], close); });

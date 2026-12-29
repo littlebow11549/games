@@ -654,12 +654,12 @@ export class InkFx {
     this.add(INK.SHARD, pal, { x: x + Math.sin(a) * r, y: this.span(.2, 2.2), z: z + Math.cos(a) * r, vx: -Math.sin(a) * r * 4.2, vz: -Math.cos(a) * r * 4.2, vy: .4, w: .09, h: .95, along: true, life: .22 });
     if (this.rnd() < .5) this.add(pal === 'water' ? INK.SPLASH : INK.FLAME, pal, { x: x + Math.sin(a) * .7, y: .4, z: z + Math.cos(a) * .7, vy: 2.4 + t * 2, size: .4 + t * .35, life: .32, misc: [5, 0, 0, 0], step: 18 });
   }
-  phoenix(x, z, r) {
+  phoenix(x, z, r, wings = true) {
     if (this.reduce()) return false;
     this.blast('weiyan', x, z, r, { big: 1.3 }); this.dim(.68, .42, .5);
     this.crack('fire', x, z, r, { n: 13, life: 1.7 }); this.ring('fire', x, z, r * 1.12, { life: .62, at: .1, thick: .18 });
     // 雙翼：由內而外展開的長羽，尾端上揚。
-    for (const s of [-1, 1]) for (let layer = 0; layer < 2; layer++) for (let i = 0; i < 8 - layer * 2; i++) {
+    if (wings) for (const s of [-1, 1]) for (let layer = 0; layer < 2; layer++) for (let i = 0; i < 8 - layer * 2; i++) {
       const k = i / (7 - layer * 2), a = .02 + k * 1.02, len = (5.3 - k * 2.5) * (layer ? .6 : 1);
       this.add(INK.FEATHER, 'fire', { x: x + s * .35, y: 1 + k * .25, z: z - .55 + layer * .12, axis: [s * Math.cos(a) * len, Math.sin(a) * len * .8 + .2, -Math.sin(a) * len * .5], w: layer ? .5 : .66, life: .82 - k * .12, at: .05 + (1 - k) * .07 + layer * .03, misc: [-s * .42, 7, 0, 0], step: 20, bias: .5 });
     }

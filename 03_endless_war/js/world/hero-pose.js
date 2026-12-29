@@ -130,3 +130,82 @@ export function polishMotion(source) {
   }
   return clip;
 }
+
+// EW-AUDIT.3.3. Bind-space components of the approved meshes. Restrict the
+// flood fill to the lower body so it cannot travel to the hands via shoulders.
+// Accessory roots are from these specific GLBs; never apply to another revision.
+const skinRegions = {
+  weiyan: [7160, 1, .56, [0]],
+  yueli: [22048, 2, .13, [237, 435, 6200, 7288, 901, 16944, 16268]],
+  hailan: [21906, 2, .13, [0, 1920, 1926, 1884, 531, 8826, 705, 6514, 8670, 903]],
+  shipo: [9733, 1, 2, []],
+};
+const adjusted = new WeakMap();
+export function repairHeroSkin(model,id) {
+  const spec=skinRegions[id];
+  if(!spec)return;
+  const [count,axis,cut,seeds]=spec;
+  model.traverse(mesh=>{
+    if(!mesh.isSkinnedMesh)return;
+    const src=mesh.geometry, bones=mesh.skeleton.bones;
+    const {position:pos,skinIndex:ix,skinWeight:wt}=src.attributes;
+    if(!src.index || pos.count!==count || bones.length!==65)return;
+    if(adjusted.has(src)){mesh.geometry=adjusted.get(src);return;}
+    // Same bind position may have multiple UVs. Use a shared neighbourhood
+    // without welding vertices, changing normals or touching the asset cache.
+    const at=new Map(),ids=[],adj=new Map();
+    const geo=src.clone(),index=geo.attributes.skinIndex,weight=geo.attributes.skinWeight;
+    const p=new THREE.Vector3();
+    for(let i=0;i<count;i++){
+      p.fromBufferAttribute(pos,i);
+      const key=p.x+','+p.y+','+p.z;
+      if(!at.has(key)){at.set(key,i);adj.set(i,new Set());}
+      ids.push(at.get(key));
+    }
+    const tris=src.index.array;
+    for(let t=0;t<tris.length;t+=3){
+      const a=ids[tris[t]],b=ids[tris[t+1]],c=ids[tris[t+2]];
+      if(Math.max(pos.getComponent(a,axis),pos.getComponent(b,axis),pos.getComponent(c,axis))>cut && id!=='weiyan')continue;
+      adj.get(a).add(b).add(c);
+      adj.get(b).add(a).add(c);
+      adj.get(c).add(a).add(b);
+    }
+    const region=new Set(seeds.map(i=>ids[i]));
+    for(const v of region) for(const n of adj.get(v))if(pos.getComponent(n,axis)<=cut)region.add(n);
+    const distal=bones.map(b=>/(Hand|Arm)/.test(b.name));
+    const head=bones.map(b=>/Head/.test(b.name));
+    for(let i=0;i<count;i++){
+      const v=ids[i], edits=new Map();
+      if(id==='shipo' || (id==='weiyan' && pos.getY(v)>.56)){
+        // Soften the abrupt 100% head → deltoid step along the collar only.
+        const collar=id==='shipo';
+        if(collar ? pos.getY(v)<1.53 || pos.getY(v)>1.81 || Math.abs(pos.getX(v))>.37 : pos.getY(v)>.72 || Math.abs(pos.getX(v))>.135)continue;
+        const ring=adj.get(v);
+        const groups=collar?head:distal;
+        if(![...ring].some(n=>groups[ix.getX(n)]!==groups[ix.getX(v)]))continue;
+        for(const n of [v,...ring])for(let k=0;k<4;k++){
+          const j=ix.getComponent(n,k);
+          edits.set(j,(edits.get(j)||0)+wt.getComponent(n,k)*(n===v?2:1));
+        }
+      } else {
+        if(!region.has(v))continue;
+        let removed=false;
+        for(let k=0;k<4;k++){
+          const j=ix.getComponent(i,k),w=wt.getComponent(i,k);
+          if(w && distal[j])removed=true;
+          else if(w)edits.set(j,w);
+        }
+        if(!removed)continue;
+      }
+      const top=[...edits].sort((a,b)=>b[1]-a[1]).slice(0,4);
+      const sum=top.reduce((s,e)=>s+e[1],0);
+      if(!sum)continue;
+      for(let k=0;k<4;k++){
+        index.setComponent(i,k,top[k]?.[0]||0);
+        weight.setComponent(i,k,(top[k]?.[1]||0)/sum);
+      }
+    }
+    adjusted.set(src,geo);
+    mesh.geometry=geo;
+  });
+}

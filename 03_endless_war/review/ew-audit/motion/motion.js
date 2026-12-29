@@ -11,6 +11,10 @@ export const {heroes,common}=await fetch(new URL('data/combat/heroes.json',game)
 const loader=new GLTFLoader();
 export async function other(path,candidate=false){
   const data=await loader.loadAsync(new URL('assets/runtime/models/'+path,game).href);
+  if(candidate&&/^tripo4\/(mini|pao)(-far)?\.glb$/.test(path)){
+    const {softenBeastSkin}=await import('../../../js/world/tripo4.js');
+    softenBeastSkin(data.scene,path.slice(7,-4).replace(/-far$/,''));
+  }
   if(candidate&&path==='ar114/xuangui.glb'){
     const {turtleMotion}=await import('../../../js/combat/beast-form.js');
     data.animations=data.animations.map(c=>turtleMotion(data.scene,c));

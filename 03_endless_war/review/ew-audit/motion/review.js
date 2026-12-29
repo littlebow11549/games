@@ -1,5 +1,6 @@
+import {skeleton,diagnostics} from './rig-panel.js';
 import * as T from 'three';
-import {heroes,actor,other,routes,cue,tick,sequence,rawStart,rawStep} from './motion.js';
+import {heroes,actor,other,routes,cue,tick,sequence,rawStart,rawStep} from './motion.js?v=3';
 import {enableHero} from '../../../js/world/stage11-art.js';
 const $=key=>document.getElementById(key), data=await fetch('./motion.json').then(r=>r.json());
 const canvas=$('view'),sel=$('profile'),tab=$('tab'),search=$('search');
@@ -11,6 +12,18 @@ try {
 } catch { $('pending').textContent='此裝置無法開啟 WebGL。仍可查看清單與數據。'; }
 const labels={idle:'待機',walk:'步行',run:'跑步',move:'移動',guard_run:'持盾跑步',guard_hold:'舉盾',guard_up:'架盾',guard_bash:'收盾反擊',quake:'震地',arrival:'登場',dive:'俯衝',charge:'衝撞',attack:'攻擊',fall:'倒地',death:'死亡',roll:'翻滾',football_save:'閃避',hit_to_body_01:'受擊',hit:'受擊',hurt:'受擊',punch_right:'右拳',punch_left:'左拳',punch_finish:'終結拳',shoot:'射擊',slash:'揮擊',skill:'技能',invoke:'大招',tidal_cry:'潮汐大招',link_cast:'合體施放',chop:'劈砍',roar:'咆哮',sweep:'橫掃',heavy:'重擊',peck:'啄擊',wave:'波動',spear_thrust:'突刺',spear_drive:'重刺',evade:'閃避',recoil:'後仰',first:'一段',second:'二段',fan:'扇擊'};
 let def=heroes[0],file='',row,options=[],selected,actors=[],layout=[],generation=0,angle=.2,zoom=1,playing=true,elapsed=0,duration=0,events=[],at=-1,dirty=true;
+const paired=f=>f==='ar114/xuangui.glb'||/^tripo4\/(mini|pao)(-far)?\.glb$/.test(f);
+let describeRig=()=>{},bonesOn=new URLSearchParams(location.search).get('bones')==='1';
+diagnostics(heroes).then(fn=>{describeRig=fn;fn(file||def.model+'.glb')}).catch(()=>$('rigSummary').textContent='檢測資料未載入');
+function overlay(){
+ $('overlay').setAttribute('aria-pressed',bonesOn);
+ $('overlay').textContent=bonesOn?'隱藏骨架':'顯示骨架';
+ for(const v of layout)v.bones.visible=bonesOn;
+ dirty=true;
+}
+$('overlay').onclick=()=>{bonesOn=!bonesOn;overlay()};overlay();
+$('closer').onclick=()=>{zoom=Math.max(.25,zoom/1.3);dirty=true};
+$('wider').onclick=()=>{zoom=Math.min(1.6,zoom*1.3);dirty=true};
 const people=$('people');
 for(const h of heroes){
   const b=document.createElement('button');b.textContent=h.nameZh;b.dataset.id=h.id;
@@ -24,6 +37,7 @@ sel.onchange=tab.onchange=change;
 search.oninput=()=>renderList();
 const deg=n=>n==null?'—':n.toFixed(1)+'°';
 function change(){
+  describeRig(file||def.model+'.glb');
   for(const b of people.querySelectorAll('button'))b.setAttribute('aria-pressed',!file&&b.dataset.id===def.id);
   tab.hidden=!!file;sel.hidden=!!file||tab.value==='source';search.value='';
   row=file?data.others.find(o=>o.file===file):data.profiles.find(h=>h.id===def.id&&h.profile===sel.value);
@@ -55,7 +69,7 @@ function renderList(){
 function describe(c){
   $('title').textContent=row.nameZh+'　'+(c?.label||'無內嵌動畫');
   if(!c){$('stats').innerHTML='';$('info').textContent='請切換至完整片段。';return;}
-  const pair=(!file||file==='ar114/xuangui.glb')&&!c.raw;
+  const pair=(!file||paired(file))&&!c.raw;
   $('stage').classList.toggle('dual',pair);$('right').hidden=!pair;
   $('left').textContent=pair?'現行':c.raw?'GLB 原片':'模型片段';
   let stats;
@@ -87,10 +101,10 @@ function sceneFor(ar){
   const span=Math.max(size.y,size.x,size.z,.01);
   const grid=new T.GridHelper(span*4,26,0x536a7d,0x344756);
   grid.position.y=ar.hero?-.02:box.min.y;grid.material.transparent=true;grid.material.opacity=.55;
-  scene.add(grid);return {scene,camera,center,size,span,grid};
+  const bones=skeleton(ar.mesh,bonesOn);scene.add(grid,bones);return {scene,camera,center,size,span,grid,bones};
 }
 function clear(){
-  for(const {grid} of layout){grid.geometry.dispose();grid.material.dispose();}
+  for(const {grid,bones} of layout){bones.dispose();grid.geometry.dispose();grid.material.dispose();}
   for(const ar of actors){
     ar.a.mixer.stopAllAction();
     ar.mesh.traverse(o=>{o.geometry?.dispose();o.skeleton?.dispose();for(const m of [o.material].flat())if(m){for(const k of Object.values(m))if(k?.isTexture)k.dispose();m.dispose();}});
@@ -106,7 +120,7 @@ async function select(c){
   if(key!==actorKey){
     clear();actorKey='';$('pending').textContent='載入 '+row.nameZh+'…';
     try{
-      const models=file==='ar114/xuangui.glb'?await Promise.all([other(file),other(file,true)]):file||c.raw?[await other(file||def.model+'.glb')]:await Promise.all([actor(def,sel.value,false),actor(def,sel.value,true)]);
+      const models=paired(file)?await Promise.all([other(file),other(file,true)]):file||c.raw?[await other(file||def.model+'.glb')]:await Promise.all([actor(def,sel.value,false),actor(def,sel.value,true)]);
       if(id!==generation)return;
       actors=models;layout=actors.map(sceneFor);actorKey=key;angle=file==='ar114/xuangui.glb'?-1.9:.2;zoom=1;
     }catch(e){$('pending').textContent='讀取失敗　'+e.message;return;}
@@ -167,5 +181,12 @@ const query=new URLSearchParams(location.search);
 def=heroes.find(h=>h.id===query.get('hero'))||def;
 if(['review','art'].includes(query.get('profile')))sel.value=query.get('profile');
 if(query.get('guardian')==='xuangui'){file='ar114/xuangui.glb';selector.value=file;}
+const target=query.get('file');
+if(target){
+  const h=heroes.find(v=>v.model+'.glb'===target);
+  if(h)def=h;
+  else if(data.others.some(r=>r.file===target)){file=target;selector.value=file;}
+}
+if(bonesOn)$('rigs').open=true;
 if(query.has('clip')||file)tab.value='clips';
 change();requestAnimationFrame(frame);

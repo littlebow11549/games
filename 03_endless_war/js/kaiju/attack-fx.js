@@ -25,7 +25,7 @@ export const ATTACK_LAYOUT = Object.freeze({
 });
 // J47 selected FX-003 sheet (after the horizontal mirror): measured visible
 // emission edge of each frame, not the transparent atlas rectangle.
-const BREATH_ORIGIN = [
+export const BREATH_ORIGIN = [
   [.650,.717],[.230,.618],[.078,.428],[.138,.516],[.099,.473],
   [.083,.513],[.120,.498],[.078,.428],[.138,.516],[.099,.473],
   [.083,.513],[.120,.498],[.078,.428],[.138,.516],[.099,.473],

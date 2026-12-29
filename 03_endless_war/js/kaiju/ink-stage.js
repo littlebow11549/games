@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { InkArts } from '../combat/ink-arts.js';
 import { INK } from '../combat/ink-fx.js';
+import { revisedDuelLayer } from './duel-review.js';
 import { bifangBeak } from './attack-fx.js';
 
 const TAU = Math.PI * 2, TALL = 8, FLOOR = .8, FOV = 20, PITCH = .2;
@@ -109,6 +110,7 @@ Object.assign(KaijuInk.prototype, {
 export function createInkStage(battle, makeRenderer = () => new THREE.WebGLRenderer({ alpha: false, antialias: false, powerPreference: 'low-power' })) {
   const { v } = battle, motion = matchMedia('(prefers-reduced-motion: reduce)');
   const still = () => battle.reduce || v.el.classList.contains('still') || motion.matches;
+  const revised = revisedDuelLayer(battle,still);
   let gl = null, alive = true, last = null, shownW = 0, shownH = 0;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(FOV, 2, .1, 80), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
   const ink = new KaijuInk(scene, still); scene.remove(ink.shade);
@@ -147,9 +149,10 @@ export function createInkStage(battle, makeRenderer = () => new THREE.WebGLRende
   const ready = () => alive && !still() && open() && resize();
   open();
   return {
-    ink: true, clear,
+    ink: true, clear() { clear(); revised?.clear(); },
     play(actor, kind, who, anchor) {
       const key = actor + '-' + kind;
+      if (alive && !still() && revised?.play(key,who,anchor)) return true;
       if (!MOVES[key] || !ready()) return false;
       const w = v.world.getBoundingClientRect(), from = centre(who), to = centre(who === 'p' ? 'c' : 'p');
       let ax = from.front, ay = from.y - shownH * .05;
@@ -166,8 +169,8 @@ export function createInkStage(battle, makeRenderer = () => new THREE.WebGLRende
       show(); return true;
     },
     castsEarly: (actor, kind) => CAST.has(actor + '-' + kind),
-    pendingBifangBreath: () => null,
-    close() { alive = false; clear(); ink.mesh.geometry.dispose(); ink.mesh.material.dispose(); gl?.dispose(); gl?.forceContextLoss?.(); gl?.domElement.remove(); dark.remove(); gl = null; },
+    pendingBifangBreath: () => revised?.pending() ?? null,
+    close() { alive = false; revised?.close(); clear(); ink.mesh.geometry.dispose(); ink.mesh.material.dispose(); gl?.dispose(); gl?.forceContextLoss?.(); gl?.domElement.remove(); dark.remove(); gl = null; },
   };
 }
 const PALETTE = { weiyan: 'fire', bifang: 'fire', divine: 'light', zhuyan: 'fire', xiangliu: 'water', kui: 'volt', paoxiao: 'rose', zhulong: 'fire', sijing: 'night', dijiang: 'night' };
