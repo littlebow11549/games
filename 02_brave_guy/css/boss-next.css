@@ -9,4 +9,4 @@
 #ending-choice button:disabled{opacity:.55;cursor:default}
 #ending-choice input{background:#fffdf4;color:#1b2a16;font-size:18px}
 #ov-load{white-space:pre-line}
-@media (max-height:480px){#ending-choice .ec-card{width:min(720px,100%);padding:18px 30px 20px}#ending-choice .ec-list{grid-template-columns:1fr 1fr;gap:8px}#ending-choice h2{margin-bottom:8px}#ending-choice button{min-height:44px;padding:6px 12px}}
+@media (max-height:480px){#ending-choice .ec-card{width:min(720px,100%);padding:20px 34px 24px}#ending-choice .ec-list{grid-template-columns:1fr 1fr;gap:7px}#ending-choice h2{margin-bottom:8px;font-size:21px}#ending-choice :is(button,input){min-height:44px;padding:4px 12px;font-size:15px}#ending-choice button[data-id=own]{grid-column:1/-1}}

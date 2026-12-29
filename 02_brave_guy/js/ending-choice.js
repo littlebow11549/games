@@ -5,7 +5,7 @@ export const CHOICES=[
  ['letter',['遞出一封信，去做一直想做的事','Hand in a letter and go do what I always wanted','手紙を出して、ずっとやりたかったことをする']],
  ['guitar',['把吉他從紙箱拿出來','Take the guitar out of its box','段ボールからギターを出す']],
  ['stay',['留在原地，但從今天開始用自己的方式做','Stay here, but do it my own way from today','ここに残る。でも今日から自分のやり方で']],
- ['own',['我自己寫……','I’ll write my own...','自分で書く……']],
+ ['own',['我自己寫……','I\'ll write my own...','自分で書く……']],
 ];
 export const cleanOwn=text=>String(text||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,24);
 export function choiceText(saved,lang){

@@ -20,7 +20,6 @@ import {paintCampusRadar} from './stage-art/campus-radar.js?v=20261226duo';
 const useBraveQuake=new URLSearchParams(location.search).get('vfx')!=='legacy';
 // The approved update is the default. Keep an explicit no-storage comparison switch.
 const motionRoutePreview = new URLSearchParams(location.search).get('polish') !== '0';
-const BOSS_NEXT = new URLSearchParams(location.search).get('boss') === 'next'; // unfinished boss mechanics, for review
 const musouPreview = motionRoutePreview && new URLSearchParams(location.search).get('musou') !== 'off';
 // The scene of the stage being entered; the next stage replaces it.
 let stagePack=null;
@@ -31,6 +30,8 @@ async function prepareScene(id){
   stagePack={id,pack};
 }
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261227rush1';
+import {createBossNext} from './boss-next.js?v=20261229boss2';
+import {askEnding,choiceText} from './ending-choice.js?v=20261229boss2';
 import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261227rush1';
 import { angelText } from './angel-language.js?v=20261227rush1';
 import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261227rush1';
@@ -727,7 +728,7 @@ function resetHero() {
 }
 
 function clearField() {
-  guestCombat.clear();partnerAssist.clear();fieldItems?.clear();nightmareBossSkills.clear();bossNext?.clear();
+  guestCombat.clear();partnerAssist.clear();fieldItems?.clear();nightmareBossSkills.clear();bossNext.clear();
   lockTargetEnemy = null;
   manualLockTarget = null;
   for (const e of enemies) { scene.remove(e.visual.root); e.visual.dispose(); if (e.bar) e.bar.remove();if(e.controlBadge)e.controlBadge.remove(); }
@@ -811,7 +812,7 @@ function startStage(index, character=null) {
   if (st.boss==='duo') stageVisualKinds.push(...BOSS_GROUPS.duo);
   if(st.waves.some(wave=>wave.kaban)||(st.boss&&BOSS_FODDER_KIND[st.map]==='kaban'))stageVisualKinds.push('kaban');
   if(st.boss==='kabanKing')stageVisualKinds.push('kabanKing');
-  if (st.boss==='incubus') {stageVisualKinds.push('incubus','incubus_final');if(BOSS_NEXT&&selectedCharacter==='brave')stageVisualKinds.push('student');}
+  if (st.boss==='incubus') {stageVisualKinds.push('incubus','incubus_final');if(selectedCharacter==='brave')stageVisualKinds.push('student');}
   const pendingModels=stageVisualKinds.filter(kind=>deferredModels.has(kind));
   const needsNightmareSpirit=selectedCharacter==='nightmare'&&!nightmareSpiritIsReady();
   if(!pack||!gameplayIsReady(selectedCharacter)||pendingModels.length||needsNightmareSpirit){
@@ -2150,7 +2151,7 @@ const MOVES = {
         hostileShot(e.pos, e.cast.yaw0 - 0.6 + e.cast.n * 0.11, { dmg: 70, speed: 13, radius: 0.5, breath: e.cast.n, silence: 2 });
         e.cast.n++;
       }
-      if (t >= 1.9) { bossNext?.breathEnd(e); return true; }
+      if (t >= 1.9) { bossNext.breathEnd(e); return true; }
       return false;
     } },
   dive: { cd: 8,               // 冠老闆飛起來打不到，俯衝落地後才有空檔
@@ -2201,14 +2202,11 @@ const MOVES = {
     } },
 };
 
-const bossNext = BOSS_NEXT ? (await import('./boss-next.js?v=20261229boss1')).createBossNext({ scene, hero, game, fx, tr, popup, alive, audio, addCourage, damageEnemy, tally, heroSay, enemySay, banner, bossLine, guest,
+const bossNext = createBossNext({ scene, hero, game, fx, tr, popup, alive, audio, addCourage, damageEnemy, tally, heroSay, enemySay, banner, bossLine, guest,
   enemies: () => enemies, shots: () => shots, dist: dist2d, shot: hostileShot, hurt: hurtHero, knock: knockHero, boom: boomAt, clamp: (p, r, from) => clampArena(p, r, from), angelSay: line => { angel.sayT = 2.8; angel.quiet = 5; renderSupportLine(line); },
-  hush: () => { hero.sayNext = null; taunt.backT = 4; taunt.t = 4; }, screenPos, selfMax: GAUGE.courageMax, dragonPose: e => ganqiaoMove(e, 'breath'), lowQuality: () => quality === 0 }) : null;
-if (bossNext) {
-  const sheet = document.createElement('link'); sheet.rel = 'stylesheet'; sheet.href = 'css/boss-next.css?v=20261229boss1'; document.head.append(sheet);
-  Object.assign(MOVES, { pot: bossNext.pot, replyAll: bossNext.replyAll, copy: bossNext.mimic });
-  BOSSES.jiamangKing.moves = ['pot', ...BOSSES.jiamangKing.moves]; BOSSES.ganqiaoFull.moves = ['replyAll', ...BOSSES.ganqiaoFull.moves];
-}
+  hush: () => { hero.sayNext = null; taunt.backT = 4; taunt.t = 4; }, screenPos, selfMax: GAUGE.courageMax, dragonPose: e => ganqiaoMove(e, 'breath'), lowQuality: () => quality === 0 });
+Object.assign(MOVES, { pot: bossNext.pot, replyAll: bossNext.replyAll, copy: bossNext.mimic });
+BOSSES.jiamangKing.moves = ['pot', ...BOSSES.jiamangKing.moves]; BOSSES.ganqiaoFull.moves = ['replyAll', ...BOSSES.ganqiaoFull.moves];
 
 // 守關者決定下一招。回傳 true 表示開始出招
 function bossThink(e, d, dx, dz) {
@@ -2401,8 +2399,8 @@ function updateEnemy(e, dt, attackers) {
     e.state = 'chase';
     e.cool -= dt*(game.pressure?1.7:1)*(e.def.incubus&&game.awakened?1.2:1)*(e.def.boss?roundRush():1);
     e.yaw = Math.atan2(dx, dz);
-    if (e.untouchable && (hero.courage >= GAUGE.courageMax || bossNext?.state.sea)) {
-      if (bossNext?.sea(e, dt, d)) return;
+    if (e.untouchable && (hero.courage >= GAUGE.courageMax || bossNext.state.sea)) {
+      if (bossNext.sea(e, dt, d)) return;
       // 等主角走上前
       e.strideMode = 'idle';
       if (d < 3.2 && game.phase === 'playing') { e.hp = 0; e.state = 'dead'; e.t = 0; playBossKO(); e.visual.play('die', 0.9); fx.pillar(e.pos, 2, 14, 0xffffff, 0.9); fx.ring(e.pos, 1, 12, 0x9be564, 0.9); }
@@ -2805,7 +2803,7 @@ function startSkill(name, mv) {
   }
   const def = SKILLS[name];
   if (name === 'ult') { if (hero.qi < GAUGE.qiMax) return; hero.qi = 0; game.ultUsed = true; }
-  else { if ((hero.cds[name] || 0) > 0) return; hero.cds[name] = def.cd; bossNext?.skill(name); }
+  else { if ((hero.cds[name] || 0) > 0) return; hero.cds[name] = def.cd; bossNext.skill(name); }
   faceForAction(mv, 12);
   hero.state = name; hero.t = 0; hero.data = { step: 0, hitSet: new Set(), from: hero.pos.clone(), tick: 0 };
   hero.visual.play(name, def.dur);
@@ -3108,7 +3106,7 @@ function updateShots(dt) {
       ?x<bounds.minX-3||x>bounds.maxX+3||z<bounds.minZ-3||z>bounds.maxZ+3
       :Math.hypot(x,z)>ARENA_RADIUS+3;
     if (s.hostile && maze && maze.blocked(s.mesh.position)) s.life = 0; // 敵人的子彈會被牆擋下
-    if (s.hostile && s.pan) bossNext?.deflect(s);
+    if (s.hostile && s.pan) bossNext.deflect(s);
     if (s.returned) bossNext.returned(s, dt);
     else if (s.hostile) {
       if (dist2d(s.mesh.position, hero.pos) < s.radius + HERO.radius && hero.invuln <= 0 && hero.state !== 'transforming') {
@@ -3273,7 +3271,7 @@ function finishJourney(){
   playEnding(async () => {
     await announceUnlocks();
     let road='';
-    if(BOSS_NEXT&&!result.creditsOnly){const {askEnding,choiceText}=await import('./ending-choice.js?v=20261229boss1');save.endingChoice=await askEnding(lang,audio);road=()=>choiceText(save.endingChoice,lang);}
+    if(!result.creditsOnly){save.endingChoice=await askEnding(lang,audio);road=()=>choiceText(save.endingChoice,lang);}
     delete save.pendingEnding;writeSave();
     game.phase='over';
     showOverlay({outcome:'ending',title:'醒 來',stats:result.stats,
@@ -3299,7 +3297,7 @@ function update(dt) {
   burstAura.update(hero,game);
   if((guest()||guestCombat.busy)&&hero.state!=='dead')guestCombat.update(dt);
   updateItems(dt);
-  nightmareBossSkills.update(dt);bossNext?.update(dt);
+  nightmareBossSkills.update(dt);bossNext.update(dt);
   if(game.phase!=='playing'&&game.phase!=='ending')return;
   if (maze) maze.updateFlow(hero.pos);
   updateDebuffs(dt);
@@ -4115,5 +4113,5 @@ if (DEV_ALL) {
     state: () => ({ phase: game.phase, stage: STAGES[game.stage]?.id, enemies: enemies.filter(e => e.state !== 'dead').length, fighting: enemies.filter(alive).length, time: +game.time.toFixed(2), dialog: !!dialog }),
   });
   if (new URLSearchParams(location.search).has('check')) import('./scene-check.js?v=20261229view2');
-  if (BOSS_NEXT) import('./boss-check.js?v=20261229boss1');
+  if (new URLSearchParams(location.search).get('boss') === 'next') import('./boss-check.js?v=20261229boss2');
 }

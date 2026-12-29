@@ -1,21 +1,21 @@
-// Boss mechanics of the design book that the first version left out (DESIGN.md 10.5). Loaded only with ?boss=next.
+// Boss mechanics of the design book that the first version left out (DESIGN.md 10.5).
 //  - pans can be punched back at whoever threw them; the busy manager throws one himself (3-7)
 //  - the full dragon's words stay on the ground, and "reply all" splits one insult into a whole row (3-4)
 //  - the new hire really copies the hero's last small skill (3-2)
 //  - the last fight: both selves on the field, then every hurtful word comes flying and breaks on the hero (4-1)
 import * as THREE from '../vendor/three/three.module.min.js';
-import {createWordSprite} from './word-sprite.js?v=20261229boss1';
+import {createWordSprite} from './word-sprite.js?v=20261229boss2';
 
 export const BARBS=[['抗壓性低！','Too fragile!','メンタル弱っ！'],['草莓族！','Snowflake!','ゆとりか！'],['不做有的是人做！','You are replaceable!','代わりはいる！'],
- ['這也不會？','You can’t even do this?','こんなのも無理？'],['裝什麼','Who are you kidding?','何様のつもり'],['不合群','Not a team player','協調性ゼロ'],['愛告狀','Snitch','チクリ魔'],
- ['抗壓性真低','So thin-skinned','打たれ弱すぎ'],['你以為你是誰','Who do you think you are?','自分を何だと思ってる'],['廢物','Useless','役立たず'],['想太多','You’re overthinking it','考えすぎ'],['別人都可以','Everyone else can','みんなできるのに']];
+ ['這也不會？','You can\'t even do this?','こんなのも無理？'],['裝什麼','Who are you kidding?','何様のつもり'],['不合群','Not a team player','協調性ゼロ'],['愛告狀','Snitch','チクリ魔'],
+ ['抗壓性真低','So thin-skinned','打たれ弱すぎ'],['你以為你是誰','Who do you think you are?','自分を何だと思ってる'],['廢物','Useless','役立たず'],['想太多','You\'re overthinking it','考えすぎ'],['別人都可以','Everyone else can','みんなできるのに']];
 const SELVES=[[.8,'boss',['沒有那條圍巾，你什麼都不是。','Without that scarf, you are nothing.','そのマフラーがなければ、お前は何者でもない。']],
  [3.4,'student',['欸，你是幾年後的我？','Hey, how many years from now are you?','ねえ、何年後の僕？']],[5.4,'hero',['……對。','...Yeah.','……そう。']],
- [7.2,'student',['看起來好累。','You look tired.','疲れてるね。']],[9,'hero',['你看起來好吵。','You look loud.','君はうるさそうだ。']],[11,'angel',['兩個都很煩。上。','You’re both annoying. Go.','どっちも面倒。行け。']],
+ [7.2,'student',['看起來好累。','You look tired.','疲れてるね。']],[9,'hero',['你看起來好吵。','You look loud.','君はうるさそうだ。']],[11,'angel',['兩個都很煩。上。','You\'re both annoying. Go.','どっちも面倒。行け。']],
  [14.5,'boss',['會痛的。','It will hurt.','痛いぞ。']],[16.5,'hero',['我知道。','I know.','知ってる。']]];
-const SEA=[[.3,'boss',['你擋不完的。他們會一直講。','You can’t block them all. They’ll keep talking.','防ぎきれない。ずっと言われ続けるぞ。']],[2.9,'hero',['我知道。','I know.','知ってる。']],
- [4.9,'boss',['他們不會因為你不在意就閉嘴。','They won’t shut up just because you don’t care.','気にしなくても、奴らは黙らない。']],
- [7.5,'hero',['不用他們閉嘴。我聽得見，我只是不停下來了。','They don’t have to. I hear them. I just won’t stop.','黙らなくていい。聞こえてる。もう止まらないだけだ。']],[9.9,'angel',['……還行。不要回頭看我，往前走。','...Not bad. Don’t look back. Keep walking.','……まあまあ。振り返らないで、進んで。']]];
+const SEA=[[.3,'boss',['你擋不完的。他們會一直講。','You can\'t block them all. They\'ll keep talking.','防ぎきれない。ずっと言われ続けるぞ。']],[2.9,'hero',['我知道。','I know.','知ってる。']],
+ [4.9,'boss',['他們不會因為你不在意就閉嘴。','They won\'t shut up just because you don\'t care.','気にしなくても、奴らは黙らない。']],
+ [7.5,'hero',['不用他們閉嘴。我聽得見，我只是不停下來了。','They don\'t have to. I hear them. I just won\'t stop.','黙らなくていい。聞こえてる。もう止まらないだけだ。']],[9.9,'angel',['……還行。不要回頭看我，往前走。','...Not bad. Don\'t look back. Keep walking.','……まあまあ。振り返らないで、進んで。']]];
 export const SEA_MIN=6.5; // seconds before he lets the hero reach him
 // One lane of the row stays open: never the one the hero is in, always one beside it.
 export function openLane(heroLane,count=7,roll=Math.random()){
