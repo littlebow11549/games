@@ -2,7 +2,7 @@
 // channel per vertex keeps enamel, cloth and luminous inlays in one draw.
 import * as T from '../../vendor/three/three.module.js';
 
-import { riderLight, surfaceGLSL } from './surfaces.js';
+import { riderLight, surfaceGLSL } from './surfaces.js?v=r52-ar122';
 
 const { abs, sin, cos, PI, sign, pow } = Math;
 export const TAU = 2 * PI;
@@ -361,7 +361,7 @@ export class Atelier {
     this.sections.clear();
     const tint = new T.Color(accents[this.root.name] ?? 0xffffff);
     const charge = { value: new T.Vector4(tint.r,tint.g,tint.b,0) };
-    const lights = riderLight(this.root.name,this.quality,geom);
+    const lights = riderLight(this.root.name,this.quality,geom,this.fitted);
     const materials = [surface(charge,lights)];
     if (split >= 0) {
       const veil = surface(charge,lights);

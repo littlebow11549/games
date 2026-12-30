@@ -1,9 +1,10 @@
+import {nimbus} from './accents.js?v=r52-ar122';
 import { Vector3 } from '../../vendor/three/three.module.js';
-import { paint, sides, smooth, clamp, TAU } from './rig.js?v=r51';
-import { human } from './anatomy.js?v=r51';
-import { hairGold, flowChain, smoothPath } from './hair.js?v=r51';
-import { longHair, ribbon, waveChain } from './regalia.js?v=r51';
-import { wings } from './feathers.js?v=r51';
+import { paint, sides, smooth, clamp, TAU } from './rig.js?v=r52-ar122';
+import { human } from './anatomy.js?v=r52-ar122';
+import { hairGold, flowChain, smoothPath } from './hair.js?v=r52-ar122';
+import { longHair, ribbon, waveChain } from './regalia.js?v=r52-ar122';
+import { wings } from './feathers.js?v=r52-ar122';
 
 const {sin,cos,PI,abs}=Math;
 const blush=paint(0xffdcce,.71,0,.23);
@@ -279,6 +280,7 @@ export function createAngel(r) {
   const {hips,chest,head,limbs}=h;
   const hair=longHair(r,head,true);
   flowers(r,head);
+  if(r.fitted)nimbus(r,head);
   bodice(r,h);
   const skirt=skirts(r,hips);
   const flap=wings(r,h);

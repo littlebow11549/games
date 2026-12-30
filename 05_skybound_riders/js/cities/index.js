@@ -1,16 +1,16 @@
 import * as THREE from '../../vendor/three/three.module.js';
-import {profiles,radius,nearWater} from './profiles.js';
-import {heightField,terrain} from './terrain.js';
-import {cityMaterials} from './materials.js';
-import {colliders} from './colliders.js';
-import {districts} from './districts.js';
-import {beacons} from './architecture.js';
-import {trees} from './trees.js';
-import {traffic} from './viaducts.js';
-import {taipei} from './taipei.js';
-import {shanghai} from './shanghai.js';
-import {tokyo} from './tokyo.js';
-import {hollywood} from './hollywood.js';
+import {profiles,radius,nearWater} from './profiles.js?v=r52-ar122';
+import {heightField,terrain} from './terrain.js?v=r52-ar122';
+import {cityMaterials} from './materials.js?v=r52-ar122';
+import {colliders} from './colliders.js?v=r52-ar122';
+import {districts} from './districts.js?v=r52-ar122';
+import {beacons} from './architecture.js?v=r52-ar122';
+import {trees} from './trees.js?v=r52-ar122';
+import {traffic} from './viaducts.js?v=r52-ar122';
+import {taipei} from './taipei.js?v=r52-ar122';
+import {shanghai} from './shanghai.js?v=r52-ar122';
+import {tokyo} from './tokyo.js?v=r52-ar122';
+import {hollywood} from './hollywood.js?v=r52-ar122';
 
 const maps = {taipei,shanghai,tokyo,hollywood};
 export async function createCity(id, quality='medium', seed=19, study=false) {

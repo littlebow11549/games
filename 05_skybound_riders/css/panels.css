@@ -212,3 +212,12 @@
 .studio footer span{text-shadow:0 1px 5px #000}
 .poses button:not([aria-pressed=true]){background:#2b4057ed}
 
+/* A native menu keeps all eight moving poses reachable by touch and keyboard. */
+.poses .motions{display:flex;position:relative;align-items:center;align-self:stretch;border-radius:.42em;background:#2b4057ed;color:#fff;min-width:0}
+.poses .motions select{height:100%;min-height:44px;width:clamp(101px,32vw,9.6em);appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;color:inherit;border:0;background:transparent;padding:0 1.67em 0 .5em;font:inherit;cursor:pointer;border-radius:.42em}
+.poses .motions option{color:white;background:#162a40}
+.poses .motions .ico{position:absolute;right:.51em;pointer-events:none;width:1.04em;height:1.04em}
+.poses .motions.active{background:linear-gradient(118deg,#ff8038,#f64f20)}
+@media (max-width:370px){.poses button{width:23vw}.poses .motions select{font-size:.95em}}
+@media (orientation:landscape) and (max-height:520px){.poses .motions select{width:9em}.studio footer{gap:.5em}}
+.flight-timing{display:block;font:600 1em var(--nums);text-align:center;color:#a3e3ff;font-variant-numeric:tabular-nums;margin:.38em 0}

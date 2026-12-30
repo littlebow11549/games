@@ -40,8 +40,10 @@ const quality=process.env.SR_QUALITY||'low',view=process.env.SR_VIEW||'third';
       qa.draw();
       const before=render();
       const partial=floor.index.array.slice(),n=floor.drawRange.count;
+      world.update({time:f.time,x:f.x,z:f.z,reduced:false});
       replace(total,total.length);
       const uncut=render();
+      world.update({time:f.time,x:f.x,z:f.z,camera,reduced:false});
       replace(partial,n);
       let changed=0,max=0;
       for(let i=0;i<uncut.pixels.length;i+=4){

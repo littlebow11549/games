@@ -1,5 +1,5 @@
 import * as T from '../vendor/three/three.module.js';
-import {clamp,randomSeed,smooth,TAU} from './math.js';
+import {clamp,randomSeed,smooth,TAU} from './math.js?v=r52-ar122';
 
 function quill(){
   const pts=[],hues=[],idx=[];

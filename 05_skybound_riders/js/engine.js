@@ -1,14 +1,14 @@
 import * as T from '../vendor/three/three.module.js';
-import { makeSky } from './sky.js?v=r51';
-import { makeOcean, loadTides } from './ocean.js?v=r51';
-import { airflow,senseAir } from './soar.js?v=r51';
-import { Chase } from './chase.js?v=r51';
-import { createFx } from './fx.js?v=r51';
-import { Goals } from './goals.js?v=r51';
-import { Encounters } from './encounters.js?v=r51';
-import { makeAirspace } from './airspace.js';
-import { Flight } from './flight.js?v=r51';
-import { createRider } from './riders/index.js?v=r51';
+import { makeSky } from './sky.js?v=r52-ar122';
+import { makeOcean, loadTides } from './ocean.js?v=r52-ar122';
+import { airflow,senseAir } from './soar.js?v=r52-ar122';
+import { Chase } from './chase.js?v=r52-ar122';
+import { createFx } from './fx.js?v=r52-ar122';
+import { Goals } from './goals.js?v=r52-ar122';
+import { Encounters } from './encounters.js?v=r52-ar122';
+import { makeAirspace } from './airspace.js?v=r52-ar122';
+import { Flight } from './flight.js?v=r52-ar122';
+import { createRider } from './riders/index.js?v=r52-ar122';
 
 export function createRenderer(canvas){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
@@ -23,7 +23,7 @@ export async function createSession(renderer,options,emit=()=>{},{signal,progres
   const {map,id,quality,seed,zone}=options;
   const camera=new T.PerspectiveCamera(60,1,.22,26700);
   const scene=new T.Scene();
-  // Download the terrain, the sky, both skin atlases and the camera rig
+  // Download the terrain, sky, selected skin and first-person rig
   // concurrently. The world can be built as soon as its own inputs arrive.
   let loaded=1;
   const completed=value=>{
@@ -32,15 +32,19 @@ export async function createSession(renderer,options,emit=()=>{},{signal,progres
   };
   const skyTask=makeSky(scene,map,quality);
   const tideTask=map==='wild'?loadTides().catch(()=>null):null;
-  const hands=import('./riders/view-arms.js?v=r51');
-  const terrain=options.streets?import('./cities/geo-city.js?v=r51').then(m=>{
-    signal?.throwIfAborted?.();return m.mappedTaipei(quality,seed);
+  const hands=import('./riders/view-arms.js?v=r52-ar122');
+  const terrain=options.streets?import('./cities/geo-city.js?v=r52-ar122').then(m=>{
+    signal?.throwIfAborted?.();return m.mappedTaipei(quality,seed,undefined,signal);
   }):
-    map==='wild'?Promise.all([import('./wild/index.js?v=r51'),skyTask]).then(([m,sky])=>{signal?.throwIfAborted?.();return m.createWild(quality,sky,zone)}):
-    import('./cities/index.js?v=r51').then(m=>{
+    map==='wild'?Promise.all([import('./wild/index.js?v=r52-ar122'),skyTask]).then(([m,sky])=>{signal?.throwIfAborted?.();return m.createWild(quality,sky,zone)}):
+    import('./cities/index.js?v=r52-ar122').then(m=>{
       signal?.throwIfAborted?.();return m.createCity(map,quality,seed,options.soar);
     });
-  const rider=createRider(id,quality);
+  const rider=createRider(id,quality,options.fitted);
+  // Cancelling the load should stop this actor's download immediately.
+  // A disposed gallery/airspace never receives the next player's materials.
+  const cancelActor=()=>rider.dispose();
+  signal?.addEventListener('abort',cancelActor,{once:true});
   let sky,tides,world,rig;
   try{
     [sky,tides,world,rig]=await Promise.all([skyTask.then(completed),tideTask,terrain.then(async world=>{
@@ -49,9 +53,11 @@ export async function createSession(renderer,options,emit=()=>{},{signal,progres
     }),hands,rider.ready.then(completed)]);
     signal?.throwIfAborted?.();
   }catch(e){
-    rider.dispose();
+    if(!signal?.aborted)rider.dispose();
     for(const task of [skyTask,tideTask,terrain])Promise.resolve(task).then(value=>value?.dispose(),()=>{});
     throw e;
+  }finally{
+    signal?.removeEventListener('abort',cancelActor);
   }
   const ocean=makeOcean(scene,map,sky,quality,world,tides);
   const arms=rig.makeViewArms(quality,id);
@@ -60,7 +66,7 @@ export async function createSession(renderer,options,emit=()=>{},{signal,progres
   const f=new Flight(id,world,world.spawn,emit);
   const chase=new Chase(camera,f,world);
   if(options.streets&&!options.soar&&options.mode==='free'){
-    const {depart}=await import('./soar.js?v=r51');
+    const {depart}=await import('./soar.js?v=r52-ar122');
     depart({f,chase,options,world},options.departure);
   }
   // Distinguish sensory feedback from the Taipei free-flight controls.

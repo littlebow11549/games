@@ -76,6 +76,37 @@ async function run(){
   const vendor=game+'vendor/three/';
   catalog.licenses.push({id:'three',version:'0.188.0',license:'MIT',
     files:['LICENSE','three.module.js','three.core.js'].map(n=>file(vendor+n))});
+  // AR-122 masters remain in the delivery directory. Ship only independent
+  // mobile/medium/high derivatives and verify the texture paths are internal.
+  const region='docs/art-requests/deliveries/AR-122/';
+  const supplied=json(region+'manifest-v1.json').jobs;
+  const models=asset+'runtime/models/';
+  catalog.characters=[];
+  for(const current of fs.readdirSync(models).filter(n=>n.endsWith('.glb')).sort()){
+    const raw=fs.readFileSync(models+current);
+    assert.equal(raw.readUInt32LE(0),0x46546c67);
+    assert.equal(raw.readUInt32LE(8),raw.length);
+    const g=JSON.parse(raw.subarray(20,20+raw.readUInt32LE(12)));
+    const {role,quality,sourceSHA256,forward,metresPerUnit,eyeAnchor}=g.extras;
+    assert.equal(sourceSHA256,supplied.find(a=>a.id===role).sha256);
+    const n=['blade','angel','pilot','psy','armor'].indexOf(role)+1;
+    assert.equal(current,`skybound_riders_charactor0${n}_${role}_ar122_${quality}.glb`);
+    assert.equal(forward,'-Z');
+    const clips=g.animations.map(a=>a.name);
+    assert.deepEqual(clips,['Hover','Launch','Glide','BankLeft','BankRight','Climb','Dive','Boost','Impact']);
+    assert.equal(g.images.length,3);assert.equal(g.materials.length,1);
+    assert(g.images.every(i=>i.mimeType==='image/jpeg'&&!i.uri&&g.bufferViews[i.bufferView]));
+    const packed=28+raw.readUInt32LE(12);
+    const textures=await Promise.all(g.images.map(async i=>{
+      const view=g.bufferViews[i.bufferView],start=packed+view.byteOffset;
+      const {width,height}=await sharp(raw.subarray(start,start+view.byteLength)).metadata();
+      return {texture:i.name,width,height};
+    }));
+    catalog.characters.push({ticket:'AR-122',role,quality,sourceSHA256,metresPerUnit,forward,eyeAnchor,
+      clips,triangles:g.accessors[g.meshes[0].primitives[0].indices].count/3,joints:g.skins[0].joints.length,textures,...file(models+current)});
+  }
+  assert.equal(catalog.characters.length,15);
+  catalog.geometry=fs.readdirSync(models).filter(n=>n.endsWith('.bin')).sort().map(n=>file(models+n));
   const tracked=new Set([...catalog.images,...catalog.sounds].flatMap(x=>[x.source,x.spec,x.runtime])
     .filter(Boolean).map(x=>x.path));
   for(const dir of ['source','runtime']){

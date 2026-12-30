@@ -1,6 +1,6 @@
 import * as T from '../../vendor/three/three.module.js';
-import {falls,heightAt} from './land.js';
-import {noise,randomSeed,disposeTree} from '../math.js';
+import {falls,heightAt} from './land.js?v=r52-ar122';
+import {noise,randomSeed,disposeTree} from '../math.js?v=r52-ar122';
 
 const sprayVertex=`
 attribute vec3 drift;

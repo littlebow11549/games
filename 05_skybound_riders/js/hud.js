@@ -1,10 +1,10 @@
-import {abilities} from './abilities.js';
-import {icon} from './icons.js?v=r51';
-import {translate} from './i18n.js?v=r51';
-import {duration} from './views.js?v=r51';
-import {items,nextView} from './config.js?v=r51';
-import {clamp,randomSeed,TAU} from './math.js';
-import {bearing} from './goals.js?v=r51';
+import {abilities} from './abilities.js?v=r52-ar122';
+import {icon} from './icons.js?v=r52-ar122';
+import {translate} from './i18n.js?v=r52-ar122';
+import {duration} from './views.js?v=r52-ar122';
+import {items,nextView} from './config.js?v=r52-ar122';
+import {clamp,randomSeed,TAU} from './math.js?v=r52-ar122';
+import {bearing} from './goals.js?v=r52-ar122';
 
 // A 94-degree sweep leaves the forward sightline clear. One moving stroke,
 // one pointer and fixed sub-divisions. All units remain selectable live text.

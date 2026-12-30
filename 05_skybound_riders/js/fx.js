@@ -1,7 +1,7 @@
 import * as T from '../vendor/three/three.module.js';
-import {makeWake} from './wake.js';
-import {craft} from './config.js';
-import {clamp, mix, smooth, randomSeed, disposeTree,TAU} from './math.js';
+import {makeWake} from './wake.js?v=r52-ar122';
+import {craft} from './config.js?v=r52-ar122';
+import {clamp, mix, smooth, randomSeed, disposeTree,TAU} from './math.js?v=r52-ar122';
 
 export function radial(size=128,core=.02){
   const c=document.createElement('canvas');c.width=c.height=size;

@@ -1,8 +1,8 @@
 import * as T from '../../vendor/three/three.module.js';
-import {noise,hash,randomSeed,mix,clamp,TAU} from '../math.js';
-import {heightAt,ravine} from './land.js';
-import {outcropLight} from './outcrop-light.js';
-import {strata} from './strata.js';
+import {noise,hash,randomSeed,mix,clamp,TAU} from '../math.js?v=r52-ar122';
+import {heightAt,ravine} from './land.js?v=r52-ar122';
+import {outcropLight} from './outcrop-light.js?v=r52-ar122';
+import {strata} from './strata.js?v=r52-ar122';
 
 function sculpt(seed,quality){
   // Subsample one profile at all LODs. A closed, tapered foot keeps a

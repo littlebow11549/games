@@ -1,11 +1,19 @@
 # 天際行者 SKYBOUND RIDERS
 
-這是 littlebow11549/games 遊戲中心第 05 款公開試玩版。R5 是玩家指定的遊戲中心試玩版本。[完整入口](./?map=streets&from=game-center&lang=zh-Hant) 依序進入三語主選單、模式、五人選角和五個場景。台北自由飛行可選高空滑翔、信義俯衝或橋下掠水。點結算立繪可換人。用靜態 HTTP 服務掛載整個 repo，從 `/05_skybound_riders/` 或 `/?game=skybound-riders` 進入。請保留上層共用的中心圖示和三語字標。支援 WebGL 2、ES 模組，無線上套件依賴。
+這是 littlebow11549/games 遊戲中心第 05 款公開試玩版。R5.2（v0.5.2）預設使用 AR-122 五位綁骨角色和台北街廓。[完整入口](./?map=streets&from=game-center&lang=zh-Hant) 依序進入三語主選單、模式、五人選角和五個場景。台北自由飛行可選高空滑翔、信義俯衝或橋下掠水。點結算立繪可換人。用靜態 HTTP 服務掛載整個 repo，從 `/05_skybound_riders/` 或 `/?game=skybound-riders` 進入。請保留上層共用的中心圖示和三語字標。支援 WebGL 2、ES 模組，無線上套件依賴。
 
 - 遊戲內選自由飛行、競速、任務或生存。自由飛行可在暫停時指定景點，從大世界七個區域中的任何一處起飛。排行榜保存在目前瀏覽器。
 - A／D 轉向，W 加速、S 煞車，E 上升、Shift 俯衝，空白鍵衝刺。也可拖曳或用方向鍵控制。Q 暫看後方。V 在第一人稱和第三人稱之間切換。頭後近景請從試飛的「操作」或完整遊戲的「設定」選取。Esc 或 P 暫停。
 - 手機可隨時直橫切換。左手搖桿轉彎及升降，右手控制油門、煞車、爬升、俯衝與衝刺，右上角有視角和暫停。設定能改語系、畫質、30／60 FPS、音效、視角與降低動態。
 - `?lang=zh-Hant`、`?lang=en`、`?lang=ja` 選語言。`?dev=all` 使用相同遊戲和完整選單，固定種子、隔離存檔，提供 `srReview` 及飛行時的 `review3D`。測試控制只在這個入口開放。
+
+## 手機試玩與角色檢視
+
+[選角色](./?stage=riders&map=streets&lang=zh-Hant) · [3D 角色檢視](./?stage=studio&rider=blade&lang=zh-Hant) · [SR-14 交接](../docs/handoffs/2026-12-30-skybound-tripo-live.md) · [製作與驗證](tools/actors/README.md)
+
+直向持機即可遊玩，轉動手機時使用橫向版面，無需重開。選角後開啟 3D 檢視，可旋轉、看全身、試播九種飛行動作及專屬技能。快速連結 `rider` 支援 `blade`、`angel`、`pilot`、`psy`、`armor`。預設僅載入所選角色及畫質的一個 GLB，飛劍、翼根、雙噴射飛行器與尾流由即時骨架對位。
+
+`?timings=1` 會在暫停時顯示最近最多 240 次顯示更新的平均 FPS、P95 幀時和繪圖尺寸，不上傳量測。用手機比較相同畫質與航線時請記錄機種、瀏覽器、螢幕方向和發熱狀態。`?dev=all&models=classic` 僅供開發對照上一套幾何造型。
 
 ## 驗證
 
@@ -59,7 +67,7 @@ node tests/scenes.cjs
 - `node tests/water.cjs` 檢查實際水面及地形網格，只改測試片段顏色以判斷前後遮擋，對照 6 km 內海平面射線和飛行高度場。可見河道、陸地取樣與近岸樣本分開統計，畫面驗收另看原圖。
 - `SR_OUT=/tmp/sr-film node tests/capture.cjs` 輸出 24 格／秒的固定時間步實際畫布序列、立體聲 48 kHz 16 位元 PCM 與飛行記錄。用 FFmpeg 合併，風聲增益 6 dB。無畫面插幀，無外加配樂。
 
-### SR-06.2、SR-08.2 遊戲中心台北街廓
+### SR-06.2、SR-08.2 舊版入口存查
 
 R4.4 遊戲中心的主按鈕與遊戲卡片使用 `flight/?map=streets&from=dive&view=first&lang=zh-Hant`。`from=high` 為高空起飛，`from=river` 為橋下穿越。既有未傳 `map=streets` 的連結保留手工台北。街廓版需要 WebGL 2 和 DecompressionStream。此版使用開放地形、道路和簡化建物，詳見[圖資授權、製作方式及高度限制](tools/taipei/DATA.md)。
 

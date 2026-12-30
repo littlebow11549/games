@@ -1,7 +1,7 @@
-import {abilities} from './abilities.js';
-import {glide,senseAir,handling} from './soar.js?v=r51';
-import {craft, items, SONIC} from './config.js';
-import {angleDiff, clamp, damp, mix, smooth} from './math.js';
+import {abilities} from './abilities.js?v=r52-ar122';
+import {glide,senseAir,handling} from './soar.js?v=r52-ar122';
+import {craft, items, SONIC} from './config.js?v=r52-ar122';
+import {angleDiff, clamp, damp, mix, smooth} from './math.js?v=r52-ar122';
 
 export const neutral = () => ({turn:0, pitch:0, throttle:0, brake:false, burst:false});
 

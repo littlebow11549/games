@@ -1,12 +1,13 @@
-import {sealsKey} from './feats.js';
-import {screen} from './views.js?v=r51';
-import {translate,preferences} from './i18n.js?v=r51';
-import {PREFS_KEY,nextView,RIDERS,VIEWS} from './config.js?v=r51';
-import {createStore,saveFlight,records} from './goals.js?v=r51';
-import {Controller} from './controls.js?v=r51';
-import {neutral} from './flight.js?v=r51';
-import {Hud} from './hud.js?v=r51';
-import {AudioBus} from './audio.js?v=r51';
+import {FramePacer} from './pacing.js?v=r52-ar122';
+import {sealsKey} from './feats.js?v=r52-ar122';
+import {screen} from './views.js?v=r52-ar122';
+import {translate,preferences} from './i18n.js?v=r52-ar122';
+import {PREFS_KEY,nextView,RIDERS,VIEWS} from './config.js?v=r52-ar122';
+import {createStore,saveFlight,records} from './goals.js?v=r52-ar122';
+import {Controller} from './controls.js?v=r52-ar122';
+import {neutral} from './flight.js?v=r52-ar122';
+import {Hud} from './hud.js?v=r52-ar122';
+import {AudioBus} from './audio.js?v=r52-ar122';
 
 const app=document.querySelector('#game');
 const menu=document.querySelector('#menu');
@@ -15,6 +16,9 @@ const canvas=document.querySelector('#view');
 const portrait=matchMedia('(orientation: portrait)');
 const params=new URLSearchParams(location.search);
 const dev=params.get('dev')==='all';
+// The delivered SKUs are the production default. Keep a developer-only
+// control for side-by-side checks against the former procedural avatars.
+const fitted=!(dev&&params.get('models')==='classic');
 const storage=createStore(dev),settings=preferences(params,storage);
 const riderKey='skybound-riders.rider';
 const savedRider=params.get('rider')||storage.read(riderKey,'blade');
@@ -31,21 +35,25 @@ const playing=()=>state.page==='flight'&&!!state.session;
 const controller=new Controller(flight,playing,pause);
 const tick=1/90;
 let renderer,hud,studio;
-let due=0,frame=0,last=0,buffer=0,scale=1,painted=0,windowStart=0;
+const pacer=new FramePacer();
+let frame=0,buffer=0;
 let frozen=false,epoch=0,pending;
 let resizePending=false;
 const history=[];
 const samples=[];
+const diagnostics=params.get('timings')==='1';
+const timings=new Float32Array(240);
+let totalFrames=0;
 const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
 
 async function inspectRider(room){
   // A quick Back while the modules or atlases are downloading must not
   // resurrect the old rider, or gain ownership of a live flight.
   try{
-    const [{createRenderer},{openStudio}]=await Promise.all([import('./engine.js?v=r51'),import('./studio.js?v=r52')]);
+    const [{createRenderer},{openStudio}]=await Promise.all([import('./engine.js?v=r52-ar122'),import('./studio.js?v=r52-ar122')]);
     if(!room.isConnected)return;
     renderer??=createRenderer(canvas);
-    studio=openStudio(renderer,room,pick.id,settings);
+    studio=openStudio(renderer,room,pick.id,settings,fitted);
     await studio.ready;
   }catch(error){
     if(!room.isConnected)return;
@@ -104,6 +112,7 @@ function switchCamera(){
 }
 function updateUi(e){
   const el=e.target;
+  if(el.id==='motion'){studio?.pose(el.value);return;}
   const k=el.dataset.pref;
   if(!k)return;
   const value=el.value;
@@ -209,7 +218,7 @@ function emit(event,key){
 }
 function resize(){
   if(!state.session)return;
-  state.session.resize(innerWidth,innerHeight,scale);
+  state.session.resize(innerWidth,innerHeight,pacer.scale);
   hud?.resize();
   if(!playing()||frozen)draw(0,0);
 }
@@ -219,7 +228,7 @@ function scheduleResize(){
 }
 // A turn of the device changes the projection and controls, never the active flight.
 portrait.addEventListener('change',()=>{
-  controller.clear();last=windowStart=painted=0;
+  controller.clear();pacer.reset();
   if(state.session)state.session.chase.reset=true;
   scheduleResize();
 });
@@ -227,6 +236,11 @@ window.addEventListener('resize',scheduleResize);
 function pause(){
   if(!playing())return;
   cancelAnimationFrame(frame);controller.clear();sound.stop();
+  if(diagnostics&&totalFrames>2){
+    const raw=Array.from(timings.subarray(0,Math.min(timings.length,totalFrames))).sort((a,b)=>a-b);
+    const fps=(1000*raw.length/raw.reduce((n,ms)=>n+ms,0)).toFixed(1);
+    state.frameStats=`${fps} FPS　P95 ${Math.round(raw[Math.ceil(.95*raw.length)-1])} ms　${canvas.width}×${canvas.height}`;
+  }
   show('pause');
 }
 function resume(){
@@ -234,7 +248,7 @@ function resume(){
   if(!s)return;
   s.options.reduced=settings.reduced;
   s.options.view=settings.view;
-  controller.clear();last=0;windowStart=0;painted=0;
+  controller.clear();pacer.reset();
   if(!hud || hud.lang!==settings.lang){
     hud=new Hud(flight,settings,pick.mode);hud.lang=settings.lang;
   }
@@ -268,10 +282,10 @@ async function launch(){
   pending=new AbortController();
   const {signal}=pending;
   sound.preload();
-  const options={...pick,streets:pick.map==='taipei',view:settings.view,quality:settings.quality,reduced:settings.reduced,
+  const options={...pick,fitted,streets:pick.map==='taipei',view:settings.view,quality:settings.quality,reduced:settings.reduced,
     seed:dev?45291:crypto.getRandomValues(new Uint32Array(1))[0]};
   try{
-    const js=import('./engine.js?v=r51');
+    const js=import('./engine.js?v=r52-ar122');
     await nextFrame();await nextFrame();
     const {createRenderer,createSession}=await js;
     if(id!==epoch)return;
@@ -288,7 +302,8 @@ async function launch(){
     state.session=s;
     storage.write(riderKey,options.id);
     if(dev)window.review3D=s.review;
-    buffer=0;scale=1;resizePending=false;samples.length=0;
+    totalFrames=0;state.frameStats='';
+    buffer=0;pacer.reset(true);resizePending=false;samples.length=0;
     progress(5);
     await nextFrame();
     if(id!==epoch)return;
@@ -324,12 +339,9 @@ function draw(dt,look){
 }
 function loop(now){
   if(!playing()||frozen)return;
-  const delta=last?now-last:1000/settings.fps;
-  const interval=1000/settings.fps;
-  if(last&&now+.65<due){frame=requestAnimationFrame(loop);return;}
-  // Keep phase on high refresh screens. A late frame never queues extra draws.
-  due=(!last||now-due>=interval?now:due)+interval;
-  last=now;
+  const before=pacer.scale,delta=pacer.sample(now,settings.fps);
+  if(!delta){frame=requestAnimationFrame(loop);return;}
+  if(before!==pacer.scale)resizePending=true;
   const dt=Math.min(.135,delta*.001);
   try{
     if(resizePending){resize();resizePending=false;}
@@ -337,17 +349,8 @@ function loop(now){
     advance(dt,intent);draw(dt,intent.look);
     if(state.session.goals.end){finish();return;}
   }catch(err){failure(err);return;}
-  if(!windowStart)windowStart=now;
+  if(diagnostics)timings[totalFrames++%timings.length]=delta;
   if(dev){samples.push(delta);if(samples.length>360)samples.shift();}
-  painted++;
-  if(now-windowStart>=2000 && painted>=6){
-    const fps=(painted-1)*1000/(now-windowStart);
-    const before=scale;
-    if(fps<settings.fps*.69)scale=Math.max(.69,scale-.08);
-    else if(fps>settings.fps*.93)scale=Math.min(1,scale+.03);
-    if(scale!==before)resizePending=true;
-    windowStart=now;painted=1;
-  }
   if(playing()&&!frozen)frame=requestAnimationFrame(loop);
 }
 if(dev){
@@ -356,7 +359,7 @@ if(dev){
     state,sound,controller,samples,
     get session(){return state.session;},
     freeze(value=true){
-      frozen=value;cancelAnimationFrame(frame);last=0;
+      frozen=value;cancelAnimationFrame(frame);pacer.reset();
       if(playing()&&!value)frame=requestAnimationFrame(loop);
     },
     step(seconds,intent=null,paint=true){
@@ -384,6 +387,13 @@ if(dev){
     }
   };
 }
-paint();
-const introTime=settings.reduced?350:1460;
-setTimeout(()=>{if(state.page==='intro')show('main');},introTime);
+// Shareable, read-only entry to the same gallery used by character select.
+// The normal game-center route still opens the complete title screen.
+if(params.get('stage')==='studio'){
+  history.push('riders');show('studio');
+}else if(params.get('stage')==='riders')show('riders');
+else{
+  paint();
+  const introTime=settings.reduced?350:1460;
+  setTimeout(()=>{if(state.page==='intro')show('main');},introTime);
+}

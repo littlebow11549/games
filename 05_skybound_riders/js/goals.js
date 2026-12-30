@@ -1,6 +1,6 @@
-import {FlightFeat} from './feats.js';
-import {angleDiff,clamp,segmentDistanceSquared} from './math.js';
-import {MODES,RIDERS,MAPS,SCORE_KEY} from './config.js';
+import {FlightFeat} from './feats.js?v=r52-ar122';
+import {angleDiff,clamp,segmentDistanceSquared} from './math.js?v=r52-ar122';
+import {MODES,RIDERS,MAPS,SCORE_KEY} from './config.js?v=r52-ar122';
 
 export function createStore(review){
   const memory=new Map();

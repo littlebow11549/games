@@ -1,7 +1,7 @@
 import * as T from '../../vendor/three/three.module.js';
-import {lotSize} from './stands.js';
-import {meadowStream,sprays,fieldStrip,grassTuft} from './meadow.js';
-import {clamp,randomSeed,TAU,disposeTree} from '../math.js';
+import {lotSize} from './stands.js?v=r52-ar122';
+import {meadowStream,sprays,fieldStrip,grassTuft} from './meadow.js?v=r52-ar122';
+import {clamp,randomSeed,TAU,disposeTree} from '../math.js?v=r52-ar122';
 
 function canopy(pine,close){
   const coords=[],uv=[],idx=[];

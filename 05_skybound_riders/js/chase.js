@@ -1,5 +1,5 @@
 import * as T from '../vendor/three/three.module.js';
-import {mix,clamp,damp,smooth,angleDiff} from './math.js';
+import {mix,clamp,damp,smooth,angleDiff} from './math.js?v=r52-ar122';
 
 export class Chase {
   constructor(camera,flight,world){
@@ -99,16 +99,22 @@ export class Chase {
     const {camera,world,eyes,center,target,trail}=this;
     // Use the animated head joint for position. Gaze follows the horizon independently
     // of the costume and the character's idle, impact and wing animations.
-    this.head??=rider.getObjectByName('Head');
+    this.head??=rider.getObjectByName('Eye center')||rider.getObjectByName('Head');
     this.head.getWorldPosition(eyes);
-    eyes.y+=.095;
+    if(this.head.name==='Head')eyes.y+=.095;
     const first=mode==='first';
     const yaw=f.yaw+angleDiff(this.heading,f.yaw)*(first?.22:.51);
     const pitch=f.pitch*.73+this.pitch*.27;
     const sh=Math.sin(yaw),ch=Math.cos(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
-    const lift=first?.025:.51;
+    // A high wing sweeps into the over-shoulder lens on a bank. Lean
+    // towards the open side before the obstacle sweep, without rolling
+    // the horizon further or removing any feathers.
+    const openSide=!first&&f.id==='angel'?smooth(.14,.92,Math.abs(f.roll)):0;
+    const lift=first?.025:.51+.102*openSide;
     const distance=first?-.057:((f.id==='pilot'?1.47:f.id==='angel'?1.24:1.11)+narrow*.52)*(1+widen*.13);
     trail.set(-sh*cp*distance+sh*sp*lift,sp*(-distance)+cp*lift,ch*cp*distance-ch*sp*lift);
+    const shoulder=-.207*openSide*Math.sign(f.roll);
+    trail.x+=ch*shoulder;trail.z+=sh*shoulder;
     target.copy(eyes).add(trail);
     if(!first){
       trail.subVectors(target,center);

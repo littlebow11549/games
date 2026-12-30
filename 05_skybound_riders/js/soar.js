@@ -1,4 +1,4 @@
-import {clamp,damp,mix,smooth} from './math.js';
+import {clamp,damp,mix,smooth} from './math.js?v=r52-ar122';
 
 // Same coordinates, obstructions and 90 Hz flight integrator as the full game.
 // A starting velocity and pitch are initial conditions only. No waypoints or autopilot.

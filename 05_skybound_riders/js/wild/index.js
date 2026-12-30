@@ -1,11 +1,11 @@
 import * as T from '../../vendor/three/three.module.js';
-import { RADIUS, heightAt, wildSpawns, wildSpawn } from './land.js';
-import { buildSurface } from './tiles.js?v=r51';
-import { loadFoliage,makeForest } from './forest.js';
-import { woodland } from './woodland.js';
-import { Stands } from './stands.js';
-import { makeFalls } from './waterfall.js';
-import { makeRocks } from './rocks.js?v=r51';
+import { RADIUS, heightAt, wildSpawns, wildSpawn } from './land.js?v=r52-ar122';
+import { buildSurface } from './tiles.js?v=r52-ar122';
+import { loadFoliage,makeForest } from './forest.js?v=r52-ar122';
+import { woodland } from './woodland.js?v=r52-ar122';
+import { Stands } from './stands.js?v=r52-ar122';
+import { makeFalls } from './waterfall.js?v=r52-ar122';
+import { makeRocks } from './rocks.js?v=r52-ar122';
 
 export function makeWilderness(quality,key,weather){
   const root=new T.Group();

@@ -1,6 +1,6 @@
 import * as T from '../../vendor/three/three.module.js';
-import {heightAt,terrainColor,islands} from './land.js';
-import {hash,noise,smooth} from '../math.js';
+import {heightAt,terrainColor,islands} from './land.js?v=r52-ar122';
+import {hash,noise,smooth} from '../math.js?v=r52-ar122';
 
 // Island coordinates keep the silhouette independent of camera-centred
 // terrain rings. On approach the outcrops sink beneath the physical surface.

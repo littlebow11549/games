@@ -1,6 +1,6 @@
 import * as T from '../../vendor/three/three.module.js';
-import {block} from './profiles.js';
-import {globals, finish} from './materials.js';
+import {block} from './profiles.js?v=r52-ar122';
+import {globals, finish} from './materials.js?v=r52-ar122';
 
 const pitch = 64, size = 545, half = (size-1)/2;
 const clamp = (a,lo,hi)=> Math.min(hi,Math.max(lo,a));

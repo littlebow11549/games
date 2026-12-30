@@ -1,9 +1,9 @@
 import * as T from '../vendor/three/three.module.js';
-import {pathFor} from './icons.js';
-import {items} from './config.js';
-import {clamp,TAU,disposeTree} from './math.js';
-import {makeAirliner,makeFlock} from './aircraft.js';
-import {radial} from './fx.js';
+import {pathFor} from './icons.js?v=r52-ar122';
+import {items} from './config.js?v=r52-ar122';
+import {clamp,TAU,disposeTree} from './math.js?v=r52-ar122';
+import {makeAirliner,makeFlock} from './aircraft.js?v=r52-ar122';
+import {radial} from './fx.js?v=r52-ar122';
 
 function mark(key){
   const img=document.createElement('canvas');

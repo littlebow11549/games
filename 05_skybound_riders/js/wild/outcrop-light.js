@@ -1,6 +1,6 @@
 import * as T from '../../vendor/three/three.module.js';
-import { SKY } from '../config.js';
-import { makeStone } from './strata.js';
+import { SKY } from '../config.js?v=r52-ar122';
+import { makeStone } from './strata.js?v=r52-ar122';
 
 // The mobile preset has no renderer shadow pass. Store the nearest sandstone
 // silhouette in sunlight coordinates instead of painting decals onto the

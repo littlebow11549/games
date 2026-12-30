@@ -1,4 +1,4 @@
-import {architecture} from './architecture.js';
+import {architecture} from './architecture.js?v=r52-ar122';
 
 const {sin,cos,PI} = Math;
 const cold = 0xe7f7ff, amber = 0xffac46;

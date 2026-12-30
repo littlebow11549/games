@@ -37,7 +37,7 @@ const assert=require('node:assert/strict');
       await p.evaluate(()=>document.dispatchEvent(new Event('fullscreenchange')));
       assert.equal(await p.locator('.inspect').getAttribute('aria-pressed'),'true');
       await go('inspect');
-      await p.click('[data-id=flying]');await shot(id+'-pose');
+      await p.selectOption('#motion','Glide');await shot(id+'-pose');
       await p.click('[data-id=special]');
       const r=await p.locator('.orbit-space').boundingBox(),y=r.y+r.height*.5;
       await p.mouse.move(r.width*.18,y);

@@ -1,6 +1,6 @@
-import {airMix} from './soar.js?v=r51';
-import {slipstream} from './slipstream.js';
-import {clamp} from './math.js';
+import {airMix} from './soar.js?v=r52-ar122';
+import {slipstream} from './slipstream.js?v=r52-ar122';
+import {clamp} from './math.js?v=r52-ar122';
 
 // Unpitched slipstream recording plus speed-linked resonators. Frequencies are effects, with no score.
 const cues={wind:'01_wind',boom:'02_boom'};

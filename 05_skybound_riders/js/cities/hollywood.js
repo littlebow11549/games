@@ -1,7 +1,7 @@
-import {architecture} from './architecture.js';
-import {express} from './viaducts.js';
-import {lightway} from './lightways.js';
-import {signal,pacific,valleyRoad,la,canyonWay,hash} from './profiles.js';
+import {architecture} from './architecture.js?v=r52-ar122';
+import {express} from './viaducts.js?v=r52-ar122';
+import {lightway} from './lightways.js?v=r52-ar122';
+import {signal,pacific,valleyRoad,la,canyonWay,hash} from './profiles.js?v=r52-ar122';
 
 const {cos,sin,PI,hypot,atan2}=Math;
 const white=0xfffae7, iron=0x665644, stone=0xd1b08e;

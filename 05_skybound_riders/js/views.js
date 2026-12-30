@@ -1,8 +1,9 @@
-import {VERSION,VIEWS,RIDERS,MAPS,MODES,BIOMES,craft,items} from './config.js?v=r51';
-import {sealsKey,region} from './feats.js';
-import {abilities} from './abilities.js';
-import {icon} from './icons.js?v=r51';
-import {translate,langs} from './i18n.js?v=r51';
+import {clips} from './riders/motions.js?v=r52-ar122';
+import {VERSION,VIEWS,RIDERS,MAPS,MODES,BIOMES,craft,items} from './config.js?v=r52-ar122';
+import {sealsKey,region} from './feats.js?v=r52-ar122';
+import {abilities} from './abilities.js?v=r52-ar122';
+import {icon} from './icons.js?v=r52-ar122';
+import {translate,langs} from './i18n.js?v=r52-ar122';
 
 const logo=lang=>'../assets/runtime/pic/stage/skybound-riders_flight_logo_'+(lang==='zh-Hant'?'zh':lang)+'.webp';
 const portrait=id=>'assets/runtime/pic/menu/skybound_riders_charactor0'+(RIDERS.indexOf(id)+1)+'_'+id+'_portrait'+(id==='psy'?'_v3':'')+'.webp';
@@ -132,7 +133,14 @@ export function screen(state) {
         <p role="status" class="studio-wait">${t('studioWait')}…</p>
       </div>
       <footer><span>${icon('orbit')}${t('rotateHint')}</span>
-        <div class="poses">${['idle','flying','special'].map(k=>`<button type="button" data-do="pose" data-id="${k}" aria-pressed="${k==='idle'}">${t(k+'View')}</button>`).join('')}</div>
+        <div class="poses">
+          <button type="button" data-do="pose" data-id="idle" aria-pressed="true">${t('idleView')}</button>
+          <label class="motions"><select id="motion" aria-label="${t('flyingView')}">
+            <option disabled selected value="">${t('flyingView')}</option>
+            ${clips.slice(1).map(k=>option(k,t('clip'+k))).join('')}
+          </select>${icon('down')}</label>
+          <button type="button" data-do="pose" data-id="special" aria-pressed="false">${t('specialView')}</button>
+        </div>
       </footer>
     </section>`;
     case 'loading':return `<section class="load-screen">
@@ -163,6 +171,7 @@ export function screen(state) {
       <div class="perks">${Object.keys(items).map(k=>`<span style="--c:${items[k].color}">${icon(k)}${t(k)} &nbsp;${items[k].duration}s</span>`).join('')}</div>
       </div>${button('back',t('apply'),'check',true)}`);
     case 'pause':return dialog('paused',`
+      ${state.frameStats?`<output class="flight-timing">${state.frameStats}</output>`:''}
       <div class="brief"><span>${t(pick.id)} &nbsp; / &nbsp; ${t(pick.map)}</span><b>${(session.f.distance/1000).toFixed(2)} km</b></div>
       ${session.goals.feat?`<div class="brief"><span>${t(session.goals.feat.key+'Feat')}</span><b>${session.goals.feat.won?'✓':Math.floor(session.goals.feat.time)+' / '+session.goals.feat.duration+'s'}</b></div>`:''}
       ${pick.mode==='free'?ctrl(t('waypoint'),'waypoint',option('',t('none'),state.waypoint)+session.world.places.map(p=>option(p.key,t(p.key),state.waypoint)).join('')):''}

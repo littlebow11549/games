@@ -1,5 +1,5 @@
-import {architecture} from './architecture.js';
-import {tamsui,tamsuiWidth} from './profiles.js';
+import {architecture} from './architecture.js?v=r52-ar122';
+import {tamsui,tamsuiWidth} from './profiles.js?v=r52-ar122';
 
 // Follow the same sampled triangles as the physics riverbed. Streets are set
 // well inland here. A stepped cycle path along each bank gives the eye scale.

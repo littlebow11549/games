@@ -1,5 +1,6 @@
+import {sightPlanes,clipRoads} from './corridors.js?v=r52-ar122';
 import * as T from '../../vendor/three/three.module.js';
-import {globals,finish} from './materials.js';
+import {globals,finish} from './materials.js?v=r52-ar122';
 
 // All road paint, pools of light and traffic are measured in local metres.
 // Decks and piers are solids. Ground streets sit just above the matching
@@ -187,14 +188,24 @@ export async function roadways(ctx){
   tiles.clear();
   let lastX=Infinity,lastZ=Infinity;
   const scale=quality==='low'?.68:quality==='high'?1.26:1;
-  return {surface,decks,piers,update(x,z){
-    if(Math.hypot(x-lastX,z-lastZ)<72)return;
-    lastX=x;lastZ=z;
-    for(const cell of cells){
-      const d=(Math.hypot(cell.x-x,cell.z-z)-pitch*.707)/scale;
-      const n=d<1250?2:d<2380?1:d<3240?0:-1;
-      const count=n<0?0:cell.counts[n];
-      cell.mesh.visible=count>0;cell.mesh.geometry.instanceCount=count;
+  const active=[],planes=sightPlanes(quality==='low');
+  return {surface,decks,piers,update(x,z,camera){
+    if((x-lastX)**2+(z-lastZ)**2>=72*72){
+      lastX=x;lastZ=z;active.length=0;
+      for(const cell of cells){
+        const d=(Math.hypot(cell.x-x,cell.z-z)-pitch*.707)/scale;
+        const n=d<1250?2:d<2380?1:d<3240?0:-1;
+        cell.limit=n<0?0:cell.counts[n];
+        if(cell.limit)active.push(cell);
+        else cell.mesh.visible=false;
+      }
     }
-  },dispose(){shapes.dispose();cells.length=0;}};
+    planes.set(camera);
+    for(const cell of active){
+      if(!planes.visible(cell.x,39,cell.z,cell.radius,cell.radius,cell.radius)){
+        cell.mesh.visible=false;continue;
+      }
+      clipRoads(cell,planes.visible);
+    }
+  },dispose(){shapes.dispose();active.length=cells.length=0;}};
 }

@@ -2,9 +2,9 @@
 // wrist, and five articulated digits per side, in one skinned draw.
 // The main camera and sun light the mesh. It never draws in the HUD.
 import {Vector3,Quaternion,Euler} from '../../vendor/three/three.module.js';
-import {Atelier,paint,sides} from './rig.js?v=r51';
-import {UPPER_ARM,FOREARM,reach,lockRotation,gold,steel,carbon,ink} from './anatomy.js?v=r51';
-import {clamp,mix,smooth} from '../math.js';
+import {Atelier,paint,sides} from './rig.js?v=r52-ar122';
+import {UPPER_ARM,FOREARM,reach,lockRotation,gold,steel,carbon,ink} from './anatomy.js?v=r52-ar122';
+import {clamp,mix,smooth} from '../math.js?v=r52-ar122';
 
 // Match the third-person outfits without loading a second full character rig.
 const goldTrim=paint(0xe6af65,.35,.41,.23), pearl=paint(0xfff8e9,.28,.17,.31);
@@ -204,8 +204,8 @@ export function makeViewArms(quality,id='blade'){
       const gust=motion*(.0035*sin(5.8*t+s*1.7)+.0026*sin(t*8.61)+.0017*sin(16.5*t+s)*a.pressure);
       const z=mix(.097,.423,active)+.027*pull-.012*outside;
       const width=half*camera.aspect*z;
-      const reachX=clamp(width*(.80+.081*narrow+.056*(1-push)),.165,.489);
-      const lift=.814-.096*push+.13*(1-motion);
+      const reachX=clamp(width*(.80-.162*narrow+.056*(1-push)),.124,.489);
+      const lift=.814-.096*push-.128*narrow+.13*(1-motion);
       const edgeY=Math.min(.373,half*z*lift);
       aim.set(s*mix(.379,reachX,active),mix(-.541,-edgeY,active)+gust-.018*(1-push),-z);
       pole.set(s*.73,-1,.36);
@@ -213,7 +213,7 @@ export function makeViewArms(quality,id='blade'){
       const wave=(.015*sin(3.8*t+s)+.011*sin(5.7*t-1.2*s))*motion;
       // Palms catch the air. The thumb is medial in both hands.
       e.set(PI/2+mix(-.32,.173,active)+.078*pull+wave,
-        s*(.22+.103*outside-.227*narrow),s*(.207+.20*outside-.105*pull)+bank*.064,'YXZ');
+        s*(.22+.103*outside+.009*narrow),s*(.207+.20*outside-.105*pull)+bank*.064,'YXZ');
       const twist=s*(.49+.215*outside+.066*pull-.166*narrow);
       goal.setFromEuler(e).multiply(pronate.setFromAxisAngle(axis,twist));
       lockRotation(hand,null,upper,fore,goal);

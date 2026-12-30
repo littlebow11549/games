@@ -1,10 +1,31 @@
 import * as T from '../../vendor/three/three.module.js';
-import {globals,finish} from './materials.js';
-import {terrainSightlines} from './sightlines.js';
-import {noise} from './profiles.js';
+import {globals,finish} from './materials.js?v=r52-ar122';
+import {terrainSightlines} from './sightlines.js?v=r52-ar122';
+import {noise,hash} from './profiles.js?v=r52-ar122';
 
 // A single moving mesh uses nested grids at 32 to 1,024 metre spacing. At
 // transitions the odd edge samples are constrained to the coarser segment.
+let terrainPixels;
+function groundAtlas(){
+  const n=512;
+  if(!terrainPixels){
+    terrainPixels=new Uint8Array(n*n*4);
+    // Each channel is an independent noise field, band-limited to a
+    // different world frequency. Share one filtered texture read per octave.
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+      const i=4*(x+y*n);
+      terrainPixels[i]=hash(x,y,11961)*255;
+      terrainPixels[i+1]=hash(x*7>>3,y*7>>3,92002)*255;
+      terrainPixels[i+2]=hash(x*3>>2,y*3>>2,53034)*255;
+      terrainPixels[i+3]=hash(x,y,7653)*255;
+    }
+  }
+  const texture=new T.DataTexture(terrainPixels,n,n,T.RGBAFormat);
+  texture.wrapS=texture.wrapT=T.RepeatWrapping;
+  texture.minFilter=T.LinearMipmapLinearFilter;texture.magFilter=T.LinearFilter;
+  texture.generateMipmaps=texture.needsUpdate=true;
+  return texture;
+}
 const vertex=`
 #include <fog_pars_vertex>
 #include <clipping_planes_pars_vertex>
@@ -65,7 +86,7 @@ void main(){
 const fragment=`
 #include <fog_pars_fragment>
 #include <clipping_planes_pars_fragment>
-uniform sampler2D cover,skyline,streetDetail;
+uniform sampler2D cover,skyline,streetDetail,groundNoise;
 varying vec3 vPos,grad;
 varying vec4 veil;
 ${globals}
@@ -77,11 +98,15 @@ vec3 landColor(){
   if(max(abs(p.x),abs(p.y))>12286.)map=vec2(.27,0.);
   if(map.r<.097&&vPos.y<36.)discard;
   vec3 normal=normalize(grad);
-  float detail=grain(p*.00017)*.52+grain(p*.00065)*.31+grain(p*.00185)*.17;
-  float forest=grain(p*.000034)*.57+grain(p*.000082)*.43;
+  vec4 hills=texture2D(groundNoise,p*.000082);
+  vec4 canopy=texture2D(groundNoise,p*.000231);
+  vec4 shrubs=texture2D(groundNoise,p*.00076);
+  vec4 pebbles=texture2D(groundNoise,p*.002);
+  float detail=canopy.b*.52+shrubs.g*.31+pebbles.g*.17;
+  float forest=grain(p*.000034)*.57+hills.r*.43;
   float towards=dot(normal,sun);
   vec3 tree=mix(vec3(.024,.063,.06),vec3(.10,.171,.128),forest);
-  float crown=grain(p*.000084)*.31+grain(p*.000231)*.52+grain(p*.00076)*.17;
+  float crown=hills.a*.31+canopy.r*.52+shrubs.r*.17;
   tree*=.26+.33*detail+.38*normal.y+.46*crown;
   tree=mix(tree,vec3(.127,.199,.151)*(.635+.69*crown),smoothstep(.31,.64,crown)*.72);
   vec3 green=tree*(vec3(.52,.61,.77)+keyLight*1.59*max(0.,towards));
@@ -94,8 +119,8 @@ vec3 landColor(){
   float groundScale=length(fwidth(p));
   vec2 joint=abs(fract(p/4.5+.5)-.5)*4.5;
   float seam=1.-smoothstep(.025,.09+groundScale,min(joint.x,joint.y));
-  asphalt*=(.56+.32*detail+.18*grain(p*.002))*(1.-.25*seam*(1.-smoothstep(.06,.55,groundScale)));
-  green*=.78+.42*grain(p*.00145);
+  asphalt*=(.56+.32*detail+.18*pebbles.r)*(1.-.25*seam*(1.-smoothstep(.06,.55,groundScale)));
+  green*=.78+.42*pebbles.b;
   float road=smoothstep(.615,.788,map.r);
   // Large empty paved areas use the varied stone slabs and planting
   // strips typical of Xinyi's pedestrian forecourts, never over the roads.
@@ -215,9 +240,9 @@ export function mappedTerrain(ctx){
   relief.needsUpdate=true;
   const streetDetail=new T.DataTexture(field.walks,4096,4096,T.RedFormat);
   streetDetail.needsUpdate=true;
-  const cover=field.atlas(quality),snapped=new T.Vector2();
+  const cover=field.atlas(quality),groundNoise=groundAtlas(),snapped=new T.Vector2();
   const material=mat.shader('Taipei · surveyed land classes',vertex,fragment,{
-    uniforms:{streetDetail:{value:streetDetail},relief:{value:relief},cover:{value:cover},snapped:{value:snapped}}});
+    uniforms:{groundNoise:{value:groundNoise},streetDetail:{value:streetDetail},relief:{value:relief},cover:{value:cover},snapped:{value:snapped}}});
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
   g.setAttribute('joint',new T.Float32BufferAttribute(joints,2));
@@ -232,6 +257,6 @@ export function mappedTerrain(ctx){
       snapped.set(Math.round(x/128)*128,Math.round(z/128)*128);
       clip(camera,snapped.x,snapped.y);
     },
-    dispose(){streetDetail.dispose();relief.dispose();cover.dispose();}
+    dispose(){groundNoise.dispose();streetDetail.dispose();relief.dispose();cover.dispose();}
   };
 }

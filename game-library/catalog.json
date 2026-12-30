@@ -1919,6 +1919,20 @@
       "sha256": "fc26c512179001a8d9caaa2a92b67af170fb978f30c752e10d4f705d50dce1f3"
     },
     {
+      "path": "game-library/records/skybound-r52-actors/record.json",
+      "git": "78434b37c795b9b1d40e36ce915eaf24989ff9f9",
+      "asset": "game-library/records/skybound-r52-actors/asset.zip",
+      "id": "skybound-r52-actors",
+      "date": "2026-12-30",
+      "title": "天際行者｜AR-122 五位飛行者含獨立裝備、骨架與九段動作",
+      "source": "littlebow11549/games · docs/art-requests/deliveries/AR-122/manifest-v1.json · 05_skybound_riders/tools/actors/",
+      "use": "匯出供角色、工程和驗收檢查。五份中畫質組裝 GLB、載入複驗及 SHA-256。正式遊戲分開載入本體和程式裝備，保留五份 Tripo 原始交件。造型與來源依原授權使用，其他作品共用綁骨、對位和驗證方法。",
+      "tags": "天際行者 SR-14 AR-122 人物 服裝 蒙皮 骨架 動畫 飛行器 劍 天使 Tripo GLB 手機",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "22749e2052fada68161988f5ed1e4a47cf21500ea95acfd64d989ed12c1fa82a"
+    },
+    {
       "path": "game-library/records/skybound-sword-draft-retired/record.json",
       "git": "988f1f9676f3ddeb0ca32dd59d037ffce59ff699",
       "asset": "game-library/records/skybound-sword-draft-retired/asset.png",

@@ -1,7 +1,7 @@
-import {formation} from './formations.js?v=r51';
-import {items} from './config.js';
-import {bearing} from './goals.js?v=r51';
-import {clamp,randomSeed,segmentDistanceSquared} from './math.js';
+import {formation} from './formations.js?v=r52-ar122';
+import {items} from './config.js?v=r52-ar122';
+import {bearing} from './goals.js?v=r52-ar122';
+import {clamp,randomSeed,segmentDistanceSquared} from './math.js?v=r52-ar122';
 
 const colors=Object.keys(items);
 const threats=['flock','crows','plane'];

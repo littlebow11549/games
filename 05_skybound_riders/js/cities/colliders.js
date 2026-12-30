@@ -1,4 +1,4 @@
-import {block} from './profiles.js';
+import {block} from './profiles.js?v=r52-ar122';
 
 // All authored collision lives in the same metres as the model. Test deck spans
 // separately from their supports, so a low bridge pass has actual clearance.

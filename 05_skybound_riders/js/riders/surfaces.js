@@ -1,12 +1,12 @@
 // Front-painted UVs and self-occlusion for the articulated mesh. The head,
 // hands, cloth, wings, armour and hair still take their light from the sky.
 import {TextureLoader,SRGBColorSpace} from '../../vendor/three/three.module.js';
-import {RIDERS} from '../config.js';
+import {RIDERS} from '../config.js?v=r52-ar122';
 const facesURL=new URL('../../assets/runtime/pic/menu/skybound_riders_cast01_faces.webp',import.meta.url).href;
 const weaveURL=new URL('../../assets/runtime/pic/world/skybound_riders_surface01_weaves.webp',import.meta.url).href;
 const lightURL=q=>new URL('../../assets/runtime/models/skybound_riders_light01_'+q+'.bin',import.meta.url).href;
 
-export function riderLight(name,quality,geom){
+export function riderLight(name,quality,geom,gearOnly=false){
   const faces={value:null},fabrics={value:null};
   const index=RIDERS.indexOf(name);
   const textures=typeof document==='object'&&index>=0;
@@ -15,10 +15,10 @@ export function riderLight(name,quality,geom){
     if(!textures)return;
     const light=fetch(lightURL(quality)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
     const loader=new TextureLoader();
-    const [atlas,surfaces]=await Promise.all([loader.loadAsync(facesURL),loader.loadAsync(weaveURL)]);
-    if(closed){atlas.dispose();surfaces.dispose();return;}
+    const [atlas,surfaces]=await Promise.all([gearOnly?null:loader.loadAsync(facesURL),loader.loadAsync(weaveURL)]);
+    if(closed){atlas?.dispose();surfaces.dispose();return;}
     surfaces.colorSpace=SRGBColorSpace;fabrics.value=surfaces;
-    atlas.colorSpace=SRGBColorSpace;
+    if(atlas)atlas.colorSpace=SRGBColorSpace;
     faces.value=atlas;
     const data=await light;
     if(closed||!data||data.byteLength<4*RIDERS.length)return;

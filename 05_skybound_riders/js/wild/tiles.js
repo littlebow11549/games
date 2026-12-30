@@ -1,9 +1,9 @@
 import * as T from '../../vendor/three/three.module.js';
-import { heightAt, terrainColor, falls } from './land.js';
-import {islandRibs} from './island-ribs.js';
-import { outcropHeader } from './outcrop-light.js';
-import {makeStone,strata} from './strata.js';
-import {makeDrifts} from './wind-sand.js';
+import { heightAt, terrainColor, falls } from './land.js?v=r52-ar122';
+import {islandRibs} from './island-ribs.js?v=r52-ar122';
+import { outcropHeader } from './outcrop-light.js?v=r52-ar122';
+import {makeStone,strata} from './strata.js?v=r52-ar122';
+import {makeDrifts} from './wind-sand.js?v=r52-ar122';
 
 // Directional shadows fade before the orthographic map cuts off across the sand.
 const lightChunk=T.ShaderChunk.lights_fragment_begin.replace(

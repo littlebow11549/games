@@ -1,0 +1,775 @@
+{
+  "project": "SKYBOUND RIDERS",
+  "release": "R5.2",
+  "request": "AR-122 / SR-14",
+  "sourceManifest": "docs/art-requests/deliveries/AR-122/manifest-v1.json",
+  "coordinates": "Y up, -Z forward, metres. Abdomen at origin. Uniform scale on each asset.",
+  "tools": "tools/actors/README.md",
+  "clips": [
+    "Hover",
+    "Launch",
+    "Glide",
+    "BankLeft",
+    "BankRight",
+    "Climb",
+    "Dive",
+    "Boost",
+    "Impact"
+  ],
+  "checks": "Khronos glTF Validator + Three.js GLTFLoader with decoded JPEGs, 4 times per clip. Live rig measured separately in 9 states and Power.",
+  "files": [
+    {
+      "file": "skybound_riders_charactor01_blade_ar122_high.glb",
+      "id": "blade",
+      "q": "high",
+      "size": 7360144,
+      "sha256": "0c2940139dbf975deca4f894bb1038a93127846bc399e432cbb53804c42c7996",
+      "sourceSHA256": "c9304e0bbd74af6ee3ac6598647e75ec4092b34a726b9b167420febc6648271e",
+      "vertices": 36934,
+      "triangles": 46262,
+      "bones": 36,
+      "weights": 82564,
+      "equipment": {
+        "triangles": 4404,
+        "vertices": 2817,
+        "unfiltered": 29535
+      },
+      "sockets": [
+        "L.Sword wake",
+        "R.Sword wake",
+        "Jade core"
+      ],
+      "issues": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 2
+      },
+      "textures": [
+        [
+          4096,
+          4096
+        ],
+        [
+          1536,
+          1536
+        ],
+        [
+          1536,
+          1536
+        ]
+      ],
+      "samples": 36,
+      "controllerStates": 10,
+      "rangesInMetres": {
+        "clearance": [
+          0.00010022,
+          0.00045805
+        ]
+      }
+    },
+    {
+      "file": "skybound_riders_charactor01_blade_ar122_low.glb",
+      "id": "blade",
+      "q": "low",
+      "size": 2507884,
+      "sha256": "9c6b045b203c309695a6b265a1401f8eafd0dd1361768d849e765dc7f84e11c3",
+      "sourceSHA256": "c9304e0bbd74af6ee3ac6598647e75ec4092b34a726b9b167420febc6648271e",
+      "vertices": 19658,
+      "triangles": 20422,
+      "bones": 36,
+      "weights": 42331,
+      "equipment": {
+        "triangles": 4324,
+        "vertices": 2769,
+        "unfiltered": 12625
+      },
+      "sockets": [
+        "L.Sword wake",
+        "R.Sword wake",
+        "Jade core"
+      ],
+      "issues": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 1
+      },
+      "textures": [
+        [
+          1536,
+          1536
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "samples": 36,
+      "controllerStates": 10,
+      "rangesInMetres": {
+        "clearance": [
+          0.00010022,
+          0.00045805
+        ]
+      }
+    },
+    {
+      "file": "skybound_riders_charactor01_blade_ar122_medium.glb",
+      "id": "blade",
+      "q": "medium",
+      "size": 3760392,
+      "sha256": "4cdd1226d82286141d302b8df4381a37e4526e6b15c7ca44e65f29604c8f7b52",
+      "sourceSHA256": "c9304e0bbd74af6ee3ac6598647e75ec4092b34a726b9b167420febc6648271e",
+      "vertices": 26730,
+      "triangles": 30956,
+      "bones": 36,
+      "weights": 58550,
+      "equipment": {
+        "triangles": 4364,
+        "vertices": 2793,
+        "unfiltered": 21732
+      },
+      "sockets": [
+        "L.Sword wake",
+        "R.Sword wake",
+        "Jade core"
+      ],
+      "issues": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "textures": [
+        [
+          2048,
+          2048
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "samples": 36,
+      "controllerStates": 10,
+      "rangesInMetres": {
+        "clearance": [
+          0.00010022,
+          0.00045805
+        ]
+      }
+    },
+    {
+      "file": "skybound_riders_charactor02_angel_ar122_high.glb",
+      "id": "angel",
+      "q": "high",
+      "size": 7161544,
+      "sha256": "738d8110250bacbf2e15bcb00add17a09524a129b5415a624c77756275201e43",
+      "sourceSHA256": "38836e2d26528cffc276e356a0537db84aa656e318d64dd2d5a2f1bd7b9a34ed",
+      "vertices": 52120,
+      "triangles": 57156,
+      "bones": 36,
+      "weights": 98824,
+      "equipment": {
+        "triangles": 15588,
+        "vertices": 11080,
+        "unfiltered": 43297
+      },
+      "sockets": [
+        "L.Wingtip",
+        "R.Wingtip"
+      ],
+      "issues": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 2
+      },
+      "textures": [
+        [
+          4096,
+          4096
+        ],
+        [
+          1536,
+          1536
+        ],
+        [
+          1536,
+          1536
+        ]
+      ],
+      "samples": 36,
+      "controllerStates": 10,
+      "rangesInMetres": {
+        "rootError": [
+          0.0,
+          0.0
+        ],
+        "wingspan": [
+          0.70359987,
+          6.22377139
+        ]
+      }
+    },
+    {
+      "file": "skybound_riders_charactor02_angel_ar122_low.glb",
+      "id": "angel",
+      "q": "low",
+      "size": 2935608,
+      "sha256": "af031b91d59cdbd46f74f07e1f6afb37cc70e66b3201550b386bf41386a0ede4",
+      "sourceSHA256": "38836e2d26528cffc276e356a0537db84aa656e318d64dd2d5a2f1bd7b9a34ed",
+      "vertices": 31346,
+      "triangles": 27990,
+      "bones": 36,
+      "weights": 60461,
+      "equipment": {
+        "triangles": 4760,
+        "vertices": 3696,
+        "unfiltered": 16138
+      },
+      "sockets": [
+        "L.Wingtip",
+        "R.Wingtip"
+      ],
+      "issues": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 1
+      },
+      "textures": [
+        [
+          1536,
+          1536
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "samples": 36,
+      "controllerStates": 10,
+      "rangesInMetres": {
+        "rootError": [
+          0.0,
+          0.0
+        ],
+        "wingspan": [
+          0.70359987,
+          6.22377139
+        ]
+      }
+    },
+    {
+      "file": "skybound_riders_charactor02_angel_ar122_medium.glb",
+      "id": "angel",
+      "q": "medium",
+      "size": 4154292,
+      "sha256": "93ab7a3c5b46a5e33b0e83f9ada84ecc2482cca8aa420b0fee0a092b410df803",
+      "sourceSHA256": "38836e2d26528cffc276e356a0537db84aa656e318d64dd2d5a2f1bd7b9a34ed",
+      "vertices": 41134,
+      "triangles": 41544,
+      "bones": 36,
+      "weights": 78487,
+      "equipment": {
+        "triangles": 11048,
+        "vertices": 7900,
+        "unfiltered": 31609
+      },
+      "sockets": [
+        "L.Wingtip",
+        "R.Wingtip"
+      ],
+      "issues": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "textures": [
+        [
+          2048,
+          2048
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "samples": 36,
+      "controllerStates": 10,
+      "rangesInMetres": {
+        "rootError": [
+          0.0,
+          0.0
+        ],
+        "wingspan": [
+          0.70359987,
+          6.22377139
+        ]
+      }
+    },
+    {
+      "file": "skybound_riders_charactor03_pilot_ar122_high.glb",
+      "id": "pilot",
+      "q": "high",
+      "size": 5940584,
+      "sha256": "92af5cb086de4caf235a001931bf0cb71ca3a8dfefefebabebc4f34354687608",
+      "sourceSHA256": "9142c0b0d93120d07eecf991acc5d1e11a270c046f0e7fc9a11cfa221306d764",
+      "vertices": 24820,
+      "triangles": 34346,
+      "bones": 21,
+      "weights": 39088,
+      "equipment": {
+        "triangles": 21056,
+        "vertices": 16414,
+        "unfiltered": 32477
+      },
+      "sockets": [
+        "L.Thrust",
+        "R.Thrust"
+      ],
+      "issues": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 2
+      },
+      "textures": [
+        [
+          4096,
+          4096
+        ],
+        [
+          1536,
+          1536
+        ],
+        [
+          1536,
+          1536
+        ]
+      ],
+      "samples": 36,
+      "controllerStates": 10,
+      "rangesInMetres": {
+        "clearance": [
+          0.00099995,
+          0.00099996
+        ],
+        "wristError": [
+          0.0,
+          0.0
+        ],
+        "gripDepth": [
+          0.00099995,
+          0.00099996
+        ]
+      }
+    },
+    {
+      "file": "skybound_riders_charactor03_pilot_ar122_low.glb",
+      "id": "pilot",
+      "q": "low",
+      "size": 1869532,
+      "sha256": "4876a8e1bee8a9dac39757c948eaf2ca5b820fd1c185ea140e63a82057300960",
+      "sourceSHA256": "9142c0b0d93120d07eecf991acc5d1e11a270c046f0e7fc9a11cfa221306d764",
+      "vertices": 12232,
+      "triangles": 14192,
+      "bones": 21,
+      "weights": 19043,
+      "equipment": {
+        "triangles": 9720,
+        "vertices": 7602,
+        "unfiltered": 15655
+      },
+      "sockets": [
+        "L.Thrust",
+        "R.Thrust"
+      ],
+      "issues": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 1
+      },
+      "textures": [
+        [
+          1536,
+          1536
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "samples": 36,
+      "controllerStates": 10,
+      "rangesInMetres": {
+        "clearance": [
+          0.00099995,
+          0.00099996
+        ],
+        "wristError": [
+          0.0,
+          0.0
+        ],
+        "gripDepth": [
+          0.00099995,
+          0.00099996
+        ]
+      }
+    },
+    {
+      "file": "skybound_riders_charactor03_pilot_ar122_medium.glb",
+      "id": "pilot",
+      "q": "medium",
+      "size": 2932584,
+      "sha256": "b1ba351ff03500d97501bbfe35f613ad11b2285bba5652a7cf5c795d62d47e1a",
+      "sourceSHA256": "9142c0b0d93120d07eecf991acc5d1e11a270c046f0e7fc9a11cfa221306d764",
+      "vertices": 17099,
+      "triangles": 21808,
+      "bones": 21,
+      "weights": 26888,
+      "equipment": {
+        "triangles": 17484,
+        "vertices": 13754,
+        "unfiltered": 26918
+      },
+      "sockets": [
+        "L.Thrust",
+        "R.Thrust"
+      ],
+      "issues": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "textures": [
+        [
+          2048,
+          2048
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "samples": 36,
+      "controllerStates": 10,
+      "rangesInMetres": {
+        "clearance": [
+          0.00099995,
+          0.00099996
+        ],
+        "wristError": [
+          0.0,
+          0.0
+        ],
+        "gripDepth": [
+          0.00099995,
+          0.00099996
+        ]
+      }
+    },
+    {
+      "file": "skybound_riders_charactor04_psy_ar122_high.glb",
+      "id": "psy",
+      "q": "high",
+      "size": 5493072,
+      "sha256": "e124621ca0d03a15f084f138278afcb197a95b0b9cd902fd42b5a8e3118ffbfe",
+      "sourceSHA256": "6c617af6b870ecd25ebcd5cf297c0810d6015e69b729be090e28f84bfe590141",
+      "vertices": 28091,
+      "triangles": 39592,
+      "bones": 20,
+      "weights": 43445,
+      "equipment": {
+        "triangles": 768,
+        "vertices": 440,
+        "unfiltered": 26972
+      },
+      "sockets": [
+        "L.Mind trail",
+        "R.Mind trail"
+      ],
+      "issues": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 2
+      },
+      "textures": [
+        [
+          4096,
+          4096
+        ],
+        [
+          1536,
+          1536
+        ],
+        [
+          1536,
+          1536
+        ]
+      ],
+      "samples": 36,
+      "controllerStates": 10
+    },
+    {
+      "file": "skybound_riders_charactor04_psy_ar122_low.glb",
+      "id": "psy",
+      "q": "low",
+      "size": 1756888,
+      "sha256": "64eae75b1a4b0cf6027ba568dfd362cfa95183bc6487c3b87148618450221ae5",
+      "sourceSHA256": "6c617af6b870ecd25ebcd5cf297c0810d6015e69b729be090e28f84bfe590141",
+      "vertices": 13333,
+      "triangles": 16298,
+      "bones": 20,
+      "weights": 20176,
+      "equipment": {
+        "triangles": 480,
+        "vertices": 296,
+        "unfiltered": 12219
+      },
+      "sockets": [
+        "L.Mind trail",
+        "R.Mind trail"
+      ],
+      "issues": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 1
+      },
+      "textures": [
+        [
+          1536,
+          1536
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "samples": 36,
+      "controllerStates": 10
+    },
+    {
+      "file": "skybound_riders_charactor04_psy_ar122_medium.glb",
+      "id": "psy",
+      "q": "medium",
+      "size": 2771264,
+      "sha256": "eafd917ca47e06069d7b38dbab02e48144b404afed31227da3788dc24875c69d",
+      "sourceSHA256": "6c617af6b870ecd25ebcd5cf297c0810d6015e69b729be090e28f84bfe590141",
+      "vertices": 19304,
+      "triangles": 25554,
+      "bones": 20,
+      "weights": 29487,
+      "equipment": {
+        "triangles": 768,
+        "vertices": 440,
+        "unfiltered": 20480
+      },
+      "sockets": [
+        "L.Mind trail",
+        "R.Mind trail"
+      ],
+      "issues": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "textures": [
+        [
+          2048,
+          2048
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "samples": 36,
+      "controllerStates": 10
+    },
+    {
+      "file": "skybound_riders_charactor05_armor_ar122_high.glb",
+      "id": "armor",
+      "q": "high",
+      "size": 6414756,
+      "sha256": "70ae636d5807b400d88b735429ddb5dd148f2aaeee95c81ec0acd5dd6d90ad28",
+      "sourceSHA256": "992a774854cc4fb920e39854edc7e46b4bf57701f3e104542a567ed246aab32c",
+      "vertices": 27479,
+      "triangles": 40998,
+      "bones": 20,
+      "weights": 44705,
+      "equipment": {
+        "triangles": 3884,
+        "vertices": 2904,
+        "unfiltered": 28430
+      },
+      "sockets": [
+        "L.Back plasma",
+        "R.Back plasma",
+        "L.Palm plasma",
+        "R.Palm plasma",
+        "L.Sole plasma",
+        "R.Sole plasma"
+      ],
+      "issues": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 2
+      },
+      "textures": [
+        [
+          4096,
+          4096
+        ],
+        [
+          1536,
+          1536
+        ],
+        [
+          1536,
+          1536
+        ]
+      ],
+      "samples": 36,
+      "controllerStates": 10,
+      "rangesInMetres": {
+        "outletDistance": [
+          0.00200001,
+          0.00931198
+        ]
+      }
+    },
+    {
+      "file": "skybound_riders_charactor05_armor_ar122_low.glb",
+      "id": "armor",
+      "q": "low",
+      "size": 1980436,
+      "sha256": "e54076f40e5ad643b2c39add214ac88bf40028ace455bf1545ae82e68418c40b",
+      "sourceSHA256": "992a774854cc4fb920e39854edc7e46b4bf57701f3e104542a567ed246aab32c",
+      "vertices": 13328,
+      "triangles": 17854,
+      "bones": 20,
+      "weights": 21475,
+      "equipment": {
+        "triangles": 2804,
+        "vertices": 2104,
+        "unfiltered": 14563
+      },
+      "sockets": [
+        "L.Back plasma",
+        "R.Back plasma",
+        "L.Palm plasma",
+        "R.Palm plasma",
+        "L.Sole plasma",
+        "R.Sole plasma"
+      ],
+      "issues": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 1
+      },
+      "textures": [
+        [
+          1536,
+          1536
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "samples": 36,
+      "controllerStates": 10,
+      "rangesInMetres": {
+        "outletDistance": [
+          0.00200001,
+          0.00931198
+        ]
+      }
+    },
+    {
+      "file": "skybound_riders_charactor05_armor_ar122_medium.glb",
+      "id": "armor",
+      "q": "medium",
+      "size": 3224812,
+      "sha256": "19739081c2d97037bf637b3c50aa22b424189770a8b4f51a3c9a30c87e0c4e08",
+      "sourceSHA256": "992a774854cc4fb920e39854edc7e46b4bf57701f3e104542a567ed246aab32c",
+      "vertices": 19692,
+      "triangles": 28058,
+      "bones": 20,
+      "weights": 31961,
+      "equipment": {
+        "triangles": 3404,
+        "vertices": 2552,
+        "unfiltered": 23297
+      },
+      "sockets": [
+        "L.Back plasma",
+        "R.Back plasma",
+        "L.Palm plasma",
+        "R.Palm plasma",
+        "L.Sole plasma",
+        "R.Sole plasma"
+      ],
+      "issues": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "textures": [
+        [
+          2048,
+          2048
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "samples": 36,
+      "controllerStates": 10,
+      "rangesInMetres": {
+        "outletDistance": [
+          0.00200001,
+          0.00931198
+        ]
+      }
+    }
+  ]
+}

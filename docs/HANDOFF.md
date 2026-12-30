@@ -1,8 +1,10 @@
 # 專案交接入口
 
+[天際行者 R5.2｜AR-122 五位角色、三檔模型、九動作、遊戲中心替換](handoffs/2026-12-30-skybound-tripo-live.md)
+
 [遊戲中心 GC-13｜三款無 Logo 縮圖、13 款收藏等尺寸響應式排列](handoffs/2026-12-30-game-center-gc13.md)
 
-[天際行者 AR-122／SR-14｜原始高模 5/5，已扣 350 點，未綁骨、待主開發](handoffs/2026-12-30-skybound-tripo-raw-v1.md)
+[天際行者 AR-122／SR-14｜原始高模 5/5，已扣 350 點，原件留存](handoffs/2026-12-30-skybound-tripo-raw-v1.md)
 
 [巔峰極限 SL03／AR-SL02｜c9712906 正式首頁三語入口驗證，CMS 753f763 增加逐層風雪與冰格音效](handoffs/2026-12-30-summit-limit.md)
 

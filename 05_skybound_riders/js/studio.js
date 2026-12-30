@@ -1,8 +1,9 @@
 // Inspect the same skinned rider, joints and material used by the flight scene.
 // Render only while this screen owns the main canvas. No extra WebGL context.
 import * as T from '../vendor/three/three.module.js';
-import { createRider } from './riders/index.js?v=r52';
-import { translate } from './i18n.js?v=r52';
+import {frame as clipFrame,durationOf} from './riders/motions.js?v=r52-ar122';
+import { createRider } from './riders/index.js?v=r52-ar122';
+import { translate } from './i18n.js?v=r52-ar122';
 
 function backdrop(){
   const panel=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
@@ -31,12 +32,12 @@ function backdrop(){
   return panel;
 }
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-export function openStudio(renderer,room,id,settings){
+export function openStudio(renderer,room,id,settings,fitted=false){
   const active=new AbortController(), {signal}=active;
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.012,80);
   const sky=backdrop(),key=new T.DirectionalLight(0xffe6ca,2.23);
   const rim=new T.DirectionalLight(0xa6d3ff,3.18);
-  const actor=createRider(id,settings.quality);
+  const actor=createRider(id,settings.quality,fitted);
   const head=actor.root.getObjectByName('Head'),body=actor.root.children.find(o=>o.isSkinnedMesh);
   const zone=room.querySelector('.orbit-space'),message=room.querySelector('.studio-wait');
   const closer=room.querySelector('.inspect');
@@ -47,7 +48,8 @@ export function openStudio(renderer,room,id,settings){
   const focus=new T.Vector3(),center=new T.Vector3(),dir=new T.Vector3();
   const screenX=new T.Vector3(),screenY=new T.Vector3(),v=new T.Vector3();
   const box=new T.Box3(), hull=[];
-  let portion=1;
+  let portion=1,elapsed=0;
+  const selector=room.querySelector('#motion');
   scene.add(sky,new T.HemisphereLight(0xd3e4ff,0xffd3ab,1.49),key,rim,actor.root);
   renderer.shadowMap.enabled=false;
   function resize(){
@@ -64,16 +66,36 @@ export function openStudio(renderer,room,id,settings){
   }
   // Regenerate a small, posed hull only when the player changes pose.
   // This accounts for long wings, swept sword tips and the wide aircraft.
+  function sample(count){
+    for(const mesh of (actor.body?[body,actor.body]:[body])){
+      const indices=actor.body?mesh.geometry.index:null;
+      const n=indices?indices.count:mesh.geometry.attributes.position.count;
+      const stride=Math.max(2,Math.floor(n/2150));
+      for(let i=0;i<n;i+=stride){
+        const p=hull[count]??=new T.Vector3();
+        mesh.getVertexPosition(indices?indices.getX(i):i,p);
+        box.expandByPoint(p);
+        count++;
+      }
+    }
+    return count;
+  }
+  function present(progress,dt=0){
+    const idle=pose==='idle',skill=pose==='special';
+    const input=idle||skill?
+      {time,dt,idle,skill:+skill,takeoff:+!idle,speed:idle?0:366,
+        turn:skill?.42:0,pitch:skill?-.21:0,boost:+skill,hit:0,reduced}:
+      {...clipFrame(pose,progress,durationOf(pose)),time,dt,reduced};
+    actor.update(input);
+    actor.root.updateMatrixWorld(true);
+  }
   function bounds(){
-    const n=body.geometry.attributes.position.count;
-    const stride=Math.max(2,Math.floor(n/2150));
     box.makeEmpty();
     let count=0;
-    for(let i=0;i<n;i+=stride){
-      const p=hull[count]??=new T.Vector3();
-      body.getVertexPosition(i,p);
-      box.expandByPoint(p);
-      count++;
+    // Frame both extremes of a bank, a flap or a take-off, so the camera
+    // doesn't pump in and out with the animation on a narrow phone.
+    for(const u of pose==='idle'||pose==='special'?[0]:[0,pose==='Impact'?.056:.5,1]){
+      present(u);count=sample(count);
     }
     hull.length=count;
     box.getCenter(center);
@@ -86,11 +108,15 @@ export function openStudio(renderer,room,id,settings){
     const dt=last?clamp((stamp-last)/1000,0,.066):0;
     last=stamp;
     if(!reduced)time+=dt;
-    const idle=pose==='idle',skill=pose==='special';
-    actor.update({time,dt,idle,skill:+skill,takeoff:+!idle,speed:idle?0:skill?366:157,
-      turn:skill?.42:0,pitch:skill?-.21:0,boost:+skill,hit:0,reduced});
-    actor.root.updateMatrixWorld(true);
     if(refresh)bounds();
+    const duration=durationOf(pose);
+    if(!reduced)elapsed+=dt;
+    let u=reduced?(pose==='Impact'?.056:pose==='Launch'?.67:.5):(elapsed%duration)/duration;
+    if(pose==='Launch'&&!reduced){
+      const phase=elapsed%(duration+1.65);
+      u=phase<duration?phase/duration:clamp(1-(phase-duration-.5)/.91,0,1);
+    }
+    present(u,dt);
     const j=Math.sin(yaw),k=Math.cos(yaw),a=Math.cos(pitch),b=Math.sin(pitch);
     dir.set(j*a,b,-k*a);
     screenX.set(-k,0,-j);
@@ -107,7 +133,7 @@ export function openStudio(renderer,room,id,settings){
       fit=false;
     }
     if(zoomed){
-      head.getWorldPosition(v);v.y-=.083;
+      head.getWorldPosition(v);v.y-=fitted?.005:.083;
     }else v.copy(center);
     const n=instant||reduced||pan?1:1-Math.exp(-14*dt);
     // Stay outside the silhouette on fast turns, ease back on the way in.
@@ -140,6 +166,7 @@ export function openStudio(renderer,room,id,settings){
   },{signal});
   zone.addEventListener('lostpointercapture',e=>{if(pan?.id===e.pointerId)pan=null;},{signal});
   room.addEventListener('keydown',e=>{
+    if(e.target===selector)return;
     const sign={ArrowLeft:-1,ArrowRight:1,ArrowDown:-1,ArrowUp:1}[e.key];
     if(!sign)return;
     e.preventDefault();
@@ -153,7 +180,10 @@ export function openStudio(renderer,room,id,settings){
     visible=true;resize();
   });
   return {ready,pose(value){
-    pose=value;refresh=true;
+    pose=value;refresh=true;elapsed=0;
+    selector.value=value==='idle'||value==='special'?'':value;
+    room.querySelector('.motions').classList.toggle('active',!!selector.value);
+    room.dataset.pose=value;
     room.querySelectorAll('[data-do=pose]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===value)));
     request();
   },inspect(){

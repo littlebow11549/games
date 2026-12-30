@@ -1,5 +1,5 @@
 import * as T from '../../vendor/three/three.module.js';
-import {hash} from '../math.js';
+import {hash} from '../math.js?v=r52-ar122';
 
 // Drifting sheets of spindrift and sand. A strip follows the sampled surface
 // under it instead of facing the camera. Keep its world anchors between tiles.

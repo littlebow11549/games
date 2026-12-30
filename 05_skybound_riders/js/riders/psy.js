@@ -1,9 +1,9 @@
 // Psyonic Master. Cropped varsity jacket, silver curls, loose cargo pants,
 // high-tops and a grounded, athletic stance that opens into levitation.
-import { paint, sides, TAU, smooth, clamp } from './rig.js?v=r51';
-import { human, ink, silver } from './anatomy.js?v=r51';
-import { hairSilver, flowChain, smoothPath } from './hair.js?v=r51';
-import { ribbon, waveChain } from './regalia.js?v=r51';
+import { paint, sides, TAU, smooth, clamp } from './rig.js?v=r52-ar122';
+import { human, ink, silver } from './anatomy.js?v=r52-ar122';
+import { hairSilver, flowChain, smoothPath } from './hair.js?v=r52-ar122';
+import { ribbon, waveChain } from './regalia.js?v=r52-ar122';
 
 const { sin,cos,PI,abs,sqrt }=Math;
 const roots=paint(0x211925,.61);

@@ -1,8 +1,8 @@
 // The player moves over 12 m flower patches. Only new patches sample the underlying
 // terrain. Matrices in still-visible patches are reused across camera moves.
 import * as T from '../../vendor/three/three.module.js';
-import {hash,noise,smooth,TAU,randomSeed} from '../math.js';
-import {heightAt} from './land.js';
+import {hash,noise,smooth,TAU,randomSeed} from '../math.js?v=r52-ar122';
+import {heightAt} from './land.js?v=r52-ar122';
 
 export function meadowStream(grass,petals,drifts,quality){
   const low=quality==='low',high=quality==='high';

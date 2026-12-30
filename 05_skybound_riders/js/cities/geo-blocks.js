@@ -1,6 +1,6 @@
 import * as T from '../../vendor/three/three.module.js';
-import {hash} from './profiles.js';
-import {globals,finish} from './materials.js';
+import {hash} from './profiles.js?v=r52-ar122';
+import {globals,finish} from './materials.js?v=r52-ar122';
 
 // Windows follow the local street bearing. The same rotated footprints are
 // registered with the collision system, independently of render distance.

@@ -1,9 +1,10 @@
+import {yoke} from './accents.js?v=r52-ar122';
 import { Quaternion, Vector3 } from '../../vendor/three/three.module.js';
-import { paint, sides, clamp, smooth, TAU } from './rig.js?v=r51';
-import { human, gold, silver, pearl, reach, lockRotation } from './anatomy.js?v=r51';
-import { hairDark, flowChain } from './hair.js?v=r51';
+import { paint, sides, clamp, smooth, TAU } from './rig.js?v=r52-ar122';
+import { human, gold, silver, pearl, reach, lockRotation } from './anatomy.js?v=r52-ar122';
+import { hairDark, flowChain } from './hair.js?v=r52-ar122';
 import { ocean, midnight, jade, silk, snow, brass, crest, ribbon, swirl,
-  longHair, mantle, waveChain } from './regalia.js?v=r51';
+  longHair, mantle, waveChain } from './regalia.js?v=r52-ar122';
 
 const { sin,cos,PI } = Math;
 const bladeGlow = paint(0x70ffef,.24,.22,2.2);
@@ -245,6 +246,7 @@ export function createBlade(r) {
     eye:0x187170,hair:hairDark[0],openHand:true});
   const {hair,tails}=robes(r,h);
   const {hips,chest,head,limbs}=h;
+  if(r.fitted)yoke(r,chest);
   const target=new Vector3(),pole=new Vector3();
   const bootGoals=sides.map(s=>new Quaternion().setFromAxisAngle(new Vector3(0,1,0),s<0?.077:-.55));
   return r.build(({time,speed,turn,pitch,hit,boost,takeoff,reduced},power)=>{
@@ -261,7 +263,7 @@ export function createBlade(r) {
       .288-turn*.29+.037*sin(time),turn*.103-sway,'YXZ');
     for(let i=0;i<limbs.length;i++) {
       const {s,arm,fore,hand,thigh,shin,foot}=limbs[i];
-      target.set(s*.069,-.906,s*.231).sub(hips.position);
+      target.set(s*.069,r.fitted?(s<0?-.9125:-.9085):-.906,s*.231).sub(hips.position);
       pole.set(.367*s,-.141,-1);
       reach(thigh,shin,target,pole);
       lockRotation(foot,null,thigh,shin,bootGoals[i]);

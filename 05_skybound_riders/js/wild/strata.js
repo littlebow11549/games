@@ -1,5 +1,5 @@
 import * as T from '../../vendor/three/three.module.js';
-import {clamp} from '../math.js';
+import {clamp} from '../math.js?v=r52-ar122';
 
 // A periodic relief field, shared by mountains, canyon walls and the arch.
 // Pack slope in RG, the fractured surface height in B and sheltered pits in A.

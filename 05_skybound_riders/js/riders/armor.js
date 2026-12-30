@@ -1,9 +1,9 @@
 import { Matrix4, Quaternion, Vector3 } from '../../vendor/three/three.module.js';
 // Aurora Striker. Six independent plasma outlets remain on the animated
 // shoulder blades, gauntlets and soles. The armour is a powered suit.
-import { paint, sides, smooth, clamp } from './rig.js?v=r51';
-import { human, carbon, ink, silver, steel } from './anatomy.js?v=r51';
-import { hairSilver, hairline, waveLock } from './hair.js?v=r51';
+import { paint, sides, smooth, clamp } from './rig.js?v=r52-ar122';
+import { human, carbon, ink, silver, steel } from './anatomy.js?v=r52-ar122';
+import { hairSilver, hairline, waveLock } from './hair.js?v=r52-ar122';
 
 const {sin,cos,PI}=Math;
 const titanium=paint(0xa2b5d0,.24,.82);
@@ -498,6 +498,13 @@ export function createArmor(r) {
   const {hips,chest,head,limbs}=h;
   torso(r,h);
   const jets=limbs.map(limb=>thrusters(r,limb,chest));
+  if(r.fitted)for(const {s,id,hand,foot} of limbs){
+    const palm=r.bone(hand,id+'Palm nozzle'),sole=r.bone(foot,id+'Sole nozzle');
+    for(const [d,rad,mat] of [[.032,.046,alloy],[.043,.037,cobalt],[.052,.030,plasma],[.059,.019,core]]){
+      r.form(palm,mat,s*d,-.074,0,.013,rad,rad,.75,8,6);
+    }
+    outlet(r,sole,0,-.107,-.037,.049);
+  }
   for(const limb of limbs) suitArm(r,limb);
   for(const limb of limbs) suitLeg(r,limb);
   // Orient the gauntlet jets down the slipstream. Projecting the forearm

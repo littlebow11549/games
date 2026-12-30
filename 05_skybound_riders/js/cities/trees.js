@@ -1,7 +1,7 @@
 import * as T from '../../vendor/three/three.module.js';
-import {block,hash,tamsui,tamsuiWidth,keelung,huangpu,pacific,signal,valleyRoad,parkway,inlet} from './profiles.js';
-import {colliders} from './colliders.js';
-import {globals,finish} from './materials.js';
+import {block,hash,tamsui,tamsuiWidth,keelung,huangpu,pacific,signal,valleyRoad,parkway,inlet} from './profiles.js?v=r52-ar122';
+import {colliders} from './colliders.js?v=r52-ar122';
+import {globals,finish} from './materials.js?v=r52-ar122';
 
 const {PI,sin,cos,abs,floor,min}=Math;
 const vert=/* glsl */`

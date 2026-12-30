@@ -22,7 +22,7 @@ const assert=require('node:assert/strict');
         const r=el.getBoundingClientRect();if(!r.width||el.closest('.card .name')&&innerWidth<=innerHeight)return false;
         return r.top<-.5||r.bottom>innerHeight+.5||r.left<-.5||r.right>innerWidth+.5||el.scrollWidth>el.clientWidth+3;
       }).map(el=>[el.tagName,el.textContent.trim().slice(0,36),el.scrollWidth-el.clientWidth]));
-      if(clipping.length)console.log(kind,name,clipping);
+      assert.deepEqual(clipping,[],kind+' '+name+' '+JSON.stringify(clipping));
     };
     await verify('title');await go('settings');await verify('settings');
     await p.selectOption('[data-pref=quality]','high');

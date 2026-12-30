@@ -1,6 +1,6 @@
 {
   "ticket": "AR-SR01",
-  "build": "SR-R2",
+  "build": "SR-R5.2",
   "relativeTo": "littlebow11549/games",
   "images": [
     {
@@ -659,6 +659,84 @@
       }
     },
     {
+      "id": "castFaces",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/menu/skybound_riders_cast01_faces.png",
+        "bytes": 3010280,
+        "sha256": "e3bd37fc9aa7c95e4ba314284f3f5bbe5a6fcd97d7a0fc0c710144f85c1a4bd9",
+        "width": 2172,
+        "height": 724,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/riders/surfaces.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/menu/skybound_riders_cast01_faces.webp",
+        "bytes": 1847270,
+        "sha256": "8a10b198747dc9ec3a8f5d1b26cc66972f80632a89262bf76e0bd58bf8526dc3",
+        "width": 2172,
+        "height": 724,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "horizon",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/world/skybound_riders_environment05_horizon.png",
+        "bytes": 1801733,
+        "sha256": "40c04d546944545b75af8d0d9e17e692fa038dae526963fdb85584dc3171b20d",
+        "width": 2172,
+        "height": 724,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/sky.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/world/skybound_riders_environment05_horizon.webp",
+        "bytes": 1373680,
+        "sha256": "790f3e3b4659468abe9ce52490ee94e27cb5c52a053cb317dcb9be1a59e60209",
+        "width": 2172,
+        "height": 724,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "fabrics",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/world/skybound_riders_surface01_weaves.png",
+        "bytes": 3620406,
+        "sha256": "34153d926417f27e09bbd129f1f3a6fa390472e61c19042151d36879a319c478",
+        "width": 1536,
+        "height": 1024,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/riders/surfaces.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/world/skybound_riders_surface01_weaves.webp",
+        "bytes": 2135988,
+        "sha256": "b86d819e160c27e5d71c3ab78ac10d9fbda96383b8b5322d8f2df4d3c302aa18",
+        "width": 1536,
+        "height": 1024,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
       "id": "flightDesktop",
       "source": {
         "path": "assets/source/pic/hub-stage/game_center_stage_skybound-riders_desktop_flight_v1.png",
@@ -926,6 +1004,780 @@
           "sha256": "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7"
         }
       ]
+    }
+  ],
+  "characters": [
+    {
+      "ticket": "AR-122",
+      "role": "blade",
+      "quality": "high",
+      "sourceSHA256": "c9304e0bbd74af6ee3ac6598647e75ec4092b34a726b9b167420febc6648271e",
+      "metresPerUnit": 1.9,
+      "forward": "-Z",
+      "eyeAnchor": {
+        "parent": "Head",
+        "translation": [
+          0,
+          0.095,
+          -0.086
+        ]
+      },
+      "clips": [
+        "Hover",
+        "Launch",
+        "Glide",
+        "BankLeft",
+        "BankRight",
+        "Climb",
+        "Dive",
+        "Boost",
+        "Impact"
+      ],
+      "triangles": 46262,
+      "joints": 36,
+      "textures": [
+        {
+          "texture": "Base color",
+          "width": 4096,
+          "height": 4096
+        },
+        {
+          "texture": "Roughness + metal",
+          "width": 1536,
+          "height": 1536
+        },
+        {
+          "texture": "Tangent normal",
+          "width": 1536,
+          "height": 1536
+        }
+      ],
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_charactor01_blade_ar122_high.glb",
+      "bytes": 7360144,
+      "sha256": "0c2940139dbf975deca4f894bb1038a93127846bc399e432cbb53804c42c7996"
+    },
+    {
+      "ticket": "AR-122",
+      "role": "blade",
+      "quality": "low",
+      "sourceSHA256": "c9304e0bbd74af6ee3ac6598647e75ec4092b34a726b9b167420febc6648271e",
+      "metresPerUnit": 1.9,
+      "forward": "-Z",
+      "eyeAnchor": {
+        "parent": "Head",
+        "translation": [
+          0,
+          0.095,
+          -0.086
+        ]
+      },
+      "clips": [
+        "Hover",
+        "Launch",
+        "Glide",
+        "BankLeft",
+        "BankRight",
+        "Climb",
+        "Dive",
+        "Boost",
+        "Impact"
+      ],
+      "triangles": 20422,
+      "joints": 36,
+      "textures": [
+        {
+          "texture": "Base color",
+          "width": 1536,
+          "height": 1536
+        },
+        {
+          "texture": "Roughness + metal",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "texture": "Tangent normal",
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_charactor01_blade_ar122_low.glb",
+      "bytes": 2507884,
+      "sha256": "9c6b045b203c309695a6b265a1401f8eafd0dd1361768d849e765dc7f84e11c3"
+    },
+    {
+      "ticket": "AR-122",
+      "role": "blade",
+      "quality": "medium",
+      "sourceSHA256": "c9304e0bbd74af6ee3ac6598647e75ec4092b34a726b9b167420febc6648271e",
+      "metresPerUnit": 1.9,
+      "forward": "-Z",
+      "eyeAnchor": {
+        "parent": "Head",
+        "translation": [
+          0,
+          0.095,
+          -0.086
+        ]
+      },
+      "clips": [
+        "Hover",
+        "Launch",
+        "Glide",
+        "BankLeft",
+        "BankRight",
+        "Climb",
+        "Dive",
+        "Boost",
+        "Impact"
+      ],
+      "triangles": 30956,
+      "joints": 36,
+      "textures": [
+        {
+          "texture": "Base color",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "texture": "Roughness + metal",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "texture": "Tangent normal",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_charactor01_blade_ar122_medium.glb",
+      "bytes": 3760392,
+      "sha256": "4cdd1226d82286141d302b8df4381a37e4526e6b15c7ca44e65f29604c8f7b52"
+    },
+    {
+      "ticket": "AR-122",
+      "role": "angel",
+      "quality": "high",
+      "sourceSHA256": "38836e2d26528cffc276e356a0537db84aa656e318d64dd2d5a2f1bd7b9a34ed",
+      "metresPerUnit": 1.85,
+      "forward": "-Z",
+      "eyeAnchor": {
+        "parent": "Head",
+        "translation": [
+          0,
+          0.095,
+          -0.086
+        ]
+      },
+      "clips": [
+        "Hover",
+        "Launch",
+        "Glide",
+        "BankLeft",
+        "BankRight",
+        "Climb",
+        "Dive",
+        "Boost",
+        "Impact"
+      ],
+      "triangles": 57156,
+      "joints": 36,
+      "textures": [
+        {
+          "texture": "Base color",
+          "width": 4096,
+          "height": 4096
+        },
+        {
+          "texture": "Roughness + metal",
+          "width": 1536,
+          "height": 1536
+        },
+        {
+          "texture": "Tangent normal",
+          "width": 1536,
+          "height": 1536
+        }
+      ],
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_charactor02_angel_ar122_high.glb",
+      "bytes": 7161544,
+      "sha256": "738d8110250bacbf2e15bcb00add17a09524a129b5415a624c77756275201e43"
+    },
+    {
+      "ticket": "AR-122",
+      "role": "angel",
+      "quality": "low",
+      "sourceSHA256": "38836e2d26528cffc276e356a0537db84aa656e318d64dd2d5a2f1bd7b9a34ed",
+      "metresPerUnit": 1.85,
+      "forward": "-Z",
+      "eyeAnchor": {
+        "parent": "Head",
+        "translation": [
+          0,
+          0.095,
+          -0.086
+        ]
+      },
+      "clips": [
+        "Hover",
+        "Launch",
+        "Glide",
+        "BankLeft",
+        "BankRight",
+        "Climb",
+        "Dive",
+        "Boost",
+        "Impact"
+      ],
+      "triangles": 27990,
+      "joints": 36,
+      "textures": [
+        {
+          "texture": "Base color",
+          "width": 1536,
+          "height": 1536
+        },
+        {
+          "texture": "Roughness + metal",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "texture": "Tangent normal",
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_charactor02_angel_ar122_low.glb",
+      "bytes": 2935608,
+      "sha256": "af031b91d59cdbd46f74f07e1f6afb37cc70e66b3201550b386bf41386a0ede4"
+    },
+    {
+      "ticket": "AR-122",
+      "role": "angel",
+      "quality": "medium",
+      "sourceSHA256": "38836e2d26528cffc276e356a0537db84aa656e318d64dd2d5a2f1bd7b9a34ed",
+      "metresPerUnit": 1.85,
+      "forward": "-Z",
+      "eyeAnchor": {
+        "parent": "Head",
+        "translation": [
+          0,
+          0.095,
+          -0.086
+        ]
+      },
+      "clips": [
+        "Hover",
+        "Launch",
+        "Glide",
+        "BankLeft",
+        "BankRight",
+        "Climb",
+        "Dive",
+        "Boost",
+        "Impact"
+      ],
+      "triangles": 41544,
+      "joints": 36,
+      "textures": [
+        {
+          "texture": "Base color",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "texture": "Roughness + metal",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "texture": "Tangent normal",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_charactor02_angel_ar122_medium.glb",
+      "bytes": 4154292,
+      "sha256": "93ab7a3c5b46a5e33b0e83f9ada84ecc2482cca8aa420b0fee0a092b410df803"
+    },
+    {
+      "ticket": "AR-122",
+      "role": "pilot",
+      "quality": "high",
+      "sourceSHA256": "9142c0b0d93120d07eecf991acc5d1e11a270c046f0e7fc9a11cfa221306d764",
+      "metresPerUnit": 1.965,
+      "forward": "-Z",
+      "eyeAnchor": {
+        "parent": "Head",
+        "translation": [
+          0,
+          0.095,
+          -0.086
+        ]
+      },
+      "clips": [
+        "Hover",
+        "Launch",
+        "Glide",
+        "BankLeft",
+        "BankRight",
+        "Climb",
+        "Dive",
+        "Boost",
+        "Impact"
+      ],
+      "triangles": 34346,
+      "joints": 21,
+      "textures": [
+        {
+          "texture": "Base color",
+          "width": 4096,
+          "height": 4096
+        },
+        {
+          "texture": "Roughness + metal",
+          "width": 1536,
+          "height": 1536
+        },
+        {
+          "texture": "Tangent normal",
+          "width": 1536,
+          "height": 1536
+        }
+      ],
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_charactor03_pilot_ar122_high.glb",
+      "bytes": 5940584,
+      "sha256": "92af5cb086de4caf235a001931bf0cb71ca3a8dfefefebabebc4f34354687608"
+    },
+    {
+      "ticket": "AR-122",
+      "role": "pilot",
+      "quality": "low",
+      "sourceSHA256": "9142c0b0d93120d07eecf991acc5d1e11a270c046f0e7fc9a11cfa221306d764",
+      "metresPerUnit": 1.965,
+      "forward": "-Z",
+      "eyeAnchor": {
+        "parent": "Head",
+        "translation": [
+          0,
+          0.095,
+          -0.086
+        ]
+      },
+      "clips": [
+        "Hover",
+        "Launch",
+        "Glide",
+        "BankLeft",
+        "BankRight",
+        "Climb",
+        "Dive",
+        "Boost",
+        "Impact"
+      ],
+      "triangles": 14192,
+      "joints": 21,
+      "textures": [
+        {
+          "texture": "Base color",
+          "width": 1536,
+          "height": 1536
+        },
+        {
+          "texture": "Roughness + metal",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "texture": "Tangent normal",
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_charactor03_pilot_ar122_low.glb",
+      "bytes": 1869532,
+      "sha256": "4876a8e1bee8a9dac39757c948eaf2ca5b820fd1c185ea140e63a82057300960"
+    },
+    {
+      "ticket": "AR-122",
+      "role": "pilot",
+      "quality": "medium",
+      "sourceSHA256": "9142c0b0d93120d07eecf991acc5d1e11a270c046f0e7fc9a11cfa221306d764",
+      "metresPerUnit": 1.965,
+      "forward": "-Z",
+      "eyeAnchor": {
+        "parent": "Head",
+        "translation": [
+          0,
+          0.095,
+          -0.086
+        ]
+      },
+      "clips": [
+        "Hover",
+        "Launch",
+        "Glide",
+        "BankLeft",
+        "BankRight",
+        "Climb",
+        "Dive",
+        "Boost",
+        "Impact"
+      ],
+      "triangles": 21808,
+      "joints": 21,
+      "textures": [
+        {
+          "texture": "Base color",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "texture": "Roughness + metal",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "texture": "Tangent normal",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_charactor03_pilot_ar122_medium.glb",
+      "bytes": 2932584,
+      "sha256": "b1ba351ff03500d97501bbfe35f613ad11b2285bba5652a7cf5c795d62d47e1a"
+    },
+    {
+      "ticket": "AR-122",
+      "role": "psy",
+      "quality": "high",
+      "sourceSHA256": "6c617af6b870ecd25ebcd5cf297c0810d6015e69b729be090e28f84bfe590141",
+      "metresPerUnit": 1.87,
+      "forward": "-Z",
+      "eyeAnchor": {
+        "parent": "Head",
+        "translation": [
+          0,
+          0.095,
+          -0.086
+        ]
+      },
+      "clips": [
+        "Hover",
+        "Launch",
+        "Glide",
+        "BankLeft",
+        "BankRight",
+        "Climb",
+        "Dive",
+        "Boost",
+        "Impact"
+      ],
+      "triangles": 39592,
+      "joints": 20,
+      "textures": [
+        {
+          "texture": "Base color",
+          "width": 4096,
+          "height": 4096
+        },
+        {
+          "texture": "Roughness + metal",
+          "width": 1536,
+          "height": 1536
+        },
+        {
+          "texture": "Tangent normal",
+          "width": 1536,
+          "height": 1536
+        }
+      ],
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_charactor04_psy_ar122_high.glb",
+      "bytes": 5493072,
+      "sha256": "e124621ca0d03a15f084f138278afcb197a95b0b9cd902fd42b5a8e3118ffbfe"
+    },
+    {
+      "ticket": "AR-122",
+      "role": "psy",
+      "quality": "low",
+      "sourceSHA256": "6c617af6b870ecd25ebcd5cf297c0810d6015e69b729be090e28f84bfe590141",
+      "metresPerUnit": 1.87,
+      "forward": "-Z",
+      "eyeAnchor": {
+        "parent": "Head",
+        "translation": [
+          0,
+          0.095,
+          -0.086
+        ]
+      },
+      "clips": [
+        "Hover",
+        "Launch",
+        "Glide",
+        "BankLeft",
+        "BankRight",
+        "Climb",
+        "Dive",
+        "Boost",
+        "Impact"
+      ],
+      "triangles": 16298,
+      "joints": 20,
+      "textures": [
+        {
+          "texture": "Base color",
+          "width": 1536,
+          "height": 1536
+        },
+        {
+          "texture": "Roughness + metal",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "texture": "Tangent normal",
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_charactor04_psy_ar122_low.glb",
+      "bytes": 1756888,
+      "sha256": "64eae75b1a4b0cf6027ba568dfd362cfa95183bc6487c3b87148618450221ae5"
+    },
+    {
+      "ticket": "AR-122",
+      "role": "psy",
+      "quality": "medium",
+      "sourceSHA256": "6c617af6b870ecd25ebcd5cf297c0810d6015e69b729be090e28f84bfe590141",
+      "metresPerUnit": 1.87,
+      "forward": "-Z",
+      "eyeAnchor": {
+        "parent": "Head",
+        "translation": [
+          0,
+          0.095,
+          -0.086
+        ]
+      },
+      "clips": [
+        "Hover",
+        "Launch",
+        "Glide",
+        "BankLeft",
+        "BankRight",
+        "Climb",
+        "Dive",
+        "Boost",
+        "Impact"
+      ],
+      "triangles": 25554,
+      "joints": 20,
+      "textures": [
+        {
+          "texture": "Base color",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "texture": "Roughness + metal",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "texture": "Tangent normal",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_charactor04_psy_ar122_medium.glb",
+      "bytes": 2771264,
+      "sha256": "eafd917ca47e06069d7b38dbab02e48144b404afed31227da3788dc24875c69d"
+    },
+    {
+      "ticket": "AR-122",
+      "role": "armor",
+      "quality": "high",
+      "sourceSHA256": "992a774854cc4fb920e39854edc7e46b4bf57701f3e104542a567ed246aab32c",
+      "metresPerUnit": 2,
+      "forward": "-Z",
+      "eyeAnchor": {
+        "parent": "Head",
+        "translation": [
+          0,
+          0.095,
+          -0.086
+        ]
+      },
+      "clips": [
+        "Hover",
+        "Launch",
+        "Glide",
+        "BankLeft",
+        "BankRight",
+        "Climb",
+        "Dive",
+        "Boost",
+        "Impact"
+      ],
+      "triangles": 40998,
+      "joints": 20,
+      "textures": [
+        {
+          "texture": "Base color",
+          "width": 4096,
+          "height": 4096
+        },
+        {
+          "texture": "Roughness + metal",
+          "width": 1536,
+          "height": 1536
+        },
+        {
+          "texture": "Tangent normal",
+          "width": 1536,
+          "height": 1536
+        }
+      ],
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_charactor05_armor_ar122_high.glb",
+      "bytes": 6414756,
+      "sha256": "70ae636d5807b400d88b735429ddb5dd148f2aaeee95c81ec0acd5dd6d90ad28"
+    },
+    {
+      "ticket": "AR-122",
+      "role": "armor",
+      "quality": "low",
+      "sourceSHA256": "992a774854cc4fb920e39854edc7e46b4bf57701f3e104542a567ed246aab32c",
+      "metresPerUnit": 2,
+      "forward": "-Z",
+      "eyeAnchor": {
+        "parent": "Head",
+        "translation": [
+          0,
+          0.095,
+          -0.086
+        ]
+      },
+      "clips": [
+        "Hover",
+        "Launch",
+        "Glide",
+        "BankLeft",
+        "BankRight",
+        "Climb",
+        "Dive",
+        "Boost",
+        "Impact"
+      ],
+      "triangles": 17854,
+      "joints": 20,
+      "textures": [
+        {
+          "texture": "Base color",
+          "width": 1536,
+          "height": 1536
+        },
+        {
+          "texture": "Roughness + metal",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "texture": "Tangent normal",
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_charactor05_armor_ar122_low.glb",
+      "bytes": 1980436,
+      "sha256": "e54076f40e5ad643b2c39add214ac88bf40028ace455bf1545ae82e68418c40b"
+    },
+    {
+      "ticket": "AR-122",
+      "role": "armor",
+      "quality": "medium",
+      "sourceSHA256": "992a774854cc4fb920e39854edc7e46b4bf57701f3e104542a567ed246aab32c",
+      "metresPerUnit": 2,
+      "forward": "-Z",
+      "eyeAnchor": {
+        "parent": "Head",
+        "translation": [
+          0,
+          0.095,
+          -0.086
+        ]
+      },
+      "clips": [
+        "Hover",
+        "Launch",
+        "Glide",
+        "BankLeft",
+        "BankRight",
+        "Climb",
+        "Dive",
+        "Boost",
+        "Impact"
+      ],
+      "triangles": 28058,
+      "joints": 20,
+      "textures": [
+        {
+          "texture": "Base color",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "texture": "Roughness + metal",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "texture": "Tangent normal",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_charactor05_armor_ar122_medium.glb",
+      "bytes": 3224812,
+      "sha256": "19739081c2d97037bf637b3c50aa22b424189770a8b4f51a3c9a30c87e0c4e08"
+    }
+  ],
+  "geometry": [
+    {
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_light01_high.bin",
+      "bytes": 157462,
+      "sha256": "70b552389a0c6841a6198a97f20ff1e4d77f6e60ea7fc84480ef9f1d5cd08f0b"
+    },
+    {
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_light01_low.bin",
+      "bytes": 68435,
+      "sha256": "78bfc8fee2a47720a934852f26e9997496c3ed61908df5aaea1f8a8daaa8e89b"
+    },
+    {
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_light01_medium.bin",
+      "bytes": 120939,
+      "sha256": "1a241f64a9b3242c0f2173b67d17f7623bb70ab2728f87bac7950d5ca72703a0"
+    },
+    {
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_map01_paths.bin",
+      "bytes": 1811837,
+      "sha256": "4a75bef506870ef78520657092b2d1557027400d33b30e4c8c60adf8c4f1accf"
+    },
+    {
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_map01_relief.bin",
+      "bytes": 1068754,
+      "sha256": "5de18fbcbf6f980bd11aeb46f95ea1eb4f10102ff3a69c8b1fe8d4c210dc150c"
+    },
+    {
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_map01_taipei.bin",
+      "bytes": 3309246,
+      "sha256": "d462ca5edff21ba97f78da4a1434c67f45b01671b941d6b49f4af3296bd50e8f"
+    },
+    {
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_map02_tides.bin",
+      "bytes": 671805,
+      "sha256": "9b59a4f8f1f780bdfde564275e60d7db779cd5a8f4e7c4932c6adf5f3d218781"
     }
   ]
 }

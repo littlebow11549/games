@@ -1,4 +1,4 @@
-import {PREFS_KEY,VIEWS} from './config.js';
+import {PREFS_KEY,VIEWS} from './config.js?v=r52-ar122';
 
 export const langs=['zh-Hant','en','ja'];
 const dict=new Map();
@@ -15,7 +15,15 @@ rotateHint|左右拖曳旋轉|Drag to rotate|左右にドラッグして回転
 detailView|近看|Close-up|拡大
 bodyView|全身|Full view|全身
 idleView|待機|Ready|待機
-flyingView|飛行|Flight|飛行
+flyingView|飛行動作|Actions|飛行動作
+clipLaunch|起飛|Launch|離陸
+clipGlide|滑翔|Glide|滑空
+clipBankLeft|左傾|Bank left|左旋回
+clipBankRight|右傾|Bank right|右旋回
+clipClimb|爬升|Climb|上昇
+clipDive|俯衝|Dive|急降下
+clipBoost|衝刺|Boost|加速
+clipImpact|受擊|Hit|被弾
 specialView|技能|Skill|スキル
 studioWait|載入角色中|Loading rider|読み込み中
 studioError|角色預覽未能載入，請返回重試。|Could not load the rider. Go back and try again.|プレビューを読み込めません。戻って再度お試しください。

@@ -1,12 +1,12 @@
-import {createRenderer,createSession} from './engine.js?v=r51';
-import {Controller} from './controls.js?v=r51';
-import {AudioBus} from './audio.js?v=r51';
-import {neutral} from './flight.js?v=r51';
-import {depart,departures} from './soar.js?v=r51';
-import {icon} from './icons.js?v=r51';
-import {nextView,VIEWS,RIDERS} from './config.js?v=r51';
-import {createStore} from './goals.js?v=r51';
-import {preferences,translate} from './i18n.js?v=r51';
+import {createRenderer,createSession} from './engine.js?v=r52-ar122';
+import {Controller} from './controls.js?v=r52-ar122';
+import {AudioBus} from './audio.js?v=r52-ar122';
+import {neutral} from './flight.js?v=r52-ar122';
+import {depart,departures} from './soar.js?v=r52-ar122';
+import {icon} from './icons.js?v=r52-ar122';
+import {nextView,VIEWS,RIDERS} from './config.js?v=r52-ar122';
+import {createStore} from './goals.js?v=r52-ar122';
+import {preferences,translate} from './i18n.js?v=r52-ar122';
 
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
 const streets=q.get('map')==='streets';
@@ -268,7 +268,7 @@ async function load(){
   renderer=createRenderer(canvas);
   const chosen=q.get('rider')||storage.read('skybound-riders.rider','blade');
   const options={map:'taipei',mode:'free',id:RIDERS.includes(chosen)?chosen:'blade',zone:'dunes',quality:settings.quality,
-    soar:true,streets,seed:45291,reduced:settings.reduced,view:settings.view};
+    soar:true,streets,fitted:!(dev&&q.get('models')==='classic'),seed:45291,reduced:settings.reduced,view:settings.view};
   session=await createSession(renderer,options,emit);
   depart(session,selected);resize();
   if(dev)window.srAir={

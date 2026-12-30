@@ -1,18 +1,18 @@
 // Numerical map records are optional. They load only in the street layout.
 // See tools/taipei/DATA.md for attribution, format, scale and limitations.
 import * as T from '../../vendor/three/three.module.js';
-import {clamp} from '../math.js';
+import {clamp} from '../math.js?v=r52-ar122';
 const landURL=new URL('../../assets/runtime/models/skybound_riders_map01_taipei.bin',import.meta.url);
 const reliefURL=new URL('../../assets/runtime/models/skybound_riders_map01_relief.bin',import.meta.url);
 const pathsURL=new URL('../../assets/runtime/models/skybound_riders_map01_paths.bin',import.meta.url);
 export const geoLinks={landURL,reliefURL,pathsURL};
-const zipped=async url=>{
-  const response=await fetch(url);
+const zipped=async (url,signal)=>{
+  const response=await fetch(url,{signal});
   if(!response.ok)throw Error('Map data unavailable '+response.status);
   return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 };
-export async function geoField(read=zipped){
-  const [city,terrain,detail]=await Promise.all([read(landURL),read(reliefURL),read(pathsURL)]);
+export async function geoField(read=zipped,signal){
+  const [city,terrain,detail]=await Promise.all([landURL,reliefURL,pathsURL].map(url=>read===zipped?read(url,signal):read(url)));
   if(detail.byteLength!==4096*4096)throw Error('Invalid Taipei path atlas');
   const walks=new Uint8Array(detail);
   const surface=(x,z)=>Math.max(Math.abs(x),Math.abs(z))>=6144?0:

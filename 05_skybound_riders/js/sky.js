@@ -1,10 +1,11 @@
 import * as T from '../vendor/three/three.module.js';
-import {SKY} from './config.js';
-import {mix,hash,clamp} from './math.js';
+import {SKY} from './config.js?v=r52-ar122';
+import {mix,hash,clamp} from './math.js?v=r52-ar122';
 
 // Seamless noise channels shared by clouds, ground, oceans and spray.
-export function makeWeather(){
-  const n=256, buffer=new Uint8Array(n*n*4);
+let weatherPixels;
+function generateWeather(n){
+  const buffer=new Uint8Array(n*n*4);
   function pnoise(x,y,n){
     const i=Math.floor(x),j=Math.floor(y),a=(i+1)%n,b=(j+1)%n;
     x-=i;y-=j;
@@ -22,7 +23,12 @@ export function makeWeather(){
     buffer[k+2]=pnoise(x*.25,y*.25,64)*255;
     buffer[k+3]=255;
   }
-  const texture=new T.DataTexture(buffer,n,n,T.RGBAFormat);
+  return buffer;
+}
+export function makeWeather(){
+  const n=256;
+  weatherPixels??=generateWeather(n);
+  const texture=new T.DataTexture(weatherPixels,n,n,T.RGBAFormat);
   texture.wrapS=texture.wrapT=T.RepeatWrapping;
   texture.magFilter=T.LinearFilter;texture.minFilter=T.LinearMipMapLinearFilter;
   texture.generateMipmaps=true;
@@ -179,8 +185,13 @@ export async function makeSky(scene,map,quality){
     wild:{value:map==='wild'?1:0},marine:{value:0},
     time:{value:0}, night:{value:cfg.night?1:0}, desert:{value:0}
   };
+  // A city can never turn into a desert in mid-flight. Leave only the
+  // values that actually animate as uniforms for this program.
+  const program=skyFragment.replace(/uniform float (morning|dusk|night|desert|wild|marine);/g,
+    (field,key)=>map==='wild'&&(key==='desert'||key==='marine') ? field :
+      'const float '+key+' = '+uniforms[key].value.toFixed(4)+';');
   const sky=new T.Mesh(new T.SphereGeometry(17500,32,18),new T.ShaderMaterial({
-    vertexShader:skyVertex,fragmentShader:skyFragment,uniforms,
+    vertexShader:skyVertex,fragmentShader:program,uniforms,
     side:T.BackSide,depthWrite:false,depthTest:true,fog:false
   }));
   sky.name='sky';
