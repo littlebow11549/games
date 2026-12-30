@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[巨鯊狂襲 UI-16／AR-SH16｜遊戲中心三語、六項圖片、追逐解鎖與 CMS 同步](handoffs/2026-12-30-shark-rush-hub.md)
+[巨鯊狂襲 UI-16／AR-SH16｜遊戲中心三語與六項圖片，c020d5a 部署成功，待真機驗收](handoffs/2026-12-30-shark-rush-hub.md)
 
 [勇氣超人 BG-07.1 評測修正與 BG-08 七幕新序章｜20261230qa1 待正式站複驗](handoffs/2026-12-30-brave-playtest-opening.md)
 

@@ -9,7 +9,7 @@
 遊戲中心第 2 個輪播項、動作、休閒、全部、收藏，加上直達網址。第一項仍是天際行者。點主視覺或卡片都使用同一份遊戲，來源、語系和 standalone 參數會保留至追逐與返回。直接網址會停在巨鯊，切換語言會更新該網址。舊的 11 款遊戲維持原路徑。
 
 - [CMS 326c391](https://github.com/mootech-asia/cms_system/commit/326c391847ac9b7d0b3ba26b4e3dfc73638093ea) · [部署](https://github.com/mootech-asia/cms_system/actions/runs/52669449005) · [mootech d151e65](https://github.com/littlebow11549/mootech/commit/d151e655c2b5e472c407753b39193fee72895d78) · [Deploy games](https://github.com/littlebow11549/mootech/actions/runs/52669980666)。
-- 遊戲中心依本次發版提交的 Deploy site 狀態核對，候選版與正式分支分開保留。 正式站來源分支為 claude/fervent-ride-4h0vjm。共享遊戲路徑是 mootech/cms_system/event/20261229_shark_attack/play.html。程式只在 cms_system 維護，兩個網域分別使用本機存檔。
+- [遊戲中心 c020d5a](https://github.com/littlebow11549/games/commit/c020d5a4155c417db2dfd13c9b7d03b46e495875) 的 [Deploy site](https://github.com/littlebow11549/games/actions/runs/52670272949)、CMS 的 Deploy GitHub Pages 和備份的 Deploy games 均顯示成功。正式站來源分支為 claude/fervent-ride-4h0vjm。共享遊戲路徑是 mootech/cms_system/event/20261229_shark_attack/play.html。程式只在 cms_system 維護，兩個網域分別使用本機存檔。
 - 保留 CMS 的完整品牌與配色。首次從追逐取得 10 幣解鎖獎金，兩種模式及遊戲內文字為五語，手機自動轉向。藍色玻璃按鈕、胖鯊與橘色雙白條快艇沿用定案。配樂由玩家處理。
 - 接續用 [CMS 六項工單及驗收](https://github.com/mootech-asia/cms_system/blob/326c391847ac9b7d0b3ba26b4e3dfc73638093ea/event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md) 核對待驗項目。遊戲中心沒有另行加入金流或登入資料同步。
 
@@ -29,6 +29,8 @@
 ## 驗收
 
 - V8 載入實際首頁程式和 DOM 模型。以三種語言、原版和 AR-082、現行和 classic 各跑一輪，354 個檢查通過。逐一比對原有遊戲網址、分類與字標，驗證進入遊戲、追逐、主選單和收藏，另核對語言網址、14 種寬度的圖文區分配及 12 個檔案的 SHA-256。
+- CMS 與備份的 69 個變更檔案已比對。兩份部署清單各查到 75 個入口、程式、模型及其他引用檔。遊戲中心 22 個提交檔案已逐一比對。本次 Deploy site 清單亦包含 index.html、stage.js、stage.css 及六個上架圖檔。
+- 三語共 33 個流程斷言與五語 20 個重試及刷新斷言通過。流程模擬用全新儲存區，經卡片、追逐、按下安全方向、首次得幣和返回後進入獎金模式，結算後重開檢查餘額。這些檢查不取代實機。
 - 在專案根目錄執行 `node tools/qa/shark-rush-hub.mjs` 可驗證檔案，安裝 Playwright Chromium 的環境另加 `--browser` 可執行實際入口、圖片解碼、語系、首次閃躲賺幣和獎金 WebGL 驗收。可用 GAME_CENTER_URL 選擇已架設的首頁。
 - 工作機啟動失敗，未在本機執行 Node CLI、Playwright、WebGL 著色器編譯、真機、截錄與效能量測。待驗 iOS/Android 自動旋轉、按鍵、切換分頁與載入。繁中保留 17 段船長聲，另 26 句候選錄音未取得可供部署的檔案，需先核聽和切點。無新模型委託或額外聲線。
 - 首次玩家只開追逐，成功閃躲加 10 幣。回選單應可進入獎金，金幣不足時要回到追逐。桌機和平板固定直向，手機橫放才使用寬版。
