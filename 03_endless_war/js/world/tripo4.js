@@ -1,5 +1,5 @@
 import { finishCast } from './cinematic.js';
-import { useFittedRig } from './rig-policy.js';
+import { useFittedRig, useBattleFoe } from './rig-policy.js';
 import { localWeights } from './tripo4-weights.js';
 import { finishTrim } from './scene-trim.js';
 import { stateBridge } from './pose-transition.js';
@@ -145,12 +145,22 @@ export function make(key,fallback,candidate=releasedMotion) {
     return [clip.name,action];
   }));
   const bridge=candidate?stateBridge(root):null;
+  const battle=useBattleFoe();
   const bolt=key==='kui'?lightning(root):null;
+  let recoil=0,previousHurt=0;
   let move=0,previousHit=0,striking=false,phase=0,skill=false,clock=0;
   function animate(p) {
     const dt=Math.min(.1,p.dt);
     const contact=p.hit>0 && p.hit>previousHit+.08;
-    bridge?.enter(p.down>0?'down':p.hurt>.2?'hurt':p.wind>0||contact||striking?'strike':'free');
+    const strikingNow = p.wind>0 || contact || striking;
+    // Combat flashes last only .08s. Returning the entire skeleton to
+    // the hit pose for each flash otherwise cancels the visible attack.
+    const softened = battle && !p.still;
+    if (softened && p.hurt>previousHurt+.08 && !strikingNow && recoil===0) recoil=1;
+    previousHurt=p.hurt;
+    recoil=strikingNow ? 0 : Math.max(0,recoil-dt/.32);
+    const response=softened ? recoil : p.hurt;
+    bridge?.enter(p.down>0?'down':response>.2?'hurt':strikingNow?'strike':'free');
     if (!p.still) clock+=dt;
     move+=(clamp(p.move)-move)*Math.min(1,dt*11);
     if (p.wind>0) {
@@ -169,7 +179,7 @@ export function make(key,fallback,candidate=releasedMotion) {
     } else phase=0;
     previousHit=p.hit;
     const fall=clamp(p.down*6);
-    const hurt=(1-fall)*clamp(p.hurt*3);
+    const hurt=(1-fall)*(softened ? .68*Math.sin(Math.PI*response)**2 : clamp(response*3));
     const active=(1-fall-hurt)*Math.min(1,phase*8,Math.max(0,(1-phase)*7));
     const rest=Math.max(0,1-fall-hurt-active);
     const play=(name,at,weight)=>{
@@ -181,7 +191,7 @@ export function make(key,fallback,candidate=releasedMotion) {
     play('move',clock%1,rest*move);
     play('attack',phase,skill?0:active);
     play('skill',phase,skill?active:0);
-    play('hit',.25+.75*(1-p.hurt),hurt);
+    play('hit',.25+.75*(1-response),hurt);
     play('death',p.down,fall);
     mixer.update(0);
     bridge?.finish(dt,contact);

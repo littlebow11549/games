@@ -101,7 +101,7 @@ export class Fx {
       rim.position.y = .016;
       // Keep the true danger contour above additive foreground fire only.
       // Depth testing still clips it behind actors, props and terrain.
-      if (this.ink?.battleStage?.() === '1-2') {
+      if (this.ink?.battleStage?.()) {
         rim.renderOrder = 7;
         rim.material.color.setHex(0xff463c);
       } else rim.renderOrder = 4;

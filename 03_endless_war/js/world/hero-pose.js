@@ -249,10 +249,22 @@ export function repairHeroSkin(model,id) {
 
 // EW-AUDIT.3.8B. Bake a low directional step and a right-leg sweep once
 // per preview rig. Keep the existing lengths, ankle orientation and root.
+// Limit yaw on the rendered child only. Give the shield and spear extra
+// time to travel while preserving the simulation's original contact frames.
+const profiles={
+  weiyan:  {turn:18,hit:.072,enter:.092},
+  shenting:{turn:16,hit:.089,enter:.105},
+  baizhi:  {turn:19,hit:.086,enter:.098},
+  yueli:   {turn:16,hit:.090,enter:.110},
+  hailan:  {turn:19,hit:.083,enter:.116},
+  shipo:   {turn:15,hit:.096,enter:.115},
+};
+export function battleProfile(id){
+  const flags=new URLSearchParams(globalThis.location?.search);
+  return flags.get('look')==='film' && flags.get('battle')==='1' ? profiles[id] : null;
+}
 export function battleMoves(hero,model,limbSolver){
-  if(hero.id!=='weiyan'||typeof location==='undefined')return [];
-  const flags=new URLSearchParams(location.search);
-  if(flags.get('look')!=='film'||flags.get('battle')!=='1')return [];
+  if(hero.id!=='weiyan'||!battleProfile(hero.id))return [];
   const bones=new Map();
   model.traverse(b=>{if(b.isBone)bones.set(b.name.replace(/^mixamorig:?/i,''),b);});
   const hips=bones.get('Hips'),chest=bones.get('Spine2'),spine=bones.get('Spine1');
@@ -321,34 +333,75 @@ export function battleMoves(hero,model,limbSolver){
   return [bake(false),bake(true)];
 }
 
-export function battlePunches(clips,moves){
-  for(const c of moves)clips.set(c.name,c);
-  if(!clips.has('flame_step'))return;
+// These curves are private to the preview. Preserve all original clip
+// names and timing for the shield sockets, sea cast and foot alignment.
+const arcs={
+  weiyan:/^(punch_.*|flame_.*|chop)$/,
+  shenting:/^(side_step|spear_thrust|spear_drive|chop|link_cast)$/,
+  baizhi:/^(side_step|fox_.*|link_cast|shoot)$/,
+  yueli:/^(side_step|first|second|fan|night_veil|day_shield)$/,
+  hailan:/^(side_step|shoot|tide_cast|tide_glide)$/,
+  shipo:/^(punch_.*|roll|quake|guard_bash|invoke)$/,
+};
+export function battleArcs(id,clips){
+  const copies=new Map();
   for(const [name,original] of clips){
-    if(!name.startsWith('punch_') && !name.startsWith('flame_'))continue;
+    if(!arcs[id]?.test(name))continue;
     const clip=original.clone();
     for(const track of clip.tracks){
       if(!/(Arm|Hand|Foot|Leg)\.quaternion$/.test(track.name))continue;
       const q=new THREE.Quaternion(),a=q.clone(),b=q.clone();
-      for(let pass=0;pass<4;pass++){
-        const source=track.values.slice();
-        for(let i=4;i<source.length-4;i+=4){
-          q.fromArray(source,i).normalize();
-          a.fromArray(source,i-4).normalize();
-          b.fromArray(source,i+4).normalize();
-          q.slerp(a.slerp(b,.5),.52).normalize().toArray(track.values,i);
+      const {times,values}=track;
+      const passes=name==='side_step'?6:4;
+      for(let pass=0;pass<passes;pass++){
+        const source=values.slice();
+        for(let i=1;i<times.length-1;i++){
+          const fraction=(times[i]-times[i-1])/(times[i+1]-times[i-1]);
+          if(!Number.isFinite(fraction))continue;
+          q.fromArray(source,i*4).normalize();
+          a.fromArray(source,i*4-4).normalize();
+          b.fromArray(source,i*4+4).normalize();
+          q.slerp(a.slerp(b,fraction),.52).normalize().toArray(values,i*4);
         }
       }
     }
-    clips.set('battle_'+name,clip);
+    copies.set(name,clip);
   }
+  return copies;
+}
+
+// When returning from an interrupted action prefer the stride whose knees
+// and upper legs already match, instead of always restarting on the same foot.
+export function strideStart(a,clip){
+  const cache=a.strideKeys??=new Map();
+  if(!cache.has(clip)){
+    const keys=[];
+    for(const track of clip.tracks){
+      if(!/(Right|Left)(UpLeg|Leg)\.quaternion$/.test(track.name))continue;
+      const bone=a.model.getObjectByName(track.name.split('.')[0]);
+      if(bone)keys.push({bone,curve:track.createInterpolant()});
+    }
+    cache.set(clip,keys);
+  }
+  let best=Infinity,phase=0;
+  const sample=new THREE.Quaternion();
+  for(let i=0;i<16;i++){
+    const t=clip.duration*i/16;
+    let score=0;
+    for(const {bone,curve} of cache.get(clip)){
+      sample.fromArray(curve.evaluate(t)).normalize();
+      score+=1-Math.abs(bone.quaternion.dot(sample));
+    }
+    if(score<best){best=score;phase=t;}
+  }
+  return phase;
 }
 
 // The Party root remains authoritative for targeting, FX and hit tests.
 // Limit only the model's visible heading, along the shortest arc.
 export function battleHeading(a,hero,party,dt){
-  if(!a.clips.has('flame_step'))return;
-  a.battle=(party.g.stage?.id==='1-1'||party.g.stage?.id==='1-2')&&!party.g.reduceMotion;
+  if(!a.profile)return;
+  a.battle=/^(?:[1-5]-[12]|6-1)$/.test(party.g.stage?.id)&&!party.g.reduceMotion;
   if(!a.battle||!a.on){
     if(a.baseFacing)a.model.quaternion.copy(a.baseFacing);
     a.heading=null;return;
@@ -357,7 +410,8 @@ export function battleHeading(a,hero,party,dt){
   a.baseFacing??=a.model.quaternion.clone();
   a.heading??=yaw;
   const delta=Math.atan2(Math.sin(yaw-a.heading),Math.cos(yaw-a.heading));
-  a.heading+=THREE.MathUtils.clamp(delta,-18*dt,18*dt);
+  const limit=a.profile.turn*dt;
+  a.heading+=THREE.MathUtils.clamp(delta,-limit,limit);
   a.model.quaternion.copy(a.baseFacing);
   a.model.rotateY(a.heading-yaw);
 }

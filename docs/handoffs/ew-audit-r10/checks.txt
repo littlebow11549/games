@@ -1,0 +1,29 @@
+✔ Playable floor effects require both preview flags and preserve the station pair (10.205786ms)
+✔ Each later district adds one lighting response after the native pass on shared decks (37.816485ms)
+✔ 2-1 compacts only static fixtures and restores colour and transform on return (16.575873ms)
+✔ 2-2 compacts only static fixtures and restores colour and transform on return (11.877144ms)
+✔ 3-1 compacts only static fixtures and restores colour and transform on return (18.795757ms)
+✔ 3-2 compacts only static fixtures and restores colour and transform on return (22.447759ms)
+✔ 4-1 compacts only static fixtures and restores colour and transform on return (1.276803ms)
+✔ 4-2 compacts only static fixtures and restores colour and transform on return (1.012936ms)
+✔ 5-1 compacts only static fixtures and restores colour and transform on return (0.983832ms)
+✔ 5-2 compacts only static fixtures and restores colour and transform on return (1.057974ms)
+✔ 6-1 compacts only static fixtures and restores colour and transform on return (0.868879ms)
+✔ weiyan battle effects use finite attributes, retire and respect low motion (93.172623ms)
+✔ shenting battle effects use finite attributes, retire and respect low motion (26.293403ms)
+✔ baizhi battle effects use finite attributes, retire and respect low motion (7.515733ms)
+✔ yueli battle effects use finite attributes, retire and respect low motion (4.46013ms)
+✔ hailan battle effects use finite attributes, retire and respect low motion (1.381822ms)
+✔ shipo battle effects use finite attributes, retire and respect low motion (1.803507ms)
+✔ rock finisher marks original radius, projectile contact does not change a hostile shot (8.82775ms)
+✔ Battle rig requires both flags and keeps simulation facing, shield and release exact (10.532799ms)
+✔ Mech feet advance independently on shared geometry, stop on a wall and respect reduced motion (45.060399ms)
+✔ Ground, flying and boss clips retain phase at contact and recover without leaking actions (1463.644217ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2322.531744

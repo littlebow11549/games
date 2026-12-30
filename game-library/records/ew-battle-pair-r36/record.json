@@ -1,0 +1,11 @@
+{
+  "id": "ew-battle-pair-r36",
+  "date": "2026-12-30",
+  "title": "無盡之戰｜九關實戰與六人動作對照",
+  "source": "自有影片 03_endless_war/review/ew-audit/motion/r36-stages.mp4、r36-team.mp4",
+  "use": "同輸入配對比對，原速實戰與半速轉向分開，詳 docs/handoffs/ew-audit-r10/README.md。手機另測。H264 無聲，實戰 832×968 20fps 21.6 秒，動作 800×792 30fps 15.6 秒。SHA-256 e02382c961e3a53d9808f346ddae94fe14f89645e26c5519a293eb484ae47485  r36-stages.mp4 46bb48b4c4d4acbb27171a1fe0f251702d6fe37769127e753c4ff2d058dcd6cf  r36-team.mp4 ",
+  "tags": "無盡之戰 動作 場景 敵獸 特效 影片 E53 M72",
+  "status": "筆記",
+  "file": "",
+  "sha256": ""
+}

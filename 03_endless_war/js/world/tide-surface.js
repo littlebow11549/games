@@ -159,6 +159,7 @@ export function floorMaterial(keep,clock,current,temple) {
       diffuseColor.rgb+=wet*(hue*caustic.y*.53+vec3(.008,.073,.081)*pow(caustic.x,3.));
     `);
   };
+  mat.userData.courtFinish='continuous';
   mat.customProgramCacheKey=()=>temple?'temple-stone':'dock-steel';
   return keep(mat);
 }
@@ -227,6 +228,7 @@ export function water(clock,current,waves,tint,depth) {
 // Match artbook 48. The authored albedo is sampled in room coordinates while light moves in world space.
 export function courtMaterial(keep,clock,current,art) {
   const material=keep(new THREE.MeshBasicMaterial({map:art}));
+  material.userData.courtFinish='panel';
   material.onBeforeCompile=shader=>{
     shader.uniforms.current={value:current};shader.uniforms.seaTime=clock;
     shader.fragmentShader=flow+'\n'+shader.fragmentShader.replace('#include <map_fragment>',`

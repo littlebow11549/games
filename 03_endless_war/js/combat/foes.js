@@ -1,5 +1,6 @@
 // 敵人、小首領、首領、巢核：同一套行為機。數值與招式全部來自 enemies.json／bosses.json。
 // 招式規格：windup 預警秒數、telegraph 形狀、dmg、knock、recover、opening（破綻）、adds（召喚）、speed（衝撞）。
+import { useBattleFoe } from '../world/rig-policy.js';
 import { modelRoot } from '../core/assets.js';
 import { hitShape, normalize } from './shapes.js';
 import * as THREE from 'three';
@@ -45,6 +46,7 @@ export class Foe {
     this.gap = (0.6 + Math.random() * 0.6) * g.diff.attackGapMul; this.stun = 0; this.vuln = { t: 0, mul: 1 }; this.burn = null; this.kv = { x: 0, z: 0 };
     this.phase = 0; this.queue = []; this.tels = []; this.flash = 0; this.invuln = false; this.spawnT = def.spawner?.every ?? 0;
     this.down = false; this.wet = 0; this.wetSlow = 0; this.poison = null; this.marked = 0; this.pillarHits = 0; this.w = 0;
+    this.battleRig = !def.isProp && useBattleFoe();
     this.mesh = modelRoot(def.model);
     this.mesh.position.set(x, 0, z);
     this.bar = new THREE.Group();
@@ -343,7 +345,29 @@ export class Foe {
   sync(dt = 0) {
     const m = this.mesh;
     m.position.set(this.x, 0, this.z);
-    m.rotation.y = Math.atan2(this.face.x, this.face.z);
+    const heading = Math.atan2(this.face.x, this.face.z);
+    let yaw = heading;
+    if (this.battleRig) {
+      // Keep the simulation facing instantaneous. The shield already turns
+      // at its gameplay rate. All release frames must face the true target.
+      if (this.drawYaw !== undefined && !this.turnRate && !this.g.reduceMotion &&
+          (this.state === 'chase' || (this.state === 'windup' && this.t > 0))) {
+        const error = Math.atan2(Math.sin(heading-this.drawYaw), Math.cos(heading-this.drawYaw));
+        const window = this.state === 'windup' ? this.t : Infinity;
+        const limit = Math.max(this.def.isBoss ? 10 : 16, Math.abs(error)/window);
+        const follow = Math.max(1-Math.exp(-24*dt), Math.min(1, dt/window));
+        const delta = Math.min(Math.abs(error)*follow, dt*limit);
+        yaw = this.drawYaw + Math.sign(error)*delta;
+      }
+      this.drawYaw = yaw;
+      // Authored crouches are already in the rig. Applying the legacy
+      // warning squash too deforms limbs, held gear and the health bar.
+      m.scale.y = 1;
+      if (this.id === 'enemy08') {
+        for (const part of m.children) part.userData.stepMech?.(this,dt);
+      }
+    }
+    m.rotation.y = yaw;
     const hf = Math.max(0.001, this.hpFrac);
     this.fill.scale.x = hf; this.fill.position.x = -(1 - hf) / 2; this.fill.material.map.repeat.x = hf;
     this.bar.quaternion.copy(this.g.camera.quaternion);

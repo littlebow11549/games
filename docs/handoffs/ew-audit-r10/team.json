@@ -1,0 +1,213 @@
+{
+  "units": "maximum degrees per 1/60 s step",
+  "pair": [
+    "base",
+    "trial"
+  ],
+  "summary": [
+    {
+      "hero": "weiyan",
+      "profile": "game",
+      "dodge": "flame_step",
+      "joint": [
+        52.92,
+        36.01
+      ],
+      "hip": [
+        63.93,
+        21.73
+      ],
+      "yaw": [
+        59.34,
+        17.19
+      ]
+    },
+    {
+      "hero": "weiyan",
+      "profile": "review",
+      "dodge": "flame_step",
+      "joint": [
+        102.95,
+        38.14
+      ],
+      "hip": [
+        159.05,
+        21.73
+      ],
+      "yaw": [
+        176.65,
+        17.19
+      ]
+    },
+    {
+      "hero": "shenting",
+      "profile": "game",
+      "dodge": "side_step",
+      "joint": [
+        56.44,
+        38.81
+      ],
+      "hip": [
+        64.6,
+        23.54
+      ],
+      "yaw": [
+        59.34,
+        15.28
+      ]
+    },
+    {
+      "hero": "shenting",
+      "profile": "review",
+      "dodge": "side_step",
+      "joint": [
+        114.41,
+        30.32
+      ],
+      "hip": [
+        159.05,
+        20.37
+      ],
+      "yaw": [
+        176.65,
+        15.28
+      ]
+    },
+    {
+      "hero": "baizhi",
+      "profile": "game",
+      "dodge": "side_step",
+      "joint": [
+        45.1,
+        28.74
+      ],
+      "hip": [
+        59.73,
+        28.8
+      ],
+      "yaw": [
+        59.34,
+        18.14
+      ]
+    },
+    {
+      "hero": "baizhi",
+      "profile": "review",
+      "dodge": "side_step",
+      "joint": [
+        121.58,
+        34.67
+      ],
+      "hip": [
+        159.05,
+        21.99
+      ],
+      "yaw": [
+        176.65,
+        18.14
+      ]
+    },
+    {
+      "hero": "yueli",
+      "profile": "game",
+      "dodge": "side_step",
+      "joint": [
+        35.37,
+        25.07
+      ],
+      "hip": [
+        58.71,
+        17.98
+      ],
+      "yaw": [
+        59.34,
+        15.28
+      ]
+    },
+    {
+      "hero": "yueli",
+      "profile": "review",
+      "dodge": "side_step",
+      "joint": [
+        35.37,
+        25.07
+      ],
+      "hip": [
+        172.39,
+        17.98
+      ],
+      "yaw": [
+        176.65,
+        15.28
+      ]
+    },
+    {
+      "hero": "hailan",
+      "profile": "game",
+      "dodge": "side_step",
+      "joint": [
+        32.23,
+        28.05
+      ],
+      "hip": [
+        60.4,
+        22.8
+      ],
+      "yaw": [
+        59.34,
+        18.14
+      ]
+    },
+    {
+      "hero": "hailan",
+      "profile": "review",
+      "dodge": "side_step",
+      "joint": [
+        32.23,
+        28.05
+      ],
+      "hip": [
+        174.32,
+        22.8
+      ],
+      "yaw": [
+        176.65,
+        18.14
+      ]
+    },
+    {
+      "hero": "shipo",
+      "profile": "game",
+      "dodge": "roll",
+      "joint": [
+        66.28,
+        36.72
+      ],
+      "hip": [
+        60.37,
+        32.62
+      ],
+      "yaw": [
+        59.34,
+        14.32
+      ]
+    },
+    {
+      "hero": "shipo",
+      "profile": "review",
+      "dodge": "roll",
+      "joint": [
+        66.28,
+        36.72
+      ],
+      "hip": [
+        170.83,
+        32.62
+      ],
+      "yaw": [
+        176.65,
+        14.32
+      ]
+    }
+  ]
+}

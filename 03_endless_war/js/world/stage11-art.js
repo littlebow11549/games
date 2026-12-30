@@ -3,7 +3,7 @@ import { refineSkin, rig4 } from './rig4-weights.js';
 import { auditOn, detailMaterial } from './scene-audit.js';
 import { auditSource } from './terrain-art.js';
 import { startPose, soleSamples, supportFoot } from './pose-transition.js';
-import { battlePunches, battleMoves, battleHeading, repairHeroSkin, releasedMotion, auditMotion, capturePose, discardPose, advancePose, polishMotion, settleMazeActor } from './hero-pose.js';
+import { battleProfile, battleArcs, strideStart, battleMoves, battleHeading, repairHeroSkin, releasedMotion, auditMotion, capturePose, discardPose, advancePose, polishMotion, settleMazeActor } from './hero-pose.js';
 import { lightHero, spiritInk } from '../combat/spirit-effects.js';
 import { castClips,castCue } from './cast-motion.js';
 // Optional 1-1 visual layer. The dungeon, collision, input and combat still own gameplay.
@@ -448,7 +448,7 @@ function makeBasicAttackClips(hero, model, review) {
 const heroCue = (hero, cue) => {
   const caster = hero.id === 'baizhi';
   const rig=hero.mesh.userData.artHero;
-  if (rig?.battle && cue?.name==='dodge')return ['flame_step',0,1,.083];
+  if (rig?.battle && hero.id==='weiyan' && cue?.name==='dodge')return ['flame_step',0,1,.083];
   if (rig?.battle && cue?.skill==='spin_aoe')return ['flame_roundhouse',0,1,.085];
   if (rig?.animatedMaze) {
     const action=castCue(cue);
@@ -500,6 +500,7 @@ export function enableHero(hero, data, review = false, motion = false, candidate
     cached.mixer.stopAllAction();
     discardPose(cached);
     for (const clip of makeBasicAttackClips(hero,cached.model,review)) cached.clips.set(clip.name,clip);
+    if(cached.profile)cached.arcs=battleArcs(hero.id,cached.clips);
     cached.review=review;
     cached.current=cached.mode=cached.cue=null;
   }
@@ -516,7 +517,9 @@ export function enableHero(hero, data, review = false, motion = false, candidate
     if (rock) guardRun(clips);
     // Each rig owns its idle in normal play too. Retain the released maze
     // tracks when present, filling gaps from the same actor's skeleton.
-    const authored=castClips(data.scene,model,hero.id,limbSolver);
+    const profile=candidate && battleProfile(hero.id);
+    const step=!!profile && !rock && hero.id!=='weiyan';
+    const authored=castClips(data.scene,model,hero.id,limbSolver,step);
     for(const clip of authored) {
       if(clip.name==='idle' || motion || !clips.has(clip.name)) clips.set(clip.name,clip);
     }
@@ -525,14 +528,14 @@ export function enableHero(hero, data, review = false, motion = false, candidate
     if (candidate) for (const [name,clip] of clips) {
       if (name==='run' || (hero.id==='yueli' && /^(first|second)$/.test(name)) || /^(punch_right|punch_left|punch_finish|quake|guard|veil|evade)$/.test(name)) clips.set(name,polishMotion(clip));
     }
-    if(candidate)battlePunches(clips,battleMoves(hero,model,limbSolver));
+    if(profile)for(const clip of battleMoves(hero,model,limbSolver))clips.set(clip.name,clip);
     let left, right;
     model.traverse(node => {
       if (node.isBone && /LeftHand$/i.test(node.name)) left=node;
       if (node.isBone && /RightHand$/i.test(node.name)) right=node;
     });
     m.userData.artHero = { model, mixer, clips, review, auditMotion:candidate, lift:0, support:candidate?soleSamples(model,hero.def.stats.height*1.32,rock,hero.id):null, personalIdle:authored.length>0, animatedMaze, left, right, current:null, mode:null, cue:null, mazeStyle:data.mazeStyle, mazeActions:data.mazeActions, restY:model.position.y, bodyHeight:hero.def.stats.height*1.32,
-      activeFor:0, speed:0, weapon: equipThunderSpear(model, hero.id), shell };
+      profile, arcs:profile?battleArcs(hero.id,clips):null, activeFor:0, speed:0, weapon: equipThunderSpear(model, hero.id), shell };
     if (!motion && data.mazeStyle==='sea' && data.mazeActions) {
       void loadTidalClip(data).then(result=>{
         for(const clip of result) clips.set(clip.name,clip);
@@ -580,7 +583,8 @@ export function tickHero(hero, party, dt) {
   // His longer recoveries give way as soon as he walks.
   if(!newCue && a.free && a.speed>1 && a.current?.time>a.free) a.activeFor=0;
   if(a.activeFor>0) {
-    if(a.tidalCue && a.tidalCue===cue) spec=['tidal_cry',0,Infinity,.08];
+    if(a.battle && cue?.name==='dodge' && a.clips.has('side_step')) spec=['side_step',0,1,.078];
+    else if(a.tidalCue && a.tidalCue===cue) spec=['tidal_cry',0,Infinity,.08];
     else if(a.mazeStyle && !a.animatedMaze) spec=mazeCue(a.mazeStyle,cue);
     if(!spec || !a.clips.has(spec[0])) {
       const action=a.mazeStyle && castCue(cue);
@@ -597,7 +601,7 @@ export function tickHero(hero, party, dt) {
   if (mode !== a.mode || (hasCue && newCue)) {
     const requested = hasCue ? spec[0] : mode;
     const raw = a.clips.has(requested) ? requested : (hasCue && cue.name === 'attack' && a.clips.has('chop') ? 'chop' : 'idle');
-    const clip = (a.battle && a.clips.get('battle_'+raw)) || a.clips.get(raw);
+    const clip = (a.battle && a.arcs.get(raw)) || a.clips.get(raw);
     if (!clip) return;
     const next = a.mixer.clipAction(clip);
     const blend = a.auditMotion && a.mode==='dodge' && a.mazeStyle==='rock' ? .115 : (hasCue ? spec[3] : null) ?? (mode === 'run' ? .13 : .16);
@@ -606,7 +610,8 @@ export function tickHero(hero, party, dt) {
     // Blend from the visible pose on restarts, interrupted fades and battle cuts.
     const snapshot = a.auditMotion && a.current && (a.battle || (!contact && (a.current===next || a.mixer.stats.actions.inUse>1)));
     if (a.auditMotion) a.retiring=null;
-    if (snapshot) capturePose(a,Math.max(blend,a.battle ? (contact?.072:.092) : .08));
+    const stride=a.battle && /run$/.test(mode) && !hasCue ? strideStart(a,clip) : 0;
+    if (snapshot) capturePose(a,Math.max(blend,a.battle ? (contact?a.profile.hit:a.profile.enter) : .08));
     next.reset().setEffectiveWeight(1).setEffectiveTimeScale(1);
     if (hasCue) {
       const [_, first, last] = raw !== requested && raw === 'chop' ? ['chop',1.91,2.82] : spec;
@@ -617,6 +622,7 @@ export function tickHero(hero, party, dt) {
       next.setEffectiveTimeScale(Math.max(.05,until - from)/a.activeFor);
     } else {
       next.setLoop(THREE.LoopRepeat, Infinity);
+      next.time=stride;
       next.clampWhenFinished = false;
     }
     // Damage resolves on input. Preserve the contact beat when seeking.
@@ -659,7 +665,7 @@ export function tickHero(hero, party, dt) {
   if (a.mazeActions && !(a.animatedMaze && a.mazeStyle==='moon')) settleMazeActor(a,dt);
   if (a.support && !a.shell) supportFoot(a,dt);
   a.activeFor = Math.max(0,a.activeFor - dt);
-  updateThunderSpear(a.weapon, hero.mesh, mode, dt);
+  updateThunderSpear(a.weapon, hero.mesh, mode, dt, a.battle ? a.heading : undefined);
   if (a.shell && a.current) {updateShield(a.shell, a.current.getClip().name, a.current.time, dt); if(a.support)supportFoot(a,dt);}
 }
 
@@ -761,7 +767,18 @@ export function enableEnemy(foe, candidate=auditMotion||rig4) {
 export function tickEnemy(foe, dt) {
   const art = foe.mesh.userData.enemyArt3D;
   if (!art) return;
-  const moving = Math.hypot(foe.x-art.x,foe.z-art.z) > Math.max(.0005,dt*.14);
+  const distance = Math.hypot(foe.x-art.x,foe.z-art.z);
+  const battle = foe.battleRig && !foe.g.reduceMotion;
+  let moving = distance > Math.max(.0005,dt*.14);
+  if (battle && dt>0) {
+    // Blend through brief wall contacts instead of restarting on the same
+    // support leg. Knockback and boss dashes do not drive the walking cycle.
+    const speed = foe.state==='chase' && !(foe.stun>0) && distance<dt*13
+      ? Math.min(1.6,distance/(dt*Math.max(.1,foe.def.speed))) : 0;
+    const previous = art.pace ?? 0;
+    art.pace = previous + (speed-previous)*(1-Math.exp(-(speed>previous?28:46)*dt));
+    moving = art.pace > .16;
+  }
   art.x = foe.x; art.z = foe.z;
   const attack = foe.state === 'windup' || foe.state === 'dash' || foe.state === 'multi' ||
     (foe.state === 'recover' && ['charge','spit','pounce','dive','slam','slash','shoot','roar'].includes(art.name));
@@ -771,7 +788,9 @@ export function tickEnemy(foe, dt) {
     : (key === 'enemy07' || key === 'enemy09') && foe.atk ? (foe.atk.projectile ? 'shoot' : 'slash') : art.spec[2];
   const name = foe.down && art.clips.has('fall') ? 'fall' : attack ? act
     : foe.stun > 0 && art.clips.has('hurt') ? 'hurt' : art.spec[moving ? 1 : 0];
-  if (name !== art.name && art.clips.has(name)) {
+  const restart = battle && foe.state==='windup' && art.lastState!=='windup';
+  if ((name !== art.name || restart) && art.clips.has(name)) {
+    if (battle && art.action && art.name===art.spec[1]) art.strideTime=art.action.time;
     const next = art.mixer.clipAction(art.clips.get(name));
     if (attack || name === 'hurt' || name === 'fall') { next.setLoop(THREE.LoopOnce,1); next.clampWhenFinished = true; }
     else { next.setLoop(THREE.LoopRepeat,Infinity); next.clampWhenFinished = false; }
@@ -780,12 +799,35 @@ export function tickEnemy(foe, dt) {
       next.reset().setEffectiveTimeScale(1).fadeIn(.09).play();
       if (art.action && art.action !== next) art.action.fadeOut(.09);
     }
+    if (battle && name===art.spec[1]) next.time=art.strideTime ?? 0;
     art.action = next; art.name = name;
   }
-  if (!foe.down && attack && art.action && foe.state === 'windup' && foe.w > 0) {
+  if (battle && attack && art.action && !foe.down && foe.w>0) {
+    // Windup and recovery lengths vary by attack even for the same clip.
+    // Reach its strike pose at release, then use the entire follow-through.
+    const progress = THREE.MathUtils.clamp(1-foe.t/foe.w,0,1);
+    const recovery = THREE.MathUtils.clamp(1-foe.t/Math.max(.01,foe.atk?.recover??.5),0,1);
+    const dash = foe.state==='dash';
+    if (foe.state==='windup') art.contact = .5;
+    if (dash) art.contact = .5+.16*THREE.MathUtils.clamp(foe.traveled/Math.max(.01,foe.atk.telegraph.len),0,1);
+    // Between repeated blows ease back, keeping the original strike pose
+    // at both ends of every scheduled interval.
+    const gap = foe.atk?.telegraph?.gap;
+    const remaining = foe.pending?.[0]?.at+foe.t;
+    const reload = gap>0 && foe.state==='multi' && remaining>dt
+      ? Math.sin(Math.PI*Math.min(1,remaining/gap))**2 * Math.min(.13,.32*gap) : 0;
+    const phase = foe.state==='windup' ? .5*progress
+      : foe.state==='recover' ? THREE.MathUtils.lerp(art.contact??.5,1,recovery)
+      : (art.contact??.5)-reload;
+    art.action.time = phase*art.action.getClip().duration;
+    art.action.setEffectiveTimeScale(0);
+  } else if (battle && art.action && name===art.spec[1] && art.spec[0]!==name) {
+    art.action.setEffectiveTimeScale(THREE.MathUtils.clamp(art.pace??1,.4,1.5));
+  } else if (!foe.down && attack && art.action && foe.state === 'windup' && foe.w > 0) {
     art.action.time = (1-Math.max(0,Math.min(1,foe.t/foe.w))) * art.action.getClip().duration * .48;
     art.action.setEffectiveTimeScale(0);
   } else if (art.action) art.action.setEffectiveTimeScale(1);
+  if (battle) art.lastState=foe.state;
   const flash = foe.flash > 0;
   if (flash !== art.flash) {
     for (const {n,glow,strength} of art.mats) if (glow) {

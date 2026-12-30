@@ -269,18 +269,25 @@ export function shoreRelief(root,map,keep) {
 // Static, non-shadow-casting pipes, train trim and shore pieces span the whole map.
 // Three culls each InstancedMesh as a single object. Compact its visible members
 // instead, retaining the original order, colours and a small margin at screen edges.
-export function prepareCityView(root) {
+export function prepareCityView(root, staticMeshes = null, liftRange = 0) {
   const matrix=new THREE.Matrix4(), view=new THREE.Matrix4(), frustum=new THREE.Frustum();
   const batches=[];
-  root.updateWorldMatrix(true,true);
-  for (const mesh of root.children) {
-    if (!mesh.isInstancedMesh || !mesh.userData.staticCityBatch || mesh.castShadow) continue;
+  // Outside the station, known static props can sit inside translated floor
+  // groups. Resolve their ancestors once without touching any actor matrices.
+  for (const mesh of staticMeshes ?? root.children) {
+    if (!mesh.isInstancedMesh || (!staticMeshes && !mesh.userData.staticCityBatch) || mesh.castShadow) continue;
+    mesh.updateWorldMatrix(true,false);
     const {geometry,instanceMatrix,instanceColor}=mesh;
     geometry.computeBoundingBox();
     const bounds=Array.from({length:mesh.count},(_,i)=>{
       mesh.getMatrixAt(i,matrix);
       matrix.premultiply(mesh.matrixWorld);
-      return geometry.boundingBox.clone().applyMatrix4(matrix).expandByScalar(.15);
+      const box=geometry.boundingBox.clone().applyMatrix4(matrix).expandByScalar(.15);
+      // During a tower ride, each rail remains fixed to a vertically moving
+      // parent. Include the entire travel even when the camera is stationary.
+      box.min.y-=liftRange;
+      box.max.y+=liftRange;
+      return box;
     });
     // The compacted prefix can be empty on one frame and full on the next.
     mesh.frustumCulled=false;

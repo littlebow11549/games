@@ -99,10 +99,10 @@ export function equipThunderSpear(model, heroId) {
     handQ:new THREE.Quaternion(), aim:new THREE.Vector3(), grip:new THREE.Vector3(), target:new THREE.Quaternion()};
 }
 const up=new THREE.Vector3(0,1,0);
-export function updateThunderSpear(state, mesh, mode, dt) {
+export function updateThunderSpear(state, mesh, mode, dt, heading) {
   if(!state)return;
   const {weapon,hand,worldQ,handQ,aim,grip,target}=state;
-  const yaw=mesh.rotation.y, aggressive=['attack','skill','ult','tag'].includes(mode);
+  const yaw=heading??mesh.rotation.y, aggressive=['attack','skill','ult','tag'].includes(mode);
   const run = mode==='run'||mode==='dodge';
   const f=aggressive?.93:run?.72:.23, side=aggressive?.18:.26;
   hand.getWorldQuaternion(handQ);

@@ -25,6 +25,7 @@
 - [無盡之戰｜俯視戰場光影及技能層次](../game-library/records/ew-battle-light-v1/record.json) · 筆記
 - [無盡之戰｜移動攻擊與密集戰鬥流暢度](../game-library/records/ew-battle-motion-v1/record.json) · 筆記
 - [無盡之戰｜衛焰與朱厭兩關戰鬥對照](../game-library/records/ew-battle-pair-r35/record.json) · 筆記
+- [無盡之戰｜九關實戰與六人動作對照](../game-library/records/ew-battle-pair-r36/record.json) · 筆記
 - [四獸高模正背面與原畫核對](../game-library/records/ew-tripo4-highpoly-qa/record.json) · 原件 · [下載](../game-library/records/ew-tripo4-highpoly-qa/asset.jpg)
 - [四獸近景骨架與六動作正背側展示](../game-library/records/ew-tripo4-r1-motion/record.json) · 原件 · [下載](../game-library/records/ew-tripo4-r1-motion/asset.mp4)
 - [四獸多視圖與獨立配件對照](../game-library/records/ew-tripo4-views/record.json) · 原件 · [下載](../game-library/records/ew-tripo4-views/asset.jpg)

@@ -143,7 +143,9 @@ export function zhulong(candidate=releasedMotion) {
       drop = f.down ? Math.min(1, drop + dt / acts.death.getClip().duration) : 0;
       const p = blow(f), busy = Math.min(1, p * 9, (1 - p) * 6), v = speed(f, dt), id = f.atk?.id ?? '';
       const big = /gaze|coil|daynight/.test(id), fall = Math.min(1, drop * 8);
-      clock += still ? 0 : dt; step = (step + dt / acts.move.getClip().duration) % 1;
+      clock += still ? 0 : dt;
+      const stride = f.battleRig ? clamp(v/Math.max(.1,f.def.speed),0,1.5) : 1;
+      step = (step + dt*stride / acts.move.getClip().duration) % 1;
       // Flinch now and then; a hero lands several hits a second and he must not shiver.
       if (f.flash > 0 && hurt <= -1.4 && !f.down) hurt = 1;
       hurt -= dt / .7;
@@ -207,7 +209,11 @@ export function guard(f, stage, candidate=auditMotion||rig4) {
       r.model.updateWorldMatrix(true, true); r.model.getWorldQuaternion(base); shield.parent.getWorldQuaternion(hold).invert().multiply(base);
       shield.position.copy(at).add(shift.set(-.26 * (1 - swing), 0, .05).applyQuaternion(hold)); shield.quaternion.copy(turn).premultiply(swingBy.setFromAxisAngle(shift.copy(up).applyQuaternion(hold), 1.25 * swing));
       // The lunge and the recoil are drawn offsets; the body the game tests against stays put.
-      const wind = f.state === 'windup' ? smoothstep(p, 0, HIT) : 0, lunge = f.state === 'recover' && !skill ? Math.max(0, 1 - (p - HIT) * 5) : 0;
+      const braceIn = f.battleRig && !still;
+      const release = braceIn ? smoothstep(p,HIT-.09,HIT) : 0;
+      const wind = f.state === 'windup' ? smoothstep(p,0,HIT)*(1-release) : 0;
+      const lunge = skill ? 0 : f.state === 'recover' ? Math.max(0,1-(p-HIT)*5)
+        : f.state === 'windup' ? release : 0;
       r.root.position.z = -.16 * wind + .34 * lunge - f.clang * .8;
       core.scale.copy(size).multiplyScalar(1 + .7 * swing); gem.emissiveIntensity = .5 + 2 * swing;
       skin.emissive.setHex(f.flash > 0 ? FLASH : GLOW);

@@ -1,0 +1,65 @@
+{
+  "report": {
+    "rows": [
+      {
+        "key": "mini",
+        "far": false,
+        "bones": 23,
+        "oldErrorDeg": 28.7128,
+        "battleErrorDeg": 0
+      },
+      {
+        "key": "mini",
+        "far": true,
+        "bones": 23,
+        "oldErrorDeg": 28.7128,
+        "battleErrorDeg": 0
+      },
+      {
+        "key": "pao",
+        "far": false,
+        "bones": 36,
+        "oldErrorDeg": 47.0646,
+        "battleErrorDeg": 0
+      },
+      {
+        "key": "pao",
+        "far": true,
+        "bones": 36,
+        "oldErrorDeg": 47.0646,
+        "battleErrorDeg": 0
+      },
+      {
+        "key": "kui",
+        "far": false,
+        "bones": 21,
+        "oldErrorDeg": 34.1399,
+        "battleErrorDeg": 0
+      },
+      {
+        "key": "kui",
+        "far": true,
+        "bones": 21,
+        "oldErrorDeg": 34.1399,
+        "battleErrorDeg": 0
+      },
+      {
+        "key": "di",
+        "far": false,
+        "bones": 43,
+        "oldErrorDeg": 176.8501,
+        "battleErrorDeg": 0
+      },
+      {
+        "key": "di",
+        "far": true,
+        "bones": 43,
+        "oldErrorDeg": 176.8501,
+        "battleErrorDeg": 0
+      }
+    ],
+    "calls": 3,
+    "error": 0
+  },
+  "errors": []
+}

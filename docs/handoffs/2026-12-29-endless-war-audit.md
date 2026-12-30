@@ -136,6 +136,11 @@ Chromium 桌面及 390 像素視窗，搜尋、篩選、放大、翻頁、備註
 
 [兩關戰鬥試玩、重播與實測資料](ew-audit-r9/README.md)。衛焰反向閃避、迴踢、拳光及朱厭危險區先做在雙開關試玩。先前的手機基準測試仍待實體裝置。未動插畫、正式外觀與戰鬥規則。
 
+## EW-AUDIT.3.8D r36
+
+[其餘九關實戰、六人動作及逐幀資料](ew-audit-r10/README.md)。雙開關試玩，保留插畫與正式預設。手機效能待測。
+
 ## 貼到新對話
 
-接手無盡之戰 r35。先 fetch 並讀 AGENTS.md、game-library/README.md、docs/HANDOFF.md 和 ew-audit-r9/README.md。沿用預設與 look=film&battle=1，先測真機首發與重播、確認玩家意見，再決定是否擴至其餘關卡。保留插畫、正常入口與存檔，不扣點。
+
+接手無盡之戰 EW-AUDIT.3.8D。先 fetch 預設分支，讀 AGENTS.md、game-library/README.md、docs/HANDOFF.md 及 docs/handoffs/ew-audit-r10/README.md。用雙開關試玩與預設比較，優先在真機驗證 3-2 和六人急轉。保留插畫與正式預設，不加水花、物理或配音，不扣點。

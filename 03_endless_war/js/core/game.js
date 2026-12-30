@@ -337,6 +337,7 @@ export class Game {
       this.hud.update(real);
       this.foeOverlays?.draw(this.foes, this.camera, this.party.targetLock.target, h);
       this.stage?.scenery?.updateView?.(this.camera);
+      this.stage?.battleView?.(this.camera);
       this.renderer.render(this.scene, this.camera);
       this.stats.frames++; this.stats.drawCalls = this.renderer.info.render.calls; this.stats.maxDrawCalls = Math.max(this.stats.maxDrawCalls, this.stats.drawCalls);
     }

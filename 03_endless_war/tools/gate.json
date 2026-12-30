@@ -44,6 +44,10 @@
     {
      "id": "level-rules",
      "cmd": "node 03_endless_war/levels/check-levels.mjs"
+    },
+    {
+     "id": "battle-courts",
+     "cmd": "node --test 03_endless_war/tools/tests/battle-courts.test.mjs"
     }
    ]
   },
@@ -54,6 +58,14 @@
     {
      "id": "combat-data",
      "cmd": "node --test 03_endless_war/tools/tests/combat-data.test.mjs 03_endless_war/tools/tests/team-motion.test.mjs"
+    },
+    {
+     "id": "battle-foes",
+     "cmd": "node --test 03_endless_war/tools/tests/battle-foes.test.mjs"
+    },
+    {
+     "id": "battle-effects",
+     "cmd": "node --test 03_endless_war/tools/tests/battle-effects.test.mjs"
     }
    ]
   },
@@ -132,7 +144,8 @@
     }
    ],
    "manual": [
-    "EW-AUDIT.3.8：步態回歸用 node tools/tests/battle-weiyan.cjs，實體手機另量首次施放及重播。"
+    "EW-AUDIT.3.8：步態回歸用 node tools/tests/battle-weiyan.cjs，實體手機另量首次施放及重播。",
+    "EW-AUDIT.3.8D 伺服器根為倉庫時，執行 node tools/tests/battle-team.cjs 和 node tools/tests/battle-beasts.cjs 並傳入遊戲網址。"
    ]
   },
   "11": {

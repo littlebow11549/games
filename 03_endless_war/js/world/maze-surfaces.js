@@ -1,3 +1,4 @@
+import { prepareCityView } from './city-props.js';
 import { auditOn, installSceneAudit } from './scene-audit.js';
 import { auditSource } from './terrain-art.js';
 // Material finishing pass over the existing scenery. GLB materials are shared
@@ -306,11 +307,165 @@ export function installRims(stage) {
     }
   }
   stage.g.scene.add(group);
+  dressBattleCourts(stage);
   if (auditOn()) stage.sceneAudit = installSceneAudit(stage,auditSource);
   return ()=>{
+    if (stage.battleView) delete stage.battleView;
     stage.sceneAudit?.dispose();
     if(stage.pickupArt)stage.pickupArt.finishFallback=null;
     group.removeFromParent();
     for(const item of owned)item.dispose();
   };
+}
+
+// Battle preview. Each finish is compiled only for its own district. The
+// existing albedo carries the stone, enamel or metal detail. Leave gameplay
+// marks and translucent surfaces in their original, later drawing passes.
+const courtLights = {
+  '2-1': `
+    // Long harbour lantern reflections, broken by the grain of the wet planks.
+    float pier=abs(fract(p.x*.195+.17)*2.-1.);
+    float stripe=1.-smoothstep(.025,.34,pier+.14*groove);
+    float sun=max(0.,1.-abs(d.x-.53*d.y+.18));
+    lit=body*vec3(.62,.84,1.01)*(.78+.64*sun);
+    shine=vec3(.96,.47,.135)*(.19*stripe+.09*sun*sun)
+         +vec3(.08,.68,.94)*.14*glint;
+  `,
+  '2-2': `
+    // Broken shafts of light cross the turquoise stone between gold inlays.
+    float shaft=abs(fract((p.x-.48*p.y)*.098+.05)*2.-1.);
+    float column=1.-smoothstep(.05,.65,shaft);
+    float well=1.-smoothstep(.28,1.25,length(d));
+    lit=body*mix(vec3(.43,.76,.97),vec3(.79,1.23,1.12),column);
+    shine=vec3(.05,.94,.88)*(.081*well+.14*glint+.08*column*column)
+         +vec3(.58,.29,.055)*metal;
+  `,
+  '3-1': `
+    // Blue overhead gaps and warm light through the storm-city lattice.
+    float crossbar=abs(fract((p.y+p.x*.53)*.29)*2.-1.);
+    float gaps=smoothstep(.024,.18,crossbar);
+    float opening=1.-smoothstep(.01,.55,abs(d.x-.35*d.y+.14));
+    lit=body*mix(vec3(.67,.69,1.),vec3(.94,1.19,1.38),gaps*opening);
+    shine=vec3(.21,.42,1.)*(.13*opening*gaps+.27*glint)
+         +vec3(1.,.48,.12)*(.28*metal+.13*edge);
+  `,
+  '3-2': `
+    // Broad skylight over the drumhead with amber tacks around the rim.
+    float dome=1.-smoothstep(.06,.88,length(d*vec2(.91,1.)));
+    float band=1.-smoothstep(.04,.26,abs(abs(d.x)-.74));
+    lit=body*vec3(.64,.83,1.08)*(.79+.73*dome);
+    shine=vec3(.09,.79,1.)*(.13*dome+.26*glint)
+         +vec3(1.,.58,.21)*(.1*band+.33*metal);
+  `,
+  '4-1': `
+    // Alternating shadows from overhead joists across fractured slate.
+    float rib=abs(fract((p.x-.52*p.y)*.23)*2.-1.);
+    float opening=smoothstep(.07,.23,rib);
+    float sun=1.-smoothstep(.1,.88,abs(d.y-.44*d.x-.12));
+    lit=body*mix(vec3(.56,.68,.86),vec3(1.4,1.16,.82),sun*(.64+.36*opening));
+    shine=vec3(1.,.57,.21)*(.13*opening*sun+.21*metal)
+         +vec3(.35,.44,.91)*.066*glint;
+  `,
+  '4-2': `
+    // Tempered steel picks up copper bounce near the furnace walls.
+    float vent=1.-smoothstep(.03,.38,abs(abs(d.y)-.76));
+    float hot=max(vent*.64,edge);
+    float shaft=1.-smoothstep(.02,.61,abs(d.x+.35*d.y+.15));
+    lit=body*mix(vec3(.68,.82,1.11),vec3(1.38,.91,.56),hot);
+    shine=vec3(1.,.32,.052)*(.32*hot+.28*metal)
+         +vec3(.15,.56,.92)*(.14*shaft+.11*glint);
+  `,
+  '5-1': `
+    // Pearl glaze stays legible both under moonlight and the bright sun.
+    float arch=1.-smoothstep(.035,.58,abs(d.x-.62*d.y+.16));
+    lit=body*mix(vec3(.66,.78,.99),vec3(1.14,1.08,.88),arch);
+    shine=vec3(.54,.84,1.)*(.081*arch+.24*glint)
+         +vec3(1.,.58,.21)*(.24*metal+.07*edge);
+  `,
+  '5-2': `
+    // Opposing dusk and dawn light along the rings, retaining the dark wells.
+    float dawn=smoothstep(-.34,.57,d.x-.31*d.y);
+    float arc=1.-smoothstep(.01,.24,abs(length(d)-.69));
+    lit=body*mix(vec3(.66,.64,1.08),vec3(1.13,.85,.76),dawn);
+    shine=mix(vec3(.42,.3,1.),vec3(1.,.52,.14),dawn)*(.155*arc+.18*glint)
+         +vec3(1.,.7,.29)*metal*.18;
+  `,
+  '6-1': `
+    // Cold reflected skyline, warmer gilded compass and a narrow split glint.
+    float facet=abs(ray.x-.34*ray.y+.29+.025*groove);
+    float split=1.-smoothstep(.006,.084,facet);
+    lit=body*vec3(.58,.81,1.06);
+    shine=vec3(.06,.69,1.)*.26*glint+vec3(.56,.4,1.)*.24*split
+         +vec3(1.,.61,.25)*.44*metal;
+  `,
+};
+
+function courtFinish(mat,id,whole) {
+  const compile=mat.onBeforeCompile, cache=mat.customProgramCacheKey();
+  mat.customProgramCacheKey=()=>cache+'|court-'+id+'-'+whole;
+  mat.onBeforeCompile=function(shader,renderer) {
+    compile.call(this,shader,renderer);
+    shader.vertexShader='varying vec4 ewCourt;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      vec4 floorPoint=vec4(position,1.);
+      #ifdef USE_INSTANCING
+        floorPoint=instanceMatrix*floorPoint;
+      #endif
+      ewCourt=vec4((modelMatrix*floorPoint).xz,uv*2.-1.);
+    `);
+    shader.fragmentShader='varying vec4 ewCourt;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+      {
+        vec2 p=ewCourt.xy, d=${whole?'vec2(0.)':'ewCourt.zw'};
+        vec2 ray=normalize(cameraPosition-vec3(p.x,0.,p.y)).xz;
+        vec3 pigment=diffuseColor.rgb, body=max(outgoingLight,vec3(0.));
+        float luma=dot(pigment,vec3(.26,.62,.12));
+        float groove=clamp((dFdx(luma)+dFdy(luma))*2.,-.42,.45);
+        float metal=smoothstep(.044,.34,pigment.r-pigment.b)*smoothstep(.09,.44,pigment.r);
+        float edge=smoothstep(.61,1.,max(abs(d.x),abs(d.y)));
+        float glint=1.-smoothstep(.01,.28,abs(ray.x+.13+(ray.y-.66)*.41+groove*.19));
+        vec3 lit,shine;
+        ${courtLights[id]}
+        float reflectance=smoothstep(.012,.4,luma);
+        float relief=clamp(.86+.35*reflectance+groove*.65,.56,1.36);
+        vec3 enamel=lit*(1.-edge*.31)*relief;
+        enamel+=shine*(.18+.83*reflectance)*relief;
+        // Retain the albedo contrast and the existing shadow attenuation.
+        float exposure=smoothstep(.0,.11,dot(body,vec3(.25,.6,.15)));
+        outgoingLight=mix(body,enamel,.48+.42*exposure);
+      }
+      #include <opaque_fragment>
+    `);
+  };
+}
+
+// Always exclude clocks, actors, floating buoys, collapsing bridges and
+// changing floor cells. Only these fixture lists have immutable transforms.
+const fixedBatches={
+  '3-1':/^Rails_/, '3-2':/^Rails_/,
+  '4-1':/^(Causeways|CausewayTrim|Berms)$/,
+  '4-2':/^(Gantries|GantryRails|Berms)$/,
+  '5-1':/^(Walks|WalkRails|Parapets|ParapetCaps)$/,
+  '5-2':/^(Walks|WalkRails|Parapets|ParapetCaps)$/,
+};
+
+// Deck materials are owned by the loaded district. Run after AR107 and the
+// day/night treatments, before the first render. Shared harbour and mirror
+// instances must be wrapped once, even if the first room starts invisible.
+export function dressBattleCourts(stage) {
+  if (!Object.hasOwn(courtLights,stage.id) || typeof location==='undefined') return;
+  const q=new URLSearchParams(location.search);
+  if (q.get('look')!=='film'||q.get('battle')!=='1') return;
+  const seen=new Set(), fixed=[];
+  stage.g.scene.traverse(mesh=>{
+    if (!mesh.isMesh || Array.isArray(mesh.material)) return;
+    const mat=mesh.material;
+    if (mesh.isInstancedMesh && !mesh.castShadow && mesh.count>=8 &&
+        !mat.transparent && !mat.isShaderMaterial &&
+        (mesh.userData.staticCityBatch || fixedBatches[stage.id]?.test(mesh.name))) fixed.push(mesh);
+    if (!mat.map || seen.has(mat) || !(mesh.name.startsWith('Deck_') || mat.userData.courtFinish)) return;
+    seen.add(mat);
+    courtFinish(mat,stage.id,mat.userData.courtFinish==='continuous');
+  });
+  // tower-art's lift travels up to 9 world units in either direction.
+  if (fixed.length) stage.battleView=prepareCityView(stage.g.scene,fixed,stage.id==='3-2'?9:0);
 }

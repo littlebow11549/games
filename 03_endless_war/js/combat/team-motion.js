@@ -148,7 +148,7 @@ export class TeamMotion {
     this.ink=this.signature.ink=g.fx?.ink;
     if (battleLight && this.ink) this.ink.battleStage = () => {
       const id = g.stage?.id;
-      return id === '1-1' || id === '1-2' ? id : null;
+      return id ?? null;
     };
     this.path=[];
     this.arcs=[];

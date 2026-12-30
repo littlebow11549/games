@@ -6,3 +6,10 @@ export function useFittedRig(search = globalThis.location?.search) {
   const params = new URLSearchParams(search);
   return params.get('rig4') !== '0' && params.get('auditMotion') !== '0';
 }
+
+// Read once per actor, including the reviewer's in-place URL switches.
+export function useBattleFoe(search = globalThis.location?.search) {
+  if (!search) return false;
+  const params = new URLSearchParams(search);
+  return params.get('look') === 'film' && params.get('battle') === '1';
+}

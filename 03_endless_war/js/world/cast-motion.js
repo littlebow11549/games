@@ -9,7 +9,7 @@ const ease=x=>x*x*(3-2*x);
 const mix=T.MathUtils.lerp;
 const blend=(a,b,t)=>a.map((n,i)=>mix(n,b[i],t));
 const arch=(x,start,peak,end)=>ease(Math.max(0,Math.min((x-start)/(peak-start),(end-x)/(end-peak))));
-const cached=new WeakMap();
+const regular=new WeakMap(), combat=new WeakMap();
 
 // Feet: extra width and stride. Pelvis: shift, drop, turn. Torso: pitch,
 // turn, roll. Hands: x, y, z and finger direction. Keep distinct silhouettes.
@@ -135,9 +135,37 @@ export function castCue(cue){
   }
 }
 
+// Short, direction-neutral evasion on the actor's own stance. The spear
+// hand leads the retreat, the fox draws her guard in, the moon caster keeps
+// both palms together and the wave rider banks with her arms apart.
+function sideStep(id,p,t){
+  const pose=idle(id,p,0,true), {body,left,right,gaze}=pose;
+  const dip=arch(t,-.12,.44,1.04), trail=arch(t,.08,.62,1.1);
+  const shift=arch(t,-.08,.25,.64)-.64*trail;
+  const spear=id==='shenting', sea=id==='hailan', moon=id==='yueli';
+  body[0]+=(moon?.055:.094)*shift;
+  body[1]+=(spear?.135:moon?.075:.11)*dip;
+  body[3]+=(sea?.31:moon?.11:.19)*dip;
+  body[4]+=(spear?-.28:moon?.18:.32)*trail;
+  body[5]+=(sea?.24:.075)*shift;
+  gaze[0]+=.10*dip;
+  gaze[1]-=.12*trail;
+  for(const hand of [left,right]){
+    const side=hand===left?1:-1;
+    let point;
+    if(spear)point=side>0?[.36,.19,.34,.1,-.26,.93]:[-.32,.035,.105,.13,-.94,.18];
+    else if(sea)point=[side*.43,.175+side*.08*shift,.06,side*.4,-.65,.34];
+    else if(moon)point=[side*.10,.25,.23,side*.2,.89,.14];
+    else point=[side*.21,.27,.26,-side*.29,.82,.31];
+    hand.splice(0,6,...blend(hand,point,dip));
+  }
+  return {...pose,transfer:shift};
+}
+
 // Generate once per source asset. Only the immutable keyframes are shared
 // between the player and escort; each instance owns its bones and playback.
-export function castClips(source,model,id,limbSolver) {
+export function castClips(source,model,id,limbSolver,combatStep=false) {
+  const cached=combatStep?combat:regular;
   if(cached.has(source))return cached.get(source);
   const p=poses[id];
   if(!p)return [];
@@ -199,6 +227,12 @@ export function castClips(source,model,id,limbSolver) {
       const side=i?-1:1;
       const [lift,forward,angle]=running?stride((t+i*.5)%1):[0,p.feet[1]*side,0];
       const delta=v(running?0:side*p.feet[0],lift,forward).multiplyScalar(height);
+      if(pose.transfer!==undefined){
+        const free=Math.max(0,-side*pose.transfer);
+        delta.x+=side*.065*free*height;
+        delta.y+=.074*free*height;
+        delta.z+=side*.14*free*height;
+      }
       const goal=feet[i].point.clone().add(delta);
       solve(legs[i],goal,v(side*(running?.06:.21),0,1));
       const foot=legs[i][2];
@@ -225,6 +259,7 @@ export function castClips(source,model,id,limbSolver) {
   const clips=[];
   try {
     clips.push(clip('idle',p.period,48,t=>idle(id,p,t,false)));
+    if(combatStep)clips.push(clip('side_step',1,24,t=>sideStep(id,p,t)));
     if(id==='yueli')clips.push(clip('run',.69,40,run));
     if(id==='yueli'||id==='hailan'){
       for(const part of ['first','second','fan','invoke','guard','veil','arrival','evade','recoil']){

@@ -51,6 +51,20 @@ export class InkArts extends InkFx {
   shot(p) {
     if (this.reduce()) return false;
     const pal = p.team === 'foe' ? 'foe' : inkPal(p.hero?.id), size = Math.max(.34, p.r * 1.7), dir = { x: p.vx, z: p.vz };
+    if (this.battleStage?.() && p.team === 'hero' && (pal === 'jade' || pal === 'water')) {
+      // Offset is measured along the current projectile direction, including homing turns.
+      if (pal === 'water') {
+        this.add(INK.SLASH,pal,{on:p,floor:true,x:p.x,y:.95,z:p.z,dir,size:size*1.89,
+          off:-size*.62,misc:[2.32,1,.78,0],life:9,hold:.28});
+      } else {
+        this.add(INK.STAR,pal,{on:p,x:p.x,y:1,z:p.z,size:size*1.12,life:9,hold:.15,misc:[6,0,0,0],spin:4,bias:.54});
+        this.add(INK.LANCE,pal,{on:p,x:p.x,y:1,z:p.z,axis:[0,.001,1],h:size*3.1,off:-size*2.7,w:size*.74,life:9,hold:.23});
+      }
+      this.field({on:p,life:9,every:.064,emit:()=>this.add(INK.SHARD,pal,{
+        x:p.x,y:.97+this.span(-.09,.09),z:p.z,vx:-p.vx*.18,vz:-p.vz*.18,
+        vy:this.span(-.28,.4),w:.06,h:.41,along:true,life:.18})});
+      return true;
+    }
     if (pal === 'water') {
       this.add(INK.SLASH, pal, { on: p, floor: true, x: p.x, y: 1, z: p.z, dir, size: size * 2.1, off: -size * .8, misc: [2.5, 1, 1, 0], life: 9, hold: .3 });
       this.field({ on: p, life: 9, every: .05, emit: () => this.add(INK.SHARD, pal, { x: p.x, y: 1 + this.span(-.2, .2), z: p.z, vx: -p.vx * .12, vz: -p.vz * .12, vy: this.span(-.4, 1), w: .08, h: .5, along: true, life: .26 }) });
@@ -66,6 +80,15 @@ export class InkArts extends InkFx {
   daylight(h, hit, len, y = 1.15) {
     if (this.reduce()) return false;
     const f = h.face, big = !!hit.heavy, x = h.x + f.x * .55, z = h.z + f.z * .55, L = Math.max(.4, len - .4);
+    if (this.battleStage?.()) {
+      const axis=[f.x*L,-.1,f.z*L], life=big?.28:.21;
+      this.add(INK.BEAM,'light',{x,y,z,axis,w:big?.75:.48,life,bias:.48});
+      if(big)this.add(INK.BEAM,'night',{x,y,z,axis,w:1.29,life:.31,at:.02,bias:.26});
+      this.star('light',x,y,z,.42,{life:.15,n:6});
+      this.star('light',x+axis[0],y-.1,z+axis[2],big?.91:.56,{at:.035,n:8,life:.16});
+      this.sparks('light',x+axis[0],y-.1,z+axis[2],big?5:3,5,{dir:f,cone:.83,time:.64});
+      return true;
+    }
     this.dim(big ? .44 : .28, .08, .22);
     this.add(INK.SIGIL, 'light', { x, y, z, face: true, size: big ? 1.05 : .74, life: big ? .42 : .32, misc: [2.2, 0, 0, 0], bias: 1 });
     this.add(INK.BEAM, 'light', { x, y, z, axis: [f.x * L, -.1, f.z * L], w: big ? 1.15 : .8, life: big ? .4 : .3, bias: .9 });

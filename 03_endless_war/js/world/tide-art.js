@@ -158,6 +158,7 @@ export function installTideArt(sys) {
   }
   for(const [mat,arr] of batches) {
     const instance=keep(new THREE.InstancedMesh(cube,mat,arr.length));
+    instance.userData.staticCityBatch=true;
     instance.userData.finish = mat===bronze ? 'bronze' : temple ? 'stone' : 'shell';
     arr.forEach((m,i)=>instance.setMatrixAt(i,m));root.add(instance);
   }

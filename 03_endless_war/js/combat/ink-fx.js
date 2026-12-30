@@ -517,13 +517,13 @@ export class InkFx {
       e.vx *= k; e.vz *= k; e.vy = e.vy * k - e.g * dt;
       if (e.on) this.follow(e, dt);
       e.x += e.vx * dt; e.y += e.vy * dt; e.z += e.vz * dt; e.rot += e.spin * dt;
-      const s = e.g0 + (e.g1 - e.g0) * cubic(p * 1.6), i = n * 4;
+      const s = e.g0 + (e.g1 - e.g0) * cubic(p * 1.6);
       let { dx, dy, dz } = e, x = e.x, y = e.y, z = e.z;
       if (e.along) { const v = Math.hypot(e.vx, e.vy, e.vz) || 1, l = e.h * s * (1 - p * .5); dx = e.vx / v * l; dy = e.vy / v * l; dz = e.vz / v * l; x -= dx / 2; y -= dy / 2; z -= dz / 2; }
       const look = e.hold !== null ? e.hold + .04 * Math.sin(this.clock * 21 + e.sd * 9) : e.step ? Math.min(.999, Math.floor(e.age * e.step) / e.step / e.life + .5 / e.step / e.life) : p;
-      iPos.array.set([x, y, z, e.rot], i); iDir.array.set([dx, dy, dz, e.tilt], i);
-      iForm.array.set([e.w * s * (e.along ? 1 - p * .6 : 1), e.h * s, e.mode, e.bias], i); iLook.array.set([e.type, look, e.sd, e.pal], i);
-      iMisc.array.set([e.m[0], e.m[1], e.m[2], e.type === INK.BOLT ? Math.floor(e.age * 20) : e.m[3]], i);
+      iPos.setXYZW(n, x, y, z, e.rot); iDir.setXYZW(n, dx, dy, dz, e.tilt);
+      iForm.setXYZW(n, e.w * s * (e.along ? 1 - p * .6 : 1), e.h * s, e.mode, e.bias); iLook.setXYZW(n, e.type, look, e.sd, e.pal);
+      iMisc.setXYZW(n, e.m[0], e.m[1], e.m[2], e.type === INK.BOLT ? Math.floor(e.age * 20) : e.m[3]);
       n++;
     }
     this.mesh.visible = n > 0; this.mesh.geometry.instanceCount = n;
@@ -601,6 +601,29 @@ export class InkFx {
     const hb = hit.hitbox, pal = inkPal(h.id), reach = hb.r ?? hb.len, f = h.face, heavy = !!hit.heavy, side = h.combo % 2 ? -1 : 1;
     if (this.battleStage?.() && h.id === 'weiyan' && hb.shape === 'cone')
       return this.fireArc(h.x,h.z,f,reach,(hb.arc+24)*Math.PI/180,side,heavy,false);
+    // Keep the bright part of a thrust on the spear line. Fork only at the tip.
+    if (this.battleStage?.() && pal === 'volt' && hb.shape === 'rect') {
+      const d = reach - .44, x = h.x + .44*f.x, z = h.z + .44*f.z;
+      this.add(INK.LANCE,pal,{x,y:1.06,z,axis:[f.x*d,.04,f.z*d],w:heavy?.49:.34,life:heavy?.27:.19,bias:.35});
+      for(const sign of [-1,1]) {
+        const spread = sign * hb.w * .4;
+        this.bolt(pal,[x+f.x*d*.34,1,z+f.z*d*.34],
+          [x+f.x*d+f.z*spread,1.12+.16*sign,z+f.z*d-f.x*spread],
+          {w:heavy?.51:.34,thick:.14,life:.17,n:6,at:sign>0?.025:0});
+      }
+      this.sparks(pal,x+f.x*d,1.1,z+f.z*d,heavy?5:2,6,{dir:f,cone:.5,time:.54,scale:.72});
+      return;
+    }
+    if (this.battleStage?.() && pal === 'earth') {
+      if (hb.shape === 'circle') {
+        this.ring(pal,h.x,h.z,reach,{life:.28,thick:.15});
+        this.crack(pal,h.x,h.z,reach,{n:7,life:.43});
+      } else {
+        this.add(INK.SLASH,pal,{floor:true,x:h.x,y:.81,z:h.z,dir:f,size:reach/.91,
+          tilt:side*.19,misc:[(hb.arc+18)*Math.PI/180,side,.37,.72],life:.27,bias:.14});
+      }
+      return;
+    }
     if (hb.shape === 'rect') {
       const len = reach * 1.16, y = 1.05;
       this.dim(heavy ? .42 : .26, .07, .22);
@@ -626,6 +649,13 @@ export class InkFx {
       this.star(pal,f.x,y,f.z,.82*s,{life:heavy ? .18 : .14,n:heavy ? 11 : 8});
       this.sparks(pal,f.x,y,f.z,heavy ? 6 : 3,7.6*s,{dir,cone:.88,scale:s,time:.65});
       this.flames(pal,f.x,y-.18,f.z,heavy ? 2 : 1,.51*s,{size:.55*s,time:.52});
+      return;
+    }
+    if (this.battleStage?.() && heroInk[id]) {
+      // Small, short contact marks leave overlapping enemy tells and the attacker's feet visible.
+      this.star(pal,f.x,y,f.z,.74*s,{life:heavy?.18:.14,n:pal==='light'?6:8});
+      this.sparks(pal,f.x,y,f.z,heavy?5:3,6.8*s,{dir,cone:pal==='earth'?1.35:.77,scale:s*.87,time:.61});
+      if (pal==='earth' && heavy) this.crack(pal,f.x,f.z,.9,{n:5,life:.26});
       return;
     }
     this.star(pal, f.x, y, f.z, 1.15 * s, { life: heavy ? .26 : .2 });

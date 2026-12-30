@@ -210,6 +210,8 @@ export function installDepths(stage) {
   const dial = keep(enamel(true)), tile = keep(enamel(false));
   const floor = keep(new THREE.MeshStandardMaterial({map:dial,roughness:.46,metalness:.17}));
   const bridge = keep(new THREE.MeshStandardMaterial({map:tile,roughness:.42}));
+  floor.userData.courtFinish='panel';
+  bridge.userData.courtFinish='continuous';
   mirrorGlaze(floor,abyss); mirrorGlaze(bridge,abyss);
   const rail = (x,z,w,d) => {
     if(w<=.5 && d<=.5)return;
@@ -367,6 +369,7 @@ export function installDepths(stage) {
   for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*6,uv.getY(i)*5);
   for(const {geo,mat,list} of parts.values()){
     const batch=keep(new THREE.InstancedMesh(geo,mat,list.length));
+    batch.userData.staticCityBatch=true;
     list.forEach((m,i)=>batch.setMatrixAt(i,m)); batch.receiveShadow=true; group.add(batch);
   }
   const casting=bellCasting(keep,picture('runtime/pic/mirror/bell-taotie.png'));
@@ -443,7 +446,13 @@ export function installDepths(stage) {
       for(const [f,art] of guards){
         if(f.dead) { guards.delete(f); continue; }
         art.position.y=f.def.isBoss ? .63+Math.sin(time*2)*.13 : Math.abs(Math.sin(time*7))*.055;
-        art.rotation.x=f.state==='windup'?-.18:0;
+        if(f.battleRig && !g.reduceMotion){
+          const charge = f.state==='windup' ? THREE.MathUtils.smoothstep(1-f.t/Math.max(.01,f.w),0,.75) : 0;
+          const returnTime = f.atk?.recover??.5;
+          const follow = f.state==='recover' ? 1-THREE.MathUtils.smoothstep(returnTime-f.t,0,.32) : 0;
+          const release = charge*THREE.MathUtils.smoothstep(.14-f.t,0,.14);
+          art.rotation.x=-.18*(charge-release)+.11*(release+follow);
+        } else art.rotation.x=f.state==='windup'?-.18:0;
         if(f.def.isBoss) art.rotation.y=-time*.36;
       }
     },

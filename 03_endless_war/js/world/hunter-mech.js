@@ -1,11 +1,60 @@
 // Light hunter mech, built from plates. Geometry and finishes are shared by every unit in a stage.
 import * as THREE from 'three';
+import { useBattleFoe } from './rig-policy.js';
+
+// Keep the three batched finishes. Shared relative targets give each
+// clone its own planted step without splitting the feet into extra draws.
+function strideTargets(plates) {
+  const count=plates.reduce((n,g)=>n+g.attributes.position.count,0);
+  const targets=Array.from({length:3},()=>new THREE.BufferAttribute(new Float32Array(count*3),3));
+  let index=0;
+  for (const g of plates) {
+    g.computeBoundingBox();
+    const centre=g.boundingBox.getCenter(new THREE.Vector3());
+    const side=Math.sign(centre.x);
+    const leg=centre.y<.6;
+    const arm=Math.abs(centre.x)>.53;
+    const vertices=g.attributes.position;
+    for(let j=0;j<vertices.count;j++,index++){
+      if(!leg && !arm)continue;
+      const height=vertices.getY(j);
+      const lever=leg ? 1-THREE.MathUtils.smoothstep(height,.42,.82)
+        : 1-THREE.MathUtils.smoothstep(height,.66,1.47);
+      targets[0].setZ(index,side*lever*(leg?.22:-.14));
+      if(leg)targets[side>0?1:2].setY(index,lever*.135);
+    }
+  }
+  return targets;
+}
+
+function walkingMech(mech){
+  const body=mech.clone();
+  let x,z,phase=0,walk=0;
+  body.userData.stepMech=(foe,dt)=>{
+    const distance=x===undefined?0:Math.hypot(foe.x-x,foe.z-z);
+    x=foe.x;z=foe.z;
+    const moving=!foe.g.reduceMotion && foe.state==='chase' && distance>.0001 && distance<dt*9;
+    walk+=((moving?1:0)-walk)*(1-Math.exp(-22*dt));
+    if(moving)phase=(phase+distance*Math.PI/.44)%(Math.PI*2);
+    // A linear return on the grounded side counters forward travel.
+    const swing=2*Math.asin(Math.sin(phase))/Math.PI;
+    const lift=Math.cos(phase);
+    for(const part of body.children){
+      const m=part.morphTargetInfluences;
+      m[0]=walk*swing;
+      m[1]=walk*Math.max(lift,0)**2;
+      m[2]=walk*Math.min(lift,0)**2;
+    }
+  };
+  return body;
+}
 import { mergeGeometries } from '../../vendor/three/utils/BufferGeometryUtils.js';
 
 export function hunterMech(keep, cube, { shell: hull, joints: metal, lamps: light }, finish) {
+  const battle=useBattleFoe();
   let mech;
   return () => {
-    if (mech) return mech.clone();
+    if (mech) return battle ? walkingMech(mech) : mech.clone();
     mech = new THREE.Group();
     const shell = [], joints = [], lamps = [];
     const plate = (list, x, y, z, w, h, d, tilt = 0) => list.push(cube.clone().scale(w, h, d).rotateZ(tilt).translate(x, y, z));
@@ -22,11 +71,16 @@ export function hunterMech(keep, cube, { shell: hull, joints: metal, lamps: ligh
       plate(lamps, .68 * sign, 1.34, .44, .27, .07, .06, -sign * .27);
     }
     for (const [plates, material, role] of [[shell, hull, 'shell'], [joints, metal, 'bronze'], [lamps, light, 'lens']]) {
-      const item = new THREE.Mesh(keep(mergeGeometries(plates)), material);
+      const geometry=keep(mergeGeometries(plates));
+      if (battle) {
+        geometry.morphTargetsRelative=true;
+        geometry.morphAttributes.position=strideTargets(plates);
+      }
+      const item = new THREE.Mesh(geometry,material);
       item.userData.finish = role;
       finish(item);
       mech.add(item);
     }
-    return mech.clone();
+    return battle ? walkingMech(mech) : mech.clone();
   };
 }

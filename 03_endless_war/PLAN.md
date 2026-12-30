@@ -956,3 +956,6 @@ User authorized default for three target rooms only. 20261227ar107v2; rollback s
 ### EW-AUDIT.3.8 A–C｜站前廣場及反應爐中庭戰鬥樣板　2026-12-29
 
 依 [兩關執行單](../docs/handoffs/ew-audit-r8/README.md) 收件 M24、M25。總監 ew_director 負責場景，效能載入與程式骨架 Codex，角色 heroes4，特效 art_runtime3，獨立驗收 ew38_qa，中央統籌於 release/ew-four。採 E53 同路線與取樣時鐘分離、E47 中斷銜接、E42 角色受光與 VIS-01 原鏡頭。以既有紋理與原骨架做試玩，不重畫插圖、不添下載與戰鬥碰撞。先以測試入口比較繪製量、血量、技能、人物轉角、落腳與敵方預警，再以實體手機重測首發及重播。保留既有外觀與設定集，試玩通過才評估擴大。見 [r35 記錄](../docs/handoffs/ew-audit-r9/README.md)。
+
+### EW-AUDIT.3.8D　全關戰鬥試玩與動作銜接　2026-12-30
+使用者指定延伸至其餘九關、全隊與敵獸。原版 9df67c9c 的 r35b，候選雙開關 look=film&battle=1。依 LIB-01 查 M24、M25、M26 與 VIS02 材質檢查、E47 連續中斷、E53 戰鬥採樣。保留插畫、操作、判定和正式外觀，不做配音、水花、物理或付費建模。release/ew-four 中央統籌特效、錄影及版本，ew_scene10 調整九關場景，ew_motion10 優化六名角色的出招與銜接，ew_beasts10 處理敵獸動態。先以原遊戲鏡頭和相同輸入比較，分開記錄重播與原時鐘，再交獨立驗收。

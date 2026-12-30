@@ -1,3 +1,4 @@
+import { useBattleFoe } from '../world/rig-policy.js';
 import { finishCast } from '../world/cinematic.js';
 import { refineSkin, rig4 } from '../world/rig4-weights.js';
 import { auditOn, detailMaterial } from '../world/scene-audit.js';
@@ -19,11 +20,23 @@ export const SIGNATURE_MOVES = {
 };
 const V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion();
 const UP = new THREE.Vector3(0,1,0);
-function poseAt(time, keys) {
+function samplePose(time, keys, continuous) {
   const i = keys.findIndex(k => time <= k[0]);
   if (i <= 0) return keys[i < 0 ? keys.length - 1 : 0].slice(1);
   const a = keys[i-1], b = keys[i], t = THREE.MathUtils.smoothstep(time, a[0], b[0]);
-  return a.slice(1).map((v,k) => THREE.MathUtils.lerp(v,b[k+1],t));
+  if (!continuous) return a.slice(1).map((v,k) => THREE.MathUtils.lerp(v,b[k+1],t));
+  // Preserve velocity through intermediate points on the same arc. Keep
+  // stops at extrema and use each key's actual time, including strike cues.
+  const span=b[0]-a[0], u=(time-a[0])/span;
+  const tangent=(j,k)=>{
+    const left=keys[j-1], mid=keys[j], right=keys[j+1];
+    if (!left || !right) return 0;
+    const rise=(mid[k]-left[k])/(mid[0]-left[0]);
+    const fall=(right[k]-mid[k])/(right[0]-mid[0]);
+    return rise*fall<=0 ? 0 : 2*rise*fall/(rise+fall);
+  };
+  return a.slice(1).map((v,k)=>THREE.MathUtils.lerp(v,b[k+1],t)+
+    span*u*(1-u)*((1-u)*tangent(i-1,k+1)-u*tangent(i,k+1)));
 }
 function alignBone(b, child, to) {
   const p = b.getWorldPosition(V());
@@ -121,6 +134,8 @@ function disposeTree(root) {
 // Render in the existing CSS fighter slot: lunge, hit, clash and guard still
 // come from its existing classes. No model bounds participate in fight rules.
 export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
+  const continuous=useBattleFoe() && !reduce;
+  const poseAt=(time,keys)=>samplePose(time,keys,continuous);
   const player = deps.side === 'player';
   if (player && !['zhuyan', 'xiangliu', 'kui', 'paoxiao', 'zhulong'].includes(slug)) return null;
   const key = player ? 'bifang' : slug;

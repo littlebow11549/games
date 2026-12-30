@@ -1,5 +1,6 @@
 // EW-FOUR. No object in this module owns a timer, collision or damage.
 import * as T from 'three';
+import { useBattleFoe } from './rig-policy.js';
 import {create as mini} from './four-mini.js';
 import {create as paoxiao} from './four-paoxiao.js';
 import {create as kui} from './four-kui.js';
@@ -120,6 +121,7 @@ export function arenaModel(stage){
     const aspect=1.29,half=rig.frame?.[2]??Math.max(size.y,size.x/aspect)*.57;
     Object.assign(camera,{left:-half*aspect,right:half*aspect,top:half,bottom:-half});
     camera.updateProjectionMatrix();r.setSize(720,558,false);
+    const battle=useBattleFoe();
     let recoil=0,charge=false,fallen=false,stagger=0,elapsed=0;
     const canvas=r.domElement;canvas.dataset.beast=k.slug;
     if(rig.frame)canvas.dataset.model=rig.root.name;
@@ -133,7 +135,9 @@ export function arenaModel(stage){
         if(dead)return;
         p.still=!!stage.reduce||v.el.classList.contains('still')||matchMedia('(prefers-reduced-motion: reduce)').matches;
         elapsed+=ms;
-        if(elapsed<32&&!recoil&&!stagger)return;
+        // Follow the same presentation cadence as the arena during normal
+        // movement, including windup. Keep the reduced-motion skip.
+        if(elapsed<32&&(!battle||p.still)&&!recoil&&!stagger)return;
         const dt=p.dt=elapsed*.001;elapsed=0;
         p.t+=dt;
         if(p.still&&!fallen&&!p.wind&&!p.hurt&&!p.hit&&!charge&&!recoil&&!stagger)return;
