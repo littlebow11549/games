@@ -1,5 +1,7 @@
 # 美術需求單（給 GPT）
 
+[AR-SH16 巨鯊狂襲｜遊戲中心入口與三語字標](2026-12-30_shark-rush_hub.md)
+
 [AR-122 天際行者｜Kevin 五位飛行者建模、綁骨、動作（待製作）](2026-12-29_skybound-riders_characters.md) · [交接文本](../handoffs/2026-12-29-skybound-kevin.md)
 
 [AR-SR01 天際行者｜入口與飛行美術](2026-12-29_skybound-riders.md)
