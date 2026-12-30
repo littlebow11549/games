@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r54-reel-qa",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.4｜逐幀實錄及音畫檢核",
+  "source": "https://github.com/littlebow11549/games/tree/claude/fervent-ride-4h0vjm/05_skybound_riders",
+  "use": "SR-18.3。七支實錄的輸入與事件、互動比對頁、原始取樣和音畫驗收。瀏覽器測 27 段、86 時間點與 157 張原圖。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 製作 驗收 影片 錄影 同步",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "08576f63ca878b076fabdb2e48b2ab62c93041a44747e67f2828bb9380df268f"
+}

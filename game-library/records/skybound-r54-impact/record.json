@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r54-impact",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.4｜撞擊震動、三語試震與正式站受撞紀錄",
+  "source": "https://github.com/littlebow11549/games/commit/597b8c5ac0442ee48e43093486fb4f3237f1f1d1",
+  "use": "SR-18.4。實際遊戲入口、兩種鏡頭、台北撞樓試飛與真實 Vibration API 接受紀錄。另以攔截方式核對保護、格擋和取消。沒有量實機馬達。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 手機 震動 碰撞 觸控 反饋 101 震感 介面",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "96ab7fef1256f5708af1df14c7547abab9d2cc014e4ffc5c653e681825042c1d"
+}

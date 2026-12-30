@@ -2071,6 +2071,20 @@
       "sha256": "0681e03ae90186c2a662c2d228041b883f2a6e0d2ede8d5992c599f809df15ef"
     },
     {
+      "path": "game-library/records/skybound-r54-impact/record.json",
+      "git": "1951fa6699b6aec56d570dd3dc2696b10c9d1c13",
+      "asset": "game-library/records/skybound-r54-impact/asset.zip",
+      "id": "skybound-r54-impact",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.4｜撞擊震動、三語試震與正式站受撞紀錄",
+      "source": "https://github.com/littlebow11549/games/commit/597b8c5ac0442ee48e43093486fb4f3237f1f1d1",
+      "use": "SR-18.4。實際遊戲入口、兩種鏡頭、台北撞樓試飛與真實 Vibration API 接受紀錄。另以攔截方式核對保護、格擋和取消。沒有量實機馬達。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 手機 震動 碰撞 觸控 反饋 101 震感 介面",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "96ab7fef1256f5708af1df14c7547abab9d2cc014e4ffc5c653e681825042c1d"
+    },
+    {
       "path": "game-library/records/skybound-r54-live/record.json",
       "git": "abb4b9ece815ee639e9b4ef0befc8ab38ad66c0e",
       "asset": "game-library/records/skybound-r54-live/asset.zip",
@@ -2112,6 +2126,20 @@
       "sha256": "8f5e9395856d2a8ced25e1afbb95d71101ff5453da49202cb28afb5b1e02eb46"
     },
     {
+      "path": "game-library/records/skybound-r54-nature-film/record.json",
+      "git": "4a81c267508480d181bcb799e6eed83018bca5c6",
+      "asset": "game-library/records/skybound-r54-nature-film/asset.mp4",
+      "id": "skybound-r54-nature-film",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.4｜七區探索比對片",
+      "source": "https://github.com/littlebow11549/games/tree/claude/fervent-ride-4h0vjm/05_skybound_riders",
+      "use": "SR-18。相同輸入與鏡頭，比對七個區域的飛行、植被、岩層及水面。 實際遊戲畫面逐格擷取，音訊按飛行事件重播。 瀏覽器與軟體繪圖，未量實體手機效能。",
+      "tags": "天際行者 飛行 轉向 七區 地形 3D 高度",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "3a4692c66c1bf94cec3cc06f403802efe9435e081c6601c4d291d0e5af8e3e3d"
+    },
+    {
       "path": "game-library/records/skybound-r54-nature/record.json",
       "git": "1817efcc2eb0deb063ac513b8bf9c0d97ff0064b",
       "asset": "game-library/records/skybound-r54-nature/asset.zip",
@@ -2140,6 +2168,20 @@
       "sha256": "a6e300ec2180767e8b71da890510fcfe5a64b7622a21e01f0f0c0c718d299595"
     },
     {
+      "path": "game-library/records/skybound-r54-reel-qa/record.json",
+      "git": "bc027a08130cd3b238d042164db0ddf2eaeefe90",
+      "asset": "game-library/records/skybound-r54-reel-qa/asset.zip",
+      "id": "skybound-r54-reel-qa",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.4｜逐幀實錄及音畫檢核",
+      "source": "https://github.com/littlebow11549/games/tree/claude/fervent-ride-4h0vjm/05_skybound_riders",
+      "use": "SR-18.3。七支實錄的輸入與事件、互動比對頁、原始取樣和音畫驗收。瀏覽器測 27 段、86 時間點與 157 張原圖。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 製作 驗收 影片 錄影 同步",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "08576f63ca878b076fabdb2e48b2ab62c93041a44747e67f2828bb9380df268f"
+    },
+    {
       "path": "game-library/records/skybound-r54-riders/record.json",
       "git": "259894aa677ac1e039f21a49301422cd3d7ce123",
       "asset": "game-library/records/skybound-r54-riders/asset.mp4",
@@ -2152,6 +2194,20 @@
       "status": "原件",
       "file": "asset.mp4",
       "sha256": "e30d2824c3e5de18b252438a6cd5463a4447624fca03b6930674214e29f3a5d2"
+    },
+    {
+      "path": "game-library/records/skybound-r54-solo/record.json",
+      "git": "c464b2e29a620d687e1696e0892816bc40adace4",
+      "asset": "game-library/records/skybound-r54-solo/asset.mp4",
+      "id": "skybound-r54-solo",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.4｜直式五段航線實錄",
+      "source": "https://github.com/littlebow11549/games/tree/claude/fervent-ride-4h0vjm/05_skybound_riders",
+      "use": "SR-17。三座海外城市的五段直式航線，第一人稱及追尾。僅新版。 實際遊戲畫面逐格擷取，音訊按飛行事件重播。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 航線 地標 直式 街廓 城市 飛行",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "8abeeb834ecb0d54d2a0df2bb8658cfb71453646b7afd1bf7f4e69e85fc4dc0b"
     },
     {
       "path": "game-library/records/skybound-r54-water-v1/record.json",
