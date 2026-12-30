@@ -1,10 +1,10 @@
-import {prepareCoinExchange} from './shop.js?v=20261230-R6.7';
+import {prepareCoinExchange} from './shop.js?v=20261230-R6.8';
 import {restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
 import {ACCOUNT_SEASON,validOpeningReward,seasonKeys,removeRetiredMemories} from './season.js?v=20261221-R6';
-import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261230-R6.7';
-import {tickSide, sideCommand} from './side-expeditions.js?v=20261230-R6.7';
-import {enforceBag, refreshBagFull} from './bag.js?v=20261230-R6.7';
-import {createState, createAccountStart, resetAccountStart, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261230-R6.7';
+import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261230-R6.8';
+import {tickSide, sideCommand} from './side-expeditions.js?v=20261230-R6.8';
+import {enforceBag, refreshBagFull} from './bag.js?v=20261230-R6.8';
+import {createState, createAccountStart, resetAccountStart, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261230-R6.8';
 import {prepareDailyClaim} from './daily-rewards.js?v=20261215-R3.3';
 
 // On secure origins the browser immediately releases this lock when a tab closes.
@@ -108,7 +108,7 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
   let setPairingFlush;
   if (isCloud) {
     if (deviceUid!==account.publicUid) throw Error('登入的帳號編號不符。');
-    const module=await import('./cloud-save.js?v=20261230-R6.7');
+    const module=await import('./cloud-save.js?v=20261230-R6.8');
     setPairingFlush=module.setPairingFlush;
     cloud=module.createCloudStore({identity:account,key,seed,localOwner:ownsSession,onRestore:snapshot=>{
       state=refreshBagFull(normalizeTraining(restoreWorldRoute(snapshot)));

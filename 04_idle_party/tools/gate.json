@@ -155,6 +155,10 @@
       "owner": "game-combat",
       "checks": [
         {
+          "id": "road-pack-test",
+          "cmd": "node 04_idle_party/tools/road-pack-test.mjs"
+        },
+        {
           "id": "monster-roster-test",
           "cmd": "node 04_idle_party/tools/monster-roster-test.mjs"
         },

@@ -8,13 +8,13 @@ import {getExtraSkill, getHeroSkills, isSkillAutoUnlocked, SKILL_MODES, skillMod
 import {migrateRecruitCopies, recordRecruit, getBreakthrough, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
 import {capacityBlock, MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
 import {countRecruitRoll, ensureRecruitMileage} from './recruit-mileage.js?v=20261221-13b3';
-import {difficultyFor, enemyHitPower, heavyAttackBase} from './combat-difficulty.js?v=20261230-R6.7';
-import {currentMainNode, mainNodeStart, legacyCheckpointIndex, newMainCampaign, restoreMainCampaign, mainActiveDifficulty, recordMainClear, requestMainDifficulty, applyPendingMainDifficulty} from './main-route.js?v=20261230-R6.7';
+import {difficultyFor, enemyHitPower, heavyAttackBase} from './combat-difficulty.js?v=20261230-R6.8';
+import {currentMainNode, mainNodeStart, legacyCheckpointIndex, newMainCampaign, restoreMainCampaign, mainActiveDifficulty, recordMainClear, requestMainDifficulty, applyPendingMainDifficulty} from './main-route.js?v=20261230-R6.8';
 import {DUNGEONS, STAGES_PER_CIRCUIT, restoreWorldRoute, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
-import {STONES_PER_DRAW, COINS_PER_STONE, coinExchangeQuote, topUp} from './shop.js?v=20261230-R6.7';
-import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261230-R6.7';
-import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261230-R6.7';
-import {autoEquip, expandBag, sellSelected, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261230-R6.7';
+import {STONES_PER_DRAW, COINS_PER_STONE, coinExchangeQuote, topUp} from './shop.js?v=20261230-R6.8';
+import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261230-R6.8';
+import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261230-R6.8';
+import {autoEquip, expandBag, sellSelected, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261230-R6.8';
 
 const profiles = [
   ['pot', '陶阿圓', 'N', 'front', '補鍋匠', '撐住', 12, 112, 5, null],
@@ -349,29 +349,49 @@ export function settleOffline(state, now) {
   }
 }
 
-export function encounter(state, forceElite = false) {
+export function encounter(state, forceElite = false, random = Math.random) {
   const dungeon = getWorldDungeon(state);
   const node = currentMainNode(state);
   if (node) state.mainNodeIndex = node.index;
   const boss = forceElite || (node ? node.boss : state.stage % 3 === 0);
-  const elite = boss || Boolean(node?.elitePatrol);
-  const skirmish = node && !elite && !node.legacyCheckpoint;
   const difficulty = difficultyFor(node ? mainActiveDifficulty(state) : state.difficulty);
+  const road = node && !boss;
+  const patrol = road && (node.elitePatrol || difficulty.id === 'nightmare');
+  const size = !road || difficulty.id === 'normal' ? 1
+    : difficulty.id === 'hard' ? 1 + Math.floor(random() * 3) : 4;
   // Later laps are optional farming. Keep opponents within the final authored division's ceiling.
   const combatStage = node ? Math.min(STAGES_PER_CIRCUIT, state.stage) : state.stage;
-  const baseHp = Math.round((boss ? 210 : skirmish ? 10 : 95) * (1 + (combatStage - 1) * 0.38));
-  const maxHp = Math.max(6,Math.round(baseHp * difficulty.hp));
+  const leaderName = boss ? dungeon.bossName : node?.name ?? dungeon.mobs[dungeon.stageInDungeon - 1];
+  const escortName = patrol ? dungeon.mobs.find(name=>name!==leaderName) ?? leaderName : leaderName;
+  function spawn(index) {
+    const elite = boss || Boolean(patrol && !index);
+    const skirmish = road && !elite;
+    const baseHp = Math.round((boss ? 210 : skirmish ? 10 : 95) * (1 + (combatStage - 1) * 0.38));
+    const maxHp = Math.max(6,Math.round(baseHp * difficulty.hp));
+    const enemy = {name:index ? escortName : leaderName, ...(size>1 ? {lane:index} : {}),
+      ...(skirmish ? {skirmish:true} : {}), difficulty:difficulty.id, damageMultiplier:difficulty.damage, combatStage,
+      mechanic:boss ? dungeon.mechanic : elite ? 'patrolCharge' : 'basic', elite, maxHp, hp:maxHp, windup:0,
+      heavyTimer:boss ? 2.8 : elite ? 0.6 : 0, attackTimer:skirmish ? 2.2 - index * .38 : 1.4, completedCasts:0};
+    telegraph(enemy);
+    return enemy;
+  }
   state.phase = 'battle';
   state.auroraBarrier = 0;
-  state.enemy = {name:boss ? dungeon.bossName : node?.name ?? dungeon.mobs[dungeon.stageInDungeon - 1],
-    ...(skirmish ? {skirmish:true} : {}), difficulty:difficulty.id, damageMultiplier:difficulty.damage, combatStage,
-    mechanic:boss ? dungeon.mechanic : node?.mechanic ?? 'basic', elite, maxHp, hp:maxHp, windup:0,
-    heavyTimer:boss ? 2.8 : elite ? 0.6 : 0, attackTimer:skirmish ? 2.2 : 1.4, completedCasts:0};
-  telegraph(state.enemy);
-  emit(state, 'encounter', '遭遇' + state.enemy.name);
+  state.enemy = spawn(0);
+  // Store the roll and each living attacker's clock on the save's existing battle object.
+  if (size > 1) state.enemy.pack = {size, others:Array.from({length:size-1},(_,i)=>spawn(i+1))};
+  emit(state, 'encounter', '遭遇' + state.enemy.name + (size > 1 ? '帶隊，共 ' + size + ' 隻' : ''));
 }
 
 function win(state) {
+  const pack = state.enemy.pack;
+  if (pack?.others.length) {
+    const [next,...others] = pack.others;
+    state.enemy = {...next,pack:{size:pack.size,others}};
+    state.mark = 0;
+    emit(state,'retarget','轉攻' + next.name + '，剩餘 ' + (others.length+1) + ' 隻');
+    return;
+  }
   state.auroraBarrier = 0;
   if (state.sideBattle) {
     state.phase='sideWon';
@@ -411,7 +431,8 @@ function win(state) {
   }
   // Only a district boss gets guaranteed weapon and armor drops.
   const bossLoot = state.enemy.elite && state.enemy.mechanic !== 'patrolCharge';
-  const drop = grantWeaponDrop(state, bossLoot);
+  // The final target can be an escort. Use the checkpoint's original loot table.
+  const drop = grantWeaponDrop(state, bossLoot, Math.random, node?.elitePatrol && !bossLoot);
   const dungeon = getWorldDungeon(state);
   const gear = dungeon.stageInDungeon === 3 && bossLoot && grantDungeonGear(state, dungeon.index, dungeon.cycle);
   const firstRegionClear = gear && !route.cleared.includes(dungeon.id);
@@ -564,7 +585,7 @@ function cast(state, hero, id = 'primary') {
   return true;
 }
 
-function hit(state, hero, amount) {
+function hit(state, hero, amount, attacker = state.enemy) {
   const shield = hero.row === 'front' && state.shield > 0;
   const ward = hero.ward > 0;
   const aurora = state.auroraBarrier > 0;
@@ -575,7 +596,7 @@ function hit(state, hero, amount) {
     (trait?.effect === 'tenacity' && hero.hp < hero.maxHp / 2);
   const innateGuard = active ? trait.value : hero.id === 'pot' ? 2 : hero.id === 'frostbear' && aurora ? 3 : 0;
   const guard = gearBonus(state, hero.id, 'guard') + innateGuard;
-  const damage = Math.max(1, Math.round(enemyHitPower(amount,state.enemy) * incoming * starPassives(state, hero.id).incoming) - guard);
+  const damage = Math.max(1, Math.round(enemyHitPower(amount,attacker) * incoming * starPassives(state, hero.id).incoming) - guard);
   hero.hp = Math.max(0, hero.hp - damage);
   if (ward) hero.ward = 0;
   if (hero.rescue > 0 && hero.hp > 0 && hero.hp < hero.maxHp * 0.4) {
@@ -668,6 +689,21 @@ function innateAttackBonus(state, hero) {
   return 0;
 }
 
+function tickStrike(state, enemy, dt) {
+  enemy.attackTimer -= dt;
+  if (enemy.attackTimer > 0) return;
+  const living = state.party.filter(h => h.hp > 0);
+  if (!living.length) return;
+  const frontline = living.filter(h => h.row === 'front');
+  const targets = frontline.length ? frontline : living;
+  const target = targets[(state.seq + state.stage) % targets.length];
+  const power = 6 + (enemy.combatStage ?? state.stage) * 3;
+  hit(state, target, enemy.skirmish ? Math.max(1,Math.floor(power * 0.12)) : power, enemy);
+  enemy.attackTimer = 1.65;
+  emit(state, 'enemyAttack', enemy.name + ' 擊中' + target.name, target.slot);
+  if (state.enemy.pack) state.lastEvent.foeIndex = enemy.lane;
+}
+
 export function simulate(state, dt) {
   if (state.phase === 'defeat') return;
   for (const hero of state.party) {
@@ -720,14 +756,9 @@ export function simulate(state, dt) {
     }
     if (enemy.hp <= 0) { win(state); return; }
   }
-  const living = state.party.filter(h => h.hp > 0);
-  const frontline = living.filter(h => h.row === 'front');
-  const targets = frontline.length ? frontline : living;
   if (enemy.windup > 0) {
     enemy.windup = Math.max(0, enemy.windup - dt);
-    if (enemy.windup === 0) {
-      releaseBossSkill(state, living);
-    }
+    if (enemy.windup === 0) releaseBossSkill(state, state.party.filter(h => h.hp > 0));
   } else {
     if (enemy.elite) {
       enemy.heavyTimer -= dt;
@@ -736,15 +767,10 @@ export function simulate(state, dt) {
         emit(state, 'warning', enemy.name + ' 準備' + enemy.tell);
       }
     }
-    enemy.attackTimer -= dt;
-    if (enemy.attackTimer <= 0) {
-      const target = targets[(state.seq + state.stage) % targets.length];
-      const power = 6 + (enemy.combatStage ?? state.stage) * 3;
-      hit(state, target, enemy.skirmish ? Math.max(1,Math.floor(power * 0.12)) : power);
-      enemy.attackTimer = 1.65;
-      emit(state, 'enemyAttack', enemy.name + ' 擊中' + target.name, target.slot);
-    }
+    tickStrike(state, enemy, dt);
   }
+  // Escorts keep fighting while the leader charges or is interrupted.
+  if (enemy.pack) for (const other of enemy.pack.others) tickStrike(state, other, dt);
   if (state.party.every(h => h.hp <= 0)) {
     state.phase = 'defeat';
     emit(state, 'defeat', '小隊敗退，可以重整編隊');

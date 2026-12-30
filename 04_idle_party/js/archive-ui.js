@@ -1,6 +1,6 @@
 import {limitedStatus} from './recruit-week.js?v=weekly1';
 import {dutyLabel} from './roster-expansion.js?v=20261221-weekly1';
-import {characters, guideGroups} from './guide-roster.js?v=20261230-R6.7';
+import {characters, guideGroups} from './guide-roster.js?v=20261230-R6.8';
 import {cardArt, cardPortrait} from './card-art.js?v=20261221-R5.1';
 import {renderSkillBook} from './battle-skills-ui.js?v=20261221-R5.1';
 

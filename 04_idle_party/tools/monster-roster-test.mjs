@@ -15,9 +15,10 @@ for (const {id:mode} of MAIN_DIFFICULTIES){
   for (let i=1;i<=500;i++){
     const node=mainNode(i,'fixed-district');
     state.mainNodeIndex=i;state.stage=node.legacyWorldStage;state.distance=node.distance;state.phase='march';encounter(state);
-    assert.equal(state.enemy.name,node.name);assert.equal(state.enemy.elite,[17,34,50].includes(node.sublevel));
-    assert.equal(state.enemy.mechanic==='patrolCharge',[17,34].includes(node.sublevel));
-    assert.equal(state.enemy.difficulty,mode);assert.equal(state.enemy.mechanic,node.mechanic);
+    const patrol=!node.boss && (mode==='nightmare' || node.elitePatrol);
+    assert.equal(state.enemy.name,node.name);assert.equal(state.enemy.elite,node.boss || patrol);
+    assert.equal(state.enemy.mechanic==='patrolCharge',patrol);
+    assert.equal(state.enemy.difficulty,mode);assert.equal(state.enemy.mechanic,patrol?'patrolCharge':node.mechanic);
     mainSeen[mode][node.name]=(mainSeen[mode][node.name]??0)+1;
   }
   assert.equal(Object.keys(mainSeen[mode]).length,30);

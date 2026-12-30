@@ -1,5 +1,5 @@
 // 戰場發光特效：只讀戰鬥事件與站位，不改任何數值。全部以加色疊加畫在同一張畫布上。
-import * as art from './glow-art.js?v=20261230-R6.7';
+import * as art from './glow-art.js?v=20261230-R6.8';
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
 const TAU = Math.PI * 2, R = (a, b) => a + Math.random() * (b - a), clamp = t => Math.max(0, Math.min(1, t)), out = t => 1 - (1 - t) ** 3;
 export const glowOn = () => { try { return new URLSearchParams(location.search).get('fx') !== 'old'; } catch { return true; } };
@@ -125,8 +125,8 @@ export function createGlowFX() {
     if (S.front) cut(e.x, e.y, u * .42, L.main, R(-1, 1), 240, 90); else streak([S.x, S.y], [e.x, e.y], u * .07, L.main, 210);
     blast(0, e, L, 130);
   }
-  function foeHit(slots, heavy) {
-    const E = frame?.foe; if (!E) return; const u = frame.U, L = {main:heavy ? HEAVY : FOE, alt:'#ffb03a', motif:'ember'};
+  function foeHit(slots, heavy, origin) {
+    const E = origin ?? frame?.foe; if (!E) return; const u = frame.U, L = {main:heavy ? HEAVY : FOE, alt:'#ffb03a', motif:'ember'};
     for (const slot of slots) { const a = frame.party.find(p => p.slot === slot); if (!a) continue; shade(a.x, a.y, a.r * (heavy ? 2 : 1.2), heavy ? .6 : .35, 420, 60); streak([E.x, E.y], [a.x, a.y], u * (heavy ? .16 : .07), L.main, 220); for (let k = 0; k < (heavy ? 3 : 1); k++) cut(a.x + (k - 1) * a.r * .2 * !!heavy, a.y, a.r * (heavy ? 1.5 : .85), L.main, 2.3 + k * .14, 260, 110 + k * 30); boom(heavy ? 0 : 3, a.x, a.y, a.r * (heavy ? 1.5 : .7), L.main, 320, 140, .9); at(140, () => spray(a.x, a.y, heavy ? 9 : 3, L)); if (heavy) { loop(a.x, a.foot, a.r * 1.7, L.main, 420, {delay:140, flat:.32, ground:true}); cracks(a.x, a.y, a.r * 1.4, L.main, 5, 260, 150); } }
     at(140, () => { shake = Math.max(shake, heavy ? .75 : .14); if (heavy) { zoom = Math.max(zoom, .016); dims.push({level:.34, hold:100, fade:280, t:0}); } });
   }
