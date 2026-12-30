@@ -1793,6 +1793,20 @@
       "sha256": "361a471aba0028c4e16cf4f3cb76d1c78823891b70effbe87a7d57976d9e01d2"
     },
     {
+      "path": "game-library/records/skybound-r5-live/record.json",
+      "git": "7cf08a1323e895322544121618b4efc2f425dd51",
+      "asset": "game-library/records/skybound-r5-live/asset.zip",
+      "id": "skybound-r5-live",
+      "date": "2026-12-30",
+      "title": "天際行者 R5｜遊戲中心公開試玩查驗",
+      "source": "https://github.com/littlebow11549/games/actions/runs/52665205540",
+      "use": "M62。SR-08.4 以手機直向觸控模擬、桌機瀏覽器從遊戲中心選五人角色中的兩位，進行高空、橋下、視角切換、暫停與繼續，核對圖資雜湊。軟體渲染，非實體手機效能測試。© OpenStreetMap contributors，ODbL 1.0，地形 Mapzen Terrain Tiles / USGS SRTM。",
+      "tags": "R5 公開站 台北 遊戲中心 手機 角色 轉視角 QA Pages",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "7efe232eea6d39ce1c71de93e7b939ecb47d2d07aa41ba9146806cb98e3f9d1b"
+    },
+    {
       "path": "game-library/records/skybound-r5-roster/record.json",
       "git": "9f7a7295006215c471ec0dcb069953f47c6bc966",
       "asset": "game-library/records/skybound-r5-roster/asset.zip",

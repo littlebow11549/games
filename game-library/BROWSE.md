@@ -90,6 +90,7 @@
 - [天際行者｜R4.4 公開遊戲中心到台北街廓的實玩驗證](../game-library/records/skybound-qa-streets-live/record.json) · 原件 · [下載](../game-library/records/skybound-qa-streets-live/asset.zip)
 - [天際行者｜台北街廓 24 組鏡位與 16 張介面實測](../game-library/records/skybound-qa-streets/record.json) · 原件 · [下載](../game-library/records/skybound-qa-streets/asset.zip)
 - [天際行者｜三處八向回歸與街區遮擋、分層碰撞檢查](../game-library/records/skybound-qa-taipei/record.json) · 原件 · [下載](../game-library/records/skybound-qa-taipei/asset.zip)
+- [天際行者 R5｜遊戲中心公開試玩查驗](../game-library/records/skybound-r5-live/record.json) · 原件 · [下載](../game-library/records/skybound-r5-live/asset.zip)
 - [天際行者｜五人選角介面、飛行軌跡與測試紀錄](../game-library/records/skybound-r5-roster/record.json) · 原件 · [下載](../game-library/records/skybound-r5-roster/asset.zip)
 - [天際行者｜高空滑翔 5 秒](../game-library/records/skybound-r5-skyline/record.json) · 原件 · [下載](../game-library/records/skybound-r5-skyline/asset.mp4)
 - [天際行者｜淡水河岸穿橋 5 秒](../game-library/records/skybound-r5-tamsui/record.json) · 原件 · [下載](../game-library/records/skybound-r5-tamsui/asset.mp4)
