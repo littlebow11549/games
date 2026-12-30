@@ -2,8 +2,8 @@
 // bevelled parts, ink outlines, printed labels, and painted light (matcaps) that reads in any stage.
 import * as THREE from '../vendor/three/three.module.min.js';
 import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
-import { themedModels } from './item-models-themed.js?v=20261230all1';
-import { ownModels } from './item-models-own.js?v=20261230all1';
+import { themedModels } from './item-models-themed.js?v=20261230pour1';
+import { ownModels } from './item-models-own.js?v=20261230pour1';
 import { loadPrints, sheet, tongue, word as say, printShop, LETTERS } from './item-prints.js?v=20261229stage1';
 
 const PI = Math.PI, INK = '#1d1426', FONT = '"BG Black","Noto Sans TC",sans-serif';

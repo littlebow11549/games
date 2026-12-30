@@ -38,9 +38,9 @@ import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile
 import { angelText } from './angel-language.js?v=20261227rush1';
 import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261227rush1';
 import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261227rush1';
-import { createFieldItems, ITEMS, ITEM_STAGES } from './field-items.js?v=20261230all1';
+import { createFieldItems, ITEMS, ITEM_STAGES } from './field-items.js?v=20261230pour1';
 import { createItemGuide } from './item-guide.js?v=20261229food1';
-import { prepareItems } from './item-models.js?v=20261230all1';
+import { prepareItems } from './item-models.js?v=20261230pour1';
 import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261229pick1';
 import { createPartnerAssist, PARTNERS, HERO_MOVES } from './partner-assist.js?v=20261226assist1';
 import { createGuestCombat } from './guest-combat.js?v=20261227rush1';

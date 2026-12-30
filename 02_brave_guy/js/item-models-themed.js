@@ -146,7 +146,7 @@ export function themedModels({ lathe, tube, plane, slab, paint, text, decoy, wit
     night: {
       toss(b) { pinecone(b, [-.03, .0, .10], [.12, 0, -.24], 1.28); stone(b, [.31, -.24, .16], [0, .5, .1], 1.12, 2); stone(b, [-.38, -.23, .02], [0, 1.4, 0], .82, 5, '#9a97cf'); acorn(b, [.33, .20, -.02], [.15, 0, -.48], 1.25); acorn(b, [-.30, .24, -.10], [.1, 0, .46], 1.08); },
       tossed: [(b) => pinecone(b), (b) => stone(b, [0, 0, 0], [0, 0, 0], 1, 2), (b) => acorn(b, [0, 0, 0], [0, 0, 0], 1.3), (b) => stone(b, [0, 0, 0], [0, 0, 0], .9, 5, '#9a97cf'), (b) => pinecone(b, [0, 0, 0], [0, 0, 0], .85)],
-      bomb: pumpkin, roll: barrel, slip: sapPail, decoy: scarecrow, view: { roll: -.95 }, puddle: { inner: '#fbffc4e0', mid: '#cfe654d8', outer: '#86b32ce0', shore: '#f6ffd0f2', deep: '#5e8a1c90' },
+      bomb: pumpkin, roll: barrel, slip: sapPail, pour: true, decoy: scarecrow, view: { roll: -.95 }, puddle: { inner: '#fbffc4e0', mid: '#cfe654d8', outer: '#86b32ce0', shore: '#f6ffd0f2', deep: '#5e8a1c90' },
     },
     office: {
       toss(b) { folder(within2(b, [-.15, .12, -.10], 1.16), [0, 0, 0], [0, .1, .13]); folder(within2(b, [.14, .22, -.26], 1.16), [0, 0, 0], [0, -.1, -.17], '#2f7ff0', '再改一版', '其實第一版好'); stapler(within2(b, [.17, -.24, .26], .92), [0, 0, 0], [-.15, PI - .35, .10]); stickies(b, [-.36, -.21, .16], [0, .2, .16]); },
