@@ -1,4 +1,4 @@
-import {architecture} from './architecture.js';
+import {architecture} from './architecture.js?v=r5';
 import {lightway} from './lightways.js';
 import {express} from './viaducts.js?v=r4.4';
 import {tamsui,keelung,tamsuiWidth,xinyiCurve} from './profiles.js';
@@ -38,7 +38,13 @@ export function tower(ctx,x=76,z=76) {
     c.box(x+59,30,z-5,113,140,31.95);
     c.box(x+78,31,z+44,58,10,33.5);
   }
-  drum(5,99,101,69,deep,-1);
+  drum(5,99,101,69,deep,ctx.mapped?-4:-1);
+  if(ctx.mapped){
+    for(let y=35;y<85;y+=12){
+      const w=102-(y-5)*32/99;
+      drum(y,.85,w,w,trim,.15);
+    }
+  }
   for(let k=0;k<5;k++) plunge(5+k*20,101-6.3*k,20);
   const base=tier(x,z,5,101), neck=tier(x,z,104,69);
   for(let i=0;i<8;i++) a.beam(base[i],neck[i],1.4,trim,.17);
@@ -46,23 +52,33 @@ export function tower(ctx,x=76,z=76) {
 
   for(let k=0;k<8;k++) {
     const y=105+k*40.1;
-    drum(y,34.7,65,78,jade,-4);
+    drum(y,34.7,65,78,jade,ctx.mapped?-5:-4);
+    if(ctx.mapped){
+      // Eight horizontal floor divisions per section, with deeper spandrels
+      // and a slim brushed-metal lip instead of a solid glowing cornice.
+      for(let floor=1;floor<8;floor++){
+        const width=65+13*floor/8+.4;
+        drum(y+floor*34.7/8,.32,width,width,0x5d8787,.18);
+      }
+      drum(y+37.15,.31,83.45,83.5,0xffcb81,.83);
+    }
     drum(y+34.7,2.6,78,83,deep,.04);
-    drum(y+37.3,1.72,83,81,gold,2.21);
+    drum(y+37.3,1.72,83,81,ctx.mapped?0x808f88:gold,ctx.mapped?.25:2.21);
     drum(y+38.5,1.8,75,65,deep,.04);
     const bottom=tier(x,z,y,65), top=tier(x,z,y+37.7,82);
     for(let j=0;j<8;j++) {
       const t=top[j], b=bottom[j];
       a.beam(b,t,.96,deep,.25);
       if(j%2) a.light(...t,7.45,0xff4e19);
-      a.beam(t,[x+(t[0]-x)*1.11,t[1]+4,z+(t[2]-z)*1.11],1.21,gold,1.23,4,.38);
+      a.beam(t,[x+(t[0]-x)*1.11,t[1]+4,z+(t[2]-z)*1.11],1.21,ctx.mapped?0xc49f68:gold,ctx.mapped?.5:1.23,4,.38);
       if(j%2===0) continue;
       const j0=j-1;
-      for(let line=1;line<5;line++) {
-        const u=line/5;
+      const ribs=ctx.mapped?10:5;
+      for(let line=1;line<ribs;line++) {
+        const u=line/ribs;
         const p=t.map((v,i)=>v*u+top[j0][i]*(1-u));
         const q=b.map((v,i)=>v*u+bottom[j0][i]*(1-u));
-        a.beam(p,q,.37,trim,.17);
+        a.beam(p,q,ctx.mapped?.225:.37,trim,.17);
       }
     }
     plunge(y,72,20); plunge(y+20,80,20.2);

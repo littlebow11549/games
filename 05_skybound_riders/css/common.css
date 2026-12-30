@@ -72,3 +72,8 @@ button:active{scale:.975}
 }
 @media(max-height:340px){.button{min-height:36px}.tool,.hub-link{min-width:34px;min-height:34px}}
 html.reduced *,html.reduced *:before,html.reduced *:after{animation:none!important;transition:none!important}
+
+#map-credit{position:absolute;z-index:8;bottom:max(2px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  white-space:nowrap;font:11px/1.5 system-ui,sans-serif;color:#eef6ff;background:rgba(2,14,32,.76);padding:1px 6px;border-radius:4px}
+#map-credit a{color:inherit}
+@media(max-width:660px),(max-height:430px){#map-credit{font-size:10px}}

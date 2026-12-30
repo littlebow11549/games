@@ -32,6 +32,8 @@ const assert=require('node:assert/strict');
     await p.locator('[data-id=free]').click();
     await p.locator('[data-id=psy]').click();await verify('roles');
     await go('maps');await verify('places');
+    assert.equal(await p.locator('#departure').inputValue(),'1');
+    await p.locator('[data-id=wild]').click();
     await p.selectOption('#zone','grove');
     await p.locator('[data-id=taipei]').click();await verify('city');
     await go('back');await go('back');await go('back');

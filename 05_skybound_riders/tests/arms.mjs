@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {PerspectiveCamera,Vector3} from '../vendor/three/three.module.js';
+import {RIDERS} from '../js/config.js';
 import {makeViewArms} from '../js/riders/view-arms.js';
 import {UPPER_ARM,FOREARM} from '../js/riders/anatomy.js';
 const cases=[['desktop',16/9,71],['portrait',390/844,93],['phone',844/390,71],['ipad',3/4,84],['wide',2.88,75]];
@@ -26,17 +27,22 @@ function snapshot(a,camera,bankArm,liftArm,reduced=false){
     Math.min(...pts.map(p=>p[0])),Math.max(...pts.map(p=>p[1])),Math.min(...pts.map(p=>p[2]))
   ].map(n=>+n.toFixed(3)):null);
 }
-for(const quality of ['low','medium','high']){
-  const a=makeViewArms(quality);
+const colors=new Set();
+for(const id of RIDERS)for(const quality of ['low','medium','high']){
+  const a=makeViewArms(quality,id);
+  const mesh=a.root.children[0];
+  assert.equal(a.root.children.length,1);
+  if(quality==='low') colors.add(mesh.geometry.attributes.color.array.slice(0,3).join(','));
   for(const [label,aspect,fov] of cases){
     const cam=new PerspectiveCamera(fov,aspect,.21,26700);
     cam.position.set(1600,632,-2378);
     cam.rotation.set(.42,-.47,.26);
     cam.updateMatrixWorld(true);
     assert.equal(snapshot(a,cam,0,0),null);
+    assert(snapshot(a,cam,0,.95,true).every(Boolean),id+' '+label+' reduced pull');
     for(const [name,bank,lift] of [['pull',0,.91],['right',.92,0],['left',-.92,0],['peak',1,1],['half',.41,0],['ease',0,.11]]){
       const boxes=snapshot(a,cam,bank,lift);
-      if(quality==='low')console.log(label,name,JSON.stringify(boxes));
+      if(quality==='low'&&id==='blade')console.log(label,name,JSON.stringify(boxes));
       if(!process.env.SR_REPORT){
         for(const b of boxes.filter(Boolean))assert(b[1]<.05&&b[2]>-.8&&b[0]>.05,label+' '+name+JSON.stringify(b));
         if(name==='pull')assert(boxes.every(Boolean),label+' pull');
@@ -48,4 +54,5 @@ for(const quality of ['low','medium','high']){
   }
   a.dispose();
 }
-console.log('Arm projection, joints and return to level flight checked');
+assert.equal(colors.size,RIDERS.length);
+console.log('Five arm palettes, projection, joints and return to level flight checked');

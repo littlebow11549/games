@@ -1,11 +1,11 @@
-import {screen} from './views.js';
+import {screen} from './views.js?v=r5';
 import {translate,preferences} from './i18n.js';
-import {PREFS_KEY,nextView} from './config.js';
-import {createStore,saveFlight,records} from './goals.js';
+import {PREFS_KEY,nextView,RIDERS,VIEWS} from './config.js';
+import {createStore,saveFlight,records} from './goals.js?v=r5';
 import {Controller} from './controls.js?v=r4.3';
-import {neutral} from './flight.js?v=r4.3';
+import {neutral} from './flight.js?v=r5';
 import {Hud} from './hud.js';
-import {AudioBus} from './audio.js';
+import {AudioBus} from './audio.js?v=r5';
 
 const app=document.querySelector('#game');
 const menu=document.querySelector('#menu');
@@ -15,7 +15,15 @@ const portrait=matchMedia('(orientation: portrait)');
 const params=new URLSearchParams(location.search);
 const dev=params.get('dev')==='all';
 const storage=createStore(dev),settings=preferences(params,storage);
-const pick={mode:'free',id:'pilot',map:'wild',zone:'dunes'};
+const riderKey='skybound-riders.rider';
+const savedRider=params.get('rider')||storage.read(riderKey,'blade');
+if(VIEWS.includes(params.get('view')))settings.view=params.get('view');
+const departure=['high','dive','river'].indexOf(params.get('from'));
+const pick={mode:'free',id:RIDERS.includes(savedRider)?savedRider:'blade',
+  map:dev&&params.get('map')!=='streets'?'wild':'taipei',zone:'dunes',departure:departure<0?1:departure};
+const credit=document.querySelector('#map-credit');
+const dataLink=document.querySelector('#map-data');
+credit.addEventListener('click',()=>{if(playing())pause();});
 const state={page:'intro',settings,storage,pick,session:null,dev,result:null,waypoint:'',tab:'free'};
 const sound=new AudioBus(settings);
 const playing=()=>state.page==='flight'&&!!state.session;
@@ -37,6 +45,11 @@ function paint(){
   document.documentElement.classList.toggle('reduced',settings.reduced);
   document.title=translate(settings.lang,'title')+' · SKYBOUND RIDERS';
   flight.hidden=!playing();
+  credit.hidden=!session?.options.streets;
+  if(!credit.hidden){
+    dataLink.href='./flight/data.html?lang='+settings.lang;
+    dataLink.textContent=settings.lang==='ja'?'地図データ':settings.lang==='en'?'Map data':'圖資下載';
+  }
   menu.innerHTML=screen(state);
 }
 function show(page){
@@ -67,6 +80,7 @@ function updateUi(e){
   const k=el.dataset.pref;
   if(!k)return;
   const value=el.value;
+  if(k==='departure'){pick.departure=Number(value);return;}
   if(k==='zone'){pick.zone=value;return;}
   if(k==='waypoint'){
     state.waypoint=value;state.session.goals.navigate(value);
@@ -92,7 +106,7 @@ app.addEventListener('click',e=>{
     case 'back':back();break;
     case 'skip':case 'main':dispose();show('main');break;
     case 'exit':location.assign('../?game=skybound-riders');break;
-    case 'modes':case 'maps':show(act);break;
+    case 'riders':case 'modes':case 'maps':show(act);break;
     case 'settings':dialog('settings');break;
     case 'controls':dialog('help');break;
     case 'motion':settings.reduced=!settings.reduced;save();paint();break;
@@ -177,7 +191,7 @@ function resume(){
     hud=new Hud(flight,settings,pick.mode);hud.lang=settings.lang;
   }
   hud.setView(settings.view);
-  sound.start(pick.id);
+  sound.start(pick.id,!!s.f.flow);
   show('flight');
   hud.render(s);
   if(document.hidden){pause();return;}
@@ -203,16 +217,17 @@ async function launch(){
   dispose();show('loading');
   const id=epoch;
   sound.preload();
-  const options={...pick,view:settings.view,quality:settings.quality,reduced:settings.reduced,
+  const options={...pick,streets:pick.map==='taipei',view:settings.view,quality:settings.quality,reduced:settings.reduced,
     seed:dev?45291:crypto.getRandomValues(new Uint32Array(1))[0]};
   try{
-    const js=import('./engine.js?v=r4.3');
+    const js=import('./engine.js?v=r5');
     await nextFrame();await nextFrame();
     const {createRenderer,createSession}=await js;
     if(!renderer)renderer=createRenderer(canvas);
     const s=await createSession(renderer,options,emit);
     if(id!==epoch){s.dispose();return;}
     state.session=s;
+    storage.write(riderKey,options.id);
     if(dev)window.review3D=s.review;
     buffer=0;scale=1;resizePending=false;samples.length=0;
     s.draw(0);

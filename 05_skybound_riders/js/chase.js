@@ -25,13 +25,18 @@ export class Chase {
     const widen=(f.boost*.65+speed*.35)*slow;
     const narrow=smooth(1.24,.54,camera.aspect);
     const spread=1+narrow*(.17+.25*clamp((.74-camera.aspect)*3.1));
-    const zoom=mix(.77,1,level)*f.stats.range*(1+.20*widen)*spread;
+    // Pull back from the rider as the skyline opens up. Leave head cameras
+    // and reduced-motion flights free of the introductory dolly.
+    const launch=f.flow&&!reduced?1-smooth(0,1.65,t):0;
+    const zoom=mix(.77,1,level)*f.stats.range*(1+.20*widen)*spread*(1-.22*launch);
     this.range=this.reset?zoom:damp(this.range,zoom,4.6,dt);
     this.heading+=angleDiff(f.yaw,this.heading)*(1-Math.exp(-dt*(reduced?12:6)));
     this.pitch=damp(this.pitch,f.pitch*(reduced?.66:.79),5.6,dt);
     this.bank=damp(this.bank,f.roll*.135*slow,4.6,dt);
     const yaw=this.heading-(1-level)*.95*slow+(look||0);
-    const pitch=this.pitch;
+    // In a steep Xinyi dive, keep the spire in the chase frame while the
+    // pilot looks down. Release this offset as the rider levels out.
+    const pitch=f.flow?this.pitch+.255*smooth(.18,.59,-this.pitch)*(1-.68*narrow):this.pitch;
     const sh=Math.sin(yaw),ch=Math.cos(yaw);
     const cp=Math.cos(pitch),sp=Math.sin(pitch);
     let y=f.y+Math.sin(t*2.1)*.04*slow;

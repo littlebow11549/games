@@ -1,4 +1,4 @@
-import {airMix} from './soar.js';
+import {airMix} from './soar.js?v=r5';
 import {slipstream} from './slipstream.js';
 import {clamp} from './math.js';
 
@@ -31,7 +31,7 @@ export class AudioBus{
       this.output.connect(this.limit).connect(ctx.destination);
       this.mix=ctx.createGain();this.mix.gain.value=0;this.mix.connect(this.output);
       this.motor=ctx.createOscillator();
-      this.engine=ctx.createGain();
+      this.engine=ctx.createGain();this.engine.gain.value=0;
       this.filter=ctx.createBiquadFilter();this.filter.type='lowpass';
       this.motor.connect(this.filter).connect(this.engine).connect(this.mix);
       this.motor.start();
@@ -64,7 +64,7 @@ export class AudioBus{
   }
   windStart(){
     if(this.wind||this.air||!this.samples.wind)return;
-    if(this.settings.soar){
+    if(this.spatial){
       this.air=slipstream(this.ctx,this.mix,this.samples.wind);
       return;
     }
@@ -75,7 +75,12 @@ export class AudioBus{
     this.wind.connect(this.noise).connect(this.mix);
     this.wind.start();
   }
-  start(id){
+  start(id,spatial=!!this.settings.soar){
+    if(this.spatial!==spatial){
+      this.air?.dispose();this.air=null;
+      this.wind?.stop();this.wind?.disconnect();this.noise?.disconnect();this.wind=null;
+      this.spatial=spatial;
+    }
     this.id=id;this.active=true;
     if(!this.settings.audio)return;
     this.preload();
@@ -96,9 +101,9 @@ export class AudioBus{
     if(!this.ctx || !this.active || !this.settings.audio || Math.abs(f.time-this.frame)<.033)return;
     this.frame=f.time;
     const t=this.ctx.currentTime;
-    if(this.settings.soar&&f.flow){
+    if(this.spatial&&f.flow){
       this.air?.update(airMix(f),t);
-      return;
+      if(this.settings.soar)return;
     }
     const [base,speed,_,level,flutter]=colors[f.id];
     const power=clamp(f.speed/225);

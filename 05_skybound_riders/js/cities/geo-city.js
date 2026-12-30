@@ -1,15 +1,17 @@
 import * as THREE from '../../vendor/three/three.module.js';
-import {geoField} from './geo-field.js';
-import {mappedTerrain} from './geo-terrain.js';
-import {mappedBlocks} from './geo-blocks.js';
-import {roadways} from './geo-roads.js';
+import {sunsetHorizon} from './geo-sun.js?v=r5';
+import {geoField} from './geo-field.js?v=r5';
+import {riverDetails} from './geo-river.js?v=r5';
+import {mappedTerrain} from './geo-terrain.js?v=r5';
+import {mappedBlocks} from './geo-blocks.js?v=r5';
+import {roadways} from './geo-roads.js?v=r5';
 import {profiles} from './profiles.js';
-import {tower,stadium} from './taipei.js?v=r4.4';
-import {cityMaterials} from './materials.js';
+import {tower,stadium} from './taipei.js?v=r5';
+import {cityMaterials} from './materials.js?v=r5';
 import {colliders} from './colliders.js';
 import {beacons} from './architecture.js';
 import {express,traffic} from './viaducts.js?v=r4.4';
-import {trees} from './trees.js?v=r4.4';
+import {trees} from './trees.js?v=r5';
 
 export const mappedStarts=[
   {x:4320,y:604,z:2350,yaw:-.656,pitch:-.128,speed:75},
@@ -29,19 +31,31 @@ export async function mappedTaipei(quality='medium',seed=45291,read){
   root.name='Taipei · WGS84 neighbourhoods';
   const field=await geoField(read);
   const profile={...profiles.taipei,key:0xffc782,fill:0x97a8cf,night:.68};
-  const mat=await cityMaterials('taipei',profile,quality,yieldIfBusy);
+  const materials=await cityMaterials('taipei',profile,quality,yieldIfBusy);
+  const horizon=sunsetHorizon(field.extent,profile.sun);
+  const mat={...materials,shader(...args){
+    const shader=materials.shader(...args);
+    shader.uniforms.skyline={value:horizon.texture};
+    return shader;
+  }};
   const collision=colliders();
   const ctx={THREE,id:'taipei',quality,seed,root,mat,profile,collision,field,routes:[],lights:[],
-    study:true,mapped:true,yieldIfBusy};
+    study:true,mapped:true,horizon,yieldIfBusy};
   const floor=mappedTerrain(ctx);
   await yieldIfBusy();
   const blocks=await mappedBlocks(ctx);
+  // The custom landmarks replace the source footprints.
+  horizon.footprint(4017,1144,70,70,Math.cos(.53),Math.sin(.53),453);
+  horizon.footprint(4076,1139,113,140,1,0,33);
+  horizon.footprint(3400,175,170,160,1,0,62);
+  await horizon.bake(yieldIfBusy);
   tower(ctx,4017,1144);
   stadium(ctx,3400,175);
   await yieldIfBusy();
   // Zhongxiao Bridge. Direction taken from neighbouring OSM carriageway
   // centrelines. Deck construction, lighting, piers and clearance are illustrative.
   express(ctx,'Zhongxiao · river span',-2493,23,-910,976,-.548,36,'girder');
+  riverDetails(ctx);
   const crossings=ctx.routes.slice();
   const roads=await roadways(ctx);
   traffic(ctx);beacons(ctx);
@@ -62,7 +76,7 @@ export async function mappedTaipei(quality='medium',seed=45291,read){
     const materials=new Set();
     root.traverse(o=>{o.geometry?.dispose();if(o.material)materials.add(o.material);});
     for(const m of materials)m.dispose();
-    mat.atlas.dispose();collision.clear();root.clear();
+    horizon.texture.dispose();mat.atlas.dispose();collision.clear();root.clear();
   }
   update(spawn);
   return {root,radius:11760,spawn,places,departures:mappedStarts,crossings,heightAt:field.heightAt,

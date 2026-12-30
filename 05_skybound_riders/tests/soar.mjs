@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {RIDERS} from '../js/config.js';
 import {createCity} from '../js/cities/index.js';
 import {Flight,neutral} from '../js/flight.js';
 import {airMix,departures,depart} from '../js/soar.js';
@@ -45,3 +46,41 @@ function run(){
   console.log('All departures, dive, recovery, bridge clearance, stereo direction OK');
 }
 try{run();}finally{world.dispose();}
+
+// Compare the same inputs in unobstructed air. A level glide has the same
+// deceleration for all riders. Pull-up recovery is deliberately different.
+const sky={heightAt:()=>0,probe:()=>null,radius:11760};
+function fly(id,input,duration){
+  const f=new Flight(id,sky,departures[2],()=>{});
+  depart({f,chase:{},options:{map:'taipei',soar:true}},2);
+  const stick={...neutral(),...input};
+  for(let i=0;i<Math.round(duration*90);i++) f.update(1/90,stick);
+  return f;
+}
+const level=fly('blade',{},2).speed;
+const response=Object.fromEntries(RIDERS.map(id=>{
+  const turn=fly(id,{turn:1},.6);
+  const burst=fly(id,{burst:true},1);
+  const climb=fly(id,{pitch:.64},.6);
+  for(let i=0;i<45;i++) climb.update(1/90,neutral());
+  assert.equal(fly(id,{},2).speed,level);
+  return [id,{turn:turn.track-turn.spawn.yaw,boost:burst.speed,residual:climb.pitch}];
+}));
+const {blade,angel,pilot,psy,armor}=response;
+assert.equal(Math.round(blade.boost),190);
+assert(pilot.turn<blade.turn && blade.turn<angel.turn && angel.turn<psy.turn);
+assert(angel.residual<blade.residual && pilot.residual>blade.residual);
+assert(armor.boost>pilot.boost && pilot.boost>blade.boost && blade.boost>angel.boost);
+assert.equal(new Set(RIDERS.map(id=>response[id].turn.toFixed(2))).size,5);
+console.log('Five flight profiles',response);
+
+for(const id of RIDERS){
+  const velocity=effect=>{
+    const flight=fly(id,{},0);
+    if(effect)flight.collect(effect);
+    for(let i=0;i<90;i++)flight.update(1/90,neutral());
+    return flight.speed;
+  };
+  assert(velocity('turbo')>velocity()+15);
+  assert(velocity('slow')<velocity()-10);
+}

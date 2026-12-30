@@ -11,6 +11,7 @@ const {depart}=await from('soar.js');
 const {tamsui}=await from('cities/profiles.js');
 const geo=!process.argv.includes('--base');
 const files={
+  'skybound_riders_map01_paths.bin':'4a75bef506870ef78520657092b2d1557027400d33b30e4c8c60adf8c4f1accf',
   'skybound_riders_map01_relief.bin':'5de18fbcbf6f980bd11aeb46f95ea1eb4f10102ff3a69c8b1fe8d4c210dc150c',
   'skybound_riders_map01_taipei.bin':'d462ca5edff21ba97f78da4a1434c67f45b01671b941d6b49f4af3296bd50e8f'
 };

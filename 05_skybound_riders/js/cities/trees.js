@@ -320,17 +320,34 @@ export function trees(ctx) {
   if(id==='tokyo')fallingBlossom(ctx);
   const detail={high:1,medium:.77,low:.53}[quality];
   const hero=[];
-  const detailLimit=Math.round(618*detail);
+  const detailLimit=Math.round((ctx.mapped?910:618)*detail);
+  // Bucket curbside planting by street segment. All lanes remain flyable,
+  // including the gaps at intersections, bridge openings and underpasses.
+  const avenues=new Map();
+  if(ctx.mapped){
+    const {lines}=field;
+    for(let k=0;k<field.routes*10;k+=10){
+      const flags=lines.getUint8(k+9);
+      if(flags<2||flags>5)continue;
+      const x=lines.getInt16(k,true)*.5,z=lines.getInt16(k+2,true)*.5;
+      const u=lines.getInt16(k+4,true)*.5-x,v=lines.getInt16(k+6,true)*.5-z;
+      const len=Math.hypot(u,v);
+      if(len<42)continue;
+      const key=floor((x+u*.5)/512)+64*floor((z+v*.5)/512);
+      if(!avenues.has(key))avenues.set(key,[]);
+      avenues.get(key).push({x,z,u:u/len,v:v/len,len,width:lines.getUint8(k+8)*.125+3.5});
+    }
+  }
   const maxRange=1850*detail;
   const broad=forestBatch(ctx,false,detailLimit);
-  const distant=forestBatch(ctx,false,Math.round(936*detail),'far');
+  const distant=forestBatch(ctx,false,Math.round((ctx.mapped?2300:936)*detail),'far');
   const palm=id==='hollywood' ? forestBatch(ctx,true,Math.round(219*detail)) : null;
   const hit=colliders();
   // Geometry, clearance, and colour of each planted grove are deterministic.
   // Resolve these once instead of re-querying the tower girders every refresh.
   function seedTree(x,z,h,kind) {
     const y=field.heightAt(x,z);
-    if(ctx.mapped&&(field.land(x,z)>175||
+    if(ctx.mapped&&(field.land(x,z)>175||field.surface(x,z)>=80||
       // Avoid canopies on top of low roofs and across elevated decks.
       collision.probe(x,y+2.25,z,1.2)||collision.probe(x,y+h*.55,z,1.35)))return null;
     if(y<(id==='taipei'?1:2) || collision.probe(x,y+h*.7,z,1.1))return null;
@@ -359,6 +376,19 @@ export function trees(ctx) {
     }
     const plant=(x,z,h,kind)=>assign(seedTree(x,z,h,kind));
     for(const p of hero)assign(p);
+    if(ctx.mapped){
+      const i0=floor(x/512),j0=floor(z/512);
+      for(let i=i0-2;i<=i0+2;i++)for(let j=j0-2;j<=j0+2;j++){
+        for(const r of avenues.get(i+j*64)||[]){
+          if((r.x+.5*r.len*r.u-x)**2+(r.z+.5*r.len*r.v-z)**2>1050**2)continue;
+          for(let t=12;t<r.len-10;t+=14)for(const side of [-1,1]){
+            const xx=r.x+t*r.u+side*r.v*r.width,zz=r.z+t*r.v-side*r.u*r.width;
+            if((xx-x)**2+(zz-z)**2>810**2)continue;
+            plant(xx,zz,8+4*hash(floor(xx),floor(zz),seed),'oak');
+          }
+        }
+      }
+    }
     const range=900*detail, n=Math.ceil(range/block);
     const a=floor(x/block), b=floor(z/block);
     for(let j=b-n;j<=b+n;j++){

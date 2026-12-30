@@ -3,15 +3,29 @@
 // The main camera and sun light the mesh. It never draws in the HUD.
 import {Vector3,Quaternion,Euler} from '../../vendor/three/three.module.js';
 import {Atelier,paint,sides} from './rig.js';
-import {UPPER_ARM,FOREARM,reach,lockRotation} from './anatomy.js';
+import {UPPER_ARM,FOREARM,reach,lockRotation,gold,steel,carbon,ink} from './anatomy.js';
 import {clamp,mix,smooth} from '../math.js';
 
-const skin=paint(0xdf9975,.58,0,.047),tip=paint(0xe99a80,.51,0,.052);
+// Match the third-person outfits without loading a second full character rig.
+const goldTrim=paint(0xe6af65,.35,.41,.23), pearl=paint(0xfff8e9,.28,.17,.31);
+const cyan=paint(0x67deff,.23,.13,2.1), violet=paint(0x992bff,.31,.28,1.41);
+const uniforms={
+  blade:{shell:paint(0xf2f7ff,.6,0,.235),rib:paint(0x0c2b5a,.48,.13,.115),thread:gold,
+    skin:paint(0xe9af85,.66),tip:paint(0xe99a80,.51),accent:paint(0x10dccf,.23,.25,.73)},
+  angel:{shell:paint(0xffeee0,.65,0,.26),rib:pearl,thread:goldTrim,
+    skin:paint(0xffcab1,.71),tip:paint(0xffbba6,.61),accent:pearl},
+  pilot:{shell:paint(0x272631,.61,.07),rib:ink,thread:paint(0xff9904,.29,.41,.035),
+    skin:carbon,tip:ink,accent:cyan,gloved:true},
+  psy:{shell:paint(0xf5efdf,.48,.07,.148),rib:paint(0x3a1579,.65,.04,.27),thread:pearl,
+    skin:paint(0xb3755d,.67,0,.076),tip:paint(0xc9826a,.58),accent:violet},
+  armor:{shell:paint(0x414f63,.27,.74),rib:paint(0x164fb2,.26,.54),thread:steel,
+    skin:paint(0x222a38,.37,.51),tip:steel,accent:cyan,gloved:true}
+};
 const nail=paint(0xf0b49a,.36,0,.04),fold=paint(0xce8968,.66,0,.04);
-const shell=paint(0x31445b,.72),rib=paint(0x192738,.8),thread=paint(0x9aacae,.62);
 const {sin,cos,PI}=Math;
 
-function sleeve(r,upper,fore,hand,s){
+function sleeve(r,upper,fore,hand,s,uniform){
+  const {shell,rib,thread,skin}=uniform;
   const n=r.low?12:20;
   r.loft(upper,shell,[[.033,.071],[-.118,.069],[-.242,.06],[-UPPER_ARM,.052,.055,0,0,.73,fore,.6]]);
   // Directional folds in the shell compress toward the elastic cuff.
@@ -45,7 +59,47 @@ function sleeve(r,upper,fore,hand,s){
     [-.27,.034,.025,0,0,.92,hand,.46],[-FOREARM-.018,.033,.021,0,0,1,hand,.87]],'y',.88,n);
 }
 
-function finger(r,hand,s,id,i){
+// All ornamentation is bound to the same hand and forearm bones as the gloves.
+function trim(r,fore,hand,uniform){
+  const {thread,accent,rib}=uniform;
+  const band=(y,width,radius,mat)=>r.loft(fore,mat,[
+    [y,radius-.004],[y-.001,radius],[y-width,radius],[y-width-.001,radius-.004]
+  ],'y',1,r.low?12:20);
+  if(uniform===uniforms.blade){
+    band(-.236,.007,.052,thread);
+    band(-.256,.004,.045,thread);
+    r.form(fore,thread,0,-.247,-.045,.015,.016,.004,.77,10,6);
+    r.form(fore,accent,0,-.247,-.049,.009,.012,.003,.83,8,5);
+  }else if(uniform===uniforms.angel){
+    band(-.252,.002,.045,thread);
+    for(let i=-2;i<=2;i++){
+      const a=i*.37;
+      r.form(fore,pearl,.045*sin(a),-.251,-.045*cos(a),.005,.005,.005,1,8,5);
+    }
+    // A fine gold chain tapers into the middle finger.
+    r.stroke(hand,thread,[[0,-.002,-.023,.0008],[0,-.036,-.023,.0011],[-.005,-.075,-.019,.0006]],[0,0,1],4);
+  }else if(uniform===uniforms.psy){
+    band(-.229,.035,.057,rib);
+    for(const y of [-.236,-.248])band(y,.004,.058,thread);
+    r.loft(hand,accent,[[-.004,.035,.023],[-.007,.035,.023]],'y',.83,14);
+  }else if(uniform===uniforms.pilot){
+    band(-.219,.018,.056,thread);
+    for(const x of [-.025,0,.025]){
+      r.form(hand,rib,x,-.069,-.016,.011,.012,.005,.74,8,4);
+      r.form(hand,thread,x,-.068,-.021,.007,.003,.002,.74,8,4);
+    }
+    r.form(hand,accent,0,-.026,-.022,.012,.0018,.0013,.67,8,4);
+  }else{
+    r.loft(fore,thread,[[-.13,.068],[-.153,.072],[-.211,.06],[-.242,.056],[-.249,.044]],'y',.73,10);
+    band(-.252,.005,.046,accent);
+    r.panel(hand,rib,[[0,-.003,-.024],[-.032,-.027,-.021],[-.03,-.059,-.019],
+      [0,-.075,-.02],[.03,-.059,-.019],[.032,-.027,-.021]],[0,0,-.008]);
+    r.panel(hand,accent,[[0,-.014,-.029],[-.008,-.048,-.026],[0,-.064,-.025],[.008,-.048,-.026]],[0,0,-.003]);
+  }
+}
+
+function finger(r,hand,s,id,i,uniform){
+  const {skin,tip,gloved,accent}=uniform;
   const thumb=i===4;
   const [dx,offset,len,mid,end,width,spread]=[
     [-.0305,.09,.039,.0245,.0195,.0109,-.124],
@@ -79,6 +133,13 @@ function finger(r,hand,s,id,i){
     [-end*.63,w*.732,w*.743,0,.0005],[-end*.86,w*.59,w*.61,0,.0005,.98],
     [-end*.96,w*.403,w*.467,0,.0004,.95],[-end,0,0,0,0,.91]
   ],'y',.9,r.low?7:10);
+  if(gloved){
+    // A hard knuckle and a seam on the flexible, padded glove.
+    r.form(a,uniform.rib,0,-len*.45,-w*.84,w*.78,len*.39,w*.34,.64,8,4);
+    if(!thumb&&uniform===uniforms.armor)
+      r.form(a,accent,0,-len*.5,-w*1.16,w*.43,.0016,.0008,.75,8,4);
+    return {a,b,c,spread,thumb,i};
+  }
   // A curved nail bed follows the distal joint.
   r.form(c,nail,0,-end*.60,-w*.667,w*(thumb?.57:.515),end*.31,w*.08,.81,r.low?6:10,5);
   if(!r.low&&!thumb){
@@ -94,12 +155,14 @@ function finger(r,hand,s,id,i){
   return {a,b,c,spread,thumb,i};
 }
 
-function buildLimb(r,s){
+function buildLimb(r,s,uniform){
+  const {skin}=uniform;
   const id=s<0?'L':'R';
   const upper=r.bone(r.base,id+'Arm',s*.188,-.201,.044);
   const fore=r.bone(upper,id+'Forearm',0,-UPPER_ARM,0);
   const hand=r.bone(fore,id+'Hand',0,-FOREARM,0);
-  sleeve(r,upper,fore,hand,s);
+  sleeve(r,upper,fore,hand,s,uniform);
+  trim(r,fore,hand,uniform);
   // In bind space -Y is toward the finger tips and -Z is the back of the hand.
   r.loft(hand,skin,[
     [.017,.032,.022,0,0,.74,fore,.78],[.002,.034,.022,0,0,.89,fore,.41],
@@ -109,17 +172,18 @@ function buildLimb(r,s){
     [-.098,.031,.005,-s*.007,0,.79],[-.098,0,0]
   ],'y',.757,r.low?14:22);
   r.form(hand,skin,-s*.027,-.045,.009,.017,.028,.015,1,12);
-  const digits=[0,1,2,3,4].map(i=>finger(r,hand,s,id,i));
+  const digits=[0,1,2,3,4].map(i=>finger(r,hand,s,id,i,uniform));
   return {s,upper,fore,hand,digits};
 }
 
 const aim=new Vector3(),pole=new Vector3(),goal=new Quaternion(),e=new Euler();
 const axis=new Vector3(0,1,0),pronate=new Quaternion();
 
-export function makeViewArms(quality){
+export function makeViewArms(quality,id='blade'){
+  const uniform=uniforms[id];
   const r=new Atelier('viewArms',quality);
-  const limbs=sides.map(s=>buildLimb(r,s));
-  r.root.name='First-person • slipstream';
+  const limbs=sides.map(s=>buildLimb(r,s,uniform));
+  r.root.name='First-person • '+id;
   const pose=({f,camera,reduced})=>{
     const a=f.flow,motion=reduced?0:1,t=f.time;
     // Settle out of frame *before* hiding the mesh. Keep the path ahead
@@ -154,13 +218,14 @@ export function makeViewArms(quality){
       goal.setFromEuler(e).multiply(pronate.setFromAxisAngle(axis,twist));
       lockRotation(hand,null,upper,fore,goal);
       for(const {a,b,c,spread,thumb,i} of digits){
-        const curl=.093+.084*(1-push)+.036*i+.016*motion*sin(t*4.58+i+s);
+        // Open palms for gliding, a firmer closed grip for the pilot.
+        const curl=(id==='pilot'?.69:id==='armor'?.23:.093)+.084*(1-push)+.036*i+.016*motion*sin(t*4.58+i+s);
         if(thumb){
           a.rotation.set(-.13-.18*(1-active),s*1.03,s*(spread+.12*(1-push)),'ZXY');
           b.rotation.set(-.23,-s*.13,s*.365);
           c.rotation.set(-.19,s*.044,s*.159);
         }else{
-          a.rotation.set(.089-curl*.69,0,s*spread*(.96+.73*push),'ZXY');
+          a.rotation.set(.089-curl*.69,0,s*spread*(id==='pilot'?.56:.96+.73*push),'ZXY');
           b.rotation.x=-curl*1.18;
           c.rotation.x=-curl*.74;
         }

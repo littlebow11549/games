@@ -31,6 +31,7 @@ const fs=`
 varying vec3 world,axis;
 varying vec4 road;
 varying vec3 info;
+uniform sampler2D skyline;
 ${globals}
 float ink(float x,float size,float footprint){
   return (1.-smoothstep(max(0.,size-footprint),size+footprint,x))*min(1.,(2.*size)/footprint);
@@ -50,7 +51,7 @@ void main(){
   }else{
     float salt=texture2D(panes,world.xz*.0092).a;
     col=vec3(.037,.044,.058)*(.7+.29*salt+.25*phase);
-    float rim=ink(shoulder,.32,dy);
+    float rim=ink(shoulder,.18,dy);
     float dash=smoothstep(.17,.24,abs(fract(u*.11)-.5));
     float split=ink(abs(v),.135,dy);
     float stripe=ink(abs(abs(v)-h*.51),.11,dy)*dash;
@@ -70,8 +71,14 @@ void main(){
       vec3 head=mix(vec3(1.,.061,.016),vec3(.83,.965,1.),step(0.,v));
       col+=vec3(.93,.69,.28)*split*fine;
       col+=vec3(.64,.663,.61)*(.38*rim+stripe*step(4.3,h))*fine;
-      col+=sodium*(.088+.26*pool)*intensity*(.28+.88*smoothstep(.08,.81,abs(v)/h));
-      col+=sodium*(.47+1.35*rise+.91*pool)*rim*intensity;
+      col+=sodium*(.021+.19*pool)*intensity*(.28+.88*smoothstep(.08,.81,abs(v)/h));
+      col+=sodium*(.16+.52*rise+.73*pool)*rim*intensity;
+      // Directional white arrows at the centre of the outer lanes.
+      float a=mod(sign(v)*u,62.)-31.;
+      float offset=abs(abs(v)-h*.73);
+      float arrow=max(ink(offset,.12,dy)*ink(abs(a+1.),1.5,dx),
+        ink(abs(offset-(2.-a)*.37),.17,dy)*ink(abs(a-1.),1.,dx));
+      col+=vec3(.44,.44,.42)*arrow*step(4.3,h)*fine;
       // Paired lamps move opposite ways. Keep traffic still for reduced motion.
       float period=25.+36.*phase;
       float travel=(u-sign(v)*clock*(7.+type*2.1))/period;
@@ -80,11 +87,17 @@ void main(){
       float lamps=ink(abs(lane-min(.64,h*.21)),.21,dy)*ink(x,1.12,dx);
       float glow=exp(-.13*x*x-.47*lane*lane);
       float fade=1.-smoothstep(4.,13.,max(dx,dy));
-      col+=head*(lamps*2.92+glow*.96)*fade*(.56+intensity);
+      float car=ink(lane,.89,dy)*ink(abs(x-2.),2.,dx);
+      vec3 paint=mix(vec3(.126,.152,.188),vec3(.54,.52,.46),step(.42,phase));
+      paint=mix(paint,vec3(.91,.47,.035),step(.82,phase));
+      col=mix(col,paint,car*fine);
+      col+=head*(lamps*2.2+glow*.52)*fade*(.56+intensity);
       col+=head*.043*intensity*(1.-fine);
     }
     if(rise<.5)col=mix(col,vec3(.082,.089,.11),smoothstep(1260.,2480.,dist)*.57);
   }
+  float occlusion=smoothstep(world.y+1.,world.y+18.,texture2D(skyline,world.xz/24576.+.5).r*510.);
+  col*=1.-.32*occlusion;
   gl_FragColor=vec4(col,1.);
   ${finish}
 }`;
