@@ -222,8 +222,18 @@ function toggleFavorite(g){
  renderGrid();$('live').textContent=text(adding?'favoriteAdded':'favoriteRemoved')+text(g.id);
  ($('grid').querySelector(`[data-favorite-id="${g.id}"]`)||document.querySelector('[data-filter=favorites]')).focus({preventScroll:true});
 }
-function matches(key){return games.filter(g=>key==='all'||(key==='favorites'?favorites.has(g.id):g.categories.includes(key)));}
-// GC-13.2: preserve reading order and allocate exactly one full row at a time.
+// GC-14: the collection below is dealt in a new order on every visit. It holds still while filtering, saving or changing language;
+// the featured rail above keeps ORDER.
+function shuffled(list,random=Math.random){
+ const deck=[...list];
+ for(let i=deck.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+ return deck;
+}
+let shelf=shuffled(games);
+// Coming back with the browser's Back button can restore the old page without running this file again.
+addEventListener('pageshow',e=>{if(e.persisted){shelf=shuffled(games);renderGrid();}});
+function matches(key){return shelf.filter(g=>key==='all'||(key==='favorites'?favorites.has(g.id):g.categories.includes(key)));}
+// GC-13.2: keep the dealt order and allocate exactly one full row at a time.
 function collectionSpans(count,cols){
  const pattern=cols===4?[3,3,4]:cols===3?[2,3,3]:[1,2,2];
  const spans=[];let row=0,remaining=count;
@@ -264,7 +274,7 @@ function renderGrid(){
       card.style.setProperty('--gc-'+size+'-span',String(span));
       if(span>1){card.dataset['wide'+size[0].toUpperCase()+size.slice(1)]='true';pic.append(el('source','',{media,srcset:WORLD[g.id].bg}));}
     }
-    if(pic.childElementCount){pic.append(image);scene.append(pic);}
+    if(pic.childElementCount){pic.append(image);scene.prepend(pic);} // backdrop stays behind the cut-out character
   }else if(g.id==='summit-limit'){
     const image=scene.querySelector('.art-bg'),pic=el('picture');
     pic.append(el('source','',{media:'(min-width:1001px)',srcset:WORLD[g.id].bg}),image);
