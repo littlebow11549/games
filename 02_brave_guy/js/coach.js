@@ -1,18 +1,18 @@
 // First-time battle lessons: one short hint at a time, remembered in the save once learned.
-// Steps with `done` stay until the player does the thing; the others show for a few seconds.
+// Actions are learned on success. Temporary prompts also hide while unavailable.
 export const LESSONS = [
-  { id: 'transform', when: c => c.canTransform && c.form !== 'brave' && c.courageFull, done: c => c.form === 'brave',
+  { id: 'transform', whileAvailable: true, when: c => c.canTransform && c.form !== 'brave' && c.courageFull, done: c => c.form === 'brave',
     text: ['勇氣集滿了！按「變身」。', 'Courage is full! Press Transform.', '勇気が満タン！「変身」を押そう。'],
     pc: ['勇氣集滿了！按空白鍵變身。', 'Courage is full! Press Space to transform.', '勇気が満タン！スペースキーで変身。'] },
-  { id: 'ult', when: c => c.ultReady, done: c => c.ultUsed,
+  { id: 'ult', whileAvailable: true, when: c => c.ultReady, done: c => c.ultUsed,
     text: ['氣集滿了！按發亮的大招鍵。', 'Qi is full! Tap the glowing ultimate button.', '気が満タン！光っている必殺技ボタンを押そう。'],
     pc: ['氣集滿了！按 F 放大招。', 'Qi is full! Press F for your ultimate.', '気が満タン！Fキーで必殺技。'] },
   { id: 'rescue', when: c => c.rescued,
     text: ['倒下時小天使會救你一次。愛心是剩下的次數。', 'The angel revives you when you fall. Hearts show the tries left.', '倒れると小天使が助けてくれる。ハートは残り回数。'] },
   { id: 'guilt', when: c => c.guilt >= .35,
     text: ['挨打會漲罪惡感（紫條）。集滿會爆發，震開周圍的敵人。', 'Taking hits builds Guilt (purple). When full it bursts and knocks enemies back.', 'ダメージを受けると罪悪感（紫）がたまる。満タンで爆発し、周りの敵を吹き飛ばす。'] },
-  { id: 'brave', when: c => c.form === 'brave',
-    text: ['變身中！綠條會慢慢減少，用完就變回來。快放招式！', 'Transformed! The green bar drains; when empty you change back. Use your skills!', '変身中！緑のゲージが切れると元に戻る。今のうちに技を使おう！'] },
+  { id: 'brave', whileAvailable: true, when: c => c.form === 'brave',
+    text: ['變身中！綠條會慢慢減少，歸零就會變回原來的樣子。', 'Transformed! You change back when the green bar runs out.', '変身中！緑のゲージがなくなると元の姿に戻るよ。'] },
   { id: 'hit', when: c => c.stage === 0, done: c => c.kills >= 3 || c.combo >= 5,
     text: ['點拳頭出拳，打倒小怪。', 'Tap the fist to punch the enemies.', '拳のボタンで攻撃。敵を倒そう。'],
     pc: ['按滑鼠左鍵出拳，打倒小怪。', 'Left click to punch the enemies.', '左クリックでパンチ！敵を倒そう。'] },
@@ -35,7 +35,10 @@ export function createCoach({ known, learn }) {
       if (notice) { notice.left -= dt; if (notice.left > 0) return notice.text; notice = null; }
       if (current) {
         left -= dt;
-        if (current.done ? current.done(c) : left <= 0) { learn(current.id); current = null; }
+        // A successful cast consumes the gauge. Count it before checking availability.
+        if (current.done?.(c)) { learn(current.id); current = null; }
+        else if (current.whileAvailable && !current.when(c)) current = null;
+        else if (!current.done && left <= 0) { learn(current.id); current = null; }
       }
       const next = LESSONS.find(l => !known(l.id) && l.when(c));
       // A more urgent lesson may interrupt; the interrupted one comes back later.

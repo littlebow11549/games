@@ -31,3 +31,11 @@ test('impact wave finishes inside the original gameplay radius',()=>{
  assert(worldScale*edge/2<=1);
  assert(worldScale*edge/2>.93);
 });
+
+test('HUD wave counts include reserves and arrivals but exclude death animations', () => {
+ const group = ['spawn','free','stun','dead'].map(state=>({state}));
+ assert.equal(hud.remainingInWave(['a','b'],group),5);
+ assert.equal(hud.remainingInWave([],group),3);
+ assert.equal(hud.remainingInWave(['a'],[{state:'dead'}]),1);
+ assert.equal(hud.remainingInWave([],[{state:'dead'}]),0);
+});

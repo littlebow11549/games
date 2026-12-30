@@ -41,3 +41,40 @@ test('a notice takes priority and expires', () => {
   assert.equal(coach.tick(base, 1), text);
   assert.notEqual(coach.tick(base, 1.5), text);
 });
+
+test('an unused ultimate hint disappears together with its button and can return', () => {
+  for (const touch of [true, false]) {
+    const { known, coach } = setup(['brave']);
+    const ready = { ...base, stage: 2, touch, form: 'brave', ultReady: true };
+    const lesson = LESSONS.find(l => l.id === 'ult');
+    const line = touch ? lesson.text : lesson.pc;
+    assert.equal(coach.tick(ready, .25), line);
+    // Silence and loss of transformation both make the action unavailable.
+    assert.equal(coach.tick({ ...ready, ultReady: false }, 0), null);
+    assert.equal(coach.tick(ready, 0), line);
+    assert.equal(coach.tick({ ...ready, form: 'normal', ultReady: false }, 30), null);
+    assert(!known.has('ult'));
+    assert.equal(coach.tick(ready, .25), line);
+    assert.equal(coach.tick({ ...ready, ultReady: false, ultUsed: true }, 0), null);
+    assert(known.has('ult'));
+    assert.equal(coach.tick(ready, 1), null);
+  }
+});
+
+test('a notice or an interrupted lesson does not pin stale transformation instructions', () => {
+  const { known, coach } = setup();
+  const normal = { ...base, stage: 2, canTransform: true };
+  const brave = { ...normal, form: 'brave' };
+  assert.equal(coach.tick({ ...normal, courageFull: true }, .25), LESSONS[0].text);
+  assert.equal(coach.tick(normal, .25), null);
+  assert(!known.has('transform'));
+  assert.equal(coach.tick(brave, .25), LESSONS.find(l => l.id === 'brave').text);
+  assert.equal(coach.tick(normal, 10), null);
+  assert(!known.has('brave'));
+  coach.tick({ ...brave, ultReady: true }, .25);
+  const notice = ['暫停', 'Pause', '一時停止'];
+  coach.notice(notice, 1);
+  assert.equal(coach.tick(normal, .25), notice);
+  assert.equal(coach.tick(normal, 1), null);
+  assert(!known.has('ult'));
+});

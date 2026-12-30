@@ -1,0 +1,11 @@
+{
+  "id": "brave-playtest-regression",
+  "date": "2026-12-30",
+  "title": "勇氣超人 BG-07.1 教學、暫停、重試與兩波路線實測",
+  "source": "勇氣超人 BG-07.1，Chromium 本機 playtest-regressions.cjs 及 rush-route.cjs 兩組標準輸出",
+  "use": "複驗技能失效、暫停返回、剩敵與重試起點、非必要字型失敗。瀏覽器評測模式包含開發跳轉，未逐關手打。",
+  "tags": "勇氣超人 game-qa game-engineering game-ui E60 教學 暫停 重試 斷線 字型 兩波 HUD",
+  "status": "原件",
+  "file": "asset.txt",
+  "sha256": "b868db13a8545adce4785726ff4be6eca0894bbc960553154b8c6af1283c9559"
+}

@@ -8,7 +8,7 @@ const {chromium} = require('playwright');
     page.setDefaultTimeout(90000); // Software WebGL may need to rebuild a map on restart.
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    const url=new URL('/02_brave_guy/play.html?dev=all&q=1',process.argv[2]||'http://127.0.0.1:8867');
+    const url=new URL('/02_brave_guy/play.html?dev=all&lang=zh-Hant&q=1',process.argv[2]||'http://127.0.0.1:8867');
     await page.goto(url.href);
     await page.waitForFunction(()=>window.__booted,null,{timeout:60000});
     await page.evaluate(()=>__dev.start('1-1'));
@@ -24,7 +24,7 @@ const {chromium} = require('playwright');
     await page.evaluate(()=>{__dev.clearWave();__game.step(65);});
     await el.waitFor({state:'visible'});
     const signal=await el.evaluate(e=>({text:e.textContent.trim(),angle:e.firstElementChild.style.rotate}));
-    assert.equal(signal.text,'前往第 2 段'); // route bends around the campus garden
+    assert.equal(signal.text,'前往第 2 波'); // route bends around the campus garden
     assert.ok(Math.abs(parseFloat(signal.angle))>25,'garden requires a turn, not an arrow through it');
     const marks=await page.evaluate(()=>{
       const r=__game.hero.visual.root.parent.getObjectByName('Guide | floor chevrons');
@@ -42,13 +42,7 @@ const {chromium} = require('playwright');
     await el.waitFor({state:'hidden'});
     await page.evaluate(()=>{__dev.clearWave();__game.step(65);});
     await el.waitFor({state:'visible'});
-    assert.equal((await el.textContent()).trim(),'前往第 3 段');
     assert.equal(await page.evaluate(()=>__game.game.wave),1,'must leave the second combat area');
-    await go(648);
-    await page.waitForFunction(()=>__game.game.wave===2&&__dev.state().enemies>0);
-    assert.equal(await el.isHidden(),true,'the third horde hides the route prompt');
-    await page.evaluate(()=>{__dev.clearWave();__game.step(65);});
-    await el.waitFor({state:'visible'});
     assert.equal((await el.textContent()).trim(),'往前挑戰守關者');
     await go(470);
     await page.waitForFunction(()=>Math.abs(parseFloat(document.querySelector('#route-guide svg').style.rotate)) < 22);

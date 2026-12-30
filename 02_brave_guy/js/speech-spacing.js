@@ -3,7 +3,7 @@
 // the hero, so crowded fights keep the player character readable.
 export const TAUNT_BOX = { w: 170, h: 46 };
 
-const overlaps = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+export const overlaps = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
 
 export function bubbleRect(anchor, box = TAUNT_BOX, pad = 6) {
   return { left: anchor.x - box.w / 2 - pad, right: anchor.x + box.w / 2 + pad, top: anchor.y - box.h - pad, bottom: anchor.y + pad };

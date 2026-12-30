@@ -185,7 +185,7 @@
     }
    ],
    "manual": [
-    "musou-wave.cjs（瀏覽器）",
+    "musou-wave.cjs、rush-route.cjs（瀏覽器）",
     "新玩家試玩（需真人）"
    ]
   },
@@ -262,7 +262,8 @@
     }
    ],
    "manual": [
-    "三語擠字、觸控區、安全區尚無腳本"
+    "playtest-regressions.cjs（瀏覽器）驗證暫停重試、大招提示及三語重試畫面",
+    "其餘三語擠字、觸控區及安全區需看實畫"
    ]
   },
   "11": {
@@ -297,6 +298,7 @@
     }
    ],
    "manual": [
+    "playtest-regressions.cjs（瀏覽器）模擬日文字型請求拒絕及懸置",
     "真機幀率（需真機）"
    ]
   },

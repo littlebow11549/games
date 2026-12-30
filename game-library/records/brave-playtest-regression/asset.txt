@@ -1,0 +1,25 @@
+PASS restart cancel by touch and Escape, resume and confirmed restart
+PASS silence, recovery, transformation expiry and unlearned ultimate
+PASS three boss retry messages, restart back at the beginning and isolated save
+PASS boot and skip en offline font requests 0
+PASS boot and skip zh-Hant offline font requests 0
+PASS boot and skip ja offline font requests 1
+PASS boot and skip ja stalled font requests 1
+PASS 1-0 story
+PASS 1-1 folaidiKing
+PASS 1-2 qian
+PASS 1-3 lan
+PASS 1-4 nightmare
+PASS 2-1 midKing
+PASS 2-2 hell
+PASS 3-0 story
+PASS 3-1 kabanKing
+PASS 3-2 duo
+PASS 3-3 lanMgr
+PASS 3-4 ganqiaoFull
+PASS 3-6 qianBiz
+PASS 3-7 jiamangKing
+PASS 3-5 guan
+PASS 4-1 direct duel
+PASS 4-1 restart
+PASS 1-1 folaidiKing

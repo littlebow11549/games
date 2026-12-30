@@ -48,10 +48,10 @@ import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeigh
 import { makeBurstAura } from './burst-aura.js?v=20261227rush1';
 import { findDeadEnds } from './dead-ends.js?v=20261226duo';
 import { placeSpeech } from './speech-layout.js?v=20261226duo';
-import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261226duo';
+import { speechSlotFree, heroRect, bubbleRect, overlaps } from './speech-spacing.js?v=20261230qa1';
 import { createSecretToggle } from './secret-toggle.js?v=20261226duo';
 import { createJourneyRestart } from './journey-restart.js?v=20261227rush1';
-import { createCoach } from './coach.js?v=20261226duo';
+import { createCoach } from './coach.js?v=20261230qa1';
 import { createProgressReset } from './progress-reset.js?v=20261227rush1';
 import { preloadImages, prepareGameplay, gameplayIsReady, waitForArtwork, preloadLanguage, warmCharacterTitles } from './loading.js?v=20261227rush1';
 // 勇氣超人 遊戲底層：關卡流程（14 關）、兩種型態、四條計量、拳頭與氣功、變身、守關者招式庫、三層死亡保險。
@@ -74,7 +74,7 @@ import { ImpactFeel } from './glow/impact-feel.js?v=20261227rush1';
 import { GuestArts, HOLD } from './glow/guest-arts.js?v=20261229nowing1';
 import { CourageArts, glowOn, placeCourageBeam } from './glow/courage-arts.js?v=20261227rush1';
 import { Fx } from './fx.js?v=20261227rush1';
-import { revealMobHealth } from './battle-readability.js?v=20261226duo';
+import { revealMobHealth, remainingInWave } from './battle-readability.js?v=20261230qa1';
 import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261226duo';
 import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261228uiart3';
 import { createCinematics } from './cinematics.js?v=20261230story3';
@@ -429,13 +429,15 @@ function rushTitle(k) {
   const n=(k+1)+'/'+game.waves.length;
   return tr('第 '+n+' 波','Wave '+n,'第'+n+'波');
 }
-function rushObjective(){
+function remainingLabel(n) {
+  return tr('剩 '+n+' 隻', n+' left', '残り'+n+'体');
+}
+function rushObjective(remaining){
   const done=rushRoute.progress.cleared;
   if(done===rushRoute.progress.total)return tr('前往挑戰守關者','Face the boss','ボスのもとへ');
   const label=rushTitle(done);
   if(game.wave<done)return tr('前往第 '+(done+1)+' 波','Head to wave '+(done+1),'第'+(done+1)+'波へ');
-  const remaining=game.queue.length+enemies.reduce((n,e)=>n+(e.state!=='dead'?1:0),0);
-  return label+tr(' · 剩 '+remaining,' · '+remaining+' left',' · 残り'+remaining+'体');
+  return label+' · '+remainingLabel(remaining ?? remainingInWave(game.queue,enemies));
 }
 let routeGuide = null, routeRibbon = null;
 const routeHeading = new THREE.Vector3(), routeEnd = new THREE.Vector3();
@@ -473,6 +475,33 @@ function updateRouteGuide(blocked = false) {
   const to = screenPos(routeEnd.copy(hero.pos).addScaledVector(direction,2.5));
   const deg = Math.round(Math.atan2(to.x-from.x,from.y-to.y)*180/Math.PI);
   if (arrow.style.rotate !== deg+'deg') arrow.style.rotate = deg+'deg';
+}
+// Keep route directions readable when the companion speaks. The floor arrows
+// remain active even if a short screen has no space for a second text panel.
+function placeRouteLabel() {
+  const el = $('route-guide');
+  if (el.hidden) return;
+  const bubble = $('angel-bubble'), coach = $('coach');
+  let shift = '', visibility = '';
+  if (!bubble.hidden || !coach.hidden) {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    // Offsets give the original center anchor, independent of the previous shift.
+    const x = el.offsetLeft - w/2, y = el.offsetTop;
+    const home = {left:x, top:y, right:x+w, bottom:y+h};
+    const messages = [bubble, coach].filter(e=>!e.hidden).map(e=>e.getBoundingClientRect());
+    if (messages.some(r=>overlaps(home,r))) {
+      const q = document.querySelector('.quest').getBoundingClientRect();
+      // A persistent lesson can sit below the quest. Leave the lower half for
+      // the hero and controls, even with a long translation or expanded quest.
+      const top = Math.max(q.bottom, coach.hidden ? 0 : coach.getBoundingClientRect().bottom) + 3;
+      const slot = {left:q.left, top, right:q.left+w, bottom:top+h};
+      const obstacles = [...messages, $('minimap').getBoundingClientRect(), $('btn-view').getBoundingClientRect()];
+      if (slot.bottom <= innerHeight / 2 && !obstacles.some(r=>overlaps(slot,r))) shift = `${q.left-x}px ${top-y}px`;
+      else visibility = 'hidden';
+    }
+  }
+  if (el.style.translate !== shift) el.style.translate = shift;
+  if (el.style.visibility !== visibility) el.style.visibility = visibility;
 }
 let maze = null; // 這一關的迷宮（教學關與黑影單挑沒有）
 const navTmp = new THREE.Vector3();
@@ -802,13 +831,15 @@ async function pickBoon(at) {
   takeBoon(b, id, at); writeSave(); input.takeActions(); input.keys.clear();
 }
 function startStage(index, character=null) {
-  routeGuide = null;
-  game.walkTest=false;
   if(((save.rounds||0)>=3||save.secretCharacters.length>0)&&character===null){
     if(rosterPicker.open)return;
     const wasPaused=game.paused;game.paused=true;audio.stopLoops();input.takeActions();input.held.clear();input.resetMovement();
     return rosterPicker.choose(hero.character||'brave',save.rounds,save.secretCharacters).then(id=>{game.paused=wasPaused;input.takeActions();input.held.clear();input.keys.clear();if(id)return startStage(index,id);if(game.phase==='over'&&$('overlay').hidden)showMenu();});
   }
+  // A cancelled character choice leaves the current fight and its pause menu intact.
+  if (!$('pause-menu').hidden) setPaused(false);
+  routeGuide = null;
+  game.walkTest=false;
   hero.character=ROSTER[character]&&characterUnlocked(character,save.rounds,save.secretCharacters)?character:'brave';
   input.resetMovement();
   const selectedCharacter=hero.character;
@@ -1156,10 +1187,14 @@ function updateHud() {
   textIfChanged('rescue-n', hearts);
   const rescueLabel=$('rescue').querySelector('span'),rescueText=tf('{0}救援',t(supportName()));if(rescueLabel.textContent!==rescueText)rescueLabel.textContent=rescueText;
   const inRush=rushRoute && !game.bossSpawned && !game.walkTest;
-  if(inRush)textIfChanged('quest-wave',rushObjective());
+  const activeWave = !game.walkTest && !game.bossSpawned && game.wave >= 0 &&
+    (!rushRoute || game.wave === rushRoute.progress.cleared);
+  const remaining = activeWave ? remainingInWave(game.queue, enemies) : 0;
+  if(inRush)textIfChanged('quest-wave',rushObjective(remaining));
   const segment=inRush && rushRoute.progress.cleared<rushRoute.progress.total ? `<strong>${rushTitle(rushRoute.progress.cleared)}</strong>` : '';
   const rescues=segment && game.rescues>=3 ? '♥×'+game.rescues : hearts;
-  const miniHTML = `<b>${stage().id}</b>${segment}<span>✊ ${game.kills}</span><i>${rescues}</i>`;
+  const miniCount = remaining > 0 && remaining <= 5 ? remainingLabel(remaining) : '✊ '+game.kills;
+  const miniHTML = `<b>${stage().id}</b>${segment}<span>${miniCount}</span><i>${rescues}</i>`;
   if ($('quest-mini').innerHTML !== miniHTML) $('quest-mini').innerHTML = miniHTML; // 收合時只顯示這一行
   $('btn-lock').hidden = false;
   $('btn-cycle-lock').hidden = false;
@@ -1190,8 +1225,8 @@ function updateHud() {
       if (a === 'skill1') { const again = hero.cds.again > 0; btn.classList.toggle('again', again); if (again) { btn.style.setProperty('--cd', '0turn'); attrIfChanged(btn, 'data-again', tr('再衝', 'AGAIN', 'もう一度')); } }
     } else if (a === 'ult') {
       btn.style.setProperty('--qi', `${hero.qi / GAUGE.qiMax}turn`);
-      btn.classList.toggle('locked', !brave || !game.abilities.has('ult'));
-      btn.classList.toggle('ready', brave && game.abilities.has('ult') && hero.qi >= GAUGE.qiMax);
+      btn.classList.toggle('locked', !brave || !game.abilities.has('ult') || hero.silenceT > 0);
+      btn.classList.toggle('ready', ultimateReady());
     } else if (a === 'transform') {
       const ready=guest()?!game.final&&hero.guilt>=hero.guiltMax&&!(hero.guestBurstT>0):!brave&&canTransform()&&hero.courage>=GAUGE.courageMax;
       btn.classList.toggle('ready',ready);btn.classList.toggle('locked',!ready);
@@ -1238,6 +1273,7 @@ function updateHud() {
     placeSpeech(b, p);
     clearTauntsUnder(b.getBoundingClientRect()); // the bubble follows the angel after taunts were placed
   }
+  placeRouteLabel();
 }
 
 // ---------- 新手提示 ----------
@@ -1246,14 +1282,23 @@ const coach = createCoach({
   known: id => save.tips.includes(id),
   learn: id => { if (!save.tips.includes(id)) { save.tips.push(id); writeSave(); } },
 });
-let coachAt = 0;
-function updateCoach() {
-  if (game.time < coachAt && game.time > coachAt - 1) return; // four times a second is enough
-  const dt = .25; coachAt = game.time + dt;
+function ultimateReady() {
+  return hero.form === 'brave' && game.abilities.has('ult') && hero.qi >= GAUGE.qiMax &&
+    !(hero.silenceT > 0) && !guestCombat.ultActive;
+}
+let coachAt = 0, lastUltReady = false;
+function updateCoach(force = false) {
+  const ultReady = ultimateReady();
+  // Refresh immediately when the button changes, without advancing notice timers.
+  const due = game.time >= coachAt || game.time <= coachAt - 1;
+  if (!due && !force && lastUltReady === ultReady) return;
+  lastUltReady = ultReady;
+  const dt = due ? .25 : 0;
+  if (due) coachAt = game.time + dt;
   const line = guest() || game.final ? coach.tick({ stage: 99 }, dt) : coach.tick({
     stage: game.stage, touch: touchUi, form: hero.form, kills: game.kills, combo: game.combo, perfects: game.perfects, dodges: game.dodges,
     canTransform: canTransform(), courageFull: hero.courage >= GAUGE.courageMax, guilt: hero.guilt / hero.guiltMax,
-    rescued: game.rescues < D().rescues, ultReady: hero.form === 'brave' && game.abilities.has('ult') && hero.qi >= GAUGE.qiMax,
+    rescued: game.rescues < D().rescues, ultReady,
     ultUsed: game.ultUsed, enemyNear: Boolean(nearestEnemy(6)),
   }, dt);
   const el = $('coach');
@@ -3298,7 +3343,20 @@ function endGame(win) {
   guestCombat.clear();nightmareBossSkills.clear();
   audio.stopCelebration();game.fails++;game.phase='cinematic';game.paused=false;audio.stopLoops();input.takeActions();$('hud').hidden=true;
   cinematics.defeat(()=>{game.phase='over';game.bgm=null;audio.playBgm(audio.tracks.bgm_defeat?'bgm_defeat':null);
-    showOverlay({outcome:'defeat',title:'倒 下',text:()=>`${stage().id}　${t(stage().name)}`,note:()=>tr('只要還願意站起來，這就不是結局。','If you stand up again, this is not the end.','もう一度立ち上がれば、これで終わりじゃない。'),btn:()=>tr('我不甘心，我還要再試一次','I WILL NOT GIVE UP. LET ME TRY AGAIN.','諦めたくない。もう一度挑戦する！'),easy:game.fails>=2&&diff>0});
+    const bossRetry = game.bossSpawned;
+    const hasWaves = game.waves.length > 0;
+    showOverlay({
+      outcome:'defeat', title:'倒 下', text:()=>`${stage().id}　${t(stage().name)}`,
+      note:()=>{
+        if (!bossRetry) return tr('只要還願意站起來，這就不是結局。','If you stand up again, this is not the end.','もう一度立ち上がれば、これで終わりじゃない。');
+        return hasWaves
+          ? tr('重試會從本關第 1 波開始。','Retrying takes you back to wave 1.','このステージの第1波からやり直します。')
+          : tr('重試會從頭開始這場王戰。','Retrying restarts the boss fight.','ボス戦の最初からやり直します。');
+      },
+      btn:()=>bossRetry ? tr('從頭再戰一次！','Restart stage','もう一度挑戦！')
+        : tr('我不甘心，我還要再試一次','I WILL NOT GIVE UP. LET ME TRY AGAIN.','諦めたくない。もう一度挑戦する！'),
+      easy:game.fails>=2&&diff>0
+    });
   },{short:game.fails>=2});
 }
 
@@ -3801,7 +3859,14 @@ function frame(now) {
 
 // ---------- 啟動 ----------
 
+function warmJapaneseFont() {
+  // Japanese text is also drawn into canvas textures. Start early, but let CSS
+  // and canvas fall back locally even if this optional font never responds.
+  if (lang === 'ja') document.fonts?.load?.('900 64px "BG JP"', 'バカ！あっち行って！黙りなさい！近寄らないで！').catch(() => {});
+}
+
 async function boot() {
+  warmJapaneseFont();
   async function loadManifest(){
   try {
     const url = new URLSearchParams(location.search).get('manifest') || 'assets/manifest.json?v=20261208roster';
@@ -3823,8 +3888,6 @@ async function boot() {
   const loaded = await Promise.all(models.map(([kind, cfg]) => loadModel(kind, cfg).then((r) => { progress(91 + (++got / models.length) * 4, tf('載入角色模型 {0}/{1}', got, models.length)); return r; })));
   const ok = loaded.filter(Boolean).length;
 
-  await document.fonts.load('900 64px "BG JP"','バカ！あっち行って！黙りなさい！近寄らないで！');
-  await document.fonts.ready;
   game.stage = firstOpenStage();
   game.abilities = stageAbilities(game.stage);
   resetHero();
@@ -4088,6 +4151,7 @@ function updatePauseGuide(){
   textIfChanged('pm-guide-counter',tr('看到攻擊預警，先閃離範圍。完美閃避後的 3 秒是反擊時機。','Dodge out of marked attacks. A perfect dodge opens a three-second window to counter.','攻撃予告を見たら範囲外へ。ジャスト回避の後、3秒間が反撃のチャンス。'));
 }
 function refreshLang() {
+  warmJapaneseFont();
   renderViewButton();
   updatePauseGuide();
   preloadLanguage(lang); // 切語言後背景補載該語言字藝
@@ -4118,7 +4182,7 @@ function refreshLang() {
     } else if (!game.bossSpawned) {
       $('quest-wave').textContent = rushRoute ? rushObjective() : t(st.sub);
     }
-    positionCoach();
+    if (game.phase === 'playing') updateCoach(true);
     placeSkillCallouts($('skill-announcements'));
     if (dialog) showLine();
   }
@@ -4160,7 +4224,7 @@ function renderQuality() {
   box.setAttribute('aria-label', label.textContent);
 }
 $('pm-resume').addEventListener('click', () => { audio.sfx('ui_confirm'); setPaused(false); });
-$('pm-restart').addEventListener('click', () => { audio.sfx('ui_confirm'); setPaused(false); startStage(game.stage); });
+$('pm-restart').addEventListener('click', () => { audio.sfx('ui_confirm'); startStage(game.stage); });
 $('pm-menu').addEventListener('click', () => { audio.sfx('ui_back'); setPaused(false); showMenu(); });
 addEventListener('keydown', (e) => { if ((e.code === 'Escape' || e.code === 'KeyP') && !e.repeat && !dialog && (game.phase === 'playing')) setPaused(!game.paused); });
 $('dialog').addEventListener('pointerdown', (e) => { e.preventDefault(); advanceDialog(e.target.id === 'dlg-skip'); });
