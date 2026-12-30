@@ -17,3 +17,15 @@
 **貼到新對話**
 
 > 接手 littlebow11549/games 的 04_idle_party《星之旅途》。先核對公開遊戲版本 R6 及帳號狀態 active，再讀 docs/handoffs/2026-12-21-star-journey-r6.md 與 2026-12-15-star-journey-tasks.md。R6 已按指示提前發行，後續工單重新累積。用版本號紀錄，保留玩家進度及前十組既有獎勵。時代熱與 Aphason 等待玩家決定正式開放時間。
+
+## 29g-1
+
+2026-12-30 候選。沿用 R6 首十組的登記名次。進入遠征後在非操作區按住 5 秒，確認「補充星石」才加 500,000，重新長按可再次補充。第 11 組起、評測、唯讀與舊裝置無法使用。標題的舊評測手勢保留。無重置、無正式派石、未公開發行。
+
+- stones_director 指派並審核。中央承辦工程部與介面部，stones_qa 獨立複核。分支 codex/star-journey-29g1，前端 2640e129。共用技能庫 15a9971，採 T07、T08、T12，重用既有[勇氣超人長按](../../02_brave_guy/js/secret-toggle.js)、[交易確認](../../04_idle_party/js/transaction-confirm.js)、[雲存檔](../../04_idle_party/js/cloud-save.js)及[手勢入口](../../04_idle_party/js/pioneer-hold.js)。本次無新增外部原件。
+- 帳號服務獨立工作樹 sj-refill-worker，codex/test-stone-refill 172f5bb，基於 cca13ae。私有備份在工作區 outputs/29g-1-worker.bundle。下版須先核對現行服務、合入並發行此服務變更，再發布遊戲。保留現有資料庫及版本。沿用 PUT /me/save 送 pioneer_refill 動作，服務從儲存的名次、目前寫入權與存檔版本判斷，從雲存檔加固定額。通用存檔仍沿用原設計，未改為整個錢包逐筆由伺服器核帳。
+- 服務測試 25/25，前端 Node 10/10。[隔離 Chromium 與 SQLite 驗收](../../04_idle_party/tools/pioneer-refill-test.py)用 python3 04_idle_party/tools/pioneer-refill-test.py ../sj-refill-worker。測完長按、誤觸、觸控、取消、確認、拒寫、收據中斷、重新登入與第 11 組。r4-account-e2e.py --takeover 驗換機及第三台登入。320×568、390×844、1280×800 畫面檢查，已修首次按住失焦與星石單位折行。尚未在實體手機或正式帳號試領。
+
+**貼到新對話**
+
+> 接手《星之旅途》29g-1，讀預設分支 AGENTS、game-library/README、最新交接，再看 codex/star-journey-29g1 的 docs/handoffs/2026-12-21-star-journey-r6.md。延用 T07、T08、T12 及先前驗收。下版累積 1／10，尚未發布。先核對帳號服務 172f5bb 與前端 2640e129，保留玩家進度。
