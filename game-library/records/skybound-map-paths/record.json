@@ -1,0 +1,11 @@
+{
+  "id": "skybound-map-paths",
+  "date": "2026-12-30",
+  "title": "天際行者｜台北 3 公尺步道與巷道圖層",
+  "source": "https://github.com/littlebow11549/games/blob/73cd130490535ff1a4b788b73a4fa7b05abc4901/05_skybound_riders/assets/runtime/models/skybound_riders_map01_paths.bin",
+  "use": "M57。SR-06.4。測試版投影街道細節與植栽分布，其他遊戲需另作地理投影並保留授權。© OpenStreetMap contributors，ODbL 1.0。地勢 Mapzen Terrain Tiles / USGS SRTM。",
+  "tags": "天際行者 台北 3D 城市 街廓 影片 角色 HUD VIS02 LIB-01 飛行 QA",
+  "status": "筆記",
+  "file": "",
+  "sha256": ""
+}

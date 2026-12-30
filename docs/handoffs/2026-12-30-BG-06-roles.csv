@@ -2,7 +2,7 @@
 學生,10,attack2,9.414,attack1,3.532,0,0
 上班族,10,run,6.344,attack2,3.764,0,0
 勇氣超人,15,skill3,3.159,skill3,3.159,0,0
-惡夢超人,16,attack2,8.682,hit,4.362,0,0
+惡夢超人,16,attack2,8.682,run,3.429,0,0
 小天使・可操作,13,skill2,12.58,burst,5.383,2,0
 小天使・支援,6,ult,9.586,ult,4.066,0,0
 學生英靈,7,ult,11.829,ult,5.927,1,0
@@ -16,18 +16,18 @@
 假忙森主管,11,alternate,23.54,alternate,7.076,7,0
 佛賴弟,12,alternate,11.855,skill1,5.117,1,0
 佛賴弟王,12,skill1,14.571,skill1,7.707,3,0
-加班鬼,7,alternate,12.431,attack,8.064,2,0
-加班鬼王,10,kabanSlam,4.423,kabanSlam,4.423,0,0
+加班鬼,7,alternate,12.431,alternate,6.286,2,0
+加班鬼王,10,kabanSlam,4.423,attack,4.46,0,0
 錢大姐,9,skill1,3.476,skill1,3.476,0,0
-錢經理,8,officeSummon,6.875,officeSummon,6.875,0,0
-藍教頭,9,skill1,7.376,skill1,6.684,0,0
-藍經理,9,officeWhistle,6.123,officeWhistle,6.123,0,0
-地獄超人,18,attack2,5.11,skill3,4.932,0,0
+錢經理,8,officeSummon,6.875,officeSummon,3.728,0,0
+藍教頭,9,skill1,7.376,skill1,4.341,0,0
+藍經理,9,officeWhistle,6.123,officeHeal,5.748,0,0
+地獄超人,18,attack2,5.11,hellRush,4.206,0,0
 新雞,8,hit,5.519,hit,5.519,0,0
 冠老闆,8,guanDive,4.989,guanDive,4.989,0,0
 八卦蛇,8,hit,2.671,hit,2.671,0,0
 俊熊・校園,3,attack,3.819,attack,3.819,0,0
 俊熊・職場,3,attack,3.168,attack,3.168,0,0
-夢魘超人,18,wave,6.443,wave,6.443,0,0
-夢魘超人・最終型態,18,run,6.943,run,6.943,0,0
+夢魘超人,18,wave,6.443,attack2,2.642,0,0
+夢魘超人・最終型態,18,run,6.943,finalQuake,2.341,0,0
 惡夢超人・1-4 首領另測,15,attack2,8.712,attack3,2.739,0,0

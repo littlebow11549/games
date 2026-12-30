@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r5-roster",
+  "date": "2026-12-30",
+  "title": "天際行者｜五人選角介面、飛行軌跡與測試紀錄",
+  "source": "https://github.com/littlebow11549/games/blob/73cd130490535ff1a4b788b73a4fa7b05abc4901/05_skybound_riders/tests/roster.cjs",
+  "use": "M61。SR-05.4、08.3。三語入口及直橫兩種構圖測試，對照角色、儀表和 240 幀輸入。© OpenStreetMap contributors，ODbL 1.0。地勢 Mapzen Terrain Tiles / USGS SRTM。",
+  "tags": "天際行者 台北 3D 城市 街廓 影片 角色 HUD VIS02 LIB-01 飛行 QA",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "51e63e88f1850f13c3fb155b4d52f0a566f6bb951aa677ef66a12475ba8384fc"
+}

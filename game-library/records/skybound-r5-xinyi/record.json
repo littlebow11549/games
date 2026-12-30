@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r5-xinyi",
+  "date": "2026-12-30",
+  "title": "天際行者｜信義俯衝 6 秒",
+  "source": "https://github.com/littlebow11549/games/blob/73cd130490535ff1a4b788b73a4fa7b05abc4901/05_skybound_riders/tests/taipei-film.cjs",
+  "use": "M59。SR-06.4。第一人稱 3.6 秒近距離玻璃帷幕與手臂。15 fps 固定取樣，不能當實機幀率。© OpenStreetMap contributors，ODbL 1.0。地勢 Mapzen Terrain Tiles / USGS SRTM。",
+  "tags": "天際行者 台北 3D 城市 街廓 影片 角色 HUD VIS02 LIB-01 飛行 QA",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "fc26c512179001a8d9caaa2a92b67af170fb978f30c752e10d4f705d50dce1f3"
+}

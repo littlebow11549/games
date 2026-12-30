@@ -1,4 +1,4 @@
-import {relaxBand,freeGloves} from './skin-seams.js?v=20261230attack1';
+import {relaxBand,freeGloves} from './skin-seams.js?v=20261230attack3';
 // On these four bind poses the hands rest against clothing. Some vertices have
 // weights from both surfaces. Separate the two sleeves below the elbows before
 // normalizing their weights. Never edit the GLB or the geometry used by an NPC.
@@ -17,7 +17,7 @@ function skinCopy(T, geometry) {
 
 // A height band separates touching surfaces while keeping UV seam duplicates
 // together. Use the bind pose so the result is independent of the first frame.
-function regions(T, mesh, box, top) {
+function regions(T, mesh, box, top, bottom=.36) {
   const {position, skinIndex, skinWeight} = mesh.geometry.attributes;
   const height = box.max.y-box.min.y;
   const parent = new Int32Array(position.count).fill(-1);
@@ -35,7 +35,7 @@ function regions(T, mesh, box, top) {
   for (let i = 0; i < position.count; ++i) {
     point.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
     const level = (point.y - box.min.y) / height;
-    if (level < .36 || level >= top) continue;
+    if (level < bottom || level >= top) continue;
     // A numeric seam key avoids thousands of allocations per character.
     point.multiplyScalar(1e5 / height).round();
     const key = (point.x * 131072 + point.y) * 131072 + point.z;
@@ -319,13 +319,48 @@ export function prepareStrideSkin(T, model, kind, box) {
 
 // Height ranges in these bind poses cover the glove/thigh junction,
 // wing roots and forepaws respectively. Boss variants share this cache.
+// A distributed stretch across dozens of small faces can evade a peak-edge
+// test. Remove thigh influences from physically separate gloves (and vice
+// versa) even for characters whose animation does not exceed the threshold.
+const cuffs={incubus_final:.59,incubus:.60,hell:.59,
+  lan_manager:.58,lan_school:.52,qian_manager:.53};
+function cleanCuffs(T,mesh,copy,box,kind) {
+  const {large,side}=regions(T,{geometry:copy,skeleton:mesh.skeleton,matrixWorld:mesh.matrixWorld},box,cuffs[kind],kind==='incubus_final'?.05:.28);
+  const {skinIndex:j,skinWeight:w}=copy.attributes;
+  const hips=mesh.skeleton.bones.findIndex(b=>b.name==='Hips');
+  const scarf=kind==='incubus_final' ? mesh.skeleton.bones.findIndex(b=>b.name==='Scarf') : -1;
+  const point=new T.Vector3();
+  for(const group of large){
+    // Two loose tails sit behind the armour and run almost to the boots.
+    // Keep their full length on the scarf joint instead of the moving thigh.
+    if(scarf>=0 && group.vertices.every(i=>
+      point.fromBufferAttribute(copy.attributes.position,i).applyMatrix4(mesh.matrixWorld).z<0)){
+      for(const i of group.vertices){j.setXYZW(i,scarf,0,0,0);w.setXYZW(i,1,0,0,0);}
+      continue;
+    }
+    const ratio=group.weight/group.vertices.length;
+    const arm=Math.abs(ratio)>.45?Math.sign(ratio):0;
+    const fallback=arm?mesh.skeleton.bones.findIndex((b,k)=>side[k]===arm && /Hand$/.test(b.name)):hips;
+    if(fallback<0)continue;
+    for(const i of group.vertices){
+      let total=0;
+      for(let k=0;k<4;k++) {
+        if(side[j.getComponent(i,k)]!==arm)w.setComponent(i,k,0);
+        total+=w.getComponent(i,k);
+      }
+      if(total>0)for(let k=0;k<4;k++)w.setComponent(i,k,w.getComponent(i,k)/total);
+      else {j.setXYZW(i,fallback,0,0,0);w.setXYZW(i,1,0,0,0);}
+    }
+  }
+}
 const bands={
-  jiasen:[.30,.67,12], jiamang:[.30,.67,12], kaban:[.29,.64,9],
+  incubus_final:[.32,.69,13],qian_manager:[.32,.65,6],incubus:[.35,.68,6],
+  jiasen:[.30,.67,12], jiamang:[.30,.67,12], kaban:[.29,.64,6], kabanKing:[.29,.64,12],
   folaidi:[.29,.63,9], angel:[.30,.90,9],
   student_spirit:[.35,.87,5], brave_spirit:[.35,.87,5],
   ganqiaoFull:[-.02,1.01,18],
-  lan_school:[.21,.74,3],
-  hell:[.30,.63,5],
+  lan_school:[.21,.74,12],lan_manager:[.30,.70,14],
+  hell:[.30,.68,15],
 };
 const fitted=new WeakMap();
 export function fitCostume(T,model,kind,box) {
@@ -335,8 +370,9 @@ export function fitCostume(T,model,kind,box) {
     const original=mesh.geometry;
     if(!fitted.has(original)){
       const copy=skinCopy(T,original);
-      const split=(kind==='jiasen'||kind==='jiamang') && freeGloves(T,mesh,copy,box,kind);
-      if(!split){
+      const split=(kind==='jiasen'||kind==='jiamang'||kind==='qian_manager'||kind==='kaban'||kind==='kabanKing') && freeGloves(T,mesh,copy,box,kind);
+      if(cuffs[kind] && (kind!=='qian_manager'||split))cleanCuffs(T,mesh,copy,box,kind);
+      else if(!split){
         copy.morphAttributes=original.morphAttributes;
         copy.morphTargetsRelative=original.morphTargetsRelative;
       }

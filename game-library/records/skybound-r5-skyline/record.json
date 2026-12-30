@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r5-skyline",
+  "date": "2026-12-30",
+  "title": "天際行者｜高空滑翔 5 秒",
+  "source": "https://github.com/littlebow11549/games/blob/73cd130490535ff1a4b788b73a4fa7b05abc4901/05_skybound_riders/tests/taipei-film.cjs",
+  "use": "M58。SR-06.4。女天使遠景與 2 秒地標尺度。15 fps 固定取樣，不能當實機幀率。© OpenStreetMap contributors，ODbL 1.0。地勢 Mapzen Terrain Tiles / USGS SRTM。",
+  "tags": "天際行者 台北 3D 城市 街廓 影片 角色 HUD VIS02 LIB-01 飛行 QA",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "e4e20762d91a465d69c93264cbe18981f5f7066aa7907fa90df2eca4d45fae75"
+}

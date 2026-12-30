@@ -82,6 +82,7 @@
 - [天際行者｜手機首屏，獨立直構圖，保留雙手和腳下高度](../game-library/records/skybound-hub-phone/record.json) · 筆記
 - [天際行者｜繁中透明字標，天際行者](../game-library/records/skybound-hub-zh/record.json) · 筆記
 - [天際行者｜銀白切面、深藍投影與兩翼水花字標參考](../game-library/records/skybound-logo-guide/record.json) · 待補原件
+- [天際行者｜台北 3 公尺步道與巷道圖層](../game-library/records/skybound-map-paths/record.json) · 筆記
 - [天際行者｜台北街廓與道路衍生資料庫](../game-library/records/skybound-map-streets/record.json) · 筆記
 - [天際行者｜台北盆地 32 公尺高程網格](../game-library/records/skybound-map-terrain/record.json) · 筆記
 - [天際行者 04｜超能力者舊版，禁止回換](../game-library/records/skybound-psy-v1/record.json) · 原件 · [下載](../game-library/records/skybound-psy-v1/asset.png)
@@ -89,6 +90,10 @@
 - [天際行者｜R4.4 公開遊戲中心到台北街廓的實玩驗證](../game-library/records/skybound-qa-streets-live/record.json) · 原件 · [下載](../game-library/records/skybound-qa-streets-live/asset.zip)
 - [天際行者｜台北街廓 24 組鏡位與 16 張介面實測](../game-library/records/skybound-qa-streets/record.json) · 原件 · [下載](../game-library/records/skybound-qa-streets/asset.zip)
 - [天際行者｜三處八向回歸與街區遮擋、分層碰撞檢查](../game-library/records/skybound-qa-taipei/record.json) · 原件 · [下載](../game-library/records/skybound-qa-taipei/asset.zip)
+- [天際行者｜五人選角介面、飛行軌跡與測試紀錄](../game-library/records/skybound-r5-roster/record.json) · 原件 · [下載](../game-library/records/skybound-r5-roster/asset.zip)
+- [天際行者｜高空滑翔 5 秒](../game-library/records/skybound-r5-skyline/record.json) · 原件 · [下載](../game-library/records/skybound-r5-skyline/asset.mp4)
+- [天際行者｜淡水河岸穿橋 5 秒](../game-library/records/skybound-r5-tamsui/record.json) · 原件 · [下載](../game-library/records/skybound-r5-tamsui/asset.mp4)
+- [天際行者｜信義俯衝 6 秒](../game-library/records/skybound-r5-xinyi/record.json) · 原件 · [下載](../game-library/records/skybound-r5-xinyi/asset.mp4)
 - [天際行者｜分離式細劍試稿退回](../game-library/records/skybound-sword-draft-retired/record.json) · 原件 · [下載](../game-library/records/skybound-sword-draft-retired/asset.png)
 - [天際行者｜御劍台北手機直幅](../game-library/records/skybound-taipei-phone/record.json) · 原件 · [下載](../game-library/records/skybound-taipei-phone/asset.png)
 - [天際行者｜御劍飛越台北橫幅](../game-library/records/skybound-taipei-wide/record.json) · 原件 · [下載](../game-library/records/skybound-taipei-wide/asset.png)
