@@ -1,3 +1,4 @@
+import {relaxBand,freeGloves} from './skin-seams.js?v=20261230attack1';
 // On these four bind poses the hands rest against clothing. Some vertices have
 // weights from both surfaces. Separate the two sleeves below the elbows before
 // normalizing their weights. Never edit the GLB or the geometry used by an NPC.
@@ -117,6 +118,20 @@ function separateSleeves(T, mesh, box, kind) {
   }
   if (kind === 'nightmare') fitElbows(T, mesh, copy, box);
   if (kind === 'angel_playable') smoothHem(T, mesh, copy, box);
+  if(kind==='angel_playable') {
+    // In the quarter-turned bind pose the long locks hang behind the arms.
+    const head=mesh.skeleton.bones.findIndex(b=>b.name==='mixamorigHead');
+    for(let i=0;head>=0 && i<position.count;i++){
+      point.fromBufferAttribute(position,i).applyMatrix4(mesh.matrixWorld);
+      const y=(point.y-box.min.y)/height;
+      if(y>.64 && y<.84 && point.x/height>.035 && Math.abs(point.z)/height>.09){
+        bones.setXYZW(i,head,0,0,0);
+        weights.setXYZW(i,1,0,0,0);
+      }
+    }
+    relaxBand(T,mesh,copy,box,.23,.80,6);
+  } else if(kind==='nightmare') relaxBand(T,mesh,copy,box,.55,.79,7);
+  else relaxBand(T,mesh,copy,box,.54,.74,12);
   return copy;
 }
 
@@ -136,6 +151,7 @@ function fitElbows(T, mesh, copy, box) {
     if (y < .595 || y > .725 || point.z < 0) continue;
     // The left and right sleeves on this mesh are offset from the rig centre.
     const x = point.x/height+.032;
+    if (y>.68 && mesh.skeleton.bones[skinIndex.getX(i)].name.endsWith("Scarf")) continue;
     const arm = x>0 ? left : right, fore = x>0 ? foreL : foreR;
     const along = smooth(y,.595,.635);
     const reach = smooth(Math.abs(x),.039,.085)*(1-smooth(y,.68,.725));
@@ -194,7 +210,7 @@ function smoothHem(T, mesh, copy, box) {
 
 // While a punch interrupts a stride, neither endpoint skin fits the blended
 // pose. Interpolate only the changed vertices over the short transition.
-function makeBlend(T, original, stride, continuous) {
+function makeBlend(T, original, stride) {
   const a = original.attributes, b = stride.attributes;
   const changed = [];
   for (let i=0; i<a.skinWeight.count; ++i) {
@@ -207,12 +223,9 @@ function makeBlend(T, original, stride, continuous) {
     }
   }
   const mixed = skinCopy(T, original);
-  if (continuous) {
-    // PoseTransition already fades these channels to zero during entry.
-    // Keep them bound on the way out so they don't pop on the last frame.
-    mixed.morphAttributes = original.morphAttributes;
-    mixed.morphTargetsRelative = original.morphTargetsRelative;
-  }
+  // Keep corrective channels bound until the outgoing pose has faded.
+  mixed.morphAttributes = original.morphAttributes;
+  mixed.morphTargetsRelative = original.morphTargetsRelative;
   const {skinIndex, skinWeight} = mixed.attributes;
   const weights = new Float32Array(8), bones = new Uint16Array(8);
   // More than four distinct influences cannot be passed to the shader.
@@ -259,17 +272,9 @@ function makeBlend(T, original, stride, continuous) {
         }
         weights[j] += weight;
       }
-      if (continuous && count>4) {
+      if (count>4) {
         bridge(i,amount);
         continue;
-      }
-      // Merge duplicates before retaining the four strongest joints per vertex.
-      while (count>4) {
-        let min = 0;
-        for (let k=1; k<count; ++k) if (weights[k]<weights[min]) min=k;
-        --count;
-        bones[min]=bones[count];
-        weights[min]=weights[count];
       }
       let total = 0;
       for (let k=0; k<count; ++k) total += weights[k];
@@ -295,14 +300,13 @@ export function prepareStrideSkin(T, model, kind, box) {
     const stride = corrected.get(original);
     if (stride !== original) swaps.push({mesh, original, stride});
   });
-  const continuous = kind === 'nightmare' || kind === 'angel_playable';
   const apply = amount => {
     for (const swap of swaps) {
       const {mesh, original, stride} = swap;
       if (amount <= 0) mesh.geometry = original;
       else if (amount >= 1) mesh.geometry = stride;
       else {
-        swap.blend ??= makeBlend(T, original, stride, continuous);
+        swap.blend ??= makeBlend(T, original, stride);
         mesh.geometry = swap.blend(amount);
       }
     }
@@ -311,4 +315,34 @@ export function prepareStrideSkin(T, model, kind, box) {
     for (const {blend} of swaps) blend?.dispose();
   };
   return apply;
+}
+
+// Height ranges in these bind poses cover the glove/thigh junction,
+// wing roots and forepaws respectively. Boss variants share this cache.
+const bands={
+  jiasen:[.30,.67,12], jiamang:[.30,.67,12], kaban:[.29,.64,9],
+  folaidi:[.29,.63,9], angel:[.30,.90,9],
+  student_spirit:[.35,.87,5], brave_spirit:[.35,.87,5],
+  ganqiaoFull:[-.02,1.01,18],
+  lan_school:[.21,.74,3],
+  hell:[.30,.63,5],
+};
+const fitted=new WeakMap();
+export function fitCostume(T,model,kind,box) {
+  if(!bands[kind])return;
+  model.traverse(mesh=>{
+    if(!mesh.isSkinnedMesh || !mesh.geometry.index)return;
+    const original=mesh.geometry;
+    if(!fitted.has(original)){
+      const copy=skinCopy(T,original);
+      const split=(kind==='jiasen'||kind==='jiamang') && freeGloves(T,mesh,copy,box,kind);
+      if(!split){
+        copy.morphAttributes=original.morphAttributes;
+        copy.morphTargetsRelative=original.morphTargetsRelative;
+      }
+      relaxBand(T,mesh,copy,box,...bands[kind]);
+      fitted.set(original,copy);
+    }
+    mesh.geometry=fitted.get(original);
+  });
 }

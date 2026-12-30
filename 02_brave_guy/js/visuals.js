@@ -1,10 +1,11 @@
+import {offensiveMove, strikeWindow, carryStep, finishStrike} from './player-attack.js?v=20261230attack1';
 import {companionClip} from './companion-motion.js?v=20261226assist1';
-import {PoseTransition,useNewMotion} from './motion-transition.js?v=20261226motion2';
+import {PoseTransition,useNewMotion} from './motion-transition.js?v=20261230attack1';
 import {polishActorClip,motionTransitionSeconds} from './motion-polish.js?v=20261226motion2';
 const MOTION_V2=typeof location!=='undefined'&&useNewMotion(location.search);
 import {createEnemyFooting} from './enemy-footing.js?v=20261226duo';
-import {buildPlayerStride} from './player-stride.js?v=20261228skin1';
-import {prepareStrideSkin} from './player-skin.js?v=20261228skin1';
+import {buildPlayerStride} from './player-stride.js?v=20261230attack1';
+import {prepareStrideSkin,fitCostume} from './player-skin.js?v=20261230attack1';
 // Keep the original comparison URL working for reviewers of the approved build.
 export function usePlayerStride(search = '') {
   return useNewMotion(search) && !['old','current'].includes(new URLSearchParams(search).get('gait'));
@@ -14,7 +15,7 @@ import {buildPlayerGait} from './player-gait.js?v=20261226duo';
 import {performances,performanceClip} from './actor-performance.js?v=20261226duo';
 import {ActorInk} from './actor-ink.js?v=20261226duo';
 import {combatClip,hasAttackVariant} from './combat-motion.js?v=20261226duo';
-import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261226duo';
+import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261230attack1';
 import { buildJiamangPan } from './jiasen-motion.js?v=20261226duo';
 import { buildFolaidiBed } from './folaidi-motion.js?v=20261226duo';
 import {applyBraveToon} from './stage-art/brave-toon.js';
@@ -710,8 +711,12 @@ export class GltfVisual extends ImpactVisual {
     const model = SkeletonUtils.clone(scene);
     model.updateMatrixWorld(true); // 骨架世界矩陣要先更新，否則蒙皮模型的包圍盒會算錯
     const box = bounds || new THREE.Box3().setFromObject(model);
+    if (PLAYER_STRIDE) fitCostume(THREE, model, kind, box);
     this.newStride = PLAYER_STRIDE && appearance?.player === true;
+    this.strikeStyle = this.newStride && (!!punchTiming[kind] || kind==='angel_playable');
     if (this.newStride) this.useStrideSkin = prepareStrideSkin(THREE, model, kind, box);
+    // The 1-4 boss shares the glove defect, but keeps its own combat clips.
+    else if (PLAYER_STRIDE && kind === "nightmare") prepareStrideSkin(THREE, model, kind, box)?.(1);
     const size = box.getSize(new THREE.Vector3());
     const scale = (appearance?.height || cfg.height || 1.5) / (size.y || 1);
     model.scale.setScalar(scale);
@@ -747,13 +752,15 @@ export class GltfVisual extends ImpactVisual {
     for (const [state, clipName] of Object.entries(states)) {
       const clip = THREE.AnimationClip.findByName(clips, appearance?.kingWake&&state==='spawn'?'KingWake':clipName);
       if (!clip) continue;
-      const key = role + '/' + state + '/' + clip.name+(MOTION_V2?'/motion-v2':'');
+      const strike=this.strikeStyle && offensiveMove(state);
+      const key = (strike?'player/':'') + role + '/' + state + '/' + clip.name+(MOTION_V2?'/motion-v2':'');
       if (!motion.has(key)) {
         const companion = companionClip(THREE,scene,clip,kind,state);
-        const punch = companion || polishPunchClip(THREE, scene, clip, kind, state);
+        const punch = companion || polishPunchClip(THREE, scene, clip, kind, state, strike);
         const base=punch !== clip ? punch : combatClip(THREE,scene,clip,kind,state,false,cfg.rotationY);
         const performed=performanceClip(THREE,scene,base,role,state);
-        motion.set(key,MOTION_V2?polishActorClip(THREE,scene,performed,role,state):performed);
+        const polished=MOTION_V2?polishActorClip(THREE,scene,performed,role,state):performed;
+        motion.set(key,strike ? finishStrike(THREE,scene,polished,kind,state,cfg.rotationY||0) : polished);
         if (state==='attack' && hasAttackVariant(kind)) {
           const alternate=combatClip(THREE,scene,clip,kind,state,true,cfg.rotationY);
           const performedAlternate=performanceClip(THREE,scene,alternate,role,state);
@@ -905,12 +912,21 @@ export class GltfVisual extends ImpactVisual {
       next.setLoop(THREE.LoopRepeat, Infinity);
       next.timeScale = 1;
     }
-    if(this.transition)this.transition.to(next,motionTransitionSeconds(this.motionRole,state,dur));
+    const strike=this.strikeStyle && this.gaits && offensiveMove(state);
+    if(this.transition && strike){
+      const moving=this.current===this.gaits.run.action || this.current===this.gaits.walk.action;
+      const gait=moving && !this.transition.duration ? this.current : null;
+      const phase=gait?.time;
+      const {legs,arms}=strikeWindow(this.kind,state,dur,moving);
+      this.transition.to(next,legs);
+      if(this.transition.duration)carryStep(THREE,this.transition,gait,phase,arms);
+    }
+    else if(this.transition)this.transition.to(next,motionTransitionSeconds(this.motionRole,state,dur));
     else if (this.current && this.current !== next && (punchTiming[this.kind]?.[state] || state === 'hit' || state === 'attack')) next.crossFadeFrom(this.current, Math.min(.032, dur * .12), false);
     else if (this.current && this.current !== next && state==='spawn')this.current.stop();
     else if (this.current && this.current !== next) next.crossFadeFrom(this.current, this.kind==='brave' && ['dodge','skill1','skill2','skill3','ult','hit','transformArrival','burst'].includes(state) ? Math.min(0.05,dur*0.2) : 0.1, false);
     next.play();
-    this.transitionSkin(0);
+    this.transitionSkin(strike ? 1 : 0);
     this.current = next;
   }
 
@@ -919,7 +935,7 @@ export class GltfVisual extends ImpactVisual {
   transitionSkin(target) {
     if (!this.useStrideSkin) return;
     const current = this.skinAmount ?? 0;
-    const blendEntry = this.kind === 'angel_playable' || this.kind === 'nightmare';
+    const blendEntry = this.strikeStyle || this.kind === 'angel_playable' || this.kind === 'nightmare';
     if (current !== target && this.transition?.duration && (!target || blendEntry)) {
       this.skinFrom = current;
       this.skinTo = target;

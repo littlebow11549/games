@@ -1,6 +1,6 @@
-import {useNewMotion} from './motion-transition.js?v=20261226motion2';
+import {useNewMotion} from './motion-transition.js?v=20261230attack1';
 import * as T from '../vendor/three/three.module.min.js';
-import {loadModel,createVisual} from './visuals.js?v=20261228skin1';
+import {loadModel,createVisual} from './visuals.js?v=20261230attack1';
 import {performances} from './actor-performance.js?v=20261226duo';
 const $=id=>document.getElementById(id),query=new URLSearchParams(location.search),modern=useNewMotion(location.search);
 const isStride = () => visual?.gaits && (state==='run'||state==='walk');

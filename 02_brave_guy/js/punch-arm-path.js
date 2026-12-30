@@ -1,8 +1,9 @@
 // Bake planted feet and fist paths onto the sampled torso. Work in model space so the different
 // local bone axes of the four shipped skeletons produce the same hand targets.
-export function posePunchLimbs(T, model, clip, times, kind, leftJab, hit) {
+export function posePunchLimbs(T, model, clip, times, kind, leftJab, hit, styled=false) {
   const mixer = new T.AnimationMixer(model);
-  const contact = hit + .16;
+  const contact = hit + (styled ? (kind==='nightmare' ? .075 : .115) : .16);
+  const chamber=styled ? {student:.32,worker:.40,brave:.44,nightmare:.19}[kind] : .42;
   const arms = ['Left', 'Right'].map(side => {
     const bone = name => model.getObjectByName(kind === 'worker'
       ? side[0] + '_' + (name === 'ForeArm' ? 'Forearm' : name)
@@ -100,8 +101,8 @@ export function posePunchLimbs(T, model, clip, times, kind, leftJab, hit) {
         const a=shoulder.distanceTo(elbow), b=elbow.distanceTo(wrist), length=a+b;
         // Jab folds the elbow beside the ribs. The rear hand loads wide, then
         // crosses the centre line with a high elbow. The other hand guards the face.
-        const drive=smooth((t-hit*.42)/(hit*.58))*(1-smooth((t-contact)/(.88-contact)));
-        const load=smooth(t/(hit*.42))*(1-drive);
+        const drive=smooth((t-hit*chamber)/(hit*(1-chamber)))*(1-smooth((t-contact)/(.88-contact)));
+        const load=smooth(t/(hit*chamber))*(1-drive)*(styled ? 1-smooth((t-hit)/.24) : 1);
         const offset=new T.Vector3(sign*.18, .10, .34);
         if(lead && leftJab) offset.set(sign*(.16+.12*load-.30*drive),.02+.10*drive,.28-.24*load+.68*drive);
         if(lead && !leftJab) offset.set(sign*(.18+.49*load-.48*drive),.10+.23*load+.13*drive,.29-.25*load+.59*drive);
@@ -110,9 +111,21 @@ export function posePunchLimbs(T, model, clip, times, kind, leftJab, hit) {
           if(leftJab) offset.set(sign*(.23+.23*load-.34*drive),-.11-.20*load+.15*drive,.25-.30*load+.72*drive);
           else offset.set(sign*(.24+.30*load-.38*drive),-.31-.23*load+.92*drive,.22-.21*load+.52*drive);
         }
-        const blend=smooth(t/(hit*.40))*(1-smooth((t-.76)/.24));
+        if(styled){
+          // The off hand stays in guard. Each style loads and retracts along
+          // its own path rather than swinging back to a second wind-up.
+          if(!lead)offset.set(sign*.13,kind==='nightmare'?.18:.08,.36-.11*drive);
+          else if(kind==='student')offset.set(sign*(.13+.11*load-.20*drive),.03+.075*drive,.32-.13*load+.64*drive);
+          else if(kind==='worker'){
+            const arc=4*drive*(1-drive);
+            offset.set(sign*(.21+.17*load+.25*arc-.42*drive),.02+.15*drive,.29-.18*load+.59*drive);
+          }else if(kind==='nightmare'){
+            offset.set(sign*(.14+.09*load-.30*drive),.13+(leftJab?-.13:.10)*drive,.41-.12*load+.54*drive);
+          }else if(power)offset.y+=.12*(1-drive);
+        }
+        const blend=smooth(t/(hit*(styled ? chamber : .40)))*(1-smooth((t-.76)/.24));
         const goal=wrist.clone().lerp(shoulder.clone().addScaledVector(offset,length),blend);
-        const highElbow = lead && !leftJab && !power;
+        const highElbow = lead && (styled ? kind==='worker' : !leftJab && !power);
         const pole=elbow.clone().sub(shoulder).multiplyScalar(1/length)
           .lerp(new T.Vector3(sign * (highElbow ? 1 : .68), highElbow ? .12 : -.85, -.20),blend);
         if(i>0 && i<times.length-1) {

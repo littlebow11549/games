@@ -1,12 +1,13 @@
 // Distances are in leg lengths. Each clip is one left/right stride; the mixer
 // advances by the distance the player actually travelled after collision.
 const profiles = {
-  //                      walk lean, run lean, arm drive, elbow flex (degrees)
-  student:        {walk: 3, run: 11, drive: 42, elbow: 77},
-  worker:         {walk: 4, run: 13, drive: 38, elbow: 73},
-  brave:          {walk: 7, run: 19, drive: 49, elbow: 85},
-  nightmare:      {walk: 4, run: 15, drive: 45, elbow: 81},
-  angel_playable: {walk: 8, run: 17, drive: 37, elbow: 75},
+  // Stride and clearance are relative to leg length. Walks keep their own
+  // stance, arm carriage and rhythm even when played at the same travel speed.
+  student:        {walk: 3, run: 11, drive: 42, elbow: 77, stride:1.57, width:.14, lift:1.06, swing:24, bend:31, open:.21, twist:.13, sway:.052, bounce:.039},
+  worker:         {walk: 4, run: 13, drive: 38, elbow: 73, stride:1.70, width:.16, lift:.87, swing:14, bend:18, open:.18, twist:.075,sway:.048, bounce:.029},
+  brave:          {walk: 7, run: 19, drive: 49, elbow: 85, stride:1.79, width:.19, lift:1.05, swing:22, bend:34, open:.32, twist:.16, sway:.061, bounce:.029},
+  nightmare:      {walk: 6, run: 15, drive: 45, elbow: 81, stride:1.64, width:.18, lift:.95, swing:19, bend:51, open:.27, twist:.17, sway:.042, bounce:.028},
+  angel_playable: {walk: 8, run: 17, drive: 37, elbow: 75, stride:1.53, width:.12, lift:1.24, swing:16, bend:26, open:.36, twist:.085,sway:.066, bounce:.042},
 };
 const tau = 2*Math.PI, rad = Math.PI/180;
 const samples = Float32Array.from({length:81}, (_,i) => i/80);
@@ -96,16 +97,16 @@ export function buildPlayerStride(T, model, source, kind, yaw = 0) {
   }
   function poseArm(l,phase,run) {
     const beat=-l.sign*Math.cos(tau*(phase+(run ? .118 : -.018)));
-    const angle=rad*((run ? profile.drive : 18)*beat-(run ? 32 : 10));
-    const flex=rad*((run ? profile.elbow : 22)+(run ? 9 : 7)*beat);
+    const angle=rad*((run ? profile.drive : profile.swing)*beat-(run ? 32 : profile.bend*.42));
+    const flex=rad*((run ? profile.elbow : profile.bend)+(run ? 9 : 7)*beat);
     const direction=(a,side)=>up.clone().multiplyScalar(-Math.cos(a))
       .addScaledVector(forward,Math.sin(a)).addScaledVector(across,l.sign*side);
-    aim(l.arm,l.elbow,direction(angle,run ? .28 : .21));
-    aim(l.elbow,l.hand,direction(angle+flex,run ? -.18-.19*beat : .045-.085*beat));
+    aim(l.arm,l.elbow,direction(angle,run ? .28 : profile.open));
+    aim(l.elbow,l.hand,direction(angle+flex,run ? -.18-.19*beat : (kind==='angel_playable' ? .22 : .045)-.085*beat));
   }
   function bake(run) {
     const stance=run ? .25 : .55;
-    const stride=run ? (kind==='brave'?4.28:4.12) : 1.72;
+    const stride=run ? (kind==='brave'?4.28:4.12) : profile.stride;
     const path=footPath(run,stride,stance);
     const rotations=joints.map(()=>new Float32Array(samples.length*4));
     const positions=new Float32Array(samples.length*3);
@@ -118,16 +119,16 @@ export function buildPlayerStride(T, model, source, kind, yaw = 0) {
       // The pelvis leads the stepping leg. The shoulders counter-rotate
       // while the head stays level. Weight settles over the supporting leg.
       orient(hips,rotation(up,-beat*(run ? .16 : .14)).multiply(rotation(forward,weight*(run ? .025 : .044))));
-      orient(spine,rotation(up,beat*(run ? .19 : .105)).multiply(rotation(across,lean)).multiply(rotation(forward,-weight*.025)));
+      orient(spine,rotation(up,beat*(run ? .19 : profile.twist)).multiply(rotation(across,lean)).multiply(rotation(forward,-weight*.025)));
       orient(head,rotation(up,beat*.025).multiply(rotation(across,lean*.23)));
-      const body=center.clone().addScaledVector(across,length*(run ? .026 : .055)*weight);
-      body.y+=length*(run ? .857-.054*bounce : .922-.038*bounce)-height;
+      const body=center.clone().addScaledVector(across,length*(run ? .026 : profile.sway)*weight);
+      body.y+=length*(run ? .857-.054*bounce : (kind==='nightmare' ? .879 : .922)-profile.bounce*bounce)-height;
       hips.position.copy(hips.parent.worldToLocal(body.clone()));
       const targets=limbs.map((l,j)=>{
         const [z,y,pitch]=path((phase+j*.5)%1);
         const point=center.clone().addScaledVector(forward,z*length)
-          .addScaledVector(across,l.sign*length*(run ? .13 : .16));
-        point.y=l.anchor.y+length*y;
+          .addScaledVector(across,l.sign*length*(run ? .13 : profile.width));
+        point.y=l.anchor.y+length*y*(run ? 1 : profile.lift);
         return {point,pitch};
       });
       // Smoothly compress the support knee near full extension rather than
