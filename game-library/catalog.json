@@ -2085,6 +2085,20 @@
       "sha256": "0681e03ae90186c2a662c2d228041b883f2a6e0d2ede8d5992c599f809df15ef"
     },
     {
+      "path": "game-library/records/skybound-r54-contact-live/record.json",
+      "git": "0331e4083a65ee60f43406ba1c0def0b5be333d0",
+      "asset": "game-library/records/skybound-r54-contact-live/asset.zip",
+      "id": "skybound-r54-contact-live",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.4｜撞擊同步、三語觸控及公開試飛複核",
+      "source": "https://github.com/littlebow11549/games/commit/26838e78fe07d130ab3db4a1c7fc4e208f5501fb",
+      "use": "SR-18.6。含遊戲中心、設定試震、手機俯衝試飛、原生震動回傳、780 趟三檔物理驗證、110 趟通關、八支影片及 240 檔回讀。實體手機馬達強度與效能待實測。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 遊戲中心 直橫切換 震動 警告 啟動 防呆 版本",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "22193236561c816dd467a992b85af212b4e5bbc425db1e27414569d5b122382e"
+    },
+    {
       "path": "game-library/records/skybound-r54-impact/record.json",
       "git": "1951fa6699b6aec56d570dd3dc2696b10c9d1c13",
       "asset": "game-library/records/skybound-r54-impact/asset.zip",

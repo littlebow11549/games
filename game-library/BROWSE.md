@@ -111,6 +111,7 @@
 - [天際行者 R5.4｜四城市區實飛比對片](../game-library/records/skybound-r54-cities-film/record.json) · 原件 · [下載](../game-library/records/skybound-r54-cities-film/asset.mp4)
 - [天際行者 R5.4｜四城街廓、地標及低空飛行](../game-library/records/skybound-r54-cities/record.json) · 原件 · [下載](../game-library/records/skybound-r54-cities/asset.zip)
 - [天際行者 R5.4｜貼地飛行比對片](../game-library/records/skybound-r54-close/record.json) · 原件 · [下載](../game-library/records/skybound-r54-close/asset.mp4)
+- [天際行者 R5.4｜撞擊同步、三語觸控及公開試飛複核](../game-library/records/skybound-r54-contact-live/record.json) · 原件 · [下載](../game-library/records/skybound-r54-contact-live/asset.zip)
 - [天際行者 R5.4｜撞擊震動、三語試震與正式站受撞紀錄](../game-library/records/skybound-r54-impact/record.json) · 原件 · [下載](../game-library/records/skybound-r54-impact/asset.zip)
 - [天際行者 R5.4｜線上遊戲中心入口、轉向及版本核對](../game-library/records/skybound-r54-live/record.json) · 原件 · [下載](../game-library/records/skybound-r54-live/asset.zip)
 - [天際行者 R5.4｜紅框指定小地圖位置](../game-library/records/skybound-r54-marked/record.json) · 待補原件
