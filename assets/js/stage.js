@@ -33,8 +33,6 @@ const COPY = {
 };
 const LANGUAGE_KEY='gamehub_language';
 const FAVORITES_KEY='gamehub_favorites';
-// Summit Limit launches from CMS directly. Older event links use the existing mootech mirror.
-const SUMMIT_URL='https://mootech-asia.github.io/cms_system/event/20261230_summit_limit/';
 const EVENT_ROOT='https://littlebow11549.github.io/mootech/cms_system/event/';
 // Captain Pug replaces Memory Crash and keeps its id, so saved favorites still work.
 const GAMES=[{id:'memory-crash',folder:'01_memory_crash/crew',descriptionKey:'description',icon:'01_memory_crash/assets/runtime/pic/branding/memory_crash_branding04_icon_02.webp',categories:['puzzle','memory'],status:'ready'},{id:'brave-guy',folder:'02_brave_guy',descriptionKey:'description2',icon:'02_brave_guy/assets/runtime/pic/branding/brave_guy_branding04_icon_01.webp',categories:['action'],status:'ready'},
@@ -45,7 +43,7 @@ const GAMES=[{id:'memory-crash',folder:'01_memory_crash/crew',descriptionKey:'de
  {id:'card-pack',url:EVENT_ROOT+'20261118_card_pack/',descriptionKey:'card-pack-description',icon:'assets/runtime/pic/events/game_center_event03_card_pack_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
  {id:'christmas-star',url:EVENT_ROOT+'20261204_christmas_star/',descriptionKey:'christmas-star-description',icon:'assets/runtime/pic/events/game_center_event04_christmas_star_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
  {id:'porter',url:EVENT_ROOT+'20261222_porters_surprise/',descriptionKey:'porter-description',icon:'assets/runtime/pic/events/game_center_event05_porter_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
- {id:'summit-limit',url:SUMMIT_URL,descriptionKey:'summit-limit-description',icon:'assets/runtime/pic/stage/summit-limit_icon.webp',categories:['action','casual'],status:'ready',isNew:true},
+ {id:'summit-limit',url:EVENT_ROOT+'20261230_summit_limit/',descriptionKey:'summit-limit-description',icon:'assets/runtime/pic/stage/summit-limit_icon.webp',categories:['action','casual'],status:'ready',isNew:true},
  {id:'meow-palm',url:EVENT_ROOT+'20261223_meow_palm/',descriptionKey:'meow-palm-description',categories:['action','casual'],status:'ready',isNew:true}];
 GAMES.push({id:'skybound-riders',folder:'05_skybound_riders',descriptionKey:'skyboundDescription',icon:'assets/runtime/pic/stage/skybound-riders_icon.webp',categories:['action'],status:'preview',isNew:true});
 const sharkArt='assets/runtime/pic/stage/shark-rush_';

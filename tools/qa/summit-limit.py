@@ -10,14 +10,16 @@ base=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:3216/'
 live='github.io' in base
 out=Path(sys.argv[2] if len(sys.argv)>2 else '/tmp/summit-hub')
 out.mkdir(parents=True,exist_ok=True)
-target='https://mootech-asia.github.io/cms_system/event/20261230_summit_limit/'
+mirror='https://littlebow11549.github.io/mootech/cms_system/'
+target=mirror+'event/20261230_summit_limit/'
 errors=[]
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=shutil.which('chromium'))
  for w,h in [(390,844),(1440,900),(360,640),(820,1180)]:
   ctx=browser.new_context(viewport={'width':w,'height':h},reduced_motion='reduce',is_mobile=w<800,has_touch=w<800,locale='zh-TW')
   if not live:
-   ctx.route('https://mootech-asia.github.io/cms_system/**',lambda r:r.fulfill(response=r.fetch(url=r.request.url.replace('https://mootech-asia.github.io/cms_system/','http://127.0.0.1:3215/'))))
+   ctx.route(mirror+'**',lambda r:r.fulfill(response=r.fetch(url=r.request.url.replace(mirror,'http://127.0.0.1:3215/'))))
+  ctx.on('request',lambda r:errors.append(('wrong host',r.url)) if urlparse(r.url).hostname=='mootech-asia.github.io' else None)
   page=ctx.new_page()
   ctx.on('response',lambda r:errors.append((r.status,r.url)) if r.status>=400 else None)
   page.on('pageerror',lambda e:errors.append(str(e)))
@@ -36,9 +38,8 @@ with sync_playwright() as pw:
    assert area.evaluate('(el)=>{const b=el.getBoundingClientRect();return b.left>=0 && b.right<=innerWidth && b.top>0 && b.bottom<=innerHeight}')
    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
    url=area.get_attribute('href')
-   assert url.startswith(target) and parse_qs(urlparse(url).query)['lang']==[suf]
+   assert url.split('?')[0]==target and parse_qs(urlparse(url).query)=={'from':['game-center'],'lang':[suf],'hub_lang':[lang]}
    assert page.locator('[data-game-id=summit-limit] a').get_attribute('href')==url
-   assert parse_qs(urlparse(url).query)['hub_lang']==[lang]
    page.screenshot(path=out/f'{suf}{w}.png')
    if lang=='zh-Hant':
     page.locator('[data-game-id=summit-limit]').screenshot(path=out/f'card{w}.png')
@@ -54,6 +55,7 @@ with sync_playwright() as pw:
      area.click()
     game=other.value
     game.wait_for_selector('#brand img')
+    assert game.url==url,game.url
     assert game.title()==title,(game.title(),title)
     assert game.locator('#btnShare').count()==0
     game.wait_for_selector('#stage.equipped')
@@ -89,6 +91,10 @@ with sync_playwright() as pw:
     game.wait_for_selector('dialog[open] .big')
     assert game.locator('dialog[open] .big').inner_text().strip()=='120'
     assert coins()==before+20
+    resources=game.evaluate("performance.getEntriesByType('resource').map(e=>e.name).filter(u=>u.startsWith('http'))")
+    assert any(u.startswith(target+'assets/js/game.js') for u in resources),resources
+    assert all(u.startswith(mirror+'event/') for u in resources),resources
+    print('Launched',game.url,len(resources),'resources, collected 120',flush=True)
     game.close()
    print(suf,w,title,'PASS',flush=True)
   page.locator('#rail button').nth(1).click()
