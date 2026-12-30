@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-30",
+  "release": "SL02.2",
+  "ticket": "AR-SL02",
+  "preview": "?game=summit-limit&lang=zh-Hant",
+  "reference": "docs/art-requests/2026-12-30_summit-limit.md",
+  "sourceRepo": "mootech-asia/cms_system",
+  "sourceEvent": "event/20261230_summit_limit/",
+  "title": {
+    "zh-Hant": "巔峰極限",
+    "en": "Summit Limit",
+    "ja": "限界登頂"
+  },
+  "author": "Codex · ④ 美術、⑩ 介面",
+  "layout": {
+    "hero": "Independent desktop 1536×1024 and portrait 1024×1536 key art. Snow leopard on the right on desktop, centered on mobile.",
+    "icon": "No baked text. 1024×1024. Overlay at x92–932 y583–973, with aspect-preserving fit in the language picker.",
+    "logo": "Three independent transparent title marks. Adjust for the original optical bounds in LOGO_TRIM. Full 1536×1024 runtime canvases."
+  },
+  "generator": "Original ImageGen artwork for Summit Limit, localized title master files shared with the CMS event",
+  "pairs": [
+    {
+      "id": "AR-SL02-I",
+      "role": "rail base",
+      "source": {
+        "path": "assets/source/pic/hub-refresh/game_center_event08_summit_limit_icon_base.png",
+        "bytes": 1488854,
+        "sha256": "3d20cb1aa57b630c0056d84ca382df577a8bd058d880d155165c01b6fbbdff88",
+        "width": 1024,
+        "height": 1024,
+        "channels": "RGB",
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "runtime": {
+        "path": "assets/runtime/pic/stage/summit-limit_icon.webp",
+        "bytes": 1203010,
+        "sha256": "c0bfbc9c62916abb7032c544806a811590820a5e1df19af905582caaa8ab63e5",
+        "width": 1024,
+        "height": 1024,
+        "channels": "RGB",
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "differentPixels": 0
+    },
+    {
+      "id": "AR-SL02-M",
+      "role": "phone hero and collection",
+      "source": {
+        "path": "assets/source/pic/hub-stage/game_center_stage_summit_limit_mobile.png",
+        "bytes": 2711469,
+        "sha256": "dae4f046a57b20c48ae42a6b168a0f268d1d167beeb7587186cfd2f8e431eefe",
+        "width": 1024,
+        "height": 1536,
+        "channels": "RGB",
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "runtime": {
+        "path": "assets/runtime/pic/stage/summit-limit_mobile.webp",
+        "bytes": 2152254,
+        "sha256": "3f31e484128b5562edf4fe3978a9e141eed499fab7bc6e3f6bc50a527e00cf1a",
+        "width": 1024,
+        "height": 1536,
+        "channels": "RGB",
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "differentPixels": 0
+    },
+    {
+      "id": "AR-SL02-D",
+      "role": "desktop hero and collection",
+      "source": {
+        "path": "assets/source/pic/hub-stage/game_center_stage_summit_limit_desktop.png",
+        "bytes": 2572065,
+        "sha256": "e1828bacc3c9f1da0aaf64d473a9001a4c7917573dfcd38f87447c1a31716d80",
+        "width": 1536,
+        "height": 1024,
+        "channels": "RGB",
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "runtime": {
+        "path": "assets/runtime/pic/stage/summit-limit_desktop.webp",
+        "bytes": 1980540,
+        "sha256": "49c21cdb35f4cebc8c250650e2bb824fa0c684514557636c4e202ca33443de64",
+        "width": 1536,
+        "height": 1024,
+        "channels": "RGB",
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "differentPixels": 0
+    },
+    {
+      "id": "AR-SL02-ZH",
+      "role": "Traditional Chinese title",
+      "source": {
+        "path": "assets/source/pic/hub-refresh/game_center_event08_summit_limit_logo_zh.png",
+        "bytes": 916727,
+        "sha256": "03d02f6a98494c518f923f5a6fc59e7b30c421f1506074fa9a11a0d0351f60fe",
+        "width": 1536,
+        "height": 1024,
+        "channels": "RGBA",
+        "alpha": [
+          0,
+          255
+        ]
+      },
+      "runtime": {
+        "path": "assets/runtime/pic/stage/summit-limit_logo_zh.webp",
+        "bytes": 469442,
+        "sha256": "18ef7975aac899e4c871457c3c2d41fe73d0937523c62381997f81b517a3985d",
+        "width": 1536,
+        "height": 1024,
+        "channels": "RGBA",
+        "alpha": [
+          0,
+          255
+        ]
+      },
+      "differentPixels": 0
+    },
+    {
+      "id": "AR-SL02-EN",
+      "role": "English title",
+      "source": {
+        "path": "assets/source/pic/hub-refresh/game_center_event08_summit_limit_logo_en.png",
+        "bytes": 1059220,
+        "sha256": "35bd690f79e0f96a00a090c68666e997ee2878edddae0c5bbf6d546aa333e6f2",
+        "width": 1536,
+        "height": 1024,
+        "channels": "RGBA",
+        "alpha": [
+          0,
+          255
+        ]
+      },
+      "runtime": {
+        "path": "assets/runtime/pic/stage/summit-limit_logo_en.webp",
+        "bytes": 850214,
+        "sha256": "6ed776cff57c98ed9059ab9a2b462b9ce09b4a14c4d9b1b152722fb96e59fd9f",
+        "width": 1536,
+        "height": 1024,
+        "channels": "RGBA",
+        "alpha": [
+          0,
+          255
+        ]
+      },
+      "differentPixels": 0
+    },
+    {
+      "id": "AR-SL02-JA",
+      "role": "Japanese title",
+      "source": {
+        "path": "assets/source/pic/hub-refresh/game_center_event08_summit_limit_logo_ja.png",
+        "bytes": 1887073,
+        "sha256": "77f1d0a419467de9ea251112e39ccbf0b7b8e95899c189b4c4716c628b829433",
+        "width": 1536,
+        "height": 1024,
+        "channels": "RGBA",
+        "alpha": [
+          0,
+          254
+        ]
+      },
+      "runtime": {
+        "path": "assets/runtime/pic/stage/summit-limit_logo_ja.webp",
+        "bytes": 1374850,
+        "sha256": "9292de41b2a91f961251ae501bd3664dcc325246dc12611c6eaf13270ee6a4b3",
+        "width": 1536,
+        "height": 1024,
+        "channels": "RGBA",
+        "alpha": [
+          0,
+          254
+        ]
+      },
+      "differentPixels": 0
+    }
+  ]
+}

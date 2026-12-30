@@ -1,5 +1,7 @@
 # 美術需求單（給 GPT）
 
+[AR-SL02 巔峰極限｜無字圖示、直橫插畫與繁英日字標](2026-12-30_summit-limit.md)
+
 [AR-SH16 巨鯊狂襲｜遊戲中心入口與三語字標](2026-12-30_shark-rush_hub.md)
 
 [AR-028a 勇氣超人｜BG-08 序章重製，M64 已核准](2026-12-04_brave-guy_route-cinematics.md)

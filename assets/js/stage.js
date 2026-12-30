@@ -4,6 +4,7 @@ const hubParams=new URLSearchParams(location.search);
 const flightSample=hubParams.get('art')!=='classic';
 const COPY = {
  'zh-Hant': {
+  'summit-limit':'巔峰極限','summit-limit-description':'用冰鎬找出裂冰，和雪豹一起收集七顆寶石，挑戰雪山之巔！',
   'shark-rush':'巨鯊狂襲',sharkDescription:'駕著快艇閃過鯊 B 的突襲，穿越 30 片海域。集滿 10 枚金幣，解鎖獎金模式。',
   'skybound-riders':'天際行者',skyboundDescription:'駕馭五種飛行姿態，掠過台北夜色、林海和沙丘，在雲端突破音障。',
   lucky:'抽獎','lucky-wheel':'幸運轉盤','survival-spin':'生存轉盤','card-pack':'魔幻卡包','christmas-star':'聖誕星願','porter':'狗狗波特的驚喜','meow-palm':'喵來神掌',
@@ -12,6 +13,7 @@ const COPY = {
   brand:'遊戲中心',skip:'跳至主要內容',home:'遊戲中心首頁',nav:'主要導覽',collection:'遊戲收藏',play:'立即遊玩',pauseSlides:'暫停自動輪播',playSlides:'開始自動輪播',featured:'本期精選',headline1:'記住光芒。',headline2:'突破極限。',intro:'跟隨寶石的閃耀，重現光的順序。用一場小挑戰，喚醒你的專注力。',start:'開始挑戰',explore:'探索遊戲',noDownload:'免下載，打開就能玩',bannerCaption:'記憶 × 專注 × 挑戰',devices:'手機・電腦皆適用',collectionIntro:'找到你的下一場小挑戰。',filterLabel:'依遊戲類型篩選',favorites:'最愛',all:'全部',puzzle:'益智',memory:'記憶',action:'動作',casual:'休閒',footer:'為每一個想玩一下的時刻。',description:'陪小巴隊長出發！記憶、點擊抵銷、滑動抵銷三種玩法，闖過五座星球六十關。',description2:'在夢裡闖進內心的黑暗迷宮，化身勇氣超人，打倒心魔。','memory-crash':'衝啊小巴隊長','brave-guy':'勇氣超人','endless-war':'無盡之戰',endlessDescription:'跟著破曉小隊衝進中央車站，喚醒山海獸魂，迎戰失控的巨獸。',addFavorite:'加入最愛',removeFavorite:'移除最愛',emptyFavorites:'還沒有收藏。點選遊戲卡片上的愛心，將喜歡的遊戲加入最愛。',emptyCategory:'這個類型的新遊戲準備中，敬請期待。',favoriteAdded:'已加入最愛：',favoriteRemoved:'已移除最愛：',title:'遊戲中心',meta:'免下載的小遊戲收藏。陪小巴隊長闖過六十關宇宙水晶冒險。',storageUnavailable:'瀏覽器無法儲存設定，本次選擇仍然有效。'
  },
  en: {
+  'summit-limit':'Summit Limit','summit-limit-description':'Scout the ice with your axe and pick a safe path. Help the snow leopard collect seven gems and reach the summit.',
   'shark-rush':'Shark Rush',sharkDescription:'Dodge Shark B and race through 30 seascapes. Earn 10 coins in Chase to unlock Bonus mode.',
   'skybound-riders':'Skybound Riders',skyboundDescription:'Choose one of five riders. Skim the dunes, weave between towers and break the sound barrier.',
   lucky:'Lucky draw','lucky-wheel':'Lucky Wheel','survival-spin':'Survival Spin','card-pack':'Cosmic Card Pack','christmas-star':'Christmas Star','porter':'Porter’s Surprise','meow-palm':'Meow Fu Master',
@@ -20,6 +22,7 @@ const COPY = {
   brand:'Game Center',skip:'Skip to content',home:'Game Center home',nav:'Main navigation',collection:'Game collection',play:'Play now',pauseSlides:'Pause slideshow',playSlides:'Start slideshow',featured:'FEATURED GAME',headline1:'Follow the light.',headline2:'Beat your limits.',intro:'Watch the gems glow. Repeat the sequence. Give your focus a little challenge and make your next move count.',start:'Start playing',explore:'Explore games',noDownload:'No downloads. Just play.',bannerCaption:'MEMORY × FOCUS × CHALLENGE',devices:'MOBILE & DESKTOP',collectionIntro:'Find your next little challenge.',filterLabel:'Filter games by category',favorites:'Favorites',all:'All games',puzzle:'Puzzle',memory:'Memory',action:'Action',casual:'Casual',footer:'For every “just one more game” moment.',description:'Blast off with Captain Pug! Recall, tap and swipe your way through sixty levels on five planets.',description2:'Enter the dark maze inside your own heart, become Brave Guy and beat your inner demons.','memory-crash':'Captain Pug!','brave-guy':'Brave Guy','endless-war':'Endless War',endlessDescription:'Rush into Central Station with the Dawn Squad. Awaken mythical beast spirits and face the rampaging giants.',addFavorite:'Add to favorites',removeFavorite:'Remove from favorites',emptyFavorites:'No favorites yet. Tap the heart on a game card to save it here.',emptyCategory:'New games in this category are on the way. Stay tuned.',favoriteAdded:'Added to favorites: ',favoriteRemoved:'Removed from favorites: ',title:'Game Center',meta:'A little collection of no-download games. Join Captain Pug for sixty levels of space crystals.',storageUnavailable:'Your browser cannot save settings. Your choices still work for this visit.'
  },
  ja: {
+  'summit-limit':'限界登頂','summit-limit-description':'ユキヒョウと氷の階段を登ろう。ピッケルで割れる氷を見破り、宝石を7個集めて頂上へ！',
   'shark-rush':'シャークラッシュ',sharkDescription:'サメのビーをかわして30の海を駆け抜けよう。チェイスでコインを10枚集めるとボーナス解放！',
   'skybound-riders':'スカイバウンド ライダーズ',skyboundDescription:'5人のライダーと大空へ。台北のビル街や砂丘を駆け抜け、音速の壁を越えよう。',
   lucky:'運試し','lucky-wheel':'ラッキーホイール','survival-spin':'サバイバルスピン','card-pack':'マジックカードパック','christmas-star':'クリスマススター','porter':'ポーターのサプライズ','meow-palm':'にゃんこ神掌',
@@ -30,7 +33,8 @@ const COPY = {
 };
 const LANGUAGE_KEY='gamehub_language';
 const FAVORITES_KEY='gamehub_favorites';
-// Event games are published from the mootech repository, which mirrors cms_system. Only pass Japanese through to events that support it.
+// Summit Limit launches from CMS directly. Older event links use the existing mootech mirror.
+const SUMMIT_URL='https://mootech-asia.github.io/cms_system/event/20261230_summit_limit/';
 const EVENT_ROOT='https://littlebow11549.github.io/mootech/cms_system/event/';
 // Captain Pug replaces Memory Crash and keeps its id, so saved favorites still work.
 const GAMES=[{id:'memory-crash',folder:'01_memory_crash/crew',descriptionKey:'description',icon:'01_memory_crash/assets/runtime/pic/branding/memory_crash_branding04_icon_02.webp',categories:['puzzle','memory'],status:'ready'},{id:'brave-guy',folder:'02_brave_guy',descriptionKey:'description2',icon:'02_brave_guy/assets/runtime/pic/branding/brave_guy_branding04_icon_01.webp',categories:['action'],status:'ready'},
@@ -41,6 +45,7 @@ const GAMES=[{id:'memory-crash',folder:'01_memory_crash/crew',descriptionKey:'de
  {id:'card-pack',url:EVENT_ROOT+'20261118_card_pack/',descriptionKey:'card-pack-description',icon:'assets/runtime/pic/events/game_center_event03_card_pack_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
  {id:'christmas-star',url:EVENT_ROOT+'20261204_christmas_star/',descriptionKey:'christmas-star-description',icon:'assets/runtime/pic/events/game_center_event04_christmas_star_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
  {id:'porter',url:EVENT_ROOT+'20261222_porters_surprise/',descriptionKey:'porter-description',icon:'assets/runtime/pic/events/game_center_event05_porter_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
+ {id:'summit-limit',url:SUMMIT_URL,descriptionKey:'summit-limit-description',icon:'assets/runtime/pic/stage/summit-limit_icon.webp',categories:['action','casual'],status:'ready',isNew:true},
  {id:'meow-palm',url:EVENT_ROOT+'20261223_meow_palm/',descriptionKey:'meow-palm-description',categories:['action','casual'],status:'ready',isNew:true}];
 GAMES.push({id:'skybound-riders',folder:'05_skybound_riders',descriptionKey:'skyboundDescription',icon:'assets/runtime/pic/stage/skybound-riders_icon.webp',categories:['action'],status:'preview',isNew:true});
 const sharkArt='assets/runtime/pic/stage/shark-rush_';
@@ -50,7 +55,7 @@ let storageFailed=false;
 function readStorage(key){try{return localStorage.getItem(key);}catch{return null;}}
 function saveStorage(key,value){try{localStorage.setItem(key,value);return true;}catch{storageFailed=true;return false;}}
 function initialLanguage(){
- if((flightSample||hubParams.get('game')==='shark-rush') && Object.hasOwn(COPY,hubParams.get('lang')))return hubParams.get('lang');
+ if((flightSample||['shark-rush','summit-limit'].includes(hubParams.get('game'))) && Object.hasOwn(COPY,hubParams.get('lang')))return hubParams.get('lang');
  const saved=readStorage(LANGUAGE_KEY);
  if(Object.hasOwn(COPY,saved))return saved;
  if(saved==='zh-Hans')return 'zh-Hant';
@@ -86,6 +91,7 @@ const GAME_LOGOS = {
 // Each game supplies its own world: a backdrop, an optional cut-out in front, and a dark tint for the page.
 const PIC='assets/runtime/pic/';
 const WORLD={
+ 'summit-limit':{tint:'#041630'},
  'shark-rush':{bg:sharkArt+'desktop.jpg',portrait:sharkArt+'mobile.jpg',tint:'#031a39'},
  'skybound-riders':{tint:'#041127'},
  'memory-crash':{bg:PIC+'game_center_branding01_banner_01.webp',pos:'82% 50%',fg:PIC+'stage/memory-crash_pug.webp',tint:'#04101f'},
@@ -108,7 +114,7 @@ if(flightSample){
 }
 const SUFFIX={'zh-Hant':'zh',en:'en',ja:'ja'};
 // Newest first, by the date each game was started. New games go at the front.
-const ORDER=['skybound-riders','shark-rush','memory-crash','meow-palm','porter','star-journey','endless-war','christmas-star','card-pack','survival-spin','lucky-wheel','brave-guy'];
+const ORDER=['summit-limit','skybound-riders','shark-rush','memory-crash','meow-palm','porter','star-journey','endless-war','christmas-star','card-pack','survival-spin','lucky-wheel','brave-guy'];
 const FILTERS=['all','favorites','lucky','action','puzzle','memory','casual','idle'];
 // AR-082 is an evaluation-only skin. Existing URLs, ids and storage stay authoritative.
 const ar082=new URLSearchParams(location.search).get('gui')==='ar082';
@@ -123,6 +129,7 @@ let current=0,filter='all';
 // 只有讀得懂 lang 的站內遊戲才帶參數
 const READS_LANG=['05_skybound_riders','01_memory_crash/crew','02_brave_guy','03_endless_war','04_idle_party'];
 function href(g){
+ if(g.id==='summit-limit')return g.url+'?from=game-center&lang='+SUFFIX[language]+'&hub_lang='+language;
  if(g.id==='shark-rush')return g.url+'?from=game-center&standalone=1&lang='+SUFFIX[language]+'&hub_lang='+language;
  if(flightSample&&g.id==='skybound-riders')return g.folder+'/?map=streets&from=game-center&v=r51&lang='+language;
  return g.url?g.url+'?from=game-center&lang='+(language==='zh-Hant'?'zh':'en')+'&hub_lang='+language:g.folder+'/'+(READS_LANG.includes(g.folder)?'?from=game-center&lang='+language:'');}
@@ -135,6 +142,7 @@ function logoSrc(g){
 }
 // Transparent margins baked into some logo files, in pixels: width, left, right, top, bottom.
 const LOGO_TRIM={
+ 'summit-limit':{'zh-Hant':[1536,30,36,92,105],en:[1536,18,13,173,181],ja:[1536,22,16,79,89]},
  'shark-rush':{en:[1024,23,21,35,19],ja:[840,17,22,24,23]},
  'skybound-riders':flightSample?
    {'zh-Hant':[1536,0,0,287,249],en:[1536,0,0,287,249],ja:[1536,0,0,287,249]}:
@@ -197,7 +205,18 @@ function setPaused(value){
 function renderRail(){
  $('rail').replaceChildren(...games.map((g,i)=>{
   const b=el('button','pick',{type:'button'});b.setAttribute('aria-label',text(g.id));
-  if(g.id==='shark-rush'||g.id==='skybound-riders'){
+  if(g.id==='summit-limit'){
+    const thumb=el('span','art');
+    thumb.dataset.art=g.id;
+    const mark=el('span','pick-mark');
+    const logo=el('img','',{alt:'',src:logoSrc(g),decoding:'async'});
+    const [w,l,r,t,bottom]=LOGO_TRIM[g.id][language];
+    mark.style.width=Math.min(840/1024,(390/1024)*(w-l-r)/(1024-t-bottom))*100+'%';
+    fitLogo(logo,g);
+    mark.append(logo);
+    thumb.append(el('img','art-bg',{alt:'',src:g.icon,decoding:'async'}),mark);
+    b.append(thumb);
+  }else if(g.id==='shark-rush'||g.id==='skybound-riders'){
     if(g.id==='shark-rush')b.classList.add('pick-shark');
     const thumb=el('span','art');
     thumb.dataset.art=g.id;
@@ -234,7 +253,13 @@ function renderGrid(){
   const card=el('article','game-card');card.dataset.gameId=g.id;
   const link=el('a','tile',{href:href(g),target:'_blank',rel:'noopener noreferrer'});link.setAttribute('aria-label',text('play')+' — '+text(g.id));
   const info=el('span','tile-info');info.append(el('strong','',{textContent:text(g.id)}),el('span','',{textContent:text(g.descriptionKey)}));
-  link.append(art(g),el('img','tile-logo',{alt:'',src:logoSrc(g),loading:'lazy'}),info);
+  const scene=art(g);
+  if(g.id==='summit-limit'){
+    const image=scene.querySelector('.art-bg'),pic=el('picture');
+    pic.append(el('source','',{media:'(min-width:1001px)',srcset:WORLD[g.id].bg}),image);
+    scene.append(pic);
+  }
+  link.append(scene,el('img','tile-logo',{alt:'',src:logoSrc(g),loading:'lazy'}),info);
   if(ar082)info.append(el('span','tile-kind',{textContent:labels(g)}));
   const fav=el('button','fav',{type:'button'}),saved=favorites.has(g.id);fav.dataset.favoriteId=g.id;fav.setAttribute('aria-pressed',String(saved));
   fav.setAttribute('aria-label',text(saved?'removeFavorite':'addFavorite')+' — '+text(g.id));
@@ -252,7 +277,7 @@ function applyLanguage(){
 }
 $('language').addEventListener('change',e=>{
  language=e.target.value;saveStorage(LANGUAGE_KEY,language);
- if(hubParams.get('game')==='shark-rush'&&globalThis.history?.replaceState){
+ if(['shark-rush','summit-limit'].includes(hubParams.get('game'))&&globalThis.history?.replaceState){
   const url=new URL(location.href);
   url.searchParams.set('lang',language);
   history.replaceState(history.state,'',url);
@@ -275,6 +300,7 @@ let start=null;
 $('stage').addEventListener('touchstart',e=>{start=e.target.closest('#rail')||e.touches.length>1?null:[e.touches[0].clientX,e.touches[0].clientY];},{passive:true});
 $('stage').addEventListener('touchend',e=>{if(!start)return;const x=e.changedTouches[0].clientX-start[0],y=e.changedTouches[0].clientY-start[1];start=null;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.5)show(current+(x<0?1:-1),true);},{passive:true});
 $('stage').addEventListener('pointermove',e=>{if(reduce.matches||e.pointerType!=='mouse')return;$('world').style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(3));$('world').style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(3));},{passive:true});
-const asked=games.findIndex(g=>g.id===new URLSearchParams(location.search).get('game'));
+const requested=hubParams.get('game')||(hubParams.has('art')?'skybound-riders':null);
+const asked=games.findIndex(g=>g.id===requested);
 if(asked>=0){current=asked;paused=true;}
 setPaused(paused);applyLanguage();

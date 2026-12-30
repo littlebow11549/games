@@ -6,19 +6,24 @@
 <link rel="apple-touch-icon" href="assets/runtime/pic/hub/game_center_icon_180.png?v=1">
 <script>
 {
- const query=new URLSearchParams(location.search);
- const flight=query.get('art')!=='classic';
+ const params=new URLSearchParams(location.search);
+ const flight=params.get('art')!=='classic';
+ const game=params.get('game')||(params.has('art')?'skybound-riders':'summit-limit');
  const suffix=matchMedia('(max-width:760px)').matches?'mobile':'desktop';
  const link=document.createElement('link');
  link.rel='preload';link.as='image';link.fetchPriority='high';
- link.href=query.get('game')==='shark-rush'
-   ? 'assets/runtime/pic/stage/shark-rush_'+suffix+'.jpg'
-   : 'assets/runtime/pic/stage/skybound-riders_'+(flight?'flight_':'')+suffix+'.webp';
- document.head.append(link);
+ if(game==='shark-rush'){
+   link.href='assets/runtime/pic/stage/shark-rush_'+suffix+'.jpg';
+   document.head.append(link);
+ }else if(game==='summit-limit'||game==='skybound-riders'){
+   const variant=game==='skybound-riders'&&flight?'flight_':'';
+   link.href='assets/runtime/pic/stage/'+game+'_'+variant+suffix+'.webp';
+   document.head.append(link);
+ }
 }
 </script>
-<link rel="stylesheet" href="assets/css/stage.css?v=20261230-shark16a">
-<script src="assets/js/stage.js?v=20261230-shark16-r51" defer></script>
+<link rel="stylesheet" href="assets/css/stage.css?v=20261230-sl02-sh16">
+<script src="assets/js/stage.js?v=20261230-sl02-sh16" defer></script>
 </head><body>
 <a class="skip" href="#games" data-i18n="skip">跳至主要內容</a>
 <header class="top"><a class="brand" href="./" data-i18n-aria="home"><span data-i18n="brand">遊戲中心</span></a><div class="tools"><button class="slides" id="slides" type="button" data-i18n-aria="pauseSlides"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="i-play" d="M6 3l11 7-11 7z"/></svg></button><select id="language" aria-label="語言 / Language"><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="ja">日本語</option></select></div></header>
@@ -26,5 +31,5 @@
 <div class="copy" id="copy"><h1><img id="hero-logo" alt=""></h1><p class="hero-kind" id="hero-kind"></p><p class="hero-text" id="hero-text"></p><a class="play" id="hero-play" target="_blank" rel="noopener noreferrer" data-i18n="play">立即遊玩</a></div>
 <div class="rail" id="rail" role="group" data-i18n-aria="collection"></div></section>
 <section class="all" id="games"><h2 class="sr" data-i18n="collection">遊戲收藏</h2><div class="kinds" id="filters" role="group" data-i18n-aria="filterLabel"></div><p class="empty" id="empty"></p><div class="grid" id="grid"></div>
-<noscript><p>JavaScript is required. <a href="01_memory_crash/crew/">Captain Pug!</a> · <a href="02_brave_guy/">Brave Guy</a> · <a href="03_endless_war/">Endless War</a> · <a href="04_idle_party/">Star Journey</a> · <a href="05_skybound_riders/flight/?map=streets&amp;from=dive&amp;view=first&amp;lang=zh-Hant">天際行者</a> · <a href="https://littlebow11549.github.io/mootech/cms_system/event/20261229_shark_attack/play.html?from=game-center&amp;standalone=1&amp;lang=zh&amp;hub_lang=zh-Hant">巨鯊狂襲</a></p></noscript></section></main>
+<noscript><p>JavaScript is required. <a href="https://mootech-asia.github.io/cms_system/event/20261230_summit_limit/">Summit Limit</a> · <a href="01_memory_crash/crew/">Captain Pug!</a> · <a href="02_brave_guy/">Brave Guy</a> · <a href="03_endless_war/">Endless War</a> · <a href="04_idle_party/">Star Journey</a> · <a href="05_skybound_riders/flight/?map=streets&amp;from=dive&amp;view=first&amp;lang=zh-Hant">天際行者</a> · <a href="https://littlebow11549.github.io/mootech/cms_system/event/20261229_shark_attack/play.html?from=game-center&amp;standalone=1&amp;lang=zh&amp;hub_lang=zh-Hant">巨鯊狂襲</a></p></noscript></section></main>
 <footer>© 2026 <span data-i18n="brand">遊戲中心</span></footer><p class="sr" id="live" role="status"></p></body></html>

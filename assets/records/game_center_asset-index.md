@@ -1,5 +1,9 @@
 # game_center 素材索引
 
+## 巔峰極限
+
+[AR-SL02 六組原稿及無損 WebP 比對](game_center_record06_summit_limit.json) · [event08 入口與三語字標](../../docs/art-requests/2026-12-30_summit-limit.md)。遊戲本體由 cms_system 的 20261230_summit_limit 提供。
+
 ## 巨鯊狂襲
 
 [AR-SH16 檔案、尺寸與 SHA-256](game_center_record05_shark_rush.json) · [直橫主圖、縮圖與字標用途](../../docs/art-requests/2026-12-30_shark-rush_hub.md)。原稿與網頁檔獨立保存，與 CMS 共用核定的繁英圖案，增加遊戲中心日文版。
