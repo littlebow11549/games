@@ -779,6 +779,34 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/brave-opening-ganqiao/record.json",
+      "git": "c00ffe6215f256257748b2b4f4c14d7f52e49133",
+      "asset": "game-library/records/brave-opening-ganqiao/asset.mp4",
+      "id": "brave-opening-ganqiao",
+      "date": "2026-12-30",
+      "title": "第一步｜序章七幕與五隻小幹譙",
+      "source": "《勇氣超人》BG-08 候選 20261230story2，Codex 直接錄製遊戲畫面",
+      "use": "M64。取代 M63。540×960，24 fps，無聲實錄。比對封面、手部、角色、字幕與按鈕安全區，三語可重播。未在實機驗收。",
+      "tags": "過場 分鏡 裁切 漫畫 怪物 角色對照 勇氣超人",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "47887b70bd9b3f5b82ce196e180e469624f5260efca43bbf611f83fbd700ec03"
+    },
+    {
+      "path": "game-library/records/brave-opening-rejected/record.json",
+      "git": "af25a2eb8c442ac104a52aa4780c03b5baa93403",
+      "asset": "game-library/records/brave-opening-rejected/asset.mp4",
+      "id": "brave-opening-rejected",
+      "date": "2026-12-30",
+      "title": "BG-08 第六幕物種不符，已撤下的初稿",
+      "source": "《勇氣超人》BG-08 開發版 Chromium 錄影，舊稿只供錯誤分析",
+      "use": "M63。玩家指出綠色有翼生物與 1-0 不符。勿拿這支影片作正式示範，已由 M64 取代。對話中的細條與生物截圖僅見內嵌圖，未取得附件檔，影片是遊戲自行錄製。",
+      "tags": "過場 舊稿 角色一致性 不採用",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "7acfd7d6bda9a223706c02bd287ba9f9abaabf0f8969fdaf772ff125a0900cfb"
+    },
+    {
       "path": "game-library/records/cel-normal-reference/record.json",
       "git": "26bc10fdc783e94db9cc651d39b17c88e84c8dc7",
       "id": "cel-normal-reference",
