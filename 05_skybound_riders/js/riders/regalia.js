@@ -1,8 +1,8 @@
 // Garments are articulated in continuous, weighted panels. A short chain
 // carries each hem and its trim together, avoiding frame-to-frame lag.
-import { paint, sides, TAU } from './rig.js?v=r54-infinity';
-import { gold } from './anatomy.js?v=r54-infinity';
-import { flowChain, hairline, hairDark, hairGold, waveLock } from './hair.js?v=r54-infinity';
+import { paint, sides, TAU } from './rig.js?v=r55-flight';
+import { gold } from './anatomy.js?v=r55-flight';
+import { flowChain, hairline, hairDark, hairGold, waveLock } from './hair.js?v=r55-flight';
 
 const { sin,cos,PI } = Math;
 export const snow = paint(0xf2f7ff,.6,0,.235);

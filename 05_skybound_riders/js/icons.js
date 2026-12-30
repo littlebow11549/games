@@ -1,3 +1,4 @@
+import {altSymbol} from './alt-symbols.js?v=r55-flight';
 // 24-unit emblems, also used on the in-flight controls. All labels are live text.
 const paths={
  orbit:'M12 2 5 6v8l7 4 7-4V6L12 2Zm0 16v-8l7-4M5 6l7 4M3 12c-4 4 0 9 8 9m3 0c7 0 11-5 7-9M8 19l3 2-3 2',
@@ -51,6 +52,7 @@ paths.energy=paths.boost;
 paths.shield=paths.survive.split('M12 7')[0];
 const symbols=['bladeSkill','angelSkill','pilotSkill','psySkill','armorSkill','turbo','slow','energy','shield','magnet'];
 export function icon(key,cls=''){
+  if(key.endsWith('Alt'))return altSymbol(key,cls);
   const cell=symbols.indexOf(key);
   if(cell>=0)return '<i aria-hidden="true" class="ico insignia '+(cell<5?'ability':'item')+' '+cls+'" style="--cell:'+cell%5+'"></i>';
   return '<svg class="ico '+cls+'" viewBox="0 0 24 24" aria-hidden="true" fill="'+

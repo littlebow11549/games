@@ -1,9 +1,10 @@
+import {sprintAmount,blendRotation} from './sprint.js?v=r55-flight';
 import { Matrix4, Quaternion, Vector3 } from '../../vendor/three/three.module.js';
 // Aurora Striker. Six independent plasma outlets remain on the animated
 // shoulder blades, gauntlets and soles. The armour is a powered suit.
-import { paint, sides, smooth, clamp } from './rig.js?v=r54-infinity';
-import { human, carbon, ink, silver, steel } from './anatomy.js?v=r54-infinity';
-import { hairSilver, hairline, waveLock } from './hair.js?v=r54-infinity';
+import { paint, sides, smooth, clamp } from './rig.js?v=r55-flight';
+import { human, carbon, ink, silver, steel } from './anatomy.js?v=r55-flight';
+import { hairSilver, hairline, waveLock } from './hair.js?v=r55-flight';
 
 const {sin,cos,PI}=Math;
 const titanium=paint(0xa2b5d0,.24,.82);
@@ -511,13 +512,13 @@ export function createArmor(r) {
   // direction into the glove plane avoids a wrist flip during deployment.
   const upstream=new Quaternion(), basis=new Matrix4();
   const x=new Vector3(), y=new Vector3(), z=new Vector3();
-  function vectorPalm(s,arm,fore,hand,fly) {
+  function vectorPalm(s,arm,fore,hand,fly,dash) {
     upstream.copy(hips.quaternion).multiply(chest.quaternion)
       .multiply(arm.quaternion).multiply(fore.quaternion);
     x.set(-.183*fly,0,s).normalize();
     y.set(0,1,0).applyQuaternion(upstream);
     y.x-=s*.183;
-    y.y+=.063;
+    y.y+=.063+.237*dash;
     z.crossVectors(x,y).normalize();
     y.crossVectors(z,x).normalize();
     hand.quaternion.setFromRotationMatrix(basis.makeBasis(x,y,z))
@@ -532,6 +533,7 @@ export function createArmor(r) {
     const motion=reduced?.1:1;
     const wake=sin(fly*PI);
     const idle=sin(time*3.47)*motion;
+    const dash=sprintAmount(boost);
     const lean=-.029-.76*fly-.29*tuck-.143*boost+.109*pitch+.274*impact-.109*thrust+.127*liftLoad;
     hips.position.set(turn*.071,.039*idle*(1-.83*fly)+.096*wake,.028*impact);
     hips.rotation.set(lean,-turn*.211,-turn*.157+.13*impact,'YXZ');
@@ -539,6 +541,11 @@ export function createArmor(r) {
       -turn*.148-.145*power-.176*pulse,-turn*.116-.131*power);
     head.rotation.set(-lean*.679-.043+.127*pitch-.187*impact,
       -turn*.268-.24*bankLoad+.029*idle+.125*power,turn*.147+.077*impact,'YXZ');
+    if(dash) {
+      blendRotation(hips,dash,-1.426+.079*pitch+.196*impact+.085*liftLoad,-.148*turn,-.108*turn+.086*impact);
+      blendRotation(chest,dash,.078+.071*impact,-.087*turn-.112*power,-.072*turn-.096*power);
+      blendRotation(head,dash,1.036+.115*pitch-.15*impact,-.183*turn-.152*bankLoad,.098*turn);
+    }
     for(let i=0;i<limbs.length;i++) {
       const {s,arm,fore,hand,thigh,shin,foot}=limbs[i];
       jets[i].rotation.set(-.062-.57*fly+.095*boost-.336*impact-.081*pitch*fly-.146*liftLoad,
@@ -550,11 +557,24 @@ export function createArmor(r) {
       arm.rotation.set(-.213-.491*fly-.177*tuck+.13*impact+.097*s*turn+1.27*lead+(s<0?-.32:.16)*pulse,
         -.234*s-turn*.103,s*(.227+.447*fly-.193*boost+.119*wake+.416*power-.349*lead)+turn*.137,'YXZ');
       fore.rotation.set(.61-.109*fly-.241*boost+.113*impact+.237*power+.401*lead+(s<0?.46:0)*pulse,-.123*s,.191*s);
-      vectorPalm(s,arm,fore,hand,fly);
+      if(dash) {
+        // Flight pack, glove and boot nozzles share one thrust line.
+        blendRotation(jets[i],dash,-.205-.069*pitch-.117*liftLoad,
+          .039*s-.056*turn,-.171*s+.174*turn+.079*power);
+        blendRotation(arm,dash,-.38+.389*lead+.053*turn*s,
+          -.117*s-.059*turn,s*(.213+.136*power)+.043*turn);
+        blendRotation(fore,dash,.195+.142*lead,-.078*s,.047*s);
+      }
+      vectorPalm(s,arm,fore,hand,fly,dash);
       thigh.rotation.set(.146+s*(.193+.082*fly-.071*tuck)+.217*wake-.123*boost+.051*idle*s+.31*(power-lead)-.147*liftLoad,
         -.077*s,s*(.084+.084*tuck-.079*boost)+turn*.094);
       shin.rotation.set(-.293-.261*s*(1-tuck)-.073*fly+.234*boost-.24*impact-.344*(power-lead),0,0);
       foot.rotation.set(-.148+.152*tuck+.053*boost-.08*pitch,.042*s,.039*s);
+      if(dash) {
+        blendRotation(thigh,dash,.012+.052*s+.13*(power-lead)-.095*liftLoad,-.036*s,.052*s+.046*turn);
+        blendRotation(shin,dash,-.094-.024*s-.11*(power-lead),0,0);
+        blendRotation(foot,dash,-.047-.063*pitch,.023*s,.021*s);
+      }
     }
   });
 }

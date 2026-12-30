@@ -110,23 +110,65 @@ export class Chase {
     const yaw=f.yaw+angleDiff(this.heading,f.yaw)*(first?.22:.51);
     const pitch=f.pitch*.73+this.pitch*.27;
     const sh=Math.sin(yaw),ch=Math.cos(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
-    // A high wing sweeps into the over-shoulder lens on a bank. Lean
-    // towards the open side before the obstacle sweep, without rolling
-    // the horizon further or removing any feathers.
-    const openSide=!first&&f.id==='angel'?smooth(.14,.92,Math.abs(f.roll)):0;
-    const lift=first?.025:.51+.102*openSide;
-    const distance=first?-.057:((f.id==='pilot'?1.47:f.id==='angel'?1.24:1.11)+narrow*.52)*(1+widen*.13);
-    trail.set(-sh*cp*distance+sh*sp*lift,sp*(-distance)+cp*lift,ch*cp*distance-ch*sp*lift);
-    const shoulder=-.207*openSide*Math.sign(f.roll);
-    trail.x+=ch*shoulder;trail.z+=sh*shoulder;
+    if(first){
+      // Keep the original optical offset relative to the eye marker.
+      const distance=-.057,lift=.025;
+      trail.set(-sh*cp*distance+sh*sp*lift,-sp*distance+cp*lift,ch*cp*distance-ch*sp*lift);
+    }else{
+      // Over-shoulder clearance is measured in the gaze basis. In a
+      // climb, camera up must move *back* as well as up. Otherwise a
+      // tucked rider, the canopy or the inner feathers cross the lens.
+      const angel=f.id==='angel',pilot=f.id==='pilot';
+      const bank=clamp(f.roll/1.12,-1,1);
+      const lean=smooth(0,1,Math.abs(bank));
+      const drive=smooth(.09,.952,f.boost);
+      const lift=angel?.909+.365*lean+.253*drive:pilot?.723+.156*drive:.562+.097*drive+.119*lean;
+      const distance=((pilot?1.78:angel?1.82:1.19)+narrow*.52)*(1+widen*.13);
+      // Let the bank carry the camera to the low side of the wings,
+      // out of the high elbow or the long primary feathers. A sine
+      // keeps the centre crossing smooth when the turn reverses.
+      const shoulder=-(angel?.97:pilot?.391:f.id==='psy'?.31:.184)*Math.sin(Math.PI*.5*bank);
+      const back=cp*distance+sp*lift;
+      trail.set(-sh*back+ch*shoulder,cp*lift-sp*distance,ch*back+sh*shoulder);
+    }
     target.copy(eyes).add(trail);
     if(!first){
       trail.subVectors(target,center);
+      let blocked=0;
       for(let i=1;i<=9;i++){
         const k=i/9;
         const x=center.x+trail.x*k,z=center.z+trail.z*k,y=center.y+trail.y*k;
-        if(world.probe(x,y,z,.19)||y<world.heightAt(x,z)+.23){
-          target.copy(center).addScaledVector(trail,Math.max(.15,k-.15));break;
+        if(world.probe(x,y,z,.19)||y<world.heightAt(x,z)+.23){blocked=k;break;}
+      }
+      if(blocked){
+        // Refine the last unobstructed point only on an actual obstacle.
+        // Coarse steps alone can jump a quarter metre at a building edge.
+        let safe=blocked-1/9;
+        for(let i=0;i<2;i++){
+          const k=.5*(safe+blocked);
+          const x=center.x+trail.x*k,z=center.z+trail.z*k,y=center.y+trail.y*k;
+          if(world.probe(x,y,z,.19)||y<world.heightAt(x,z)+.23)blocked=k;
+          else safe=k;
+        }
+        const fraction=Math.max(.15,safe-.016);
+        target.copy(center).addScaledVector(trail,fraction);
+        if(f.id==='angel'||f.id==='pilot'){
+          // Pulling straight towards the pelvis can push the lens into
+          // a wing. Keep the available radius, prioritise the open side
+          // and retain the vertical separation in camera coordinates.
+          const reach=fraction*Math.hypot(trail.x,trail.z);
+          const right=clamp(ch*trail.x+sh*trail.z,-reach*.94,reach*.94);
+          const depth=ch*trail.z-sh*trail.x;
+          const back=Math.sqrt(reach*reach-right*right)*Math.sign(depth);
+          const dx=ch*right-sh*back,dz=sh*right+ch*back;
+          const rise=clamp((1-fraction)*trail.y+sp*(depth-back)/Math.max(.25,cp),0,1.68);
+          const dy=fraction*trail.y+rise;
+          let clear=rise>.02;
+          for(let i=1;clear&&i<=9;i++){
+            const k=i/9,x=center.x+dx*k,y=center.y+dy*k,z=center.z+dz*k;
+            clear=!world.probe(x,y,z,.19)&&y>=world.heightAt(x,z)+.23;
+          }
+          if(clear)target.set(center.x+dx,center.y+dy,center.z+dz);
         }
       }
     }

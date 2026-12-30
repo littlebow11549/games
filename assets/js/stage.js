@@ -129,7 +129,7 @@ const READS_LANG=['05_skybound_riders','01_memory_crash/crew','02_brave_guy','03
 function href(g){
  if(g.id==='summit-limit')return g.url+'?from=game-center&lang='+SUFFIX[language]+'&hub_lang='+language;
  if(g.id==='shark-rush')return g.url+'?from=game-center&standalone=1&lang='+SUFFIX[language]+'&hub_lang='+language;
- if(flightSample&&g.id==='skybound-riders')return g.folder+'/?map=streets&from=game-center&v=r54-infinity&lang='+language;
+ if(flightSample&&g.id==='skybound-riders')return g.folder+'/?map=streets&from=game-center&v=r55-flight&lang='+language;
  return g.url?g.url+'?from=game-center&lang='+(language==='zh-Hant'?'zh':'en')+'&hub_lang='+language:g.folder+'/'+(READS_LANG.includes(g.folder)?'?from=game-center&lang='+language:'');}
 function logoSrc(g){
  if(g.id==='shark-rush')return sharkArt+'logo_'+SUFFIX[language]+(language==='ja'?'.png':'.webp');

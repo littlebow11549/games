@@ -46,3 +46,20 @@ R5.4 圖片清冊共 65 項，含原有 36 項（遊戲中心、插畫與五張�
 | SR-17.4 導航 | `source/sfx` 的 sfx05～07，完成剪輯的 48 kHz 單聲道 WAV，發行版三個 MP3 共 972,084 bytes | Sound 原創導航。華語、英語各 18 段，日語 19 段。[逐句、秒數與文字](records/navigation-voice.json)。只收錄已通過的遊戲片段。使用者核准儲存的兩個原創聲音及服務端識別資料不在此倉庫。 |
 
 執行 `node tools/audit.cjs` 檢核 PNG／WebP 像素、雜湊、音訊、模型與授權。勿把 Geofabrik 大區 PBF、私有聲模、未剪配音或第三方參考片納入公開發行目錄。
+
+## R5.5 程式繪製的技能與事件
+
+AR-SR20.2 和 AR-SR20.3 都是原創即時繪製，用既有角色色和遊戲內素材，未產生新點數費用。65 張圖片、既有圖示集、三語入口圖與五位 AR-122 的母模、遊戲 GLB 和插畫均沿用。以下原件直接供引擎取用，毋須另下載圖檔。
+
+|角色 ID|第二招 SVG 鍵|造型|空間效果|
+|---|---|---|---|
+|blade|bladeAlt|玉色三劍|六劍由近向前發射|
+|angel|angelAlt|金翼、光環和上升箭頭|白羽和金風|
+|pilot|pilotAlt|橙色回轉箭頭、翼形機頭|隨方向繞過座艙的雙焰|
+|psy|psyAlt|紫色相位軌道和飛星|波紋和錯影|
+|armor|armorAlt|藍面金電盾|護甲片受擊變金|
+
+- [第二招圖形原件](../js/alt-symbols.js) 以 104×104 向量座標在 [icons.js](../js/icons.js) 取用，選角及飛行介面分別由 [views.js](../js/views.js) 和 [hud.js](../js/hud.js) 畫出。各實例獨立漸層。第一招沿用原圖示集。
+- [空間表現](../js/alternate-fx.js) 由 [engine.js](../js/engine.js) 按角色建立。每次只加一個主鏡頭繪製批次，倒影略過。第一人稱手與袖口及衝刺骨架在 [riders](../js/riders/)。
+- [挑戰標示](../js/sky-event-fx.js) 含風環、流星、盾門、磁鐵門、衝刺箭頭、風箏、升降燈及水紋，雙門共用一種挑戰。由頂點色、透明度及金屬切面構成。三語、判定、提示音分別見 [事件文字](../js/sky-event-labels.js)、[規則](../js/sky-events.js)、[聲效](../js/audio.js)。沒有新增音樂或語音聲線。
+- [需求和驗證](../../docs/art-requests/2026-12-30_skybound-riders_world.md) · [交接](../../docs/handoffs/2026-12-30-skybound-flight.md)

@@ -12,22 +12,34 @@ export const snowfield=/* glsl */`
     float flake=ribs.b*.66+vein.b*.49+fissure.b*.35-.23+(.12*detail.r-.06);
     vec3 reliefAxis=vec3(ribs.r+vein.r-1.,.0,ribs.g+vein.g-1.);
     stoneNormal+=reliefAxis*.74;
-    float line=vLand.y+(upness-.64)*890.+(weather.g-.5)*590.+(flake-.52)*670.;
-    float cling=smoothstep(.23,.56,flake+.27*upness-.09-.62*(1.-upness));
+    // Separate wind-scoured ridges from sheltered veins. The long
+    // grooves stay visible when the underlying surface geometry coarsens.
+    float spur=.63*vein.b+.62*fissure.b-.17+.27*(fissure.a-.6);
+    float ledge=smoothstep(.49,.78,spur+.37*(upness-.56));
+    float line=vLand.y+(upness-.64)*960.+(weather.g-.5)*560.+(flake-.52)*715.+(ledge-.56)*181.;
+    float cling=smoothstep(.235,.596,flake+.29*upness-.058-.64*(1.-upness)+.17*(ledge-.52));
     snow=alpine*smoothstep(1110.,1370.,line)*cling;
-    float glint=smoothstep(-.19,.3,lit+.18*(flake-.52));
-    vec3 ice=mix(vec3(.522,.672,.98),vec3(1.14,1.05,1.05),glint);
-    float powder=.73+.19*detail.g+.37*flake+.17*(ground.g-.5);
+    float glint=smoothstep(-.18,.32,lit+.28*(flake-.52)+.21*(spur-.5));
+    vec3 ice=mix(vec3(.425,.607,.971),vec3(1.27,1.13,.988),glint);
+    float powder=.53+.15*detail.g+.36*flake+.22*(ground.g-.5)+.28*ledge;
     if(eyeDistance<300.){
       // Close, wind-carved sastrugi. The same anisotropic projection
       // drives both colour and the normal perturbation.
       vec2 drift=ridge*vec2(.011,.082)+.053*ground.gb;
       vec3 snowDust=texture2D(windMap,drift).rgb;
       float gust=(snowDust.g-.51+.56*(grain.r-.5))*(1.-smoothstep(52.,300.,eyeDistance));
-      powder+=.46*gust;
-      stoneNormal+=vec3(.6,.0,-.8)*gust*.92*snow;
+      float bed=7.1*ridge.y+14.2*ground.g+3.8*grain.b+4.1*snowDust.g;
+      float drifts=sin(bed)*(1.-smoothstep(.35,2.8,fwidth(bed)));
+      float scallop=smoothstep(.45,.82,.62*snowDust.b+.48*grain.b+.17*drifts);
+      float edge=smoothstep(.047,.96,scallop+.74*gust);
+      float frost=1.-smoothstep(124.,300.,eyeDistance);
+      ice*=mix(vec3(1.),mix(vec3(.77,.861,.978),vec3(1.16,1.139,1.1),edge),frost);
+      powder+=.62*gust+.063*drifts*frost;
+      stoneNormal+=vec3(.6,.0,-.8)*(gust*1.78+drifts*.31*frost)*snow;
+      float fleck=smoothstep(.78,1.,grain.r)*frost;
+      sparkle+=fleck*(.28+.41*glint)*snow;
     }
-    stone*=vec3(.8,.88,1.04)*(.18+.72*flake+.26*fissure.a);
+    stone*=vec3(.76,.829,.99)*(.17+.65*flake+.29*fissure.a);
     stone=mix(stone,ice*powder,snow);
   }
 `;
@@ -41,11 +53,16 @@ export const seaCliff=/* glsl */`
     vec4 cliff=texture2D(rockRelief,vec2(.6*tc.y+.49*tc.x,.4*tc.x+.81*vLand.y)*vec2(.0011,.00069)+joints.bg*.018);
     float vein=.58*joints.b+.54*cliff.b+.47*detail.r-.276;
     float cut=smoothstep(.27,.854,vein);
-    vec3 basalt=mix(vec3(.019,.025,.041),vec3(.492,.39,.29),cut);
-    float moss=smoothstep(.529,.797,upness*.57+cliff.b*.34+weather.g*.47+.16*joints.b-.289);
+    vec3 basalt=mix(vec3(.017,.022,.033),vec3(.472,.343,.257),cut);
+    float groove=smoothstep(.12,.72,joints.a+.24*cliff.a);
+    float moss=smoothstep(.527,.796,upness*.57+cliff.b*.37+weather.g*.41+.21*joints.b-.297);
+    moss*=.51+.49*groove;
     float ledge=smoothstep(6.,49.,vLand.y+11.*(ground.g-.5));
-    vec3 lichen=mix(vec3(.014,.039,.021),vec3(.116,.199,.041),smoothstep(.28,.81,cut*.47+.69*ground.g));
-    vec3 lava=mix(basalt,lichen,moss*ledge);
+    vec3 lichen=mix(vec3(.014,.039,.021),vec3(.098,.19,.045),smoothstep(.28,.81,cut*.47+.69*ground.g));
+    // Dark, fine gullies break up the sun-bleached volcanic cap.
+    float rills=smoothstep(.28,.77,.69*cliff.b+.57*joints.b+.17*weather.b-.19);
+    vec3 lava=mix(basalt*(.61+.53*rills),lichen,moss*ledge);
+    lava*=.8+.35*smoothstep(-.19,.25,lit+.42*(joints.g-.48));
     if(eyeDistance<340.){
       // Thin bands left by receding waves, and old tide-pool ledges.
       vec4 shell=texture2D(rockRelief,(tc+vLand.y*vec2(.17,.37))*.041+ground.gb*.082);
@@ -59,7 +76,7 @@ export const seaCliff=/* glsl */`
       stoneNormal+=tide*vec3(shell.r-.5,.0,shell.g-.5)*.71;
       wet=max(wet,littoral*tide*wetShelf);
     }
-    float reliefAO=(.31+.82*joints.a)*(.57+.55*cliff.a);
+    float reliefAO=(.24+.9*joints.a)*(.47+.63*cliff.a);
     stone=mix(stone,lava*detail.g*reliefAO,littoral);
     stoneNormal+=vec3(joints.r-.5,joints.g-.5,.5-joints.r)*littoral;
   }
@@ -92,6 +109,26 @@ export const strand=/* glsl */`
     diffuseColor.rgb=mix(diffuseColor.rgb,sandTint,beach*littoral);
     relief+=vec3(grain.g-.5,.0,grain.b-.5)*beach*littoral*.28;
     wet=dark*littoral*beach;
+  }
+  if(littoral>.01&&eyeDistance<258.){
+    // Mixed shingle, sand and sparse salt grasses. The same packed
+    // fracture field supplies inset pebble shadows and lit shoulders.
+    vec2 q=vec2(.87*tc.x+.49*tc.y,-.49*tc.x+.87*tc.y);
+    vec4 chips=texture2D(rockRelief,q*.149+ground.gb*.072);
+    float coverage=smoothstep(.32,.76,.64*ground.g+.39*ground.b+.34*grain.g-.12);
+    float peat=smoothstep(.44,.86,coverage*.61+chips.b*.53+.17*grain.b);
+    float flint=smoothstep(.43,.82,.54*chips.b+.31*chips.a+.29*grain.b);
+    float deposit=smoothstep(.48,.9,.51*flint+.42*ground.b+.31*ground.g);
+    float extent=littoral*(1.-smoothstep(92.,258.,eyeDistance));
+    vec3 darkStone=mix(vec3(.046,.049,.052),vec3(.42,.28,.16),flint);
+    vec3 broken=mix(1.12*diffuseColor.rgb,darkStone,deposit*.79);
+    vec3 tussock=mix(vec3(.042,.073,.027),vec3(.36,.356,.097),peat)*(.69+.69*grain.g);
+    vec3 dry=mix(diffuseColor.rgb,tussock,.21+.47*peat);
+    float scatter=(1.-.45*wet)*extent;
+    float grainAO=.54+.37*chips.a+.51*(grain.r-.43)+.36*(chips.b-.47);
+    diffuseColor.rgb=mix(diffuseColor.rgb,mix(dry,broken,beach)*grainAO,scatter);
+    relief+=vec3(chips.r-.5,.0,chips.g-.5)*scatter*(.42+.56*deposit);
+
   }
 `;
 

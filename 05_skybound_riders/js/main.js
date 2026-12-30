@@ -1,19 +1,20 @@
-import {watchViewport} from './viewport.js?v=r54-world';
+import {watchViewport} from './viewport.js?v=r55-flight';
 import {bindBoostSecret} from './boost-secret.js?v=r54-infinity';
 import {prefetchStart} from './atlas/surface.js?v=r54-world';
-import {openChart} from './atlas/chart.js?v=r54-infinity';
+import {openChart} from './atlas/chart.js?v=r55-flight';
 import {discovery,tourFor,localKey} from './atlas/catalog.js?v=r54-world';
 import {FramePacer} from './pacing.js?v=r54-infinity';
+import {FlightMeter} from './flight-meter.js?v=r55-flight';
 import {sealsKey} from './feats.js?v=r54-world';
-import {screen} from './views.js?v=r54-infinity';
-import {translate,preferences} from './i18n.js?v=r54-infinity';
-import {PREFS_KEY,nextView,RIDERS,VIEWS} from './config.js?v=r54-infinity';
-import {createStore,saveFlight,records} from './goals.js?v=r54-infinity';
-import {Controller} from './controls.js?v=r54-infinity';
-import {neutral} from './flight.js?v=r54-infinity';
-import {Hud} from './hud.js?v=r54-infinity';
+import {screen} from './views.js?v=r55-flight';
+import {translate,preferences} from './i18n.js?v=r55-flight';
+import {PREFS_KEY,nextView,RIDERS,VIEWS} from './config.js?v=r55-flight';
+import {createStore,saveFlight,records} from './goals.js?v=r55-flight';
+import {Controller} from './controls.js?v=r55-flight';
+import {neutral} from './flight.js?v=r55-flight';
+import {Hud} from './hud.js?v=r55-flight';
 import {impactFeedback} from './impact.js?v=r54-impact';
-import {AudioBus} from './audio.js?v=r54-world';
+import {AudioBus} from './audio.js?v=r55-flight';
 
 const app=document.querySelector('#game');
 const menu=document.querySelector('#menu');
@@ -56,9 +57,10 @@ const secret=bindBoostSecret({
 const tick=1/90;
 let renderer,hud,studio,chart,chartOrigin;
 const pacer=new FramePacer();
+const meter=new FlightMeter();
 let frame=0,buffer=0;
 let frozen=false,epoch=0,pending;
-let resizePending=false;
+let resizePending=false,toolbarEnd=0;
 const history=[];
 const samples=[];
 const diagnostics=params.get('timings')==='1';
@@ -70,7 +72,7 @@ async function inspectRider(room){
   // A quick Back while the modules or atlases are downloading must not
   // resurrect the old rider, or gain ownership of a live flight.
   try{
-    const [{createRenderer},{openStudio}]=await Promise.all([import('./engine.js?v=r54-infinity'),import('./studio.js?v=r54-infinity')]);
+    const [{createRenderer},{openStudio}]=await Promise.all([import('./engine.js?v=r55-flight'),import('./studio.js?v=r55-flight')]);
     if(!room.isConnected)return;
     renderer??=createRenderer(canvas);
     studio=openStudio(renderer,room,pick.id,settings,fitted);
@@ -148,7 +150,7 @@ function back(){
   if(state.page==='chart'){closeChart();return;}
   if(state.page==='loading')changeScene();
   else if(state.page==='pause')resume();
-  else if(['settings','help','studio','board'].includes(state.page)){
+  else if(['settings','help','studio','board','performance'].includes(state.page)){
     const orbit=state.page==='studio';
     show(history.pop()||'main');
     if(orbit)menu.querySelector('.studio-open')?.focus({preventScroll:true});
@@ -192,19 +194,34 @@ app.addEventListener('input',e=>{if(e.target.dataset.pref==='volume')updateUi(e)
 // The second finger on the skill button need not generate a click while
 // the first finger is still steering. Keep click for keyboard and mouse.
 flight.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='touch'&&playing()&&e.target.closest('[data-do=skill]:enabled')){
-    e.preventDefault();
-    state.session.f.castSkill();
-  }
+  if(e.pointerType!=='touch'||!playing())return;
+  const key=e.target.closest('[data-do=skill]:enabled,[data-do=alt]:enabled');
+  if(!key)return;
+  e.preventDefault();
+  cast(key.dataset.do);
 });
+function cast(action){
+  if(!playing())return;
+  const f=state.session.f;
+  if(action==='alt')f.castAlt(controller.read().turn);
+  else f.castSkill();
+}
 app.addEventListener('click',e=>{
   const el=e.target.closest('[data-do]');
   if(!el)return;
   const {do:act,id}=el.dataset;
   if(act!=='sound'&&act!=='pause')sound.activate();
-  if(act!=='skill' && act!=='pause' && act!=='finish')sound.play('ui');
+  if(act!=='skill' && act!=='alt' && act!=='pause' && act!=='finish')sound.play('ui');
   switch(act){
-    case 'skill':if(playing())state.session.f.castSkill();break;
+    case 'skill':case 'alt':cast(act);break;
+    case 'skillInfo':{
+      const box=el.closest('.skill-brief');
+      if(box){
+        for(const tab of box.querySelectorAll('button'))tab.setAttribute('aria-pressed',String(tab===el));
+        for(const line of box.querySelectorAll('[data-tip]'))line.hidden=line.dataset.tip!==id;
+      }
+      break;
+    }
     case 'back':back();break;
     case 'skip':case 'main':dispose();show('main');break;
     case 'exit':location.assign('../?game=skybound-riders');break;
@@ -214,6 +231,7 @@ app.addEventListener('click',e=>{
     case 'pose':studio?.pose(id);break;
     case 'inspect':studio?.inspect();break;
     case 'settings':dialog('settings');break;
+    case 'performance':if(state.page==='pause')dialog('performance');break;
     case 'controls':dialog('help');break;
     case 'vibration':{
       settings.vibration=!settings.vibration;
@@ -262,7 +280,9 @@ window.addEventListener('keydown',e=>{
     if(state.page==='chart')closeChart();else viewChart();
     return;
   }
-  if(playing()&&e.code==='KeyF'){e.preventDefault();state.session.f.castSkill();return;}
+  if(playing()&&(e.code==='KeyF'||e.code==='KeyG')){
+    e.preventDefault();cast(e.code==='KeyF'?'skill':'alt');return;
+  }
   if(playing()&&e.code==='KeyV'){e.preventDefault();switchCamera();return;}
   if(state.page==='intro'&&(e.code==='Space'||e.code==='Enter')){
     e.preventDefault();sound.activate();show('main');return;
@@ -297,24 +317,34 @@ function resize(){
   state.session.resize(undefined,undefined,pacer.scale);
   if(!playing()||frozen)draw(0,0);
 }
-function scheduleResize(){
-  if(playing()&&!frozen)resizePending=true;
-  else resize();
-}
 // A turn of the device changes the projection and controls, never the active flight.
-watchViewport(turned=>{
+watchViewport((turned,toolbars)=>{
   if(turned){
     secret.cancel();
     controller.clear();pacer.reset();
     if(state.session)state.session.chase.reset=true;
   }
-  scheduleResize();
+  if(!state.session)return;
+  if(playing()&&!frozen){
+    // Safari may send a new height on every tick of its toolbar animation.
+    // Track the view aspect immediately; allocate the backing store once
+    // when the height settles. A real turn always resizes on the next draw.
+    if(toolbars&&!resizePending){
+      state.session.project();
+      toolbarEnd=performance.now()+114;
+    }else{
+      toolbarEnd=0;resizePending=true;
+    }
+  }else{
+    toolbarEnd=0;resize();
+  }
 });
 window.addEventListener('pagehide',()=>{if(playing())pause();});
 function pause(){
   if(!playing())return;
   impact.stop();
   cancelAnimationFrame(frame);controller.clear();sound.stop();
+  state.perf=meter.report(canvas.width,canvas.height,state.session.options.quality);
   if(diagnostics&&totalFrames>2){
     const raw=Array.from(timings.subarray(0,Math.min(timings.length,totalFrames))).sort((a,b)=>a-b);
     const fps=(1000*raw.length/raw.reduce((n,ms)=>n+ms,0)).toFixed(1);
@@ -327,6 +357,7 @@ function resume(){
   if(!s)return;
   s.options.reduced=settings.reduced;
   s.options.view=settings.view;
+  meter.resume(settings.fps);
   controller.clear();pacer.reset();
   if(!hud || hud.lang!==settings.lang){
     hud=new Hud(flight,settings,pick.mode);hud.lang=settings.lang;
@@ -368,7 +399,7 @@ async function launch(){
   const options={...pick,fitted,mapped:pick.map!=='wild',streets:pick.map==='taipei',view:settings.view,quality:settings.quality,reduced:settings.reduced,
     seed:dev?45291:crypto.getRandomValues(new Uint32Array(1))[0]};
   try{
-    const js=import('./engine.js?v=r54-infinity');
+    const js=import('./engine.js?v=r55-flight');
     prefetchStart(options);
     await nextFrame();await nextFrame();
     const {createRenderer,createSession}=await js;
@@ -389,7 +420,8 @@ async function launch(){
     storage.write(riderKey,options.id);
     if(dev)window.review3D=s.review;
     totalFrames=0;state.frameStats='';
-    buffer=0;pacer.reset(true);resizePending=false;samples.length=0;
+    meter.reset(settings.fps);state.perf=null;
+    buffer=0;pacer.reset(true);resizePending=false;toolbarEnd=0;samples.length=0;
     progress(5);
     await nextFrame();
     if(id!==epoch)return;
@@ -427,13 +459,14 @@ function loop(now){
   if(!playing()||frozen)return;
   const before=pacer.scale,delta=pacer.sample(now,settings.fps);
   if(!delta){frame=requestAnimationFrame(loop);return;}
-  if(before!==pacer.scale)resizePending=true;
+  if(before!==pacer.scale||toolbarEnd&&now>=toolbarEnd)resizePending=true;
   const dt=Math.min(.135,delta*.001);
   try{
-    if(resizePending){resize();resizePending=false;}
+    if(resizePending){resize();resizePending=false;toolbarEnd=0;}
     const intent=controller.read();
     advance(dt,intent);
     draw(dt,intent.look,state.session.goals.end?undefined:buffer/tick);
+    meter.draw(now);
     if(state.session.goals.end){finish();return;}
   }catch(err){failure(err);return;}
   if(diagnostics)timings[totalFrames++%timings.length]=delta;
@@ -444,6 +477,7 @@ if(dev){
   // QA uses the same menus, world, integrator, draw calls and input handlers. Writes stay in RAM.
   window.srReview={
     state,sound,controller,samples,
+    get performance(){return meter.report(canvas.width,canvas.height,state.session?.options.quality);},
     get session(){return state.session;},
     freeze(value=true){
       frozen=value;cancelAnimationFrame(frame);pacer.reset();

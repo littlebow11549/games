@@ -1,5 +1,5 @@
 import * as T from '../../vendor/three/three.module.js';
-import {fieldHeader,flowerBank,meadowMap,turfMap,prepareMeadow} from './meadow-bloom.js?v=r54-world';
+import {fieldHeader,flowerBank,meadowMap,turfMap,prepareMeadow} from './meadow-bloom.js?v=r55-flight';
 
 // A rolling world-space canopy projection. Anchor both the ground and the
 // plants to the same texels; no decals floating above cliffs or the water.
@@ -53,37 +53,55 @@ export function woodland(sun){
       if(flowerSlope>.001&&eyeDistance<900.){
         vec4 dye=texture2D(blooms,petalUv(vLand.xz));
         float glancing=toSun*toSun;
-        vec4 petals=texture2D(turf,mat2(.043,.028,-.029,.044)*vLand.xz+ground.gb*.083);
+        vec4 petals=texture2D(turf,mat2(.047,.03,-.033,.052)*vLand.xz+ground.gb*.018+dye.gb*.147);
         float blush=clamp(dye.r+.67*(ground.b-.49)+.35*(ground.g-.48)+.37*(petals.g-.52),0.,1.);
         float down=smoothstep(.21,.61,-direction.y);
         float reach=smoothstep(6.,mix(50.,23.,down),eyeDistance);
         float fade=1.-smoothstep(465.,897.,eyeDistance);
-        float dapple=clamp(.53*dye.a+.25*dye.b+.35*ground.g+.21*(grain.g-.5),0.,1.);
+        float shafts=reedLight(dye);
+        float dapple=clamp(.68*shafts+.25*dye.b+.19*ground.g+.17*(grain.g-.5),0.,1.);
         float bristle=.68*grain.r+.38*grain.g+.29*(grain.b-.5);
         float shimmer=smoothstep(.63,.88,bristle);
         float seed=smoothstep(.24,.82,dye.g+.32*(ground.r-.4));
         float holes=smoothstep(.24,.8,bristle+.12*dye.r);
-        float carpet=smoothstep(.19,.97,blush)*(.047+.124*holes+petals.b*.93);
-        vec3 hay=mix(vec3(.014,.027,.009),vec3(.161,.215,.034),dapple);
-        hay*=.39+.88*petals.g;
-        hay+=vec3(.204,.127,.018)*seed*shimmer;
-        vec3 poppy=mix(vec3(.33,.007,.024),vec3(.929,.043,.014),dapple);
-        vec3 straw=mix(vec3(.38,.19,.026),vec3(.89,.68,.316),dye.b);
-        vec3 flower=mix(poppy,straw,smoothstep(.71,.92,seed)*smoothstep(.51,.76,dye.b));
-        vec3 bank=mix(hay,flower,min(.96,carpet*reach));
-        bank+=vec3(.659,.461,.17)*petals.a*reach*(.23+.79*seed);
-        if(eyeDistance<37.){
-          vec2 bladeUv=mat2(.27,.147,-.125,.29)*vLand.xz+ground.gb*.18;
+        // Distinct broad colour bands survive minification. The small
+        // flower flecks soften into those bands in the upper view.
+        float group=smoothstep(.278,.776,blush);
+        float carpet=group*(.108*holes+smoothstep(.103,.923,petals.b)*.872);
+        vec3 hay=mix(vec3(.018,.032,.022),vec3(.141,.191,.059),dapple);
+        hay*=.293+1.03*petals.g;
+        hay+=vec3(.121,.173,.043)*seed*shimmer;
+        vec3 poppy=mix(vec3(.182,.014,.028),vec3(.893,.044,.037),dapple);
+        vec3 straw=mix(vec3(.298,.169,.082),vec3(.933,.736,.486),dapple);
+        vec3 lupine=mix(vec3(.126,.043,.092),vec3(.712,.243,.32),dapple);
+        float pale=smoothstep(.535,.792,seed)*smoothstep(.384,.675,dye.b+.225*(petals.g-.5));
+        vec3 flower=mix(mix(lupine,poppy,smoothstep(.178,.606,dye.r+.22*(petals.g-.5))),straw,pale);
+        vec3 bank=mix(hay,flower,min(.938,carpet*reach));
+        bank+=vec3(.685,.571,.307)*petals.a*reach*(.32+.79*seed);
+        // Carry the fine strands past the last clumps, curving along
+        // the swale. The stems are rooted on world coordinates.
+        if(eyeDistance<106.){
+          vec2 bladeUv=mat2(.101,-.073,.067,.103)*vLand.xz+ground.gb*.043+dye.gb;
           float blade=texture2D(turf,bladeUv).r;
-          float cut=1.-smoothstep(6.,37.,eyeDistance);
-          vec3 basal=mix(vec3(.009,.017,.007),vec3(.129,.181,.017),blade);
-          basal+=vec3(.17,.123,.014)*glancing*blade*blade*dapple;
-          bank=mix(bank,basal,cut*.92);
+          float cut=1.-smoothstep(13.,64.,eyeDistance);
+          vec3 basal=mix(vec3(.006,.011,.008),vec3(.045,.068,.012),dapple*.60+petals.g*.24);
+          vec3 gleam=mix(vec3(.077,.154,.058),vec3(.367,.523,.114),dapple);
+          basal+=gleam*blade*(.56+.53*glancing);
+          basal*=.409+.913*petals.g;
+          bank=mix(bank,basal,cut*.913);
+          // A travelling sheen follows the swaying stalks. The roots
+          // and flowers remain anchored when a gust changes direction.
+          vec2 p=vLand.xz-vec2(400.,13900.);
+          float gust=sin(dot(p,vec2(-.371,-.19))+slipstream.x*2.47+.8*ground.g);
+          float air=(gust*slipstream.w*.5+.5)*(1.-smoothstep(65.,106.,eyeDistance));
+          float awns=smoothstep(.099,.723,blade+.153*grain.g);
+          bank+=vec3(.109,.146,.034)*awns*(.56+dapple)*air*(1.-.8*carpet);
+          bank*=.956+.128*air;
         }
         bank+=vec3(.32,.203,.093)*shimmer*reach*(.32+.68*glancing)*(.28+.66*dye.g);
-        bank*=mix(vec3(.69,.84,.925),vec3(1.25,1.07,.791),smoothstep(-.03,.2,lit));
-        bank+=vec3(.091,.051,.027)*glancing*smoothstep(46.,440.,eyeDistance);
-        outgoingLight=mix(outgoingLight,bank,flowerSlope*fade*(.67+.29*reach));
+        bank*=mix(vec3(.529,.67,.905),vec3(1.16,1.054,.878),smoothstep(.012,.238,lit));
+        bank+=vec3(.177,.104,.059)*glancing*glancing*smoothstep(16.,315.,eyeDistance);
+        outgoingLight=mix(outgoingLight,bank,flowerSlope*fade*(.825+.13*reach));
       }
       outgoingLight*=mix(vec3(1.),vec3(.19,.23,.36),detailCover);
     }
@@ -94,7 +112,7 @@ export function woodland(sun){
   // neighbourhood change translates the mask by exactly 64 texels.
   const brushes=new Map();
   function silhouette(h,w,maple,bank){
-    const l=h*Math.min(bank?4.87:3.2,.72/Math.max(.14,sun.y));
+    const l=h*(bank?Math.min(6.31,.94/Math.max(.14,sun.y)):Math.min(3.2,.72/Math.max(.14,sun.y)));
     const outer=w+3,tip=l*1.08;
     const left=Math.floor(Math.min(0,dx*tip)-outer),top=Math.floor(Math.min(0,dz*tip)-outer);
     const width=Math.ceil(Math.abs(dx*tip)+outer*2)+2;

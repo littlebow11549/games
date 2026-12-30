@@ -15,9 +15,9 @@
     // Previous game-center bookmarks now enter the complete game.
     const query=new URLSearchParams(location.search);
     if(!query.has('quick')&&query.get('dev')!=='all'){
-      query.set('map','streets');query.set('v','r54-infinity');
+      query.set('map','streets');query.set('v','r55-flight');
       location.replace('../?'+query);
-    }else import('../js/flight-study.js?v=r54-infinity');
+    }else import('../js/flight-study.js?v=r55-flight');
   </script>
 </head>
 <body data-phase="load">

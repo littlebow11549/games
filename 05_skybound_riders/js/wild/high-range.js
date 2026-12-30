@@ -29,13 +29,17 @@ export function* highRange([cx,cz,rx,rz]){
       const a=noise(x*.0026,z*.0038);
       const g=noise(x*.0019+z*.0035, x*.00078+.27*a);
       const rib=1.-Math.abs(2.*noise(x*.007+z*.0031+a*.76,z*.0024+.31*g)-1.);
-      const amplitude=19.+57.*smooth(960.,2050.,h);
-      const crest=amplitude*(.24+.56*g+.88*rib*rib+.29*a);
+      // A folded spine, then narrow spurs and gullies across it. Limit
+      // secondary fractures to the crest to avoid a sawtooth skyline.
+      const spine=1.-Math.abs(2.*noise(x*.00161+z*.00084+.12*a,z*.00166+.13*g)-1.);
+      const shoulder=spine*spine*(.43+.72*g);
+      const amplitude=53.+101.*smooth(960.,2050.,h);
+      const crest=amplitude*(.14+.14*g+(.32+.59*shoulder)*rib*rib+.32*a+1.01*shoulder);
       const y=h-510.*(1.-cut)+crest*cut;
-      position.set([x,y,z],3*k);
+      position[k*3]=x;position[k*3+1]=y;position[k*3+2]=z;
       tint.length=0;terrainColor(x,y,z,tint);
       color.set(tint,k*3);
-      shade[k]=Math.round(127*smooth(.89,.18,rib)*(.58+.76*g));
+      shade[k]=Math.round(164*smooth(.89,.18,rib)*(.53+.73*g));
       if(!i||!j||h<784)continue;
       const b=k-stride-1,c=b+stride;
       if(hash(i+21,j+93)<.5)idx.push(b,c,k,b,k,b+1);

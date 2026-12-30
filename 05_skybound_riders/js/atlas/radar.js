@@ -1,4 +1,4 @@
-import {items} from '../config.js?v=r54-infinity';
+import {items} from '../config.js?v=r55-flight';
 import {discovery,nearestZone,horizontal,atlas} from './catalog.js?v=r54-world';
 import {view,disc,terrain,line,loadTile,player} from './surface.js?v=r54-world';
 

@@ -66,7 +66,10 @@ function buildJet(){
   return geometry;
 }
 
-export function makeAirliner(){
+export function makeAirliner(first){
+  // All aircraft blink on the same clock. A second crossing only needs
+  // its own transform, never another fuselage or material upload.
+  if(first)return {root:first.root.clone(),update:first.update};
   const root=new T.Group();
   const hull=new T.Mesh(buildJet(),new T.MeshStandardMaterial({vertexColors:true,roughness:.39,metalness:.25,side:T.DoubleSide}));
   root.add(hull);
@@ -105,8 +108,8 @@ function birdForm(flock){
   return geom;
 }
 
-export function makeFlock(group){
-  const flock=group.kind==='flock';
+export function makeFlock(kind,capacity){
+  const flock=kind==='flock';
   const material=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
   const time={value:0};
   material.onBeforeCompile=shader=>{
@@ -120,13 +123,22 @@ export function makeFlock(group){
       transformed.y+=lift*.28*sin(beat+phase-1.3)*max(0.,abs(transformed.x)-.87);
     `);
   };
-  const root=new T.InstancedMesh(birdForm(flock),material,group.birds.length);
+  const root=new T.InstancedMesh(birdForm(flock),material,capacity);
   const m=new T.Object3D();
-  const phases=[];
-  group.birds.forEach((b,i)=>{
-    m.position.set(b.x,b.y,b.z);m.rotation.y=Math.cos(i)*.185;m.scale.setScalar(b.size);
-    m.updateMatrix();root.setMatrixAt(i,m.matrix);phases.push(b.phase);
-  });
-  root.geometry.setAttribute('phase',new T.InstancedBufferAttribute(new Float32Array(phases),1));
-  return {root,update(t){time.value=t*(flock?9.6:15);}};
+  const phases=new T.InstancedBufferAttribute(new Float32Array(capacity),1);
+  root.geometry.setAttribute('phase',phases.setUsage(T.DynamicDrawUsage));
+  root.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  function place(birds){
+    root.count=birds.length;
+    for(let i=0;i<birds.length;i++){
+      const b=birds[i];
+      m.position.set(b.x,b.y,b.z);m.rotation.y=Math.cos(i)*.185;m.scale.setScalar(b.size);
+      m.updateMatrix();root.setMatrixAt(i,m.matrix);phases.setX(i,b.phase);
+    }
+    root.instanceMatrix.needsUpdate=phases.needsUpdate=true;
+    // A reused flock may be wider or offset differently. Include flapping.
+    root.computeBoundingSphere();
+    root.boundingSphere.radius+=3;
+  }
+  return {root,place,update(t){time.value=t*(flock?9.6:15);}};
 }

@@ -1,3 +1,4 @@
+import {cloudCoordinates} from '../sky-projection.js?v=r55-flight';
 import * as T from '../../vendor/three/three.module.js';
 import {falls,heightAt} from './land.js?v=r54-world';
 import {clamp} from '../math.js?v=r54-world';
@@ -77,6 +78,7 @@ export function headwater(geometry,sky){
 }
 
 export const streamShader=/* glsl */`
+${cloudCoordinates}
 uniform sampler2D clouds;
 uniform sampler2D skyline;
 uniform vec3 sunlight;
@@ -121,9 +123,8 @@ vec3 stream(float lip){
   vec2 az=normalize(sunlight.xz);
   float along=dot(az,dir);
   float crossAz=dir.x*az.y-dir.y*az.x;
-  float u=mix(.558*crossAz,.302*atan(crossAz,along),smoothstep(-.18,.19,along));
-  vec2 cloudUv=vec2(.5+u+.0025*sin(.035*t),clamp(ray.y*1.13+.098,.015,.997));
-  vec3 sky=texture2D(clouds,cloudUv).rgb*vec3(.86,.74,.94);
+  vec2 cloudUv=weatherUV(crossAz,along,ray.y,1.,t);
+  vec3 sky=readWeather(clouds,cloudUv,crossAz,along)*vec3(.86,.74,.94);
   sky=mix(sky,vec3(.018,.056,.17),smoothstep(.41,1.,ray.y));
   sky=mix(sky,vec3(.67,.349,.192),exp(-17.*max(0.,ray.y)));
   vec2 direction=vec2(atan(dir.x,dir.y)*.15915494,((p.y-42.)/83.+.5)/8.);

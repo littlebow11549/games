@@ -1,10 +1,10 @@
 import {discovery,launchNames,detailFor,mapFile} from './atlas/catalog.js?v=r54-world';
 import {clips} from './riders/motions.js?v=r54-world';
-import {VERSION,VIEWS,RIDERS,MAPS,MODES,BIOMES,craft,items} from './config.js?v=r54-infinity';
+import {VERSION,VIEWS,RIDERS,MAPS,MODES,BIOMES,craft,items} from './config.js?v=r55-flight';
 import {sealsKey,region} from './feats.js?v=r54-world';
-import {abilities} from './abilities.js?v=r54-world';
-import {icon} from './icons.js?v=r54-world';
-import {translate,langs} from './i18n.js?v=r54-infinity';
+import {abilities,alternates} from './abilities.js?v=r55-flight';
+import {icon} from './icons.js?v=r55-flight';
+import {translate,langs} from './i18n.js?v=r55-flight';
 
 const logo=lang=>'../assets/runtime/pic/stage/skybound-riders_flight_logo_'+(lang==='zh-Hant'?'zh':lang)+'.webp';
 const portrait=id=>'assets/runtime/pic/menu/skybound_riders_charactor0'+(RIDERS.indexOf(id)+1)+'_'+id+'_portrait'+(id==='psy'?'_v3':'')+'.webp';
@@ -27,6 +27,21 @@ const dicts=['繁體中文','English','日本語'];
 const signs={free:'01',race:'02',mission:'03',survive:'04',rank:'05'};
 const modeArt={free:'taipei',race:'hollywood',mission:'tokyo',survive:'shanghai'};
 const brand=lang=>`<div class="logo" data-locale="${lang}"><img src="${logo(lang)}" alt="${translate(lang,'title')}"></div>`;
+function flightReport(m,t){
+  const ms=n=>Number.isFinite(n)?n.toFixed(1)+' ms':'>1000 ms';
+  const stat=(key,value)=>`<div><dt>${key}</dt><dd>${value}</dd></div>`;
+  return `<section class="meter-details">
+    <div class="readout"><strong>${m.frames?m.fps.toFixed(1):'—'} <small>FPS</small></strong>
+     <span>${t('fps')} ${m.target}<br>${t('graphics')} ${t(m.quality)} · ${m.width}×${m.height}</span></div>
+    ${m.frames?`<dl>
+      ${stat(t('perfFlight'),duration(m.seconds))}${stat('P95',ms(m.p95))}
+      ${stat(t('perfLate'),m.late.toFixed(1)+'%')}${stat('P99',ms(m.p99))}
+      ${stat(t('perfLong'),m.freezes)}${stat('MAX',ms(m.max))}
+      ${m.seconds>=30?stat(t('perfFirst'),m.start.toFixed(1)+' FPS')+stat(t('perfRecent'),m.recent.toFixed(1)+' FPS'):''}
+    </dl>`:''}
+    <p>${t(m.frames?'perfNote':'perfWait')}</p>
+  </section>`;
+}
 export function screen(state) {
   const {page,settings,pick,session,result,board,tab,dev,storage}=state;
   const {lang}=settings;
@@ -45,7 +60,10 @@ export function screen(state) {
   const dialog=(key,content,close=true)=>`
     <section class="veil" data-dialog="${key}">
      <article class="panel" role="dialog" aria-modal="true" aria-label="${t(key)}">
-       <header><i></i><h2>${t(key)}</h2>${close?tool('back','close',t('back')):''}</header>
+       <header><i></i><h2>${t(key)}</h2>
+        ${key==='paused'&&state.perf?`<button type="button" data-do="performance" aria-label="${t('performance')}" title="${t('performance')}">
+         ${state.perf.frames?state.perf.fps.toFixed(1):'—'} FPS ${icon('next')}</button>`:''}
+        ${close?tool('back','close',t('back')):''}</header>
        ${content}
      </article>
     </section>`;
@@ -108,10 +126,16 @@ export function screen(state) {
             ${choice===id?'<em>'+icon('check')+'</em>':''}
           </button>`).join('')}
         </section>
-        ${person?`<div class="skill-brief">
-          <b>${icon(choice+'Skill')}${t(choice+'Skill')}</b>
-          <span>${t(choice+'Tip')}</span>
-          <small>${abilities[choice].duration}s · ${t('cooldown')} ${abilities[choice].cooldown}s</small>
+        ${person?`<div class="skill-brief duo">
+          ${['Skill','Alt'].map((suffix,i)=>{
+            const key=choice+suffix;
+            const skill=(i?alternates:abilities)[choice];
+            return `<button type="button" data-do="skillInfo" data-id="${suffix}" aria-pressed="${!i}">
+             ${icon(key)}<b>${t(key)}</b><small>${skill.duration}s · ${t('cooldown')} ${skill.cooldown}s</small>
+            </button>`;
+          }).join('')}
+          <span data-tip="Skill">${t(choice+'Tip')}</span>
+          <span data-tip="Alt" hidden>${t(choice+'AltTip')}</span>
         </div>`:''}
         ${!person?`<div class="skill-brief zone-brief">
           <b>${icon(pick.mode)}${free&&state.plan?t('planned'):free?t('optional'):t(area+'Run')}</b>
@@ -178,9 +202,10 @@ export function screen(state) {
     }
     case 'help':return dialog('controls',`
       <div class="guide"><p class="keymap">${t('keys')}</p><p>${icon("course")}${t('drag')} · ${t('pad')}</p>
-      <p>${icon('psySkill')}${t('skillHelp')}</p><p>${icon('rank')}${t('sealHelp')}</p><p>${icon('camera')}${t('viewHelp')}</p><p>${icon('pin')}${t('tips')}</p><p>${icon('boost')}${t('loadingHelp')}</p>
+      <p>${icon('psySkill')}${t('skillHelp')}</p><p>${icon('course')}${t('skyHelp')}</p><p>${icon('rank')}${t('sealHelp')}</p><p>${icon('camera')}${t('viewHelp')}</p><p>${icon('pin')}${t('tips')}</p><p>${icon('boost')}${t('loadingHelp')}</p>
       <div class="perks">${Object.keys(items).map(k=>`<span style="--c:${items[k].color}">${icon(k)}${t(k)} &nbsp;${items[k].duration}s</span>`).join('')}</div>
       </div>${button('back',t('apply'),'check',true)}`);
+    case 'performance':return dialog('performance',flightReport(state.perf,t));
     case 'pause':return dialog('paused',`
       ${state.frameStats?`<output class="flight-timing">${state.frameStats}</output>`:''}
       <div class="brief flight-location"><span>${state.unlimited?'∞ ':''}${t(pick.map==='wild'?pick.zone:pick.map)} · ${(session.f.distance/1000).toFixed(2)} km</span>

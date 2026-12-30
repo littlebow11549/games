@@ -1,5 +1,8 @@
+import {horizonLight} from './cities/horizon-light.js?v=r55-flight';
+import {cloudCoordinates} from './sky-projection.js?v=r55-flight';
 import * as T from '../vendor/three/three.module.js';
-import {SKY} from './config.js?v=r54-infinity';
+import {SKY} from './config.js?v=r55-flight';
+import {dryZone} from './wild/sea-view.js?v=r55-flight';
 
 const vertex=`
 varying vec3 vWorld;
@@ -12,6 +15,7 @@ void main(){
  gl_Position=projectionMatrix*viewMatrix*wp;
 }`;
 const fragment=`
+${cloudCoordinates}
 uniform sampler2D surface;
 uniform sampler2D mirror;
 uniform vec3 sun;
@@ -40,6 +44,9 @@ float bridge(vec4 deck,vec2 axes,vec2 p,float offset){
 #endif
 varying vec3 vWorld;
 varying vec4 vClip;
+#if defined(TAMSUI) || defined(CITY_SURFACE)
+${horizonLight}
+#endif
 void main(){
  vec3 d=vWorld-cameraPosition;
  float dist=length(d);
@@ -178,9 +185,8 @@ void main(){
  // animated even when a phone cannot afford a second city render.
  vec2 sunAz=normalize(sun.xz),viewAz=normalize(r.xz+vec2(.00001));
  float angleAlong=dot(sunAz,viewAz),angleSide=viewAz.x*sunAz.y-viewAz.y*sunAz.x;
- float u0=mix(angleSide*.558,atan(angleSide,angleAlong)*.302,smoothstep(-.18,.19,angleAlong));
- vec2 sampleUV=vec2(.5+u0+.0025*sin(clock*.035),clamp(abs(r.y)*.97+.043,.02,.996));
- vec3 bank=texture2D(sunset,sampleUV).rgb;
+ vec2 sampleUV=weatherUV(angleSide,angleAlong,abs(r.y),0.,clock);
+ vec3 bank=readWeather(sunset,sampleUV,angleSide,angleAlong);
  float lum=dot(bank,vec3(.24,.66,.10));
  #ifdef TOKYO
    bank=vec3(.049,.177,.365)*(.94-.61*abs(r.y))+vec3(.97,.92,.935)*smoothstep(.21,.87,lum);
@@ -224,9 +230,9 @@ void main(){
  // quality this avoids rendering the city a second time for the mirror.
  vec2 azSun=normalize(sun.xz),azRay=normalize(r.xz+vec2(.000001));
  float a=dot(azSun,azRay),side=azRay.x*azSun.y-azRay.y*azSun.x;
- float cloudU=mix(side*.558,atan(side,a)*.302,smoothstep(-.18,.19,a));
- float cloudV=clamp(abs(r.y)*.97+.043,.02,.99);
- vec3 clouds=texture2D(sunset,vec2(.5+cloudU+.0025*sin(clock*.035),cloudV)).rgb;
+ vec2 sampleUV=weatherUV(side,a,abs(r.y),0.,clock);
+ float cloudV=sampleUV.y;
+ vec3 clouds=readWeather(sunset,sampleUV,side,a);
  clouds*=mix(vec3(1.04,.5,.35),vec3(.24,.33,.71),smoothstep(.055,.43,cloudV));
  env=mix(env,clouds,.86*smoothstep(-.025,.084,r.y)*(1.-smoothstep(.72,1.,cloudV)));
  // Approximate the deck and pier reflection analytically when the planar
@@ -250,9 +256,8 @@ void main(){
  #ifdef PELAGIC
  vec2 azimuth=normalize(sun.xz),az=normalize(r.xz+vec2(.00001));
  float along=dot(azimuth,az),crossing=az.x*azimuth.y-az.y*azimuth.x;
- float azU=mix(crossing*.558,atan(crossing,along)*.302,smoothstep(-.18,.19,along));
- vec2 skyUV=vec2(.5+azU+.0025*sin(clock*.035),clamp(abs(r.y)*1.13+.098,.02,.98));
- vec3 reflectedBank=texture2D(sunset,skyUV).rgb;
+ vec2 skyUV=weatherUV(crossing,along,abs(r.y),1.,clock);
+ vec3 reflectedBank=readWeather(sunset,skyUV,crossing,along);
  env=mix(vec3(.034,.125,.199),reflectedBank,.44+.32*pow(shimmer,4.));
  env+=vec3(.145,.067,.022)*pow(shimmer,29.);
  #endif
@@ -319,6 +324,9 @@ void main(){
    col=mix(col,veil,smoothstep(4100.,10200.,dist));
  }
  #endif
+ #if defined(TAMSUI) || defined(CITY_SURFACE)
+ if(dist>11200.)col=mix(col,cityHorizon(-V,sun,sky),smoothstep(11200.,20400.,dist));
+ #endif
  gl_FragColor=vec4(col,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
@@ -366,9 +374,17 @@ export function makeOcean(scene,map,sky,quality,world,tides){
       ...(spans?.length===2?{ESTUARY:1}:{}),...(world.roads?{CITY_SURFACE:1,[map.toUpperCase()]:1}:{})
     }
   }));
+  // At 6 km distance one 24-bit depth unit can span several metres.
+  // Keep the actual water level; only break ties with distant river banks.
+  if(world.roads){
+    plane.material.polygonOffset=true;
+    plane.material.polygonOffsetUnits=5;
+  }
   plane.rotation.x=-Math.PI/2;
   plane.name='water';
-  if(world.roads)plane.renderOrder=50;
+  // Fill opaque terrain depth first, including inland and hill flights.
+  // Reject submerged fragments before evaluating the full water shader.
+  plane.renderOrder=50;
   plane.frustumCulled=false;
   scene.add(plane);
   const mirror=new T.PerspectiveCamera();
@@ -388,7 +404,7 @@ export function makeOcean(scene,map,sky,quality,world,tides){
         uniforms.skim.value.set(pos.x,pos.z,Math.sin(pos.track),-Math.cos(pos.track));
         wash.y=spray.bow;wash.z=25+Math.min(61,.186*spray.speed);wash.w=pos.turn;
       }
-      const dry=map==='wild' && (pos.z< -6150||pos.z>16300) && pos.y<1200;
+      const dry=map==='wild'&&dryZone(pos);
       if(!rt || dry || (world.nearWater && !world.nearWater(pos.x,pos.z,1500+pos.y*.65))) {uniforms.reflective.value=0;return;}
       // Re-entering a launch site can roll simulation time back. Never sample
       // the previous camera's reflection after a teleport, resize or quick look.

@@ -242,3 +242,36 @@
  .studio h1:lang(ja){font-size:min(1.45em,9.45cqi)}
  .studio h1:lang(en){font-size:min(1.39em,11.2cqi)}
 }
+
+/* Local flight sample. Numbers change only when a flight is paused. */
+.panel header [data-do=performance]{display:flex;align-items:center;justify-content:center;min-height:44px;
+ color:#91f6f0;gap:.28em;background:none;white-space:nowrap;font:700 1.08em var(--nums);padding:0 .35em}
+.panel header [data-do=performance] .ico{width:1em;height:1em}
+[data-dialog=paused] .panel>header{gap:.45em}
+[data-dialog=paused] .panel>header h2{font-size:clamp(15px,4.6cqw,1.45em);line-height:1.18}
+.meter-details .readout{display:flex;align-items:center;justify-content:space-between;gap:.25em}
+.meter-details .readout strong{font:800 italic 2.8em/1 var(--speed);white-space:nowrap;color:#96fbf6}
+.meter-details .readout small{font:700 .46em var(--nums)}
+.meter-details .readout span{text-align:right;line-height:1.45;color:var(--soft);font-size:.87em}
+.meter-details dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.83em 1em;margin:1.3em 0}
+.meter-details dl div{border-left:2px solid #7dd5ed66;padding:.12em .64em}
+.meter-details dt{color:#d1e5ff;font-size:.85em}
+.meter-details dd{margin:0;font:700 1.35em var(--nums);white-space:nowrap}
+.meter-details p{color:var(--soft);font-size:.86em;line-height:1.63}
+@container frame (orientation:portrait) and (max-width:364px){
+ [data-dialog=paused] .panel>header{gap:.18em}
+ .panel header [data-do=performance]{font-size:.99em}
+ .meter-details dl{gap:.63em .52em}
+ .meter-details .readout strong{font-size:2.38em}
+}
+@container frame (orientation:landscape) and (max-height:554px){
+ .meter-details dl{grid-template-columns:repeat(4,minmax(0,1fr));margin:.71em 0;gap:.52em}
+ .meter-details dl div{padding:0 .44em}
+ .meter-details p{line-height:1.27}
+ .meter-details .readout strong{font-size:2em}
+}
+@container frame (orientation:portrait) and (max-height:642px){
+ .panel:has(.guide){gap:.44em}
+ .guide,.guide:lang(en){line-height:1.3;gap:.37em;font-size:.9em}
+ .guide .perks{gap:.26em .75em;padding-top:.52em}
+}

@@ -1,6 +1,7 @@
 // Exercise the shipped HUD, chart dispatcher and map tiles without a second WebGL scene.
 const {launch,newPage,origin,out,root}=require('./browser.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const eventRun=process.env.SR_EVENT_UI==='1';
 const devices=[ // width, height, top inset, side insets, bottom inset
   [390,844,0,0,0],[703,1520,0,0,0],[320,568,0,0,0],[360,640,24,0,0],[390,844,47,0,34],[430,932,59,0,34],
   [568,320,0,0,21],[740,360,0,32,21],[667,375,0,0,0],[844,390,0,47,21],[932,430,0,59,21],
@@ -19,7 +20,7 @@ const devices=[ // width, height, top inset, side insets, bottom inset
     });
     await p.goto(origin+'05_skybound_riders/?dev=all&map=streets');
     await p.waitForSelector('.title-stack');
-    await p.evaluate(async()=>{
+    await p.evaluate(async eventRun=>{
       const {Hud}=await import('./js/hud.js');
       const {discovery}=await import('./js/atlas/catalog.js');
       const app=document.getElementById('game'),ui=document.getElementById('flight');
@@ -35,19 +36,29 @@ const devices=[ // width, height, top inset, side insets, bottom inset
         const target=live?discovery.taipei.find(p=>p.key==='101'):
           {key:lang==='ja'?'walk':lang==='en'?'shinjuku':'shibuya',x:2361,z:10723,y:365};
         const f={id:'blade',x:3942,y:408,z:1726,yaw:0,pitch:0,alt:392,speed:142,
-          stats:{max:386,color:0x7bdfff},skillTime:0,skillCooldown:0,time:12,takeoff:1,
+          stats:{max:386,color:0x7bdfff},altTime:0,altCooldown:eventRun?12:0,skillTime:0,skillCooldown:0,time:12,takeoff:1,
           boost:0,burn:false,energy:84,hit:0,boom:0,distance:live?625:1234567,
           effects:live?{}:{turbo:5,shield:11,magnet:8,energy:4}};
         const session={f,goals:{mode:'free',target,waypoint:target,queue:[],index:0,visited:new Set(),
           feat:{time:1,duration:2,key:'xinyi'}},encounters:{warning:live?null:{kind:'flock',direction:'behind',distance:1220}},
           chase:{view},options:live?{...srReview.state.pick,mapped:true,view}:{}};
-        if(!live){hud.setView(view,true);hud.cue('edge',null,f);}
+        if(eventRun){
+          session.encounters.warning=null;
+          session.events={active:{label:view==='first'?'skyBoost':view==='third'?'skyLeft':'skySkim',
+            reward:view==='first'?'skyMagnet':'skyChoice',left:5.4,duration:7,targets:[],progress:.46}};
+          hud.cue('alt','blade',f);
+        }else if(!live){hud.setView(view,true);hud.cue('edge',null,f);}
         hud.render(session);
         return session;
       };
+      const almost=sample('first','zh-Hant');
+      const gate=new Hud(ui,{lang:'zh-Hant',reduced:true,view:'first'},'free');
+      Object.assign(almost.goals.feat,{time:3.994444444,duration:4,key:'grove'});
+      gate.render(almost);
+      if(!ui.querySelector('[data-ref=timer]').textContent.includes('3.9 / 4s'))throw Error('Premature seal');
       sample('first','zh-Hant');
       await document.fonts.ready;
-    });
+    },eventRun);
     for(const [width,height,top,side,bottom] of devices){
       await p.setViewportSize({width,height});
       const row=await p.evaluate(async({top,side,bottom})=>{
@@ -78,9 +89,10 @@ const devices=[ // width, height, top inset, side insets, bottom inset
           if(c.right>b.left-4||Math.abs(center(b)-center(c))>.5||rect('.radar span').top<b.bottom+2||
               Math.abs(a.left+a.width/2-(c.left+b.right)/2)>Math.max(6,(a.width-b.right+c.left)/2+6))bad('alignment');
           radar=[a.left,a.top,a.width].map(Math.round);
-          const items=[document.getElementById('map-credit'),...root.querySelectorAll('.trip,.goal,.power-ups>div,.signals>*,.vector,.aim,.fuel,.dial,[data-stick],button')]
+          const items=[document.getElementById('map-credit'),...root.querySelectorAll('.trip,.goal,.sky-mission,.power-ups>div,.signals>*,.vector,.aim,.fuel,.dial,[data-stick],button')]
             .map(e=>[e,e.getBoundingClientRect()]).filter(([,r])=>r.width&&r.height);
           for(const [i,[el,r]] of items.entries()){
+            if(el.matches('.skill-key')&&(r.width<43.99||r.height<43.99))bad('size',describe(el),r.width,r.height);
             if(el.matches('button')&&!el.contains(document.elementFromPoint(r.x+r.width/2,center(r))))bad('tap',describe(el));
             if(el.matches('.touch-key,[data-stick]')&&!el.contains(document.elementFromPoint(r.x+r.width/2,r.bottom-7)))bad('tap-bottom',describe(el));
             if(r.left<-.5||r.right>innerWidth+.5||r.top<-.5||r.bottom>innerHeight+.5)bad('viewport',describe(el));

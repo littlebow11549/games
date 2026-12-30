@@ -1,7 +1,7 @@
 // Each relic is one solid, faceted mesh. A single additive pass is shared by
 // all active relics. No image, font, texture upload or per-item lighting pass.
 import * as T from '../vendor/three/three.module.js';
-import {items} from './config.js?v=r54-infinity';
+import {items} from './config.js?v=r55-flight';
 
 const capacity=8; // Encounters.placeItem
 const vertex=/* glsl */`
@@ -220,7 +220,7 @@ export function makePickups(root){
       if(depth<=camera.near)continue;
       // Bound the projected width in both orientations, even while boosting.
       // Distant relics remain identifiable; a close one cannot fill the road.
-      const radius=Math.min(35,depth*footprint*(.033+.06/(1+(depth/118)**2)));
+      const radius=Math.min(35,depth*footprint*(.033+(camera.aspect>1?.037:.06)/(1+(depth/118)**2)));
       if(Math.abs(x*view[0]+y*view[4]+z*view[8]+view[12])>depth/proj[0]+2*radius||
         Math.abs(x*view[1]+y*view[5]+z*view[9]+view[13])>depth/proj[5]+2*radius)continue;
       const object=groups[c.key];

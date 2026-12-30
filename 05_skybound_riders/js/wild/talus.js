@@ -1,7 +1,7 @@
 import * as T from '../../vendor/three/three.module.js';
 import {hash,noise,clamp,TAU} from '../math.js?v=r54-world';
 import {falls,ravine} from './land.js?v=r54-world';
-import {wornRock} from './geology.js?v=r54-world';
+import {wornRock} from './geology.js?v=r55-flight';
 
 // A chipped crown, tilted shoulders and a buried footing. Positive Y is
 // capped below the rider's minimum clearance. No new collision volumes.

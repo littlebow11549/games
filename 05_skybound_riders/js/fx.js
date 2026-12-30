@@ -1,7 +1,7 @@
 import * as T from '../vendor/three/three.module.js';
 import {makeWake} from './wake.js?v=r54-world';
 import {makeSpray} from './spray.js?v=r54-world';
-import {craft} from './config.js?v=r54-infinity';
+import {craft} from './config.js?v=r55-flight';
 import {clamp, mix, smooth, randomSeed, disposeTree,TAU} from './math.js?v=r54-world';
 
 export function radial(size=128,core=.02){
@@ -114,7 +114,7 @@ export function createFx(scene,rider,id,quality,world,weather){
   const groundDir=new T.Vector3();
   const forward=new T.Vector3(0,0,1);
   return {
-    spray:spray.state,
+    root,spray:spray.state,
     update(f,t,reduced,view){
       const power=clamp(f.speed/180),boost=f.boost;
       const intensity=.45+power*.38+boost*.31;

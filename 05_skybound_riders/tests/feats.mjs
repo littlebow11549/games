@@ -28,14 +28,35 @@ for(const map of MAPS)for(const zone of map==='wild'?BIOMES:['']){
     if(options.mapped)depart({f,options,world,chase:{}},departure);
     const goals=new Goals(f,world,options,emit),traffic=new Encounters(options,world,emit);
     const key=goals.feat.key;
+    if(key==='grove'){
+      // 25 m pickup collects turbo 11 ticks earlier than the legacy 15 m
+      // pass. Keep the original input as a near miss: the last sample is
+      // above 55 m, so a rounded timer must never award a premature seal.
+      const log=[],observe=(event,key)=>log.push([event,key]);
+      const probe=new Flight(options.id,world,world.spawn,observe);
+      const air=new Encounters(options,world,observe),episode=new Goals(probe,world,options,observe);
+      const controls={...neutral(),...inputs[key]};
+      let held=0;
+      while(probe.time<6.25){
+        const prev={x:probe.x,y:probe.y,z:probe.z};
+        probe.update(1/90,controls,()=>air.update(1/90,probe,prev));
+        episode.update(probe,prev);held=Math.max(held,episode.feat.time);
+      }
+      assert(log.some(([e,k])=>e==='collect'&&k==='turbo'));
+      assert(held>3.98&&held<4&&probe.alt>=55);
+      assert(!episode.feat.won&&!log.some(([e])=>e==='seal'));
+      console.log('grove near miss',held,probe.alt,'no early award');
+    }
     for(const lang of langs)assert.notEqual(translate(lang,key+'Feat'),key+'Feat');
     const intent={...neutral(),...inputs[key]};
     let best=0;
     for(let j=0;j<90*20;j++){
       if(key==='isles'){intent.turn=f.time<4?-.48:0;if(f.y<33)intent.pitch=0;}
+      // Level off below the canopy limit on the actual pass, including
+      // during a turbo pickup. No pose changes or bonuses forced.
+      if(key==='grove'&&f.alt>40)intent.pitch=0;
       const prev={x:f.x,y:f.y,z:f.z};
-      f.update(1/90,intent);
-      traffic.update(1/90,f,prev);
+      f.update(1/90,intent,()=>traffic.update(1/90,f,prev));
       goals.update(f,prev);
       if(j%15===0)world.update(f);
       best=Math.max(best,goals.feat.time);

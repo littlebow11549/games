@@ -1,7 +1,7 @@
 import {routes} from './atlas/routes.js?v=r54-world';
 import {FlightFeat} from './feats.js?v=r54-world';
 import {angleDiff,clamp,segmentDistanceSquared} from './math.js?v=r54-world';
-import {MODES,RIDERS,MAPS,SCORE_KEY} from './config.js?v=r54-infinity';
+import {MODES,RIDERS,MAPS,SCORE_KEY} from './config.js?v=r55-flight';
 
 export function createStore(review){
   const memory=new Map();

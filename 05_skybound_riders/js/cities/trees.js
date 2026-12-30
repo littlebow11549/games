@@ -78,9 +78,23 @@ void main() {
       col+=vec3(.079,.074,.037)*(.38+.55*coarse+.24*corner.y);
     #endif
   } else if(kind>1.5 && kind<2.5) {
-    float strip=fract(corner.y*21.+abs(corner.x)*.5);
-    if(abs(corner.x)>.35 && strip<.21) discard;
-    col*=.69+.49*strip;
+    // Taper each leaflet away from the rachis. Resolve the silhouette to
+    // a smooth frond when the leaflet gaps become thinner than a pixel.
+    float across=abs(corner.x),t=corner.y;
+    float rib=t*17.3-across*1.37+phase;
+    float fine=1.-smoothstep(.22,.86,fwidth(rib));
+    float notch=1.-smoothstep(.053,.279,abs(fract(rib)-.5));
+    float fringe=.86+.14*sin(3.14159*t)-.54*fine*notch;
+    if(across>fringe)discard;
+    float stem=1.-smoothstep(.04,.13,across);
+    col=col*vec3(.57,.86,.51)*(.77+.28*t-.31*notch*fine);
+    col+=vec3(.031,.052,.017)*(.38+.72*phase)+stem*vec3(.091,.067,.023);
+  } else if(kind<.5) {
+    #ifdef HOLLYWOOD
+      float grain=corner.y*31.+phase*7.;
+      float bark=1.-smoothstep(.17,.38,abs(fract(grain)-.5));
+      col+=vec3(.036,.021,.016)*(.75+.49*bark*(1.-smoothstep(.08,.8,fwidth(grain))));
+    #endif
   }
   gl_FragColor=vec4(col,1.);
   ${finish}
@@ -111,7 +125,7 @@ function treeGeometry(palm,quality) {
     quad();
   }
   if(palm) {
-    const count=low?7:high?14:10, strips=low?2:3;
+    const count=low?7:high?14:10, strips=3;
     for(let i=0;i<count;i++){
       const phi=i*2.39996, lift=.1+.27*(i/count);
       const length=.38-.17*i/count;
@@ -170,34 +184,98 @@ function shadeBatch(ctx,sites) {
   const material=ctx.mat.shader('Crown shade',`
     attribute vec4 grove;
     varying vec2 uvShadow;
+    varying float contact;
     uniform vec3 sun;
+    #ifdef PROJECT_TERRAIN
+      uniform sampler2D groundTexture;
+      // Match geo-field's SW/NE diagonal exactly. The tilted contact
+      // patch uses the terrain's existing texture, never a second atlas.
+      float groundAt(vec2 p){
+        vec2 tile=p/32.+512.;
+        vec2 base=(floor(tile)+.5)/1025.;
+        vec2 f=fract(tile);
+        float a=texture2D(groundTexture,base).r;
+        float c=texture2D(groundTexture,base+1./1025.).r;
+        vec2 stepTo=f.x>f.y?vec2(1.,0.):vec2(0.,1.);
+        float b=texture2D(groundTexture,base+stepTo/1025.).r;
+        return a*(1.-max(f.x,f.y))+b*abs(f.x-f.y)+c*min(f.x,f.y);
+      }
+    #endif
     void main(){
       uvShadow=position.xz;
       vec3 p=grove.xyz;
       vec2 back=-normalize(sun.xz);
       float stretch=mix(1.76,1.03,smoothstep(.05,.38,sun.y));
       vec2 offset=back*((position.z+.59)*stretch)+vec2(back.y,-back.x)*position.x*.68;
-      p.xz+=offset*grove.w*step(abs(p.y-5.),.12);
+      contact=1.;
+      float plainGround=step(abs(p.y-5.),.12);
+      #ifdef PROJECT_TERRAIN
+        p.xz+=offset*grove.w*mix(.318,1.,plainGround);
+        if(plainGround<.5){
+          float rise=groundAt(p.xz)-p.y;
+          contact=1.-smoothstep(.092,.157,abs(rise)/grove.w);
+          p.y+=clamp(rise,-.16*grove.w,.16*grove.w);
+        }
+      #else
+        p.xz+=offset*grove.w*plainGround;
+      #endif
       p.y+=.052;
       gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
     }
   `,`
     varying vec2 uvShadow;
+    varying float contact;
     uniform float night;
     void main() {
       float shade=1.-smoothstep(.06,.98,dot(uvShadow,uvShadow));
       float root=1.-smoothstep(.0,.26,length(uvShadow-vec2(0.,-.59)));
-      float a=max(shade,root)*(.65-.33*night);
+      float a=max(shade,root)*(.65-.33*night)*contact;
       gl_FragColor=vec4(.014,.023,.033,a);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }
-  `,{transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetUnits:-1,polygonOffsetFactor:-1,fog:false});
+  `,{transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetUnits:-1,polygonOffsetFactor:-1,fog:false,
+    defines:ctx.groundTexture?{PROJECT_TERRAIN:1}:{},
+    uniforms:ctx.groundTexture?{groundTexture:{value:ctx.groundTexture}}:{}});
   const shade=new T.Mesh(g,material);
   shade.name='Soft foliage contact';
   shade.frustumCulled=false;
   ctx.root.add(shade);
   return shade;
+}
+
+// Every tree and shade box is proportional to its height. Fold the
+// frustum support terms into two sets of six linear equations, once
+// per camera. All seed sites have positive y, including reflected tests.
+function canopyPlanes(low){
+  const matrix=new T.Matrix4(),frustum=new T.Frustum();
+  const basin=new Float64Array(30),slope=new Float64Array(30);
+  let enabled=false;
+  function set(camera){
+    enabled=!!camera;
+    if(!enabled)return;
+    camera.updateMatrixWorld();
+    frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    for(let i=0,k=0;i<6;i++,k+=5){
+      const p=frustum.planes[i],n=p.normal;
+      const ny=low?n.y:abs(n.y);
+      const sides=abs(n.x)+abs(n.z),rise=.65*ny+.86*abs(n.y);
+      basin[k]=slope[k]=n.x;
+      basin[k+1]=slope[k+1]=ny;
+      basin[k+2]=slope[k+2]=n.z;
+      basin[k+3]=rise+2.93*sides;slope[k+3]=rise+1.05*sides;
+      basin[k+4]=slope[k+4]=p.constant+1;
+    }
+  }
+  function visible(x,y,z,h){
+    if(!enabled)return true;
+    const plane=abs(y-5)<.13?basin:slope;
+    for(let k=0;k<30;k+=5){
+      if(plane[k]*x+plane[k+1]*y+plane[k+2]*z+plane[k+3]*h+plane[k+4]<0)return false;
+    }
+    return true;
+  }
+  return {set,visible};
 }
 
 function forestBatch(ctx,palm,limit,quality=ctx.quality) {
@@ -213,12 +291,14 @@ function forestBatch(ctx,palm,limit,quality=ctx.quality) {
   mesh.name=palm?'Fan palms':'Boulevard, blossom and hillside groves';
   mesh.frustumCulled=false;
   ctx.root.add(mesh);
-  return function upload(records,hit) {
+  const source=new Float32Array(limit*8),shown=new Uint16Array(limit);
+  let count=0,changed=false;
+  function upload(records,hit) {
     if(records.length>limit)records.sort(quality==='far'?spread:byDistance);
     const n=min(limit,records.length);
     for(let i=0;i<n;i++){
       const {x,y,z,h,phase,colour}=records[i];
-      const k=i*8, a=buf.array;
+      const k=i*8, a=source;
       a[k]=x;a[k+1]=y;a[k+2]=z;a[k+3]=h;
       a[k+4]=colour.r;a[k+5]=colour.g;a[k+6]=colour.b;a[k+7]=phase;
       if(records[i].dist<360*360) {
@@ -226,10 +306,35 @@ function forestBatch(ctx,palm,limit,quality=ctx.quality) {
         hit.disc(x,y+h*(palm ? .78:.46),z,h*(palm ? .21:.29),y+h,'tree');
       }
     }
-    geo.instanceCount=shade.geometry.instanceCount=n;
-    mesh.visible=shade.visible=n>0;
+    count=n;changed=true;
+  }
+  // Keep collision and species selection independent of view. The shade
+  // and the crown share one buffer, so take their union, including the
+  // full billboard diagonal, wind and the longest low-sun shadow at y=5.
+  function submit(visible){
+    const src=source,dst=buf.array;
+    let n=0;
+    for(let i=0,k=0;i<count;i++,k+=8){
+      if(!visible(src[k],src[k+1],src[k+2],src[k+3]))continue;
+      if(shown[n]!==k){shown[n]=k;changed=true;}
+      n++;
+    }
+    if(!changed&&n===geo.instanceCount)return;
+    changed=false;
+    let end=0;
+    for(let i=0;i<n;i++){
+      const k=shown[i];
+      dst[end++]=src[k];dst[end++]=src[k+1];dst[end++]=src[k+2];dst[end++]=src[k+3];
+      dst[end++]=src[k+4];dst[end++]=src[k+5];dst[end++]=src[k+6];dst[end++]=src[k+7];
+    }
+    geo.instanceCount=shade.geometry.instanceCount=end/8;
+    mesh.visible=shade.visible=end>0;
+    if(!end)return;
+    buf.clearUpdateRanges();
+    buf.addUpdateRange(0,end);
     buf.needsUpdate=true;
-  };
+  }
+  return {upload,submit};
 }
 const palette={
   blossom:[0xffb7d5,0xff9abc,0xffdaeb,0xf985b2,0xffebf1],
@@ -417,8 +522,9 @@ export function trees(ctx) {
   // neighbourhood, keyed by road object or integer cell, never the full city.
   let previous=new Map(),active=new Map();
   const rows=[],palms=[],far=[];
-  let ox=-Infinity,oz=-Infinity;
-  function update(x,z) {
+  let ox=-Infinity,oz=-Infinity,revision=0;
+  const planes=canopyPlanes(quality==='low');
+  function refresh(x,z) {
     if((x-ox)**2+(z-oz)**2<128**2)return;
     ox=x;oz=z;
     rows.length=palms.length=far.length=0;
@@ -481,16 +587,39 @@ export function trees(ctx) {
       for(let i=detailLimit;i<rows.length;i++)far.push(rows[i]);
       rows.length=detailLimit;
     }
-    broad(rows,hit);
-    distant(far,hit);
-    if(palm)palm(palms,hit);
+    broad.upload(rows,hit);
+    distant.upload(far,hit);
+    if(palm)palm.upload(palms,hit);
+    revision++;
+  }
+  let hadCamera=false;
+  function update(x,z,camera){
+    const before=revision;
+    refresh(x,z);
+    if(!camera&&!hadCamera&&before===revision)return;
+    hadCamera=!!camera;
+    planes.set(camera);
+    broad.submit(planes.visible);
+    distant.submit(planes.visible);
+    palm?.submit(planes.visible);
   }
   function dispose(){
     previous.clear();
     rows.length=palms.length=far.length=0;
     hit.clear();
   }
-  return {update,probe:hit.probe,dispose};
+  function nearTrunks(visit){
+    for(const p of rows)if(p.dist<360*360)visit(p);
+    // Upload sorts the overflow by priority. Only the leading entries
+    // are actually drawn, including trees in the wider canopy batch.
+    for(let i=0,n=min(far.length,Math.round((ctx.mapped?2300:936)*detail));i<n;i++){
+      if(far[i].dist<360*360)visit(far[i]);
+    }
+    for(let i=0,n=min(palms.length,Math.round(219*detail));i<n;i++){
+      if(palms[i].dist<360*360)visit(palms[i]);
+    }
+  }
+  return {update,probe:hit.probe,dispose,nearTrunks,get revision(){return revision;}};
 }
 
 function fallingBlossom({root,mat,quality}) {

@@ -173,6 +173,10 @@ export class AudioBus{
     switch(event){
       case 'ui':s(860,389,.085,.045);break;
       case 'skill':s(pitch*.32,pitch*1.65,.39,.09,0,colors[this.id][2]);break;
+      case 'alt':s(pitch*1.92,pitch*.24,.26,.07,0,colors[this.id][2]);s(88,340,.34,.065,.06);break;
+      case 'absorb':s(156,1230,.29,.095,0,'triangle');break;
+      case 'skyStart':s(1120,732,.15,.041);break;
+      case 'skyWin':s(443,1920,.34,.081,0,'triangle');s(908,2381,.23,.037,.06);break;
       case 'launch':s(pitch*.26,pitch*.91,.93,.062,0,colors[this.id][2]);break;
       case 'boost':this.rush();s(117,43,.29,.097,0,'sine');break;
       case 'hit':if(key==='water'&&this.samples.splash)break;s(135,25,.35,.24,0,'triangle');s(680,32,.15,.074,0,'sawtooth');break;

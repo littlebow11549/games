@@ -1,7 +1,8 @@
 import * as T from '../vendor/three/three.module.js';
-import {makePickups} from './pickups.js?v=r54-infinity';
+import {makePickups} from './pickups.js?v=r55-flight';
 import {TAU,disposeTree} from './math.js?v=r54-world';
-import {makeAirliner,makeFlock} from './aircraft.js?v=r54-world';
+import {makeAirliner,makeFlock} from './aircraft.js?v=r55-flight';
+import {birdCount} from './encounters.js?v=r55-flight';
 
 function hoop(){
   const root=new T.Group();
@@ -29,6 +30,19 @@ function hoop(){
 export function makeAirspace(scene,encounters,goals){
   const root=new T.Group();scene.add(root);
   const pickups=makePickups(root),traffic=new Map();
+  // Retain each type's high-water mark (at most five concurrent hazards).
+  // None of these render slots generate a wave or advance the game's RNG.
+  const spare={plane:[],flock:[],crows:[]};
+  let firstJet;
+  function allocate(kind){
+    const obj=kind==='plane'?makeAirliner(firstJet):makeFlock(kind,birdCount(kind));
+    if(kind==='plane')firstJet??=obj;
+    obj.root.name='crossing-'+kind;
+    obj.root.visible=false;
+    root.add(obj.root);
+    return obj;
+  }
+  for(const kind of Object.keys(spare))spare[kind].push(allocate(kind));
   const hoops=goals.gates.length?[hoop(),hoop()]:[];
   hoops.forEach((obj,i)=>{
     root.add(obj);
@@ -44,14 +58,20 @@ export function makeAirspace(scene,encounters,goals){
     const t=f.time;
     pickups(encounters.cargo,camera,t,reduced);
     for(const [h,obj] of traffic){
-      if(!encounters.traffic.includes(h)){disposeTree(obj.root);traffic.delete(h);}
+      if(!encounters.traffic.includes(h)){
+        obj.root.visible=false;
+        spare[h.kind].push(obj);
+        traffic.delete(h);
+      }
     }
     for(const h of encounters.traffic){
-      if(!traffic.has(h)){
-        const obj=h.kind==='plane'?makeAirliner():makeFlock(h);
-        root.add(obj.root);traffic.set(h,obj);
+      let o=traffic.get(h);
+      if(!o){
+        o=spare[h.kind].pop()||allocate(h.kind);
+        o.place?.(h.birds);
+        o.root.visible=true;
+        traffic.set(h,o);
       }
-      const o=traffic.get(h);
       o.root.position.set(h.x,h.y,h.z);o.root.rotation.y=-h.heading;
       o.update(t);
     }
@@ -70,5 +90,5 @@ export function makeAirspace(scene,encounters,goals){
       ping.scale.setScalar(Math.max(12,ping.position.distanceTo(camera.position)*.022));
     }
   }
-  return {update,dispose(){disposeTree(root);traffic.clear();}};
+  return {root,update,dispose(){disposeTree(root);traffic.clear();}};
 }

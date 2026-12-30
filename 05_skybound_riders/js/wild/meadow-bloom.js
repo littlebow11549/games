@@ -25,7 +25,12 @@ function* paint(){
     mask[k++]=Math.round(255*smooth(.243,.707,swale));
     mask[k++]=Math.round(255*noise(.019*side+19,.017*along+1.36*rill));
     mask[k++]=Math.round(255*(.56*fringe+.44*coarse));
-    mask[k++]=Math.round(255*noise(-31+.012*side,.023*along+rill));
+    // The low sunlight runs almost parallel to the river. Large swells
+    // and narrow openings carry the same light across leaves and soil.
+    const sky=noise(17.92+.041*side+.018*along,13.-.011*along+.034*side);
+    const shafts=noise(22.84+.095*side+.022*along,27.8-.046*along+.022*side);
+    const leaf=noise(12.1-.057*along+.022*side,8.48+.026*along+.12*side);
+    mask[k++]=Math.round(255*(.375*sky+.331*shafts+.294*leaf));
     if(i===n-1&&j%2)yield;
   }
   return mask;
@@ -44,24 +49,31 @@ function* rasterise(){
   bytes=yield* paint();
   const n=256;
   {
-    const r=randomSeed(103);
+    const r=randomSeed(103),reeds=randomSeed(1283);
     const ink=new Uint8Array(n*n*4);
-    for(let i=0;i<n*n;i++){ink[i*4]=18;ink[i*4+1]=155;}
-    for(let i=0;i<4010;i++){
-      const x=r()*n,z=r()*n,a=.28+(r()-.5)*2.32;
-      const len=5+17*r(),dx=Math.cos(a)*len,dz=Math.sin(a)*len;
-      const bend=(r()-.5)*15,light=.23+.77*r();
-      for(let k=0;k<22;k++){
-        const t=k/22;
-        const u=(n+Math.floor(x+t*dx))%n;
-        const v=(n+Math.floor(z+t*dz+bend*t*(1.-t)))%n;
-        const shade=light*(29+t*225);
-        ink[4*(u+v*n)]=shade;
-        if(k<14)ink[4*(u+((v+1)%n)*n)]=shade*.53;
-      }
-      if(i%128===127)yield;
-    }
     const pixel=(x,z)=>(((x&255)+((z&255)<<8))<<2);
+    for(let i=0;i<n*n;i++){ink[i*4]=22;ink[i*4+1]=155;}
+    // Curved fine grasses lie under the upright silhouettes. A damped
+    // wind lies across the ground, changing direction between clusters.
+    for(let i=0;i<492;i++){
+      const x=reeds()*n,z=reeds()*n,lean=(reeds()-.5)*1.84;
+      const light=.55+.45*reeds(),arc=(reeds()-.5)*11;
+      for(let j=0;j<14;j++){
+        const a=lean+(reeds()-.5)*.84,len=6+13*reeds();
+        const dx=Math.cos(a)*len,dz=Math.sin(a)*len;
+        const origin=x+reeds()*15,start=z+reeds()*9;
+        const shine=(.42+.58*reeds())*light;
+        for(let k=0;k<19;k++){
+          const t=k/19;
+          const u=origin+t*dx,v=start+t*dz+arc*t*(1.-t);
+          const value=shine*(31+t*223),f=v-Math.floor(v);
+          const p=pixel(u,v),q=pixel(u,v+1);
+          ink[p]=Math.max(ink[p]*.819,value*(1.-.7*f));
+          ink[q]=Math.max(ink[q]*.834,value*(.29+.71*f)*(1.-.47*t));
+        }
+      }
+      if(i%10===9)yield;
+    }
     for(let i=0;i<630;i++){
       const x=r()*n,z=r()*n;
       const brightness=73+175*r();
@@ -123,6 +135,9 @@ export const fieldHeader=/* glsl */`
   float flowerBank(vec2 p){
     vec2 q=abs(petalUv(p)-.5);
     return 1.-smoothstep(.407227,.5,max(q.x,q.y));
+  }
+  float reedLight(vec4 patchDye){
+    return smoothstep(.195,.744,patchDye.a+.235*(patchDye.b-.51));
   }
 `;
 

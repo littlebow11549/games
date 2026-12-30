@@ -1,6 +1,6 @@
 import * as T from '../../vendor/three/three.module.js';
 import {TAU} from '../math.js?v=r54-world';
-import {flowerWind} from './meadow-bloom.js?v=r54-world';
+import {flowerWind} from './meadow-bloom.js?v=r55-flight';
 
 // At grazing height the nearest heads are actual cups, not more intersecting
 // quads. Three heights and a different twist for each group of five petals.
@@ -68,8 +68,12 @@ export function poppies(shade,time){
         float red=smoothstep(.025,.16,color.r-color.g);
         vec3 seed=vec3(1.,.49,.117)*vColor.r;
         vColor.rgb=mix(vColor.rgb,seed,red*flank*gold);
-        vColor.rgb*=1.+flank*(.18+.34*rim+.085*wind.w);
-        vColor.rgb+=vec3(.17,.029,.009)*flank*red*rim*color.r;
+        float sun=reedLight(patchColor);
+        float shade=.646+.489*sun+.073*wind.w;
+        float blush=1.-smoothstep(.15,.593,patchColor.r);
+        vColor.rgb*=mix(1.,shade,flank);
+        vColor.rgb+=flank*red*color.r*(vec3(.149,.027,.012)*rim*sun+
+          vec3(.083,.072,.092)*blush);
       }
     `);
   };

@@ -1,0 +1,67 @@
+/* A pair of equal touch targets. Both names and cooldowns survive a tab switch. */
+.riders .skill-brief.duo{padding-left:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4em .54em;align-items:stretch}
+.duo button{
+ display:grid;grid-template: auto auto / auto 1fr;column-gap:.52em;align-items:center;
+ text-align:left;min-width:0;min-height:44px;line-height:1.17;padding:.42em .54em;border-radius:.41em;
+ border:1px solid #a2bfff52;box-shadow:inset 0 0 .45em #749ddd0c;
+ color:#e1effd;background:linear-gradient(114deg,#273d5a88,#091e3390)
+}
+.duo button[aria-pressed=true]{
+ border-color:#fabe68ca;color:var(--gold);
+ background:linear-gradient(114deg,#95633354,#483d386e);
+ box-shadow:inset 0 -2px #ffb252aa,inset 0 0 1.25em #ff9c291a
+}
+.duo button .ico{grid-area:1/1/3/2;width:2.53em;height:2.53em}
+.duo button b{color:inherit;font-size:1em;align-self:end;white-space:nowrap}
+.duo button small{grid-area:2/2;justify-self:start;align-self:start;margin-top:.19em;font-size:.78em}
+.duo button:lang(en) small{font-size:.9em}
+.duo [data-tip]{margin-left:.1em;color:#f7faff;line-height:1.35}
+@container frame (max-width:365px) or ((orientation:landscape) and (max-height:370px)){
+ .riders .skill-brief.duo{gap:.32em .38em}
+ .duo button{padding:.25em .36em;column-gap:.38em}
+ .duo button .ico{width:2.27em;height:2.27em}
+}
+@container frame (orientation:landscape) and (max-height:355px){
+ .riders .duo [data-tip]:not([hidden]){display:block}
+}
+#flight .skill-key.alt{right:calc(var(--gutter) + clamp(46px,6.9cqh,78px) + max(12px,1.5cqh))}
+#flight .skill-key .ico.secondary{inset:0;width:100%;height:100%}
+#flight .skill-key.live .ability{filter:brightness(1.18)}
+#flight .skill-key.live b{color:var(--tint);border-color:currentColor}
+#flight .skill-key:active:not(:disabled) .ability{transform:scale(.92)}
+@container frame (orientation:portrait){
+ #flight .skill-key.alt{top:calc(48% - clamp(46px,6.9cqh,78px) - 1.8cqh);right:var(--gutter)}
+ #flight.touch .skill-key.alt{
+  top:calc(min(56%,100% - var(--hb) - var(--controls) - 19cqh - 44px) - clamp(46px,6.9cqh,78px) - max(12px,1.85cqh));
+  right:calc(var(--gutter) + 1cqw)
+ }
+}
+@container frame (orientation:portrait) and (max-height:674px){
+ #flight.touch .skill-key.alt{
+  top:min(56%,calc(100% - var(--hb) - var(--controls) - 19cqh - 44px));
+  right:calc(var(--gutter) + 1cqw + clamp(46px,6.9cqh,78px) + 11px)
+ }
+}
+/* One secondary objective at a time, tucked below the trip meter. */
+.sky-mission{
+ display:grid;grid-template-columns:1fr auto;align-items:center;gap:.14em .8em;
+ position:relative;margin-top:.45em;padding:.43em .7em .5em;
+ color:#fff;line-height:1.2;font-size:.86em;isolation:isolate;
+ border-left:2px solid #77f5ff;overflow:hidden;width:max-content;max-width:35cqw;
+ background:linear-gradient(107deg,#041322e6,#082737bf);
+ border-radius:.12em .5em .5em .12em;text-shadow:0 1px 2px #01081380
+}
+.sky-mission small{font-size:.91em;grid-column:1/-1;color:#ffdc99;font-weight:650}
+.sky-mission em{font:700 1.24em/1 var(--nums);color:#9df8ff;font-variant-numeric:tabular-nums;min-width:2.36em;text-align:right}
+.sky-mission i{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#80f2ff;transform-origin:left center}
+.sky-mission:lang(en){font-size:.94em}
+@container frame (orientation:portrait){.sky-mission{max-width:59cqw}}
+@container frame (orientation:landscape) and (max-height:525px){
+ .sky-mission{font-size:.83em;padding:.27em .52em .39em;margin-top:.28em}
+ .instruments:has(.sky-mission:not([hidden])) .power-ups{position:absolute;left:calc(100% + .6em);bottom:0;width:max-content;max-width:15em}
+}
+@container frame (orientation:landscape) and (max-width:648px){
+ .instruments:has(.sky-mission:not([hidden])) .power-ups{
+  max-width:10.5em;display:grid;grid-template-columns:auto auto;gap:2px
+ }
+}

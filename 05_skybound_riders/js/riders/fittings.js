@@ -1,4 +1,5 @@
 import {Bone} from '../../vendor/three/three.module.js';
+import {sprintAmount} from './sprint.js?v=r55-flight';
 import {measure} from './dimensions.js?v=r54-world';
 
 // Keep the inner feather mantle attached to the rotating shoulder-blades.
@@ -29,20 +30,23 @@ export function addFittings(actor){
   const animate=actor.update;
   actor.update=pose=>{
     animate(pose);
-    const reach=pose.takeoff*(1-.28*pose.boost-.37*Math.max(-pose.pitch,0));
+    const dash=sprintAmount(pose.boost);
+    const reach=pose.takeoff*(1-.28*pose.boost-.37*Math.max(-pose.pitch,0)-.067*dash);
     if(hair){
       // The roots sit on the neck. Keep the first lock closer than the
       // lighter tips to avoid sweeping the shoulder-length hair into view.
       const wind=pose.takeoff*(.66+.22*pose.boost);
-      hair.rotation.x=(angel?1.48:1.335)-wind*(angel?.38:.84)
+      hair.rotation.x=(angel?1.48:1.335)-wind*(angel?.38:.84)-dash*(angel?.337:.128)
         +.159*(pose.liftLoad??0)-.114*(pose.thrust??0)+
         (pose.reduced?0:.04*Math.sin(pose.time*2.1));
     }
     for(const {s,mount,knuckle,tip} of hands){
       if(mount)mount.rotation.set(-.22-.39*reach,-s*.086,s*(.142+.95*reach+.094*pose.turn*s),'YXZ');
       const curl=id==='pilot'?1.19:id==='armor'?.53-.36*(pose.skill||0):angel?.145:id==='psy'?.36-.24*(pose.skill||0):.245;
-      knuckle.rotation.z=-s*curl;
-      tip.rotation.z=-s*(curl*.76+.05);
+      const held=id==='blade'?(s<0?.07:.388):id==='psy'?(s>0?.157:.513):angel?.094:curl;
+      const bend=curl+dash*(held-curl);
+      knuckle.rotation.z=-s*bend;
+      tip.rotation.z=-s*(bend*.76+.05);
     }
   };
 }

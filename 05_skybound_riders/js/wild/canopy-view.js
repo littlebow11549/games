@@ -1,13 +1,26 @@
 import * as T from '../../vendor/three/three.module.js';
 
+// All four columns matter for terrain-aligned plants. Copy directly
+// into the GPU upload prefix without allocating per-instance subarrays.
+function put(a,i,m,j){
+  a[i]=m[j];a[i+1]=m[j+1];a[i+2]=m[j+2];a[i+3]=m[j+3];
+  a[i+4]=m[j+4];a[i+5]=m[j+5];a[i+6]=m[j+6];a[i+7]=m[j+7];
+  a[i+8]=m[j+8];a[i+9]=m[j+9];a[i+10]=m[j+10];a[i+11]=m[j+11];
+  a[i+12]=m[j+12];a[i+13]=m[j+13];a[i+14]=m[j+14];a[i+15]=m[j+15];
+}
+
 // Preserve the complete planting list for collision and shade. On tiers
 // with a planar sea mirror, the reflected camera has the same symmetric
 // projection as the player. A sphere at (x,-y,z) in the main frustum is
 // therefore potentially visible in the mirror. Keep the union in original
 // order for both passes. These instanced meshes do not cast shadow maps.
-export function canopyView(mirror=false){
+export function canopyView(mirror=false,meadow=false){
   const volume=new T.Frustum(),matrix=new T.Matrix4();
   const block=24;
+  // Stems are close to the moving camera. A smaller reuse window makes
+  // their conservative padding much cheaper without touching the forest.
+  const minimum=meadow&&!mirror?5.7:8;
+  let travel=minimum;
   const eye=new T.Vector3(),rotation=new T.Quaternion();
   const records=new Map();
   let dirty=true,aspect=0,fov=0;
@@ -45,18 +58,20 @@ export function canopyView(mirror=false){
   }
   // Cached 12 m flower patches keep their own matrices and tints. Leave
   // those in place and pack just the ranges needed by the two cameras.
-  function tiles(mesh){
+  function tiles(mesh,end=Infinity,horizontal=false,indexed=false){
     const rows=[];
-    const entry={rows,size:0,count:0};
+    const entry={rows,size:0,count:0,limit:(end+minimum+.1)**2,horizontal,indexed,end};
     records.set(mesh,entry);
     return {
       clear(){entry.count=0;entry.size=0;dirty=true;},
-      push(m,c,box){
-        const n=Math.min(mesh.instanceMatrix.count-entry.count,m.length/16);
+      push(m,c,box,ids){
+        // Indexed rows refer to the flowers already in the tile. Their
+        // output budget is a camera-centred disk, not the whole tile set.
+        const n=indexed?ids.length:Math.min(mesh.instanceMatrix.count-entry.count,m.length/16);
         if(n<=0)return;
         dirty=true;
         const i=entry.size++,r=(rows[i]??={});
-        r.m=m;r.c=c;r.box=box;r.count=n;entry.count+=n;
+        r.m=m;r.c=c;r.box=box;r.ids=ids;r.count=n;entry.count+=n;
       }
     };
   }
@@ -76,28 +91,93 @@ export function canopyView(mirror=false){
   }
   function intersects(x,y,z,r){
     // Include camera travel and bank between updates.
-    const pad=r+8.6+.117*(Math.abs(x-eye.x)+Math.abs(y-eye.y)+Math.abs(z-eye.z));
+    const pad=r+travel+.6+.117*(Math.abs(x-eye.x)+Math.abs(y-eye.y)+Math.abs(z-eye.z));
     for(let j=0;j<6;j++){
       const plane=volume.planes[j],n=plane.normal;
       if(x*n.x+y*n.y+z*n.z+plane.constant < -pad)return false;
     }
     return true;
   }
-  function submit(camera){
+  function outside(box,limit){
+    const dx=Math.max(0,Math.abs(box[0]-eye.x)-box[3]);
+    const dz=Math.max(0,Math.abs(box[2]-eye.z)-box[5]);
+    return dx*dx+dz*dz>limit;
+  }
+  function submit(camera,inValley=false){
     if(!camera)return;
+    const tight=meadow&&!mirror&&inValley;
+    const distance=tight?minimum:8;
+    if(travel!==distance){travel=distance;dirty=true;}
+    if(meadow&&!dirty){
+      for(const [mesh,data] of records){
+        if(data.sleeping&&mesh.visible){dirty=true;break;}
+      }
+    }
     if(!dirty&&camera.aspect===aspect&&Math.abs(fov-camera.fov)<2&&
-      camera.position.distanceToSquared(eye)<64&&Math.abs(camera.quaternion.dot(rotation))>.99936)return;
+      camera.position.distanceToSquared(eye)<travel*travel&&Math.abs(camera.quaternion.dot(rotation))>.99936)return;
     dirty=false;
     eye.copy(camera.position);rotation.copy(camera.quaternion);
     aspect=camera.aspect;fov=camera.fov;
     volume.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
-    for(const [mesh,{count,matrix:m,color:c,extent:e,boxes,rows,size}] of records){
+    for(const [mesh,data] of records){
+      const {count,matrix:m,color:c,extent:e,boxes,rows,size}=data;
       // Drop stale tile references when moving into a sparser region.
       if(rows&&rows.length>size)rows.length=size;
       if(!count){mesh.count=0;continue;}
+      if(meadow){
+        data.sleeping=!mesh.visible;
+        if(data.sleeping){mesh.count=0;continue;}
+      }
       const a=mesh.instanceMatrix.array,b=mesh.instanceColor?.array;
       let visible=0;
-      if(rows){
+      if(data.indexed){
+        // Pick the sculpted cups by their actual camera range. In chase
+        // mode the rider can be over 15 m ahead of the camera. The mirror
+        // uses the same roots reflected vertically through the sea.
+        const limit=(data.end+travel+.1)**2;
+        for(let i=0;i<size;i++){
+          const {m,c,ids,box}=rows[i];
+          if(box&&outside(box,limit))continue;
+          for(let j=0;j<ids.length;j++){
+            const u=16*ids[j],v=3*ids[j];
+            const x=m[u+12],y=m[u+13],z=m[u+14],dx=x-eye.x,dz=z-eye.z;
+            const planar=dx*dx+dz*dz;
+            if(planar>limit)continue;
+            const main=planar+(y-eye.y)**2<=limit,water=mirror&&planar+(y+eye.y)**2<=limit;
+            if(!main&&!water)continue;
+            const h=m[u+5],radius=.74*(Math.abs(m[u])+Math.abs(m[u+2])+h);
+            if(!(main&&intersects(x,y+h*.5,z,radius))&&!(water&&intersects(x,-y-h*.5,z,radius)))continue;
+            const t=16*visible,q=3*visible;
+            put(a,t,m,u);
+            b[q]=c[v];b[q+1]=c[v+1];b[q+2]=c[v+2];visible++;
+          }
+        }
+      }else if(rows&&!mirror){
+        // Read cached root arrays in place. Previously a cell change
+        // packed every plant, backed up that buffer and copied again.
+        for(let i=0;i<size;i++){
+          const row=rows[i],m=row.m,c=row.c,box=row.box;
+          if(box){
+            if(tight&&outside(box,data.limit))continue;
+            // Include the height offset at the centre of each individual
+            // sphere and the additional angular margin over the whole row.
+            const r=1.12*box[6]+1.117*(box[3]+box[4]+box[5]);
+            if(!intersects(box[0],box[1],box[2],r))continue;
+          }
+          for(let j=0,k=0;j<row.count*16;j+=16,k+=3){
+            const x=m[j+12],y=m[j+13],z=m[j+14];
+            const dx=x-eye.x,dy=data.horizontal?0:y-eye.y,dz=z-eye.z;
+            // Ends are exactly the shader fade limits plus camera travel.
+            if(tight&&dx*dx+dy*dy+dz*dz>data.limit)continue;
+            const h=m[j+5],w=Math.abs(m[j])+Math.abs(m[j+2]);
+            const radius=.74*(w+h)+Math.abs(m[j+1])+Math.abs(m[j+9]);
+            if(!intersects(x,y+h*.5,z,radius))continue;
+            const u=visible*16,v=visible*3;
+            put(a,u,m,j);
+            b[v]=c[k];b[v+1]=c[k+1];b[v+2]=c[k+2];visible++;
+          }
+        }
+      }else if(rows){
         for(let i=0;i<size;i++){
           const r=rows[i];
           if(!inView(r.box,0))continue;
@@ -121,7 +201,7 @@ export function canopyView(mirror=false){
         }
       }else for(let i=0;i<count;i++){
         if(!intersects(e[i*4],e[i*4+1],e[i*4+2],e[i*4+3]))continue;
-        for(let k=0;k<16;k++)a[visible*16+k]=m[i*16+k];
+        put(a,visible*16,m,i*16);
         if(b)for(let k=0;k<3;k++)b[visible*3+k]=c[i*3+k];
         visible++;
       }

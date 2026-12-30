@@ -1,8 +1,9 @@
+import {archStone} from './relief-arch.js?v=r55-flight';
 import * as T from '../../vendor/three/three.module.js';
 import {noise,hash,randomSeed,mix,clamp,TAU} from '../math.js?v=r54-world';
 import {heightAt,ravine} from './land.js?v=r54-world';
-import {outcropLight} from './outcrop-light.js?v=r54-infinity';
-import {strata,sediment} from './strata.js?v=r54-world';
+import {outcropLight} from './outcrop-light.js?v=r55-flight';
+import {strata,sediment} from './strata.js?v=r55-flight';
 
 function sculpt(seed,quality){
   // Subsample one profile at all LODs. A closed, tapered foot keeps a
@@ -50,6 +51,7 @@ function sandstone(map,shade,quality){
   const mat=quality==='low'?new T.MeshLambertMaterial({vertexColors:true})
     :new T.MeshStandardMaterial({vertexColors:true,roughness:.94});
   if(!shade)return mat;
+  if(quality==='low')mat.defines={COMPACT_STRATA:1};
   mat.onBeforeCompile=shader=>{
     shader.uniforms.pattern={value:map};
     shader.uniforms.rockRelief=shade.uniforms.rockRelief;
@@ -81,7 +83,11 @@ function sandstone(map,shade,quality){
     vec3 viewRay=vRock-cameraPosition;
     float rockDist=length(viewRay);
     vec3 rayDir=viewRay/max(.0001,rockDist);
-    vec3 rockPlane=normalize(vPlane);
+    // Keep the chipped faces of the span distinct. The smaller pebbles
+    // use a smoother normal near the ground to avoid high-frequency glints.
+    vec3 facet=normalize(cross(dFdx(vRock),dFdy(vRock)));
+    vec3 rockPlane=normalize(mix(vPlane,facet,.44*(1.-vBank)));
+
     vec3 mottling=texture2D(pattern,vRock.xz*.00034).rgb;
     vec3 relief;
     vec3 ledges=escarpment(vRock,rockPlane,mottling,1.,relief);
@@ -92,16 +98,22 @@ function sandstone(map,shade,quality){
     diffuseColor.rgb*=oxide*ledges.g;
     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.42,.147)*ledges.g,icing*.69);
     vec3 wall=weatheredSandstone(vRock,rockPlane,ledges,relief);
-    diffuseColor.rgb=mix(diffuseColor.rgb,wall,.47+.53*vBank);
+    diffuseColor.rgb=mix(diffuseColor.rgb,wall,.73+.27*vBank);
+    float edgeDot=dot(rockPlane+relief*.61,stoneSun);
+    float seam=.55*ledges.z+.48*ledges.g;
+    float bevel=smoothstep(-.46,.53,edgeDot+seam*.24-.14);
+    diffuseColor.rgb*=mix(vec3(.53,.64,.87),vec3(1.28,1.09,.91),bevel);
     `).replace('#include <normal_fragment_maps>',`
       #include <normal_fragment_maps>
       normal=normalize(mat3(viewMatrix)*(rockPlane+relief*.96));
     `).replace('#include <opaque_fragment>',`
       float rim=pow(1.-clamp(dot(rockPlane,-rayDir),0.,1.),3.);
-      outgoingLight+=vec3(.64,.276,.065)*rim*sunHaze*(.18+.82*ledges.z);
+      outgoingLight+=vec3(.57,.237,.084)*rim*sunHaze*(.11+.89*ledges.z);
+      outgoingLight+=vec3(.25,.099,.033)*smoothstep(.44,.86,seam)*bevel*rim;
       outgoingLight*=mix(vec3(.78,.82,1.04),vec3(1.05,.98,.95),smoothstep(-.85,.07,dot(rockPlane,stoneSun)));
-      outgoingLight+=diffuseColor.rgb*vec3(.249,.182,.139)*(.53+.54*vBank);
-      outgoingLight=mix(outgoingLight,vec3(.34,.163,.116)+vec3(.65,.375,.188)*sunHaze,sandFog*(.69-.17*vBank));
+      outgoingLight+=diffuseColor.rgb*vec3(.35,.216,.171)*(.51+.43*vBank);
+      outgoingLight*=.79+.19*seam;
+      outgoingLight=mix(outgoingLight,vec3(.31,.143,.094)+vec3(.56,.343,.18)*sunHaze,sandFog*(.64-.19*vBank));
       #include <opaque_fragment>
     `);
   };
@@ -115,39 +127,22 @@ const arches=[
   [3630,-12350,174,208],[2130,-16520,190,214],[-4330,-14230,158,188]
 ];
 function belt(root,material){
-  const geom=new T.TorusGeometry(1,.156,15,62,Math.PI);
-  // A wind-eroded span with wider feet and irregular ledges along the arch.
-  const coords=geom.attributes.position;
-  for(let i=0;i<coords.count;i++){
-    const x=coords.getX(i),y=coords.getY(i),z=coords.getZ(i);
-    const r=Math.hypot(x,y),v=y/r,u=x/r;
-    const flute=noise(x*33+z*8,y*17-z*31)-.5;
-    const f=.74+.51*noise(x*11,y*7+z*3)+flute*.31;
-    const w=(1.3-.5*v+u*.18)*(1.01+.25*Math.sin(13*u));
-    const width=(r-1)*w*f;
-    const foot=1-v;
-    coords.setXYZ(i,u*(1+width)-.154*v,
-      v*(1+width)+.041*Math.cos(u*8)+.035*Math.sin(u*4)-.29*foot**5,
-      z*(1.19+w*.55+flute*.35)+.28*u+.185*Math.sin(u*6.6)+flute*.06);
-  }
-  const c=new T.BufferAttribute(new Float32Array(coords.count*3).fill(1),3);
-  geom.setAttribute('color',c);
-  geom.computeVertexNormals();
-  const mesh=new T.InstancedMesh(geom,material,arches.length);
-  mesh.name='wind-bridges';
+  const mesh=new T.InstancedMesh(archStone(false),material,arches.length);
+  const distant=new T.InstancedMesh(archStone(true),material,arches.length);
+  mesh.name='wind-bridges';distant.name='wind-bridges-horizon';
   const bridges=[];
   for(const [x,z,w,h] of arches){
     const y=heightAt(x,z)-8;
     bridges.push({x,y,z,w,h});
   }
   mesh.castShadow=mesh.receiveShadow=true;
-  root.add(mesh);
-  return {mesh,bridges};
+  root.add(mesh,distant);
+  return {mesh,distant,bridges};
 }
 export function makeRocks(root,quality,map){
   const shade=map?outcropLight(quality,map):null;
   const materials=sandstone(map,shade,quality);
-  const {mesh,bridges}=belt(root,materials);
+  const {mesh,distant,bridges}=belt(root,materials);
   const groups=[];
   const n=quality==='low'?3:6;
   const spread=quality==='low'?7:11;
@@ -167,38 +162,85 @@ export function makeRocks(root,quality,map){
     if(y<1)return;
     const a=hash(Math.floor(dx),Math.floor(dz));
     const d=w*(.68+a*.58);
-    l.push({x:dx,y:y-h*.095,z:dz,w,h,d,v:variant,turn,saturation});
+    const bank=w>3&&Math.abs(dx-ravine(dz))<470;
+    l.push({x:dx,y:y-h*.095,z:dz,w,h,d,v:variant,turn,saturation,bank,
+      batch:0,footX:undefined,footZ:undefined,drop:undefined,support:y,revision:0});
   }
   // Never use view culling to decide what can be hit. Keep every nearby
   // stone in the collision index and in the low-sun projection. Only compact
   // the renderer's instance buffers, including reflected or shadowing stones.
-  const candidates=[],batches=[mesh,...groups];
-  const frustum=new T.Frustum(),vp=new T.Matrix4(),bounds=new T.Sphere();
+  const candidates=[],batches=[mesh,distant,...groups];
+  const frustum=new T.Frustum(),vp=new T.Matrix4();
+  const light=shade?.light,level=light?Math.hypot(light.x,light.z):0;
+  let playerX,playerZ;
   for(const m of batches){
     m.frustumCulled=false;
+    // Bound the actual cross section rather than a sphere containing
+    // the longest diagonal. Tall monuments no longer fill the portrait
+    // draw list when their entire width is outside the frame.
+    const p=m.geometry.attributes.position;
+    let r2=0;
+    for(let i=0;i<p.count;i++)r2=Math.max(r2,p.getX(i)**2+p.getZ(i)**2);
+    m.userData.radius=Math.sqrt(r2);
+    m.geometry.computeBoundingBox();
     m.userData.active=[];m.userData.elevation=[];
+    m.userData.start=Infinity;m.userData.end=0;
     if(shade)m.geometry.setAttribute('foot',new T.InstancedBufferAttribute(
       new Float32Array(m.instanceMatrix.count*3),3).setUsage(T.DynamicDrawUsage));
     m.instanceMatrix.setUsage(T.DynamicDrawUsage);
   }
-  function withinView(s,camera){
-    if(!camera)return true;
+  function inShadow(x,y,z,r,h,floor){
+    // Orthographic 226 m map in sky.js, centred 44 m ahead. Bound the
+    // horizontal look-ahead over *all* headings so free look, reverse views
+    // and the orbit camera cannot clip a shadow behind the player.
+    if(!light||!Number.isFinite(floor?.eyeY))return true;
+    const dx=x-playerX,dz=z-playerZ,dy=y-floor.eyeY;
+    const wide=r*1.415,along=(dx*light.x+dz*light.z)/level;
+    return Math.abs(dx*light.z-dz*light.x)<(159+wide)*level&&
+      Math.abs(dy*level-along*light.y)<115+level*h+light.y*(44+wide)&&
+      Math.abs(along*level+dy*light.y)<402+level*(44+wide)+light.y*h;
+  }
+  function withinView(s,m,camera,floor){
+    if(!camera){
+      if(floor)s.support=Math.min(s.y,floor(s.x,s.z)+s.h*.1);
+      return true;
+    }
     const {x,y,z,w,h,d=w}=s;
-    const r=Math.max(w,d)*1.84+h*(.66+.38*(s.drop||0));
-    if(quality!=='low'&&(x-camera.position.x)**2+(z-camera.position.z)**2<(r+440)**2)return true;
-    bounds.center.set(x,y+h*.34,z);
-    bounds.radius=r+4;
-    if(frustum.intersectsSphere(bounds))return true;
-    if(quality==='low')return false;
-    bounds.center.y*=-1;
-    return frustum.intersectsSphere(bounds);
+    const span=Math.max(w,d),profile=m.geometry.boundingBox;
+    const arch=m===mesh||m===distant;
+    const pull=s.drop??(s.bank?1.55:0);
+    // Include the shader's maximum .82 * .74 * 1.15 horizontal offset
+    // and the lowered foot on both sides of an eroded wall.
+    const r=span*(m.userData.radius+(pull?.71:0))+1;
+    if(!arch&&floor&&(s.revision!==floor.revision||!floor.revision)){
+      // A move of the nearest grid cannot change a distant foothold.
+      // Keep the exact sample if the previous call saw the last revision
+      // and both old and new moving tiles are strictly inside this radius.
+      const reuse=s.revision>0&&s.revision+1===floor.revision&&
+        (Math.abs(x-playerX)>floor.radius||Math.abs(z-playerZ)>floor.radius);
+      if(!reuse)s.support=Math.min(y,floor(x,z)+h*.1);
+      s.revision=floor.revision;
+    }
+    const base=arch||!floor?y:s.support;
+    const scale=h<3?h:h+y-base;
+    const low=base+scale*(profile.min.y-1.27*pull)-1,high=base+scale*profile.max.y+1;
+    const centre=(low+high)*.5,half=(high-low)*.5;
+    let eye=true,mirror=quality!=='low'&&floor?.mirror!==false;
+    for(let i=0;i<6;i++){
+      const p=frustum.planes[i],n=p.normal;
+      const reach=p.constant+n.x*x+n.z*z+r*(Math.abs(n.x)+Math.abs(n.z))+half*Math.abs(n.y);
+      if(reach+centre*n.y<0)eye=false;
+      if(reach-centre*n.y<0)mirror=false;
+      if(!eye&&!mirror)return quality!=='low'&&m.castShadow&&inShadow(x,centre,z,r,half,floor);
+    }
+    return true;
   }
   function show(s,m,floor){
     if(m.count>=m.instanceMatrix.count)return;
     const k=m.count++;
     // Fill a potential gap below a buttress at a distant LOD. Its top,
     // collision proxy and the exact height function remain unchanged.
-    const support=floor?Math.min(s.y,floor(s.x,s.z)+s.h*.1):s.y;
+    const support=floor?s.support:s.y;
     if(m.userData.active[k]===s&&m.userData.elevation[k]===support)return;
     m.userData.active[k]=s;
     m.userData.elevation[k]=support;
@@ -207,7 +249,7 @@ export function makeRocks(root,quality,map){
       // Its navigable upper surface and its collision proxy stay in place.
       if(s.footX===undefined){
         s.footX=s.footZ=s.drop=0;
-        if(m!==mesh&&s.w>3&&Math.abs(s.x-ravine(s.z))<470){
+        if(s.bank){
           // The gradient at the centre of a shelf misses an adjacent
           // escarpment. Measure the footprint once, then recess its foot
           // to the lower bank instead of ending it halfway up the wall.
@@ -232,26 +274,47 @@ export function makeRocks(root,quality,map){
     dummy.position.set(s.x,support,s.z);
     dummy.updateMatrix();
     const amount=s.saturation;
-    if(m===mesh)tint.setRGB(.38,.129,.057);
+    if(m===mesh||m===distant)tint.setRGB(.38,.129,.057);
     else tint.setRGB(.46+amount,.145+amount*.63,.062+amount*.39);
     m.setMatrixAt(k,dummy.matrix);
     m.setColorAt(k,tint);
-    m.userData.changed=true;
+    m.userData.start=Math.min(k,m.userData.start);
+    m.userData.end=k+1;
+  }
+  // Keep pending writes when a hidden batch has not yet reached WebGL.
+  // The first upload allocates capacity; subsequent ones only send live
+  // slots from the first changed stone through the last changed stone.
+  function upload(attr,first,end){
+    let start=first*attr.itemSize,last=end*attr.itemSize;
+    if(attr.updateRanges.length){
+      const pending=attr.updateRanges[0];
+      start=Math.min(start,pending.start);last=Math.max(last,pending.start+pending.count);
+      attr.clearUpdateRanges();
+    }
+    attr.addUpdateRange(start,last-start);
+    attr.needsUpdate=true;
   }
   function submit(camera,floor){
     if(camera)frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
     for(const m of batches)m.count=0;
     for(const b of bridges){
-      if(camera&&(b.x-camera.position.x)**2+(b.z-camera.position.z)**2>11500**2)continue;
-      if(withinView(b,camera))show(b,mesh);
+      const d=camera?(b.x-camera.position.x)**2+(b.z-camera.position.z)**2:0;
+      if(d>11500**2)continue;
+      const arch=d>(b.w*9.5)**2?distant:mesh;
+      if(withinView(b,arch,camera,floor))show(b,arch);
     }
-    for(const s of candidates)if(withinView(s,camera))show(s,groups[s.batch],floor);
+    for(const s of candidates){
+      const m=groups[s.batch];
+      if(withinView(s,m,camera,floor))show(s,m,floor);
+    }
     for(const m of batches){
       m.visible=m.count>0;
-      if(!m.userData.changed)continue;
-      m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=true;
-      if(shade)m.geometry.attributes.foot.needsUpdate=true;
-      m.userData.changed=false;
+      const {start,end}=m.userData;
+      if(!end)continue;
+      upload(m.instanceMatrix,start,end);
+      upload(m.instanceColor,start,end);
+      if(shade)upload(m.geometry.attributes.foot,start,end);
+      m.userData.start=Infinity;m.userData.end=0;
     }
   }
   // Queryable ahead of the visible tiles so rings, traffic and warning probes agree with the scene.
@@ -313,6 +376,7 @@ export function makeRocks(root,quality,map){
     shade,
     update(x,z,camera,floor){
       const i=Math.floor(x/stride),j=Math.floor(z/stride);
+      playerX=x;playerZ=z;
       if(i!==cx||j!==cz)rebuild(i,j);
       submit(camera,floor);
     },
@@ -345,6 +409,6 @@ export function makeRocks(root,quality,map){
       }
       return null;
     },
-    dispose(){shade?.dispose();stones.clear();for(const m of [mesh,...groups]){m.dispose();m.geometry.dispose();}materials.dispose();}
+    dispose(){shade?.dispose();stones.clear();for(const m of batches){m.dispose();m.geometry.dispose();}materials.dispose();}
   };
 }

@@ -1,9 +1,10 @@
+import {sprintAmount,blendRotation} from './sprint.js?v=r55-flight';
 // Psyonic Master. Cropped varsity jacket, silver curls, loose cargo pants,
 // high-tops and a grounded, athletic stance that opens into levitation.
-import { paint, sides, TAU, smooth, clamp } from './rig.js?v=r54-infinity';
-import { human, ink, silver } from './anatomy.js?v=r54-infinity';
-import { hairSilver, flowChain, smoothPath } from './hair.js?v=r54-infinity';
-import { ribbon, waveChain } from './regalia.js?v=r54-infinity';
+import { paint, sides, TAU, smooth, clamp } from './rig.js?v=r55-flight';
+import { human, ink, silver } from './anatomy.js?v=r55-flight';
+import { hairSilver, flowChain, smoothPath } from './hair.js?v=r55-flight';
+import { ribbon, waveChain } from './regalia.js?v=r55-flight';
 
 const { sin,cos,PI,abs,sqrt }=Math;
 const roots=paint(0x211925,.61);
@@ -458,6 +459,7 @@ export function createPsy(r) {
     const motion=reduced?.126:1;
     const wave=sin(time*2.93)*motion;
     const impact=hit*(reduced?.26:1);
+    const dash=sprintAmount(boost);
     const tilt=-.037-.339*wind-.401*boost-.141*clamp(-pitch)-.153*thrust+.099*pulse;
     hips.position.set(turn*.073+.018*wave,.087*wave*(1-.56*fly)+wake*.169,0);
     hips.rotation.set(tilt+impact*.213,-turn*.313-.14*fly,-turn*.237+.17*impact,'YXZ');
@@ -465,7 +467,13 @@ export function createPsy(r) {
       -.202*turn+.091*impact-.151*bankLoad);
     head.rotation.set(-tilt*.811-.062+.161*pitch-.169*impact,
       -.165-.089*fly-turn*.224-.174*bankLoad+.067*wave,turn*.17-.039,'YXZ');
-    waveChain(strap,time*.792,1.33-.976*wind,.136,(turn-.78*bankLoad)*.748,wind,reduced,.7);
+    if(dash) {
+      blendRotation(hips,dash,-1.161-.074*clamp(-pitch)+.068*liftLoad+.138*impact,
+        -.113-.204*turn,.116-.208*turn);
+      blendRotation(chest,dash,-.118+.055*pitch,.175-.145*turn,-.14-.109*turn);
+      blendRotation(head,dash,1.029+.091*pitch-.121*impact,-.165-.213*turn,.124*turn+.057);
+    }
+    waveChain(strap,time*.792,1.33-.976*wind+.486*dash,.136,(turn-.78*bankLoad)*.748,wind,reduced,.7);
     for(let i=0;i<limbs.length;i++) {
       const {s,arm,fore,hand,thigh,shin,foot}=limbs[i];
       const sideLift=.056*motion*cos(time*3.81+s*.793);
@@ -482,6 +490,23 @@ export function createPsy(r) {
         -.091*s,s*(.074+.067*wind)+turn*.097-.191*bankLoad);
       shin.rotation.set(-.177-reach*(.27+.308*fly)-.267*wake-impact*.31+sideLift,0,0);
       foot.rotation.set(-.377-.408*wind-.07*wave,0,.069*s);
+      if(dash&&s>0) {
+        // A high lead palm pulls against the field while the knees drive
+        // like a runner leaving the ground.
+        blendRotation(arm,dash,2.554+.083*pitch+.111*pulse,-.115-.093*turn,
+          .229+.184*power+.053*wave+.062*turn);
+        arm.rotation.z+=.293*sin(PI*dash);
+        blendRotation(fore,dash,.416-.172*power+.063*wave,-.071,.067);
+        blendRotation(hand,dash,-.079+.048*pitch,-.726,.116);
+        blendRotation(thigh,dash,.622-.12*liftLoad,-.087,.16+.091*turn);
+        blendRotation(shin,dash,-.887+sideLift,0,0);
+      } else if(dash) {
+        blendRotation(arm,dash,-.43+.069*pitch,.21,-.514+.077*turn-.187*power);
+        blendRotation(fore,dash,.18,.167,-.101);
+        blendRotation(hand,dash,-.118,.613,-.116);
+        blendRotation(thigh,dash,-.118-.071*liftLoad,.072,-.109+.068*turn);
+        blendRotation(shin,dash,-.139-.035*wave,0,0);
+      }
     }
   });
 }

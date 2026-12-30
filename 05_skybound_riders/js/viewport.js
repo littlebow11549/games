@@ -11,7 +11,7 @@ function wideDevice(){
 }
 export function watchViewport(onChange){
   const html=document.documentElement,source=document.querySelector('.backdrop source');
-  let previous,wasWide;
+  let previous,wasWide,lastWidth,lastHeight;
   function fit(){
     const w=html.clientWidth,h=html.clientHeight;
     if(!w||!h)return;
@@ -30,9 +30,11 @@ export function watchViewport(onChange){
     html.dataset.orientation=wide?'landscape':'portrait';
     if(wide!==wasWide)source.media=wide?'not all':'all';
     const changed=previous && wasWide!==wide;
+    const toolbars=!changed&&lastWidth===w&&Math.abs(h-lastHeight)<Math.max(172,h*.25);
+    lastWidth=w;lastHeight=h;
     wasWide=wide;
     previous=signature;
-    onChange(!!changed);
+    onChange(!!changed,toolbars);
   }
   fit();
   for(const key of ['resize','orientationchange','pageshow'])window.addEventListener(key,fit);

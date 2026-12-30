@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[天際行者 SR-19、20｜0.5.5 五人雙招、七種事件、衝刺姿勢、四城七區與手機效能](handoffs/2026-12-30-skybound-flight.md)
+
 [星之旅途 R6.7｜29g-1／1a 前十組長按補充星石及 iPhone 防選字](handoffs/2026-12-21-star-journey-r6.md)
 
 [天際行者 SR-20.1／20.4｜0.5.4.1 無限衝刺、25 m 拾取、舊 Safari 地圖與畫面排程](handoffs/2026-12-30-skybound-infinity.md)

@@ -68,16 +68,16 @@ void main(){
   float depth=.81-.174*strength+.114*(1.-weight);
   float progress=t*t*(.52+.48*t);
   float head=mix(depth+.108,1.91,progress);
-  float span=(.325+.54*weight)*(.47+.58*strength)*(.47+.58*rise);
+  float span=(.325+.54*weight)*(.47+.58*strength+.07*burst)*(.47+.58*rise);
   span*=1.-.38*follower-.82*speck;
   head+=speck*.11-follower*(.055+.11*seed.z);
-  float thickness=(1.43+weight*weight*6.37)*(.44+.77*strength)*(.73+.62*t);
+  float thickness=(1.43+weight*weight*6.37)*(.44+.77*strength+.18*burst)*(.73+.62*t);
   thickness*=1.-.73*follower-.78*speck;
   if(pulse>.5){
     // Second, faster wave only at a fresh press, turbo or sword release.
     head=1.12+(.22+.44*seed.y)*sweep+.08*seed.z;
     span=(.58+.29*weight+.079*burst)*(1.-.28*sweep);
-    thickness=(4.2+10.*weight)*(.75+.36*burst);
+    thickness=(4.2+10.*weight)*(.75+.54*burst);
     visible=flash*(1.-vapor*.56);
     if(vapor>.5){
       head=1.18;span=.66+.17*burst;thickness=22.+weight*26.;
@@ -123,12 +123,12 @@ void main(){
   float x=abs(lateral);
   float veil=profile.y;
   float pulse=profile.z;
-  float width=(.014+(.084+.093*light.w)*u*u)*(.84+.15*burst);
+  float width=(.014+(.096+.11*light.w)*u*u)*(.84+.31*burst);
   float aa=max(.0001,fwidth(lateral));
   float core=clamp(min(2.*width,width+.5*aa-x)/aa,0.,1.);
   float bloom=1.-smoothstep(0.,.83,x);
   float silk=1.-smoothstep(.014,.26,x);
-  float tip=smoothstep(.015,.56,u)*(1.-smoothstep(.81,1.,u));
+  float tip=smoothstep(.015,.51,u)*(1.-smoothstep(.835,1.,u));
   float separation=length((lens-focus)*vec2(1.,1.15));
   float open=smoothstep(.475-.126*burst-.074*pulse,.85-.224*burst-.109*pulse,profile.x);
   open*=smoothstep(.33,.61,separation);
@@ -140,6 +140,7 @@ void main(){
   float strength=light.x*tip*open*edge*(1.17+.10*light.z);
   // Keep an actual clear corridor over the rider and the direction marker.
   strength*=smoothstep(.205,.39,max(abs(lens.x),abs(lens.y+.08)*.82));
+  if(strength<.003||x>.86)discard;
   vec3 base=texture2D(underlay,uv).rgb;
   float warmth=step(.854,light.y);
   vec3 hue=mix(accent,vec3(1.,.63,.25),warmth);
@@ -155,17 +156,23 @@ void main(){
     alpha=bloom*bloom*strength*.87;
   }else{
     float chroma=1.-smoothstep(width,.28+width,x);
-    float shoulder=1.-smoothstep(.005,.092,abs(x-width*1.83));
-    float fine=1.-smoothstep(.01,.165,abs(x-.45));
+    // A scotopic edge in shadow reads as a second filament. Against a
+    // sunlit cloud it becomes a narrow coloured collar around the white
+    // spine. Derivatives maintain a subpixel transition on the smallest
+    // render tier without an additional screen pass.
+    float shoulder=1.-smoothstep(.018,.13+.24*aa,abs(x-width-.104));
+    float fine=1.-smoothstep(.01,.136,abs(x-.49));
     float flare=bloom*bloom;
-    vec3 tint=mix(.152+.848*hue,vec3(1.),core*.84);
+    vec3 tint=mix(.08+.92*hue,vec3(1.),core*.915);
     vec3 layer=mix(vec3(.5),tint,.86+.14*light.w);
-    layer=mix(layer,.27+.38*hue,shoulder*.58*(1.-core));
+    float sky=smoothstep(.45,.93,dot(base,vec3(.213,.715,.072)));
+    float rim=shoulder*(1.-core)*sky;
+    layer=mix(layer,.49*hue,rim);
     vec3 blended=overlay(base,layer);
-    // A soft inner reflection keeps the beam legible in deep shadows.
-    float emit=.29*core+.188*chroma+.14*flare+.09*fine;
-    rgb=blended+(1.-blended)*mix(hue,vec3(1.),core*.54)*emit;
-    alpha=(.48*flare+.33*silk+.39*core+.08*fine)*strength;
+    float emit=.384*core+.215*chroma+.145*flare+.127*fine;
+    rgb=blended+(1.-blended)*mix(hue,vec3(1.),core*.72)*emit;
+    rgb=mix(rgb,hue*.646,rim*(.27+.28*burst));
+    alpha=(.51*flare+.37*silk+.43*core+.09*fine+.21*rim)*strength;
   }
   gl_FragColor=vec4(rgb,clamp(alpha,0.,.92));
 }`;
@@ -230,7 +237,7 @@ export function makeSpeedLines(scene){
   // No readPixels, duplicate world draw, extra DepthTexture or full-screen blur.
   const viewport=new T.Vector2();
   let texture;
-  material.onBeforeRender=renderer=>{
+  function target(renderer){
     renderer.getDrawingBufferSize(viewport);
     const {x:w,y:h}=viewport;
     if(!texture||texture.image.width!==w||texture.image.height!==h){
@@ -241,11 +248,16 @@ export function makeSpeedLines(scene){
       uniforms.underlay.value=texture;
       uniforms.texel.value.set(1/w,1/h);
     }
-    renderer.copyFramebufferToTexture(texture);
+    return texture;
+  }
+  material.onBeforeRender=renderer=>{
+    renderer.copyFramebufferToTexture(target(renderer));
   };
   scene.add(mesh);
   const env=thrustEnvelope(),vector=new T.Vector3();
   return {
+    root:mesh,
+    reserve(renderer){renderer.initTexture(target(renderer));},
     hide(){mesh.visible=false;},
     size(w,h){
       const dip=clamp(Math.min(w,h)/414,.88,2.6);

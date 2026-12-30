@@ -2,7 +2,7 @@
 // The flight, input, timers, collisions and results never consume this pose.
 import {angleDiff,clamp,mix} from './math.js?v=r54-world';
 
-const continuous=['time','x','y','z','speed','pitch','turn','roll','boost','vertical','takeoff','skillTime','skillCooldown'];
+const continuous=['time','x','y','z','speed','pitch','turn','roll','boost','vertical','takeoff','skillTime','skillCooldown','altTime','altCooldown'];
 const impulses=['hit','boom','shieldHit'];
 const wind=['pressure','pass','lean','pull','bankArm','liftArm','acceleration'];
 const coordinates=['time','x','y','z','yaw','track','pitch','roll','turn'];
@@ -18,6 +18,7 @@ export function presentation(f){
     for(const key of impulses)prev[key]=f[key];
     prev.yaw=f.yaw;prev.track=f.track;prev.alt=f.alt;
     prev.slideTime=f.slideTime;prev.burn=f.burn;
+    prev.altSide=f.altSide;
     prev.effects.shield=f.effects.shield;prev.effects.turbo=f.effects.turbo;
     const a=f.flow||f.breeze;
     if(a)for(const key of wind)prev.air[key]=a[key];
@@ -58,6 +59,11 @@ export function presentation(f){
       pose.skillCooldown=prev.skillCooldown;
     }
     pose.yaw=prev.yaw+k*angleDiff(f.yaw,prev.yaw);
+    if(f.altTime>prev.altTime){
+      pose.altTime=prev.altTime;
+      pose.altCooldown=prev.altCooldown;
+    }
+    pose.altSide=prev.altSide;
     pose.track=prev.track+k*angleDiff(f.track,prev.track);
 
     // Even a short chord can cut a corner between two valid substeps.

@@ -1,8 +1,9 @@
+import {sprintAmount,blendRotation} from './sprint.js?v=r55-flight';
 // Feather groups share an articulated shoulder, but fold and twist
 // individually along the wrist. Folded quills lie down the back; the spread
 // sweeps from leading edge to tips on launch and reverses in a dive.
 import { Vector3 } from '../../vendor/three/three.module.js';
-import { paint, sides, clamp, smooth } from './rig.js?v=r54-infinity';
+import { paint, sides, clamp, smooth } from './rig.js?v=r55-flight';
 
 const { sin,cos,PI }=Math;
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -143,6 +144,7 @@ export function wings(r,h) {
   return (time,turn,pitch,boost,wind,open,impact,reduced,power,bankLoad,liftLoad,thrust,pulse)=>{
     const wave = reduced ? .14 : 1;
     const dive=clamp(-pitch)*wind;
+    const dash=sprintAmount(boost);
     const fold=clamp(1-open+(dive*.51+boost*.18)*(1-power));
     const stroke=sin(time*2.34)*(1-.76*wind)*wave+.056*sin(time*1.89)*wave;
     for(const {s,root,bones} of wings) {
@@ -153,6 +155,8 @@ export function wings(r,h) {
       root.rotation.set(.024*open-.078*pitch,
         -s*(.061*wind+.207*dive+.159*boost)-turn*.047,
         s*(.209*stroke+.176*wind+.193*impact)-turn*.146,'ZXY');
+      if(dash)blendRotation(root,dash,-.043-.069*pitch,
+        -s*(.176+.061*dive)-.064*turn,s*(.347+.063*power+.103*stroke)-.13*turn);
       // Let the tips trail the shoulder on a bank or pull-up. The wing
       // origin remains rigidly mounted even while the outer primaries bow.
       const bend=open*(.207*s*bankLoad-.224*liftLoad-.089*thrust+.297*pulse);
@@ -178,6 +182,16 @@ export function wings(r,h) {
           s*(.173*cos(PI*p)-.17*p+flex*.78)-bank*.13,
           'YXZ'
         );
+        if(dash) {
+          // Draw the wrist in and up, then let the primaries sweep aft.
+          // A held dive retains the airfoil instead of furling the feathers.
+          const a=bone.position;
+          a.x+=dash*(s*(.14+(.967+.192*power)*p)-a.x);
+          a.y+=dash*(.065+.397*sin(2.66*p)+(.113+.078*stroke+.111*power)*p+dip*p-a.y);
+          a.z+=dash*(.073+.689*p+.074*p*bank+lag*p-a.z);
+          blendRotation(bone,dash,.198-.242*p+.82*dip+.134*bend*p,
+            s*(.193+.386*p**1.72)-.091*turn,s*(.104*cos(PI*p)-.123*p+flex*.47)-bank*.092);
+        }
       }
     }
   };

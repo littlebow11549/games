@@ -1,10 +1,11 @@
-import {nimbus} from './accents.js?v=r54-infinity';
+import {sprintAmount,blendRotation} from './sprint.js?v=r55-flight';
+import {nimbus} from './accents.js?v=r55-flight';
 import { Vector3 } from '../../vendor/three/three.module.js';
-import { paint, sides, smooth, clamp, TAU } from './rig.js?v=r54-infinity';
-import { human } from './anatomy.js?v=r54-infinity';
-import { hairGold, flowChain, smoothPath } from './hair.js?v=r54-infinity';
-import { longHair, ribbon, waveChain } from './regalia.js?v=r54-infinity';
-import { wings } from './feathers.js?v=r54-infinity';
+import { paint, sides, smooth, clamp, TAU } from './rig.js?v=r55-flight';
+import { human } from './anatomy.js?v=r55-flight';
+import { hairGold, flowChain, smoothPath } from './hair.js?v=r55-flight';
+import { longHair, ribbon, waveChain } from './regalia.js?v=r55-flight';
+import { wings } from './feathers.js?v=r55-flight';
 
 const {sin,cos,PI,abs}=Math;
 const blush=paint(0xffdcce,.71,0,.23);
@@ -296,6 +297,7 @@ export function createAngel(r) {
     const motion=reduced?.17:1;
     const breath=.034*sin(time*1.94)*motion;
     const step=sin(time*2.13)*motion;
+    const dash=sprintAmount(boost);
     const tilt=-.018-.302*fly-.263*boost+.21*power-.084*dive+.131*impact-.124*thrust+.09*liftLoad;
     hips.position.set(.027*turn,-.037+breath+.059*fly-.041*impact,0);
     hips.rotation.set(tilt,-turn*.114,-turn*.117+impact*.094,'YXZ');
@@ -303,6 +305,14 @@ export function createAngel(r) {
       -.079*turn+.051*impact);
     head.rotation.set(-tilt*.751+.018+.06*pitch-.15*impact,
       -turn*.237-.209*bankLoad+.048*sin(time*1.21),turn*.134+.073*cos(time*.936),'YXZ');
+    if(dash) {
+      // Lower her chest into the current with a long neck and relaxed
+      // shoulders. The wing roots and veils bind to this new pose.
+      blendRotation(hips,dash,-1.093-.085*dive+.08*power+.067*liftLoad+.121*impact,
+        -.101*turn,-.131*turn+.064*impact);
+      blendRotation(chest,dash,-.137+.043*pitch+.014*step,-.08*turn,-.056*turn);
+      blendRotation(head,dash,.993+.067*pitch-.128*impact,-.184*turn-.147*bankLoad,.09*turn);
+    }
     flap(time,turn,pitch,boost,wind,open,impact,reduced,power,bankLoad,liftLoad,thrust,pulse);
     for(let i=0;i<limbs.length;i++) {
       const {s,arm,fore,hand,thigh,shin,foot}=limbs[i];
@@ -315,14 +325,23 @@ export function createAngel(r) {
         -.054*s,s*(.03+.031*wind)+turn*.041);
       shin.rotation.set(-.124-(s<0?.266*fly:.076*fly)-impact*.171+step*.049*s,0,0);
       foot.rotation.set(-.182-.784*wind-step*.114*s,0,.06*s);
+      if(dash) {
+        blendRotation(arm,dash,-.294+.106*power+.041*step,-.091*s,
+          s*(.497+.174*power)+.127*turn-.083*bankLoad);
+        blendRotation(fore,dash,.134+.021*step,.307*s,.081*s);
+        blendRotation(hand,dash,-.102+.071*step,-.178*s,.123*s);
+        blendRotation(thigh,dash,.022-.076*s-.079*liftLoad,-.04*s,.049*s+.063*turn);
+        blendRotation(shin,dash,-.202+.061*s+.036*step*s,0,0);
+        blendRotation(foot,dash,-1.03-.054*step*s,0,.048*s);
+      }
       anchor.set(0,-.293,0).applyQuaternion(arm.quaternion).add(arm.position)
         .applyQuaternion(chest.quaternion).add(chest.position)
         .applyQuaternion(hips.quaternion).add(hips.position);
       veils[i].a.position.copy(anchor);
-      waveChain(veils[i],time*.627,1.331-.952*wind,
+      waveChain(veils[i],time*.627,1.331-.952*wind-.118*dash,
         s*.344,turn-.61*bankLoad,wind,reduced,s*.86);
     }
-    waveChain(skirt.chain,time*.614,1.527-.314*wind+.128*liftLoad,.023*sin(time*1.73)*motion,(turn-.69*bankLoad)*.316,wind,reduced,.29);
+    waveChain(skirt.chain,time*.614,1.527-.314*wind+.128*liftLoad+.181*dash,.023*sin(time*1.73)*motion,(turn-.69*bankLoad)*.316,wind,reduced,.29);
     waveChain(hair,time*.68,1.171-.739*wind,.016,(turn-.66*bankLoad)*.574,wind,reduced,.58);
   });
 }

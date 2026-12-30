@@ -1,6 +1,11 @@
-import {sightPlanes,clipRoads} from './corridors.js?v=r54-world';
+import {groundSection,surfaceDepth} from './road-grade.js?v=r55-flight';
+import {sightPlanes,clipRoads,roadBounds} from './corridors.js?v=r55-flight';
 import * as T from '../../vendor/three/three.module.js';
 import {globals,finish} from './materials.js?v=r54-world';
+import {trafficFinish} from './urban-traffic.js?v=r55-flight';
+import {junctions} from './road-junctions.js?v=r55-flight';
+import {curbLights} from './curb-lights.js?v=r55-flight';
+import {boxFaces} from './box-faces.js?v=r55-flight';
 
 // All road paint, pools of light and traffic are measured in local metres.
 // Decks and piers are solids. Ground streets sit just above the matching
@@ -10,17 +15,43 @@ const vs=`
 #include <clipping_planes_pars_vertex>
 attribute vec4 startLen,section,grade;
 varying vec3 world,axis;
+varying vec2 axisRoad;
+varying vec2 crossing;
 varying vec4 road;
-varying vec3 info;
+varying vec4 info;
 void main(){
   mat2 R=mat2(section.x,section.y,-section.y,section.x);
-  vec2 local=position.xz*vec2(startLen.w,section.z);
+  vec3 eye=cameraPosition-startLen.xyz;
+  vec2 toEye=eye.xz*R;
+  // Recover crossfall only on terrain. Decks retain their original
+  // vertical thickness and pitch, and are level from side to side.
+  float depth=grade.y>0.?section.w:${surfaceDepth};
+  float crossRise=grade.y>0.?0.:section.w-sign(section.w)*depth;
+  float facing=dot(normal.xz,toEye)
+    +normal.y*(eye.y-toEye.x*grade.w/startLen.w-toEye.y*crossRise/section.z);
+  float flip=facing<0.?-1.:1.;
+  vec3 corner=position*(normal.y>.5?vec3(1.,flip,flip):vec3(flip,1.,flip));
+  vec3 face=normal*flip;
+  vec2 local=corner.xz*vec2(startLen.w,section.z);
   world=startLen.xyz;
   world.xz+=R*local;
-  world.y+=position.y*section.w+position.x*grade.w;
-  axis=vec3((R*normal.xz).x,normal.y,(R*normal.xz).y);
-  road=vec4(local,section.z*.5,section.w);
-  info=grade.xyz;
+  world.y+=corner.y*depth+corner.x*grade.w+corner.z*crossRise;
+  axis=vec3((R*face.xz).x,face.y,(R*face.xz).y);
+  // Keep vehicles and markings continuous across terrain subdivisions.
+  // The stored type is an integer plus a small, signed along-road offset.
+  float kind=floor(grade.x+.5);
+  float distanceBias=(grade.x-kind)*65536.;
+  road=vec4(local.x+distanceBias,local.y,section.z*.5,depth);
+  axisRoad=section.xy;
+  // Unused negative ground grades pack the two junction widths. Positive
+  // grades are the original viaduct flag. Keep the 12-float instance.
+  float code=max(0.,-grade.y);
+  float traffic=floor(code/65536.);
+  code-=traffic*65536.;
+  vec2 ends=vec2(floor(code/256.),mod(code,256.));
+  crossing=startLen.w*.5+vec2(local.x,-local.x)-.125*ends;
+  crossing+=vec2(600.)*(1.-step(vec2(.5),ends));
+  info=vec4(kind,max(0.,grade.y),grade.z,traffic);
   vec4 mvPosition=viewMatrix*vec4(world,1.);
   gl_Position=projectionMatrix*mvPosition;
   #include <clipping_planes_vertex>
@@ -30,8 +61,10 @@ const fs=`
 #include <fog_pars_fragment>
 #include <clipping_planes_pars_fragment>
 varying vec3 world,axis;
+varying vec2 axisRoad;
+varying vec2 crossing;
 varying vec4 road;
-varying vec3 info;
+varying vec4 info;
 uniform sampler2D skyline;
 ${globals}
 float ink(float x,float size,float footprint){
@@ -77,30 +110,50 @@ void main(){
         sodium=mix(vec3(.23,.466,.997),vec3(1.,.376,.152),step(.41,phase));
       #endif
       vec3 head=mix(vec3(1.,.061,.016),vec3(.83,.965,1.),step(0.,v));
-      col+=vec3(.93,.69,.28)*split*fine;
-      col+=vec3(.64,.663,.61)*(.38*rim+stripe*step(4.3,h))*fine;
+      float approach=min(crossing.x,crossing.y);
+      float layoutCode=floor(info.w+.5);
+      float rule=v<0.?floor(layoutCode/16.):mod(layoutCode,16.);
+      float center=h*(rule<.5?(h>=4.3?.713:.508):(rule+1.)*.0625);
+      float paintZone=smoothstep(.39,1.16,approach);
+      float laneZone=smoothstep(5.22,6.54,approach)*fine;
+      col+=vec3(.93,.69,.28)*split*laneZone;
+      col+=vec3(.64,.663,.61)*(.38*rim*paintZone+stripe*step(4.3,h)*laneZone)*fine;
       col+=sodium*(.021+.19*pool)*intensity*(.28+.88*smoothstep(.08,.81,abs(v)/h));
-      col+=sodium*(.16+.52*rise+.73*pool)*rim*intensity;
+      col+=sodium*(.16+.52*rise+.73*pool)*rim*intensity*paintZone;
+      if(dist<478.){
+        // Kerbs, water channels and intermittent storm drains. Lane
+        // wear is tied to the asphalt rather than the moving vehicles.
+        float gutter=ink(abs(shoulder-.37),.21,dy);
+        float drain=ink(abs(mod(u+9.,18.)-9.),.45,dx);
+        float tyre=ink(abs(abs(abs(v)-center)-.68),.19,dy+.19);
+        col*=1.-(.17*tyre+.53*gutter*drain)*paintZone*fine;
+        col+=vec3(.071,.08,.089)*gutter*paintZone*(1.-drain)*fine;
+        float edgeDist=abs(mod(v+.56,1.12)-.56);
+        float cross=ink(edgeDist,.293,dy)*ink(abs(approach-2.65),1.52,dx);
+        float stop=ink(abs(approach-5.29),.19,dx);
+        float incoming=step(0.,v*sign(crossing.x-crossing.y));
+        #ifdef TOKYO
+          incoming=1.-incoming;
+        #endif
+        col+=vec3(.625,.643,.613)*(cross+stop*incoming)*smoothstep(.46,.73,shoulder)*fine;
+      }
       // Directional white arrows at the centre of the outer lanes.
       float a=mod(sign(v)*u,62.)-31.;
-      float offset=abs(abs(v)-h*.73);
+      #ifdef TOKYO
+        a=-a;
+      #endif
+      float offset=abs(abs(v)-center);
       float arrow=max(ink(offset,.12,dy)*ink(abs(a+1.),1.5,dx),
         ink(abs(offset-(2.-a)*.37),.17,dy)*ink(abs(a-1.),1.,dx));
-      col+=vec3(.44,.44,.42)*arrow*step(4.3,h)*fine;
+      col+=vec3(.44,.44,.42)*arrow*step(4.3,h)*laneZone*step(rule,13.5);
       // Paired lamps move opposite ways. Keep traffic still for reduced motion.
-      float period=25.+36.*phase;
-      float travel=(u-sign(v)*clock*(7.+type*2.1))/period;
-      float x=abs(fract(travel)-.5)*period;
-      float lane=abs(abs(v)-h*.53);
-      float lamps=ink(abs(lane-min(.64,h*.21)),.21,dy)*ink(x,1.12,dx);
-      float glow=exp(-.13*x*x-.47*lane*lane);
-      float fade=1.-smoothstep(4.,13.,max(dx,dy));
-      float car=ink(lane,.89,dy)*ink(abs(x-2.),2.,dx);
-      vec3 paint=mix(vec3(.126,.152,.188),vec3(.54,.52,.46),step(.42,phase));
-      paint=mix(paint,vec3(.91,.47,.035),step(.82,phase));
-      col=mix(col,paint,car*fine);
-      col+=head*(lamps*2.2+glow*.52)*fade*(.56+intensity);
-      col+=head*.043*intensity*(1.-fine);
+      if(rule<13.5){
+        ${trafficFinish}
+      }else{
+        // Hatching at a narrow planted refuge where no car can fit.
+        float line=abs(fract(.334*(u+.9*abs(v)))-.5);
+        col+=vec3(.154,.118,.062)*ink(line,.064,.334*(dx+dy))*laneZone;
+      }
     }
     if(rise<.5)col=mix(col,vec3(.082,.089,.11),smoothstep(1260.,2480.,dist)*.57);
   }
@@ -115,7 +168,8 @@ export async function roadways(ctx){
   const {field,root,mat,collision,quality,yieldIfBusy}=ctx;
   const {lines}=field;
   const {span:inSpan,grade,stats}=ctx.custom;
-  const tiles=new Map(),shapes=new T.BoxGeometry(1,1,1);
+  const tiles=new Map(),shapes=boxFaces();
+  const junction=await junctions(field,yieldIfBusy);
   const material=mat.shader('Survey · street markings and traffic',vs,fs,{clipping:true});
   // Far groups hold raised spans and broad corridors. The existing surface
   // atlas carries the residential street pattern outside vector range.
@@ -130,6 +184,24 @@ export async function roadways(ctx){
     cell.groups[rank].push(x,y,z,len,c,s,width,depth,kind,raised,phase,delta);
   }
   let surface=0,decks=0,piers=0;
+  // Fit paint to the same triangular height field used by the rider.
+  // Only split a line whose midpoint would sink into the ground or float
+  // above it. A clipped mid-block road must not lose its continuation on
+  // the far side of a hill. Decks and their physical boxes never come here.
+  function ground(x,z,len,c,s,width,type,phase,bias,y0,y1,base,a,b){
+    const curve=base-(y0+y1)*.5;
+    const delta=y1-y0;
+    if(len>52&&type<=5&&(curve>.241||curve<-.69||Math.abs(delta)>len*.24)){
+      const k=len*.25,x0=x-c*k,z0=z-s*k,x1=x+c*k,z1=z+s*k;
+      ground(x0,z0,len*.5,c,s,width,type,phase,bias-k,y0,base,field.ground(x0,z0),a,0);
+      ground(x1,z1,len*.5,c,s,width,type,phase,bias+k,base,y1,field.ground(x1,z1),0,b);
+      return;
+    }
+    if(!field.land(x,z)||Math.abs(curve)>.92||Math.abs(delta)>len*.24)return;
+    const strip=groundSection(field.ground,x,z,len,c,s,width,type,phase,bias,y0,y1,base);
+    put(type>=4&&type!==9?1:2,x,strip.y,z,len+.87,c,s,width,strip.span,strip.packed,-(a*256+b),phase,delta);
+    surface++;
+  }
   for(let i=0;i<field.routes;i++){
     if(!(i%2048))await yieldIfBusy();
     const k=i*10;
@@ -142,12 +214,14 @@ export async function roadways(ctx){
     const c=(bx-ax)/total,s=(bz-az)/total,angle=-Math.atan2(s,c);
     const phase=(i*.61803398875)%1;
     const sections=Math.ceil(total/(raised?52:168)),len=total/sections;
+    const mark=!raised&&type<=5&&total>=27;
+    const a=mark?junction.widthCode(ax,az):0,b=mark?junction.widthCode(bx,bz):0;
     for(let j=0;j<sections;j++){
       const x=ax+c*len*(j+.5),z=az+s*len*(j+.5);
       const base=field.ground(x,z);
       const y0=field.ground(x-c*len*.5,z-s*len*.5),y1=field.ground(x+c*len*.5,z+s*len*.5);
       const delta=y1-y0;
-      if((ctx.id==='taipei'&&Math.max(y0,y1,base)>102)||Math.abs(delta)>len*(raised?.65:.24))continue;
+      if((ctx.id==='taipei'&&Math.max(y0,y1,base)>102)||raised&&Math.abs(delta)>len*.65)continue;
       if(raised){
         if(inSpan(x,z,c,s,width)){stats.removedDecks++;continue;}
         const pavement=5+Math.max(1,layer)*6.7+(type===9?1.25:type>3?1.1:0)+Math.max(0,Math.max(y0,y1,base)-5);
@@ -174,13 +248,12 @@ export async function roadways(ctx){
           collision.box(px,floor,pz,2.1,w,footTop,angle);
         }
       }else{
-        if(!field.land(x,z)||Math.abs(base-(y0+y1)*.5)>.92)continue;
-        // Only unobtrusive paint is raised. Ground collision stays on the DEM.
-        put(type>=4&&type!==9?1:2,x,(y0+y1)*.5+.021+phase*.032,z,len+.87,c,s,width,.175,type,0,phase,delta);
-        surface++;
+        ground(x,z,len,c,s,width,type,phase,(j+.5)*len-total*.5,y0,y1,base,
+          j===0?a:0,j===sections-1?b:0);
       }
     }
   }
+  junction.dispose();
   const cells=[];
   let index=0;
   for(const cell of tiles.values()){
@@ -197,29 +270,48 @@ export async function roadways(ctx){
     g.boundingSphere=new T.Sphere(new T.Vector3(cell.x,39,cell.z),cell.radius);
     const mesh=new T.Mesh(g,material);
     mesh.name=ctx.id==='taipei'?'Taipei · traffic corridor':'Survey · traffic corridor';mesh.matrixAutoUpdate=false;mesh.visible=false;
-    root.add(mesh);cells.push({...cell,mesh,counts});
+    root.add(mesh);cells.push({...cell,mesh,counts,bounds:roadBounds(data,counts)});
   }
   tiles.clear();
   let lastX=Infinity,lastZ=Infinity;
   const scale=quality==='low'?.68:quality==='high'?1.26:1;
+  const [near,mid,far]=[1250,2380,3240].map(r=>(r*scale+pitch*.707)**2);
   const active=[],planes=sightPlanes(quality==='low');
-  return {surface,decks,piers,update(x,z,camera){
-    if((x-lastX)**2+(z-lastZ)**2>=72*72){
+  const lamps=curbLights(ctx);
+  let revision=-1;
+  return {surface,decks,piers,update(x,z,camera,grove){
+    const moved=(x-lastX)**2+(z-lastZ)**2>=72*72;
+    if(moved){
       lastX=x;lastZ=z;active.length=0;
       for(const cell of cells){
-        const d=(Math.hypot(cell.x-x,cell.z-z)-pitch*.707)/scale;
-        const n=d<1250?2:d<2380?1:d<3240?0:-1;
+        const d=(cell.x-x)**2+(cell.z-z)**2;
+        const n=d<near?2:d<mid?1:d<far?0:-1;
         cell.limit=n<0?0:cell.counts[n];
-        if(cell.limit)active.push(cell);
+        if(cell.limit){active.push(cell);cell.box=cell.bounds[n];}
         else cell.mesh.visible=false;
       }
     }
+    // No road furniture can reach the camera above this cell interval.
+    // Rebuild on descent even if the rider has not moved horizontally.
+    let lightView=false;
+    if(camera)for(const {box} of active){
+      if(Math.abs(camera.position.y-box.y)<=lamps.range+box.ey+4){
+        lightView=true;break;
+      }
+    }
+    if(!lightView)revision=-1;
+    else if(moved||revision!==grove?.revision){
+      revision=grove?.revision;
+      lamps.refresh(active,x,z,grove);
+    }
     planes.set(camera);
+    lamps.update(lightView?camera:null,planes.visible);
     for(const cell of active){
-      if(!planes.visible(cell.x,39,cell.z,cell.radius,cell.radius,cell.radius)){
+      const mask=planes.classify(cell.box);
+      if(mask===-1){
         cell.mesh.visible=false;continue;
       }
-      clipRoads(cell,planes.visible);
+      clipRoads(cell,planes.visible,mask);
     }
-  },dispose(){shapes.dispose();active.length=cells.length=0;}};
+  },dispose(){lamps.dispose();shapes.dispose();active.length=cells.length=0;}};
 }

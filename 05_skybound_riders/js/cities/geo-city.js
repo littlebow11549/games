@@ -1,17 +1,17 @@
 import * as THREE from '../../vendor/three/three.module.js';
 import {sunsetHorizon} from './geo-sun.js?v=r54-world';
-import {geoField} from './geo-field.js?v=r54-infinity';
-import {riverDetails} from './geo-river.js?v=r54-world';
-import {mappedTerrain} from './geo-terrain.js?v=r54-world';
-import {mappedBlocks} from './geo-blocks.js?v=r54-world';
-import {roadways} from './geo-roads.js?v=r54-world';
+import {geoField} from './geo-field.js?v=r54-world';
+import {riverDetails} from './geo-river.js?v=r55-flight';
+import {mappedTerrain} from './geo-terrain.js?v=r55-flight';
+import {mappedBlocks} from './geo-blocks.js?v=r55-flight';
+import {roadways} from './geo-roads.js?v=r55-flight';
 import {profiles} from './profiles.js?v=r54-world';
 import {tower,stadium} from './taipei.js?v=r54-world';
 import {cityMaterials} from './materials.js?v=r54-world';
 import {colliders} from './colliders.js?v=r54-world';
 import {beacons} from './architecture.js?v=r54-world';
 import {express,traffic} from './viaducts.js?v=r54-world';
-import {trees} from './trees.js?v=r54-world';
+import {trees} from './trees.js?v=r55-flight';
 
 import {cities} from '../atlas/cities.js?v=r54-world';
 import {parcels} from './parcels.js?v=r54-world';
@@ -82,8 +82,8 @@ export async function mappedCity(id,quality='medium',seed=45291,read,signal){
     landmarks.update(view);scrub?.update(view);
     mat.clock.value=reduced?0:time;
     floor.update(x,z,camera);
-    blocks.update(x,z,camera);roads.update(x,z,camera);banks?.(camera);
-    grove.update(x,z);
+    grove.update(x,z,camera);
+    blocks.update(x,z,camera);roads.update(x,z,camera,grove);banks?.(camera);
   }
   function probe(x,y,z,r=1){
     return collision.probe(x,y,z,r)||grove.probe(x,y,z,r);

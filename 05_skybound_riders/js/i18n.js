@@ -1,5 +1,6 @@
 import {extraLabels} from './atlas/catalog.js?v=r54-world';
-import {PREFS_KEY,VIEWS} from './config.js?v=r54-infinity';
+import {eventLabels} from './sky-event-labels.js?v=r55-flight';
+import {PREFS_KEY,VIEWS} from './config.js?v=r55-flight';
 
 export const langs=['zh-Hant','en','ja'];
 const dict=new Map();
@@ -10,6 +11,7 @@ function define(lines){
     dict.set(key,values);
   }
 }
+define(eventLabels);
 define(`
 studio|3D 角色預覽|3D rider preview|3Dプレビュー
 rotateHint|左右拖曳旋轉|Drag to rotate|左右にドラッグして回転
@@ -33,6 +35,18 @@ angelSkill|曦光守護|Dawn Guard|暁の守り
 pilotSkill|雙渦超頻|Twin Burn|ツインブースト
 psySkill|念力引潮|Gravity Tide|念動の渦
 armorSkill|極光震盪|Aurora Pulse|極光波
+bladeAlt|萬劍歸宗|Sword Storm|万剣の陣
+angelAlt|雲翼飛昇|Skyward|天昇の翼
+pilotAlt|矢量迴旋|Vector Flip|反転旋回
+psyAlt|相位穿梭|Phase Shift|位相転移
+armorAlt|反應裝甲|Flux Armor|反応装甲
+bladeAltTip|清除前方 300 m 空中威脅，收取增益|Sweep threats and bonuses within 300 m ahead|前方300 mの飛来物を払い、強化を回収
+angelAltTip|解除緩速並爬升，俯衝可取消|Clear slow and rise. Dive to cancel.|減速を解除し上昇。降下で解除
+pilotAltTip|順轉向迴旋 180°，直飛時往右|Turn 180° as you steer. Defaults right.|入力方向へ180°旋回。直進中は右
+psyAltTip|穿過機群或鳥群，回復 20 能量|Phase through air traffic for 20 energy|飛来物をすり抜けてエネルギー20回復
+armorAltTip|吸收撞擊，每次回復 25 能量|Absorb impacts for 25 energy each|衝突を吸収し、その都度エネルギー25回復
+absorb|吸收撞擊|Impact absorbed|衝撃を吸収
+phasePass|相位穿越|Phased through|すり抜け成功
 bladeTip|瞬間加速，轉向加倍|Surge forward with double agility|瞬時に加速し旋回力が倍増
 angelTip|恢復 40 能量，抵擋一次撞擊|Restore 40 energy and block one hit|エネルギー40回復、衝突を1回防ぐ
 pilotTip|自動衝刺不耗能，煞車可取消|Free boost until you brake or time runs out|消費なしで加速、ブレーキで解除
@@ -64,6 +78,15 @@ retry|重試|Retry|再試行
 language|語言|Language|言語
 graphics|畫面品質|Graphics|画質
 fps|目標幀率|Frame rate limit|上限 FPS
+performance|飛行效能|Flight performance|描画状況
+perfFlight|統計時間|Time sampled|測定時間
+perfAverage|平均幀率|Average FPS|平均 FPS
+perfFirst|最初 30 秒|First 30 s|最初の30秒
+perfRecent|最近 30 秒|Last 30 s|直近の30秒
+perfLate|延遲幀|Late frames|遅延フレーム
+perfLong|超過 100 ms|Over 100 ms|100 ms 超
+perfNote|以本機瀏覽器的繪圖間隔計算。超過目標間隔的 1.5 倍算延遲幀。暫停不計時，變更幀率後重新統計。|Measured from browser draw intervals on this device. Late frames exceed 1.5× the target interval. Pauses are excluded. Changing the FPS limit resets the sample.|この端末のブラウザ描画間隔で測定。目標間隔の1.5倍を超えると遅延。停止中は計測せず、上限変更でリセット。
+perfWait|開始飛行後才會有數據。|Fly a little longer to see your stats.|飛行を続けると測定結果が表示されます。
 high|高|High|高
 medium|中|Medium|中
 low|低|Low|低
@@ -72,8 +95,9 @@ viewKey|切換視角|Switch view|視点切替
 third|第三人稱|Third person|三人称
 head|頭後近景|Close chase|近接追従
 first|第一人稱|First person|一人称
-skillHelp|按 F 或輕點右側技能鍵，倒數結束後可再次施放。|Press F or tap the skill on the right. Use it again when the countdown ends.|F キーまたは右のスキルボタンで発動。カウント終了後に再使用できます。
-viewHelp|點鏡頭或按 V 在第一人稱與第三人稱之間切換。可在設定選擇頭後近景。|Tap the camera or press V to switch between first and third person. Close chase is available in Settings.|カメラボタンか V で、一人称と三人称を切り替えます。近接追従は設定で選べます。
+skillHelp|點右側技能鍵或按 F、G。兩招可併用，各自冷卻。|Tap either skill or press F or G. Combine both. Each recharges separately.|右のスキルか F・G キーで発動。併用可能、待ち時間は別々です。
+skyHelp|左上會出現限時挑戰。完成可取得增益，略過不扣分。|Optional challenges appear at top left. Finish for a bonus.|左上に出るチャレンジは自由参加。達成で特典を獲得。
+viewHelp|點鏡頭或按 V 在第一人稱與第三人稱之間切換。可在設定選擇頭後近景。|Tap the camera or press V for first or third person. Set close chase in Settings.|カメラボタンか V で、一人称と三人称を切り替えます。近接追従は設定で選べます。
 motion|降低動態效果|Reduce motion|動きを抑える
 vibration|撞擊震動|Impact vibration|衝突時の振動
 testImpact|試震|Test|テスト
@@ -214,9 +238,9 @@ brake|減速|Brake|減速
 steer|轉向|Turn|旋回
 rear|回望|Look back|後方確認
 drag|滑鼠拖曳控制方向|Drag to steer|ドラッグで方向操作
-pad|左側搖桿轉向與升降，按住右側按鈕衝刺、升降或調速。|Steer and pitch with the left stick. Hold a button on the right to boost, change height or speed.|左スティックで旋回・昇降。右ボタンを長押ししてブースト、昇降、速度を操作。
+pad|左側搖桿轉向與升降，按住右側按鈕衝刺、升降或調速。|Fly with the left stick. Hold right buttons for boost, height or speed.|左スティックで旋回・昇降。右ボタンを長押ししてブースト、昇降、速度を操作。
 keys|W 加速　S 減速　A D 轉向　E 上升　Shift 俯衝　Space 衝刺　Q 回望　M 地圖　Esc 暫停|W accelerate · S brake · A/D steer · E climb · Shift dive · Space boost · Q rear · M map · Esc pause|W 加速　S 減速　A/D 旋回　E 上昇　Shift 急降下　Space ブースト　Q 後方　M 地図　Esc 停止
-tips|鬆開油門會回到滑翔速度。減速配合轉向可急轉彎。|Release the throttle to glide. Brake and steer for a tighter turn.|加速をやめると滑空します。減速しながら旋回すると小回りが利きます。
+tips|鬆開油門會回到滑翔速度。減速配合轉向可急轉彎。|Release to glide. Brake to turn sharply.|加速をやめると滑空します。減速しながら旋回すると小回りが利きます。
 waypoint|導航目標|Waypoint|目的地
 none|不導航|Off|なし
 arrival|抵達目的地|Waypoint reached|目的地に到着

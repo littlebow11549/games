@@ -1,10 +1,10 @@
 import * as T from '../../vendor/three/three.module.js';
 import {lotSize} from './stands.js?v=r54-world';
-import {poppies} from './poppies.js?v=r54-world';
-import {canopyView} from './canopy-view.js?v=r54-grove';
-import {placePlant,meadowStream,sprays,fieldStrip,grassTuft,riverGrass} from './meadow.js?v=r54-grove';
-import {flowerWind,disturbance,flowerBank} from './meadow-bloom.js?v=r54-world';
-import {driftingPetals} from './wind-bloom.js?v=r54-world';
+import {poppies} from './poppies.js?v=r55-flight';
+import {canopyView} from './canopy-view.js?v=r55-flight';
+import {placePlant,meadowStream,sprays,fieldStrip,grassTuft,riverGrass} from './meadow.js?v=r55-flight';
+import {flowerWind,disturbance,flowerBank} from './meadow-bloom.js?v=r55-flight';
+import {driftingPetals} from './wind-bloom.js?v=r55-flight';
 import {clamp,randomSeed,TAU,disposeTree} from '../math.js?v=r54-world';
 
 function canopy(pine,close){
@@ -80,9 +80,13 @@ function leaves(map,time,kind,quality,shade){
           float fade=visibility*(1.-fromAbove);
           vec2 bend=localBend(flow.xy)*height*height*fade;
           transformed.xz=mix(transformed.xz,position.xz+bend,fieldTint.w);
-          float rise=position.y*fade*(1.-flow.z*.36)-.22*(1.-fade);
+          // Two bunches in a stand don't grow to the same height, and
+          // the centre of a tall spike bends less than its terminal bud.
+          float seed=fract(dot(origin.xz,vec2(.137,.058))+position.z*.541);
+          float crown=mix(.829,1.135,seed);
+          float rise=position.y*fade*crown*(1.-flow.z*.36)-.22*(1.-fade);
           transformed.y=mix(transformed.y,rise,fieldTint.w);
-          growth.w=mix(growth.w,flow.w,fieldTint.w);
+          growth.w=mix(growth.w,.27*flow.w+.142*seed+.804*reedLight(dye),fieldTint.w);
           growth.z=mix(growth.z,crownOcclusion(p),fieldTint.w);
         }
       `:`
@@ -104,37 +108,63 @@ function leaves(map,time,kind,quality,shade){
       #endif
       vec3 albedo=diffuseColor.rgb;
       ${field?`
+        float margin=min(vMapUv.x,1.-vMapUv.x);
+        float breakup=1.-smoothstep(.041,.201,fwidth(vMapUv.x));
         float petal=smoothstep(.003,.063,albedo.r-albedo.g*.93);
+        float oldAlpha=diffuseColor.a;
+        ${mid?`oldAlpha*=1.-petal*(1.-smoothstep(.15,.54,ink.b));
+        oldAlpha*=smoothstep(.006,.11,margin);`:''}
+        float hem=smoothstep(.012,.194,margin)*smoothstep(.052,.362,height);
+        diffuseColor.a=mix(oldAlpha,diffuseColor.a*hem*breakup,fieldTint.w);
+        if(diffuseColor.a<.32)discard;
         float luma=max(albedo.r,albedo.b);
-        vec3 red=mix(vec3(.29,.009,.029),vec3(1.025,.059,.018),smoothstep(.07,.91,luma));
-        vec3 blossom=red*(.59+.47*luma)*ink.r;
-        blossom+=vec3(.21,.111,.038)*light*smoothstep(.41,.93,height)*luma;
-        vec3 foliage=albedo*vec3(.79,1.12,.72)*ink.g;
-        ${mid?`diffuseColor.a*=1.-petal*(1.-smoothstep(.15,.54,ink.b));
-        diffuseColor.a*=smoothstep(.006,.11,min(vMapUv.x,1.-vMapUv.x));`:''}
-        diffuseColor.rgb=mix(foliage,blossom,petal);
-        diffuseColor.rgb*=(.14+height*(.72+.34*light+.19*growth.w))*(1.-growth.z*.81);
+        if(fieldTint.w<1.){
+          vec3 red=mix(vec3(.29,.009,.029),vec3(1.025,.059,.018),smoothstep(.07,.91,luma));
+          vec3 blossom=red*(.59+.47*luma)*ink.r;
+          blossom+=vec3(.21,.111,.038)*light*smoothstep(.41,.93,height)*luma;
+          vec3 foliage=albedo*vec3(.79,1.12,.72)*ink.g;
+          diffuseColor.rgb=mix(foliage,blossom,petal);
+          diffuseColor.rgb*=(.14+height*(.72+.34*light+.19*growth.w))*(1.-growth.z*.81);
+        }
         if(fieldTint.w>.001){
-          float head=smoothstep(.012,.103,albedo.r-1.25*albedo.g);
-          float fleck=clamp(ink.r*.52+.29*growth.w+.18*fieldTint.b,0.,1.);
-          float sun=light*(.62+.58*fleck);
-          vec3 ruby=mix(vec3(.24,.004,.021),vec3(1.02,.032,.014),fleck);
-          vec3 gold=mix(vec3(.377,.125,.015),vec3(1.04,.682,.214),fleck);
-          vec3 bloom=mix(ruby,gold,smoothstep(.66,.9,fieldTint.g)*smoothstep(.49,.74,fieldTint.b));
-          bloom*=.49+1.13*sqrt(luma);
-          bloom+=vec3(.47,.089,.015)*sun*height*height*luma;
-          vec3 grass=albedo*vec3(.77,.97,.58)*ink.g;
-          grass+=vec3(.393,.282,.037)*sun*height*height*albedo.g;
-          vec3 petalInk=mix(grass,bloom,head);
-          petalInk*=mix(vec3(.059,.075,.106),vec3(1.12,1.03,.934),smoothstep(.13,.89,height));
-          petalInk*=mix(vec3(1.),vec3(.13,.175,.297),growth.z);
+          float fleck=clamp(.214*ink.r+.66*growth.w+.135*fieldTint.b,0.,1.);
+          float sun=light*(.312+.81*fleck);
+          float tip=smoothstep(.21,.91,height);
+          float seed=smoothstep(.64,.87,fieldTint.g)*smoothstep(.455,.666,fieldTint.b);
+          vec3 grass=vec3(.161,.216,.074)*(.104+2.08*albedo.g)*(.662+.596*ink.g);
+          grass+=vec3(.383,.292,.069)*sun*tip*albedo.g;
+          ${mid?`
+            // Keep the rest of the stem when red heads thin out. Its
+            // gold tips still mark the wind in the more open swales.
+            float head=smoothstep(.017,.131,albedo.r-albedo.g*1.19);
+            float redBank=smoothstep(.12,.65,.54*ink.b+.46*fieldTint.r);
+            vec3 ruby=mix(vec3(.227,.029,.031),vec3(.792,.067,.055),fleck);
+            vec3 wheat=mix(vec3(.097,.143,.046),vec3(.395,.422,.162),fleck);
+            vec3 bloom=mix(wheat,mix(ruby,vec3(.834,.402,.16),seed),redBank);
+            bloom*=.41+.834*luma;
+            bloom+=vec3(.14,.046,.012)*sun*tip*luma;
+            vec3 petalInk=mix(grass,bloom,head);
+          `:`
+            // Read the original daisies, lupines and pink petals as
+            // different flowers. A single red threshold flattened all
+            // three into identical orange spikes in the previous pass.
+            float purple=smoothstep(.016,.187,albedo.b-.49*(albedo.r+albedo.g));
+            float pink=smoothstep(.041,.274,albedo.r-albedo.g*1.31);
+            float white=smoothstep(.177,.674,min(albedo.g,albedo.b));
+            vec3 dusk=mix(vec3(.124,.073,.117),vec3(.737,.344,.423),luma);
+            dusk=mix(dusk,vec3(.404,.316,.177)*(.51+luma),seed);
+            vec3 rose=mix(vec3(.74,.129,.183),vec3(.829,.026,.041),fieldTint.r);
+            rose=mix(rose,vec3(.79,.45,.154),seed);
+            vec3 petalInk=mix(grass,dusk,purple);
+            petalInk=mix(petalInk,rose*(.296+.75*albedo.r),pink);
+            petalInk=mix(petalInk,vec3(.787,.646,.421)*luma,white);
+            petalInk+=vec3(.102,.038,.012)*sun*tip*luma;
+          `}
+          petalInk*=mix(vec3(.291,.33,.325),vec3(.949,.918,.896),tip)*(.611+.487*fleck);
+          petalInk*=mix(vec3(1.),vec3(.173,.197,.316),growth.z);
+          float veil=light*light*smoothstep(8.,137.,vFogDepth);
+          petalInk+=vec3(.164,.091,.047)*veil*(.433+.583*fleck);
           diffuseColor.rgb=mix(diffuseColor.rgb,petalInk,fieldTint.w);
-          // Avoid rectangular ends and the crossed-card silhouette at
-          // steep angles. The same colonies persist on the ground.
-          float margin=min(vMapUv.x,1.-vMapUv.x);
-          float hem=smoothstep(.0,.208,margin)*smoothstep(.025,.322,height);
-          float breakup=1.-smoothstep(.041,.201,fwidth(vMapUv.x));
-          diffuseColor.a*=mix(1.,hem*breakup,fieldTint.w);
         }
       `:`
         // Edge-on layers of a nearby crown occupy less than a pixel.
@@ -167,7 +197,7 @@ function leaves(map,time,kind,quality,shade){
         diffuseColor.rgb+=vec3(.38,.48,.77)*rime*(.43+.68*sided);
         // Warm mist in the low valley separates near and far treetops.
         float amber=hillAir*smoothstep(38.,492.,vFogDepth);
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.392,.193,.074),amber*(.19+.48*light));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.435,.224,.103),amber*(.18+.54*light));
       `}
       float haze=1.-exp(-vFogDepth*${field?'.00024':'.00073'});
       diffuseColor.rgb+=vec3(.006,.004,.009);
@@ -237,21 +267,34 @@ export function makeForest(surface,quality,[fir,autumn,meadow],stands,treeShade,
   const bark=new T.MeshLambertMaterial({color:0x513421});
   const trunk=mesh('bark',new T.CylinderGeometry(.012,.044,1,7).translate(0,.39,0),bark,2450);
   const strips=mesh('Poppy banks',sprays(true),mats[3],low?1184:high?2752:2000);
-  const cups=mesh('field-poppies',...poppies(treeShade,time),low?382:590);
+  // A 47 m selection can touch this many jittered seed cells per side.
+  // Backing storage only. Upload and render the culled prefix as usual.
+  const cups=mesh('field-poppies',...poppies(treeShade,time),(low?29:high?45:37)**2);
   const petals=mesh('lupine',sprays(),mats[2],low?1520:high?10600:5600);
   const green=new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true,map:grassTuft(),alphaTest:.36});
   green.onBeforeCompile=shader=>{
     Object.assign(shader.uniforms,treeShade.uniforms);
     shader.uniforms.wind=time;
-    shader.fragmentShader='varying float onSlope;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
-      if(vMapUv.x>=0.)diffuseColor*=texture2D(map,vMapUv);
-      if(onSlope>.0&&vMapUv.x>=.0){
-        float edge=min(vMapUv.x,1.-vMapUv.x);
-        diffuseColor.a*=mix(1.,smoothstep(.003,.113,edge),onSlope);
+    shader.fragmentShader='varying float meadow;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+      if(vMapUv.x>=0.){
+        vec4 grassTex=texture2D(map,vMapUv);
+        if(meadow>.001){
+          // Keep the partial coverage in the mip chain from darkening
+          // thin back-lit blades. Sink the seam into the turf.
+          grassTex.rgb*=1.+meadow*(1.-grassTex.a)*.52;
+          grassTex.a*=mix(1.,1.18*smoothstep(.035,.182,fract(vMapUv.y*2.)),meadow);
+        }
+        diffuseColor*=grassTex;
       }
     `);
-    shader.vertexShader=treeShade.header+flowerWind+'uniform float wind; varying float onSlope;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+    shader.vertexShader=treeShade.header+flowerWind+'uniform float wind; varying float meadow;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
       #include <begin_vertex>
+      float strand=fract(instanceColor.r*21.73+instanceColor.g*16.81);
+      float family=floor(uv.x);
+      if(uv.x>1.){
+        float tile=mod(family+floor(strand*4.),4.);
+        vMapUv=.5*(vec2(fract(uv.x),uv.y)+vec2(mod(tile,2.),floor(tile*.5)));
+      }
       float range=length(instanceMatrix[3].xz-cameraPosition.xz);
       float fade=1.-smoothstep(${low?'17.,33.':high?'41.,65.':'31.,54.'},range);
       transformed.y=position.y*fade-.15*(1.-fade);
@@ -264,30 +307,41 @@ export function makeForest(surface,quality,[fir,autumn,meadow],stands,treeShade,
       transformed.xz+=bending*vec2(dot(axis,windDir),dot(vec2(-axis.y,axis.x),windDir));
       vec3 original=vColor.rgb;
       vColor.rgb*=vec3(.68,.81,.91)*(1.-.82*crownOcclusion(origin.xz))*(.92+bending*(.56+.49*gust));
-      onSlope=flowerBank(origin.xz);
+      float onSlope=flowerBank(origin.xz);
+      meadow=uv.x>1.?1.:0.;
       if(onSlope>.0){
         vec2 p=(instanceMatrix*vec4(position.x,.0,position.z,1.)).xz;
         vec4 flow=flowerWind(p);
         float influence=onSlope*fade;
         float gaze=abs(origin.y-cameraPosition.y);
         float visible=fade*(1.-smoothstep(15.,31.,gaze));
-        transformed.xz=mix(transformed.xz,position.xz+localBend(flow.xy)*bending*visible,onSlope);
-        transformed.y=mix(transformed.y,position.y*visible*(1.-.57*flow.z)-.19*(1.-visible),onSlope);
+        float seed=fract(strand*3.21+family*.37);
+        float sway=visible*(.68+.53*seed);
+        transformed.xz=mix(transformed.xz,position.xz+localBend(flow.xy)*bending*sway,onSlope);
+        float rise=position.y*(.889+.30*seed)*(1.-.423*flow.z);
+        transformed.y=mix(transformed.y,rise*visible-.19*(1.-visible),onSlope);
         float light=max(0.,dot(normalize(origin-cameraPosition),woodSun));
-        float dapple=texture2D(blooms,petalUv(p)).a;
-        float tip=clamp(1.3*bending,0.,1.);
-        float air=(.97+.37*flow.w)*(.58+1.02*dapple);
+        float dapple=reedLight(texture2D(blooms,petalUv(p)));
+        float tip=clamp(1.18*position.y,0.,1.);
+        float air=(.68+.225*flow.w+.267*seed)*(.16+1.08*dapple);
         float back=light*light*tip*air;
-        vec3 leaf=mix(vec3(.171,.298,.236),vec3(.835,.91,.638),position.y);
-        leaf+=vec3(1.81,1.052,.27)*back;
-        leaf*=mix(vec3(1.),vec3(.121,.181,.379),crownOcclusion(p));
+        vec3 leaf=mix(vec3(.327,.474,.42),vec3(.591,.707,.658)*(.512+.612*dapple),tip);
+        leaf+=vec3(1.23,.741,.188)*back;
+        leaf*=mix(vec3(1.),vec3(.126,.181,.318),crownOcclusion(p));
         vColor.rgb=mix(vColor.rgb,original*leaf,influence);
       }
     `);
   };
-  const plain={geometry:blades(),texture:green.map};
-  let bent;
-  const grass=mesh('meadow-grasses',plain.geometry,green,low?2200:high?15700:8400);
+  const grass=mesh('wild-grasses',blades(),green,low?2200:high?15700:8400);
+  // Only a mixed patch needs both batches. A camera crossing the edge
+  // must not swap the geometry or atlas on all of the visible stalks.
+  function bankGrass(){
+    const {geometry,texture}=riverGrass(low?22:18);
+    const material=green.clone();
+    material.map=texture;
+    material.onBeforeCompile=green.onBeforeCompile;
+    return mesh('meadow-grasses',geometry,material,grass.instanceMatrix.count);
+  }
   const active=[...far,...close,trunk];
   const tint=new T.Color();
   function place(obj,x,y,z,w,h,d,yaw,color){
@@ -304,11 +358,39 @@ export function makeForest(surface,quality,[fir,autumn,meadow],stands,treeShade,
     obj.instanceMatrix.needsUpdate=true;
     if(obj.instanceColor)obj.instanceColor.needsUpdate=true;
   }
-  let cx,cz;
+  // One new forest lot per row enters the visible disk at a 128 m
+  // boundary. Predict along both axes without changing what is planted.
+  // Trees used by contacts and the full shadow stamp share these lots.
+  const rim=new Uint8Array(span*2+1);
+  for(let i=-span;i<=span;i++)rim[i+span]=Math.floor(Math.sqrt(span*span-i*i))+1;
+  let cx,cz,lastX=NaN,lastZ=NaN;
+  function upcoming(horizontal){
+    let cursor=0,side=0;
+    return (position,delta,cell,reset)=>{
+      if(reset)cursor=0;
+      if(!delta||Math.abs(delta)<.075)return;
+      const sign=Math.sign(delta);
+      if(sign!==side){side=sign;cursor=0;}
+      const left=((cell+(sign>0?1:0))*lotSize-position)/delta;
+      if(left>rim.length+2)return;
+      const stop=Math.min(rim.length,cursor+Math.min(3,Math.ceil((rim.length-cursor)/Math.max(1,left))));
+      for(;cursor<stop;cursor++){
+        const along=cursor-span,across=sign*rim[cursor];
+        stands.region(cx+(horizontal?across:along),cz+(horizontal?along:across));
+      }
+    };
+  }
+  const warmX=upcoming(true),warmZ=upcoming(false);
   function populate(x,z){
     const a=Math.floor(x/lotSize),b=Math.floor(z/lotSize);
-    if(a===cx&&b===cz)return;
+    const dx=x-lastX,dz=z-lastZ;
+    lastX=x;lastZ=z;
+    if(a===cx&&b===cz){
+      warmX(x,dx,cx,false);warmZ(z,dz,cz,false);
+      return;
+    }
     cx=a;cz=b;
+    warmX(x,0,cx,true);warmZ(z,0,cz,true);
     stands.prune(x,z,span+2);
     treeShade.reset((a+.5)*lotSize,(b+.5)*lotSize);
     for(const obj of active)obj.count=0;
@@ -345,9 +427,8 @@ export function makeForest(surface,quality,[fir,autumn,meadow],stands,treeShade,
     active.forEach(upload);
     view.record(active);
   }
-  const view=canopyView(!low),nearView=low?view:canopyView(true);
-  const patches=low?[grass,petals,strips,cups]:[cups];
-  const field=meadowStream(grass,petals,strips,quality,cups,floor,low?null:nearView);
+  const view=canopyView(!low),nearView=canopyView(!low,true);
+  const field=meadowStream(grass,petals,strips,quality,cups,floor,nearView,bankGrass);
   return {
     stands,
     update({x,y,z,time:t=0,reduced,camera}){
@@ -358,21 +439,14 @@ export function makeForest(surface,quality,[fir,autumn,meadow],stands,treeShade,
         treeShade.prepare(x,z);
         stir(x,y,z,t,reduced,height);
         scatter(x,y,z,height,reduced);
-        const style=flowerBank(x,z)>.02?(bent??=riverGrass()):plain;
-        if(grass.geometry!==style.geometry){
-          grass.geometry=style.geometry;
-          green.map=style.texture;
-        }
         populate(x,z);
-        if(field.update(x,y,z))nearView.record(patches);
+        field.update(x,y,z);
         view.submit(camera);
-        if(!low)nearView.submit(camera);
+        nearView.submit(camera,flowerBank(x,z)>.02);
       }
     },
     dispose(){
-      const parked=grass.geometry===plain.geometry?bent:plain;
-      parked?.geometry.dispose();parked?.texture.dispose();
-      if(!low)nearView.dispose();
+      nearView.dispose();
       view.dispose();field.dispose();disposeTree(root);stands.lots.clear();
     }
   };

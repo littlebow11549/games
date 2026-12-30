@@ -1,6 +1,6 @@
 import {formation} from './formations.js?v=r54-world';
-import {items} from './config.js?v=r54-infinity';
-import {bearing} from './goals.js?v=r54-infinity';
+import {items} from './config.js?v=r55-flight';
+import {bearing} from './goals.js?v=r55-flight';
 import {clamp,randomSeed,segmentDistanceSquared} from './math.js?v=r54-world';
 
 const colors=Object.keys(items);
@@ -26,11 +26,21 @@ function accessible(world,prev,f,c,d){
 const threats=['flock','crows','plane'];
 const len2=(x,y,z)=>x*x+y*y+z*z;
 const sq=n=>n*n;
+// A narrow, aimable 40° fan follows the sword's actual flight path.
+const fanEdge=sq(Math.cos(Math.PI/9));
+function inFan(f,p,x,y,z){
+  const dx=p.x-f.x,dy=p.y-f.y,dz=p.z-f.z;
+  const d=len2(dx,dy,dz);
+  if(d>sq(300)+1e-8)return false;
+  const forward=dx*x+dy*y+dz*z;
+  return forward>0&&forward*forward>=d*fanEdge-1e-8;
+}
 const zero={x:0,y:0,z:0};
 // Each bird occupies its own moving volume. A real gap between the flocks is safe.
+export const birdCount=kind=>kind==='flock'?13:24;
 export function wings(kind,rand){
   const flock=kind==='flock';
-  return Array.from({length:flock?13:24},(_,i)=>{
+  return Array.from({length:birdCount(kind)},(_,i)=>{
     const n=Math.floor((i+1)/2);
     return {
       x:!i?0:flock?(i%2?-1:1)*n*4.3:(rand()-.5)*30,
@@ -231,6 +241,11 @@ export class Encounters{
   update(dt,f,prev){
     const pull=f.id==='psy'&&f.skillTime>0;
     const shock=f.id==='armor'&&f.skillTime>0;
+    const phase=f.id==='psy'&&f.altTime>0;
+    const fan=f.id==='blade'&&f.altTime>0;
+    const span=fan?Math.cos(f.pitch):0;
+    const sx=fan?Math.sin(f.track)*span:0,sy=fan?Math.sin(f.pitch):0,sz=fan?-Math.cos(f.track)*span:0;
+    let cut=false;
     const motion=pull?dt*.25:dt;
     if(f.time>=this.nextItem&&this.cargo.length<8)this.placeItem(f);
     if(f.time>=this.nextTraffic&&this.traffic.length<5)this.placeTraffic(f);
@@ -239,7 +254,7 @@ export class Encounters{
       const d=segmentDistanceSquared(prev,f,c);
       const caught=pull?within(d,pickupRadius.tide):f.effects.magnet?within(d,pickupRadius.magnet):
         within(d,pickupRadius.near)&&accessible(this.world,prev,f,c,d);
-      if(caught){
+      if(caught||(fan&&c.key!=='slow'&&inFan(f,c,sx,sy,sz))){
         f.collect(c.key);this.cargo.splice(i,1);
       }else if(f.time>c.until||d>sq(3700))this.cargo.splice(i,1);
     }
@@ -251,12 +266,15 @@ export class Encounters{
       h.before.x=h.x;h.before.y=h.y;h.before.z=h.z;
       h.x+=h.vx*motion;h.z+=h.vz*motion;
       const d=len2(h.x-f.x,h.y-f.y,h.z-f.z);
-      if(shock&&d<=sq(160)){
+      if((shock&&d<=sq(160))||(fan&&inFan(f,h,sx,sy,sz))){
+        cut=true;
         this.traffic.splice(i,1);
         continue;
       }
       if(!h.touched&&d<sq(54)&&contact(h,prev,f)){
-        h.touched=true;f.collide(h.kind);
+        h.touched=true;
+        if(phase)f.absorb(h.kind,20);
+        else f.collide(h.kind);
       }
       if(!h.touched&&d>h.closest&&h.closest<sq(31)&&!h.passed){
         h.passed=true;f.nearMiss++;
@@ -271,8 +289,8 @@ export class Encounters{
       return;
     }
     // Re-evaluate stale approach warnings immediately on cast and expiry.
-    const field=shock?'armor':pull?'psy':null;
-    if(f.time>=this.nextScan||this.field!==field){
+    const field=shock?'armor':phase?(pull?'tidePhase':'phase'):pull?'psy':null;
+    if(cut||f.time>=this.nextScan||this.field!==field){
       this.field=field;
       this.scan(f);
       this.nextScan=f.time+.085;
@@ -285,7 +303,7 @@ export class Encounters{
       const vx=Math.sin(f.track)*pace,vz=-Math.cos(f.track)*pace;
       const vy=f.vertical;
       const slow=f.id==='psy'&&f.skillTime>0?.25:1;
-      const cover=f.id==='armor'?f.skillTime:0;
+      const cover=f.id==='armor'?f.skillTime:f.id==='psy'?f.altTime:0;
       for(const h of this.traffic){
         if(h.touched||h.passed)continue;
         const x=h.x-f.x,z=h.z-f.z,y=h.y-f.y;

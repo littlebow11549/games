@@ -1,4 +1,4 @@
-import {neutral} from './flight.js?v=r54-infinity';
+import {neutral} from './flight.js?v=r55-flight';
 import {clamp} from './math.js?v=r54-world';
 
 export const controls = new Set(['KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight','KeyE',

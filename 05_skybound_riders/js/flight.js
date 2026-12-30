@@ -1,7 +1,7 @@
 import {waterResponse} from './waterskim.js?v=r54-world';
-import {abilities} from './abilities.js?v=r54-world';
+import {abilities,alternates} from './abilities.js?v=r55-flight';
 import {glide,senseAir,handling} from './soar.js?v=r54-world';
-import {craft, items, SONIC} from './config.js?v=r54-infinity';
+import {craft, items, SONIC} from './config.js?v=r55-flight';
 import {angleDiff, clamp, damp, mix, smooth} from './math.js?v=r54-world';
 
 export const neutral = () => ({turn:0, pitch:0, throttle:0, brake:false, burst:false});
@@ -24,7 +24,8 @@ export class Flight {
       throttle:86, vertical:0, energy:100, dry:false, burn:false, boost:0, boom:0,
       distance:0, peak:0, time:0, takeoff:0, alt:0, hit:0, shieldHit:0, invincible:0,
       collected:0, hits:0, nearMiss:0, effects:{}, recall:0, rebound:0, sonic:false,
-      skillTime:0, skillCooldown:0, unlimited:false,usedUnlimited:false,
+      skillTime:0, skillCooldown:0, altTime:0,altCooldown:0,altSide:1,
+      unlimited:false,usedUnlimited:false,
       skim:{wet:false,pressure:0,resistance:0,loss:0,level:0,entry:0,at:-1},
       edge:0, edgeWarning:false, slideSide:0, slideTime:0
     });
@@ -40,7 +41,7 @@ export class Flight {
     this.dry=false;this.energy=100;
   }
   castSkill(){
-    if(this.takeoff<1||this.skillCooldown>0)return false;
+    if(this.takeoff<1||this.skillCooldown>0||this.skillTime>0)return false;
     const skill=abilities[this.id];
     this.skillTime=skill.duration;
     this.skillCooldown=skill.cooldown;
@@ -51,6 +52,22 @@ export class Flight {
     }
     this.emit('skill',this.id);
     return true;
+  }
+  castAlt(side=this.turn){
+    if(this.takeoff<1||this.altCooldown>0||this.altTime>0)return false;
+    const {duration,cooldown}=alternates[this.id];
+    this.altTime=duration;
+    this.altCooldown=cooldown;
+    this.altSide=side<-.08?-1:1;
+    if(this.id==='angel')delete this.effects.slow;
+    this.emit('alt',this.id);
+    return true;
+  }
+  absorb(kind,amount){
+    this.energy=Math.min(100,this.energy+amount);
+    if(this.energy>20)this.dry=false;
+    this.shieldHit=1;
+    this.emit('absorb',kind);
   }
   collect(key) {
     this.collected++;
@@ -63,6 +80,10 @@ export class Flight {
   collide(kind){
     if(this.invincible>0 || this.takeoff<1) return;
     this.invincible=1.65;
+    if(this.id==='armor'&&this.altTime>0){
+      this.absorb(kind,25);
+      return;
+    }
     const guarded=this.id==='angel'&&this.skillTime>0;
     if(guarded||this.effects.shield){
       if(guarded)this.skillTime=0;
@@ -77,7 +98,7 @@ export class Flight {
     if(!this.unlimited)this.energy=Math.max(0,this.energy-24);
     this.emit('hit',kind);
   }
-  update(dt,input){
+  update(dt,input,resolveAir){
     const st=this.stats;
     this.time+=dt;
     this.takeoff=this.flow?1:clamp(this.time/2.25);
@@ -97,13 +118,18 @@ export class Flight {
     const parts=Math.max(1,Math.ceil(Math.max(this.speed,Math.abs(this.vertical))*dt/2.25));
     for(let i=0;i<parts;i++)if(this.move(dt/parts)===false)break;
     if(this.flow)senseAir(this,dt);
-    this.skillTime=remaining(this.skillTime,dt);
-    this.skillCooldown=remaining(this.skillCooldown,dt);
     this.peak=Math.max(this.peak,this.speed);
     if(!this.sonic && this.speed>=SONIC) {
       this.sonic=true; this.boom=1;
       this.emit('sonic');
     } else if(this.speed<SONIC-14) this.sonic=false;
+    // Buildings and swept aircraft contacts belong to the same interval.
+    // Spend its final protected tick only once both have been processed.
+    resolveAir?.(dt,input);
+    this.skillTime=remaining(this.skillTime,dt);
+    this.skillCooldown=remaining(this.skillCooldown,dt);
+    this.altTime=remaining(this.altTime,dt);
+    this.altCooldown=remaining(this.altCooldown,dt);
   }
   advanceSpeed(dt,input,st){
     const launch=smooth(.05,.95,this.takeoff);
@@ -151,20 +177,38 @@ export class Flight {
     const assist=input.turn===0?this.slideSide*smooth(0,.38,this.slideTime)*.82:0;
     const steer=mix(input.turn*enabled+assist,clamp(home*2.5,-1,1),this.edge);
     const response=this.flow && handling[this.id];
-    this.turn=damp(this.turn,steer,response?.bank??(this.id==='pilot'?5.6:8.2),dt);
-    const agility=this.id==='blade'&&this.skillTime>0?2:1;
-    this.yaw+=this.turn*st.yaw*agility*speedTurn*(input.brake?1.47:1)*dt;
+    if(this.id==='pilot'&&this.altTime>0&&(this.edge>.35||this.hit>.9))this.altTime=0;
+    const pivot=this.id==='pilot'&&this.altTime>0;
+    if(pivot){
+      // Integrate the full half-turn, including the fractional last tick.
+      // Glide along an arc at the current speed. Boundaries and impacts
+      // can take control immediately, just as in a hand-flown turn.
+      const duration=alternates.pilot.duration;
+      const a=1-this.altTime/duration,b=Math.min(1,a+dt/duration);
+      const arc=Math.cos(Math.PI*a)-Math.cos(Math.PI*b);
+      this.yaw+=this.altSide*(Math.PI/2)*arc;
+      this.turn=this.altSide*Math.sin(Math.PI*b);
+    }else{
+      this.turn=damp(this.turn,steer,response?.bank??(this.id==='pilot'?5.6:8.2),dt);
+      const agility=this.id==='blade'&&this.skillTime>0?2:1;
+      this.yaw+=this.turn*st.yaw*agility*speedTurn*(input.brake?1.47:1)*dt;
+    }
     this.track+=angleDiff(this.yaw,this.track)*(1-Math.exp(-dt*(response?.track??(this.id==='pilot'?5:8))));
     this.roll=damp(this.roll,-this.turn*mix(.48,1.12,smooth(0,200,this.speed)),5,dt);
     this.rebound=Math.max(0,this.rebound-dt);
-    const pitch=this.rebound>0?.65:input.pitch*enabled*(this.flow?1.03:1.09);
+    if(this.id==='angel'&&this.altTime>0&&input.pitch<-.35)this.altTime=0;
+    const lift=this.id==='angel'&&this.altTime>0?
+      smooth(0,.5,this.altTime)*smooth(0,80,5800-this.y):0;
+    const manual=input.pitch*enabled*(this.flow?1.03:1.09);
+    const pitch=this.rebound>0?.65:lift?Math.max(lift*.73,manual):manual;
     const neutralPitch=this.flow&&!pitch;
     if(this.flow&&(pitch||this.pitch>-.39))this.flow.descending=false;
     const rate=neutralPitch ? (this.flow.descending?.23:response.level)
       : response?.pitch??(this.id==='angel'?5.9:4.9);
     this.pitch=damp(this.pitch,pitch,rate,dt);
     // Hover controls remain effective even with the throttle closed.
-    this.vertical=damp(this.vertical,Math.sin(this.pitch)*Math.max(36,this.speed),10,dt);
+    const climb=Math.sin(this.pitch)*Math.max(36,this.speed);
+    this.vertical=damp(this.vertical,lift?Math.max(lift*83,climb):climb,10,dt);
     // Take the normal impulse off the water while the rider is still
     // pitched down. Steering takes over as soon as its lift is stronger.
     const since=this.time-this.skim.at;

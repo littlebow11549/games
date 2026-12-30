@@ -1,6 +1,9 @@
 import * as T from '../../vendor/three/three.module.js';
 import {hash} from './profiles.js?v=r54-world';
 import {globals,finish} from './materials.js?v=r54-world';
+import {boxFaces} from './box-faces.js?v=r55-flight';
+import {pitchRoof,roofEquipment,plantWall,lowDeck} from './roof-elements.js?v=r55-flight';
+import {streetBays,bayFinish} from './urban-bays.js?v=r55-flight';
 
 // Windows follow the local street bearing. The same rotated footprints are
 // registered with the collision system, independently of render distance.
@@ -15,10 +18,14 @@ varying vec2 panel,spanMetres,side;
 void main(){
   vec3 v=position.xzy*vec3(span.xy,site.w);
   mat2 rotation=mat2(span.z,span.w,-span.w,span.z);
-  v.xy=rotation*v.xy;
+  // The roof always faces up, including the reflection pass. Undersides
+  // are embedded in the ground or in the floor directly below them.
+  float flip=dot(cameraPosition.xz-site.xz,rotation*normal.xz)<0.?-1.:1.;
+  v.xy=rotation*(v.xy*flip);
   world=site.xyz+v.xzy;
-  vec2 normalPlane=rotation*normal.xz;
+  vec2 normalPlane=rotation*(normal.xz*flip);
   vNormal=vec3(normalPlane.x,normal.y,normalPlane.y);
+  ${pitchRoof}
   float m=abs(normal.x)>.1?span.y:span.x;
   spanMetres=span.xy;
   side=vec2(uv.x,m);
@@ -60,7 +67,7 @@ const fragment=`
 varying vec3 world,vNormal;
 varying vec4 spec;
 varying vec2 panel,spanMetres,side;
-uniform sampler2D occlusion;
+uniform sampler2D occlusion,bays;
 ${globals}
 ${sunset}
 // Antialiased folded metal, mullions and expansion joints in local metres.
@@ -85,27 +92,16 @@ void main(){
   vec3 col;
   if(kind>4.5){
     // Recessed vents on concrete plant rooms and blue glazed atrium ridges.
-    vec2 section=n.y>.5 ? panel : panel*vec2(2.89,3.43);
-    float rib=seam(section.x,2.1,.089);
     if(kind>6.5){
       float gilded=step(.47,seed);
       vec3 marble=mix(vec3(.633,.562,.432),vec3(.17,.11,.077),gilded);
       float lightStrip=1.-smoothstep(.08,.25+fwidth(side.x),abs(side.x-.5));
       col=marble*(vec3(.12,.135,.193)+keyLight*(.083+.68*blush));
       col+=mix(vec3(.626,.86,.957),vec3(1.,.467,.091),gilded)*lightStrip*(.22+.38*seed);
-    }else if(kind>5.5){
-      float bracing=max(rib,seam(section.y,4.2,.106));
-      col=mix(vec3(.058,.134,.18),vec3(.226,.322,.366),n.y*.56+.28*seed);
-      col*=.41+.36*blush;col+=keyLight*.03*light;
-      col=mix(col,vec3(.023,.037,.057),bracing*.88);
-      col+=vec3(.44,.231,.066)*(.44+.45*seed)*(1.-n.y);
+    }else if(n.y>.5){
+      ${roofEquipment}
     }else{
-      col=vec3(.343,.356,.35)*incident(n)*(.36+.68*light);
-      if(n.y>.5){
-        vec2 fan=(fract(section/5.)-.5)*5.;
-        float cover=1.-smoothstep(1.33,1.48+fwidth(section.x)*.4,length(fan));
-        col*=1.-.71*cover;
-      }else col*=.37+.36*rib;
+      ${plantWall}
     }
   }else if(n.y>.5){
     vec2 uv=panel/spanMetres;
@@ -148,6 +144,7 @@ void main(){
     col*=.71+.29*smoothstep(.21,2.,margin);
     float lip=1.-smoothstep(.23,.45+fwidth(margin),margin);
     col+=vec3(.27,.139,.065)*lip*(.095+sunlit*(.52+glint));
+    ${lowDeck}
   }else{
     // Taipei cladding varies by parcel: terracotta or cream tile, anodised
     // bronze, petrol glass, or the pale stone ribs of office towers. The
@@ -156,7 +153,13 @@ void main(){
     float crown=step(3.5,kind);
     float glazingType=fract(seed*13.289);
     vec2 grid=panel+floor(seed*vec2(43.,79.));
-    vec4 office=texture2D(panes,grid*(1./32.));
+    // A window's metalwork stays on the registered facade. Its interior
+    // lies behind the pane, with a larger offset on recessed balconies.
+    vec2 bayDx=dFdx(grid),bayDy=dFdy(grid);
+    vec2 along=vec2(dot(ray.xz,vec2(n.z,-n.x)),ray.y);
+    float reveal=mix(.092,.234,step(1.5,kind))*(1.-smoothstep(112.,510.,d));
+    vec2 room=grid+along*(reveal/max(.29,-dot(ray,n)));
+    vec4 office=texture2D(panes,room*(1./32.));
     float direction=dot(n,vec3(.72,0.,.68));
     float skyView=smoothstep(.0,.78,spec.z);
     float reflectedCloud=texture2D(panes,reflection.xy*.009+reflection.zy*.011).a;
@@ -199,45 +202,53 @@ void main(){
       facade=mix(facade,ceramic*(.267+.474*blush+.12*light),porcelain);
       glow*=.12;
     #endif
-    vec2 halfCell=abs(fract(grid)-.5);
-    vec2 aa=min(vec2(.44),max(vec2(.012),fwidth(grid)*.48));
-    float slab=seam(grid.y,1.,.12);
-    float blade=seam(grid.x,2.,.11);
     float facingEdge=min(side.x,1.-side.x)*side.y;
     float edge=1.-smoothstep(.23,.78+fwidth(facingEdge),facingEdge);
-    if(kind<1.5||crown>.0){
-      // Glazed offices. Some use continuous band windows, others have
-      // vertical stone mullions, broad metal piers or bronze corner spines.
-      float rib=seam(grid.x,glazingType<.29?3.:5.,.27);
-      float spandrel=glazingType>.62?.88:.41;
-      float trim=min(1.,slab*spandrel+blade*.51+rib*step(.41,glazingType)+.83*edge);
-      vec3 metal=mix(facade*.31,facade*1.4,step(.35,led));
-      col=mix(glass+glow*brightness,metal,trim);
-      col*=1.-.35*seam(grid.y,6.,.31);
-      float recessed=(1.-smoothstep(.12,.42+.3*aa.x,abs(side.x-.5)*side.y));
-      col+=recessed*step(.71,led)*vec3(.25,.22,.147);
-      if(crown>.5)col*=.61;
-    }else{
-      // Apartment tile and continuous balconies over shopfronts. Window
-      // recesses cast a narrow shadow beneath each projecting sill.
-      vec2 pane=1.-smoothstep(vec2(.32,.243)-aa,vec2(.41,.302)+aa,halfCell);
-      float balcony=step(2.5,kind);
-      float opening=pane.y*mix(pane.x,1.-blade*.48,balcony);
-      col=mix(facade,glass*.76+glow*brightness*.98,opening);
-      col*=1.-.48*blade;
-      col*=1.-.46*seam(grid.y+.218,1.,.086);
-      col=mix(col,facade*1.54,slab*balcony);
-      col=mix(col,facade*.51,edge);
-    }
-    col*=mix(vec3(.42,.52,.76),vec3(1.),light*.56+.44*skyView);
-    col*=.73+.27*smoothstep(0.,10.,height);
     vec3 accent=led<.25?vec3(.104,.673,.79):led<.48?vec3(.914,.241,.129):
                  led<.8?vec3(1.,.574,.215):vec3(.648,.772,.989);
-    // Recessed shopping arcade, fascia above the doors and rooftop cornice.
-    float stores=(1.-crown)*(1.-smoothstep(3.4,4.23,height));
-    float awning=1.-smoothstep(.24,.53+fwidth(height)*.36,abs(height-4.5));
-    col+=stores*lamp*(.098+office.b*.35+office.r*.77);
-    col+=accent*awning*(.26+.59*glazingType)*(1.-blade);
+    // Evaluate the architectural atlas alone in the near field; the
+    // middle-distance finish is only needed during a filtered hand-off.
+    float edgeDetail=1.-smoothstep(.27,.75,max(abs(bayDx.x),abs(bayDy.y)));
+    float bayRange=(1.-smoothstep(112.,490.,d))*edgeDetail;
+    col=vec3(0.);
+    if(bayRange<1.){
+      vec2 halfCell=abs(fract(grid)-.5);
+      vec2 aa=min(vec2(.44),max(vec2(.012),fwidth(grid)*.48));
+      float slab=seam(grid.y,1.,.12);
+      float blade=seam(grid.x,2.,.11);
+      if(kind<1.5||crown>.0){
+        // Glazed offices. Some use continuous band windows, others have
+        // vertical stone mullions, broad metal piers or bronze corner spines.
+        float rib=seam(grid.x,glazingType<.29?3.:5.,.27);
+        float spandrel=glazingType>.62?.88:.41;
+        float trim=min(1.,slab*spandrel+blade*.51+rib*step(.41,glazingType)+.83*edge);
+        vec3 metal=mix(facade*.31,facade*1.4,step(.35,led));
+        col=mix(glass+glow*brightness,metal,trim);
+        col*=1.-.35*seam(grid.y,6.,.31);
+        float recessed=(1.-smoothstep(.12,.42+.3*aa.x,abs(side.x-.5)*side.y));
+        col+=recessed*step(.71,led)*vec3(.25,.22,.147);
+        if(crown>.5)col*=.61;
+      }else{
+        // Apartment tile and continuous balconies over shopfronts. Window
+        // recesses cast a narrow shadow beneath each projecting sill.
+        vec2 pane=1.-smoothstep(vec2(.32,.243)-aa,vec2(.41,.302)+aa,halfCell);
+        float balcony=step(2.5,kind);
+        float opening=pane.y*mix(pane.x,1.-blade*.48,balcony);
+        col=mix(facade,glass*.76+glow*brightness*.98,opening);
+        col*=1.-.48*blade;
+        col*=1.-.46*seam(grid.y+.218,1.,.086);
+        col=mix(col,facade*1.54,slab*balcony);
+        col=mix(col,facade*.51,edge);
+      }
+      col*=mix(vec3(.42,.52,.76),vec3(1.),light*.56+.44*skyView);
+      col*=.73+.27*smoothstep(0.,10.,height);
+      // Recessed shopping arcade, fascia above the doors and rooftop cornice.
+      float stores=(1.-crown)*(1.-smoothstep(3.4,4.23,height));
+      float awning=1.-smoothstep(.24,.53+fwidth(height)*.36,abs(height-4.5));
+      col+=stores*lamp*(.098+office.b*.35+office.r*.77);
+      col+=accent*awning*(.26+.59*glazingType)*(1.-blade);
+    }
+    ${bayFinish}
     float border=1.-smoothstep(.66,1.24+fwidth(top)*.19,top);
     float high=smoothstep(29.,89.,spec.w);
     col+=accent*border*(.024+high*.46+.42*crown)*(.35+.65*led);
@@ -299,31 +310,90 @@ void main(){
     vec4 office=texture2D(panes,(panel+floor(seed*vec2(43.,79.)))/32.);
     vec3 glow=office.r*vec3(1.,.449,.136)+office.g*vec3(.286,.647,1.);
     color+=glow*(.058+1.28*led*led)*(.49+.51*upper);
+    // Keep large-scale spandrel rhythm and daylight on folded glass
+    // into the skyline. Stop resolving narrow strips before they alias.
+    float group=abs(fract(panel.y*.2+.5)-.5);
+    float detail=1.-smoothstep(.6,2.81,fwidth(panel.y));
+    float band=(1.-smoothstep(.024,.115,group))*detail;
+    color*=1.-band*.31;
+    color+=vec3(.031,.053,.089)*glass*spec.z*spec.z*office.b;
     float top=(1.-spec.z)*spec.w;
     float rim=(1.-smoothstep(.79,2.76,top))*smoothstep(28.,83.,spec.w);
     color+=mix(vec3(.91,.344,.103),vec3(.21,.617,.942),step(.67,led))*rim;
   }
   #ifdef TOKYO
-    color=mix(color,vec3(.304,.339,.39)*(.62+.55*sunward+.19*seed),.38+.25*sunlit);
+    vec3 pearl=mix(vec3(.224,.282,.337),vec3(.413,.399,.372),hue);
+    pearl*=.48+.53*sunward+.16*seed+.21*spec.z;
+    color=mix(color,pearl,.31+.28*sunlit);
+    color+=vec3(.11,.057,.028)*sunward*sunlit*spec.z;
   #elif defined(SHANGHAI)
     color*=mix(vec3(.48,.71,1.25),vec3(.202,.282,.708),n.y);
   #endif
   gl_FragColor=vec4(basinAir(color,d,forwardSun),1.);
   ${finish}
+  #if defined(USE_FOG) && defined(TAIPEI)
+    // Distant towers sit in the same sunset as the basin. Blend along
+    // horizontal distance, so a straight dive retains the roof contrast.
+    if(d>3650.){
+      float path2=dot(ray.xz,ray.xz);
+      float az=dot(ray.xz,sun.xz)*inversesqrt(max(1.,path2));
+      float rayLight=smoothstep(.31,1.,az);
+      float haze=smoothstep(3650.*3650.,8300.*8300.,path2);
+      vec3 basin=fogColor*mix(vec3(.904,.909,1.03),vec3(1.71,1.468,1.202),rayLight);
+      gl_FragColor.rgb=mix(gl_FragColor.rgb,basin,haze*(.84-.08*spec.z));
+    }
+  #elif defined(USE_FOG) && defined(SHANGHAI)
+    // Tie the farthest tower bases to the night haze instead of a
+    // uniform bright square against the dim alluvial plain.
+    float haze=smoothstep(3680.,7910.,d);
+    vec3 basin=fogColor*vec3(.69,.65,.81);
+    gl_FragColor.rgb=mix(gl_FragColor.rgb,basin,haze*(.93-.12*spec.z));
+  #endif
 }`;
 
 const tileEdge=768;
+// A street tile is 768 m wide. In the tile directly below the player,
+// far walls often fill pixels that a nearby apartment will cover. Submit
+// the closest blocks first. Stable 16 m bands keep adjoining parts in
+// survey order. Reuse one staging array, only on the 70 m LOD transition.
+function streetOrder(){
+  const counts=new Uint32Array(Math.ceil(tileEdge*Math.SQRT2/16)+1);
+  let keys=new Uint8Array(0),data=new Float32Array(0),view=null;
+  function near(a,x,z){
+    if(a.length>data.length){
+      const n=Math.ceil(a.length/2560)*256;
+      data=new Float32Array(n*10);keys=new Uint8Array(n);
+    }
+    if(view?.length!==a.length)view=data.subarray(0,a.length);
+    counts.fill(0);
+    for(let i=0,k=0;i<a.length;i+=10,k++){
+      const dx=a[i]-x,dz=a[i+2]-z;
+      const r=Math.floor(Math.sqrt(dx*dx+dz*dz)/16);
+      keys[k]=r;counts[r]+=10;
+    }
+    for(let k=0,j=0;k<counts.length;k++){
+      const n=counts[k];counts[k]=j;j+=n;
+    }
+    for(let i=0,k=0;i<a.length;i+=10,k++){
+      const r=keys[k],start=counts[r];
+      data[start]=a[i];data[start+1]=a[i+1];data[start+2]=a[i+2];
+      data[start+3]=a[i+3];data[start+4]=a[i+4];data[start+5]=a[i+5];
+      data[start+6]=a[i+6];data[start+7]=a[i+7];data[start+8]=a[i+8];data[start+9]=a[i+9];
+      counts[r]=start+10;
+    }
+    return view;
+  }
+  return {near,clear(){view=data=keys=null;}};
+}
+
 export async function mappedBlocks(ctx){
   const {mat,field,quality,root,collision,yieldIfBusy}=ctx;
   const {records,count}=field;
   const tiles=new Map();
-  const geometry=new T.BoxGeometry(1,1,1);
-  // Every parcel is rooted below grade and each roof unit rests on a deck.
-  // Do not send the hidden underside of each instance to the rasterizer.
-  geometry.setIndex(new T.BufferAttribute(geometry.index.array.filter(
-    i=>geometry.attributes.normal.getY(i)>-.5),1));
+  const geometry=boxFaces();
+  const bays=await streetBays(yieldIfBusy);
   const material=mat.shader('Survey · street-fronts',vertex,fragment,{
-    uniforms:{occlusion:{value:ctx.horizon.texture}}});
+    uniforms:{occlusion:{value:ctx.horizon.texture},bays:{value:bays}}});
   const distanceMaterial=mat.shader('Survey · distant skyline',vertex,distantFragment,{
     uniforms:{occlusion:{value:ctx.horizon.texture}}});
   const low=quality==='low';
@@ -334,9 +404,13 @@ export async function mappedBlocks(ctx){
   // Staging pages never grow or re-box doubles. Record order is preserved
   // inside each tier, including rooftop additions emitted by a single parcel.
   const register=collision.surveyBoxes?.(count);
+  const order=streetOrder();
+  let firstTile=null;
   const active=[],pages=[],pageSize=8192,tiers=8;
   let page;
   const ranges=[9750,7100,5300,3700,2850,1940,1250,640];
+  const reach=ranges.map(r=>(r*factor+tileEdge*.707)**2);
+  const detailed=((low?1010:1460)*factor+tileEdge*.707)**2;
   function add(x,y,z,w,d,h,c,s,kind,phase,rank){
     const a=Math.floor(x/tileEdge),b=Math.floor(z/tileEdge),key=a+b*64;
     let tile=tiles.get(key);
@@ -506,13 +580,16 @@ export async function mappedBlocks(ctx){
     const dest=b.buffer?.array;
     const planes=frustum.planes;
     tilesLoop:for(const t of b.tiles){
-      let mask=0;
+      let mask=0,first=0,margin=Infinity;
       if(cull)for(let j=0;j<6;j++){
         const p=planes[j],n=p.normal;
         const d=planeDistance(p,t.x,t.y,t.z);
         const extent=Math.abs(n.x)*t.rx+Math.abs(n.z)*t.rz+Math.abs(n.y)*t.ry+1;
         if(d < -extent)continue tilesLoop;
-        if(d < extent)mask|=1<<j;
+        if(d < extent){
+          mask|=1<<j;
+          if(d<margin){margin=d;first=j;}
+        }
       }
       if(!mask){
         dest.set(t.records,end);end+=t.records.length;
@@ -521,14 +598,28 @@ export async function mappedBlocks(ctx){
       // Only boundary tiles need individual oriented-box/plane tests.
       const a=t.records;
       records:for(let i=0;i<a.length;i+=10){
-        const c=a[i+6],s=a[i+7];
-        for(let j=0;j<6;j++)if(mask&(1<<j)){
+        const x=a[i],y=a[i+1],z=a[i+2];
+        // Start with the plane that cuts furthest into the tile.
+        let bits=mask,j=first;
+        while(bits){
           const p=planes[j],n=p.normal;
-          const d=planeDistance(p,a[i],a[i+1],a[i+2]);
+          bits&=~(1<<j);
+          j=31-Math.clz32(bits&-bits);
+          const dy=n.y*y;
+          const d=n.x*x+n.z*z+(low?dy:Math.abs(dy))+p.constant;
+          // A centre inside the plane cannot be rejected. The three full
+          // side lengths bound any projected half-extent, so a distant
+          // outside centre cannot survive. Keep the exact OBB test at the rim.
+          if(d>=-1)continue;
+          if(d< -a[i+3]-a[i+4]-a[i+5]-1)continue records;
+          const c=a[i+6],s=a[i+7];
           const extent=Math.abs(n.x*c+n.z*s)*a[i+4]+Math.abs(n.z*c-n.x*s)*a[i+5]+Math.abs(n.y)*a[i+3];
           if(d < -.5*extent-1)continue records;
         }
-        for(let k=0;k<10;k++)dest[end++]=a[i+k];
+        dest[end]=x;dest[end+1]=y;dest[end+2]=z;
+        dest[end+3]=a[i+3];dest[end+4]=a[i+4];dest[end+5]=a[i+5];
+        dest[end+6]=a[i+6];dest[end+7]=a[i+7];dest[end+8]=a[i+8];dest[end+9]=a[i+9];
+        end+=10;
       }
     }
     b.mesh.visible=end>0;
@@ -544,16 +635,31 @@ export async function mappedBlocks(ctx){
     const moved=(x-lastX)**2+(z-lastZ)**2>=70**2;
     if(moved){
       lastX=x;lastZ=z;
+      // Release the previous sorted view before reusing its buffer.
+      if(firstTile)firstTile.records=firstTile.packed;
+      firstTile=null;
+      const tx=(Math.floor(x/tileEdge)+.5)*tileEdge,tz=(Math.floor(z/tileEdge)+.5)*tileEdge;
       for(const b of batches){b.tiles.length=0;b.size=0;}
       for(const t of active){
-        const d=(Math.hypot(x-t.x,z-t.z)-tileEdge*.707)/factor;
-        let level=ranges.length-1;
-        while(level>=0 && d>=ranges[level])level--;
-        const count=level>=0?t.counts[level]:0;
+        const d=(x-t.x)**2+(z-t.z)**2;
+        // Reject remote tiles first. The eight reach thresholds are
+        // descending, so the remaining tier takes three comparisons.
+        if(d>=reach[0])continue;
+        let level=d<reach[4]?4:0;
+        if(d<reach[level+2])level+=2;
+        if(d<reach[level+1])level++;
+        const count=t.counts[level];
         if(!count)continue;
-        const b=d>(low?1010:1460)?far:near;
-        if(t.records?.length!==count*10)t.records=t.packed.subarray(0,count*10);
-        b.tiles.push(t);b.size+=count;
+        const b=d>detailed?far:near;
+        if(t.x===tx&&t.z===tz&&count*10===t.packed.length){
+          firstTile=t;
+          t.records=order.near(t.packed,x,z);
+          b.tiles.unshift(t);
+        }else{
+          if(t.records?.length!==count*10)t.records=t.packed.subarray(0,count*10);
+          b.tiles.push(t);
+        }
+        b.size+=count;
       }
     }
     if(camera){
@@ -571,7 +677,7 @@ export async function mappedBlocks(ctx){
       b.mesh.geometry.dispose();
       b.tiles.length=0;
     }
-    geometry.dispose();material.dispose();distanceMaterial.dispose();
-    active.length=0;
+    geometry.dispose();material.dispose();distanceMaterial.dispose();bays.dispose();
+    firstTile=null;order.clear();active.length=0;
   }};
 }

@@ -1,10 +1,11 @@
-import {yoke} from './accents.js?v=r54-infinity';
+import {sprintAmount,blendRotation} from './sprint.js?v=r55-flight';
+import {yoke} from './accents.js?v=r55-flight';
 import { Quaternion, Vector3 } from '../../vendor/three/three.module.js';
-import { paint, sides, clamp, smooth, TAU } from './rig.js?v=r54-infinity';
-import { human, gold, silver, pearl, reach, lockRotation } from './anatomy.js?v=r54-infinity';
-import { hairDark, flowChain } from './hair.js?v=r54-infinity';
+import { paint, sides, clamp, smooth, TAU } from './rig.js?v=r55-flight';
+import { human, gold, silver, pearl, reach, lockRotation } from './anatomy.js?v=r55-flight';
+import { hairDark, flowChain } from './hair.js?v=r55-flight';
 import { ocean, midnight, jade, silk, snow, brass, crest, ribbon, swirl,
-  longHair, mantle, waveChain } from './regalia.js?v=r54-infinity';
+  longHair, mantle, waveChain } from './regalia.js?v=r55-flight';
 
 const { sin,cos,PI } = Math;
 const bladeGlow = paint(0x70ffef,.24,.22,2.2);
@@ -39,9 +40,13 @@ function flyingSword(r,base) {
       [s*.073,.033,.212,.023,.01],[s*.101,.029,.727,.04,.015]
     ],[1,0,0],6,.57);
   }
+  // Keep the luminous spine flush with the diamond section under the
+  // trailing boot. The bare tip and the handguard still catch the light.
+  const spine=r.fitted?[[0,.049,.177,.008,.002],[0,.049,.36,.008,.002]]:
+    [[0,.058,-1.512,.008,.009],[0,.056,.471,.008,.009]];
   r.stroke(sword,bladeGlow,[
     [0,.004,-2.309,.001],[0,.057,-1.761,.022,.012],
-    [0,.058,-1.512,.008,.009],[0,.056,.471,.008,.009],[0,.061,.781,.03,.012]
+    ...spine,[0,.061,.781,.03,.012]
   ],[1,0,0],6,.49);
   for(let j=0;j<4;j++) {
     const z=-1.649+j*.194;
@@ -254,6 +259,7 @@ export function createBlade(r) {
     const fly=smooth(takeoff), velocity=clamp(speed/238);
     const wind=clamp(fly*.53+velocity*.39+boost*.26);
     const drift=turn-.78*bankLoad;
+    const dash=sprintAmount(boost);
     const kick=hit*(reduced?.25:1);
     const sway=reduced?0:.022*sin(time*2.37);
     base.position.y=(1-fly)*sway-.026*kick;
@@ -263,10 +269,19 @@ export function createBlade(r) {
       -.293-.159*turn,-turn*.241+sway-.137*bankLoad,'YXZ');
     head.rotation.set(.051+.285*wind+.123*boost+pitch*.027-.152*kick,
       .288-turn*.29-.23*bankLoad+.037*sin(time),turn*.103-sway,'YXZ');
+    if(dash) {
+      // Sink into the lead foot before solving both boot contacts.
+      base.rotation.x-=.068*dash;
+      hips.position.y-=.083*dash;
+      hips.position.z-=.069*dash;
+      blendRotation(chest,dash,-.968+.061*pitch+.128*kick+.076*liftLoad,
+        -.181-.119*turn,.048-.237*turn-.079*bankLoad);
+      blendRotation(head,dash,.916+.069*pitch-.105*kick,.177-.245*turn-.164*bankLoad,.116*turn);
+    }
     for(let i=0;i<limbs.length;i++) {
       const {s,arm,fore,hand,thigh,shin,foot}=limbs[i];
       target.set(s*.069,r.fitted?(s<0?-.9125:-.9085):-.906,s*.231).sub(hips.position);
-      pole.set(.367*s,-.141,-1);
+      pole.set(s*(.367+(s>0?.219:-.048)*dash),-.141,-1);
       reach(thigh,shin,target,pole);
       lockRotation(foot,null,thigh,shin,bootGoals[i]);
       if(s<0) {
@@ -280,10 +295,22 @@ export function createBlade(r) {
         fore.rotation.set(.47-.203*fly,.47,.09+.33*turn);
         hand.rotation.set(.24+kick*.27,.227,-.066+.118*turn);
       }
+      if(dash&&s<0) {
+        // Sword hand points down the course. The rear arm counterbalances
+        // the crouch, clear of both the ponytail and the scabbard.
+        blendRotation(arm,dash,2.141+.114*pitch+.108*pulse,.156-.086*turn,-.326-.123*turn-.19*power);
+        arm.rotation.z-=.368*sin(PI*dash);
+        blendRotation(fore,dash,.562-.123*power,.043+.045*turn,.079);
+        blendRotation(hand,dash,.118-.097*pitch,.183,.142);
+      } else if(dash) {
+        blendRotation(arm,dash,-.293-.071*pitch,-.153+.071*turn,.777-.093*turn);
+        blendRotation(fore,dash,.173,.25,.074);
+        blendRotation(hand,dash,.168,.211,-.088);
+      }
       const {train,scarf,front}=tails[i];
-      waveChain(train,time,1.346-.985*wind-.17*power+.18*liftLoad,s*(.073+.16*power),drift,wind,reduced,s*.43);
-      waveChain(scarf,time,1.053-.914*wind-.24*power+.24*liftLoad,s*(.197+.24*power),drift,wind,reduced,s*1.55);
-      waveChain(front,time,1.571-.806*wind,s*.26,drift,wind,reduced,s*.97);
+      waveChain(train,time,1.346-.985*wind-.14*power+.18*liftLoad+(.113+.08*power)*dash,s*(.073+.16*power),drift,wind,reduced,s*.43);
+      waveChain(scarf,time,1.053-.914*wind-.24*power+.24*liftLoad-.078*dash,s*(.197+.24*power),drift,wind,reduced,s*1.55);
+      waveChain(front,time,1.571-.806*wind-.095*dash,s*.26,drift,wind,reduced,s*.97);
     }
     waveChain(hair,time,1.018-.862*wind+.156*boost,.055,drift,wind,reduced,.38);
   });

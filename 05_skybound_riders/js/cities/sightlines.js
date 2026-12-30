@@ -27,29 +27,66 @@ export function terrainSightlines(g,field,firstRange,reflect){
   group(firstRange,all.length,6*16,true);
   const cameraMatrix=new Matrix4(),frustum=new Frustum();
   const {side,heights,pitch}=field,limit=side-1;
+  // Odd outer vertices also read one adjacent sample for the stitch.
+  const extent=(field.extent??Infinity)-32*pitch;
   const index=m=>Math.min(limit,Math.max(0,m));
   const altitude=new Float32Array(pos.length/3);
-  function heightBounds(x,z){
-    const u=x/pitch+limit/2,v=z/pitch+limit/2;
-    // All positions and seam offsets are multiples of the source height
-    // texel. Match the two nearest, clamp-to-edge samples in the shader.
-    for(let i=0;i<altitude.length;i++){
-      const j=i*2;
-      if(stitch[j]<0)break;
-      const a=u+pos[i*3]/pitch,b=v+pos[i*3+2]/pitch;
-      const dx=stitch[j]/pitch,dz=stitch[j+1]/pitch;
-      const h=heights[index(a+dx)+index(b+dz)*side];
-      altitude[i]=dx||dz?(h+heights[index(a-dx)+index(b-dz)*side])*.5:h;
+  // Every position on the moving rings lands on an integral DEM texel.
+  // Precompute offsets and the exceptional, averaged edge seams. On a
+  // 128 m anchor change, clamp one lookup per row and column instead
+  // of repeating the clamp and division for every vertex on every ring.
+  let land=0,reach=0;
+  const offsets=new Int16Array(altitude.length*2),seams=[];
+  while(land<altitude.length&&stitch[2*land]>=0){
+    const x=pos[land*3]/pitch,z=pos[land*3+2]/pitch;
+    const dx=stitch[land*2]/pitch,dz=stitch[land*2+1]/pitch;
+    offsets[land*2]=x;offsets[land*2+1]=z;
+    reach=Math.max(reach,Math.abs(x)+dx,Math.abs(z)+dz);
+    if(dx||dz)seams.push(land,x+dx,z+dz,x-dx,z-dz);
+    land++;
+  }
+  const cols=new Int32Array(2*reach+1),rows=new Int32Array(cols.length);
+  // Neighbouring quads share two endpoints. A strip can skip an inner
+  // hole or continue on another row, so explicitly keep both end pairs
+  // whenever the original topology is discontinuous.
+  const Corners=land<65536?Uint16Array:Uint32Array;
+  const corners=new Corners(firstRange*2/3);
+  let used=0;
+  for(const part of spans){
+    if(part.skyline)break;
+    part.start=used;
+    let a=-1,b=-1;
+    for(let i=part.lo;i<part.hi;i+=6){
+      if(all[i]!==a||all[i+1]!==b){corners[used++]=all[i];corners[used++]=all[i+1];}
+      a=all[i+5];b=all[i+2];
+      corners[used++]=a;corners[used++]=b;
     }
-    for(const chunk of spans){
-      if(chunk.skyline)break;
+    part.end=used;
+  }
+  function heightBounds(x,z){
+    const u=x/pitch+limit/2-reach,v=z/pitch+limit/2-reach;
+    for(let i=0;i<cols.length;i++){
+      cols[i]=index(u+i);rows[i]=index(v+i)*side;
+    }
+    for(let i=0,j=0;i<land;i++,j+=2){
+      altitude[i]=heights[cols[offsets[j]+reach]+rows[offsets[j+1]+reach]];
+    }
+    for(let j=0;j<seams.length;j+=5){
+      const a=cols[seams[j+1]+reach]+rows[seams[j+2]+reach];
+      const b=cols[seams[j+3]+reach]+rows[seams[j+4]+reach];
+      altitude[seams[j]]=(heights[a]+heights[b])*.5;
+    }
+    for(const part of spans){
+      if(part.skyline)break;
       let lo=Infinity,hi=-Infinity;
-      for(let i=chunk.lo;i<chunk.hi;i+=6){
-        // Diagonal corners 0 and 2 occur twice in every pair of triangles.
-        const v0=altitude[all[i]],v1=altitude[all[i+1]],v2=altitude[all[i+2]],v3=altitude[all[i+5]];
-        lo=Math.min(lo,v0,v1,v2,v3);hi=Math.max(hi,v0,v1,v2,v3);
+      for(let i=part.start;i<part.end;i+=2){
+        const a=altitude[corners[i]],b=altitude[corners[i+1]];
+        lo=Math.min(lo,a,b);hi=Math.max(hi,a,b);
       }
-      chunk.low=lo;chunk.high=hi;
+      // Beyond the survey the rendered apron falls towards sea level.
+      // Include the lower bound even if every raw edge sample is high.
+      const outside=part.x1+x>extent||part.x0+x< -extent||part.z1+z>extent||part.z0+z< -extent;
+      part.low=outside?Math.min(0,lo):lo;part.high=hi;
     }
   }
   let sx=Infinity,sz=Infinity;

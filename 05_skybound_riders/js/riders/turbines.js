@@ -1,7 +1,8 @@
+import {sprintAmount} from './sprint.js?v=r55-flight';
 // Windrider. Two exposed thrust-vectoring nacelles on a triangulated frame.
 // The surrounding fairings, cockpit and grip positions share one body frame.
-import { paint, sides, TAU, clamp } from './rig.js?v=r54-infinity';
-import { ink, steel } from './anatomy.js?v=r54-infinity';
+import { paint, sides, TAU, clamp } from './rig.js?v=r55-flight';
+import { ink, steel } from './anatomy.js?v=r55-flight';
 
 const { sin,cos,PI } = Math;
 export const yellow = paint(0xff9905,.219,.39,.035);
@@ -23,6 +24,28 @@ graphite.weave=enamel.weave=6;
 yellow.weave=amber.weave=titanium.weave=8;
 
 export const grips = sides.map(s=>({x:s*.397,y:.326,z:-.381}));
+
+// The native flight boot slopes from the toe to the heel. Keep the
+// ankle target fixed and fit the two skins of the step to that sole.
+function footplate(r,body,s) {
+  const x=s*.278;
+  if(!r.fitted){
+    r.form(body,graphite,x,-.404,.292,.093,.03,.192,.36,8);
+    r.form(body,yellow,x,-.422,.292,.094,.016,.176,.38,8);
+    return;
+  }
+  const layer=(paint,w,h,d,offset)=>{
+    r.loft(body,paint,[
+      [.292-d,0,0,x,-.418+offset],
+      [.148,w*.934,h,x,-.4177+offset],
+      [.268,w,h,x,-.4095+offset],
+      [.446,w*.964,h,x,-.3937+offset],
+      [.292+d,0,0,x,-.395+offset]
+    ],'z',.284,8);
+  };
+  layer(graphite,.093,.025,.192,-.025);
+  layer(yellow,.094,.011,.176,-.042);
+}
 
 function fuselage(r,body) {
   // Continuous keel, recessed bodywork and painted prow.
@@ -162,11 +185,10 @@ function fuselage(r,body) {
       [s*.197,-.252,.298,.036],[s*.193,-.177,.74,.051]
     ],[1,0,0]);
     r.stroke(body,steel,[
-      [s*.139,-.234,.107,.023],[s*.261,-.371,.143,.024],
-      [s*.267,-.411,.394,.026],[s*.182,-.153,.682,.028]
+      [s*.139,-.234,.107,.023],[s*.261,r.fitted?-.444:-.371,.143,.024],
+      [s*.267,r.fitted?-.432:-.411,r.fitted?.447:.394,.026],[s*.182,-.153,.682,.028]
     ],[0,0,1]);
-    r.form(body,graphite,s*.278,-.404,.292,.093,.03,.192,.36,8);
-    r.form(body,yellow,s*.278,-.422,.292,.094,.016,.176,.38,8);
+    footplate(r,body,s);
     // Fork supports keep the cockpit open and expose two dampers.
     const fork = (a,b,w,mat) => r.stroke(body,mat,[[...a,w],[...b,w]],[0,1,0],r.high?8:r.low?4:6);
     fork([s*.238,-.207,-.796],[s*.684,-.228,-.481],.044,steel);
@@ -465,14 +487,18 @@ export function bike(r) {
     animate(time,turn,pitch,speed,boost,impact,fly,reduced,power,bankLoad,liftLoad,thrust,pulse) {
       const wave = reduced ? 0 : sin(time*4.8)*.005;
       const jet = clamp(speed/185);
-      body.rotation.set(.087*(1-fly)-boost*.045+wave+impact*.11,
+      const dash=sprintAmount(boost);
+      body.rotation.set(.087*(1-fly)-boost*.045-.067*dash+wave+impact*.11,
         turn*.046,-turn*(.04+.061*jet)+impact*.137);
       body.position.y = (reduced?0:.032*sin(time*3.42)*(1-fly)) - impact*.052;
       for (const {s,engine,fan,wing} of drives) {
-        wing.rotation.z = s*(.087*(1-fly)+boost*.07+wave*.8+.34*power+.18*pulse)-turn*.159-.167*bankLoad;
+        // Sweep both hinged outer panels back into a dihedral while
+        // the nacelles trim to keep the exhaust close to the travel axis.
+        wing.rotation.y = -s*.474*dash;
+        wing.rotation.z = s*(dash*(.263-.094*power)+.087*(1-fly)+boost*.07+wave*.8+.34*power+.18*pulse)-turn*.159-.167*bankLoad;
         wing.rotation.x = .12*(1-fly)+.027+.08*boost-.061*pitch-.13*power-.19*liftLoad;
-        engine.rotation.x = -.167*(1-fly)-.068*pitch+s*.054*turn+.019*boost+s*.071*bankLoad+.073*thrust;
-        engine.rotation.y = -.062*turn+s*(.018*(1-boost)+.056*power);
+        engine.rotation.x = -.167*(1-fly)-.068*pitch+s*.054*turn+.019*boost-.063*dash+s*.071*bankLoad+.073*thrust;
+        engine.rotation.y = -.062*turn+s*(.018*(1-boost)+.056*power-.033*dash);
         fan.rotation.z = s*time*(reduced?3:21);
       }
     }

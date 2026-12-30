@@ -2,7 +2,7 @@
 // tools/actors/pack.mjs. Keep the live IK controls, sockets and equipment.
 // Nine independently playable glTF clips are included for other viewers.
 import * as T from '../../vendor/three/three.module.js';
-import {addFittings} from './fittings.js?v=r54-world';
+import {addFittings} from './fittings.js?v=r55-flight';
 const order=['blade','angel','pilot','psy','armor'];
 const allowed={
   blade:/^(Jade sword|Court collar)$/,angel:/^Halo$|\.(Quill\.|Wing$)/,

@@ -1,8 +1,9 @@
+import {sprintAmount} from './sprint.js?v=r55-flight';
 import * as T from '../../vendor/three/three.module.js';
-import { paint, sides, smooth, clamp } from './rig.js?v=r54-infinity';
-import { human, reach, lockRotation, ink, carbon, steel, silver, gold } from './anatomy.js?v=r54-infinity';
-import { hairDark, sweptHair } from './hair.js?v=r54-infinity';
-import { bike, cyan, yellow, graphite, grips } from './turbines.js?v=r54-infinity';
+import { paint, sides, smooth, clamp } from './rig.js?v=r55-flight';
+import { human, reach, lockRotation, ink, carbon, steel, silver, gold } from './anatomy.js?v=r55-flight';
+import { hairDark, sweptHair } from './hair.js?v=r55-flight';
+import { bike, cyan, yellow, graphite, grips } from './turbines.js?v=r55-flight';
 
 const { cos,sin } = Math;
 const leather = paint(0x272631,.61,.07);
@@ -272,10 +273,12 @@ export function createPilot(r) {
     const brace=.134*Math.abs(turn)+.108*impact;
     const lean=.49+.37*fly+energy*.16+boost*.155-pitch*.102*fly+breath
       +(brace+(r.fitted?.112:0))*(1-fly)-impact*.052*fly+.098*power+.072*thrust+.064*pulse-.06*liftLoad;
+    const dash=sprintAmount(boost);
+    const tuck=lean+dash*(1.315-.071*pitch+.037*power+.033*thrust-.028*liftLoad-lean);
     vehicle.animate(time,turn,pitch,speed,boost,impact,fly,reduced,power,bankLoad,liftLoad,thrust,pulse);
-    hips.position.set(0,.211+.013*boost+.012*impact,.318+.022*impact);
-    chest.rotation.set(-lean,-turn*.14,-turn*.28+impact*.11-.087*bankLoad,'YXZ');
-    head.rotation.set(lean*.944-.082+pitch*.16-impact*.22,
+    hips.position.set(0,.211+.013*boost+.012*impact-.014*dash,.318+.022*impact-.041*dash);
+    chest.rotation.set(-tuck,-turn*(.14-.046*dash),-turn*(.28-.12*dash)+impact*.11-.087*bankLoad,'YXZ');
+    head.rotation.set(tuck*.944-.082-.082*dash+pitch*.16-impact*.22,
       -turn*.33-.246*bankLoad+.034*sin(time*1.44),turn*.093-.07*impact,'YXZ');
     inverse.copy(chest.quaternion).invert();
     for (let i=0;i<limbs.length;i++) {
@@ -283,7 +286,7 @@ export function createPilot(r) {
       const grip=grips[i];
       target.set(grip.x,grip.y+(r.fitted?.048:.026),grip.z+(r.fitted?.045:.107)).sub(hips.position)
         .sub(chest.position).applyQuaternion(inverse);
-      pole.set(s*.85,-.245+.187*power,.84).applyQuaternion(inverse);
+      pole.set(s*(.85-.426*dash),-.245+.187*power-.142*dash,.84+.079*dash).applyQuaternion(inverse);
       reach(arm,fore,target,pole);
       lockRotation(hand,chest,arm,fore,handGoals[i]);
       target.set(s*.284,-.306,.353).sub(hips.position);

@@ -1,14 +1,15 @@
-import {createRenderer,createSession} from './engine.js?v=r54-infinity';
-import {Controller} from './controls.js?v=r54-infinity';
 import {bindBoostSecret} from './boost-secret.js?v=r54-infinity';
+import {createRenderer,createSession} from './engine.js?v=r55-flight';
+import {FramePacer} from './pacing.js?v=r54-infinity';
+import {Controller} from './controls.js?v=r55-flight';
 import {impactFeedback} from './impact.js?v=r54-impact';
-import {AudioBus} from './audio.js?v=r54-world';
-import {neutral} from './flight.js?v=r54-infinity';
+import {AudioBus} from './audio.js?v=r55-flight';
+import {neutral} from './flight.js?v=r55-flight';
 import {depart,departures} from './soar.js?v=r54-world';
-import {icon} from './icons.js?v=r54-world';
-import {nextView,VIEWS,RIDERS,PREFS_KEY} from './config.js?v=r54-infinity';
-import {createStore} from './goals.js?v=r54-infinity';
-import {preferences,translate} from './i18n.js?v=r54-infinity';
+import {icon} from './icons.js?v=r55-flight';
+import {nextView,VIEWS,RIDERS,PREFS_KEY} from './config.js?v=r55-flight';
+import {createStore} from './goals.js?v=r55-flight';
+import {preferences,translate} from './i18n.js?v=r55-flight';
 
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
 const streets=q.get('map')==='streets';
@@ -27,8 +28,9 @@ const sound=new AudioBus(settings);
 const startLabels=['soarA','soarB','soarC'];
 let selected=Math.max(0,['high','dive','river'].indexOf(q.get('from')));
 let session,renderer,phase='load',help=false,restart=false;
-let last=0,frame=0,accumulator=0,scaled=1,frozen=false,hide=false,clearMsg,ui;
-let hits=0,startFrame=0,since=0,debounce,resizePending=false;
+const pacer=new FramePacer();
+let frame=0,accumulator=0,frozen=false,hide=false,clearMsg,ui;
+let hits=0,debounce,resizePending=false;
 const tick=1/90, durations=[], touch=$('touch'),deck=$('deck'),tools=$('tools'),canvas=$('sky');
 const playing=()=>phase==='flying';
 document.documentElement.lang=lang;
@@ -164,7 +166,7 @@ function resize(){
   if(!session)return;
   if(playing()&&!frozen){resizePending=true;return;}
   resizePending=false;
-  session.resize(innerWidth,innerHeight,scaled);
+  session.resize(innerWidth,innerHeight,pacer.scale);
   paint(0);
 }
 function paint(dt,look=0,phase){
@@ -191,7 +193,7 @@ function start(){
   sound.start(session.options.id);
   sound.loading?.then(()=>{if(!sound.air&&playing()&&settings.audio)notify(t('soarNoSound'));});
   if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
-  restart=false;control.clear();last=0;since=0;startFrame=0;
+  restart=false;control.clear();pacer.reset();
   durations.length=0;
   set('flying');
   if(document.hidden)pause();
@@ -204,26 +206,18 @@ function step(seconds,input,draw=true,live=false){
 }
 function loop(now){
   if(!playing()||frozen)return;
-  const delta=last?now-last:1000/settings.fps;
-  if(delta<1000/settings.fps-.78){frame=requestAnimationFrame(loop);return;}
-  last=now;
+  const before=pacer.scale,delta=pacer.sample(now,settings.fps);
+  if(!delta){frame=requestAnimationFrame(loop);return;}
+  if(before!==pacer.scale)resizePending=true;
   try{
     if(resizePending){
       resizePending=false;
-      session.resize(innerWidth,innerHeight,scaled);
+      session.resize(innerWidth,innerHeight,pacer.scale);
     }
     step(Math.min(.135,delta*.001),control.read(),true,true);
   }
   catch(error){fail(error);return;}
   if(dev){durations.push(delta);if(durations.length>360)durations.shift();}
-  if(!since)since=now;
-  if(++startFrame>=6&&now-since>2000){
-    const rate=(startFrame-1)*1000/(now-since),prev=scaled;
-    if(rate<settings.fps*.74)scaled=Math.max(.64,scaled-.09);
-    else if(rate>settings.fps*.946)scaled=Math.min(1,scaled+.04);
-    if(prev!==scaled)resizePending=true;
-    startFrame=1;since=now;
-  }
   if(playing())frame=requestAnimationFrame(loop);
 }
 function fail(error){
@@ -282,7 +276,7 @@ window.addEventListener('keydown',e=>{
     e.preventDefault();start();
   }
 });
-window.addEventListener('resize',()=>{control.clear();last=0;clearTimeout(debounce);debounce=setTimeout(resize,43);});
+window.addEventListener('resize',()=>{control.clear();pacer.reset();clearTimeout(debounce);debounce=setTimeout(resize,43);});
 document.addEventListener('fullscreenchange',drawTools);
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail(Error('WebGL context lost'));});
 window.addEventListener('pagehide',()=>{if(playing())pause();});
@@ -298,7 +292,7 @@ async function load(){
     get session(){return session;},get phase(){return phase;},get selected(){return selected;},
     settings,sound,control,durations,select,start,pause,view,paint,
     freeze(value=true){
-      frozen=value;cancelAnimationFrame(frame);last=0;
+      frozen=value;cancelAnimationFrame(frame);pacer.reset();
       if(playing()&&!value)frame=requestAnimationFrame(loop);
     },
     step(seconds,input,draw=true){

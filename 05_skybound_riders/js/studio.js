@@ -2,8 +2,8 @@
 // Render only while this screen owns the main canvas. No extra WebGL context.
 import * as T from '../vendor/three/three.module.js';
 import {frame as clipFrame,durationOf} from './riders/motions.js?v=r54-world';
-import { createRider } from './riders/index.js?v=r54-infinity';
-import { translate } from './i18n.js?v=r54-infinity';
+import { createRider } from './riders/index.js?v=r55-flight';
+import { translate } from './i18n.js?v=r55-flight';
 
 function backdrop(){
   const panel=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({

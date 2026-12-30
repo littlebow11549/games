@@ -85,13 +85,15 @@ vec3 escarpment(vec3 p,vec3 n,vec3 clouds,float bedding,out vec3 relief) {
   relief=slope-n*dot(slope,n);
   float edge=0.,band=0.;
   if(bedding>.001){
-    float fold=p.y*.39+clouds.g*2.47+rock.b*.91+p.z*.013+rift.b*2.61;
+    // Continuous bedding cut by vertical joints. Vary both the depth of
+    // each seam and the width of its exposed lip along the escarpment.
+    float fold=p.y*.432+clouds.g*2.47+rock.b*1.71+p.z*.013+rift.b*4.73;
     edge=sin(fold)*bedding*(1.-smoothstep(.71,2.8,fwidth(fold)));
-    band=sin(p.y*.086+clouds.g*4.86+clouds.b*1.38+p.z*.014+rift.b*1.42)*bedding*(1.-smoothstep(.82,2.6,fwidth(p.y*.115)));
+    band=sin(p.y*.091+clouds.g*5.16+clouds.b*1.38+p.z*.014+rift.b*4.1)*bedding*(1.-smoothstep(.82,2.6,fwidth(p.y*.115)));
   }
   float ledge=smoothstep(.66,.98,edge);
-  float ore=clamp(.39*clouds.g+.45*rock.b+.29*rift.b+.137*band+.083*edge-.13*ledge,0.,1.);
-  float detail=(.35+rock.b*.69+rock.a*.35+.094*edge-.27*ledge+.19*rift.b)*(.43+rift.a*.62);
+  float ore=clamp(.36*clouds.g+.49*rock.b+.37*rift.b+.087*band+.073*edge-.13*ledge,0.,1.);
+  float detail=(.27+rock.b*.78+rock.a*.34+.094*edge-.22*ledge+.24*rift.b)*(.36+rift.a*.69);
   return vec3(ore,detail,rock.a);
 }
 `;
@@ -105,17 +107,17 @@ vec3 weatheredSandstone(vec3 p,vec3 n,vec3 detail,inout vec3 slope){
   vec2 axis=vec2(strike-.09*p.y,p.y+.037*p.x-.021*p.z);
   vec4 ribs=texture2D(rockRelief,axis*vec2(.0034,.00096));
   vec4 sheet=texture2D(rockRelief,axis*vec2(.0019,.0082)+ribs.bg*.071);
-  float fold=axis.y*.194+1.1*ribs.b+.84*sheet.b;
-  float cut=sin(fold)*.43+sin(.417*fold+.62*ribs.b)*.42+.27*sin(2.74*fold+detail.r*2.4);
-  float rust=smoothstep(.11,.84,.42*ribs.b+.71*detail.r+.39*sheet.b-.17+.28*cut);
-  float seam=(1.-smoothstep(.24,.72,sheet.a))*(1.-smoothstep(.36,.8,detail.r));
-  float flute=smoothstep(.27,.89,ribs.b+.19*sheet.b+.095*ribs.g);
-  vec3 oxide=mix(vec3(.069,.014,.01),vec3(.711,.246,.078),rust);
-  vec3 pale=vec3(.946,.533,.229)*(.73+.26*detail.g);
-  oxide=mix(oxide,pale,smoothstep(.48,.92,cut)*(.28+.41*flute));
-  float shadow=(.43+.64*flute)*(.93+.21*cut-.47*seam)*(.29+.79*detail.g);
+  float cleft=(1.-smoothstep(.23,.85,ribs.a))*.71+(1.-smoothstep(.19,.74,sheet.a))*.44;
+  float fold=axis.y*.194+3.4*ribs.b+1.87*sheet.b;
+  float cut=sin(fold)*.35+sin(.417*fold+.62*ribs.b)*.34+.27*sin(2.74*fold+detail.r*2.4);
+  float flute=smoothstep(.24,.91,ribs.b+.31*sheet.b+.146*ribs.g-.037);
+  float rust=smoothstep(.17,.92,.49*ribs.b+.69*detail.r+.38*sheet.b-.16+.23*cut);
+  vec3 oxide=mix(vec3(.091,.021,.019),vec3(.682,.225,.081),rust);
+  vec3 pale=vec3(.966,.498,.174)*(.67+.35*detail.g);
+  oxide=mix(oxide,pale,smoothstep(.26,.82,cut)*(.09+.43*flute));
+  float shadow=(.31+.74*flute)*(.96+.19*cut-.57*cleft)*(.24+.81*detail.g);
   vec3 facets=vec3(.66*(ribs.r-.5),sheet.g-.5,.75*(ribs.r-.5));
-  slope+=(facets-n*dot(facets,n))*.79;
+  slope+=(facets-n*dot(facets,n))*.93;
   return oxide*max(.12,shadow);
 }
 `;
