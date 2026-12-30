@@ -105,8 +105,10 @@
 - [天際行者 R5.2｜五人試飛原片與逐格控制記錄](../game-library/records/skybound-r52-films/record.json) · 原件 · [下載](../game-library/records/skybound-r52-films/asset.zip)
 - [天際行者 R5.2｜五位飛行者試飛合輯、13 條同位航線與正式站驗收](../game-library/records/skybound-r52-live/record.json) · 原件 · [下載](../game-library/records/skybound-r52-live/asset.zip)
 - [天際行者 R5.2｜直式預設、旋轉復飛及遊戲中心實際入口](../game-library/records/skybound-r52-portrait/record.json) · 原件 · [下載](../game-library/records/skybound-r52-portrait/asset.zip)
+- [天際行者 R5.4｜航圖與選點導航實測](../game-library/records/skybound-r54-atlas/record.json) · 原件 · [下載](../game-library/records/skybound-r54-atlas/asset.zip)
 - [天際行者 R5.4｜台北兩段衝刺比對片](../game-library/records/skybound-r54-boost/record.json) · 原件 · [下載](../game-library/records/skybound-r54-boost/asset.mp4)
 - [天際行者 R5.4｜四城街廓、地標及低空飛行](../game-library/records/skybound-r54-cities/record.json) · 原件 · [下載](../game-library/records/skybound-r54-cities/asset.zip)
+- [天際行者 R5.4｜線上遊戲中心入口、轉向及版本核對](../game-library/records/skybound-r54-live/record.json) · 原件 · [下載](../game-library/records/skybound-r54-live/asset.zip)
 - [天際行者 R5.4｜紅框指定小地圖位置](../game-library/records/skybound-r54-marked/record.json) · 待補原件
 - [天際行者 R5.4｜五人骨架、技能與三語導航驗收](../game-library/records/skybound-r54-motion/record.json) · 原件 · [下載](../game-library/records/skybound-r54-motion/asset.zip)
 - [天際行者 R5.4｜七區地形、風壓花海與翻沙](../game-library/records/skybound-r54-nature/record.json) · 原件 · [下載](../game-library/records/skybound-r54-nature/asset.zip)

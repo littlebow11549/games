@@ -2001,6 +2001,20 @@
       "sha256": "f27ea325b561c50656a39a98d120025c91a8a4631e6a32a300165a750291b056"
     },
     {
+      "path": "game-library/records/skybound-r54-atlas/record.json",
+      "git": "447d4c4bf5e5dab99b2d215c4f9c8dfac749dacd",
+      "asset": "game-library/records/skybound-r54-atlas/asset.zip",
+      "id": "skybound-r54-atlas",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.4｜航圖與選點導航實測",
+      "source": "https://github.com/littlebow11549/games/tree/claude/fervent-ride-4h0vjm/05_skybound_riders",
+      "use": "SR-15。四城、七區及三語六種畫幅，測量場景選擇、航點、返回、裁切與重疊。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 地圖 場景 直橫 三語 航點",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "3b65e84f5ee100c30b77ebdd3573268ed30e23fff8ff4a8a8ab612e8f8d8cddd"
+    },
+    {
       "path": "game-library/records/skybound-r54-boost/record.json",
       "git": "4f7569140ec88503806746a33676781137d92775",
       "asset": "game-library/records/skybound-r54-boost/asset.mp4",
@@ -2027,6 +2041,20 @@
       "status": "原件",
       "file": "asset.zip",
       "sha256": "a0b92c9a28ab1f1a308b39fa504cd962aaac7e41f1b1baf3a438b820655de01b"
+    },
+    {
+      "path": "game-library/records/skybound-r54-live/record.json",
+      "git": "abb4b9ece815ee639e9b4ef0befc8ab38ad66c0e",
+      "asset": "game-library/records/skybound-r54-live/asset.zip",
+      "id": "skybound-r54-live",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.4｜線上遊戲中心入口、轉向及版本核對",
+      "source": "https://github.com/littlebow11549/games/actions/runs/52718891916",
+      "use": "SR-18.3。遊戲中心公開連結、瀏覽器觸控、檔案指紋與轉向檢查。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 上線 部署 手機 回讀 完整性",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "f98684a26647bfd7ccff1acdfedbdaf947e4564246d1454f7c96a8d25206b8ab"
     },
     {
       "path": "game-library/records/skybound-r54-marked/record.json",

@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r54-live",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.4｜線上遊戲中心入口、轉向及版本核對",
+  "source": "https://github.com/littlebow11549/games/actions/runs/52718891916",
+  "use": "SR-18.3。遊戲中心公開連結、瀏覽器觸控、檔案指紋與轉向檢查。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 上線 部署 手機 回讀 完整性",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "f98684a26647bfd7ccff1acdfedbdaf947e4564246d1454f7c96a8d25206b8ab"
+}

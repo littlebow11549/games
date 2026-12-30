@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r54-atlas",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.4｜航圖與選點導航實測",
+  "source": "https://github.com/littlebow11549/games/tree/claude/fervent-ride-4h0vjm/05_skybound_riders",
+  "use": "SR-15。四城、七區及三語六種畫幅，測量場景選擇、航點、返回、裁切與重疊。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 地圖 場景 直橫 三語 航點",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "3b65e84f5ee100c30b77ebdd3573268ed30e23fff8ff4a8a8ab612e8f8d8cddd"
+}
