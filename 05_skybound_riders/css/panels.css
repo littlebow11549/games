@@ -221,3 +221,12 @@
 @media (max-width:370px){.poses button{width:23vw}.poses .motions select{font-size:.95em}}
 @media (orientation:landscape) and (max-height:520px){.poses .motions select{width:9em}.studio footer{gap:.5em}}
 .flight-timing{display:block;font:600 1em var(--nums);text-align:center;color:#a3e3ff;font-variant-numeric:tabular-nums;margin:.38em 0}
+
+/* Fit the full localized name between the two touch targets. Allow the
+   name to wrap on older engines or when a user enlarges the system font. */
+@media (orientation:portrait) and (max-width:540px){
+ .studio .rule{display:none}
+ .studio .heading{flex:1;min-width:0;container-type:inline-size}
+ .studio h1:lang(ja){font-size:min(1.45em,9.45cqi)}
+ .studio h1:lang(en){font-size:min(1.39em,11.2cqi)}
+}
