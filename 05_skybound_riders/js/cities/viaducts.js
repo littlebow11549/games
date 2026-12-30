@@ -39,7 +39,7 @@ export function express(ctx, name, x,y,z, length,angle=0, width=28, style='road'
   c.box(x,y-3.5,z,length,width,y+1.56,angle);
   for(const side of [-1,1]){
     slab(0,edge*side,-.6,length,3.5,1.5,trim);
-    slab(0,(edge+.78)*side,.52,length,.52,.5,side>0? amber:cold,1.7);
+    slab(0,(edge+.78)*side,.52,length,detailed?.154:.52,.5,side>0? amber:cold,detailed?.93:1.7);
     slab(0,side*(edge-1.56),.53,length,.13,.26,trim,.22);
     slab(0,side*.35,.61,length,1.26,.5,trim);
     for(let s=-length*.49;s<length*.5;s+=23) {
@@ -157,7 +157,7 @@ export function express(ctx, name, x,y,z, length,angle=0, width=28, style='road'
       }
     }
   }
-  a.finish();
+  a.finish(ctx.mapped&&bridge?{defines:{TAMSUI_DECK:1}}:undefined);
   const half=length*.5+approach;
   ctx.routes.push({x,y:y+1.52,z,length,angle,width,
     rx:Math.abs(cos(angle))*half+Math.abs(sin(angle))*edge,

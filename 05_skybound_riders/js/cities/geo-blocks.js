@@ -40,9 +40,11 @@ float sunLobe(float alignment){
   return h*h;
 }
 vec3 basinAir(vec3 radiance,float metres,float forwardSun){
-  float scatter=smoothstep(380.,4050.,metres);
-  vec3 air=mix(vec3(.158,.108,.179),vec3(.84,.344,.128),forwardSun);
-  return mix(radiance,air,scatter*(.24+.23*forwardSun));
+  // Amber stays in the light shafts. A violet toe in deep shade keeps
+  // separate rows of buildings readable through the backlit air.
+  float scatter=smoothstep(590.,5430.,metres);
+  vec3 air=mix(vec3(.119,.101,.191),vec3(.66,.252,.123),forwardSun);
+  return mix(radiance,air,scatter*(.22+.218*forwardSun));
 }
 `;
 const fragment=`
@@ -105,7 +107,8 @@ void main(){
     float grit=texture2D(panes,world.xz*.0021).a;
     // Weathered sheet metal covers some residential additions. Offices retain
     // pale gravel, concrete, or a darker bitumen waterproofing membrane.
-    vec3 finishRoof=mix(vec3(.078,.126,.178),vec3(.48,.382,.291),seed);
+    vec3 finishRoof=mix(vec3(.092,.139,.181),vec3(.427,.398,.35),seed);
+    if(seed>.61&&kind>1.5)finishRoof*=vec3(.61,.83,1.02);
     if(kind>1.5&&seed<.38){
       finishRoof=seed>.20?vec3(.078,.204,.27):vec3(.35,.135,.076);
       finishRoof*=1.-.44*seam(panel.x,.79,.062);
@@ -121,12 +124,22 @@ void main(){
     }
     // Low sun catches the metal ridge caps, broken by the existing
     // weather mask. Roof equipment still cuts its own contact shadow.
-    col=finishRoof*(vec3(.134,.178,.281)+vec3(.52,.235,.083)*sunlit);
+    col=finishRoof*(vec3(.126,.16,.217)+vec3(.46,.246,.101)*sunlit);
     col+=vec3(1.,.498,.165)*glint*sunlit*(.026+.21*seed*seed);
-    col*=.59+.54*patches+.29*grit;
+    // Inset service courts or glazed solar racks subdivide broad decks.
+    // Their drainage grooves, shared shadow and frame resolve before the
+    // panes do. The rack stays clear of the central mechanical penthouse.
+    vec2 bay=abs(uv-vec2(.48,.215))*spanMetres;
+    vec2 ext=spanMetres*vec2(.313,.097);
+    float court=1.-smoothstep(-.2,.42+fwidth(margin),max(bay.x-ext.x,bay.y-ext.y));
+    court*=step(19.,min(spanMetres.x,spanMetres.y))*step(.31,fract(seed*41.2));
+    float racks=max(seam(panel.x,2.24,.074),seam(panel.y,4.19,.123));
+    vec3 collector=mix(vec3(.027,.052,.096),vec3(.149,.191,.256),racks);
+    col=mix(col,collector*(.37+sunlit*(.72+glint)),court);
+    col*=.54+.62*patches+.3*grit;
     col*=.71+.29*smoothstep(.21,2.,margin);
     float lip=1.-smoothstep(.23,.45+fwidth(margin),margin);
-    col+=vec3(.27,.139,.065)*lip*(.23+sunlit*(.8+glint));
+    col+=vec3(.27,.139,.065)*lip*(.095+sunlit*(.52+glint));
   }else{
     // Taipei cladding varies by parcel: terracotta or cream tile, anodised
     // bronze, petrol glass, or the pale stone ribs of office towers. The
@@ -158,7 +171,7 @@ void main(){
     vec3 lamp=mix(vec3(1.,.324,.066),vec3(1.,.642,.276),glazingType);
     vec3 glow=office.r*lamp+office.g*vec3(.254,.657,1.);
     float led=fract(seed*21.47);
-    float brightness=.21+2.21*led*led;
+    float brightness=.14+1.76*led*led;
     vec2 halfCell=abs(fract(grid)-.5);
     vec2 aa=min(vec2(.44),max(vec2(.012),fwidth(grid)*.48));
     float slab=seam(grid.y,1.,.12);
@@ -200,9 +213,9 @@ void main(){
     col+=accent*awning*(.26+.59*glazingType)*(1.-blade);
     float border=1.-smoothstep(.66,1.24+fwidth(top)*.19,top);
     float high=smoothstep(29.,89.,spec.w);
-    col+=accent*border*(.076+high*.87+1.19*crown);
+    col+=accent*border*(.024+high*.46+.42*crown)*(.35+.65*led);
     col+=vec3(1.,.395,.086)*border*light*(.09+.56*forwardSun)*skyView;
-    col+=accent*edge*high*step(.42,led)*.53;
+    col+=accent*edge*high*step(.55,led)*.29;
   }
   gl_FragColor=vec4(basinAir(col,d,forwardSun),1.);
   ${finish}
@@ -215,6 +228,7 @@ const distantFragment=`
 varying vec3 world,vNormal;
 varying vec4 spec;
 varying vec2 panel;
+uniform sampler2D occlusion;
 ${globals}
 ${sunset}
 void main(){
@@ -235,12 +249,20 @@ void main(){
   float glass=1.-step(1.5,abs(spec.x));
   vec3 tint=mix(vec3(.082,.036,.028),vec3(.147,.124,.137),hue);
   tint=mix(tint,vec3(.023,.058,.107),glass);
-  vec3 color=tint*(.32+.63*spec.z+.14*n.y);
-  color+=vec3(1.,.428,.153)*(sunward*(.065+.239*spec.z)+n.y*(.04+.29*forwardSun*seed));
+  // Reuse the rooftop horizon for the skyline. At several km the windows
+  // are smaller than a pixel but lit ridgelines and long shadows still read.
+  float horizonHeight=texture2D(occlusion,(world.xz+n.xz*7.)/24576.+.5).r*510.;
+  float sunlit=1.-smoothstep(world.y+2.,world.y+14.,horizonHeight);
+  float upper=smoothstep(12.,112.,world.y);
+  float edgeLight=max(0.,dot(n,vec3(.823,0.,-.568)));
+  vec3 color=tint*(.19+.29*spec.z+.26*upper+.23*edgeLight);
+  color*=vec3(.7,.83,1.17);
+  color+=vec3(1.,.45,.143)*sunlit*(sunward*(.093+.31*spec.z)+n.y*(.044+.28*forwardSun*seed));
+  color+=vec3(.024,.033,.059)*upper*glass;
   if(n.y<.5){
     vec4 office=texture2D(panes,(panel+floor(seed*vec2(43.,79.)))/32.);
     vec3 glow=office.r*vec3(1.,.449,.136)+office.g*vec3(.286,.647,1.);
-    color+=glow*(.19+1.6*led*led);
+    color+=glow*(.058+1.28*led*led)*(.49+.51*upper);
     float top=(1.-spec.z)*spec.w;
     float rim=(1.-smoothstep(.79,2.76,top))*smoothstep(28.,83.,spec.w);
     color+=mix(vec3(.91,.344,.103),vec3(.21,.617,.942),step(.67,led))*rim;
@@ -261,7 +283,8 @@ export async function mappedBlocks(ctx){
     i=>geometry.attributes.normal.getY(i)>-.5),1));
   const material=mat.shader('Street-fronts · Taipei',vertex,fragment,{
     uniforms:{occlusion:{value:ctx.horizon.texture}}});
-  const distanceMaterial=mat.shader('Taipei · distant skyline',vertex,distantFragment);
+  const distanceMaterial=mat.shader('Taipei · distant skyline',vertex,distantFragment,{
+    uniforms:{occlusion:{value:ctx.horizon.texture}}});
   const low=quality==='low';
   const factor=low?.86:quality==='high'?1.13:1;
   // Keep the ranked layers continuous across block edges. Large offices

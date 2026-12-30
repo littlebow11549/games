@@ -1,3 +1,4 @@
+import {abilities} from './abilities.js';
 import {icon} from './icons.js?v=r51';
 import {translate} from './i18n.js?v=r51';
 import {duration} from './views.js?v=r51';
@@ -5,29 +6,28 @@ import {items,nextView} from './config.js?v=r51';
 import {clamp,randomSeed,TAU} from './math.js';
 import {bearing} from './goals.js?v=r51';
 
+// A 94-degree sweep leaves the forward sightline clear. One moving stroke,
+// one pointer and fixed sub-divisions. All units remain selectable live text.
 function gauge(){
-  const pt=(deg,r)=>{
+  const point=(deg,r)=>{
     const a=deg*Math.PI/180;
-    return (116+r*Math.cos(a)).toFixed(2)+' '+(112+r*Math.sin(a)).toFixed(2);
+    return (188+r*Math.cos(a)).toFixed(2)+' '+(169+r*Math.sin(a)).toFixed(2);
   };
-  const arc=r=>'M'+pt(148,r)+' A'+r+' '+r+' 0 1 1 '+pt(392,r);
+  const arc=r=>'M'+point(180,r)+' A'+r+' '+r+' 0 0 1 '+point(274,r);
   let ticks='';
-  for(let i=0;i<=60;i++){
-    const a=148+i*244/60;
-    ticks+='M'+pt(a,i%5?82:77)+'L'+pt(a,87);
+  for(let i=0;i<=40;i++){
+    const deg=180+i*94/40;
+    ticks+='M'+point(deg,i%5?159:155)+'L'+point(deg,i%5?163:166);
   }
   return `<div class="dial" aria-label="km/h">
-    <svg viewBox="0 0 232 178" fill="none" stroke="#ffd67c" aria-hidden="true">
-      <defs>
-       <linearGradient id="amber"><stop stop-color="#ffdd68"/><stop offset=".51" stop-color="#ffb13d"/><stop offset="1" stop-color="#ff642a"/></linearGradient>
-      </defs>
-      <path d="${arc(102)}" stroke-width="1" stroke-opacity=".62"/>
-      <path d="${arc(95)}" stroke="#140f1d" stroke-opacity=".65" stroke-width="10"/>
-      <path d="${arc(95)}" stroke="url(#amber)" stroke-width="7" opacity=".37"/>
-      <path d="${ticks}" stroke-width="2.1" opacity=".95"/>
-      <path data-ref="arc" d="${arc(95)}" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100" stroke="url(#amber)" stroke-width="8"/>
-      <path data-ref="needle" d="M116 38 L110 7 L122 7 Z" fill="#ffeb8e" stroke="white"/>
-      <path d="M14 163h19m166 0h19" stroke-width="2"/>
+    <svg viewBox="0 0 232 178" fill="none" stroke="currentColor" aria-hidden="true">
+      <defs><linearGradient id="amber"><stop stop-color="#ff8343"/><stop offset=".72" stop-color="#ffb562"/><stop offset="1" stop-color="#fff2bf"/></linearGradient></defs>
+      <path d="${arc(170)}" stroke-width="1.3" stroke-opacity=".58"/>
+      <path d="${arc(147)}" stroke="#090e18" stroke-opacity=".36" stroke-width="7.5"/>
+      <path d="${arc(147)}" stroke-width="2.6" opacity=".66"/>
+      <path d="${ticks}" stroke-width="1.9" opacity=".86"/>
+      <path data-ref="arc" d="${arc(147)}" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100" stroke="url(#amber)" stroke-width="6.8"/>
+      <path data-ref="needle" d="M30 169 55 163 55 175 Z" fill="#ffb263" stroke="#fff6e8" stroke-width="1.4"/>
     </svg>
     <div class="read-speed"><b data-ref="speed">0</b><small>km/h</small></div>
     <span data-ref="mach"></span>
@@ -48,6 +48,7 @@ function body(t,touch,mode){
     <button class="tool hold" aria-label="${t('pause')}" data-do="pause">${icon('pause')}</button>
     <button type="button" class="tool camera-key" data-do="view" data-ref="camera"></button>
     <button type="button" data-do="skill" data-ref="skill" class="skill-key">
+      <svg class="recharge" viewBox="0 0 52 52" fill="none" aria-hidden="true"><circle cx="26" cy="26" r="24" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" data-ref="cool"></circle></svg>
       <span data-ref="glyph"></span><b data-ref="wait"></b>${touch?'':'<kbd>F</kbd>'}
     </button>
     <div class="aim" aria-hidden="true">${icon('sight')}</div>
@@ -109,7 +110,9 @@ export class Hud{
     if(announce)document.getElementById('announce').textContent=viewName.textContent;
   }
   resize(){
-    const canvas=this.ui.pressure,w=Math.min(innerWidth,1280),h=Math.round(w*innerHeight/innerWidth);
+    // Transparent streaks need no supersampled full-size canvas on a tablet.
+    const scale=Math.min(1,1280/innerWidth,Math.sqrt(620000/(innerWidth*innerHeight)));
+    const canvas=this.ui.pressure,w=Math.round(innerWidth*scale),h=Math.round(innerHeight*scale);
     if(canvas.width!==w)canvas.width=w;
     if(canvas.height!==h)canvas.height=h;
   }
@@ -143,20 +146,30 @@ export class Hud{
     if(ui.skill.disabled!==locked)ui.skill.disabled=locked;
     ui.skill.classList.toggle('live',f.skillTime>0);
     put(ui.wait,f.skillCooldown>0?Math.ceil(f.skillCooldown)+'s':'');
+    const cool=abilities[f.id]?.cooldown||1;
+    const remaining=100*Math.max(0,Math.min(1,f.skillCooldown/cool));
+    const step=Math.round(remaining*2)*.5;
+    if(this.recharging!==step){
+      ui.cool.setAttribute('stroke-dashoffset',step);
+      this.recharging=step;
+    }
     const speed=Math.round(f.speed*3.6);
     if(this.speed!==speed){
       put(ui.speed,String(speed));
       const frac=clamp(f.speed/(f.stats.max*1.09));
       ui.arc.setAttribute('stroke-dashoffset',100-frac*100);
-      ui.needle.setAttribute('transform','rotate('+(frac*244-122)+' 116 112)');
+      ui.needle.setAttribute('transform','rotate('+(frac*94)+' 188 169)');
       put(ui.mach,'MACH '+(f.speed/343).toFixed(2));
       this.speed=speed;
     }
     put(ui.distance,(f.distance/1000).toFixed(2));
     put(ui.altitude,String(Math.round(f.alt)));
     const energy=Math.ceil(f.energy);
-    put(ui.percent,energy+'%');
-    ui.blocks.style.transform='scaleX('+(energy*.01)+')';
+    if(this.energy!==energy){
+      put(ui.percent,energy+'%');
+      ui.blocks.style.transform='scaleX('+(energy*.01)+')';
+      this.energy=energy;
+    }
     put(ui.level,t(f.burn?'boost':energy<100?'charge':'energyBar'));
     this.root.classList.toggle('burning',!!f.burn);
     this.root.classList.toggle('empty',!!f.dry);

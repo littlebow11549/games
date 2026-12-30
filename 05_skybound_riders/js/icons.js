@@ -1,5 +1,9 @@
 // 24-unit emblems, also used on the in-flight controls. All labels are live text.
 const paths={
+ orbit:'M12 2 5 6v8l7 4 7-4V6L12 2Zm0 16v-8l7-4M5 6l7 4M3 12c-4 4 0 9 8 9m3 0c7 0 11-5 7-9M8 19l3 2-3 2',
+ lens:'M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M16 16l6 6M6 10h8m-4-4v8',
+ suit:'M15 4a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM3 13l5-4h8l5 4M9 10v5l-1 7m7-12v5l1 7',
+ course:'M2 17 18 6 14 19 10 14 2 17Zm8-3 8-8M2 5h9M3 9h3',
  camera:'M3 6.5h4L8.6 4h6.8L17 6.5h4q1 0 1 1V19H2V7.5q0-1 1-1ZM16 12.7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M18.5 9h.3',
  sight:'M4 9V5h4m8 0h4v4m0 6v4h-4m-8 0H4v-4M9 12h6M12 9v6',
  head:'M3 8V4h5m8 0h5v4m-9 10a6 6 0 0 1-5-6V9a5 5 0 1 1 10 0v3a6 6 0 0 1-5 6Zm-3-1-6 3m12-3 6 3',

@@ -101,7 +101,7 @@ export class AudioBus{
     if(!this.ctx || !this.active || !this.settings.audio || Math.abs(f.time-this.frame)<.033)return;
     this.frame=f.time;
     const t=this.ctx.currentTime;
-    if(this.spatial&&f.flow){
+    if(this.spatial&&(f.flow||f.breeze)){
       this.air?.update(airMix(f),t);
       if(this.settings.soar)return;
     }

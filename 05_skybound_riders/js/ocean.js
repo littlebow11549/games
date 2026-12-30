@@ -21,8 +21,13 @@ uniform vec3 shine;
 uniform float reflective;
 uniform float clock;
 uniform float haze;
-#ifdef TAMSUI
+#if defined(TAMSUI) || defined(PELAGIC)
 uniform sampler2D sunset;
+#endif
+#ifdef PELAGIC
+uniform sampler2D seabed;
+#endif
+#ifdef TAMSUI
 uniform vec4 skim;
 uniform float wash;
 #endif
@@ -89,6 +94,18 @@ void main(){
  float spray=trail*(1.-smoothstep(.09,1.8,abs(wedge+chop.y*.59)));
  wave+=spray*capillary;
  #endif
+ #ifdef PELAGIC
+ // Local flow follows the river south to the estuary. Longer offshore
+ // swells, white crests and the contact line all use world coordinates.
+ vec2 current=mix(vec2(.005,.006),vec2(.0,.014),smoothstep(3800.,7100.,p.y));
+ vec2 breaker=texture2D(surface,p*mat2(.0019,.0071,-.0005,.0077)+b*.075+clock*current).gb-.5;
+ vec2 foamNoise=texture2D(surface,mat2(.015,.055,-.044,.016)*p+breaker*.029+clock*current*2.7).gb-.5;
+ wave=wave*.74+breaker*.87+foamNoise*.86*(1.-smoothstep(65.,520.,dist));
+ vec2 soundings=(p+vec2(16384.,13104.))/32768.;
+ float waterDepth=max(0.,texture2D(seabed,soundings).r*63.75-8.);
+ float outside=max(abs(soundings.x-.5),abs(soundings.y-.5));
+ waterDepth=mix(waterDepth,50.,smoothstep(.487,.5,outside));
+ #endif
  vec3 N=normalize(vec3(wave.x*.225,1.,wave.y*.17));
  float fres=pow(1.-clamp(dot(N,V),0.,1.),3.);
  vec3 r=reflect(-V,N);
@@ -132,10 +149,39 @@ void main(){
    env+=vec3(1.,.51,.16)*under*(.32+.7*marker)*smoothstep(-9.,-.5,deckEdge);
  }
  #endif
+ #ifdef PELAGIC
+ vec2 azimuth=normalize(sun.xz),az=normalize(r.xz+vec2(.00001));
+ float along=dot(azimuth,az),crossing=az.x*azimuth.y-az.y*azimuth.x;
+ float azU=mix(crossing*.558,atan(crossing,along)*.302,smoothstep(-.18,.19,along));
+ vec2 skyUV=vec2(.5+azU+.0025*sin(clock*.035),clamp(abs(r.y)*1.13+.098,.02,.98));
+ vec3 reflectedBank=texture2D(sunset,skyUV).rgb;
+ env=mix(vec3(.034,.125,.199),reflectedBank,.44+.32*pow(shimmer,4.));
+ env+=vec3(.145,.067,.022)*pow(shimmer,29.);
+ #endif
  env=mix(env,reflected,alpha);
  vec3 tint=water*(.72+.88*abs(s.y)+.41*b.x)+vec3(.02,.12,.13)*max(0.,V.y);
  vec3 col=mix(tint,env,.28+.58*fres);
+ #ifdef PELAGIC
+ float plunge=smoothstep(5600.,11900.,p.y);
+ float slope=smoothstep(.4,10.,waterDepth);
+ float blue=smoothstep(9.,42.,waterDepth);
+ float clarity=clamp(.93+.41*s.x+.26*b.y+.23*breaker.x,.68,1.19);
+ vec3 shoals=mix(vec3(.123,.641,.59),vec3(.008,.315,.313),slope);
+ vec3 body=mix(shoals,vec3(.003,.044,.107),blue)*clarity;
+ body=mix(body,body*vec3(.58,.5,.42),plunge*.86);
+ float skyLight=.097+fres*.61;
+ col=mix(body,env,skyLight);
+ float depthEdge=1.-smoothstep(.62,3.7,waterDepth);
+ float surge=.5+.5*cos(waterDepth*3.9-2.24*clock+b.x*12.+foamNoise.x*1.7);
+ float lace=smoothstep(.14,.84,surge*.77+foamNoise.y+breaker.x);
+ float contact=depthEdge*(.094+lace*.73);
+ float eddies=smoothstep(.37,.69,breaker.y+foamNoise.x)*.039;
+ col=mix(col,vec3(.72,.88,.92),min(.83,contact+eddies));
+ col+=vec3(.19,.24,.17)*pow(shimmer,30.)*smoothstep(.12,.53,foamNoise.y+breaker.y);
+ col+=shine*(.058*pow(shimmer,17.)+.73*pow(shimmer,381.)+3.7*pow(shimmer,1209.));
+ #else
  col+=shine*(.29*pow(shimmer,15.)+1.75*pow(shimmer,350.)+3.2*pow(shimmer,960.));
+ #endif
  #ifdef ESTUARY
  float crest=smoothstep(.27,.61,(wave.x*.39+wave.y*.66+curl.g*.45))*detail;
  col=mix(col,col*vec3(.44,.57,.68),.28);
@@ -167,8 +213,24 @@ void main(){
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`;
+// Dry areas and deep water compress to a few runs. Decode once, never per frame.
+export async function loadTides(){
+  const url=new URL('../assets/runtime/models/skybound_riders_map02_tides.bin',import.meta.url);
+  const response=await fetch(url);
+  if(!response.ok)throw Error("Coastline "+response.status);
+  const input=new Uint8Array(await response.arrayBuffer()),out=new Uint8Array(2048*2048);
+  let p=0;
+  for(let n=0;n<input.length;n+=3){
+    const stop=p+input[n]+256*input[n+1];
+    out.fill(input[n+2],p,stop);p=stop;
+  }
+  if(p!==out.length)throw Error('Invalid depth map');
+  const texture=new T.DataTexture(out,2048,2048,T.RedFormat);
+  texture.minFilter=texture.magFilter=T.LinearFilter;texture.needsUpdate=true;
+  return texture;
+}
 // Low tier retains analytic sun glitter. Medium/high update a clipped mirrored scene at reduced cadence.
-export function makeOcean(scene,map,sky,quality,world){
+export function makeOcean(scene,map,sky,quality,world,tides){
   const config=SKY[map];
   const size=quality==='high'?640:384;
   const rt=quality==='low'?null:new T.WebGLRenderTarget(size,Math.round(size*.62),{depthBuffer:true});
@@ -177,6 +239,7 @@ export function makeOcean(scene,map,sky,quality,world){
   if(spans?.length===1){spans.push(new T.Vector4(1e5,1e5,1,1));bearings.push(new T.Vector2(1,0));}
   const mapped=map==='taipei' && !!world.roads && spans?.length===2;
   const uniforms={
+    seabed:{value:tides},
     sunset:sky.sky?.material?.uniforms?.cirrus??{value:sky.weather},
     skim:{value:new T.Vector4()},wash:{value:0},
     spans:{value:spans},bearings:{value:bearings},
@@ -189,7 +252,7 @@ export function makeOcean(scene,map,sky,quality,world){
   // a grazing angle to cover dry terrain. Subdivide without changing the
   // sea level, plane extent, river path, reflection pass or draw-call count.
   const plane=new T.Mesh(new T.PlaneGeometry(58000,58000,16,16),new T.ShaderMaterial({
-    vertexShader:vertex,fragmentShader:fragment,uniforms,defines:mapped?{ESTUARY:1,TAMSUI:1}:spans?.length===2?{ESTUARY:1}:{}
+    vertexShader:vertex,fragmentShader:fragment,uniforms,defines:tides?{PELAGIC:1}:mapped?{ESTUARY:1,TAMSUI:1}:spans?.length===2?{ESTUARY:1}:{}
   }));
   plane.rotation.x=-Math.PI/2;
   plane.name='water';
@@ -205,6 +268,7 @@ export function makeOcean(scene,map,sky,quality,world){
   return {
     update(t,pos,camera,renderer){
       uniforms.clock.value=t;
+      if(tides)uniforms.sky.value.copy(scene.fog.color);
       plane.position.set(pos.x,0,pos.z);
       if(mapped){
         uniforms.skim.value.set(pos.x,pos.z,Math.sin(pos.track),-Math.cos(pos.track));
@@ -246,6 +310,6 @@ export function makeOcean(scene,map,sky,quality,world){
         plane.visible=true;
       }
     },
-    dispose(){rt?.dispose();plane.geometry.dispose();plane.material.dispose();plane.removeFromParent();}
+    dispose(){tides?.dispose();rt?.dispose();plane.geometry.dispose();plane.material.dispose();plane.removeFromParent();}
   };
 }

@@ -124,3 +124,37 @@ SR-09 流暢度與細節維持。SR-10.1 角色部精修五模型，SR-10.2 工�
 
 ### SR-12　手機直向及全景玩法
 中央與介面部分支以直式手機為主，直橫轉向時保留技能及航程。玩法部 characters 負責四城七起點的八環計時，taipei 負責任務和生存編隊，中央負責自由飛行分區挑戰與收藏、三語說明。沿用本輪已查 E54、E55、E59、gameplay-systems、game-ui-designer、QA 及兩支玩家片，採用短距目標與清晰地平線，避免強制軌道與遮住視線的教學，按各地任務、橫直轉向、多指、結算及重玩驗證。
+
+## SR-13　2026-12-30 兩支參考片對照、背景與整體介面重整
+本輪兩項玩家要求由中央製作人交遊戲總監。以預設分支 2a6e8c9、R5.1 三語四模式與完整存檔為基線。開工已查共用技能庫、收件庫／USAGE、交接、部門閘門與兩支原片，工作分支 codex/skybound-scenery-r52。沿用已認可三語中心圖，不改人設、不縮短視距或移除街廓。
+
+### 設計調用紀錄
+- 總監、場景、美術、特效及工程讀 VIS02、VIS01、E54、E58、E59、M55、M65、threejs-materials-lighting、threejs-aaa-graphics-builder 和 performance-optimization。Three r188、WebGL 2。以 REF-01 的沙面掠速、受光地形、天空遠近及 REF-02 的逆光植被、長陰影與風場檢查自由飛行。原片私存，僅記影像特徵與時間，不轉載或搬用片中素材。使用原生幾何、著色與可重用紋理，避開全屏多重濾鏡及多遍全場投影以免影響手機。
+- 介面、互動、多語用 threejs-game-ui-designer、E55、E56、M44、M61。保留觸控範圍、第一／第三人稱、頭部視角與操作慣性。以乾淨的刻度、清晰主動作、縮小資訊佔景及選取焦點貫穿全流程。不照抄參考片介面及他作品牌。略過不同引擎、外部付費模型、無關音樂與商店流程。
+- 複核與發布按 threejs-qa-release、game-workflow、VIS02。R5.1 同尺寸、同角色、同畫質、固定步進比較，檢查三語、轉向、暫停、技能、任務、重玩、標註、入口和更新。軟體 WebGL 證據與實機另列。未經核定新美術走可測試入口。
+
+|編號|總監指派部門／分支／承辦與範圍|依賴、交付及驗收|狀態|
+|---|---|---|---|
+|13.1|central-plan／baseline／中央|兩原片及舊版，直向主畫面與同位構圖差距|完成盤點|
+|13.2|game-scene／city-light／taipei，js/cities|台北及其他三城，程式化建築受光、道路、地面、遠近分層，保留圖資碰撞，三起點看圖|派工|
+|13.3|game-scene／wind-field／characters，js/wild/forest,meadow,stands,index|緋林逆光草浪、成片花海及樹影，低空／逆向檢查、根部穩定、停復|派工|
+|13.4|game-scene／sand-light／desert，js/wild/rocks,tiles,land,waterfall|沙丘、岩層及七區接地、材質、逆光和微粒，不改起點及賽道，低空實飛|派工|
+|13.5|game-vfx／sky-water／中央，js/sky,ocean,config,soar|按飛行方向統一日光、天空霧層、水反射、場景辨識，測 3×8 機位|待作|
+|13.6|game-ui／lobby／中央，js/views,icons,i18n、css|手機優先的入口、模式、角色與場景，保持按鈕與角色可辨|待作|
+|13.7|game-ui／instruments／中央，js/hud,controls、css|視線乾淨的儀表、目標、技能、觸控與飛行回饋，切換和取消可靠|待作|
+|13.8|game-ui、game-engineering／journey／中央，js/main,views 及 css|說明、設定、載入、排行、暫停結算共用視覺與三語限制|待作|
+|13.9|game-qa／independent／release_review、總監及中央，tests|獨立複核與整合重驗，手機直橫、同機位對照與時間分開量測|待作|
+|13.10|central-release／handoff／中央，遊戲中心入口、文件、收件庫|在授權範圍交付試玩，登記新方法並驗證公開路徑與回退|待作|
+
+VIS02 規格採低畫質 390×844 及 844×390、遊戲預設 FOV、90 Hz 固定物理、各原生出生點和航向、自由飛行，另在台北高空／俯衝／掠水轉 8 個角度。保留 104827 棟圖資、角色清晰、中心視野、原碰撞、近景動態及停復。觸控熱區目標 44px 且互不干擾。幀目標手機 30／60、桌機 60，實機另測。對照 R5.1 相同裝置與設定繪製成本，優先重用既有繪製。以同位實拍、短片及原始樣本交接。A1–A3 美術認可依玩家判斷。
+
+### SR-14 人物建模返修與 SR-12.1 直式預設再驗
+玩家補充五位遊戲內角色品質。總監派 game-character／sculpt、game-art／surface、game-engineering／rig，由中央 Codex 承辦 js/riders、js/engine、js/chase、assets/runtime/models、tools 與 tests。依 AR-122 十份原稿，前五項依序 SR-14.1 劍仙衣褶髮冠、.2 女天使長髮層羽裙紗、.3 駕駛與雙機匣、.4 銀捲髮街頭超能青年、.5 戰甲與噴口。基準是 R5.1 選角、遊戲骨架及真正背面鏡頭。狀態開工。原建模交接保留，不將本輪自製改動說成 Kevin 交件。
+- 已查 game-character、E14、F25、E42、M61、VIS02、三視設定、threejs-3d-generator、threejs-aaa-graphics-builder 與角色複核。採造型剪影、分層表面、接觸暗部、骨架及掛點、近看臉與背部轉向、實際攝影機比例。現用程式三維網格和雙權重蒙皮，可離線製作，無須付費 API、外部模型或替換引擎。交件由總監與獨立 QA 查看手機、轉向技能、接觸、網格、資源與原畫。
+- SR-12.1 由 game-ui、game-engineering／device／中央處理 index、css、js/main 及測試，從遊戲中心進入預設直式，依手機轉向切橫再回直，狀態保留，不強制鎖定或橫放。確認啟動、選單、飛行、暫停、繼續五項。沿用 SR-13 技能與實測機位。
+
+#### SR-14.1–5 造型複核分工
+玩家再次強調模型品質。中央總監確認第一版頭部／烘焙方法後，角色美術部／feathers／characters 處理 SR-14.2（angel 與 feathers），角色美術部／hard-surface／taipei 處理 SR-14.3、.5（pilot、turbines 與 armor）。共同基準 AR-122、R5.1 工作室五角度、實飛及中央新頭部與光照版本，沿用本單技能和測試。臉型、材質、頭髮、陰影烘焙、劍仙、超能青年與操作中的鏡頭由中央完成。各自自檢三檔品質、截圖及動作，交總監整合、獨立 QA 及使用者評估。
+
+#### SR-09.1 與 SR-13.9 手機效能複查
+中央／總監追加 game-engineering／visibility 分支由中央承辦，game-qa／independent 另複核。依 M65、E58、E59、VIS02、performance-optimization。R5.2 第一輪同機對照在軟體 WebGL 高空與河岸較慢。先分解繪製成本，再只略過視錐外整批格網，不刪建物、地形、紋理、水面反射或調低預設畫質。手機 390×844 及橫向同畫質，以三個起點、八個方向核對裁切前後圖，再分別報告 CPU、繪製與實體手機可驗範圍。同步修正工作室全螢幕延續、載入取消、重試及過期錯誤。入口仍採玩家要求的遊戲中心試玩，主視覺與三語標誌沿用已認可版本。

@@ -1,27 +1,34 @@
 import * as T from '../../vendor/three/three.module.js';
 import {noise,hash,randomSeed,mix,clamp,TAU} from '../math.js';
 import {heightAt,ravine} from './land.js';
+import {outcropLight} from './outcrop-light.js';
+import {strata} from './strata.js';
 
 function sculpt(seed,quality){
-  const rnd=randomSeed(21+seed*5);
-  const wide=(seed%3===0),step=seed%3===1;
-  const n=quality==='far'?7:quality==='low'?9:14;
-  const radius=quality==='far'?[1.23,.81,.74,.68,.52]:quality==='low'?[1.24,.87,.8,.86,.57,.68,.55]:[1.31,1.01,.86,.8,.84,.77,.81,.75,.69,.67,.59,.72,.69,.56];
-  const outline=Array.from({length:n},()=>.67+rnd()*.54);
-  const shear=(rnd()-.5)*.58;
+  // Subsample one profile at all LODs. A closed, tapered foot keeps a
+  // cliff-side shelf embedded in the wall, even when seen from below.
+  const far=quality==='far',small=quality==='low';
+  const n=far?8:small?12:16;
+  const steps=far?[-.32,0,.32,.64,.875,1]:small?[-.32,-.09,0,.19,.32,.5,.64,.82,.9,1]:
+    [-.32,-.09,0,.15,.19,.28,.32,.45,.5,.61,.64,.78,.82,.86,.9,.97,1];
   const p=[],idx=[],colors=[];
-  let dx=0,dz=0;
-  for(let j=0;j<radius.length;j++){
-    const t=j/(radius.length-1);
-    dx+=rnd()*.13-.06;dz+=rnd()*.12-.06;
-    const tilt=rnd()*.35;
+  const style=seed%3;
+  const shear=.19*Math.sin(2+seed*1.8);
+  for(let j=0;j<steps.length;j++){
+    const t=steps[j],h=clamp(t);
+    const cap=style===0?.33:style===1?.53:.72;
+    const slope=style===0?h:h*h;
+    const base=(1.-cap*slope)*(t<-.29?.16:t<0?.76:1);
     for(let i=0;i<n;i++){
-      const a=TAU*i/n+tilt*.46;
-      const m=wide?Math.pow(radius[j],.48):step?radius[j]*(t>.6?.74:1):radius[j]*(1-.67*t*t);
-      const r=(outline[i]+rnd()*.16-.08)*m;
-      p.push(dx+r*Math.cos(a)+t*shear, (j===0?-.31:Math.min(1,t+(rnd()-.63)*.082)),dz+r*Math.sin(a));
-      const band=(.89+rnd()*.14)*((j%3===0)?.71:1);
-      colors.push(band,band*(.82+t*.22),band*(.82+t*.25));
+      const a=TAU*i/n;
+      const u=Math.cos(a),v=Math.sin(a);
+      const chip=noise(u*1.9+seed*7+h,v*2.3-h*4.6)-.5;
+      const outline=.94+.125*Math.sin(3*a+seed)+.095*Math.sin(5*a+h*5.1);
+      const radius=base*(outline+.29*chip+.077*Math.sin(t*35.+.6*u));
+      const ledge=.025*chip+Math.sin(2*a+seed)*.044+.036*u;
+      p.push(u*radius+h*shear,v*.038+t+ledge,v*radius+.073*h);
+      const band=(.92+chip*.25+.084*Math.sin(t*23.))*(t<0?.61:1.);
+      colors.push(band,band*(.85+h*.2),band*(.87+h*.21));
       if(j){
         const a=(j-1)*n+i,b=(j-1)*n+(i+1)%n;
         idx.push(a,a+n,b,b,a+n,b+n);
@@ -29,48 +36,61 @@ function sculpt(seed,quality){
     }
   }
   const top=p.length/3;
-  p.push(dx+shear,1.012,dz);colors.push(1,1,1);
-  for(let i=0;i<n;i++)idx.push(top,top-n+(i+1)%n,top-n+i);
+  p.push(shear,1.012,.073,0,-.35,0);colors.push(1,1,1,.38,.3,.24);
+  for(let i=0;i<n;i++)idx.push(top,top-n+(i+1)%n,top-n+i,top+1,i,(i+1)%n);
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(p,3));
   g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
   g.setIndex(idx);
-  // Share lighting across the low-poly outline. Retain a fraction of the
-  // plane normal for the ledges so each shelf catches a distinct highlight.
   g.computeVertexNormals();
-  const shape=g.toNonIndexed();g.dispose();
-  const smooth=shape.attributes.normal.array.slice();
-  shape.computeVertexNormals();
-  const flat=shape.attributes.normal.array;
-  for(let i=0;i<flat.length;i++)flat[i]=.28*flat[i]+.72*smooth[i];
-  shape.normalizeNormals();
-  return shape;
+  return g;
 }
 
-function sandstone(map){
-  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.94,side:T.DoubleSide});
+function sandstone(map,shade,quality){
+  const mat=quality==='low'?new T.MeshLambertMaterial({vertexColors:true})
+    :new T.MeshStandardMaterial({vertexColors:true,roughness:.94});
+  if(!shade)return mat;
   mat.onBeforeCompile=shader=>{
     shader.uniforms.pattern={value:map};
-    shader.vertexShader='varying vec3 vRock;\n'+shader.vertexShader.replace('#include <worldpos_vertex>',
+    shader.uniforms.rockRelief=shade.uniforms.rockRelief;
+    shader.uniforms.stoneSun={value:shade.light};
+    shader.vertexShader='attribute vec2 foot; varying vec3 vRock,vPlane; varying float vBank;\n'+shader.vertexShader
+      .replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      transformed.xz+=foot*(1.-smoothstep(-.33,.09,position.y));`)
+      .replace('#include <worldpos_vertex>',
       `#include <worldpos_vertex>
-      vRock=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;`);
-    shader.fragmentShader='uniform sampler2D pattern; varying vec3 vRock;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+      vRock=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;
+      vPlane=inverseTransformDirection(transformedNormal,viewMatrix);
+      vBank=smoothstep(.02,.53,length(foot))*(1.-smoothstep(-.12,.94,position.y));
+      vec2 gradient=(instanceMatrix*vec4(foot.x,0.,foot.y,0.)).xz;
+      vec3 wall=normalize(vec3(-gradient.x,max(.1,.37*length(gradient)),-gradient.y));
+      vPlane=mix(vPlane,wall,.78*vBank);`);
+    shader.fragmentShader=strata+'uniform sampler2D pattern; varying vec3 vRock,vPlane; varying float vBank; uniform vec3 stoneSun;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
     #include <color_fragment>
-    vec2 uvRock=vec2(vRock.x*.005+vRock.z*.004,vRock.y*.012);
-    float m=texture2D(pattern,uvRock).g;
-    float crust=texture2D(pattern,vec2(vRock.x*vRock.y*.0000011,vRock.z*.00051)).b;
-    float grit=texture2D(pattern,uvRock*4.).r;
-    float stratum=vRock.y*.37+vRock.z*.009+m*3.15+crust*1.7;
-    float fold=sin(stratum)*(1.-smoothstep(.32,2.4,fwidth(stratum)));
-    float beds=smoothstep(.36,.68,m*.74+crust*.26+.19*sin(stratum*.22));
-    diffuseColor.rgb*=mix(vec3(.52,.36,.43),vec3(1.13,1.08,.91),beds);
-    float sunHaze=pow(max(dot(normalize(vRock-cameraPosition),normalize(vec3(-.35,.14,-.92))),0.),6.);
-    float sandFog=1.-exp(-length(vRock-cameraPosition)*(.00052+sunHaze*.00031));
-    float facing=normalize(cross(dFdx(vRock),dFdy(vRock))).y;
-    diffuseColor.rgb*=.72+.36*m+.20*crust+grit*.08+.09*fold-.28*smoothstep(.83,.97,fold);
-    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.89,.46,.22),smoothstep(.36,.99,facing)*.65);
+    vec3 viewRay=vRock-cameraPosition;
+    float rockDist=length(viewRay);
+    vec3 rayDir=viewRay/max(.0001,rockDist);
+    vec3 rockPlane=normalize(vPlane);
+    vec3 mottling=texture2D(pattern,vec2(vRock.x*.0016+vRock.z*.0012,vRock.y*.0019-vRock.x*.0007)).rgb;
+    vec3 relief;
+    vec3 ledges=escarpment(vRock,rockPlane,mottling,1.,relief);
+    float sunHaze=pow(max(dot(rayDir,stoneSun),0.),7.);
+    float sandFog=1.-exp(-rockDist*(.00053+sunHaze*.00051));
+    float icing=smoothstep(.54,.98,rockPlane.y+.36*(mottling.g-.51));
+    vec3 oxide=mix(vec3(.27,.21,.34),vec3(1.36,1.39,1.19),smoothstep(.18,.92,ledges.r));
+    diffuseColor.rgb*=oxide*ledges.g;
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.42,.147)*ledges.g,icing*.69);
+    vec3 wall=mix(vec3(.095,.021,.017),vec3(.58,.175,.051),smoothstep(.2,.87,ledges.r));
+    diffuseColor.rgb=mix(diffuseColor.rgb,wall*ledges.g,vBank);
+    `).replace('#include <normal_fragment_maps>',`
+      #include <normal_fragment_maps>
+      normal=normalize(mat3(viewMatrix)*(rockPlane+relief*.96));
     `).replace('#include <opaque_fragment>',`
-      outgoingLight=mix(outgoingLight,vec3(.44,.238,.147)+vec3(.52,.38,.27)*sunHaze,sandFog*.62);
+      float rim=pow(1.-clamp(dot(rockPlane,-rayDir),0.,1.),3.);
+      outgoingLight+=vec3(.64,.276,.065)*rim*sunHaze*(.18+.82*ledges.z);
+      outgoingLight*=mix(vec3(.78,.82,1.04),vec3(1.05,.98,.95),smoothstep(-.85,.07,dot(rockPlane,stoneSun)));
+      outgoingLight=mix(outgoingLight,vec3(.34,.163,.116)+vec3(.65,.375,.188)*sunHaze,sandFog*.85);
       #include <opaque_fragment>
     `);
   };
@@ -90,28 +110,23 @@ function belt(root,material){
   for(let i=0;i<coords.count;i++){
     const x=coords.getX(i),y=coords.getY(i),z=coords.getZ(i);
     const r=Math.hypot(x,y),v=y/r,u=x/r;
-    const f=.84+.37*noise(x*11,y*7+z*3);
+    const flute=noise(x*33+z*8,y*17-z*31)-.5;
+    const f=.74+.51*noise(x*11,y*7+z*3)+flute*.31;
     const w=(1.3-.5*v+u*.18)*(1.01+.25*Math.sin(13*u));
     const width=(r-1)*w*f;
     const foot=1-v;
     coords.setXYZ(i,u*(1+width)-.154*v,
       v*(1+width)+.041*Math.cos(u*8)+.035*Math.sin(u*4)-.29*foot**5,
-      z*(1.19+w*.55)+.28*u+.185*Math.sin(u*6.6));
+      z*(1.19+w*.55+flute*.35)+.28*u+.185*Math.sin(u*6.6)+flute*.06);
   }
   const c=new T.BufferAttribute(new Float32Array(coords.count*3).fill(1),3);
   geom.setAttribute('color',c);
   geom.computeVertexNormals();
   const mesh=new T.InstancedMesh(geom,material,arches.length);
   mesh.name='wind-bridges';
-  const dummy=new T.Object3D();
   const bridges=[];
   for(const [x,z,w,h] of arches){
     const y=heightAt(x,z)-8;
-    dummy.position.set(x,y,z);
-    dummy.scale.set(w,h,w);
-    dummy.updateMatrix();
-    mesh.setMatrixAt(bridges.length,dummy.matrix);
-    mesh.setColorAt(bridges.length,new T.Color(.38,.129,.057));
     bridges.push({x,y,z,w,h});
   }
   mesh.castShadow=mesh.receiveShadow=true;
@@ -119,7 +134,8 @@ function belt(root,material){
   return {mesh,bridges};
 }
 export function makeRocks(root,quality,map){
-  const materials=sandstone(map);
+  const shade=map?outcropLight(quality,map):null;
+  const materials=sandstone(map,shade,quality);
   const {mesh,bridges}=belt(root,materials);
   const groups=[];
   const n=quality==='low'?3:6;
@@ -142,15 +158,80 @@ export function makeRocks(root,quality,map){
     const d=w*(.68+a*.58);
     l.push({x:dx,y:y-h*.095,z:dz,w,h,d,v:variant,turn,saturation});
   }
-  function instance({x,y,z,w,h,d,v,turn,saturation}){
-    const deep=Math.abs(x/stride-cx-.5)>1.85 || Math.abs(z/stride-cz-.5)>1.85;
-    const m=groups[(deep?n:0)+v%n];
+  // Never use view culling to decide what can be hit. Keep every nearby
+  // stone in the collision index and in the low-sun projection. Only compact
+  // the renderer's instance buffers, including reflected or shadowing stones.
+  const candidates=[],batches=[mesh,...groups];
+  const frustum=new T.Frustum(),vp=new T.Matrix4(),bounds=new T.Sphere();
+  for(const m of batches){
+    m.frustumCulled=false;
+    m.userData.active=[];m.userData.elevation=[];
+    if(shade)m.geometry.setAttribute('foot',new T.InstancedBufferAttribute(
+      new Float32Array(m.instanceMatrix.count*2),2).setUsage(T.DynamicDrawUsage));
+    m.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  }
+  function withinView(s,camera){
+    if(!camera)return true;
+    const {x,y,z,w,h,d=w}=s;
+    const r=Math.max(w,d)*1.84+h*.66;
+    if(quality!=='low'&&(x-camera.position.x)**2+(z-camera.position.z)**2<(r+440)**2)return true;
+    bounds.center.set(x,y+h*.34,z);
+    bounds.radius=r+4;
+    if(frustum.intersectsSphere(bounds))return true;
+    if(quality==='low')return false;
+    bounds.center.y*=-1;
+    return frustum.intersectsSphere(bounds);
+  }
+  function show(s,m,floor){
     if(m.count>=m.instanceMatrix.count)return;
-    dummy.scale.set(w,h,d);dummy.rotation.y=turn;
-    dummy.position.set(x,y,z);dummy.updateMatrix();
-    tint.setRGB(.46+saturation,.145+saturation*.63,.062+saturation*.39);
     const k=m.count++;
-    m.setMatrixAt(k,dummy.matrix);m.setColorAt(k,tint);
+    // Fill a potential gap below a buttress at a distant LOD. Its top,
+    // collision proxy and the exact height function remain unchanged.
+    const support=floor?Math.min(s.y,floor(s.x,s.z)+s.h*.1):s.y;
+    if(m.userData.active[k]===s&&m.userData.elevation[k]===support)return;
+    m.userData.active[k]=s;
+    m.userData.elevation[k]=support;
+    if(shade){
+      // Tuck the underside of a projecting ledge back into its host wall.
+      // Its navigable upper surface and its collision proxy stay in place.
+      if(s.footX===undefined){
+        s.footX=s.footZ=0;
+        if(m!==mesh&&s.w>3&&Math.abs(s.x-ravine(s.z))<470){
+          const dx=heightAt(s.x+4,s.z)-heightAt(s.x-4,s.z);
+          const dz=heightAt(s.x,s.z+4)-heightAt(s.x,s.z-4);
+          const grade=Math.hypot(dx,dz);
+          if(grade>5){
+            const u=Math.cos(s.turn),v=Math.sin(s.turn),pull=.85*clamp((grade-5)/10)/grade;
+            s.footX=pull*(u*dx-v*dz);
+            s.footZ=pull*(v*dx+u*dz);
+          }
+        }
+      }
+      m.geometry.attributes.foot.setXY(k,s.footX,s.footZ);
+    }
+    dummy.scale.set(s.w,s.h<3?s.h:s.h+s.y-support,s.d??s.w);
+    dummy.rotation.y=s.turn||0;
+    dummy.position.set(s.x,support,s.z);
+    dummy.updateMatrix();
+    const amount=s.saturation;
+    if(m===mesh)tint.setRGB(.38,.129,.057);
+    else tint.setRGB(.46+amount,.145+amount*.63,.062+amount*.39);
+    m.setMatrixAt(k,dummy.matrix);
+    m.setColorAt(k,tint);
+    m.userData.changed=true;
+  }
+  function submit(camera,floor){
+    if(camera)frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    for(const m of batches)m.count=0;
+    for(const b of bridges)if(withinView(b,camera))show(b,mesh);
+    for(const s of candidates)if(withinView(s,camera))show(s,groups[s.batch],floor);
+    for(const m of batches){
+      m.visible=m.count>0;
+      if(!m.userData.changed)continue;
+      m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=true;
+      if(shade)m.geometry.attributes.foot.needsUpdate=true;
+      m.userData.changed=false;
+    }
   }
   // Queryable ahead of the visible tiles so rings, traffic and warning probes agree with the scene.
   function cell(i,j){
@@ -187,23 +268,32 @@ export function makeRocks(root,quality,map){
       const x=Math.round(id/65536),z=id-x*65536;
       if(Math.abs(x-ix)>spread+2||Math.abs(z-iz)>spread+2)stones.delete(id);
     }
-    for(const m of groups)m.count=0;
+    candidates.length=0;
+    const cast=shade&&iz*stride<-2150;
+    if(cast){
+      shade.reset((ix+.5)*stride,(iz+.5)*stride);
+      for(const b of bridges)shade.span(b);
+    }
     for(let i=ix-spread;i<=ix+spread;i++)for(let j=iz-spread;j<=iz+spread;j++){
       const list=cell(i,j);
       if(!list)continue;
       const close=Math.abs(i-ix)<=2&&Math.abs(j-iz)<=2;
-      for(const s of list)if(close||s.w>=9)instance(s);
+      for(const s of list)if(close||s.w>=9){
+        const deep=Math.abs(s.x/stride-cx-.5)>1.85||Math.abs(s.z/stride-cz-.5)>1.85;
+        s.batch=(deep?n:0)+s.v%n;
+        candidates.push(s);
+        if(cast)shade.stamp(s);
+      }
     }
-    for(const m of groups){
-      m.instanceMatrix.needsUpdate=true;
-      if(m.instanceColor)m.instanceColor.needsUpdate=true;
-      m.computeBoundingSphere();
-    }
+    if(cast)shade.upload();
+
   }
   return {
-    update(x,z){
+    shade,
+    update(x,z,camera,floor){
       const i=Math.floor(x/stride),j=Math.floor(z/stride);
-      if(i!==cx||j!==cz) rebuild(i,j);
+      if(i!==cx||j!==cz)rebuild(i,j);
+      submit(camera,floor);
     },
     probe(x,y,z,r){
       if(z>-3200)return null;
@@ -234,6 +324,6 @@ export function makeRocks(root,quality,map){
       }
       return null;
     },
-    dispose(){stones.clear();for(const m of [mesh,...groups]){m.dispose();m.geometry.dispose();}materials.dispose();}
+    dispose(){shade?.dispose();stones.clear();for(const m of [mesh,...groups]){m.dispose();m.geometry.dispose();}materials.dispose();}
   };
 }

@@ -9,12 +9,9 @@ export const steel = paint(0x8399aa,.26,.74);
 export const pearl = paint(0xe9f3ff,.32,.24);
 export const silver = paint(0xc6d9e9,.26,.69);
 export const gold = paint(0xf6b858,.26,.68);
-const sclera = paint(0xfff2de,.35);
-const maleSkin = paint(0xe9af85,.75);
-const bronzeSkin = paint(0xb3755d,.67,0,.076);
-const femaleSkin = paint(0xffcab1,.71);
-const lips = paint(0xd97774,.58);
-const nose = paint(0xa76551,.65);
+const maleSkin = paint(0xe4ac91,.73);
+const bronzeSkin = paint(0xc78970,.67,0,.034);
+const femaleSkin = paint(0xffcabc,.71);
 const warmSkin = paint(0xce8a65,.7);
 
 export const UPPER_ARM = .317, FOREARM = .276, THIGH = .455, SHIN = .429, SOLE = .098;
@@ -48,7 +45,7 @@ export function human(r, base, { female = false, suit, boots = suit, gloves = bo
     [.498,.052*w,.055,0,-.004,.87,head,.36],
     [.546,.065*w,.064,0,-.007,.87,head,.75]
   ]);
-  face(r,head,skin,hair,female,eye);
+  face(r,head,skin);
 
   for (const s of sides) {
     const id = s < 0 ? 'L.' : 'R.';
@@ -138,133 +135,79 @@ function boot(r,foot,mat,w) {
   ],'y',.55);
 }
 
-function face(r,head,skin,hair,female,eyeColor) {
-  const w = female ? .93 : 1;
-  const jaw = female ? .826 : 1;
-  const n = r.high ? 44 : r.low ? 16 : 32;
-  // Continuous sculpt from the chin to the crown. Concentrating more
-  // samples around the central meridian defines the bridge and nasal tip
-  // without a hard seam. Width/depth follow the orbital and jaw contours.
-  const rows = [
-    [female?-.094:-.1,.008,.008,-.062],
-    [female?-.088:-.094,.028*jaw,.028,-.051],
-    [-.075,.052*jaw,.061,-.022],
-    [-.065,.059*w,.073,-.012],
-    [-.059,.062*w,.078,-.009],
-    [-.05,.066*w,.081,-.006],
-    [-.043,.069*w,.082,-.004,.001],
-    [-.039,.07*w,.083,-.003,.006],
-    [-.036,.071*w,.084,-.003,.013],
-    [-.033,.072*w,.085,-.002,.015],
-    [-.03,.073*w,.087,0,.014],
-    [-.021,.077*w,.091,.004,.011],
-    [-.01,.078*w,.092,.005,.007],
-    [.003,.079*w,.092,.007,.005],
-    [.013,.079*w,.093,.006,.0025],
-    [.021,.08*w,.094,.006,.0013],
-    [.036,.081*w,.094,.007],[.055,.083*w,.095,.009],
-    [.092,.077*w,.086,.009],[.121,.059*w,.069,.012],
-    [.139,.029*w,.034,.013],[.143,0,0,.015]
+// Measurements across the neutral atlas, in native pixels. Separate skull
+// profiles align the painted brow, canthus, nasal wings, mouth and chin.
+const heads={
+  // centre, eye line, half eye spacing, mouth line, chin, width, jaw, length, nose
+  blade:[234,369,68,515,597,.979,.941,1,1],
+  angel:[666,367,70,506,592,.953,.83,.948,.818],
+  pilot:[1090,363,70,509,599,1.011,1.041,1.024,1.116],
+  psy:[1529,356,70,498,591,1,.993,.987,1.022],
+  armor:[1966,364,70,512,597,1.017,1.045,1.023,1.09]
+};
+const bell=x=>Math.exp(-x*x);
+const fade=x=>{x=clamp(x);return x*x*(3-2*x);};
+function face(r,head,skin){
+  const [cx,cy,spacing,mouth,chin,width,jaw,length,bridge]=heads[r.root.name];
+  const female=r.root.name==='angel';
+  // Midline depth and transverse radii form the actual forehead, eye sockets,
+  // cheek planes, muzzle and jaw. Denser arc sampling around the nose and lips.
+  const rings=[
+    [-.104,.002,.005,-.057],[-.100,.023,.024,-.052],[-.094,.034,.043,-.038],
+    [-.087,.043,.053,-.03],[-.078,.054,.065,-.017],[-.071,.058,.071,-.011],
+    [-.066,.06,.075,-.008],[-.062,.061,.077,-.006],[-.059,.062,.078,-.005],
+    [-.055,.063,.079,-.004],[-.05,.064,.08,-.003],[-.045,.066,.081,-.003],
+    [-.042,.067,.082,-.002,.002],[-.039,.069,.083,-.002,.008],
+    [-.035,.071,.084,-.001,.016],[-.031,.072,.085,0,.018],
+    [-.026,.074,.086,.001,.015],[-.02,.076,.088,.002,.012],
+    [-.012,.078,.09,.003,.009],[-.007,.079,.09,.004,.007],
+    [0,.079,.091,.005,.005],[.007,.079,.092,.005,.004],
+    [.014,.079,.093,.006,.002],[.021,.08,.094,.006,.001],
+    [.029,.081,.094,.006],[.041,.082,.095,.006],[.058,.082,.095,.008],
+    [.081,.08,.091,.009],[.1,.073,.084,.011],[.12,.059,.069,.012],
+    [.138,.031,.037,.013],[.143,0,0,.015]
   ];
-  if (skin===bronzeSkin) {
-    // A stronger jaw line on the varsity rider, with a smooth cheek
-    // transition into the smile and a broader nasal bridge.
-    for (const row of rows) {
-      if (row[0]<=-.059 || row[0]>=-.021) continue;
-      const t=(row[0]+.059)/.038;
-      row[1]=.062+.015*t+.0018*Math.sin(Math.PI*t);
-      row[2]=.078+.013*t;
-      row[3]=-.009+.013*t;
+  const n=r.low?30:r.high?66:48;
+  r.patch(head,skin,n,rings.length-1,(u,v,i,j)=>{
+    const [y,rx,rz,cz,tip=0]=rings[j];
+    const q=u*2-1, phi=Math.PI*(.245*q+.755*q*q*q);
+    const front=Math.cos(phi), s=Math.sin(phi), px=Math.abs(s);
+    const w=width+(jaw-width)*fade((-y-.024)/.058);
+    const x=rx*s*w, side=Math.abs(x);
+    let z=cz-Math.sign(front)*rz*Math.max(0,1-px**2.35)**(1/2.35);
+    const nose=bell(x/(.0097*bridge))*tip*bridge;
+    const ala=bell((side-.0096*bridge)/.0048)*bell((y+.037)/.0042);
+    const orbit=bell((side-.033*width)/.0215)*bell(y/.0105);
+    const brow=bell((side-.029)/.024)*bell((y-.015)/.008);
+    const cheek=bell((side-.047)/.022)*bell((y+.019)/.015);
+    const upper=bell(x/.022)*bell((y+.058+.0018*bell(x/.003))/.0038);
+    const lower=bell(x/.02)*bell((y+.064)/.0038);
+    const lip=(.0035*upper+.0045*lower-.0018*bell(x/.022)*bell((y+.061)/.0015));
+    if(front>0)z+=.0042*orbit-.0029*cheek-nose-.0059*ala-.0024*brow-lip;
+    const vertical=y>0?cy-y*2220:y>-.061?cy-y*(mouth-cy)/.061:mouth-(y+.061)*(chin-mouth)/.043;
+    // Walk the UV toward the centre beneath the chin to keep hair and costume
+    // out of the painted skin. The side profile rolls into the ear material.
+    const sx=-x*spacing/(.0331*width)*(1-.155*px**3-.14*fade((-y-.048)/.056));
+    const t=fade((front-.21)/.39)*fade((.139-y)/.035)*fade((y+.104)/.009);
+    return [x,y*length,z,.98-.07*orbit,undefined,0,head,
+      (cx+sx)/2172,1-vertical/724,-t];
+  },true,-1);
+  for(const s of sides){
+    r.form(head,skin,s*.078*width,-.007,.006,.012,.029,.016,1,10,6);
+    r.form(head,warmSkin,s*.087*width,-.006,.003,.004,.018,.009,1,8,5);
+    // Tapered ear rim, tragus and lobe.
+    r.stroke(head,skin,[
+      [s*.078*width,.009,-.004,.002],[s*.085*width,.017,.001,.0037],
+      [s*.091*width,.011,.006,.0038],[s*.091*width,-.004,.01,.0034],
+      [s*.086*width,-.022,.006,.0026],[s*.081*width,-.03,.003,.0015]
+    ],[0,0,1],5);
+    if(female){
+      r.form(head,gold,s*.082,-.035,-.001,.005,.005,.005,1,7,4);
+      r.stroke(head,gold,[[s*.082,-.035,-.001,.001],[s*.081,-.052,.001,.001]],[1,0,0],4);
+      r.form(head,pearl,s*.081,-.057,.001,.0047,.008,.0047,.84,7,4);
     }
-  }
-  const complexion=skin.slice();
-  const bell=t=>Math.exp(-t*t);
-  r.patch(head,complexion,n,rows.length-1,(u,v,i,j)=>{
-    const [y,rx,rz,center,bridge=0]=rows[j];
-    const q = u*2-1;
-    const a = Math.PI * (.35*q+.65*q*q*q);
-    const x=rx*Math.sin(a);
-    const radius=Math.max(0,1-Math.abs(Math.sin(a))**(2/.86))**.43;
-    const front=Math.cos(a)>0;
-    let z=center+(front?-1:1)*rz*radius;
-    const side=Math.abs(x);
-    const cheek=front ? bell((side-.043)/.023)*bell((y+.022)/.016) : 0;
-    const eye=front ? bell((side-.033)/.022)*bell(y/.011) : 0;
-    const tip=front ? bell(x/(female?.0085:skin===bronzeSkin?.012:.011))*bridge : 0;
-    const nostril=front ? bell((side-(female?.008:.01))/.005)*bell((y+.037)/.004) : 0;
-    z+=.0011*eye-.0014*cheek-tip*(female?.89:1.14)-nostril*.0056;
-    const flush=(female?.317:.146)*cheek+tip*8;
-    complexion[1]=skin[1]*(1-flush);
-    complexion[2]=skin[2]*(1-flush*.69);
-    const shadow=front ? .23*bell(x/.014)*bell((y+.04)/.004)+.13*eye : 0;
-    return [x,y,z,.97-.14*bell((y+.091)/.012)-shadow+.029*cheek];
-  },true);
-  for (const s of sides) {
-    r.form(head,skin,s*.078*w,-.009,.01,.014,.031,.017,1,r.low?6:10);
-    if (!r.low) r.form(head,warmSkin,s*.088*w,-.009,.011,.005,.02,.009,1,8);
-  }
-  const lipsLength = female?.021:.024;
-  const smile = female || skin===bronzeSkin ? -.055 : -.059;
-  for (const s of sides) {
-    if(!r.low) r.form(head,nose,s*(female?.006:.008),-.0386,
-      female?-.093:-.094,.0024,.001,.0017,1,7,3);
-    r.stroke(head,female?lips:nose,[
-      [0,-.059,-.088,.0014,.0022],[s*.004,-.0584,-.088,.0016,.0022],
-      [s*.007,-.058,-.0876,.0019,.0022],[s*.012,-.058,-.087,.0016,.0021],
-      [s*.016,-.058,-.0857,.0012,.0018],
-      [s*lipsLength,smile,-.083,.0003,.0008]
-    ],[0,1,0],5);
-  }
-  r.stroke(head,female?lips:warmSkin,[
-    [-lipsLength,smile,-.083,.0003],
-    [-.014,-.0594,-.0857,.0011,.0018],[-.009,-.0605,-.087,.0018,.0021],
-    [0,-.061,-.0874,.0023,.0026],[.009,-.0605,-.087,.0018,.0021],
-    [.014,-.0594,-.0857,.0011,.0018],[lipsLength,smile,-.083,.0003]
-  ],[0,1,0],6);
-  // Eyes remain visible through the driver’s amber visor.
-  const iris = paint(eyeColor,.35,.05,.31);
-  const brow = female ? paint(0xa96a43,.74) : hair[0] > .4 ? paint(0x865741,.67) : hair;
-  for (const s of sides) {
-    const eyeY = -.001, eyeH = female ? .0074 : .0063;
-    const contour = (u,t,o=0) => [
-      s*w*(.015+u*.04), eyeY + (u-.5)*(female?.002:.005) + Math.sin(u*Math.PI)*eyeH*t,
-      -.0877 + u*u*.016 + .004*u + o
-    ];
-    r.patch(head,sclera,r.low?6:10,r.low?2:3,(u,v)=>contour(u,2*v-1),s>0);
-    for (const [mat,rad,offset] of [[ink,eyeH,-.00056],[iris,eyeH*.915,-.001],[ink,eyeH*.536,-.0014]]) {
-      r.patch(head,mat,r.low?6:14,r.low?1:2,(u,v)=>{
-        const a=u*Math.PI*2;
-        return [...contour(.46+rad*Math.cos(a)*v/.04,v*rad*Math.sin(a)/eyeH,offset),1-.45*Math.sin(a)*v];
-      });
-    }
-    r.form(head,sclera,...contour(.388,.346,-.00187),.00154,.00154,.00154,1,6,3);
-    if (!r.low) r.form(head,sclera,...contour(.538,-.27,-.00187),.0007,.0007,.0007,1,6,3);
-    const lid = Array.from({length:12},(_,i)=>[
-      ...contour(i/11,1,-.0009),.00052+.00098*i/11,.00087
-    ]);
-    if(female) lid.push([s*.058*w,.002,-.066,.00012,.00024]);
-    r.stroke(head,ink,lid,[0,1,0],5);
-    if(!r.low && female) {
-      const lower=Array.from({length:8},(_,i)=>[
-        ...contour(.167+.821*i/7,-1,-.0003),.00016+.0004*i/7
-      ]);
-      r.stroke(head,warmSkin,lower,[0,1,0],4);
-      for(let i=0;i<3;i++) {
-        const a=.84+i*.048;
-        const [x,y,z]=contour(a,1,-.0006);
-        r.stroke(head,ink,[[x,y,z,.00062],[x+s*.003,y+.001,z-.0004,.00045],
-          [x+s*.005,y+.003,z-.001,.00005]],[0,1,0],4);
-      }
-    }
-    r.stroke(head,brow,[
-      [s*.012*w,female?.017:.012,-.088,.0014],
-      [s*.026*w,female?.02:.016,-.085,female?.0019:.004],
-      [s*.039*w,.021,-.081,female?.002:.003],
-      [s*.047*w,.021,-.078,female?.0015:.0025],[s*.065*w,.016,-.064,.0003]
-    ],[0,1,0],5);
   }
 }
-
 const down = new Vector3(0,-1,0);
 const axis = new Vector3(), normal = new Vector3();
 const elbow = new Vector3(), local = new Vector3();

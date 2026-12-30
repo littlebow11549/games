@@ -144,21 +144,41 @@ function canyon(ctx){
     }else{
       box(-side*w*.26,h+1.43,-d*.16,w*.19,1.58,d*.38,stone,.16);
     }
-    if(ctx.quality==='low')return;
-    // Patio rails, sunshades and garage doors set recessed levels into the slope.
+    // White coping and a deep return under the roof anchor each home on
+    // its retaining wall even on the mobile mesh.
+    box(0,.96,base-.37,w+3,.38,.76,0xe2c5a0,.31);
     box(-side*w*.22,-2.2,base-.96,w*.42,4,.25,0x453538,.03);
+    box(0,h-.3,face+1.48,w*.91,.77,2.6,tiled?roof:ivoryEdge,.22);
+    if(ctx.quality==='low')return;
+    // Patio rails and garage lights for the close approach.
     box(-side*w*.22,-.49,base-.79,w*.42,.24,.46,0xda7c48,.59);
     for(const s of [-1,1]) {
       box(s*(w*.5+2),1.5,face+5,.45,2.56,9.4,0x584036,.11);
       box(s*w*.37,h*.54,face+2,.58,h,1.14,paint,.19);
     }
-    box(0,h-.3,face+1.48,w*.91,.77,2.6,tiled?roof:ivoryEdge,.22);
   }
   for(let i=0;i<12;i++) {
     const x=-119+i*64;
     house(x,canyonWay(x)-51+6*sin(i*3),i);
     house(x+15,canyonWay(x+15)+45+7*cos(i*3.33),i+13);
     if(i>1 && i%3!==0)house(x,164+14*cos(i),i+28);
+  }
+  // Parked cars and low planting along the flat valley blocks make the
+  // scale of the approach legible. No object reaches the flight floor.
+  for(let row=1;row<=3;row++)for(let k=-13;k<=13;k++){
+    const x=k*13+6*hash(k,row,42),z=row*152;
+    const side=hash(k,row,21)>.5?1:-1;
+    const y=field.heightAt(x,z+side*6.45);
+    if(Math.abs(y-5)>.01||Math.abs(x%152)<16||hash(k,row,217)<.37)continue;
+    const tint=[0xafaeb0,0xd5b176,0x384359,0x8d3326][Math.floor(hash(k,row,61)*4)];
+    const lane=z+side*6.45;
+    a.box(x,y+.56,lane,4.8,.74,1.95,tint,.14);
+    a.shell(a.corners(x,y+.92,lane,3.46,1.88),a.corners(x,y+1.58,lane,2.07,1.55),0x253347,.26);
+    a.box(x,y+1.61,lane,2.13,.12,1.61,tint,.1);
+    if(field.heightAt(x,z+side*14)===5){
+      a.orb(x,5.72,z+side*14,2.97,0x566333,.13,5,1.28);
+      a.orb(x+3,5.68,z+side*13.65,2.32,0x394829,.17,5,1.06);
+    }
   }
   for(let x=-160;x<=630;x+=26) {
     const z=canyonWay(x)+8, y=field.heightAt(x,z);

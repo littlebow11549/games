@@ -8,14 +8,18 @@ export const departures=[
   {x:-469,y:10.85,z:584,yaw:-.042,pitch:0,speed:68}
 ];
 
+// In a timed course we sense wind without switching to free-glide physics.
+export function airflow(f){
+  return {left:0,right:0,ceiling:0,ground:0,pressure:0,lean:0,pull:0,acceleration:0,
+    bankArm:0,liftArm:0,descending:f.pitch<-.25,sample:0,previous:f.speed,previousV:f.vertical,resistance:0,pass:0,clearance:200};
+}
 export function depart(session,index){
   const p=(session.world?.departures||departures)[index];
   const {f,chase,options}=session;
   if(!(options.soar||options.streets)||options.map!=='taipei'||!p)throw Error('Invalid departure');
   f.reset(p);
   Object.assign(f,{takeoff:1,speed:p.speed,throttle:p.speed,pitch:p.pitch,vertical:Math.sin(p.pitch)*p.speed});
-  f.flow={left:0,right:0,ceiling:0,ground:0,pressure:0,lean:0,pull:0,acceleration:0,
-    bankArm:0,liftArm:0,descending:p.pitch<-.25,sample:0,previous:p.speed,previousV:f.vertical,resistance:0,pass:0,clearance:200};
+  f.flow=airflow(f);
   chase.heading=p.yaw;chase.bank=0;chase.pitch=p.pitch;chase.reset=true;
   options.departure=index;
 }
@@ -23,7 +27,7 @@ export function depart(session,index){
 // The pressure field is examined along both shoulders, above the rider and
 // below the feet. Off-axis objects shift the filtered wind toward the nearer ear.
 export function senseAir(f,dt){
-  const a=f.flow;
+  const a=f.flow||f.breeze;
   const delta=(f.speed-a.previous)/dt, rise=(f.vertical-a.previousV)/dt;
   a.previous=f.speed;a.previousV=f.vertical;
   a.acceleration=damp(a.acceleration,clamp(delta/82,-1,1),4,dt);
@@ -37,7 +41,7 @@ export function senseAir(f,dt){
   a.liftArm=damp(a.liftArm,lift,lift>a.liftArm?10.7:4.4,dt);
   a.sample-=dt;
   if(a.sample<=0){
-    a.sample=clamp(3.8/Math.max(20,f.speed),1/90,.075);
+    a.sample=clamp(3.8/Math.max(20,f.speed),f.flow?1/90:1/36,.075);
     const sin=Math.sin(f.track),cos=Math.cos(f.track);
     const x=f.x+sin*3,z=f.z-cos*3,w=f.world;
     const near=(dx,dy,dz,steps)=>{
@@ -98,7 +102,7 @@ export function glide(f,input,dt){
 
 // These values drive both the real-time graph and the deterministic capture mix.
 export function airMix(f){
-  const a=f.flow;
+  const a=f.flow||f.breeze;
   const pace=Math.sqrt(clamp(f.speed/238));
   const rush=clamp(-f.vertical/95);
   const low=clamp(a.pressure),turn=clamp(Math.abs(a.lean));

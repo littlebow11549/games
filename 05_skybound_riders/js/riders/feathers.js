@@ -17,27 +17,34 @@ const trim=paint(0xffecc2,.48,.06,.16);
 
 // Sculpted camber, tapered vanes, a split at the tip and a central shaft.
 function plume(r,bone,s,i,mat,x0,y0,z0,length,width,curve,center,detail) {
-  const n=detail && r.high ? 10 : r.low ? 5 : 7;
+  const n=detail?(r.high?12:r.low?7:9):(r.high?7:r.low?4:6);
   const cols=r.high && detail?6:4;
   function point(u,t) {
     const q=u*2-1, a=PI*t;
     // Retain a broad, soft vane across most of the shaft. The outer
     // flight feathers taper further, the coverts close with a rounded tip.
-    const tip = Math.max(0,1-t*t)**(detail ? .74 : .46);
-    const bulge = (.28+.91*sin(PI*(.065+.685*t)**.86))*tip;
+    const tip = Math.max(0,1-t*t)**(detail ? .62 : .43);
+    const vane=.33+.84*sin(PI*(.13+.584*t)**.92);
+    // The root disappears beneath the preceding fan. Feather the exposed
+    // rim so the folded wing never presents a stack of straight cut edges.
+    const root=.24+.76*smooth(clamp(t/.21));
+    const bulge=vane*tip*root;
     const split=r.low||t<.5 ? 0 : .073*width*bulge*q*sin(17*t+i*.74);
-    const thickness=.203*width*(1-t*t);
-    const arch=sin(a)*width*.27;
-    const x=x0+curve*t*t+(q*.96-.08)*width*bulge+split;
-    const y=y0+arch-(q*q+.18*q)*thickness-.036*t*t-.035*t*t*t*width;
-    const z=z0+t*length-.079*width*Math.abs(q)*sin(a);
+    const thickness=.247*width*(1-t*t)*root;
+    const arch=sin(a)*width*(.32+.08*sin(i*2.7));
+    const rake=curve*t*t-.18*curve*sin(a);
+    const x=x0+rake+(q*.96-.09)*width*bulge+split;
+    const twist=q*t*width*(.127+.13*cos(i*1.8));
+    const curl=detail?.054*sin(i*1.72)+.063*sin(i*.81):.017*cos(i);
+    const y=y0+arch-(q*q+.18*q)*thickness+twist*bulge-.052*t*t+curl*t*t*t;
+    const z=z0+t*length+width*(.09*q*q*(1-root)-.116*Math.abs(q)*sin(a)-.15*q*q*t*bulge);
     // Layered occlusion at the roots and a soft ridge along the shaft
     // survive the mobile mesh even where individual barbs are subpixel.
     const ridge=1-Math.abs(q);
-    const value=(.45+.53*t+.09*cos(i*2.17))*(1-.5*q*q+.21*ridge**4);
+    const value=(.69+.35*t+.051*cos(i*2.17))*(1-.31*q*q+.17*ridge**4);
     return [x*s,y,z,value];
   }
-  r.patch(bone,mat,cols,n,point,s>0);
+  r.patch(bone,mat,cols,n,point,s>0,2);
   if (!detail || r.low) return;
   const path=[];
   for(let j=0;j<=n;j++) {
@@ -62,24 +69,25 @@ function plume(r,bone,s,i,mat,x0,y0,z0,length,width,curve,center,detail) {
 function feathers(r,bone,s,i,p) {
   const outer = p>.69;
   const curl = .011 + .218*p*p;
-  const size = .923+.621*p-.083*sin(PI*p)+.075*sin(i*3.4);
-  const width = (.179+.095*p)*(r.low?1.29:1);
+  const size = .886+.555*p-.095*sin(PI*p)+.096*sin(i*2.47+.8);
+  const stagger=.044*cos(i*1.79);
+  const width = (.184+.088*p)*(r.low?1.21:1);
   let height= .015*sin(i*2.34);
   // Primary and secondary flight feathers.
   plume(r,bone,s,i,i%3===0?down:primaries,0,height,-.041,size,width,curl,
     i%3===0?highlight:ivory,true);
-  height+=.048;
-  plume(r,bone,s,i+1,down,.043,height,.006,size*.761,width*.857,curl*.66,
+  height+=.058;
+  plume(r,bone,s,i+1,down,.043,height,.006,size*.762+stagger,width*.923,curl*.66,
     outer?trim:highlight,false);
   // Overlapping, shorter coverts.
   height+=.046;
-  plume(r,bone,s,i,linen,0,height,-.076,size*.599,width*.886,curl*.46,
+  plume(r,bone,s,i,linen,0,height,-.076,size*.563-stagger,width*.924,curl*.46,
     ivory,false);
   if(!r.low) {
     plume(r,bone,s,i+2,pearl,.078,height+.022,.025,size*.397,width*.613,curl*.31,
       ivory,false);
   }
-  plume(r,bone,s,i+3,ivory,-.017,height+.053,-.104,size*.41,width*.799,
+  plume(r,bone,s,i+3,ivory,-.017,height+.053,-.104,size*.388+stagger,width*.834,
     -.041,highlight,false);
   if (i%2===0 || r.high) {
     plume(r,bone,s,i+4,linen,.032,height+.084,-.12,size*.323,width*.706,
@@ -99,15 +107,18 @@ function cover(r,bones,s) {
   const rows=(count-1)*2;
   r.patch(bones[0],down,8,rows,(u,v)=>{
     const a=u*2*PI, taper=1-.55*v*v;
-    return [0,(.079+.083*sin(a))*taper,(.046+.167*cos(a))*taper,
+    return [0,(.046+.123*sin(a))*taper,(.057+.193*cos(a))*taper,
       .74+.12*sin(a)+.086*sin(11*PI*v),...leading(v)];
   },s<0);
   for(let i=0;i<count;i++) {
     const p=i/(count-1);
     plume(r,bones[i],s,i,linen,.009,.169,-.111,.446,.169,
       .122*(1-p*.43),highlight,false);
-    if (!r.low) plume(r,bones[i],s,i,linen,.046,.011,-.123,.365,.184,
-      .09,linen,false);
+    // The underside remains visible in the folded pose.
+    plume(r,bones[i],s,i,pearl,.028,-.045,-.142+.036*sin(i*3.16+.4),.591+.063*sin(i*2.13),.169,
+      .032,linen,false);
+    if(!r.low||i%2===0)plume(r,bones[i],s,i,linen,.019,-.064,-.15,
+      .364+.066*cos(i*2.5),.146,-.017,linen,false);
   }
 }
 
@@ -146,20 +157,21 @@ export function wings(r,h) {
         const p=i/(bones.length-1), bone=bones[i];
         const lift=smooth(clamp((open-.23*p)/.77));
         const sweep=mix(1,fold,lift);
-        const spread=.139+(1.647+.21*power)*p;
+        const spread=.139+(1.583+.21*power)*p;
         const bank=turn*s;
-        const dip=wave*.028*sin(time*5.29-p*2.7);
+        const dip=wave*.032*sin(time*4.38-p*3.4);
+        const lag=wave*.061*sin(time*2.34-p*1.97);
         bone.position.set(
-          s*mix(spread,.112+.249*p,sweep),
-          mix(.051+.497*sin(2.4*p)+.074*p*p+.111*stroke*p+.37*power*p*p,
-            .023+.346*sin(2.34*p),sweep)+dip*p,
-          mix(.014-.252*sin(3.31*p)+p*.083,.096+.16*p,sweep)+p*bank*.066
+          s*mix(spread,.083+.264*p+.054*sin(p*PI),sweep),
+          mix(.043+.51*sin(2.84*p)+.216*p*p+.15*stroke*p+.35*power*p*p+lag*p,
+            .079+.437*sin(2.97*p),sweep)+dip*p,
+          mix(.014-.252*sin(3.31*p)+p*.083,.09+.344*p,sweep)+p*bank*.066
         );
-        const reach=.107+.736*p**1.73;
-        const flex=(.11+.19*stroke)*p+dip*2;
+        const reach=.093+.789*p**1.72;
+        const flex=(.11+.19*stroke)*p+dip*1.42-lag*p;
         bone.rotation.set(
-          mix(.377-.157*p+flex,1.298+.17*p,sweep)+impact*.153,
-          s*mix(reach,.063-.137*p,sweep)-turn*.111,
+          mix(.428-.259*p+flex,1.257+.195*p,sweep)+impact*.153,
+          s*mix(reach,.052-.214*p,sweep)-turn*.111,
           s*(.173*cos(PI*p)-.17*p+flex*.78)-bank*.13,
           'YXZ'
         );

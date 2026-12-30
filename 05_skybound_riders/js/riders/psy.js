@@ -11,7 +11,9 @@ const platinum=[
   paint(0x5a5366,.61,.12,.121),paint(0x9b98a8,.57,.09,.17),
   paint(0x7a7787,.58,.05,.17),paint(0xb6b3bd,.53,.12,.22)
 ];
+for(const pigment of platinum)pigment.weave=1;
 const wool=paint(0x28233e,.74,.06,.11);
+wool.weave=7;
 const rib=paint(0x15131d,.78,.01);
 const seam=paint(0x413e4d,.63,.08);
 const leather=paint(0xf5efdf,.48,.07,.148);
@@ -29,13 +31,14 @@ const flare=paint(0xde97ff,.31,.07,2.06);
 function curls(r,head) {
   // The hairline drops behind the ears. Fade from exposed dark roots at the
   // temples through cool grey undercuts to closely curled silver tips.
-  const trim=paint(0x463d47,.77);
+  const trim=paint(0x524756,.77);
+  trim.weave=1;
   r.patch(head,trim,r.n*2,9,(u,v)=>{
     const a=u*TAU, front=cos(a);
-    const dip=front>0 ? -.206+.46*front : -.206+.672*front;
+    const dip=front>0 ? -.206+.46*front : -.216+.642*front+.021*sin(15*a);
     const b=dip+(PI/2-dip)*v;
     return [.086*cos(b)*sin(a),.039+.119*sin(b),.012-.109*cos(b)*cos(a),
-      .274+.7*(1-v)**6+.06*cos(51*a)];
+      .29+.52*(1-v)**4+.08*cos(42*a+v*21)];
   },true);
   r.patch(head,hairSilver[0],r.n*2,7,(u,v)=>{
     const a=u*TAU;
@@ -44,26 +47,26 @@ function curls(r,head) {
     return [.089*cos(h)*sin(a),.065+.106*sin(h),.011-.11*cos(h)*cos(a),
       .31+.69*v];
   },true);
-  const count=r.low?37:r.high?73:54;
-  const steps=r.low?6:r.high?11:8;
+  const count=r.low?33:r.high?70:49;
+  const steps=r.low?8:r.high?15:12;
   for (let i=0;i<count;i++) {
     // Equal-area spiral over the scalp. Each lock grows out of the root
     // shadow and bends into a closed hook, with a tapered silver ridge.
     const t=(i+.5)/count;
     const a=i*2.3999632, wave=sin(17.6*i);
-    const y=1-t*1.056;
+    const y=1-t*1.169;
     const d=sqrt(1-y*y);
     const x=d*sin(a), z=-d*cos(a);
-    const size=(.018+.0038*wave)*(r.low?1.3:r.high?1:1.11);
+    const size=(.0158+.0031*wave)*(r.low?1.3:r.high?1:1.11);
     const height=.061+.092*y+.005*z+.004*wave;
     const path=[];
     for(let j=0;j<=steps;j++) {
       const u=j/steps, arc=(.071+(.656+.371*wave)*u)*TAU+i*.719;
-      const offset=sin(PI*u)*(.025+.011*cos(51*i))+.017*u;
+      const offset=sin(PI*u)*(.02+.009*cos(51*i))+.01*u-.006*(1-u)**6;
       const twist=size*(1-.337*u);
       const tangent=cos(arc)*twist+(.02+.01*wave)*(u-.4);
       const radial=sin(arc)*twist+.009*(u-.5);
-      const w=size*(.184+.668*sin(PI*(.14+.86*u)))*(1-.943*u**2.07);
+      const w=size*(.34+.584*sin(PI*u))*(1-.975*(1-u)**9)*(1-.986*u**2.56);
       path.push([
         x*(.085+offset)+cos(a)*tangent+sin(a)*radial*y,
         height+offset*y-radial*d,
@@ -77,9 +80,22 @@ function curls(r,head) {
       r.stroke(head,hairSilver[1],detail,[1,0,0],4);
     }
   }
+  // The short sides darken into a close fade above the nape. Low, flat
+  // hooks soften the silhouette behind the ears without hiding the jaw.
+  const sidesCount=r.low?11:17;
+  for(let i=0;i<sidesCount;i++) {
+    const a=i/(sidesCount-1)*3.65-.26, t=sin(i*5.31), w=.013+.003*t;
+    const o=sin(a), q=cos(a);
+    const at=(d,y,shift,size)=>[q*d+o*shift,y,.012+o*d*1.15-q*shift,size,size*.59,.56+y*3.9];
+    r.stroke(head,platinum[i%3===0?1:2],[
+      at(.067,.079,0,.0001),at(.084,.082+.009*t,.013,w),
+      at(.097,.069+.011*t,.017,w*1.21),at(.098,.047+.013*t,.006,w*.92),
+      at(.095,.045+.012*t,-.011,w*.49),at(.094,.051+.014*t,-.015,.0001)
+    ],[q,0,o],r.low?4:5);
+  }
   // Larger S-shaped curls fall across one side of the forehead.
   for(let i=0;i<(r.low?4:8);i++) {
-    const t=i/7, side=i%3===0?-1:1;
+    const t=i/(r.low?3:7), side=i%3===0?-1:1;
     const x=-.069+.149*t;
     const y=.018*sin(i*5.11);
     const z=x*x*4;
@@ -89,8 +105,8 @@ function curls(r,head) {
       [x+.019*side,.093+y,-.11+z,.018,.011,.97],
       [x-.004*side,.077+y,-.119+z,.015,.009,.96],
       [x-.009*side,.061+y,-.123+z,.009,.006,.86],
-      [x+.006*side,.047+y,-.119+z,.005,.003],
-      [x+.003*side,.036+y,-.113+z,.0001,.0002]
+      [x+.005*side,.052+y,-.119+z,.005,.003],
+      [x+.012*side,.051+y,-.111+z,.0001,.0002]
     ];
     const wave=r.high?smoothPath(path):path;
     r.stroke(head,platinum[i%2===0?1:2],wave,[1,0,0],r.low?5:7);
@@ -189,7 +205,8 @@ function varsity(r,h) {
       return [x,y,z];
     }
     r.patch(chest,wool,r.low?10:18,rows.length-1,(u,t)=>[
-      ...point(u,t),.91+.098*cos(5*u*PI-3*t)-.15*(1-t)**4
+      ...point(u,t),.91+.098*cos(5*u*PI-3*t)-.15*(1-t)**4,null,0,chest,
+      .5+.5*s*Math.sin((1-u)*PI),1-t
     ],s>0);
     for(const [a,b,mat] of [[0,.042,rib],[.038,.046,seam]]) {
       r.patch(chest,mat,1,rows.length-1,(u,t)=>point(a+(b-a)*u,t,.0026),s>0);

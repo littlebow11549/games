@@ -35,6 +35,15 @@ void main(){
   n.xz=spin*n.xz;
   pigment=species.rgb*incident(n)*data.z;
   if(kind<.5) pigment=vec3(.12,.067,.037)*incident(n);
+  // Warm translucent crowns and cooler lower branches. The rim follows
+  // the key light as the camera turns; trunk and collision stay planted.
+  if(kind>.5){
+    vec3 look=normalize(p-cameraPosition);
+    float veil=max(0.,dot(look,sun));
+    float rim=max(0.,dot(n,sun)*.56+.41)*smoothstep(.39,.97,position.y);
+    pigment+=keyLight*(.087+.63*veil*veil)*rim*(.47+.53*phase);
+    pigment+=species.rgb*vec3(.055,.069,.083);
+  }
   if(kind>.5) pigment*=mix(vec3(.45,.42,.48),vec3(1.),smoothstep(.41,.89,position.y));
   gl_Position=projectionMatrix*mvPosition;
   #include <fog_vertex>
@@ -60,7 +69,13 @@ void main() {
     col*=(.87+.47*corner.y-.17*d)*(.41+.73*fine+.41*coarse);
     #ifdef TAIPEI_SURVEY
       vec3 rainlight=mix(vec3(.014,.04,.047),vec3(.07,.118,.063),phase);
-      col=col*1.92+rainlight*(.24+.67*fine+.58*max(0.,corner.y));
+      col=col*1.49+rainlight*(.25+.61*fine+.49*max(0.,corner.y));
+    #elif defined(TOKYO)
+      float bud=.41*fine+.59*coarse;
+      col*=vec3(.91,.76,.84)*(.61+.78*bud);
+      col+=vec3(.35,.168,.083)*smoothstep(.29,.94,corner.y)*(.39+.56*bud);
+    #elif defined(HOLLYWOOD)
+      col+=vec3(.079,.074,.037)*(.38+.55*coarse+.24*corner.y);
     #endif
   } else if(kind>1.5 && kind<2.5) {
     float strip=fract(corner.y*21.+abs(corner.x)*.5);
@@ -159,7 +174,9 @@ function shadeBatch(ctx,sites) {
     void main(){
       uvShadow=position.xz;
       vec3 p=grove.xyz;
-      vec2 offset=position.xz*vec2(.82,.71)-sun.xz*.37;
+      vec2 back=-normalize(sun.xz);
+      float stretch=mix(1.76,1.03,smoothstep(.05,.38,sun.y));
+      vec2 offset=back*((position.z+.59)*stretch)+vec2(back.y,-back.x)*position.x*.68;
       p.xz+=offset*grove.w*step(abs(p.y-5.),.12);
       p.y+=.052;
       gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
@@ -168,7 +185,9 @@ function shadeBatch(ctx,sites) {
     varying vec2 uvShadow;
     uniform float night;
     void main() {
-      float a=(1.-smoothstep(.0,.93,dot(uvShadow,uvShadow)))*(.66-.42*night);
+      float shade=1.-smoothstep(.06,.98,dot(uvShadow,uvShadow));
+      float root=1.-smoothstep(.0,.26,length(uvShadow-vec2(0.,-.59)));
+      float a=max(shade,root)*(.65-.33*night);
       gl_FragColor=vec4(.014,.023,.033,a);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>

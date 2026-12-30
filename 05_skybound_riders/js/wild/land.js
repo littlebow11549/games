@@ -85,7 +85,7 @@ export function terrainColor(x,y,z,out) {
   let r,l,k;
   if(z<-3200){
     const d=smooth(138,380,y)*.74;
-    r=mix(.69,.47,d); l=mix(.29,.135,d); k=mix(.103,.075,d);
+    r=mix(.82,.54,d); l=mix(.338,.143,d); k=mix(.118,.076,d);
     const stripe=Math.sin(y*.16+a*.76);
     l+=stripe*.028; k+=.015*stripe;
   } else {

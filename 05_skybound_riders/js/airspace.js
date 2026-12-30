@@ -29,7 +29,7 @@ function gemstone(key){
   const sign=new T.Sprite(new T.SpriteMaterial({map:mark(key),transparent:true,depthWrite:false,toneMapped:false}));
   const diamond=new T.Mesh(new T.OctahedronGeometry(1,0),new T.MeshBasicMaterial({color,
     transparent:true,opacity:.83,wireframe:true,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}));
-  diamond.scale.set(7.8,11.6,7.8);
+  diamond.scale.set(6.3,8.9,6.3);
   glow.scale.setScalar(42);sign.scale.setScalar(14);
   glow.renderOrder=2;sign.renderOrder=3;
   root.add(glow,diamond,sign);
@@ -88,9 +88,16 @@ export function makeAirspace(scene,encounters,goals){
       const dist=p.position.distanceTo(camera.position);
       diamond.rotation.y=phase;
       diamond.rotation.z=.19*Math.sin(phase*1.2);
-      sign.scale.setScalar(clamp(.07*dist,8,49));
-      glow.scale.setScalar(clamp(.17*dist,22,119));
-      glow.material.opacity=.74+.16*Math.sin(phase*2);
+      // Make the pickup legible at speed without masking the next arch or
+      // the skyline. A visible 3D crystal remains at the actual contact point.
+      const near=clamp(dist/29);
+      const extent=2*dist*Math.tan(camera.fov*Math.PI/360)*Math.min(1,camera.aspect);
+      sign.scale.setScalar(Math.min(clamp(.065*dist,7,45),extent*.124));
+      sign.material.opacity=.38+near*.59;
+      diamond.material.opacity=.2+.39*near;
+      diamond.scale.set(6.3,8.9,6.3).multiplyScalar(Math.min(1,.0076*extent));
+      glow.scale.setScalar(Math.min(clamp(.13*dist,17,96),extent*.27));
+      glow.material.opacity=near*(.46+.12*Math.sin(phase*2));
     }
     for(const [h,obj] of traffic){
       if(!encounters.traffic.includes(h)){disposeTree(obj.root);traffic.delete(h);}

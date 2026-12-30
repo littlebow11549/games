@@ -93,10 +93,19 @@ vec3 facade(vec3 p, vec3 n, vec2 panel, vec3 tint, float kind, float phase) {
   float farPlane = smoothstep(780.,2540.,length(cameraPosition-p));
   vec3 r = reflect(-viewDir,n);
   vec2 uv = panel + floor(phase * vec2(39.,61.));
+  #ifdef TAIPEI
+    // Stagger office tenants between the eight bamboo modules.
+    if(kind>4.5)uv+=floor((p.y-105.)/40.1)*vec2(11.,7.);
+  #endif
   vec4 t = texture2D(panes, uv*(1./32.));
   float sheen = max(0.,1.-abs(dot(viewDir,n)));
   float cloud = texture2D(panes,r.xz*.019+r.y*.005).a;
   vec3 sky = mix(horizon,zenith,smoothstep(-.11,.43,r.y));
+  // Folded window bays catch stripes of skylight on alternate panels.
+  // Perspective narrows the variation to the horizon at grazing angles.
+  float bay=fract(floor(panel.x*.5)*.618+phase);
+  float exposure=smoothstep(.0,.39,abs(dot(n,viewDir)));
+  sky*=.75+.26*exposure+.18*bay;
   sky *= .86+cloud*.24;
   float hot = max(0.,dot(r,sun));
   float soft = hot*hot; soft *= soft; soft *= soft; soft *= soft;
@@ -143,21 +152,48 @@ vec3 facade(vec3 p, vec3 n, vec2 panel, vec3 tint, float kind, float phase) {
       float flood=exp(-rise*4.6);
       float rib=1.-smoothstep(.035,.094,abs(fract(panel.x*.25)-.5));
       vec3 turquoise=vec3(.025,.71,.63);
-      body=glass*.29+vec3(.008,.026,.034)+(.037+.33*flood)*turquoise*t.b;
-      body+=turquoise*(.031*reveal.y+.33*flood+.09*rib)*(.21+.79*t.b);
-      body+=vec3(1.,.68,.19)*t.r*.91;
+      body=glass*.43+vec3(.014,.029,.04)+(.018+.108*flood)*turquoise*t.b;
+      body+=turquoise*(.036*reveal.y+.103*flood+.067*rib)*(.21+.79*t.b);
+      body+=vec3(1.,.68,.19)*t.r*.66;
       if(kind>4.5){
         float mullion=smoothstep(.4-aa.x,.5+aa.x,cell.x);
         float shade=smoothstep(.23-aa.y,.35+aa.y,cell.y);
-        vec3 jadeGlass=mix(vec3(.011,.058,.068),vec3(.028,.148,.153),t.b);
-        jadeGlass+=glass*.51+sky*.06+turquoise*flood*.16;
-        jadeGlass+=lights*.86*(1.-shade);
-        body=mix(jadeGlass,vec3(.021,.056,.059),.54*shade+.34*mullion);
+        // The sloping curtain wall reflects the city below a moving skyline
+        // and pale blue sky above it. Both track the actual eye and tower
+        // normal, so the wraparound glazing changes as the rider banks.
+        float cap=smoothstep(.63,.87,rise);
+        float crest=texture2D(panes,vec2(floor((r.x-r.z)*36.)+.5,86.5)/512.).a;
+        float opening=smoothstep(-.12,.105,r.y+p.y*.00191-.25*crest);
+        float facet=.5+.5*dot(n,vec3(-.92,0.,.39));
+        vec3 tintSky=mix(vec3(.058,.211,.269),vec3(.28,.382,.418),facet);
+        vec3 reflected=mix(vec3(.008,.028,.046)+vec3(.039,.064,.062)*crest,tintSky,opening);
+        float skyBand=1.-smoothstep(.016,.119,abs(r.y+.00158*p.y-.22*crest));
+        reflected+=vec3(.38,.191,.051)*skyBand*(.19+.76*facet);
+        vec3 jadeGlass=reflected*(.35+.59*t.b+.13*bay)+min(glass,vec3(.67,.79,.83))*.34;
+        jadeGlass+=vec3(.012,.115,.099)*(.12+.42*flood+.53*facet);
+        jadeGlass*=1.-.59*cap;
+        jadeGlass+=lights*(.57+.41*facet)*(1.-shade);
+        vec3 steel=mix(vec3(.012,.03,.043),vec3(.17,.22,.199),.47*facet+.17*opening);
+        body=mix(jadeGlass,steel,.61*shade+.31*mullion);
+        body+=vec3(.11,.078,.031)*flood*(.4+facet);
       }
     } else {
       body*=vec3(.78,.834,.92);
       body+=vec3(1.,.48,.085)*t.r*window*(.12+.69*phase);
     }
+  #endif
+  #ifdef TOKYO
+    // Light from the bay reflects across the upper storeys, leaving the
+    // street in cooler shade. Occasional ceramic piers break up the glass.
+    float blueTop=smoothstep(16.,162.,p.y);
+    vec3 ceramic=mix(vec3(.213,.19,.17),vec3(.26,.34,.43),phase);
+    float pier=(1.-smoothstep(.028,.063+.09*aa.x,abs(fract(panel.x*.2)-.5)))*step(.46,phase);
+    body=mix(body,ceramic*(.34+.53*blueTop),pier*.82);
+    body+=vec3(.035,.079,.119)*blueTop*t.b+vec3(.069,.038,.026)*ambient;
+  #endif
+  #ifdef HOLLYWOOD
+    body+=vec3(.094,.065,.069)*ambient*t.b;
+    body+=vec3(.13,.066,.028)*max(0.,dot(sun,n))*reveal.y;
   #endif
   #ifdef SHANGHAI
     if(kind>4.5) {
@@ -172,8 +208,14 @@ vec3 facade(vec3 p, vec3 n, vec2 panel, vec3 tint, float kind, float phase) {
       body+=skyLED*(.12+.14*t.b+.63*smoothstep(.90,.95,h))*reveal.y;
       body+=vec3(1.,.42,.07)*band*.34;
     } else {
-      body*=vec3(.76,.79,1.08);
-      body+=vec3(.022,.038,.083)*t.b;
+      // Patchy occupancy, unlit mechanical belts and cool skylight make
+      // individual office towers read as different depths along the Bund.
+      float floorBand=abs(fract((panel.y+phase*15.)/10.)-.5);
+      float tenancy=.18+.52*fract(phase*13.77)+.2*smoothstep(.04,.21,floorBand);
+      vec3 wash=mix(vec3(.069,.017,.126),vec3(.005,.067,.144),phase);
+      body*=vec3(.69,.75,.98)*tenancy;
+      body+=wash*t.b*(.22+.64*ambient);
+      body*=.53+.47*smoothstep(.024,.085,floorBand);
     }
   #endif
   vec3 haze = horizon*(.048+.16*max(n.y,0.)) + zenith*.157;

@@ -30,15 +30,32 @@ const sound=new AudioBus(settings);
 const playing=()=>state.page==='flight'&&!!state.session;
 const controller=new Controller(flight,playing,pause);
 const tick=1/90;
-let renderer,hud;
+let renderer,hud,studio;
 let due=0,frame=0,last=0,buffer=0,scale=1,painted=0,windowStart=0;
-let frozen=false,epoch=0;
+let frozen=false,epoch=0,pending;
 let resizePending=false;
 const history=[];
 const samples=[];
 const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
 
+async function inspectRider(room){
+  // A quick Back while the modules or atlases are downloading must not
+  // resurrect the old rider, or gain ownership of a live flight.
+  try{
+    const [{createRenderer},{openStudio}]=await Promise.all([import('./engine.js?v=r51'),import('./studio.js?v=r52')]);
+    if(!room.isConnected)return;
+    renderer??=createRenderer(canvas);
+    studio=openStudio(renderer,room,pick.id,settings);
+    await studio.ready;
+  }catch(error){
+    if(!room.isConnected)return;
+    console.warn(error);
+    studio?.dispose();studio=null;
+    room.querySelector('.studio-wait').textContent=translate(settings.lang,'studioError');
+  }
+}
 function paint(){
+  if(studio){studio.dispose();studio=null;}
   const {page,session}=state;
   app.classList.toggle('flying',!!session && page!=='loading');
   app.dataset.page=page;
@@ -52,6 +69,10 @@ function paint(){
     dataLink.textContent=settings.lang==='ja'?'地図データ':settings.lang==='en'?'Map data':'圖資下載';
   }
   menu.innerHTML=screen(state);
+  if(page==='studio'){
+    menu.querySelector('.orbit-space').focus({preventScroll:true});
+    inspectRider(menu.querySelector('.studio'));
+  }
 }
 function show(page){
   state.page=page;
@@ -62,8 +83,13 @@ function dialog(page){
   show(page);
 }
 function back(){
-  if(state.page==='pause')resume();
-  else if(['settings','help'].includes(state.page))show(history.pop()||'main');
+  if(state.page==='loading')changeScene();
+  else if(state.page==='pause')resume();
+  else if(['settings','help','studio','board'].includes(state.page)){
+    const orbit=state.page==='studio';
+    show(history.pop()||'main');
+    if(orbit)menu.querySelector('.studio-open')?.focus({preventScroll:true});
+  }
   else if(state.page==='result')changeScene();
   else if(!playing() && state.page!=='loading')show(({maps:'riders',riders:'modes',board:'modes'})[state.page]||'main');
 }
@@ -117,6 +143,9 @@ app.addEventListener('click',e=>{
     case 'skip':case 'main':dispose();show('main');break;
     case 'exit':location.assign('../?game=skybound-riders');break;
     case 'riders':case 'modes':case 'maps':show(act);break;
+    case 'studio':dialog('studio');break;
+    case 'pose':studio?.pose(id);break;
+    case 'inspect':studio?.inspect();break;
     case 'settings':dialog('settings');break;
     case 'controls':dialog('help');break;
     case 'motion':settings.reduced=!settings.reduced;save();paint();break;
@@ -124,8 +153,9 @@ app.addEventListener('click',e=>{
     case 'full':
       (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});
       break;
+    case 'ranking':state.board=records(storage);state.tab=pick.mode;dialog('board');break;
     case 'mode':
-      if(id==='rank'){state.board=records(storage);state.tab=pick.mode;show('board');}
+      if(id==='rank'){state.board=records(storage);state.tab=pick.mode;dialog('board');}
       else{pick.mode=id;show('riders');}
       break;
     case 'tab':state.tab=id;paint();break;
@@ -142,7 +172,10 @@ app.addEventListener('click',e=>{
     case 'changeScene':changeScene();break;
   }
 });
-document.addEventListener('fullscreenchange',()=>{if(!playing())paint();});
+// The gallery and live session own their camera during a viewport change.
+document.addEventListener('fullscreenchange',()=>{
+  if(!playing()&&state.page!=='studio'&&state.page!=='loading')paint();
+});
 window.addEventListener('keydown',e=>{
   if(e.defaultPrevented || e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
   if(playing()&&e.code==='KeyF'){e.preventDefault();state.session.f.castSkill();return;}
@@ -206,7 +239,7 @@ function resume(){
     hud=new Hud(flight,settings,pick.mode);hud.lang=settings.lang;
   }
   hud.setView(settings.view);
-  sound.start(pick.id,!!s.f.flow);
+  sound.start(pick.id,!!(s.f.flow||s.f.breeze));
   show('flight');
   hud.render(s);
   if(document.hidden){pause();return;}
@@ -222,6 +255,7 @@ function finish(){
 }
 function dispose(){
   epoch++;
+  pending?.abort();pending=null;
   cancelAnimationFrame(frame);controller.clear();sound.stop();history.length=0;
   state.session?.dispose();state.session=null;hud=null;
   flight.replaceChildren();flight.hidden=true;state.waypoint='';
@@ -231,6 +265,8 @@ async function launch(){
   if(state.page==='loading')return;
   dispose();show('loading');
   const id=epoch;
+  pending=new AbortController();
+  const {signal}=pending;
   sound.preload();
   const options={...pick,streets:pick.map==='taipei',view:settings.view,quality:settings.quality,reduced:settings.reduced,
     seed:dev?45291:crypto.getRandomValues(new Uint32Array(1))[0]};
@@ -238,19 +274,31 @@ async function launch(){
     const js=import('./engine.js?v=r51');
     await nextFrame();await nextFrame();
     const {createRenderer,createSession}=await js;
+    if(id!==epoch)return;
     if(!renderer)renderer=createRenderer(canvas);
-    const s=await createSession(renderer,options,emit);
+    const progress=value=>{
+      if(id!==epoch)return;
+      const indicator=menu.querySelector('progress');
+      if(indicator)indicator.value=value;
+    };
+    progress(1);
+    const s=await createSession(renderer,options,emit,{signal,progress});
     if(id!==epoch){s.dispose();return;}
+    pending=null;
     state.session=s;
     storage.write(riderKey,options.id);
     if(dev)window.review3D=s.review;
     buffer=0;scale=1;resizePending=false;samples.length=0;
+    progress(5);
+    await nextFrame();
+    if(id!==epoch)return;
     s.draw(0);
+    progress(6);
     await nextFrame();
     if(id!==epoch)return;
     resume();
     if(playing())sound.play('launch');
-  }catch(err){failure(err);}
+  }catch(err){if(id===epoch)failure(err);}
 }
 function failure(err){
   console.error(err);

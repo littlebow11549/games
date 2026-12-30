@@ -2,6 +2,7 @@ import * as T from '../../vendor/three/three.module.js';
 import { RADIUS, heightAt, wildSpawns, wildSpawn } from './land.js';
 import { buildSurface } from './tiles.js?v=r51';
 import { loadFoliage,makeForest } from './forest.js';
+import { woodland } from './woodland.js';
 import { Stands } from './stands.js';
 import { makeFalls } from './waterfall.js';
 import { makeRocks } from './rocks.js?v=r51';
@@ -21,21 +22,22 @@ export function makeWilderness(quality,key,weather){
 export function createWild(quality,sky,key='dunes'){
   const land=makeWilderness(quality,key,sky.weather);
   const {root,spawn,places,rocks,stands}=land;
-  const surface=buildSurface(quality,sky.weather,sky.sun);
+  const treeShade=woodland(sky.sun);
+  const surface=buildSurface(quality,sky.weather,sky.sun,treeShade,rocks.shade);
   root.add(surface.root);
   const waterfall=makeFalls(root,quality,sky.weather);
   let forest,pending,disposed=false,retryAfter=0;
   function plant(){
     if(!pending)pending=loadFoliage().then(maps=>{
       if(disposed){maps.forEach(m=>m.dispose());return;}
-      forest=makeForest(root,quality,maps,stands);
+      forest=makeForest(root,quality,maps,stands,treeShade);
     });
     return pending;
   }
   function update(state){
     const {x,z}=state;
-    surface.update(x,z);
-    rocks.update(x,z);
+    surface.update(x,z,state);
+    rocks.update(x,z,state.camera,surface.floor);
     waterfall.update(state);
     if(forest)forest.update(state);
     else if(z> -6650&&!pending&&performance.now()>=retryAfter){
@@ -47,6 +49,6 @@ export function createWild(quality,sky,key='dunes'){
     root,spawn,radius:RADIUS,heightAt,places,update,
     get ready(){return pending;},get forest(){return forest;},
     probe:land.probe,
-    dispose(){disposed=true;waterfall.dispose();forest?.dispose();surface.dispose();land.dispose();}
+    dispose(){disposed=true;waterfall.dispose();forest?.dispose();treeShade.dispose();surface.dispose();land.dispose();}
   };
 }

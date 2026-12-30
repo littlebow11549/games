@@ -26,7 +26,7 @@ export class Chase {
     // let the horizon slowly settle as the rider clears a roof or a bridge.
     const dive=smooth(12,94,-f.vertical);
     const skim=(1-smooth(9,135,f.alt))*smooth(32,155,f.speed);
-    const wind=reduced?0:clamp(.54*dive+.37*skim+.23*(f.flow?.pass||0));
+    const wind=reduced?0:clamp(.54*dive+.37*skim+.23*((f.flow||f.breeze)?.pass||0));
     this.wind=this.reset?wind:damp(this.wind,wind,wind>this.wind?4:2.1,dt);
     const widen=(f.boost*.65+speed*.35)*slow+this.wind*.61;
     const narrow=smooth(1.24,.54,camera.aspect);
@@ -34,7 +34,12 @@ export class Chase {
     // Pull back from the rider as the skyline opens up. Leave head cameras
     // and reduced-motion flights free of the introductory dolly.
     const launch=f.flow&&!reduced?1-smooth(0,1.65,t):0;
-    const zoom=mix(.77,1,level)*f.stats.range*(1+.20*widen)*spread*(1-.22*launch);
+    // Fit each silhouette instead of shrinking all riders to the widest wings.
+    // The extra clearance at launch keeps outstretched tips inside the phone.
+    const wide=f.id==='pilot'||f.id==='angel';
+    const approach=wide?.938:f.id==='blade'?.828:.787;
+    const zoom=mix(.77,1,level)*f.stats.range*(1+.17*widen)*spread*
+      mix(1,approach,smooth(.38,1,level))*(1-(wide?.118:.193)*launch);
     this.range=this.reset?zoom:damp(this.range,zoom,4.6,dt);
     this.heading+=angleDiff(f.yaw,this.heading)*(1-Math.exp(-dt*(reduced?12:6)));
     this.pitch=damp(this.pitch,f.pitch*(reduced?.66:.79),5.6,dt);
@@ -120,7 +125,7 @@ export class Chase {
     target.x+=shake*Math.sin(f.time*77);
     target.y+=shake*Math.cos(f.time*68);
     camera.position.copy(target);
-    const flow=f.flow;
+    const flow=f.flow||f.breeze;
     const glide=flow&&first;
     // Gentle dip at height reveals the street below. Ease to level at bridge height.
     const liftGaze=glide?(reduced?0:flow.pull*.031-flow.acceleration*.014):0;

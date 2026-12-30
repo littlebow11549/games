@@ -175,9 +175,33 @@ void main(){
   #ifdef HOLLYWOOD
     float hills = smoothstep(14.,88.,p.y);
     float brush = smoothstep(.48,.88,b*.51+canopy*.49);
-    vec3 warmRock = vec3(.125,.041,.012)*(.22+.45*a+.12*b);
-    col=mix(col, warmRock, hills*brush*.49);
-    col+=vec3(.156,.043,.007)*smoothstep(-.24,.43,dot(n,sun))*hills;
+    // Dry chaparral collects along contours, not square parcels. Broad
+    // gold streaks follow the exposed slopes; gullies retain blue skylight.
+    float direct=smoothstep(-.13,.57,dot(n,sun)+.22*(b-.5));
+    float scrub=smoothstep(.44,.64,canopy*.52+b*.33+a*.15)*hills;
+    vec3 oak=mix(vec3(.046,.055,.04),vec3(.218,.18,.063),direct);
+    vec3 shale=mix(vec3(.093,.065,.061),vec3(.51,.193,.043),direct);
+    col=mix(col,shale*(.34+.69*a+.21*b),hills*(.34+.29*brush));
+    col=mix(col,oak*(.38+.73*a+.27*canopy),.89*scrub);
+    col+=vec3(.039,.032,.057)*hills+vec3(.26,.095,.024)*direct*hills*(1.-.74*scrub);
+    // Cut driveways and garden hedging in the flat residential plots.
+    vec2 parcel=p.xz/vec2(38.,50.67);
+    float yard=grain((floor(parcel)+.5)/512.);
+    vec2 plot=abs(fract(parcel)-.5)*vec2(38.,50.67);
+    float lawn=smoothstep(.32,.62,b*.42+a*.18+yard*.4);
+    float access=(1.-smoothstep(1.37,2.15+aa,abs(plot.x-11.4)))*smoothstep(12.,21.,plot.y);
+    float hedge=line(min(plot.x,plot.y),1.1,aa)*smoothstep(.49,.69,canopy);
+    float backyard=urban*(1.-curb);
+    col+=vec3(.039,.038,.033)*urban*(1.-.68*road);
+    col=mix(col,vec3(.064,.104,.051)*(.38+.84*canopy),backyard*(.55*lawn+.23*hedge));
+    col+=vec3(.049,.037,.031)*backyard*access*step(.7,yard);
+    col+=vec3(.48,.22,.068)*road*line(abs(d-7.3),1.2,aa)*(.19+.4*a);
+    float crosswalk=line(abs(max(q.x,q.y)-10.),1.9,aa)*road*line(abs(fract(d/1.6)-.5),.2,aa*.23);
+    col+=vec3(.13,.113,.098)*crosswalk;
+    // A staggered row of amber lamps on the sidewalk.
+    float lightPool=length(vec2(d-9.4,32.*(fract(along/32.)-.5)));
+    col+=vec3(.171,.061,.023)*(1.-smoothstep(.24,8.4,lightPool))*urban*(.14+.83*canopy);
+    col=mix(col,vec3(.46,.212,.155),smoothstep(310.,2360.,length(cameraPosition-p))*.26);
   #endif
   #ifdef TAIPEI
     float hill = smoothstep(26.,203.,p.y);
@@ -186,6 +210,23 @@ void main(){
     col = mix(col, silhouette+vec3(.036,.058,.089)*mist*b,hill);
     float towns = smoothstep(.84,.98,grain(p.xz*.000194))*smoothstep(.53,.65,b);
     col += vec3(.56,.21,.036)*towns*hill*(1.-smoothstep(164.,380.,p.y));
+  #endif
+  #ifdef SHANGHAI
+    vec2 levee=p.xz-vec2(27.,130.);
+    float plaza=1.-smoothstep(80.,378.,length(levee));
+    vec2 grid=abs(fract((levee*mat2(.86,.51,-.51,.86))/31.)-.5);
+    float inlay=line(min(grid.x,grid.y)*31.,.57,aa);
+    float pool=length(vec2(d-9.4,32.*(fract(along/32.)-.5)));
+    float blocks=1.-smoothstep(.2,.82,canopy);
+    col+=vec3(.018,.024,.074)*(.28+.74*a)*urban;
+    col+=vec3(.163,.084,.171)*plaza*(.09+inlay*.49);
+    col+=vec3(.024,.042,.093)*smoothstep(0.,4.,p.y)*(.24+.42*a);
+    col*=1.-.49*blocks;
+    // The public river walk continues behind the line of street lamps.
+    float huangpuX=791.-265.*sin(p.x*.00143)+330.*sin(p.x*.00056+.28)-188.*sin(p.x*.00178-.65);
+    float quay=abs(p.z-(huangpuX-394.));
+    col+=vec3(.147,.071,.023)*line(quay,8.,aa);
+    col+=vec3(.65,.258,.075)*(1.-smoothstep(.5,16.,pool))*smoothstep(0.,5.,p.y);
   #endif
   #ifdef TOKYO
     float haze = smoothstep(18.,118.,p.y)*(1.-smoothstep(440.,865.,p.y+b*142.));

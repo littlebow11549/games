@@ -45,6 +45,33 @@ void main(){
     col *= light + mode*(.36+.97*night);
     col += keyLight * highlight * (.18+.05*mode);
     col *= .73+.27*smoothstep(0.,32.,p.y);
+    #ifdef TOKYO
+      // A lacquered steel truss is warm at the sun-facing flange, cooler
+      // in the shade of a cross member. Keep the luminous mast lamps clear.
+      float truss=step(.36,vTint.r)*step(vTint.g,.165)*step(mode,.8);
+      float reflectedSky=smoothstep(-.38,.28,reflect(normalize(p-cameraPosition),n).y);
+      float facing=max(0.,dot(n,sun));
+      col*=1.-truss*(.4-.31*facing);
+      col+=vec3(.092,.061,.05)*truss*reflectedSky;
+    #endif
+    #ifdef TAMSUI_DECK
+      // Coordinates in the axes of the Zhongxiao beams. Vertical streaks
+      // darken the concrete joints and the waterline, while reflected light
+      // washes the lower flanges between transverse members.
+      vec2 span=mat2(.85356,-.52103,.52103,.85356)*(p.xz+vec2(2493.,910.));
+      vec2 uv=mix(vec2(span.x+span.y*.32,p.y),span*vec2(1.91,6.74),abs(n.y));
+      float stain=texture2D(panes,uv*vec2(.007,.0016)).a;
+      float joints=abs(fract(span.x/13.94+.5)-.5);
+      float grime=1.-smoothstep(.001,.014+fwidth(joints),joints);
+      float wet=1.-smoothstep(1.2,3.85,p.y+stain*.78);
+      float soffit=1.-smoothstep(19.75,20.68,p.y);
+      float wash=1.-smoothstep(.4,4.9,abs(abs(span.y)-9.9));
+      float pool=1.-smoothstep(.08,.45,abs(fract(span.x/27.89)-.5));
+      col*=1.-(.43*wet+.29*grime+.29*(.5-stain))*step(mode,.74);
+      col+=vec3(.031,.048,.077)*soffit*(.36+.43*stain);
+      col+=mix(vec3(.93,.33,.085),vec3(.29,.58,.81),step(0.,span.y))*wash*pool*soffit*.24;
+      col+=vec3(.34,.136,.044)*smoothstep(28.,36.,p.y)*(.58+.42*stain);
+    #endif
   }
   gl_FragColor = vec4(col,1.);
   ${finish}
@@ -150,7 +177,7 @@ export function architecture({root,mat,lights}, name) {
   function light(x,y,z,size,paint) {
     lights.push([x,y,z,size,paint,0]);
   }
-  function finishMesh() {
+  function finishMesh(options) {
     if(!idx.length) return;
     const geo = new T.BufferGeometry();
     geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));
@@ -159,7 +186,7 @@ export function architecture({root,mat,lights}, name) {
     geo.setAttribute('tint',new T.Float32BufferAttribute(tint,4));
     geo.setIndex(idx);
     geo.computeBoundingSphere();
-    const mesh = new T.Mesh(geo,mat.shader(name,vert,frag));
+    const mesh = new T.Mesh(geo,mat.shader(name,vert,frag,options));
     mesh.name = name;
     root.add(mesh);
     return mesh;

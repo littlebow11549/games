@@ -4,7 +4,7 @@ import {abilities} from './abilities.js';
 import {icon} from './icons.js?v=r51';
 import {translate,langs} from './i18n.js?v=r51';
 
-const logo=lang=>'../assets/runtime/pic/stage/skybound-riders_logo_'+(lang==='zh-Hant'?'zh':lang)+'.webp';
+const logo=lang=>'../assets/runtime/pic/stage/skybound-riders_flight_logo_'+(lang==='zh-Hant'?'zh':lang)+'.webp';
 const portrait=id=>'assets/runtime/pic/menu/skybound_riders_charactor0'+(RIDERS.indexOf(id)+1)+'_'+id+'_portrait'+(id==='psy'?'_v3':'')+'.webp';
 const sceneArt=id=>'assets/runtime/pic/menu/skybound_riders_map0'+(MAPS.indexOf(id)+1)+'_'+id+'.webp';
 export const pad=n=>String(n).padStart(2,'0');
@@ -23,6 +23,7 @@ const option=(v,txt,active)=>`<option value="${v}" ${v===active?'selected':''}>$
 const range=(name,v)=>`<div class="meter"><span>${name}</span><div><i style="width:${Math.round(v*100)}%"></i></div></div>`;
 const dicts=['繁體中文','English','日本語'];
 const signs={free:'01',race:'02',mission:'03',survive:'04',rank:'05'};
+const modeArt={free:'taipei',race:'hollywood',mission:'tokyo',survive:'shanghai'};
 const brand=lang=>`<div class="logo" data-locale="${lang}"><img src="${logo(lang)}" alt="${translate(lang,'title')}"></div>`;
 export function screen(state) {
   const {page,settings,pick,session,result,board,tab,dev,storage}=state;
@@ -34,7 +35,7 @@ export function screen(state) {
   const row=(title,seq='')=>`
     <header class="titlebar">
      ${tool('back','back',t('back'),'return')}
-     <div class="heading"><span class="kicker">SKYBOUND &nbsp; / &nbsp; ${seq||'RIDERS'}</span>
+     <div class="heading">${['01','02','03'].includes(seq)?`<span class="kicker progress" aria-hidden="true">${seq} <i></i><i></i><i></i></span>`:''}
        <h1>${t(title)}</h1></div>
      <div class="rule"></div>
      <div class="tools">${tools}</div>
@@ -51,25 +52,27 @@ export function screen(state) {
     case 'main':return `
       <section class="intro-page">
        <div class="home-top">
-         <a class="hub-link" href="../?game=skybound-riders">${icon('back')}${t('center')}</a>
+         <a class="hub-link" href="../?game=skybound-riders&amp;lang=${lang}">${icon('back')}${t('center')}</a>
          <div class="tools">${tools}</div>
        </div>
        <section class="title-stack">
          ${brand(lang)}
-         ${lang==='zh-Hant'?'<div class="tagline"><i></i>SKYBOUND RIDERS<i></i></div>':''}
+         ${lang!=='en'?'<div class="tagline"><i></i>SKYBOUND RIDERS<i></i></div>':''}
          <div class="actions">
            ${button('modes',t('play'),'play',true)}
-           ${button('settings',t('options'),'options')}
-           ${button('exit',t('exit'),'exit')}
+           <div class="home-utilities">
+             ${button('settings',t('options'),'options')}
+             ${button('ranking',t('rank'),'rank')}
+           </div>
          </div>
        </section>
-       <div class="version">R5.1 &nbsp; &nbsp; v${VERSION}${dev?' &nbsp; · &nbsp; '+t('training'):''}</div>
+       <div class="version">v${VERSION}${dev?' &nbsp; · &nbsp; '+t('training'):''}</div>
       </section>`;
     case 'modes':return `
       <section class="page modes">${row('modeTitle','01')}
         <div class="mode-grid">${[...MODES,'rank'].map((m,i)=>`
           <button type="button" class="mode-cell ${m===pick.mode?'picked':''}" data-do="mode" data-id="${m}" style="--i:${i}">
-            <span class="mode-number">${signs[m]}</span>
+            ${m!=='rank'?`<img class="route-photo" src="${sceneArt(modeArt[m])}" decoding="async" alt=""><span class="mode-number">${signs[m]}</span>`:''}
             <div class="crest">${icon(m)}</div>
             <b>${t(m)}</b><small>${t(m+'Desc')}</small>
             ${icon('next','jump')}
@@ -84,19 +87,20 @@ export function screen(state) {
       const free=!person&&pick.mode==='free',area=region(pick);
       return `<section class="page ${page}">
         ${row(person?'riderTitle':'mapTitle',person?'02':'03')}
-        <aside class="feature" aria-hidden="true" data-id="${choice}">
+        <aside class="feature" data-focus="${choice}">
           <img alt="" src="${person?portrait(choice):sceneArt(choice)}">
-          <div class="focus-label"><span class="focus-num">${pad(choices.indexOf(choice)+1)}</span>
+          <div class="focus-label" aria-live="polite"><span class="focus-num" aria-hidden="true">${pad(choices.indexOf(choice)+1)}</span>
             <div><b>${t(choice)}</b><small>${t(choice+(person?'Style':'Desc'))}</small></div>
+            ${person?`<button type="button" class="studio-open" data-do="studio" aria-label="${t('studio')}">${icon('orbit')} 3D</button>`:''}
           </div>
         </aside>
         <section class="choices" role="group" aria-label="${t(person?'riderTitle':'mapTitle')}">
           ${choices.map((id,i)=>`
-          <button type="button" class="card ${choice===id?'selected':''}" aria-pressed="${choice===id}" data-do="select" data-id="${id}" style="--i:${i}">
+          <button type="button" class="card ${choice===id?'selected':''}" aria-label="${t(id)}" aria-pressed="${choice===id}" data-do="select" data-id="${id}" style="--i:${i}">
             <img alt="" src="${person?portrait(id):sceneArt(id)}" decoding="async">
             <div class="fade"></div>
             <span class="ordinal">${pad(i+1)}</span>
-            <div class="name"><b>${t(id)}</b><small>${person?t(id+'Style'):t(id+'Desc')}</small></div>
+            <div class="name"><b>${t(id)}</b></div>
             ${choice===id?'<em>'+icon('check')+'</em>':''}
           </button>`).join('')}
         </section>
@@ -112,17 +116,30 @@ export function screen(state) {
         </div>`:''}
         <footer class="picker-foot">
           ${person?`<div class="stats">${range(t('velocity'),spec.max/465)}${range(t('handling'),spec.yaw/1.89)}${range(t('stamina'),12/spec.cost)}</div>`:
-            pick.map==='taipei'&&pick.mode==='free'?ctrl(t('choosePoint'),'departure',['soarA','soarB','soarC'].map((k,i)=>option(i,t(k),pick.departure)).join('')):
-            pick.map==='wild'?ctrl(t('choosePoint'),'zone',BIOMES.map(k=>option(k,t(k),pick.zone)).join('')):
-            `<div class="place-line">${icon('pin')}<strong>${t(choice)}</strong><span>${t(choice+'Desc')}</span></div>`}
+            `<div class="departure-prefs">
+              ${pick.map==='taipei'&&pick.mode==='free'?ctrl(t('choosePoint'),'departure',['soarA','soarB','soarC'].map((k,i)=>option(i,t(k),pick.departure)).join('')):
+                pick.map==='wild'?ctrl(t('choosePoint'),'zone',BIOMES.map(k=>option(k,t(k),pick.zone)).join('')):''}
+              ${ctrl(t('view'),'view',VIEWS.map(k=>option(k,t(k),settings.view)).join(''))}
+            </div>`}
           ${button(person?'maps':'launch',t(person?'next':'start'),person?'map':'free',true)}
         </footer>
       </section>`;
     }
+    case 'studio':return `<section class="page studio" aria-label="${t('studio')}">
+      <header>${tool('back','back',t('back'),'return')}<div class="heading"><h1>${t(pick.id)}</h1></div>
+        <div class="rule"></div>${tool('inspect','lens',t('detailView'),'inspect')}</header>
+      <div class="orbit-space" tabindex="0" role="group" aria-label="${t('rotateHint')}">
+        <p role="status" class="studio-wait">${t('studioWait')}…</p>
+      </div>
+      <footer><span>${icon('orbit')}${t('rotateHint')}</span>
+        <div class="poses">${['idle','flying','special'].map(k=>`<button type="button" data-do="pose" data-id="${k}" aria-pressed="${k==='idle'}">${t(k+'View')}</button>`).join('')}</div>
+      </footer>
+    </section>`;
     case 'loading':return `<section class="load-screen">
+      ${tool('back','back',t('sceneBack'),'load-back')}
       <div class="load-text"><span class="kicker">SKYBOUND RIDERS &nbsp; / &nbsp; ${t(pick.mode)}</span>
-      <h2>${t(pick.map)}</h2><p>${t('loadingHelp')}</p>
-      <div class="loader"></div><small>${t('loading')}…</small></div>
+      <h2>${t(pick.map==='wild'?pick.zone:pick.map)}</h2><p>${t('loadingHelp')}</p>
+      <progress max="6" value="0" aria-label="${t('loading')}"></progress><small>${t('loading')}…</small></div>
       <img alt="" src="${sceneArt(pick.map)}">
     </section>`;
     case 'error':return dialog('title',`<p>${t('failed')}</p><div class="actions">${button('launch',t('retry'),'retry',true)}${button('main',t('home'),'home')}</div>`,false);
@@ -141,8 +158,8 @@ export function screen(state) {
       </div>${button('back',t('apply'),'check',true)}`);
     }
     case 'help':return dialog('controls',`
-      <div class="guide"><p>${t('keys')}</p><p>${t('drag')} · ${t('pad')}</p>
-      <p>${t('skillHelp')}</p><p>${t('sealHelp')}</p><p>${t('viewHelp')}</p><p>${t('tips')}</p><p>${t('loadingHelp')}</p>
+      <div class="guide"><p class="keymap">${t('keys')}</p><p>${icon("course")}${t('drag')} · ${t('pad')}</p>
+      <p>${icon('psySkill')}${t('skillHelp')}</p><p>${icon('rank')}${t('sealHelp')}</p><p>${icon('camera')}${t('viewHelp')}</p><p>${icon('pin')}${t('tips')}</p><p>${icon('boost')}${t('loadingHelp')}</p>
       <div class="perks">${Object.keys(items).map(k=>`<span style="--c:${items[k].color}">${icon(k)}${t(k)} &nbsp;${items[k].duration}s</span>`).join('')}</div>
       </div>${button('back',t('apply'),'check',true)}`);
     case 'pause':return dialog('paused',`
@@ -178,7 +195,7 @@ export function screen(state) {
        <h3>${t(storage.ok?'local':'unsaved')}</h3>
        <div class="ranks">${rows.length?`<table><thead><tr>${['ranked','rider','location','time','score'].map(k=>'<th>'+t(k)+'</th>').join('')}</tr></thead>
        <tbody>${rows.map((r,i)=>`<tr><td>${pad(i+1)}</td><td>${t(r.id)}</td><td>${t(r.map)}</td><td>${duration(r.time)}</td><td>${nice(r.score)}</td></tr>`).join('')}</tbody></table>`:
-       '<p>'+t('empty')+'</p>'}</div>
+       '<p class="no-scores">'+icon('rank')+t('empty')+'</p>'}</div>
       </section>`;
     }
     default:return '';

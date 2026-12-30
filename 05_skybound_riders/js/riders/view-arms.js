@@ -185,7 +185,7 @@ export function makeViewArms(quality,id='blade'){
   const limbs=sides.map(s=>buildLimb(r,s,uniform));
   r.root.name='First-person • '+id;
   const pose=({f,camera,reduced})=>{
-    const a=f.flow,motion=reduced?0:1,t=f.time;
+    const a=f.flow||f.breeze,motion=reduced?0:1,t=f.time;
     // Settle out of frame *before* hiding the mesh. Keep the path ahead
     // open in portrait by bringing the elbows in, never scaling the bones.
     const bank=a.bankArm,pull=a.liftArm;

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "release": "SR-R2",
+  "release": "SR-R5.2",
   "ticket": "AR-SR01",
   "generator": "OpenAI ImageGen",
   "paths": "repository relative",
@@ -188,6 +188,45 @@
       "status": "私人版採用，待整體視覺驗收",
       "consumer": "05_skybound_riders/js/wild/forest.js",
       "runtime": "05_skybound_riders/assets/runtime/pic/world/skybound_riders_environment04_meadow.webp"
+    },
+    {
+      "id": "castFaces",
+      "path": "05_skybound_riders/assets/source/pic/menu/skybound_riders_cast01_faces.png",
+      "sha256": "e3bd37fc9aa7c95e4ba314284f3f5bbe5a6fcd97d7a0fc0c710144f85c1a4bd9",
+      "consumer": "05_skybound_riders/js/riders/surfaces.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/menu/skybound_riders_cast01_faces.webp",
+      "prompt": "Character face albedo atlas. Five original adult reference heroes, one row, orthographic frontal neutral portraits, matched scale, unoccluded, neutral light. Chinese swordsman, blonde angel, black haired pilot without goggles, curly silver-haired American superhuman with violet eyes, angular silver-haired armored knight. Source art SR-04, order as game. No lettering.",
+      "status": "SR-13／14 返修候選，待玩家檢視",
+      "native": [
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "horizon",
+      "path": "05_skybound_riders/assets/source/pic/world/skybound_riders_environment05_horizon.png",
+      "sha256": "40c04d546944545b75af8d0d9e17e692fa038dae526963fdb85584dc3171b20d",
+      "consumer": "05_skybound_riders/js/sky.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/world/skybound_riders_environment05_horizon.webp",
+      "prompt": "Ultra-wide photoreal proscenium of cumulus above the highlands, strong amber rim light and a cobalt zenith with clear central area for a real-time light source. Sky only, no terrain, text or people. Original source, 3:1.",
+      "status": "SR-13／14 返修候選，待玩家檢視",
+      "native": [
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "fabrics",
+      "path": "05_skybound_riders/assets/source/pic/world/skybound_riders_surface01_weaves.png",
+      "sha256": "34153d926417f27e09bbd129f1f3a6fa390472e61c19042151d36879a319c478",
+      "consumer": "05_skybound_riders/js/riders/surfaces.js",
+      "runtime": "05_skybound_riders/assets/runtime/pic/world/skybound_riders_surface01_weaves.webp",
+      "prompt": "Orthographic 3×2 atlas of six original cloth and equipment materials. Pearl silk with embroidered gold ruyi clouds, crane flying with gold feathers on navy silk, a white feather vane with vertical spine, charcoal carbon fibre twill, violet lightning streetwear jacquard, weathered blue brushed aerospace metal.",
+      "status": "SR-13／14 返修候選，待玩家檢視",
+      "native": [
+        1536,
+        1024
+      ]
     }
   ],
   "superseded": [

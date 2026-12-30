@@ -227,12 +227,20 @@ function waterfront(ctx) {
   ]) {
     const d=w*.79;
     const height=h+5;
-    a.box(x,5+h*.5,z,w,h,d,0x33527f,-1);
-    a.box(x,height,z,w+2,3.8,d+2,col,1.46);
+    const seed=hash(Math.round(x),Math.round(z),57);
+    const cladding=seed<.36?0x526591:seed<.68?0x234d63:0x785576;
+    const podium=Math.min(19,h*.27);
+    a.box(x,5+podium*.5,z,w,podium,d,0x5f6781,-2);
+    a.box(x,5+podium+(h-podium)*.5,z,w-.16,h-podium,d-.16,cladding,seed<.35?-3:-1);
+    a.box(x,5+podium,z,w+.26,.69,d+.26,seed<.45?gold:ice,.85);
+    a.box(x,height,z,w+2,2.1,d+2,col,1.15);
     a.box(x,height+6,z,w*.78,10.2,d*.62,0x584974,-1);
     for (const side of [-1,1]) {
       a.box(x+w*.48*side,h*.5+5,z+d*.501,1.13,h,1.57,col,.92);
-      a.light(x+w*.4*side,height+2,z+d*.51,14,col);
+      a.light(x+w*.4*side,height+2,z+d*.51,6.8+seed*3,col);
+      // Flush metal returns catch alternating harbour lights.
+      a.box(x+w*.28*side,5+podium*.5,z+d*.5,.88,podium,.42,0xeff4f7,.38);
+      a.box(x+w*.49*side,h*.5+5,z-d*.43,.92,h,.83,col,.56);
     }
     c.box(x,5,z,w,d,height+11);
   }

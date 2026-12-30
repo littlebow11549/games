@@ -96,7 +96,7 @@ void main(){
       #endif
       #ifdef SHANGHAI
         if(phase>.7) led=vec3(.96,.07,.51);
-        led *= 2.9;
+        led *= 1.29+.88*fract(phase*7.07);
       #endif
       float mast = edge*step(0.73,phase)*(1.-smoothstep(.12,.45,fwidth(panel.x)));
       col += led*night*(cornice*1.43+mast*.21);
@@ -116,6 +116,16 @@ void main(){
       col=mix(col,poster*(.08+mark*1.9+night*.44),banner*.84);
     }
   }
+  // Keep the immediate street sharply defined while giving the opposite
+  // bank and successive neighbourhoods their own atmospheric depth.
+  float distanceBand=smoothstep(170.,2500.,length(world-cameraPosition));
+  #ifdef SHANGHAI
+    col=mix(col,vec3(.091,.043,.209),.41*distanceBand);
+  #elif defined(TOKYO)
+    col=mix(col,vec3(.276,.35,.463),.38*distanceBand);
+  #elif defined(HOLLYWOOD)
+    col=mix(col,vec3(.44,.187,.114),.29*distanceBand);
+  #endif
   gl_FragColor=vec4(col,1.);
   ${finish}
 }

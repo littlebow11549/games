@@ -48,6 +48,8 @@ uniform vec3 sunset;
 uniform float time;
 uniform float night;
 uniform float desert;
+uniform float wild;
+uniform float marine;
 varying vec3 direction;
 void main(){
   vec3 d=normalize(direction);
@@ -63,20 +65,46 @@ void main(){
   float around=dirAz.x*sunAz.y-dirAz.y*sunAz.x;
   float az=atan(around,along);
   float drift=.0025*sin(time*.035);
-  vec2 cloudUv=vec2(.5+az*.302+drift,clamp(v*.97+.043,.015,.997));
+  float cloudHeight=mix(v*.97+.043,v*1.13+.098,wild);
+  vec2 cloudUv=vec2(.5+az*.302+drift,clamp(cloudHeight,.015,.997));
   vec3 photo=texture2D(cirrus,cloudUv).rgb;
   vec3 reflectedBank=texture2D(cirrus,vec2(.5+around*.558+drift,cloudUv.y)).rgb;
   photo=mix(reflectedBank,photo,smoothstep(-.18,.19,along));
+  vec3 source=photo;
   float l=dot(photo,vec3(.24,.66,.10));
   vec3 violet=vec3(.005,.007,.045)+vec3(.055,.022,.108)*l+.024*photo.b;
   vec3 azure=vec3(.019,.18,.44)*(.94-.68*v)+vec3(1.,.86,.93)*smoothstep(.19,.84,l)*.92;
   azure+=vec3(.37,.09,.07)*exp(-v*8.);
   photo=mix(mix(photo,azure,morning),violet,night);
   photo*=mix(vec3(1.),mix(vec3(.95,.46,.31),vec3(.24,.33,.71),smoothstep(.055,.43,v)),dusk);
-  float twilight=1.-.46*dusk-.78*night;
+  // Low sun over the river valley, cooler sky across the alpine lake.
+  // The field is continuous. Flying through a biome never swaps the scene.
+  vec3 clearSky=vec3(.016,.146,.384)*(.99-.72*v)+vec3(.885,.933,1.)*smoothstep(.123,.832,l);
+  clearSky+=vec3(.24,.18,.076)*exp(-v*12.);
+  vec3 skyBank=mix(source*vec3(.86,.74,.94),clearSky,marine*.69);
+  skyBank=mix(skyBank,vec3(.026,.031,.083)+vec3(.47,.308,.231)*pow(l,1.53)
+    +vec3(.074,.018,.007)*exp(-6.*v),desert);
+  photo=mix(photo,skyBank,wild);
+  float twilight=(1.-.46*dusk-.78*night)*(1.-wild*.66);
   float intensity=smoothstep(-.055,.095,d.y)*(1.-smoothstep(.70,1.,v));
   col=mix(col,photo*1.14,intensity*.93);
   vec3 solar=mix(vec3(1.,.74,.38),vec3(.52,.71,1.),night);
+  if(wild>.5){
+    vec3 deep=mix(vec3(.01,.037,.17),vec3(.006,.008,.043),desert);
+    vec3 bank=mix(photo,mix(photo*.58,deep,.86),smoothstep(.39,.99,v));
+    float ramp=exp(-v*17.);
+    vec3 horiz=mix(horizon,vec3(.54,.268,.174),desert);
+    col=mix(bank,horiz,ramp);
+    // Light shafts extend behind the cloud base instead of washing out the sky.
+    vec3 ray=d-sun;
+    float phase=atan(dot(ray,vec3(-sunAz.y,0.,sunAz.x)),ray.y);
+    float rays=.68+.32*texture2D(weather,vec2(sin(phase),cos(phase))*.44+time*.00097).g;
+    float shafts=pow(toward,16.)*smoothstep(-.09,.083,v)*(1.-smoothstep(.19,.46,v));
+    col+=vec3(1.,.414,.147)*pow(toward,10.)*(.073+.129*ramp);
+    col+=solar*shafts*rays*(.132+.19*l);
+    col*=1.-.31*desert*smoothstep(.11,.53,v);
+    col=mix(horiz,col,smoothstep(-.03,.09,d.y));
+  }
   col+=twilight*(1.-morning*.52)*(sunset*exp(-s*3.)*.24+solar*(.115*pow(toward,10.)+.17*pow(toward,60.)));
   if (v>0.001) {
     vec2 p=d.xz/(v+.054);
@@ -102,31 +130,37 @@ void main(){
     }
     if(desert>.01) {
       // A silvery satellite and a fine debris band above the plateau.
-      vec3 moon=normalize(vec3(.515,.259,-1.));
+      vec3 moon=normalize(vec3(.213,.348,-1.));
       vec3 u=normalize(cross(moon,vec3(.2,1.,0.)));
       vec2 disk=vec2(dot(d,u),dot(d,cross(u,moon)));
+      disk=mat2(.974,.226,-.226,.974)*disk;
       float radius=length(disk);
       float ring=length(disk*vec2(1.,5.9));
       float band=smoothstep(.234,.246,ring)*(1.-smoothstep(.39,.4,ring));
       if(dot(moon,d)>0.){
-        float lit=clamp(.45-disk.x*3.+disk.y*1.8,0.,1.);
-        vec3 ice=mix(zenith*.48,horizon*1.23,lit);
+        vec3 surfaceNormal=vec3(disk/.173,sqrt(max(0.,1.-dot(disk,disk)/.02993)));
+        float lit=max(0.,dot(surfaceNormal,normalize(vec3(-.95,-.28,.46))));
+        vec3 ice=mix(vec3(.018,.021,.068),vec3(.86,.579,.41),lit)+.164*pow(1.-surfaceNormal.z,3.);
         float planet=1.-smoothstep(.172,.174,radius);
         float detail=texture2D(weather,disk*vec2(.4,2.)).g;
+        detail+=.176*sin(disk.y*315.+detail*8.)+.24*sin(disk.y*133.+detail*3.);
         vec3 ringCol=vec3(.96,.75,.61)*(.67+.19*sin(ring*540.)+.1*sin(77.*ring));
-        float mask=desert*.82*(1.-depth*.47)*smoothstep(.001,.16,v);
+        float mask=desert*.89*(1.-depth*.32)*smoothstep(.006,.28,v);
         col=mix(col,ice*(.83+.29*detail),mask*planet);
         col=mix(col,ringCol,mask*band*mix(1.-planet,1.,step(disk.y,0.)));
       }
     }
   }
-  col=mix(col,vec3(.57,.344,.226)+solar*pow(toward,9.)*.62,desert*(.33+.40*exp(-v*10.)));
-  float glow=(.016/(s+.006)+1.95*exp(-s*16.))*(1.-night*.92)*(1.-dusk*.54);
+  col=mix(col,vec3(.524,.29,.153)+solar*pow(toward,9.)*.29,desert*(.033+.65*exp(-v*10.)));
+  // High cirrus desaturates the near-horizon moonlight on the night route.
+  col+=vec3(.029,.044,.144)*pow(toward,6.)*night;
+  float glow=(.013/(s+.006)+1.39*exp(-s*21.))*(1.-night*.92)*(1.-dusk*.56)*(1.-wild*.42);
   // Sunset aureole and warm grazed cloud wisps. Keep the sun tied to
   // the directional light so this also lines up in the water reflection.
   float halo=dusk*exp(-s*5.8);
   col+=vec3(1.,.46,.155)*halo*(.28+.46*l);
-  col+=solar*glow+solar*(1.-smoothstep(.015,.021,s))*7.;
+  col+=solar*glow+solar*(1.-smoothstep(.013,.018,s))*6.;
+  col+=solar*wild*(.076*exp(-abs(d.y-sun.y)*141.))*exp(-4.*s);
   col+=solar*(.21*halo*exp(-abs(d.y-sun.y)*110.));
   gl_FragColor=vec4(col,1.);
   #include <tonemapping_fragment>
@@ -134,12 +168,15 @@ void main(){
 }`;
 export async function makeSky(scene,map,quality){
   const cfg=SKY[map],weather=makeWeather();
-  const cirrus=await new T.TextureLoader().loadAsync(new URL('../assets/runtime/pic/world/skybound_riders_environment01_afterglow.webp', import.meta.url).href);
+  const landscape=map==='wild'||map==='tokyo';
+  const plate=landscape?'05_horizon':'01_afterglow';
+  const cirrus=await new T.TextureLoader().loadAsync(new URL('../assets/runtime/pic/world/skybound_riders_environment'+plate+'.webp', import.meta.url).href);
   cirrus.colorSpace=T.SRGBColorSpace;cirrus.wrapS=T.MirroredRepeatWrapping;
   const sun=new T.Vector3(...cfg.sun).normalize();
   const uniforms={
     weather:{value:weather}, cirrus:{value:cirrus},dusk:{value:map==='taipei'?1:0},morning:{value:map==='tokyo'?.92:0},sun:{value:sun}, zenith:{value:new T.Color(cfg.zenith)},
     horizon:{value:new T.Color(cfg.fog)}, sunset:{value:new T.Color(cfg.haze)},
+    wild:{value:map==='wild'?1:0},marine:{value:0},
     time:{value:0}, night:{value:cfg.night?1:0}, desert:{value:0}
   };
   const sky=new T.Mesh(new T.SphereGeometry(17500,32,18),new T.ShaderMaterial({
@@ -165,11 +202,18 @@ export async function makeSky(scene,map,quality){
     key.shadow.bias=-.00019;
     key.shadow.normalBias=.165;
   }
+  const coast=new T.Color(0x92b8ce), atmospheric=new T.Color(0xd49c79),sand=new T.Color(0xd39062);
   return {sun,weather,sky,
     update(p,t,camera){
       const desert=map==='wild'?clamp((-p.z-2900)*.0004):0;
       uniforms.time.value=t;
       uniforms.desert.value=desert;
+      if(map==='wild'){
+        const marine=clamp((6600-p.z)*.0004)*(1-clamp((-p.z-2400)*.00036));
+        uniforms.marine.value=marine;
+        scene.fog.color.copy(atmospheric).lerp(coast,marine).lerp(sand,desert);
+        uniforms.horizon.value.copy(scene.fog.color);
+      }
       sky.position.copy(camera.position);
       fill.intensity=cfg.night?1.25:1.37-desert*.54;
       rim.intensity=.57-.35*desert;
@@ -177,6 +221,14 @@ export async function makeSky(scene,map,quality){
       key.target.position.set(p.x+Math.sin(p.yaw)*44,p.y,p.z-Math.cos(p.yaw)*44);
       key.position.copy(key.target.position).addScaledVector(sun,360);
       scene.fog.density=cfg.density*(1-.38*clamp(p.y*.00036))*(1+.84*desert);
+      if(map==='wild'){
+        fill.color.set(0xb6caff);
+        fill.groundColor.set(0xb3795b);
+        fill.intensity=1.04-.26*desert+.33*uniforms.marine.value;
+        rim.intensity=.68-.22*desert;
+        key.intensity=3.76+.79*desert;
+        scene.fog.density=(.000184+desert*.000071-.000055*uniforms.marine.value)*(1-.37*clamp(p.y*.00041));
+      }
     },
     dispose(){
       sky.geometry.dispose();sky.material.dispose();weather.dispose();cirrus.dispose();key.shadow.dispose();

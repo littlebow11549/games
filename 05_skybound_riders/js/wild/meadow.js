@@ -1,10 +1,10 @@
 // The player moves over 12 m flower patches. Only new patches sample the underlying
 // terrain. Matrices in still-visible patches are reused across camera moves.
 import * as T from '../../vendor/three/three.module.js';
-import {hash,noise,smooth,TAU} from '../math.js';
+import {hash,noise,smooth,TAU,randomSeed} from '../math.js';
 import {heightAt} from './land.js';
 
-export function meadowStream(grass,petals,quality){
+export function meadowStream(grass,petals,drifts,quality){
   const low=quality==='low',high=quality==='high';
   const cells=low?3:high?6:5;
   const density=low?7:high?11:9;
@@ -12,6 +12,32 @@ export function meadowStream(grass,petals,quality){
   const cache=new Map(),dummy=new T.Object3D();
   const key=(x,z)=>x*65536+z;
   let previousX,previousZ;
+  const reach=low?9:high?14:12;
+  const swaths=new Map();
+  function tuft(ix,iz){
+    const data={matrices:[],tints:[]};
+    for(let i=0;i<2;i++)for(let j=0;j<2;j++){
+      const u=ix*2+i,v=iz*2+j;
+      const x=(u+hash(u+3,v)) * 6,z=(v+hash(v+33,u))*6;
+      const y=heightAt(x,z);
+      if(y<3.5||y>838)continue;
+      const cluster=noise(x*.031,z*.028);
+      const size=hash(u+443,v);
+      const amount=smooth(.20,.64,cluster);
+      dummy.rotation.set(0,hash(v,u)*Math.PI,0);
+      dummy.scale.set(7+size*3,1.37+cluster*.71+size*.41,7+size*3);
+      dummy.position.set(x,y-.27,z);
+      dummy.updateMatrix();
+      // Shear the roots along the local grade while keeping stems upright.
+      const pitch=(heightAt(x+4,z)-y)*.25,roll=(heightAt(x,z+4)-y)*.25;
+      const m=dummy.matrix.elements;
+      m[1]=pitch*m[0]+roll*m[2];m[9]=pitch*m[8]+roll*m[10];
+      data.matrices.push(...dummy.matrix.elements);
+      data.tints.push(.66+amount*.47,.72+size*.67,amount);
+    }
+    data.matrices=new Float32Array(data.matrices);data.tints=new Float32Array(data.tints);
+    return data;
+  }
   function fill(ix,iz){
     const plants={stalks:[],flowers:[],hues:[],colours:[]};
     for(let i=0;i<density;i++)for(let j=0;j<density;j++){
@@ -21,7 +47,7 @@ export function meadowStream(grass,petals,quality){
       if(h<2.7||h>955)continue;
       const cluster=noise(x*.047,z*.041),size=hash(a+24,b+512);
       const tint=.5+.63*noise(x*.091,z*.105)+size*.22;
-      const tall=.46+.81*size+.43*cluster;
+      const tall=.62+.73*size+.44*cluster;
       dummy.rotation.set(0,seed*TAU,0);
       dummy.scale.set(step*1.3,tall,step*1.3);
       dummy.position.set(x,h-.126,z);dummy.updateMatrix();
@@ -29,10 +55,10 @@ export function meadowStream(grass,petals,quality){
       plants.hues.push(tint*(.85+cluster*.33),tint*(.65+.51*seed),tint*.77);
       if(h>794||hash(a+39,b-4)<.9-1.32*cluster)continue;
       const variation=noise(x*.034+23,z*.032+8);
-      const red=smooth(.31,.61,variation);
-      const gold=smooth(.3,.08,variation);
+      const red=smooth(.18,.5,variation);
+      const gold=smooth(.18,.03,variation);
       const sun=.8+.56*size;
-      plants.colours.push(sun*(1.+red*1.2+gold*.52),sun*(.96-red*.88),sun*(1.11-red*.96-.88*gold));
+      plants.colours.push(sun*(1.14+red*.64),sun*(.83+gold*.42),.62+.38*red);
       const scale=(.56+hash(a+412,b+73)*.71)*(.77+.78*cluster);
       dummy.scale.set(scale*1.61,scale,scale*1.61);
       dummy.rotation.y=hash(a+63,b-7)*Math.PI;
@@ -50,7 +76,7 @@ export function meadowStream(grass,petals,quality){
     mesh.instanceColor.array.set(color.length===n*3?color:color.subarray(0,n*3),mesh.count*3);
     mesh.count+=n;
   }
-  for(const m of [grass,petals]){
+  for(const m of [grass,petals,drifts]){
     m.instanceColor=new T.InstancedBufferAttribute(new Float32Array(m.instanceMatrix.count*3),3);
     m.instanceColor.setUsage(T.DynamicDrawUsage);
   }
@@ -59,11 +85,23 @@ export function meadowStream(grass,petals,quality){
       const altitude=y-heightAt(x,z);
       const visible=altitude<105&&y<960&&y>1;
       petals.visible=visible;grass.visible=visible&&altitude<67;
-      if(!visible)return;
+      drifts.visible=altitude<165&&y<986&&y>1;
+      if(!drifts.visible&&!visible)return;
       const a=Math.floor(x/width),b=Math.floor(z/width);
       if(a===previousX&&b===previousZ)return;
       previousX=a;previousZ=b;
-      petals.count=grass.count=0;
+      petals.count=grass.count=drifts.count=0;
+      for(const id of swaths.keys()){
+        const col=Math.round(id/65536);
+        if(Math.abs(a-col)>reach+1||Math.abs(b-id+col*65536)>reach+1)swaths.delete(id);
+      }
+      for(let i=-reach;i<=reach;i++)for(let j=-reach;j<=reach;j++){
+        if(i*i+j*j>(reach+.38)**2)continue;
+        const id=key(i+a,j+b);
+        let tuftSet=swaths.get(id);
+        if(!tuftSet){tuftSet=tuft(i+a,j+b);swaths.set(id,tuftSet);}
+        append(drifts,tuftSet.matrices,tuftSet.tints);
+      }
       for(const id of cache.keys()){
         const col=Math.round(id/65536);
         if(Math.abs(a-col)>cells+1||Math.abs(b-id+col*65536)>cells+1)cache.delete(id);
@@ -79,12 +117,12 @@ export function meadowStream(grass,petals,quality){
           append(petals,tile.flowers,tile.colours);
         }
       }
-      for(const mesh of [grass,petals]){
+      for(const mesh of [grass,petals,drifts]){
         mesh.instanceMatrix.needsUpdate=true;
         mesh.instanceColor.needsUpdate=true;
       }
     },
-    dispose(){cache.clear();}
+    dispose(){cache.clear();swaths.clear();}
   };
 }
 
@@ -104,4 +142,64 @@ export function sprays(){
   geometry.setAttribute('position',new T.Float32BufferAttribute(p,3));
   geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
   geometry.setIndex(idx);return geometry;
+}
+
+// A single mipmapped strip of seed heads and poppies fills the air between
+// individual close-up blades and the tinted ground. All patches use the same
+// deterministic, locally drawn atlas; no additional downloads.
+export function fieldStrip(){
+  const c=document.createElement('canvas');
+  c.width=768;c.height=192;
+  const ctx=c.getContext('2d');
+  const rng=randomSeed(6524);
+  for(let j=0;j<3;j++){
+    for(let i=0;i<560;i++){
+      const x=rng()*768,y=52+63*rng()+j*13,lean=36*rng()-6;
+      const dark=j===2;
+      ctx.fillStyle=dark?['#667610','#919625','#505f13'][i%3]:['#c3b439','#98ac32','#82961f'][i%3];
+      ctx.beginPath();ctx.moveTo(x-4,192);ctx.lineTo(x+lean,y);
+      ctx.lineTo(x+4,192);ctx.fill();
+    }
+    for(let i=0;i<92;i++){
+      const x=13+rng()*742,y=20+59*rng()+j*22+15*Math.sin(x*.043);
+      const r=4+rng()*6;
+      ctx.strokeStyle='#728524';ctx.lineWidth=2;ctx.beginPath();
+      ctx.moveTo(x-13,192);ctx.quadraticCurveTo(x+4,y+42,x,y);ctx.stroke();
+      ctx.fillStyle=['#d90911','#ff2a12','#f60719','#fb2510','#a40413'][i%5];
+      for(let v=0;v<4;v++){
+        ctx.beginPath();
+        ctx.ellipse(x+Math.cos(v*1.57)*r*.55,y+Math.sin(v*1.57)*r*.38,r*.69,r*.5,v*.91,0,Math.PI*2);
+        ctx.fill();
+      }
+      ctx.fillStyle=i%5?'#630714':'#ffc345';ctx.beginPath();ctx.arc(x,y,r*.24,0,Math.PI*2);ctx.fill();
+    }
+  }
+  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;
+  return map;
+}
+
+// Narrow, curved grass silhouettes fill gaps between individual bent blades.
+// Tip colours stay in the texture; the shared gust supplies their backlight.
+export function grassTuft(){
+  const c=document.createElement('canvas');
+  c.width=384;c.height=160;
+  const ctx=c.getContext('2d'),rng=randomSeed(833);
+  for(let row=0;row<3;row++){
+    for(let i=0;i<150;i++){
+      const x=rng()*c.width;
+      const y=153-(1-Math.pow((x-192)/198,2))*(62+rng()*88)*(1-row*.15);
+      const w=1+rng()*3,dx=(rng()-.63)*81;
+      const ramp=ctx.createLinearGradient(x,160,x,y);
+      ramp.addColorStop(0,'#202509');
+      ramp.addColorStop(.48,['#526218','#5f7311','#66701a'][row]);
+      ramp.addColorStop(1,['#afc036','#dacc41','#a3b52e','#749a21'][i%4]);
+      ctx.fillStyle=ramp;
+      ctx.beginPath();ctx.moveTo(x-w,160);
+      ctx.quadraticCurveTo(x+dx*.25-w,103+y*.27,x+dx,y);
+      ctx.quadraticCurveTo(x+dx*.25+w,103+y*.27,x+w,160);
+      ctx.fill();
+    }
+  }
+  const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;
+  return tex;
 }

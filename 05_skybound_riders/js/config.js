@@ -1,4 +1,4 @@
-export const VERSION = '0.5.1';
+export const VERSION = '0.5.2';
 export const VIEWS=['first','third','head'];
 // The two main perspectives are one tap apart. The close camera is optional.
 export const nextView=key=>key==='third'?'first':'third';

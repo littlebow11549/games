@@ -7,10 +7,10 @@ import { wings } from './feathers.js?v=r51';
 
 const {sin,cos,PI,abs}=Math;
 const blush=paint(0xffdcce,.71,0,.23);
-const silk=paint(0xffe3d6,.56,0,.21);
-const satin=paint(0xfff8ec,.53,0,.32);
+const silk=paint(0xffeddf,.56,0,.21);
+const satin=paint(0xfffbef,.53,0,.32);
 const pearl=paint(0xfff8e9,.28,.17,.31);
-const gold=paint(0xe6af65,.35,.41,.23);
+const gold=paint(0xd89b55,.35,.41,.23);
 const dew=paint(0xffdfa6,.3,.17,.59);
 const halo=paint(0xffdeb0,.35,.07,2.47);
 const skin=paint(0xffcab1,.71);
@@ -78,54 +78,125 @@ function flowers(r,head) {
 
 function bodice(r,h) {
   const {hips,chest,limbs}=h;
-  // Bias-cut, opaque silk. Soft vertical pleats converge into a gold cord.
-  const n=r.n*2;
-  r.loft(chest,silk,[
-    [-.02,.17,.129,0,.013],[.048,.145,.11,0,.011],[.096,.132,.103,0,.009],
-    [.157,.143,.117,0,-.001],[.22,.163,.136,0,-.009],
-    [.267,.176,.151,0,-.011],[.314,.172,.134,0,-.005],
-    [.321,.154,.119,0,-.004],[.321,.134,.09]
-  ],'y',.829,n);
-  // Hand-sewn flowers connect the neckline to the gathered sleeves.
-  for(const s of sides) {
-    const line=[
-      [0,.276,-.161,.004],[s*.047,.304,-.146,.005],
-      [s*.101,.32,-.116,.005],[s*.161,.321,-.069,.004],
-      [s*.206,.318,-.029,.004],[s*.194,.316,.046,.003],
-      [s*.134,.304,.077,.004],[0,.269,.137,.004]
-    ];
-    r.stroke(chest,gold,line,[0,1,0],6);
-    blossom(r,chest,s*.149,.319,-.079,.018);
-    if (!r.low) {
-      for(let i=0;i<4;i++) {
-        const x=.012+.029*i;
-        r.stroke(chest,satin,[
-          [s*x*.77,.079,-.101+.022*i,.002,.002],
-          [s*x,.144,-.119+.004*i,.006,.004],
-          [s*x,.223,-.148+.009*i,.008,.005],
-          [s*x,.268,-.163+.012*i,.006,.005],
-          [s*x,.283+.011*i,-.156+.011*i,.002,.001]
-        ],[1,0,0],5);
+  // Cap the ends of the articulated arm sections and ease the hollow at the
+  // base of the neck. The outer sleeve follows the arm, never the wing.
+  r.loft(chest,h.skin,[
+    [.242,.168,.144,0,-.004,.94],[.281,.172,.142,0,-.003,.95],
+    [.316,.183,.135,0,-.001,.97],[.349,.188,.123,0,.001,.99],
+    [.371,.186,.11,0,.002,1.02],[.389,.166,.101,0,.002,1.02],
+    [.404,.128,.088,0,.001,.96],[.421,.09,.077,0,.001,.87],
+    [.434,.062,.066,0,-.001,.85],[.449,.053,.061,0,-.002,.89],
+    [.463,.045,.054,0,-.003,.95]
+  ],'y',.878,r.low?16:24);
+  // Drape a single strand over the collarbones and suspend a pearl at the dip.
+  for(const s of sides){
+    r.stroke(chest,gold,[
+      [s*.062,.435,.009,.001],[s*.064,.428,-.043,.0015],
+      [s*.07,.408,-.08,.00155],[s*.061,.39,-.104,.00142],
+      [s*.032,.372,-.115,.00142],[0,.356,-.124,.00152]
+    ],[0,0,1],4);
+  }
+  r.stroke(chest,dew,[[0,.358,-.124,.002],[0,.348,-.129,.003]], [1,0,0],5);
+  r.form(chest,pearl,0,.342,-.131,.0056,.009,.006,1,7);
+  // Swept pleats cross the torso on the bias. Embroidery is evaluated on the
+  // same surface as the gown, including the dip at the front of the neckline.
+  const n=r.low?32:r.high?64:48;
+  const rows=r.low?8:12;
+  function silkAt(a,t,extra=0) {
+    const u=sin(a),v=cos(a);
+    const neckline=.325-.035*Math.max(0,v)**12+.011*sin(a*2)**2;
+    const y=-.023+(neckline+.023)*t;
+    const waist=1-smooth(clamp((y+.023)/.11));
+    const upper=smooth(clamp((y-.066)/.218));
+    const ridge=sin(a*11+2.13*t+.66*sin(a*3+4*t));
+    const drape=.003*ridge+.0035*ridge*upper+extra;
+    const w=.14+.042*waist+.043*upper+drape;
+    const d=.113+.022*waist+.04*upper-.018*smooth(clamp((y-.264)/.08))+drape;
+    const x=Math.sign(u)*abs(u)**.825*w;
+    const z=-Math.sign(v)*abs(v)**.825*d+.012-.021*upper;
+    return [x,y,z,.87+.104*ridge+.056*t];
+  }
+  r.patch(chest,satin,n,rows,(u,t)=>silkAt(u*TAU,t),true,3);
+  // The folded ivory edge turns over just inside the skin. Small rolled gold
+  // seams sit proud of it, rather than floating over the bust on an arc.
+  r.patch(chest,silk,n,2,(u,t)=>silkAt(u*TAU,.902+.102*t,.006+.006*sin(t*PI)),true,3);
+  r.patch(chest,satin,n,1,(u,t)=>silkAt(u*TAU,1.004-.014*t,.007-.038*t),true,3);
+  r.patch(chest,gold,n,1,(u,t)=>silkAt(u*TAU,.991+t*.014,.01),true);
+  r.patch(chest,dew,n,1,(u,t)=>silkAt(u*TAU,.908+t*.009,.011),true);
+  for(const s of sides){
+    const folds=r.low?4:6;
+    for(let i=0;i<folds;i++) {
+      const start=.12+i*(1.15/folds);
+      r.patch(chest,i%2?satin:silk,3,rows,(u,v)=>{
+        const q=u*2-1;
+        const a=s*start-.6*(1-v)+.102*q;
+        const [x,y,z]=silkAt(a,.25+.67*v,.003+.011*(1-q*q)*sin(PI*v));
+        return [x,y,z,.87+.106*sin(PI*u)];
+      },s>0,3);
+    }
+    const [x,y,z]=silkAt(s*.77,1,.013);
+    blossom(r,chest,x,y,z,.017);
+    for(let i=0;i<(r.low?4:7);i++){
+      const arc=.097+i*(.93/(r.low?4:7));
+      for(const side of sides){
+        r.patch(chest,side<0?gold:dew,2,3,(u,v)=>{
+          const a=s*(arc+.132*v);
+          const t=.946+side*(.047*v+.024*(u-.5)*2*sin(PI*v));
+          return silkAt(a,t,.014+.002*sin(u*PI));
+        },s*side>0);
       }
     }
   }
+  blossom(r,chest,0,.289,-.174,.015);
   for(const {s,arm,fore} of limbs) {
-    r.loft(arm,gold,[[-.061,.072,.076],[-.068,.073,.077]],'y',.97);
+    r.loft(arm,h.skin,[
+      [-.048,.071,.074],[-.014,.073,.078],[.024,.068,.073],
+      [.05,.058,.061],[.071,.04,.043],[.081,.022,.022],[.084,0,0]
+    ],'y',1,r.low?12:16);
+    const edge=(u,t,d=0)=>{
+      const a=TAU*u,fold=.003*cos(10*a+1.3*t);
+      const rad=.078+fold+.009*sin(t*PI)+d;
+      return [rad*sin(a),-.031-.062*t-.011*s*sin(a)+.004*cos(5*a),-rad*cos(a),.93+fold*24];
+    };
+    const cuts=r.low?16:24;
+    r.patch(arm,satin,cuts,4,(u,t)=>edge(u,t),false,3);
+    r.patch(arm,gold,cuts,1,(u,v)=>edge(u,.01+.082*v,.004));
+    r.patch(arm,dew,cuts,1,(u,v)=>edge(u,.88+.054*v,.004));
+    // A vine of satin leaves follows the moving sleeve seam.
+    for(let i=0;i<(r.low?3:5);i++){
+      const angle=.036+i*(r.low?.056:.037);
+      r.patch(arm,i%2?pearl:gold,2,3,(u,v)=>
+        edge(s*(angle+.044*v),.41-.28*v+.16*sin(PI*v)*(u*2-1),.003+.003*sin(PI*u)),s<0);
+    }
+    blossom(r,arm,s*.013,-.053,-.089,.017);
     r.loft(fore,dew,[[-.211,.037,.039],[-.217,.037,.04]],'y',.94);
     r.form(fore,pearl,s*.032,-.22,0,.006,.007,.006,1,7);
   }
-  for(let i=0;i<2;i++) {
-    const y=.153+i*.012;
-    r.loft(hips,gold,[[y,.154,.122,0,.011],[y+.009,.154,.122,0,.011]],'y',.95);
-  }
+  const sash=(u,v,d=0)=>{
+    const a=u*TAU;
+    const low=.205+.021*sin(a+.41);
+    const [x,y,z]=silkAt(a,low+.058*v,.01+d+.003*sin(PI*v));
+    return [x,y,z,.83+.17*sin(TAU*9*u+v*3)];
+  };
+  r.patch(chest,gold,n,2,(u,v)=>sash(u,v),true);
+  r.patch(chest,dew,n,1,(u,v)=>sash(u,.39+.17*v,.002),true);
   for(const s of sides) {
-    r.stroke(hips,gold,[
-      [0,.158,-.12,.003],[s*.041,.13,-.134,.004],
-      [s*.054,.069,-.148,.003],[s*.026,.083,-.156,.004],
-      [0,.155,-.124,.003]
-    ],[1,0,0],5);
+    // Folded satin loops cross at a pearl knot. The two cord ends lie on
+    // the skirt front and stop short of the animated outer panels.
+    const bow=[];
+    for(let i=0;i<=10;i++){
+      const a=PI*i/10;
+      bow.push([s*.063*sin(a),.156-.026*sin(a)+.012*sin(a*2),
+        -.128-.021*sin(a)-.006*sin(a*2),.004,.0025]);
+    }
+    r.stroke(hips,gold,bow,[0,1,0],4);
+    r.stroke(hips,dew,[
+      [0,.157,-.126,.0032],[s*.016,.137,-.136,.0031],
+      [s*.027,.111,-.151,.0024],[s*.026,.089,-.167,.0021],
+      [s*.03,.067,-.181,.0017],[s*.04,.053,-.188,.0011]
+    ],[1,0,0],4);
   }
-  blossom(r,hips,0,.151,-.121,.021);
+  blossom(r,hips,0,.157,-.13,.021);
 }
 
 function skirts(r,hips) {
@@ -135,27 +206,28 @@ function skirts(r,hips) {
   const rows=r.low?9:r.high?16:13;
   function pleat(u,t,offset=0) {
     const angle=u*TAU;
-    const wave=sin(11*angle-.81*t)+.49*sin(16*angle+.41*t);
-    const gathering=1+.086*t*wave+.032*wave;
+    const wave=sin(9*angle-1.28*t+.43*sin(3*angle))+ .43*sin(14*angle+1.19*t);
+    const gathering=1+.071*t*wave+.036*wave;
     const spread=sin(t*PI*.63);
     const rx=(.141+.211*spread+.058*t*t+offset)*gathering;
     const ry=(.114+.169*spread+.07*t*t+offset)*gathering;
-    const fold=t*(1+.036*cos(angle)+.017*wave);
+    const fold=t*(1+.024*cos(angle)+.009*wave+.038*sin(3*angle+.82)*t);
     const [x,y,z,,,shade,b,w,first]=control(length*fold,rx*sin(angle),ry*cos(angle),
       0,0,.8+.142*wave+.035*sin(41*angle));
     return [x,y,z,shade,b,w,first];
   }
-  r.patch(a,silk,cols,rows,(u,t)=>pleat(u,t),true);
+  r.patch(a,silk,cols,rows,(u,t)=>pleat(u,t),true,3);
   r.patch(a,gold,cols,1,(u,t)=>pleat(u,.973+.012*t,.0033),true);
   for(const s of sides) {
     // Each overlapping layer has its own hemline and embroidered border.
     const panel=(u,t,offset=0)=>{
       const v=(u-.5)*.518;
-      const arc=.247+v+.057*sin(t*PI);
-      return pleat(arc*s,t*(.964-.553*Math.abs(v)*1.28),
+      const arc=.249+v+.078*sin(t*PI)+.038*t;
+      return pleat(arc*s,t*(.971-.198*(v*3.85)**2-.027*s*sin(11*v)),
         offset+.006+.022*t+.023*t*sin(12*v+3*t));
     };
-    r.patch(a,satin,cols/2,rows,(u,t)=>panel(u,t),s>0);
+    r.patch(a,satin,cols/2,rows,(u,t)=>panel(u,t),s>0,3);
+    r.patch(a,dew,cols/2,1,(u,t)=>panel(u,.935+.009*t,.005),s>0);
     r.patch(a,gold,cols/2,1,(u,t)=>panel(u,.972+t*.015,.003),s>0);
     r.patch(a,gold,1,rows,(u,t)=>panel(.116+u*.007+.017*sin(12*t),t,.004),s>0);
     if (!r.low) {
@@ -177,7 +249,7 @@ function drapes(r,h,skirt) {
   for(const s of sides) {
     r.patch(skirt.chain.a,cols===32?silk:blush,cols/2,rows,(u,t)=>
       pleat(s*(.051+.387*u),t*(.673+.417*u),
-        .009+.046*t+.022*t*sin(u*21+t*4)),s>0);
+        .014+.066*t+.024*t*sin(u*21+t*4)),s>0);
   }
   const sleeves=[];
   for(const {s,id,arm,fore} of h.limbs) {
@@ -247,7 +319,7 @@ export function createAngel(r) {
       waveChain(veils[i],time*.627,1.331-.952*wind,
         s*.344,turn,wind,reduced,s*.86);
     }
-    waveChain(skirt.chain,time*.614,1.527-.292*wind,0,turn*.316,wind,reduced,.29);
+    waveChain(skirt.chain,time*.614,1.527-.314*wind,.023*sin(time*1.73)*motion,turn*.316,wind,reduced,.29);
     waveChain(hair,time*.68,1.171-.739*wind,.016,turn*.574,wind,reduced,.58);
   });
 }

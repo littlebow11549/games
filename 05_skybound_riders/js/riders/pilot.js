@@ -6,6 +6,9 @@ import { bike, cyan, yellow, graphite, grips } from './turbines.js?v=r51';
 
 const { cos,sin } = Math;
 const leather = paint(0x272631,.61,.07);
+const webbing = paint(0x272e3d,.49,.22);
+const carbonSuit = carbon.slice();
+webbing.weave = carbonSuit.weave = 6;
 const visorEdge = paint(0xffbe32,.25,.69,.19);
 
 function goggles(r,head) {
@@ -58,13 +61,14 @@ function goggles(r,head) {
 
 function flightSuit(r,h) {
   const {hips,chest,head,limbs} = h;
+  const trim=r.low?6:8;
   sweptHair(r,head,hairDark,{lift:1.035});
   goggles(r,head);
   r.loft(hips,ink,[
     [.015,.166,.133,0,.011],[.03,.17,.132,0,.012],
     [.08,.163,.125,0,.012],[.092,.147,.111,0,.012]
   ],'y',.72);
-  r.form(hips,steel,0,.054,-.119,.038,.028,.008,.38,8);
+  r.form(hips,steel,0,.054,-.119,.038,.028,.008,.38,trim);
   r.loft(chest,leather,[
     [.39,.126,.079],[.404,.128,.082],[.439,.11,.083,0,.003],
     [.46,.097,.079,0,.004],[.454,.077,.068,0,.003]
@@ -83,6 +87,45 @@ function flightSuit(r,h) {
     ],[0,0,.015]);
   }
   for (const {s,arm,fore,hand,thigh,shin,foot} of limbs) {
+    // Raised cool collar, sewn harness and paired belt tensioners.
+    r.stroke(chest,cyan,[
+      [s*.005,.398,-.082,.002],[s*.061,.432,-.071,.003],
+      [s*.105,.445,-.026,.003],[s*.093,.441,.061,.003],[s*.011,.446,.087,.002]
+    ],[0,1,0],4);
+    r.panel(chest,webbing,[
+      [s*.023,.258,-.149],[s*.119,.213,-.132],[s*.144,.301,-.119],
+      [s*.071,.34,-.129],[s*.026,.319,-.139]
+    ],[0,0,-.016]);
+    r.stroke(chest,leather,[
+      [s*.022,.267,-.161,.003],[s*.069,.253,-.154,.004],[s*.101,.256,-.144,.003]
+    ],[0,1,0],4);
+    r.panel(chest,webbing,[
+      [s*.025,.249,.163],[s*.087,.198,.155],[s*.139,.218,.131],
+      [s*.124,.294,.125],[s*.071,.327,.138]
+    ],[0,0,.017]);
+    // The two lower anchors follow the belt instead of lifting off with
+    // the shoulder section as the rider tucks against the handlebar.
+    r.stroke(chest,webbing,[
+      [s*.091,-.052,.131,.019,.009,1,hips,1],
+      [s*.097,-.02,.137,.019,.011,1,hips,.8],
+      [s*.109,.017,.139,.021,.013,1,hips,.47],
+      [s*.133,.065,.112,.021,.014,1,hips,.12],
+      [s*.156,.152,.088,.023,.014],[s*.14,.259,.114,.024,.011],
+      [s*.148,.356,.077,.026,.013]
+    ],[1,0,0],6,.52);
+    for(const t of sides){
+      r.panel(chest,gold,[
+        [s*.102,.238,t*.137],[s*.158,.245,t*.129],[s*.161,.285,t*.129],
+        [s*.109,.278,t*.137]
+      ],[0,0,t*.009]);
+      r.panel(chest,ink,[
+        [s*.112,.245,t*.143],[s*.15,.25,t*.137],[s*.152,.277,t*.137],
+        [s*.116,.273,t*.143]
+      ],[0,0,t*.007]);
+      if(!r.low) r.stroke(chest,steel,[
+        [s*.111,.258,t*.149,.003],[s*.155,.264,t*.142,.003]
+      ],[0,1,0],4);
+    }
     // Reflective zipper piping and webbing with a shoulder pass-through.
     r.stroke(chest,cyan,[
       [s*.006,.255,-.145,.002],[s*.012,.35,-.116,.003],
@@ -90,29 +133,25 @@ function flightSuit(r,h) {
       [s*.098,.454,.016,.002]
     ],[1,0,0],5);
     r.stroke(chest,ink,[
-      [s*.103,.014,.089,.027,.012],[s*.128,.167,.105,.029,.017],
+      [s*.102,.003,.108,.027,.011,1,hips,.52],[s*.128,.167,.105,.029,.017],
       [s*.145,.313,.084,.032,.016],[s*.153,.39,.044,.029,.017],
       [s*.152,.404,0,.028,.014],[s*.15,.389,-.064,.029,.015],
       [s*.13,.307,-.122,.029,.012],[s*.111,.215,-.126,.028,.014],
       [s*.121,.07,-.077,.023,.016]
     ],[1,0,0],8,.72);
-    for (const t of sides) {
-      r.form(chest,steel,s*.127,.271,t*.118,.031,.02,.014,.36,8);
-      r.form(chest,ink,s*.127,.271,t*.129,.021,.011,.009,.39,8);
-    }
     // Reflective piping follows both lumbar seams. Buckles sit on the
     // webbing rather than on the shoulder shells.
     r.stroke(chest,graphite,[
-      [s*.094,.002,.093,.018,.009],[s*.111,.074,.106,.018,.011],
+      [s*.094,-.019,.116,.018,.009,1,hips,.8],[s*.111,.074,.106,.018,.011],
       [s*.125,.159,.099,.021,.011],[s*.14,.202,.094,.015,.012]
     ],[1,0,0],6,.57);
     r.stroke(chest,cyan,[
-      [s*.103,.025,.112,.003],[s*.116,.094,.122,.004],
+      [s*.094,-.016,.146,.003,undefined,1,hips,.71],[s*.107,.024,.151,.004,undefined,1,hips,.44],[s*.116,.094,.122,.004],
       [s*.125,.134,.119,.004],[s*.138,.164,.111,.002]
     ],[1,0,0],5);
-    r.form(hips,graphite,s*.091,.049,.125,.026,.031,.015,.45,8);
-    r.form(hips,gold,s*.091,.049,.141,.016,.018,.004,.33,8);
-    r.form(hips,ink,s*.091,.049,.145,.011,.012,.002,.35,8);
+    r.form(hips,graphite,s*.091,.049,.125,.026,.031,.015,.45,trim);
+    r.form(hips,gold,s*.091,.049,.141,.016,.018,.004,.33,trim);
+    r.form(hips,ink,s*.091,.049,.145,.011,.012,.002,.35,trim);
     r.stroke(chest,yellow,[
       [s*.006,.283,.164,.015,.009],
       [s*.048,.317,.154,.016,.008],[s*.1,.351,.119,.011,.006],
@@ -140,8 +179,23 @@ function flightSuit(r,h) {
       [s*.046,.068,.081],[s*.084,.038,.075],[s*.083,.022,.074],
       [s*.048,.041,.094]
     ],[0,.007,.012]);
-    r.form(arm,graphite,s*.1,-.039,0,.007,.013,.035,.38,8);
-    r.form(arm,cyan,s*.106,-.039,0,.003,.004,.027,.46,8);
+    r.panel(arm,webbing,[
+      [s*.089,.075,-.043],[s*.093,.056,-.042],
+      [s*.102,.037,.027],[s*.095,.055,.037]
+    ],[s*.009,.008,.003]);
+    for(let i=0;i<(r.low?2:4);i++){
+      const y=-.132-i*(r.low?.094:.041);
+      r.loft(arm,webbing,[[y+.013,.067,.077],[y,.073,.081],[y-.012,.069,.076]],'y',.84,8);
+    }
+    r.panel(fore,webbing,[
+      [s*.032,-.032,.063],[s*.052,-.078,.055],[s*.033,-.172,.041],
+      [-s*.017,-.193,.039],[-s*.039,-.106,.052],[-s*.021,-.033,.068]
+    ],[0,0,.014]);
+    r.stroke(fore,yellow,[
+      [s*.018,-.048,.072,.004],[s*.027,-.079,.071,.006],[s*.009,-.161,.059,.003]
+    ],[1,0,0],4);
+    r.form(arm,graphite,s*.1,-.039,0,.007,.013,.035,.38,trim);
+    r.form(arm,cyan,s*.106,-.039,0,.003,.004,.027,.46,trim);
     for (const t of sides) {
       r.stroke(arm,yellow,[
         [s*.081,-.05,t*.019,.013,.006],
@@ -153,43 +207,52 @@ function flightSuit(r,h) {
         [s*.061,-.381,t*.014,.011,.006,1,fore,1],
         [s*.054,-.454,t*.013,.01,.005,1,fore,1],
         [s*.047,-.507,t*.013,.01,.005,1,fore,1]
-      ],[0,0,1],6,.49);
+      ],[0,0,1],r.low?4:6,.49);
       if (!r.low) r.form(arm,silver,s*.066,-.045,t*.085,.006,.006,.006,1,6);
     }
     r.loft(fore,graphite,[[-.184,.053],[-.193,.056],[-.24,.051],[-.249,.044],
       [-.251,.033],[-.252,.03]],'y',.86);
     r.loft(fore,leather,[[-.151,.051],[-.16,.055],[-.166,.054],[-.171,.042]],'y',.88);
     r.loft(fore,cyan,[[-.204,.055],[-.21,.055]]);
-    r.form(hand,graphite,s*.025,-.067,0,.011,.034,.044,.52,8);
+    r.form(hand,graphite,s*.025,-.067,0,.011,.034,.044,.52,trim);
     r.stroke(hand,cyan,[
       [s*.032,-.055,-.036,.0025],[s*.037,-.075,-.015,.003],
       [s*.037,-.075,.015,.003],[s*.032,-.055,.036,.0025]
     ],[0,1,0],5);
+    if(!r.low)for(let i=0;i<4;i++){
+      const z=(i-1.5)*.021;
+      r.form(hand,ink,s*.022,-.104,z,.013,.024,.011,.59,6);
+      r.form(hand,cyan,s*.035,-.098,z,.002,.007,.003,.7,5);
+    }
+    r.stroke(thigh,webbing,[
+      [s*.039,-.036,.093,.018,.007],[s*.097,-.154,.064,.022,.009],
+      [s*.095,-.173,0,.021,.009],[s*.063,-.157,-.066,.018,.007]
+    ],[0,1,0],6,.53);
     for (const stripe of sides) {
       const z=stripe*.019;
       r.stroke(thigh,yellow,[
         [s*.091,-.04,z,.013,.006],[s*.093,-.14,z,.012,.005],
         [s*.085,-.242,z,.011,.005],[s*.074,-.34,z,.011,.005],
         [s*.064,-.396,z,.009,.004]
-      ],[0,0,1],6,.49);
+      ],[0,0,1],r.low?4:6,.49);
       r.stroke(shin,yellow,[
         [s*.067,-.064,z+.008,.011,.005],[s*.069,-.139,z+.011,.011,.006],
         [s*.067,-.191,z+.009,.011,.005],[s*.063,-.235,z+.01,.009,.005]
-      ],[0,0,1],6,.54);
+      ],[0,0,1],r.low?4:6,.54);
     }
     r.form(shin,graphite,0,-.017,-.05,.072,.095,.052,.68,10);
     r.form(shin,carbon,0,-.013,-.093,.046,.059,.018,.7,10);
-    r.form(shin,cyan,s*.062,-.018,-.068,.008,.039,.012,.68,8);
+    r.form(shin,cyan,s*.062,-.018,-.068,.008,.039,.012,.68,trim);
     r.loft(shin,leather,[[-.21,.072,.077,0,.014],[-.234,.076,.081,0,.013],
       [-.376,.061,.067],[-.434,.054,.059]],'y',.78);
     r.loft(shin,yellow,[[-.223,.077,.087,0,.012],[-.245,.077,.083,0,.012]]);
-    r.form(foot,steel,0,-.052,.058,.055,.03,.012,.65,8);
+    r.form(foot,steel,0,-.052,.058,.055,.03,.012,.65,trim);
   }
 }
 
 export function createPilot(r) {
   const vehicle = bike(r);
-  const h=human(r,vehicle.body,{suit:carbon,boots:ink,gloves:carbon,
+  const h=human(r,vehicle.body,{suit:carbonSuit,boots:ink,gloves:carbonSuit,
     eye:0x623f28,hair:hairDark[0]});
   flightSuit(r,h);
   const {hips,chest,head,limbs} = h;
@@ -211,7 +274,7 @@ export function createPilot(r) {
     vehicle.animate(time,turn,pitch,speed,boost,impact,fly,reduced,power);
     hips.position.set(0,.211+.013*boost+.012*impact,.318+.022*impact);
     chest.rotation.set(-lean,-turn*.14,-turn*.28+impact*.11,'YXZ');
-    head.rotation.set(lean*.89-.15+pitch*.16-impact*.22,
+    head.rotation.set(lean*.944-.082+pitch*.16-impact*.22,
       -turn*.33+.034*sin(time*1.44),turn*.093-.07*impact,'YXZ');
     inverse.copy(chest.quaternion).invert();
     for (let i=0;i<limbs.length;i++) {
@@ -219,7 +282,7 @@ export function createPilot(r) {
       const grip=grips[i];
       target.set(grip.x,grip.y+.026,grip.z+.107).sub(hips.position)
         .sub(chest.position).applyQuaternion(inverse);
-      pole.set(s*.85,-.33,.84).applyQuaternion(inverse);
+      pole.set(s*.85,-.245+.187*power,.84).applyQuaternion(inverse);
       reach(arm,fore,target,pole);
       lockRotation(hand,chest,arm,fore,handGoals[i]);
       target.set(s*.284,-.306,.353).sub(hips.position);

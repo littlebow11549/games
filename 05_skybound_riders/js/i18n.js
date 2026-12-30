@@ -10,6 +10,15 @@ function define(lines){
   }
 }
 define(`
+studio|3D 角色預覽|3D rider preview|3Dプレビュー
+rotateHint|左右拖曳旋轉|Drag to rotate|左右にドラッグして回転
+detailView|近看|Close-up|拡大
+bodyView|全身|Full view|全身
+idleView|待機|Ready|待機
+flyingView|飛行|Flight|飛行
+specialView|技能|Skill|スキル
+studioWait|載入角色中|Loading rider|読み込み中
+studioError|角色預覽未能載入，請返回重試。|Could not load the rider. Go back and try again.|プレビューを読み込めません。戻って再度お試しください。
 bladeSkill|御劍破空|Sky Splitter|破空の剣
 angelSkill|曦光守護|Dawn Guard|暁の守り
 pilotSkill|雙渦超頻|Twin Burn|ツインブースト
@@ -63,9 +72,9 @@ off|關閉|Off|オフ
 on|開啟|On|オン
 fullscreen|全螢幕|Fullscreen|全画面
 shrink|退出全螢幕|Windowed|全画面を終了
-modeTitle|選擇模式|Choose a mode|モード選択
-riderTitle|選擇角色|Choose a rider|ライダー選択
-mapTitle|選擇場景|Choose a location|ステージ選択
+modeTitle|選擇模式|Flight mode|モード選択
+riderTitle|選擇角色|Select rider|ライダー選択
+mapTitle|選擇場景|Select location|ステージ選択
 choosePoint|起飛地點|Launch point|出発地点
 free|自由飛行|Free flight|自由飛行
 race|競速挑戰|Time trial|タイムアタック

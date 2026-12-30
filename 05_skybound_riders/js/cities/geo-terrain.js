@@ -1,5 +1,6 @@
 import * as T from '../../vendor/three/three.module.js';
 import {globals,finish} from './materials.js';
+import {terrainSightlines} from './sightlines.js';
 import {noise} from './profiles.js';
 
 // A single moving mesh uses nested grids at 32 to 1,024 metre spacing. At
@@ -100,7 +101,7 @@ vec3 landColor(){
   // strips typical of Xinyi's pedestrian forecourts, never over the roads.
   vec2 paving=mat2(.998,-.065,.065,.998)*p;
   vec2 slab=abs(fract(paving/vec2(30.,24.)+.5)-.5)*vec2(30.,24.);
-  float bands=1.-smoothstep(.48,.82+groundScale,min(slab.x,slab.y));
+  float bands=1.-smoothstep(.19,.46+groundScale*.43,min(slab.x,slab.y));
   float planters=1.-smoothstep(1.8,2.6+groundScale,max(slab.x,slab.y*.47));
   float clear=(1.-road)*(1.-smoothstep(.0,.12,map.g))*(1.-smoothstep(2.,12.,groundScale));
   asphalt*=1.+clear*(.16*bands+.13*grain(floor(paving/vec2(30.,24.))*.037));
@@ -115,7 +116,16 @@ vec3 landColor(){
   vec3 c=mix(green,asphalt,smoothstep(.4,.57,map.r)*(1.-smoothstep(54.,100.,vPos.y)));
   vec3 stone=vec3(.176,.169,.154)*(.62+.53*detail);
   if(code==40.)c=green;
-  if(code==80.)c=mix(c,mix(vec3(.18,.10,.066),vec3(.044,.185,.128),step(.42,forest)),trace);
+  if(code==80.){
+    // The data marks the complex, not individual courts. Paint regulation
+    // sized inner lines, a centre stripe and clay runoffs inside the mask.
+    vec2 court=abs(fract(paving/vec2(18.,34.))-.5)*vec2(18.,34.);
+    float sideline=max(court.x-5.48,court.y-11.89);
+    float mark=min(abs(sideline),min(court.y,abs(court.y-6.4)));
+    float stripe=1.-smoothstep(.07,.13+groundScale,mark);
+    vec3 rubber=mix(vec3(.152,.081,.059),vec3(.042,.125,.096),step(sideline,.0));
+    c=mix(c,rubber*(.5+.66*detail)+.21*stripe*(1.-smoothstep(.0,.49,sideline)),trace);
+  }
   if(code==100.){
     vec2 lot=fract(paving/vec2(2.65,13.));
     float stalls=step(.94,lot.x)*step(.28,abs(lot.y-.5));
@@ -123,15 +133,25 @@ vec3 landColor(){
     vec3 enamel=mix(vec3(.036,.055,.074),vec3(.28,.29,.31),grain(floor(paving/vec2(2.65,6.5))*.013));
     c=mix(c,mix(vec3(.052,.069,.083)+.32*stalls,enamel,parked),trace);
   }
-  if(code==120.)c=mix(c,stone*(.59+.53*detail),distant);
+  if(code==120.)c=mix(c,stone*(.59+.53*detail),.31+.58*distant);
+  // Pedestrian plazas have planting beds inset into the stone, not an
+  // unlit sheet of concrete. Keep these out of mapped lanes and parking.
+  float plaza=(1.-road)*trace*step(.46,map.r)*step(code,20.)*(1.-smoothstep(2.,8.,groundScale));
+  float verge=1.-smoothstep(2.2,3.5+groundScale,min(slab.x,slab.y));
+  float hedges=verge*smoothstep(.39,.58,forest)*plaza;
+  c=mix(c,green*(.59+.46*detail),hedges);
+  c+=plaza*bands*stone*.17*smoothstep(.35,.76,detail);
   if(code==160.)c=mix(c,stone*(1.-.24*seam),trace*.84);
   if(code>=180.)c=mix(c,vec3(.048,.054,.064)*(.65+.4*detail),trace);
   if(code==200.)c+=vec3(.22,.092,.037)*(.28+.56*detail)*smoothstep(.51,.705,crown);
   // Soft atmospheric perspective for outlying neighbourhoods and hills.
   c+=vec3(.19,.081,.026)*smoothstep(.63,.81,map.r)*distant;
-  c*=1.-.79*map.g;
+  c*=1.-.53*map.g;
   float shadow=smoothstep(vPos.y+1.,vPos.y+18.,texture2D(skyline,p/24576.+.5).r*510.);
-  c*=1.-.38*shadow;
+  // Sky fill in shadow, amber grazing light on exposed ground. Soften the
+  // coarse horizon height transition with the original survey shadow mask.
+  c*=mix(vec3(1.57,1.11,.74),vec3(.48,.60,.86),shadow);
+  c+=vec3(.027,.013,.006)*smoothstep(.3,.68,crown)*(1.-shadow);
   c+=vec3(.81,.324,.099)*smoothstep(.659,.816,map.r)*(.02+.04*detail);
   float mist=smoothstep(790.,9300.,dist)*.22*(1.-smoothstep(400.,990.,vPos.y));
   c=mix(c,vec3(.221,.203,.239),mist);
@@ -189,6 +209,7 @@ export function mappedTerrain(ctx){
     }
     inner=offset/2;
   }
+  const firstRange=indices.length;
   distantRanges(positions,joints,indices);
   const relief=new T.DataTexture(field.heights,field.side,field.side,T.RedFormat,T.FloatType);
   relief.needsUpdate=true;
@@ -201,12 +222,16 @@ export function mappedTerrain(ctx){
   g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
   g.setAttribute('joint',new T.Float32BufferAttribute(joints,2));
   g.setIndex(indices);
+  const clip=terrainSightlines(g,field,firstRange,!low);
   const mesh=new T.Mesh(g,material);
   // Shade terrain only after foreground structures have populated depth.
   mesh.renderOrder=40;mesh.name='Taipei basin · continuous terrain';mesh.frustumCulled=false;
   root.add(mesh);
   return {
-    update(x,z){snapped.set(Math.round(x/128)*128,Math.round(z/128)*128);},
+    update(x,z,camera){
+      snapped.set(Math.round(x/128)*128,Math.round(z/128)*128);
+      clip(camera,snapped.x,snapped.y);
+    },
     dispose(){streetDetail.dispose();relief.dispose();cover.dispose();}
   };
 }

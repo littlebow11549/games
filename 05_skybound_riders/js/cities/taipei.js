@@ -63,6 +63,12 @@ export function tower(ctx,x=76,z=76) {
       drum(y+37.15,.31,83.45,83.5,0xffcb81,.83);
     }
     drum(y+34.7,2.6,78,83,deep,.04);
+    if(ctx.mapped){
+      // Folded aluminium returns under each cornice catch a narrow band of
+      // the sky. The shadow gap separates them from the roof above.
+      drum(y+35.28,.56,79.6,81.05,0x6d938d,.22);
+      drum(y+36.28,.71,81.25,82.9,0x153336,.045);
+    }
     drum(y+37.3,1.72,83,81,ctx.mapped?0x808f88:gold,ctx.mapped?.25:2.21);
     drum(y+38.5,1.8,75,65,deep,.04);
     const bottom=tier(x,z,y,65), top=tier(x,z,y+37.7,82);
@@ -78,7 +84,8 @@ export function tower(ctx,x=76,z=76) {
         const u=line/ribs;
         const p=t.map((v,i)=>v*u+top[j0][i]*(1-u));
         const q=b.map((v,i)=>v*u+bottom[j0][i]*(1-u));
-        a.beam(p,q,ctx.mapped?.225:.37,trim,.17);
+        const spine=ctx.mapped&&(line===2||line===8);
+        a.beam(p,q,spine?.48:ctx.mapped?.225:.37,spine?0x6a837b:trim,spine?.32:.17);
       }
     }
     plunge(y,72,20); plunge(y+20,80,20.2);
@@ -96,10 +103,10 @@ export function tower(ctx,x=76,z=76) {
   a.ring(x,105,z,38,1,trim,.2,24);
   drum(425,21,49,49,deep,-1);
   drum(445,5,55,62,trim,.58);
-  drum(450,2,62,58,sky,1.63);
+  drum(450,2,62,58,ctx.mapped?0xf8c875:sky,ctx.mapped?.98:1.63);
   for(const p of tier(x,z,451,63))a.light(...p,6,sky);
-  drum(452,22,27,27,jade,.4);
-  for(let i=0;i<4;i++) drum(456+i*5,1.57,29+i,31+i,sky,1.54);
+  drum(452,22,27,27,jade,ctx.mapped?-.95:.4);
+  for(let i=0;i<4;i++) drum(456+i*5,ctx.mapped?.81:1.57,29+i,31+i,ctx.mapped?0x96d5c7:sky,ctx.mapped?.8:1.54);
   drum(475,5,33,16,trim,.58);
   a.ring(x,493,z,5,31,gold,1.17,12,1.46);
   a.ring(x,510,z,1.52,6,pale,.9,8,1.05);

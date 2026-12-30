@@ -44,7 +44,8 @@ export function riverDetails(ctx){
     const count=Math.floor(length/6);
     for(let j=0;j<count;j++){
       const u=length*((j+.5)/count-.5);
-      slab(u,v,23.07,.21,2.92,.26,0x737d85);
+      // Ends disappear into the two rail strips.
+      a.beam(p(u,v,21.61),p(u,v,24.53),.16,0x737d85,0,4);
       if(j%6!==1)continue;
       // Slim curved-arm street lamps sit over the outside traffic lanes.
       const at=(d,h)=>p(u,v-sign*d,h);
@@ -61,10 +62,43 @@ export function riverDetails(ctx){
       a.light(...p(u,v*1.065,21.82),4.3,color);
     }
   }
+  // Flush utility runs, cross bracing and splice plates make the bridge
+  // legible on the skim route without reducing the navigation clearance.
+  for(const side of [-1,1]){
+    const v=(edge+1.05)*side;
+    slab(0,v,21.86,length,.23,.12,0x8d9b9e,.11);
+    slab(0,side*3.7,19.93,length,.29,.34,0x8b582d,.17);
+    slab(0,side*3.15,19.89,length,.22,.21,0x84898d,.23);
+    for(let j=-10;j<=10;j++){
+      const u=j*13.94;
+      slab(u,v,21.91,.57,1.62,.094,0x455460);
+      slab(u,v+side*.064,21.98,.094,1.48,.092,0x9ea7a4,.23);
+      slab(u,side*3.43,19.72,.21,.16,1.54,steel);
+      const slope=j%2?1:-1;
+      a.beam(p(u,side*4.8,19.69),p(u+slope*6.9,side*13.1,19.69),.137,0x8a989d,.14,4);
+    }
+  }
+  // Paired channel markers run parallel to the approach under the centre
+  // span. Lantern tips remain below the 2.55 m water-skimming floor.
+  for(const v of [147,68,-81,-205]){
+    const axis=-28-.142*v;
+    for(const sign of [-1,1]){
+      const u=axis+sign*(v>0?24:29);
+      const marker=(h,r,t,col,mode=0,r2=r)=>a.ring(...p(u,v,h),r,t,col,mode,6,r2,r===r2);
+      const paint=sign<0?0xd74522:0x108b6f,signal=sign<0?0xff4827:0x49f9bd;
+      marker(.18,1.44,.68,0x232f38,0,1.16);
+      marker(.63,1.18,.37,paint,.22,.85);
+      marker(.89,.82,.19,0xede2be,.42,.57);
+      marker(1.27,.56,.67,paint,.33,.27);
+      marker(1.73,.35,.17,0x263339);
+      marker(1.94,.22,.28,signal,3.4);
+      a.light(...p(u,v,1.98),1.5,signal);
+    }
+  }
   // Hide the fine details from distant city launches, while keeping the
   // original bridge and its collision present at every distance.
   const detail=new LOD(), near=new Group();
-  near.add(a.finish(),banks(ctx,p));
+  near.add(a.finish({defines:{TAMSUI_DECK:1}}),banks(ctx,p));
   detail.position.set(x,0,z);
   near.position.set(-x,0,-z);
   detail.addLevel(near,0);

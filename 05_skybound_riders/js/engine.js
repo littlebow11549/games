@@ -1,6 +1,7 @@
 import * as T from '../vendor/three/three.module.js';
 import { makeSky } from './sky.js?v=r51';
-import { makeOcean } from './ocean.js?v=r51';
+import { makeOcean, loadTides } from './ocean.js?v=r51';
+import { airflow,senseAir } from './soar.js?v=r51';
 import { Chase } from './chase.js?v=r51';
 import { createFx } from './fx.js?v=r51';
 import { Goals } from './goals.js?v=r51';
@@ -18,21 +19,43 @@ export function createRenderer(canvas){
   renderer.info.autoReset=false;
   return renderer;
 }
-export async function createSession(renderer,options,emit=()=>{}){
+export async function createSession(renderer,options,emit=()=>{},{signal,progress}={}){
   const {map,id,quality,seed,zone}=options;
   const camera=new T.PerspectiveCamera(60,1,.22,26700);
   const scene=new T.Scene();
-  const sky=await makeSky(scene,map,quality);
-  const world=options.streets?await (await import('./cities/geo-city.js?v=r51')).mappedTaipei(quality,seed):
-    map==='wild' ? (await import('./wild/index.js?v=r51')).createWild(quality,sky,zone) :
-    await (await import('./cities/index.js?v=r51')).createCity(map,quality,seed,options.soar);
-  if(world.ready)await world.ready;
-  const ocean=makeOcean(scene,map,sky,quality,world);
+  // Download the terrain, the sky, both skin atlases and the camera rig
+  // concurrently. The world can be built as soon as its own inputs arrive.
+  let loaded=1;
+  const completed=value=>{
+    if(!signal?.aborted)progress?.(++loaded);
+    return value;
+  };
+  const skyTask=makeSky(scene,map,quality);
+  const tideTask=map==='wild'?loadTides().catch(()=>null):null;
+  const hands=import('./riders/view-arms.js?v=r51');
+  const terrain=options.streets?import('./cities/geo-city.js?v=r51').then(m=>{
+    signal?.throwIfAborted?.();return m.mappedTaipei(quality,seed);
+  }):
+    map==='wild'?Promise.all([import('./wild/index.js?v=r51'),skyTask]).then(([m,sky])=>{signal?.throwIfAborted?.();return m.createWild(quality,sky,zone)}):
+    import('./cities/index.js?v=r51').then(m=>{
+      signal?.throwIfAborted?.();return m.createCity(map,quality,seed,options.soar);
+    });
   const rider=createRider(id,quality);
-  scene.add(world.root,rider.root);
-  const immersive=options.soar||options.streets;
-  const arms=immersive?(await import('./riders/view-arms.js?v=r51')).makeViewArms(quality,id):null;
-  if(arms)scene.add(arms.root);
+  let sky,tides,world,rig;
+  try{
+    [sky,tides,world,rig]=await Promise.all([skyTask.then(completed),tideTask,terrain.then(async world=>{
+      await world.ready;
+      return completed(world);
+    }),hands,rider.ready.then(completed)]);
+    signal?.throwIfAborted?.();
+  }catch(e){
+    rider.dispose();
+    for(const task of [skyTask,tideTask,terrain])Promise.resolve(task).then(value=>value?.dispose(),()=>{});
+    throw e;
+  }
+  const ocean=makeOcean(scene,map,sky,quality,world,tides);
+  const arms=rig.makeViewArms(quality,id);
+  scene.add(world.root,rider.root,arms.root);
   const fx=createFx(scene,rider,id,quality,world,sky.weather);
   const f=new Flight(id,world,world.spawn,emit);
   const chase=new Chase(camera,f,world);
@@ -40,6 +63,8 @@ export async function createSession(renderer,options,emit=()=>{}){
     const {depart}=await import('./soar.js?v=r51');
     depart({f,chase,options,world},options.departure);
   }
+  // Distinguish sensory feedback from the Taipei free-flight controls.
+  if(!f.flow)f.breeze=airflow(f);
   const goals=new Goals(f,world,options,emit);
   const encounters=new Encounters(options,world,emit);
   const airspace=options.soar?null:makeAirspace(scene,encounters,goals);
@@ -67,18 +92,19 @@ export async function createSession(renderer,options,emit=()=>{}){
     sky.update(f,time,camera);
     airspace?.update(f,camera,reduced);
     // In first person the body is a camera anchor, never a veil over the skyline.
-    if(immersive&&chase.view==='first')rider.root.visible=false;
+    if(chase.view==='first')rider.root.visible=false;
     // Only the avatar receives dynamic shadows in the city. Skip an empty depth pass.
-    if(immersive)renderer.shadowMap.enabled=quality!=='low'&&rider.root.visible;
+    if(options.soar||options.streets)renderer.shadowMap.enabled=quality!=='low'&&rider.root.visible;
     fx.update(f,time,reduced,chase.view);
-    if(arms)arms.root.visible=false;
+    arms.root.visible=false;
     ocean.update(time,f,camera,renderer);
-    if(arms&&chase.view==='first'&&f.flow)arms.update({f,camera,reduced});
+    if(chase.view==='first')arms.update({f,camera,reduced});
     renderer.render(scene,camera);
   }
   function step(dt,intent){
     previous.set(f.x,f.y,f.z);
     f.update(dt,intent);
+    if(!f.flow)senseAir(f,dt);
     if(!options.soar)encounters.update(dt,f,previous);
     goals.update(f,previous);
   }

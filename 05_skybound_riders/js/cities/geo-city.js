@@ -64,7 +64,7 @@ export async function mappedTaipei(quality='medium',seed=45291,read){
   const places=[{key:'101',x:4017,y:551,z:1144},{key:'tamsui',x:-2493,y:91,z:-910}];
   function update({time=0,x,z,camera,reduced=false}){
     mat.clock.value=reduced?0:time;
-    floor.update(x,z);
+    floor.update(x,z,camera);
     blocks.update(x,z,camera);roads.update(x,z);
     grove.update(x,z);
   }

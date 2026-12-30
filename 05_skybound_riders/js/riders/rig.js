@@ -2,6 +2,8 @@
 // channel per vertex keeps enamel, cloth and luminous inlays in one draw.
 import * as T from '../../vendor/three/three.module.js';
 
+import { riderLight, surfaceGLSL } from './surfaces.js';
+
 const { abs, sin, cos, PI, sign, pow } = Math;
 export const TAU = 2 * PI;
 export const sides = [-1, 1];
@@ -17,14 +19,16 @@ const accents = {
   blade: 0x48ffe3, angel: 0xffbf86, pilot: 0x64dbff, psy: 0xbf73ff, armor: 0x5fabff
 };
 
-function surface(charge) {
+function surface(charge, lighting) {
   const material = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide });
   material.name = 'rider • woven, lacquer and metal';
   material.onBeforeCompile = shader => {
     shader.uniforms.riderCharge = charge;
+    shader.uniforms.riderAtlas = lighting.faces;
+    shader.uniforms.riderFabrics = lighting.fabrics;
     // Atelier.vertex binds at most two joints. Reuse the normal's skin
     // matrix for position, halving the number of bone texture fetches.
-    shader.vertexShader = 'attribute vec3 finish; varying vec3 vFinish;\n' + shader.vertexShader
+    shader.vertexShader = 'attribute vec3 finish; varying vec3 vFinish; attribute vec4 weave; varying vec4 vWeave;\n' + shader.vertexShader
       .replace('#include <skinbase_vertex>', `
         mat4 riderSkin = bindMatrixInverse * (
           skinWeight.x * getBoneMatrix(skinIndex.x) +
@@ -32,8 +36,9 @@ function surface(charge) {
       `)
       .replace('#include <skinnormal_vertex>', 'objectNormal = mat3(riderSkin) * objectNormal;')
       .replace('#include <skinning_vertex>', 'transformed = (riderSkin * vec4(transformed, 1.)).xyz;')
-      .replace('#include <color_vertex>', '#include <color_vertex>\n vFinish = finish;');
-    shader.fragmentShader = 'uniform vec4 riderCharge; varying vec3 vFinish;\n' + shader.fragmentShader
+      .replace('#include <color_vertex>', '#include <color_vertex>\n vFinish = finish; vWeave = weave;');
+    shader.fragmentShader = surfaceGLSL+'\nuniform vec4 riderCharge; varying vec3 vFinish;\n' + shader.fragmentShader
+      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = riderAlbedo(diffuseColor.rgb);')
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vFinish.x;')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vFinish.y;')
       .replace('#include <emissivemap_fragment>', `
@@ -48,14 +53,28 @@ function surface(charge) {
         float polish = 1.0 - roughnessFactor;
         float glint = horizon * horizon * polish * polish;
         sky += vec3(1.6, 1.25, .86) * glint * glint;
-        sky += horizon * vec3(1.13,1.04,.92) * (1.05 - roughnessFactor);
+        sky += horizon * vec3(.99,.78,.57) * (1.05 - roughnessFactor);
+        // A dark ground band, a cool softbox and a thin warm line on polished edges.
+        float glancing = 1.0 - smoothstep(.0,.027+.10*roughnessFactor,abs(reflected.y-.107));
+        sky += metalnessFactor * (vec3(1.5,.88,.42)*glancing
+          + vec3(.66,.96,1.35)*smoothstep(.58,.665,reflected.x));
+        sky *= .35 + .65*vWeave.w;
+        if(vWeave.z<0.) {
+          float lift=.31+.055*max(reflected.y,0.);
+          totalEmissiveRadiance+=diffuseColor.rgb*lift;
+        }
+        if(vWeave.z>.5 && vWeave.z<1.5){
+          float highlight=pow(.5+.5*sin(vWeave.y*14.+reflected.y*3.),6.);
+          totalEmissiveRadiance += (vec3(.022,.023,.036)+.085*diffuseColor.rgb)
+            *highlight*max(.0,normal.z)*vWeave.w;
+        }
         float grazing = pow(1.0 - clamp(dot(normal,eye), 0.0, 1.0), 3.);
         vec3 coat = mix(vec3(.04),diffuseColor.rgb,metalnessFactor);
         vec3 accent = riderCharge.rgb * riderCharge.w;
         diffuseColor.rgb *= mix(vec3(.94), vec3(.76,.83,.93), grazing * roughnessFactor);
         totalEmissiveRadiance += diffuseColor.rgb * vFinish.z * (1.0 + .89 * riderCharge.w);
         totalEmissiveRadiance += accent * (.24 * min(vFinish.z,1.) + .82 * grazing);
-        totalEmissiveRadiance += grazing * vec3(.09,.14,.21) * roughnessFactor;
+        totalEmissiveRadiance += grazing * vec3(.095,.14,.23) * (.42+.58*vWeave.w)*roughnessFactor;
         totalEmissiveRadiance += (coat + grazing * (.095 + .15 * metalnessFactor))
           * sky * (1.0 - .79 * roughnessFactor);
       `);
@@ -106,6 +125,7 @@ const vertexBudgets = {
 // specifies a neighbouring bone and weight, e.g. cloth between two joints.
 export class Atelier {
   constructor(name, quality) {
+    this.quality = quality;
     this.high = quality === 'high';
     this.low = quality === 'low';
     this.n = this.low ? 8 : this.high ? 16 : 12;
@@ -120,6 +140,7 @@ export class Atelier {
     this.coords = new Float32Array(this.size * 3);
     this.color = new Float32Array(this.size * 3);
     this.finish = new Float32Array(this.size * 3);
+    this.weave = new Float32Array(this.size * 4);
     this.weights = new Float32Array(this.size * 4);
     this.joints = new Uint8Array(this.size * 4);
     this.faces = new Uint16Array(this.size * 6);
@@ -148,7 +169,7 @@ export class Atelier {
   }
   expand() {
     this.size *= 2;
-    for (const key of ['coords','color','finish','weights','joints','faces']) {
+    for (const key of ['coords','color','finish','weave','weights','joints','faces']) {
       const source = this[key];
       this[key] = new source.constructor(source.length * 2);
       this[key].set(source);
@@ -161,6 +182,7 @@ export class Atelier {
     this.coords[a] = origin.x+x; this.coords[a+1] = origin.y+y; this.coords[a+2] = origin.z+z;
     this.color[a] = mat[0]*shade; this.color[a+1] = mat[1]*shade; this.color[a+2] = mat[2]*shade;
     this.finish[a] = mat[3]; this.finish[a+1] = mat[4]; this.finish[a+2] = mat[5];
+    this.weave[b+3]=1;
     this.weights[b] = 1-influence; this.weights[b+1] = influence;
     this.joints[b] = first.boneIndex; this.joints[b+1] = second?.boneIndex ?? 0;
   }
@@ -184,11 +206,17 @@ export class Atelier {
       i += stride;
     }
   }
-  patch(bone, mat, cols, rows, sample, reverse = false) {
+  patch(bone, mat, cols, rows, sample, reverse = false, kind = mat.weave || 0) {
     this.grid(cols, rows, reverse, false);
     for (let v = 0; v <= rows; ++v) {
       for (let u = 0; u <= cols; ++u) {
-        this.vertex(bone, mat, ...sample(u / cols, v / rows, u, v));
+        const p=sample(u / cols, v / rows, u, v);
+        this.vertex(bone, mat, ...p);
+        if(kind){
+          const k=4*(this.vertices-1);
+          this.weave[k]=p[7]??u/cols; this.weave[k+1]=p[8]??v/rows;
+          this.weave[k+2]=p[9]??kind;
+        }
       }
     }
   }
@@ -215,6 +243,7 @@ export class Atelier {
     const reverse = vertical !== (rows[0][0] > rows.at(-1)[0]);
     const section = this.section(n,power);
     this.grid(n, rows.length - 1, reverse, true);
+    let row=0;
     for (const [h, rx, ry = rx, cx = 0, cy = 0, shade = 1, secondary, mix, first] of rows) {
       for (let i = 0; i < n; ++i) {
         const u = cx + rx * section[i*2];
@@ -222,7 +251,12 @@ export class Atelier {
         if (vertical) this.vertex(bone, mat, u,h,v,shade,secondary,mix,first);
         else if (lateral) this.vertex(bone, mat, h,u,v,shade,secondary,mix,first);
         else this.vertex(bone, mat, u,v,h,shade,secondary,mix,first);
+        if(mat.weave){
+          const k=4*(this.vertices-1);
+          this.weave[k]=.5+.5*section[i*2];this.weave[k+1]=row/(rows.length-1);this.weave[k+2]=mat.weave;
+        }
       }
+      row++;
     }
   }
   form(bone, mat, x,y,z, w,h,d, power = 1, n = this.n, steps = Math.ceil(n * .48)) {
@@ -238,6 +272,17 @@ export class Atelier {
   // Sweep through 3D control sections. The first radius follows the projected
   // guide vector. A non-circular stroke makes a strap, feather or sculpted lock.
   stroke(bone, mat, path, guide = [1,0,0], n = this.low ? 4 : 6, power = 1) {
+    if(mat.weave===1 && path.length>3 && path.length<12 && path[0].length<7 && path.some(p=>p[3]>.006)) {
+      // Rounded hair silhouettes, including the mobile mesh. Preserve taper
+      // and all authored knot positions without interpolating any joints.
+      const knots=[];
+      for(let j=0;j<path.length-1;j++){
+        const a=path[Math.max(0,j-1)],b=path[j],c=path[j+1],d=path[Math.min(path.length-1,j+2)];
+        const q=b.map((f,k)=>k<3?(9*(f+c[k])-a[k]-d[k])/16:(f+(c[k]??(k===4?c[3]:1)))*.5);
+        knots.push(b,q);
+      }
+      path=[...knots,path.at(-1)];
+    }
     const tangent = new T.Vector3(), u = new T.Vector3(...guide);
     const v = new T.Vector3(), temp = new T.Vector3();
     const section = this.section(n,power);
@@ -256,6 +301,10 @@ export class Atelier {
         const p = w * section[i*2], q = h * section[i*2+1];
         this.vertex(bone,mat, x + u.x * p + v.x * q, y + u.y * p + v.y * q,
           z + u.z * p + v.z * q, shade,other,mix,first);
+        if(mat.weave){
+          const k=4*(this.vertices-1);
+          this.weave[k]=section[i*2];this.weave[k+1]=j/(path.length-1);this.weave[k+2]=mat.weave;
+        }
       }
     }
   }
@@ -269,12 +318,24 @@ export class Atelier {
       .cross(new T.Vector3(...c).sub(temp.fromArray(a)));
     const dir = new T.Vector3(...extrusion);
     const backwards = normal.dot(dir) < 0;
+    const w=mat.weave&&new T.Box3().setFromPoints(vertices.map(v=>new T.Vector3(...v)));
+    let i=0,j=1;
+    if(w){
+      const size=w.getSize(new T.Vector3());
+      if(size.x<Math.min(size.y,size.z))i=2;
+      else if(size.y<size.z)j=2;
+    }
     const n = vertices.length;
     this.grid(n,4,backwards,true);
     for (const [width, offset, shade] of [[0,-.5,.4],[1,-.5,.65],[1,.24,.88],[1-bevel,.5,1.15],[0,.5,.94]]) {
       for (const [x,y,z] of vertices) {
         temp.set(x,y,z).lerp(center,1-width).addScaledVector(dir,offset);
         this.vertex(bone,mat,temp.x,temp.y,temp.z,shade);
+        if(w){
+          const k=4*(this.vertices-1);
+          const get=a=>clamp((temp.getComponent(a)-w.min.getComponent(a))/Math.max(.0001,w.max.getComponent(a)-w.min.getComponent(a)));
+          this.weave[k]=get(i);this.weave[k+1]=get(j);this.weave[k+2]=mat.weave;
+        }
       }
     }
   }
@@ -289,19 +350,21 @@ export class Atelier {
     geom.setIndex(new T.BufferAttribute(this.faces.subarray(0,count),1));
     geom.setAttribute('position',pos);
     geom.setAttribute('normal',new T.BufferAttribute(normals,3));
+    geom.setAttribute('weave',attr(this.weave,4));
     geom.setAttribute('color',attr(this.color,3));
     geom.setAttribute('finish',attr(this.finish,3));
     geom.setAttribute('skinIndex',attr(this.joints,4));
     geom.setAttribute('skinWeight',attr(this.weights,4));
     // Let the construction buffers be collected even when a closure keeps
     // the atelier alive. Only the packed GPU buffers are needed in flight.
-    this.faces = this.coords = this.color = this.finish = this.joints = this.weights = null;
+    this.faces = this.coords = this.color = this.finish = this.weave = this.joints = this.weights = null;
     this.sections.clear();
     const tint = new T.Color(accents[this.root.name] ?? 0xffffff);
     const charge = { value: new T.Vector4(tint.r,tint.g,tint.b,0) };
-    const materials = [surface(charge)];
+    const lights = riderLight(this.root.name,this.quality,geom);
+    const materials = [surface(charge,lights)];
     if (split >= 0) {
-      const veil = surface(charge);
+      const veil = surface(charge,lights);
       veil.name = 'chiffon';
       veil.transparent = true;
       veil.opacity = .42;
@@ -323,7 +386,7 @@ export class Atelier {
     const root = this.root;
     const socketList = this.sockets;
     return {
-      root, sockets: socketList,
+      root, sockets: socketList, ready:lights.ready,
       update(input) {
         charge.value.w = clamp(input.skill ?? 0);
         animate(input, charge.value.w * (input.reduced ? .3 : 1));
@@ -336,6 +399,7 @@ export class Atelier {
             node.material.dispose();
           }
         });
+        lights.dispose();
         skeleton.dispose();
         geom.dispose();
         for (const material of materials) material.dispose();

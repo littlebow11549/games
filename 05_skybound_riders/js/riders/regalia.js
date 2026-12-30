@@ -2,7 +2,7 @@
 // carries each hem and its trim together, avoiding frame-to-frame lag.
 import { paint, sides, TAU } from './rig.js?v=r51';
 import { gold } from './anatomy.js?v=r51';
-import { flowChain, hairline, hairDark, hairGold, smoothPath } from './hair.js?v=r51';
+import { flowChain, hairline, hairDark, hairGold, waveLock } from './hair.js?v=r51';
 
 const { sin,cos,PI } = Math;
 export const snow = paint(0xf2f7ff,.6,0,.235);
@@ -12,6 +12,8 @@ export const silk = paint(0x276899,.39,.17,.118);
 export const jade = paint(0x10dccf,.23,.25,.73);
 export const brass = paint(0xc08237,.32,.68);
 
+snow.weave=4;
+ocean.weave=5;
 export function ribbon(r,chain,{material,trim,shape,folds=3,wave=.017,design=true}) {
   const {a,length,control}=chain;
   const cols = r.low ? 6 : r.high ? 14 : 10;
@@ -26,7 +28,7 @@ export function ribbon(r,chain,{material,trim,shape,folds=3,wave=.017,design=tru
       y+rise+q*drop+yOffset,0,0,.8+.28*cos(p+.39)+.07*t);
     return [px,py,pz,tone,second,w,first];
   }
-  r.patch(a,material,cols,rows,panelPoint,true);
+  r.patch(a,material,cols,rows,panelPoint,true,material.weave||3);
   function panelPoint(u,t) { return panel(u,t); }
   if (!trim) return panel;
   for (const s of sides) {
@@ -73,93 +75,69 @@ export function crest(r,bone,mat,x,y,z,size,back=true) {
 export function longHair(r,head,angel) {
   const palette=angel?hairGold:hairDark;
   hairline(r,head,palette);
-  for (const s of sides) {
-    const n=r.low?5:8;
-    for (let i=0;i<n;i++) {
-      const p=i/(n-1),z=-.071+p*.122;
-      const path=[
-        [0,.104+.056*p,z-.009,.016,.012,.78],
-        [s*.025,.124+.039*p,z-.024,.022,.017,.95],
-        [s*.062,.103+.041*p,z-.024,.027,.018,1.22],
-        [s*.084,.089+.037*p,z-.012,.021,.013],
-        [s*.094,.053+.071*p,z+.006,.022,.013],
-        [s*.088,.021+.096*p,z+.037,.018,.011],
-        [s*.074,.015+.106*p,z+.075,.017,.009],
-        [s*.046,.022+.091*p,z+.121,.007,.003]
+  // Sweep two overlapping fans back from the centre part. The seam is
+  // buried in the scalp and the outer flyaways are independent fine strands.
+  for(const s of sides){
+    const n=r.low?8:r.high?16:12;
+    for(let i=0;i<n;i++){
+      const p=i/(n-1),phase=i*4.16+s*1.24, lift=.008*sin(phase);
+      const z=p*.125-.081;
+      const w=r.low?.013:.011;
+      const curve=[
+        [-s*.003,.068+.073*p,z+.009,.0003],[s*.026,.091+.061*p+lift,z-.008,w*.74],
+        [s*.056,.087+.059*p+lift,z-.016,w*1.07],[s*.08,.055+.071*p+lift,z+.001,w*1.12],
+        [s*(.089+lift*.57),.034+.074*p,z+.033,w],
+        [s*.086,.032+.08*p,z+.084,w*.9],
+        [s*(.066+lift),.029+.054*p,z+.129,w*.61],
+        [s*(.042+lift),.09*p,z+.156,w*.02]
       ];
-      r.stroke(head,palette[i%3===1?3:1],r.high?smoothPath(path):path,[0,0,1],r.low?5:7);
-      if (!r.low) {
-        const stripe=path.map(([x,y,z,w],j)=>[x+s*.014*sin(j*.39),y+.016*cos(j*.39),z-w*.21,.0017,.0013]);
-        r.stroke(head,palette[i%2===0?2:4],stripe,[0,0,1],4);
+      waveLock(r,head,palette[(i%3===1)?3:1],curve,[0,.5,1],phase);
+      if((i%2===1||!r.low)){
+        const silk=curve.map(([x,y,z,d],j)=>[x+.004*s,y+.005*cos(j*.43),z-d*.36,.00012+.072*d,.00012+.03*d]);
+        r.stroke(head,palette[i%2===0?3:2],silk,[0,0,1],4);
       }
     }
-    for (let i=0;i<(r.low?1:3);i++) {
-      const shift=i*.009;
-      const sweep=s*(.092+shift);
-      r.stroke(head,palette[i===1?3:1],[
-        [s*.04,.097,-.087,.009,.01],
-        [s*.07,.047,-.076,.013,.014],
-        [s*.085,.009,-.046,.009,.012],
-        [sweep,-.044,-.029,.011,.01],
-        [sweep,-.081,-.021+shift,.008,.007],
-        [sweep*1.14,-.104,.018+shift,.005,.005],
-        [sweep*1.36,-.13-shift,.064+shift,.0004,.001]
-      ],[1,0,0],6);
-    }
-  }
-  for (const s of sides) {
-    for(let i=0;i<3;i++) {
-      const a=.014*i;
-      const contour=[
-        [s*.018,.128,-.074,.006,.007],
-        [s*(.044+a),.107,-.086+.48*a,.012,.011],
-        [s*(.064+a),.073,-.084+.6*a,.013,.009],
-        [s*(.071+a),.038,-.069+.61*a,.009,.006],
-        [s*(.079+a),-.006,-.052+.67*a,.006,.005],
-        [s*(.069+a),-.033,-.043+.53*a,.0005,.0003]
+    for(let j=0;j<(r.low?5:9);j++){
+      const k=j*.0033,n=j*1.77+s*.38;
+      const l=angel?.104:.161;
+      const x=(d,q)=>s*(d+k+.006*sin(n+q));
+      const curve=[
+        [s*(.007+k),.1+.008*sin(n),-.067+k,.0001],
+        [x(.04,0),.096,-.103+k,.012],[x(.056,.5),.065,-.09+k,.013],
+        [x(.063,1),.021,-.078+k,.011],[x(.072,2),-.026,-.049+k,.009],
+        [x(.078,3),-.067,-.022+k,.008],[x(.082,5),-l*.7,.032+k,.005],
+        [x(.1,6),-l+.036*sin(n),.091+k+cos(n)*.021,.00012]
       ];
-      r.stroke(head,palette[i===0?3:1],contour,[1,0,0],5);
+      waveLock(r,head,palette[j%3===0?3:1],curve,[1,0,0],n);
+      if(j%2===0)r.stroke(head,palette[j%3===0?2:3],curve.map(([x,y,z,d])=>[x+s*.004,y,z-.004,d*.082,d*.052]),[1,0,0],4);
     }
-  }
-  // Fine locks soften the hairline at the part and meet over the nape.
-  for (const s of sides) {
-    for (let i=0;i<(r.low?2:5);i++) {
-      const p=i*.009;
-      const fringe=[
-        [0,.093+p,-.095+p*.39,.004,.006],
-        [s*.022,.098+p,-.099+p*.42,.012,.01],
-        [s*.049,.086+p,-.09+p*.44,.014,.014],
-        [s*.069,.059+p,-.077+p*.56,.011,.009],
-        [s*.087,.025+p,-.049+p*.33,.008,.007],
-        [s*.093,-.017+p,-.025+p*.65,.001,.001]
-      ];
-      r.stroke(head,palette[i%2===1?3:1],r.high?smoothPath(fringe):fringe,[0,1,0],5);
-      r.stroke(head,palette[i%2===1?3:1],[
-        [s*.02,.153-p*.28,.034,.012,.014],
-        [s*(.014+p),.131-p*.28,.076,.021,.014],
-        [s*(.007+p),.089,.121,.021,.016],
-        [s*(.012+p),.034,.139,.019,.013],
-        [s*(.009+p),-.014,.147,.01,.009]
+    for(let i=0;i<5;i++){
+      const x=s*(.015+i*.014);
+      r.stroke(head,palette[1],[
+        [x*.69,.136,.034,.009,.011],[x,.097,.084-i*.003,.026,.02],
+        [x,.034,.12-i*.004,.024,.022],[x,.011,.152-i*.001,.001,.001]
       ],[1,0,0],6);
     }
   }
   const chain = flowChain(r,head,angel?'Golden hair':'Ponytail',0,
-    angel?.003:.087,angel?.06:.094,angel?.889:1.035);
-  const n=r.low?9:r.high?23:15;
-  const rows = r.low?8:r.high?16:11;
+    angel?.025:.093,angel?.059:.071,angel?.926:1.073);
+  const n=r.low?12:r.high?24:18;
+  const rows = r.low?14:r.high?28:19;
   for (let i=0;i<n;i++) {
     const p=i/(n-1)*2-1, phase=i*2.39;
-    const width=angel?.1:.088;
-    const length=chain.length*(.82+.125*sin(phase*1.973)+.066*(1-p*p));
+    const width=angel?.123:.096;
+    const length=chain.length*(.90+.114*sin(phase*1.973)+.053*(1-p*p));
     const lock=[], highlight=[];
     for(let j=0;j<=rows;j++) {
       const t=j/rows;
       const wave=t*TAU*(angel?2.11:1.24) + (angel?.26:.54)*phase;
-      const x=p*width*(1+.38*t)+(.47+.53*t)*(.037*sin(wave)+p*.018);
-      const y=.016*sin(phase)+.039*(1-p*p) + t*.036*cos(wave) + (angel?-.01:.032)*sin(t*PI);
-      const w=((angel?.019:.012)+.006*(1+sin(phase)))*(1.07-.99*t**2);
-      lock.push(chain.control(t*length,x,y,w,w*.76,.73+.318*sin(t*3.4+phase)));
-      if(!r.low) highlight.push(chain.control(t*length,x-w*.17,y+w*.758,w*.101,w*.073));
+      const widen=1-Math.exp(-8.5*t);
+      const x=p*width*((angel?.38:.16)+widen*(angel?.53:.71)+.22*t)
+        +widen*(.64+.36*t)*((angel?.037:.044)*sin(wave)+p*.025);
+      const y=.012*sin(phase)+.035*(1-p*p)+.044*cos(wave)*widen+(angel?.013:.032)*sin(t*PI);
+      const w=((angel?.023:.016)+.006*(1+sin(phase)))*(.54+.61*widen)*(1-.999*t**2.4);
+      lock.push(chain.control(t*length,x,y,w,w*.55,.81+.218*sin(t*3.4+phase)));
+      if(!r.low) highlight.push(chain.control(t*length,x-w*.17,y+w*.533,w*.06,w*.052));
     }
     r.stroke(chain.a,palette[i%3===1?3:1],lock,[1,0,0],r.low?4:6);
     if(!r.low) r.stroke(chain.a,palette[i%2===0?2:4],highlight,[1,0,0],4);
@@ -167,7 +145,7 @@ export function longHair(r,head,angel) {
   {
     // Dark, broader underlayer below the strands for a solid silhouette.
     ribbon(r,chain,{material:palette[angel?1:0],wave:.006,shape:(t,q)=>[
-      .012*sin(7*t),.021-.023*t,.059+.026*sin(t*3.1),.001,t*(.879-.17*Math.abs(q))
+      .019*sin(7*t),.018-.033*t,(.022+.077*sin(t*2.9))*(1-.71*t**3),.001,t*(.879-.17*Math.abs(q))
     ]});
   }
   return chain;
