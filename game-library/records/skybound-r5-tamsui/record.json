@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r5-tamsui",
+  "date": "2026-12-30",
+  "title": "天際行者｜淡水河岸穿橋 5 秒",
+  "source": "https://github.com/littlebow11549/games/blob/73cd130490535ff1a4b788b73a4fa7b05abc4901/05_skybound_riders/tests/taipei-film.cjs",
+  "use": "M60。SR-06.4。駕駛 2.4 秒橋下淨空與河面波紋。15 fps 固定取樣，不能當實機幀率。© OpenStreetMap contributors，ODbL 1.0。地勢 Mapzen Terrain Tiles / USGS SRTM。",
+  "tags": "天際行者 台北 3D 城市 街廓 影片 角色 HUD VIS02 LIB-01 飛行 QA",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "784211299fec961c9d77b755aa2975fec41409b611cc2e9bc174df8f44d79186"
+}

@@ -190,3 +190,8 @@
 | M54 | 台北盆地 32 公尺高程 | - | skybound-map-terrain | 研究 | 適用 | 適用 | 適用 | 實作 | 研究 | SR-08.2 獨立 SRTM 高度網格與水岸修整，僅供遊戲。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M55 | 開放街廓自由飛行、圖資介面與三組幀時 | - | skybound-qa-streets | 研究 | 適用 | 適用 | 適用 | 評測 | 研究 | E59、VIS02 視角、署名、下載及入口負載。實體 GPU 待驗。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
 | M56 | 公開遊戲中心到台北街廓的實玩查驗 | - | skybound-qa-streets-live | 適用 | 適用 | 適用 | 適用 | 評測 | 研究 | 正式根首頁三語、卡片與主按鈕、切視角、起飛及下載路徑。其他遊戲僅沿用入口與部署檢查。[交接](../docs/handoffs/2026-12-29-library-skybound.md) |
+| M57 | 台北 3 公尺步道與巷道圖層 | - | skybound-map-paths | 研究 | 適用 | 適用 | 適用 | 評測 | 研究 | SR-06.4。測試版投影街道細節與植栽分布，其他遊戲需另作地理投影並保留授權。[交接](../docs/handoffs/2026-12-30-skybound-r5.md) |
+| M58 | 高空滑翔 5 秒 | - | skybound-r5-skyline | 研究 | 適用 | 適用 | 適用 | 評測 | 研究 | SR-06.4。女天使遠景與 2 秒地標尺度。15 fps 固定取樣，不能當實機幀率。[交接](../docs/handoffs/2026-12-30-skybound-r5.md) |
+| M59 | 信義俯衝 6 秒 | - | skybound-r5-xinyi | 研究 | 適用 | 適用 | 適用 | 評測 | 研究 | SR-06.4。第一人稱 3.6 秒近距離玻璃帷幕與手臂。15 fps 固定取樣，不能當實機幀率。[交接](../docs/handoffs/2026-12-30-skybound-r5.md) |
+| M60 | 淡水河岸穿橋 5 秒 | - | skybound-r5-tamsui | 研究 | 適用 | 適用 | 適用 | 評測 | 研究 | SR-06.4。駕駛 2.4 秒橋下淨空與河面波紋。15 fps 固定取樣，不能當實機幀率。[交接](../docs/handoffs/2026-12-30-skybound-r5.md) |
+| M61 | 五人選角介面、飛行軌跡與測試紀錄 | - | skybound-r5-roster | 研究 | 適用 | 適用 | 適用 | 評測 | 研究 | SR-05.4、08.3。三語入口及直橫兩種構圖測試，對照角色、儀表和 240 幀輸入。[交接](../docs/handoffs/2026-12-30-skybound-r5.md) |
