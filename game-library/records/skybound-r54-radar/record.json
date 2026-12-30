@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r54-radar",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.4｜右上儀表、疊加速度線與飛行回歸",
+  "source": "https://github.com/littlebow11549/games/tree/claude/fervent-ride-4h0vjm/05_skybound_riders",
+  "use": "SR-15.5、16.3、18。手勢列、按鍵下緣與北方標記、疊加取色和反射隔離、航門與水面物理。SR-15.5d 包含 WebKit 最初重疊與修正、兩引擎 270 組及線上驗收。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 地圖 直式 速度線 Overlay 安全區 掠水 手機 觸控",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "a6e300ec2180767e8b71da890510fcfe5a64b7622a21e01f0f0c0c718d299595"
+}

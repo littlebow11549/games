@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r54-water",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.4｜掠水、撞水與河岸比對片",
+  "source": "https://github.com/littlebow11549/games/tree/claude/fervent-ride-4h0vjm/05_skybound_riders",
+  "use": "SR-18.1。水面側傾、俯衝回彈和台北河岸三段。海面前兩段共用定點，淡水河採各版遊戲起點。 實際遊戲畫面逐格擷取，音訊按飛行事件重播。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 水花 慣性 阻力 航線 飛行",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "5fbe2225673ef80a95d08145cda6d61c58635be4a775b0fb48c6512a7b1f7212"
+}
