@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r52-films",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.2｜五人試飛原片與逐格控制記錄",
+  "source": "https://github.com/littlebow11549/games/blob/f9f6c3a/05_skybound_riders/tests/flight-reel.cjs",
+  "use": "AR-122 五段實際遊戲畫面、飛行輸入、技能與鏡位檢查。540×960、24 格固定步進，無插幀，不提供實體手機幀率推論。© OpenStreetMap contributors，ODbL 1.0，Geofabrik Taiwan。地形 Mapzen Terrain Tiles／USGS SRTM。",
+  "tags": "天際行者 飛行 動作 模型 手機 影片 試飛 技能 操控 天使 飛劍 沙丘",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "1114016d984b44c83c3b63ebe39585aebc3293a32eb064ead1168ce6856d68f7"
+}
