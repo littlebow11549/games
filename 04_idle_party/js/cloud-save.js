@@ -1,7 +1,7 @@
 // The browser holds an account-scoped cache. D1's version and writer epoch arbitrate devices.
 import {r4Request} from './r4-account-api.js?v=20261225-glow1';
 
-import {ACCOUNT_SEASON, validOpeningReward} from './season.js?v=20261221-R6';
+import {ACCOUNT_SEASON, validOpeningReward, PIONEER_REFILL} from './season.js?v=20261230-29g1';
 
 let flushForPairing;
 export function setPairingFlush(flush) { flushForPairing=flush; }
@@ -158,6 +158,30 @@ export function createCloudStore({identity,key,seed,localOwner,onRestore=()=>{},
     open:()=>sequential(()=>refresh({initial:true})),
     sync:()=>sequential(()=>refresh()),
     flush:()=>sequential(()=>refresh({strict:true,drain:true})),
+    // Send no wallet values. Only publish a server-owned save after the
+    // ordinary outbox is drained and this device's write lease is current.
+    refill:balance=>sequential(async()=>{
+      await refresh({strict:true,drain:true});
+      requireLock();
+      const cache=read();
+      if (!owner || cache.dirty || !cache.version || cache.snapshot.stones!==balance)
+        throw Error('請重新核對進度。');
+      const id=crypto.randomUUID();
+      let remote;
+      try {
+        remote=await request('/me/save',{...options,method:'PUT',body:{
+          action:'pioneer_refill',request_id:id,version:cache.version,writer_epoch:cache.epoch
+        }});
+      } catch (error) {
+        // A lost response must never lead to a second grant.
+        requireLock();
+        remote=await fetchSave();
+      }
+      accept(remote,{replace:true});
+      if (!remote.is_writer || remote.writer_epoch!==cache.epoch || remote.version!==cache.version+1 ||
+          remote.snapshot?.cloudWriteId!==id || remote.snapshot.stones!==balance+PIONEER_REFILL)
+        throw Error('未能確認星石補充。');
+    }),
     takeover:()=>sequential(async()=>{
       requireLock();
       const remote=await fetchSave();accept(remote,{replace:true});

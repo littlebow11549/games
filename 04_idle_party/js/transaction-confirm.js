@@ -2,16 +2,17 @@
 const number = value => Number(value).toLocaleString('zh-TW');
 let pending = false;
 
-export function confirmSpend({title, subject, outcome, cost, balance, currency, action, trigger, configure}) {
+export function confirmSpend({title, subject, outcome, cost, balance, currency, action, trigger, configure, credit=0}) {
   const dialog = document.getElementById('transaction-confirm');
   if (pending || !dialog || dialog.open || !Number.isSafeInteger(cost) || cost < 0 ||
-      !Number.isSafeInteger(balance) || balance < cost) return Promise.resolve(false);
+      !Number.isSafeInteger(balance) || balance < cost || !Number.isSafeInteger(credit) || credit < 0 ||
+      !Number.isSafeInteger(balance-cost+credit)) return Promise.resolve(false);
   const set = (slot,value) => { dialog.querySelector('[data-confirm-'+slot+']').textContent = value; };
   set('title',title);
   set('subject',subject);
   set('outcome',outcome);
-  set('cost',number(cost)+' '+currency);
-  set('balance',number(balance-cost)+' '+currency);
+  set('cost',(credit?'+'+number(credit):number(cost))+' '+currency);
+  set('balance',number(balance-cost+credit)+' '+currency);
   set('action',action);
   dialog.returnValue = '';
   pending = true;
@@ -28,6 +29,13 @@ export function confirmSpend({title, subject, outcome, cost, balance, currency, 
       resolve(approved);
     },options);
     try {
+      if (credit) {
+        const labels=dialog.querySelectorAll('.ds-confirm-quote dt');
+        const original=Array.from(labels,label=>label.textContent);
+        labels[0].textContent='本次補充';
+        labels[1].textContent='補充後餘額';
+        cleanup.signal.addEventListener('abort',()=>labels.forEach((label,i)=>label.textContent=original[i]));
+      }
       configure?.(dialog,cleanup.signal);
       dialog.showModal();
       dialog.querySelector('[data-confirm-title]').focus({preventScroll:true});

@@ -1,5 +1,6 @@
 export const ACCOUNT_SEASON = 'r6';
 export const PIONEER_REWARD = 5_000_000;
+export const PIONEER_REFILL = 500_000;
 const PIONEER_SLOTS = 10;
 
 export function validOpeningReward(reward) {

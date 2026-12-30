@@ -1,6 +1,6 @@
 import {prepareCoinExchange} from './shop.js?v=20261225-glow1';
 import {restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
-import {ACCOUNT_SEASON,seasonKeys,removeRetiredMemories} from './season.js?v=20261221-R6';
+import {ACCOUNT_SEASON,validOpeningReward,seasonKeys,removeRetiredMemories} from './season.js?v=20261221-R6';
 import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261225-glow1';
 import {tickSide, sideCommand} from './side-expeditions.js?v=20261225-glow1';
 import {enforceBag, refreshBagFull} from './bag.js?v=20261225-glow1';
@@ -100,12 +100,15 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
   const hasLock = () => writer && !closed && (!lease || lease.valid());
   const ownsSession = () => hasLock() && currentGeneration();
   let pending = localStorage.getItem(keys.pending) !== null;
-  const writable = () => ready && ownsSession() && !pending && (!cloud || cloud.writer);
+  let refilling=false;
+  const writable = () => !refilling && ready && ownsSession() && !pending && (!cloud || cloud.writer);
+  const canRefill=()=>isCloud && writable() && !storageFailure && !document.hidden &&
+    validOpeningReward(account.reward) && account.reward.rank!==null;
   let takingOver = false, takeoverFailed = false;
   let setPairingFlush;
   if (isCloud) {
     if (deviceUid!==account.publicUid) throw Error('登入的帳號編號不符。');
-    const module=await import('./cloud-save.js?v=20261225-glow1');
+    const module=await import('./cloud-save.js?v=20261230-29g1');
     setPairingFlush=module.setPairingFlush;
     cloud=module.createCloudStore({identity:account,key,seed,localOwner:ownsSession,onRestore:snapshot=>{
       state=refreshBagFull(normalizeTraining(restoreWorldRoute(snapshot)));
@@ -250,6 +253,20 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
       return {...state, shopSandbox, controlBlock:controlBlock(), takingOver, takeoverFailed, cloudMessage:cloud?.message,cloudWriter:cloud?.writer, storageFailure, readOnly:!writable(), rates:offlineRates(state), nextMilestone:state.stage * 100};
     },
     takeover,
+    canRefill,
+    async refill(balance) {
+      if (!canRefill() || state.stones!==balance) return false;
+      try {
+        if (!save()) return false;
+        refilling=true;
+        await cloud.refill(balance);
+        return true;
+      } catch {
+        return false;
+      } finally {
+        refilling=false;
+      }
+    },
     memoryStatus() { return {pending, owner:ready && ownsSession() && (!cloud || cloud.writer)}; },
     prepareMemoryArchive() {
       if (!ready || !ownsSession() || (cloud && !cloud.writer) || storageFailure || dev || preview || !deviceUid)

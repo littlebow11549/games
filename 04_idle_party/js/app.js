@@ -1,14 +1,14 @@
 import {bagCapacity, BAG_COST, BAG_STEP, BAG_LIMIT} from './bag.js?v=20261225-glow1';
 import {planTraining} from './training-plan-ui.js?v=20261225-glow1';
 import {recruitWeek, urShare} from './recruit-week.js?v=weekly1';
-import {confirmSpend} from './transaction-confirm.js?v=20261225-glow1';
+import {confirmSpend} from './transaction-confirm.js?v=20261230-29g1';
 import {renderFieldEnemyPower} from './field-power.js?v=20261225-glow1';
 import {DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {difficultyFor} from './combat-difficulty.js?v=20261225-glow1';
 import {currentMainNode, mainNodeStart, mainStoryDistance} from './main-route.js?v=20261225-glow1';
 import {mountMemoryReset} from './memory-reset-ui.js?v=20261225-glow1';
 import {ACCOUNT_SEASON,seasonKeys} from './season.js?v=20261221-R6';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261225-glow1';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261230-29g1';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261221-19e4';
 import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261225-glow1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261221-R5.1';
@@ -17,7 +17,8 @@ import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20
 import {mountPartyDrag} from './party-drag.js?v=20261225-glow1';
 import {getBannerInfo} from './arsenal.js?v=20261225-glow1';
 import {renderBannerPanel, renderPermanentOverview, renderArmory, openBagSale, renderBannerHistory} from './arsenal-ui.js?v=20261225-glow1';
-import {openSession} from './session.js?v=20261225-glow1';
+import {mountPioneerHold} from './pioneer-hold.js?v=20261230-29g1';
+import {openSession} from './session.js?v=20261230-29g1';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261225-glow1';
 import {createEntry, timeAway} from './entry.js?v=20261225-glow1';
 import {recommendFormation} from './formation.js?v=20261221-17b';
@@ -1068,6 +1069,7 @@ async function boot(){
   el('device-credit-total').textContent='正在核對 GM 入帳…';
   if (!dev && !preview) {
     mountMemoryReset(session,deviceIdentity);
+    mountPioneerHold(session,()=>started && !entry.open,notice);
     void syncDevice();
     window.addEventListener('online',syncDevice);
     document.addEventListener('visibilitychange',syncDevice);

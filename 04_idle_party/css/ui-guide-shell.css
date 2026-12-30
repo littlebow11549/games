@@ -77,3 +77,10 @@ dialog.ds-confirm {width:min(350px,calc(100% - 32px));max-height:calc(100dvh - 3
 .ds-confirm-quote dd {margin:4px 0 0;color:var(--sj-title);font-variant-numeric:tabular-nums;font-weight:800;overflow-wrap:anywhere}
 
 .ds-surface-modal > .dialog-head h2[tabindex="-1"]:focus {outline:none}
+
+/* Keep the complete amount and unit together on narrow phones. */
+.pioneer-refill .ds-confirm-quote {grid-template-columns:1fr}
+.pioneer-refill .ds-confirm-quote > div {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 8px;
+}
+.pioneer-refill .ds-confirm-quote dd {margin:0;word-break:keep-all}
