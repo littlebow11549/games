@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r56-relics",
+  "date": "2026-12-30",
+  "title": "天際行者 R56｜五種拾取物的切面、移動和水面倒影",
+  "source": "https://github.com/littlebow11549/games/tree/be6a3223580e932dc2c84e2e8ddcfc77f0a16ab3/05_skybound_riders",
+  "use": "SR-20.7b。比對五種拾取物的遠近、側面與倒影、旋轉時判定及回收。五件共 1,074 三角形。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 拾取 道具 WebGL 材質 反射",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "46042b778ff48a89f7e2e438b3eb53916749e48161ca59bfe5d360385aae0dd5"
+}

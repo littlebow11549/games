@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r56-comet",
+  "date": "2026-12-30",
+  "title": "天際行者 R56｜金色流星三城追跡與遮蔽測量",
+  "source": "https://github.com/littlebow11549/games/tree/be6a3223580e932dc2c84e2e8ddcfc77f0a16ab3/05_skybound_riders",
+  "use": "SR-20.8。三城四組連續判定、指定幀和遮蔽統計。檢查視線、碰撞位置、低動態及單次結算。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 流星 特效 城市 遮蔽 拾取 低動態",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "7103dad99ea6e926035c38e47340130d35d688ccbc88b604d342c659b07d2299"
+}

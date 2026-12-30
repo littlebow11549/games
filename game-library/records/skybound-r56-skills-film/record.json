@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r56-skills-film",
+  "date": "2026-12-30",
+  "title": "天際行者 R56｜五人十招同機位直式動態對照",
+  "source": "https://github.com/littlebow11549/games/tree/be6a3223580e932dc2c84e2e8ddcfc77f0a16ab3/05_skybound_riders",
+  "use": "SR-20.7a。五章共 640 幀，同一角色在相同輸入下重播兩版。對照雙招、冷卻及圖形辨識度。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 技能 圖示 冷卻 連技 影片",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "41381429ff4ec481359842d3ec6e4f79539e180957d600176b983c13bd691426"
+}

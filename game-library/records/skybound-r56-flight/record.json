@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r56-flight",
+  "date": "2026-12-30",
+  "title": "天際行者 R56｜公開入口、雙招轉向與四地繪製成本",
+  "source": "https://github.com/littlebow11549/games/tree/be6a3223580e932dc2c84e2e8ddcfc77f0a16ab3/05_skybound_riders",
+  "use": "SR-20.1／20.6。兩個公開入口和五人直橫操作。四地合計 100 個相同時點，比對繪製、貼圖與程式連結。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 WebKit 操作 手機 預載 直橫切換 效能",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "e2b4f04a57582b78cf4c3a3bb5d5469a74e873f49a85d72509a4ddb36c35a3bd"
+}

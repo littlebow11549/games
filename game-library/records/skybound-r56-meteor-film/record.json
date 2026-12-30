@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r56-meteor-film",
+  "date": "2026-12-30",
+  "title": "天際行者 R56｜台北追上金色流星直式動態對照",
+  "source": "https://github.com/littlebow11549/games/tree/be6a3223580e932dc2c84e2e8ddcfc77f0a16ab3/05_skybound_riders",
+  "use": "SR-20.8。兩版同角度跟隨 126 幀，檢查接近時的視野、拾取及尾光消散。引擎逐格重播。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 台北 金色流星 追逐 影片",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "69c38bc7a6f261863289884c4d110c22965f3da4f37296e438dd2f4c4cb3ee07"
+}

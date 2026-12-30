@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r56-replay",
+  "date": "2026-12-30",
+  "title": "天際行者 R56｜三片重製、原始畫面和播放驗證",
+  "source": "https://github.com/littlebow11549/games/tree/be6a3223580e932dc2c84e2e8ddcfc77f0a16ab3/05_skybound_riders",
+  "use": "SR-20.6。新版原始飛行、公開長按錄影、簡短版教學、對照程式及播放結果。配合前版畫面可離線重製。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 影片 章節 教學 重播 音效 跳轉",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "80372f3c2be0049e060333417e2c4f0c44cb140b531c1aebac870a3f978a6cf2"
+}
