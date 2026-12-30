@@ -2,7 +2,7 @@
 
 [遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant&v=r52-ar122) · [直接選角](https://littlebow11549.github.io/games/05_skybound_riders/?stage=riders&map=streets&lang=zh-Hant&v=r52-ar122) · [3D 角色檢視](https://littlebow11549.github.io/games/05_skybound_riders/?stage=studio&rider=blade&lang=zh-Hant&v=r52-ar122) · [製作紀錄](../../05_skybound_riders/PLAN.md)
 
-2026-12-30，遊戲內版本 v0.5.2。熊隊長已在私人候選後指示「替換上去」與「模型如果有問題就修到好再上」。已經過部門自檢、總監檢查、獨立 QA release_review 兩輪及中央修復複查。發行目標為預設分支 `claude/fervent-ride-4h0vjm`，由 `codex/skybound-scenery-r52` 整合，納入 f05db79 的 GC-13。保留首頁六個核准槽位、其餘遊戲與原有存檔。製作完成，正式站待回讀。
+2026-12-30，遊戲內版本 v0.5.2。熊隊長已在私人候選後指示「替換上去」與「模型如果有問題就修到好再上」。已經過部門自檢、總監檢查、獨立 QA release_review 兩輪及中央修復複查。發行目標為預設分支 `claude/fervent-ride-4h0vjm`，由 `codex/skybound-scenery-r52` 整合，納入 9791741 的 GC-13.2。保留新版輪播縮圖、交錯收藏卡及首頁六個核准槽位、其餘遊戲與原有存檔。製作完成，正式站待回讀。
 
 ## 工單和分工
 

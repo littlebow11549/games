@@ -33,6 +33,11 @@ const trial=!process.argv.includes('--classic');
       assert.equal(await p.locator('#hero-play').evaluate(e=>e.href),url);
       const shape=await p.locator('#hero-logo').evaluate(im=>[im.naturalWidth,im.naturalHeight]);
       assert.deepEqual(shape,[1536,1024]);
+      const rail=p.locator('#rail [data-art="skybound-riders"] img');
+      assert.equal(await rail.count(),1);
+      const [src,width]=await rail.evaluate(el=>[el.currentSrc,el.naturalWidth]);
+      assert(src.endsWith(trial?'skybound-riders_flight_icon_v2.webp':'skybound-riders_icon.webp'));
+      assert.equal(width,1024);
       const b=await p.locator('#hero-play').boundingBox();
       assert(b.y+b.height<h);
     }

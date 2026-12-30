@@ -38,7 +38,7 @@ button,select{font:inherit;color:inherit}button{cursor:pointer;background:none;b
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 
 .rail{position:relative;display:flex;gap:10px;margin-top:34px;padding:8px var(--edge) 28px;overflow-x:auto;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
-.pick{position:relative;flex:0 0 104px;width:104px;height:104px;border-radius:12px;overflow:hidden;opacity:.62;transition:opacity .2s}
+.pick{position:relative;flex:0 0 104px;width:104px;height:104px;border-radius:12px;overflow:hidden;opacity:.83;transition:opacity .2s}
 .pick:hover{opacity:1}.pick[aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px #fff}
 .pick .art-blur{display:none}.pick .art-fg{height:112%;left:50%;top:2%;translate:-50%}
 .pick .art-bg{object-position:50% 22%}
@@ -155,16 +155,27 @@ footer{padding:0 var(--edge) 40px;font-size:13px;color:var(--faint)}
 }
 .copy:has([data-game=summit-limit]) .hero-text{text-wrap:balance}
 
-/* GC-13: all collection cards share one responsive grid; the rail uses pure artwork. */
+/* GC-13.2: varied-width collection cards, with every row filled in source order. */
 #rail .art:is([data-art=summit-limit],[data-art=skybound-riders],[data-art=shark-rush]) .art-bg{object-position:center}
-.grid.grid-uniform{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;gap:16px}
-.grid-uniform .game-card{grid-column:auto;order:0;min-width:0;aspect-ratio:4/5}
-.grid-uniform .tile-logo{left:8%;bottom:7%;width:84%;height:32%;object-fit:contain;object-position:center bottom}
-.grid-uniform [data-game-id=shark-rush] .tile-logo{left:8%;bottom:7%;width:84%;height:32%}
-.grid-uniform [data-art=summit-limit] .art-bg{object-position:50% 18%}
-@media(max-width:1279px){.grid.grid-uniform{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid.grid-packed{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(250px,23vw,420px);gap:16px}
+.grid-packed .game-card{grid-column:span var(--gc-desktop-span,1);order:0;min-width:0}
+.grid-packed .tile-logo,.grid-packed [data-game-id=shark-rush] .tile-logo{left:8%;bottom:7%;width:84%;height:32%;object-fit:contain;object-position:center bottom}
+.grid-packed [data-art=summit-limit] .art-bg{object-position:50% 18%}
+.grid-packed [data-wide-desktop] .art-bg{object-position:74% 22%}
+.grid-packed [data-wide-desktop] .tile-logo,.grid-packed [data-wide-desktop][data-game-id=shark-rush] .tile-logo{left:5%;width:47%;height:40%;object-position:left bottom}
+@media(max-width:1279px){
+ .grid.grid-packed{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(225px,29vw,360px)}
+ .grid-packed .game-card{grid-column:span var(--gc-tablet-span,1)}
+ .grid-packed .game-card .art-bg{object-position:50% 22%}
+ .grid-packed .game-card .tile-logo,.grid-packed [data-game-id=shark-rush] .tile-logo{left:8%;width:84%;height:32%;object-position:center bottom}
+ .grid-packed [data-wide-tablet] .art-bg{object-position:74% 22%}
+ .grid-packed [data-wide-tablet] .tile-logo,.grid-packed [data-wide-tablet][data-game-id=shark-rush] .tile-logo{left:5%;width:47%;height:40%;object-position:left bottom}
+}
 @media(max-width:760px){
- .grid.grid-uniform{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .grid-uniform .tile-logo{left:7%;width:86%;bottom:7%}
- .grid-uniform [data-game-id=shark-rush] .tile-logo{left:7%;width:86%;bottom:7%}
+ .grid.grid-packed{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(160px,52vw,285px);gap:10px}
+ .grid-packed .game-card{grid-column:span var(--gc-mobile-span,1)}
+ .grid-packed .game-card .art-bg{object-position:50% 22%}
+ .grid-packed .game-card .tile-logo,.grid-packed [data-game-id=shark-rush] .tile-logo{left:7%;width:86%;height:32%;object-position:center bottom}
+ .grid-packed [data-wide-mobile] .art-bg{object-position:74% 22%}
+ .grid-packed [data-wide-mobile] .tile-logo,.grid-packed [data-wide-mobile][data-game-id=shark-rush] .tile-logo{left:5%;width:48%;height:40%;object-position:left bottom}
 }
