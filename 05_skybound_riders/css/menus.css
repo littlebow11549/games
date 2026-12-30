@@ -241,3 +241,8 @@ input[type=range]{width:min(12.2em,35vw);min-height:2.1em;accent-color:var(--gol
  .maps .choices{max-height:48vw;margin-block:auto}
  .maps [data-id=hollywood] img{object-position:60% 28%}
 }
+
+button.stamp{padding:0;text-align:left;background:#07152a}
+.stamp strong{left:0;text-shadow:0 2px 5px #000}
+.stamp strong small{display:block;margin-top:.35em;font-size:.68em;color:white}
+.stamp:hover strong small,.stamp:focus-visible strong small{color:var(--gold)}

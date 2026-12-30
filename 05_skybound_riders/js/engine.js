@@ -1,12 +1,12 @@
 import * as T from '../vendor/three/three.module.js';
 import { makeSky } from './sky.js';
-import { makeOcean } from './ocean.js?v=r4.4';
-import { Chase } from './chase.js';
+import { makeOcean } from './ocean.js?v=r5';
+import { Chase } from './chase.js?v=r5';
 import { createFx } from './fx.js';
-import { Goals } from './goals.js';
+import { Goals } from './goals.js?v=r5';
 import { Encounters } from './encounters.js';
 import { makeAirspace } from './airspace.js';
-import { Flight } from './flight.js?v=r4.3';
+import { Flight } from './flight.js?v=r5';
 import { createRider } from './riders/index.js';
 
 export function createRenderer(canvas){
@@ -23,18 +23,23 @@ export async function createSession(renderer,options,emit=()=>{}){
   const camera=new T.PerspectiveCamera(60,1,.22,26700);
   const scene=new T.Scene();
   const sky=await makeSky(scene,map,quality);
-  const world=options.streets?await (await import('./cities/geo-city.js')).mappedTaipei(quality,seed):
+  const world=options.streets?await (await import('./cities/geo-city.js?v=r5')).mappedTaipei(quality,seed):
     map==='wild' ? (await import('./wild/index.js')).createWild(quality,sky,zone) :
     await (await import('./cities/index.js')).createCity(map,quality,seed,options.soar);
   if(world.ready)await world.ready;
   const ocean=makeOcean(scene,map,sky,quality,world);
   const rider=createRider(id,quality);
   scene.add(world.root,rider.root);
-  const arms=options.soar?(await import('./riders/view-arms.js')).makeViewArms(quality):null;
+  const immersive=options.soar||options.streets;
+  const arms=immersive?(await import('./riders/view-arms.js?v=r5')).makeViewArms(quality,id):null;
   if(arms)scene.add(arms.root);
   const fx=createFx(scene,rider,id,quality,world,sky.weather);
   const f=new Flight(id,world,world.spawn,emit);
   const chase=new Chase(camera,f,world);
+  if(options.streets&&!options.soar&&options.mode==='free'){
+    const {depart}=await import('./soar.js?v=r5');
+    depart({f,chase,options,world},options.departure);
+  }
   const goals=new Goals(f,world,options,emit);
   const encounters=new Encounters(options,world,emit);
   const airspace=options.soar?null:makeAirspace(scene,encounters,goals);
@@ -63,9 +68,9 @@ export async function createSession(renderer,options,emit=()=>{}){
     sky.update(f,time,camera);
     airspace?.update(f,camera,reduced);
     // In first person the body is a camera anchor, never a veil over the skyline.
-    if(options.soar&&chase.view==='first')rider.root.visible=false;
+    if(immersive&&chase.view==='first')rider.root.visible=false;
     // Only the avatar receives dynamic shadows in the city. Skip an empty depth pass.
-    if(options.soar)renderer.shadowMap.enabled=quality!=='low'&&rider.root.visible;
+    if(immersive)renderer.shadowMap.enabled=quality!=='low'&&rider.root.visible;
     fx.update(f,time,reduced,chase.view);
     if(arms)arms.root.visible=false;
     ocean.update(time,f,camera,renderer);

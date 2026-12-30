@@ -13,13 +13,15 @@ const write=(name,data)=>fs.writeFileSync(path.join(out,name),data);
 const first=+(process.env.SR_BEGIN||0),last=+(process.env.SR_END||Infinity);
 const frameName=i=>'frame-'+String(i).padStart(5,'0')+'.jpg';
 assert.equal(rate%fps,0);
-async function wind(page,rows){
+async function wind(page,rows,sampleFps=fps){
+  assert.equal(rate%sampleFps,0);
   // Use the production graph and the pose of each rendered frame, including
   // directional pressure. One continuous wind bed spans the two edit points.
   const result=await page.evaluate(async({rows,rate,fps})=>{
-    const {slipstream}=await import('../js/slipstream.js');
+    const base=location.pathname.endsWith('/flight/')?'../':'./';
+    const {slipstream}=await import(base+'js/slipstream.js');
     const ctx=new OfflineAudioContext(2,rows.length*rate/fps,rate);
-    const wav=await fetch('../assets/runtime/audio/sfx/skybound_riders_sfx01_wind.wav');
+    const wav=await fetch(base+'assets/runtime/audio/sfx/skybound_riders_sfx01_wind.wav');
     if(!wav.ok)throw Error('Cannot load the game wind source');
     const sample=await ctx.decodeAudioData(await wav.arrayBuffer());
     const mix=ctx.createGain(),output=ctx.createGain(),limiter=ctx.createDynamicsCompressor();
@@ -44,13 +46,14 @@ async function wind(page,rows){
       chunks.push(btoa(String.fromCharCode(...bytes.subarray(i,i+24576))));
     }
     return {chunks,peak,rms:Math.sqrt(power/pcm.length),side:Math.sqrt(diff/buf.length)};
-  },{rows,rate,fps});
+  },{rows,rate,fps:sampleFps});
   const data=Buffer.concat(result.chunks.map(s=>Buffer.from(s,'base64')));delete result.chunks;
-  assert.equal(data.length,rows.length*rate/fps*4);
+  assert.equal(data.length,rows.length*rate/sampleFps*4);
   assert(result.rms>.001&&result.side>.0001&&result.peak<1);
   write('wind.s16le',data);return result;
 }
-(async()=>{
+module.exports={wind};
+if(require.main===module)(async()=>{
  const browser=await launch(),rows=[];
  try{
   const {page:p,errors}=await newPage(browser,width,height);

@@ -12,17 +12,22 @@
   <link rel="apple-touch-icon" href="../assets/runtime/pic/stage/skybound-riders_flight_icon.webp">
   <link rel="preload" as="image" href="assets/runtime/pic/menu/skybound_riders_title01_launch_v3.webp">
   <title>天際行者 SKYBOUND RIDERS</title>
-  <link rel="stylesheet" href="css/common.css">
-  <link rel="stylesheet" href="css/menus.css">
+  <link rel="stylesheet" href="css/common.css?v=r5">
+  <link rel="stylesheet" href="css/menus.css?v=r5">
   <link rel="stylesheet" href="css/hud.css">
   <link rel="stylesheet" href="css/portrait.css" media="(orientation: portrait)">
-  <script type="module" src="js/main.js?v=r4.3"></script>
+  <script type="module" src="js/main.js?v=r5"></script>
 </head>
 <body>
   <main id="game">
     <div class="backdrop" aria-hidden="true"><img alt="" src="assets/runtime/pic/menu/skybound_riders_title01_launch_v3.webp"></div>
     <canvas id="view" aria-label="3D flight"></canvas>
     <div id="flight" hidden></div>
+    <footer id="map-credit" hidden>
+      <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+      <a target="_blank" rel="noopener noreferrer" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> ·
+      <a target="_blank" rel="noopener noreferrer" href="./flight/data.html" id="map-data"></a>
+    </footer>
     <div id="menu"></div>
     <div id="announce" class="sr-only" role="status"></div>
     <noscript>請啟用 JavaScript 並使用支援 WebGL 2 的瀏覽器。</noscript>

@@ -1,4 +1,4 @@
-SKYBOUND RIDERS  /  TAIPEI  /  SR-06.2
+SKYBOUND RIDERS  /  TAIPEI  /  SR-06.4
 本試飛場景採用簡化的地形和街廓。高度包含依樓層或用途推算的數值。限遊戲使用情境，請勿用於導航。
 This scene generalizes buildings, ground elevations and bridge heights for flight. Unsuitable for navigation.
 飛行用に地形や高さを調整した地図です。実際のナビゲーションには使えません。
@@ -9,7 +9,8 @@ The public Taiwan extract was provided by Geofabrik.
 https://download.geofabrik.de/asia/taiwan.html
 2026-12-28 snapshot. The derived city database including land cover, estimated shadows, simplified
 oriented building volumes, and road segments is available as skybound_riders_map01_taipei.bin.
-That database is offered under the Open Database License 1.0 (ODbL).
+skybound_riders_map01_paths.bin holds the separate 3 m paths, local streets and land-use layer.
+Each database is offered under the Open Database License 1.0 (ODbL).
 https://opendatacommons.org/licenses/odbl/1-0/
 The scene's original characters, game code and artwork are separate from the database.
 

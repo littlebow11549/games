@@ -21,6 +21,11 @@ uniform vec3 shine;
 uniform float reflective;
 uniform float clock;
 uniform float haze;
+#ifdef TAMSUI
+uniform sampler2D sunset;
+uniform vec4 skim;
+uniform float wash;
+#endif
 #ifdef ESTUARY
 uniform vec4 spans[2];
 uniform vec2 bearings[2];
@@ -55,8 +60,37 @@ void main(){
    lee+=bridge(spans[i],bearings[i],p,14.);
  }
  #endif
+ #ifdef TAMSUI
+ // Wind ripples run obliquely across the ebb. Texture mip levels control
+ // the distant roughness while two longer swells break up the horizon.
+ vec2 axis=bearings[0];
+ mat2 toBridge=mat2(axis.x,axis.y,-axis.y,axis.x);
+ vec2 local=toBridge*(p-spans[0].xy);
+ float reach=1.-smoothstep(110.,490.,dist);
+ vec2 swell=texture2D(surface,local*vec2(.0019,.0068)+vec2(.002,-.012)*clock).gb-.5;
+ vec2 chop=texture2D(surface,mat2(.012,-.015,.019,.062)*local+swell*.026+vec2(-.013,.04)*clock).bg-.5;
+ vec2 capillary=texture2D(surface,local*vec2(.033,.169)+chop*.021-clock*.057).gb-.5;
+ wave=wave*.56+swell*.37+reach*(chop*.65+capillary*.53);
+ // Split current at the eight actual pier footprints. Omit the open channel.
+ float span=spans[0].z*.2;
+ float pierX=abs(mod(local.x+.5*span,span)-.5*span);
+ vec2 pierEdge=vec2(pierX,abs(local.y))-vec2(3.5,5.);
+ float pierDist=length(max(pierEdge,vec2(0.)));
+ float byPiers=step(span*.5,abs(local.x))*step(abs(local.x),span*4.49);
+ float eddy=(1.-smoothstep(.05,3.6,pierDist))*byPiers;
+ float ring=.5+.5*sin(pierDist*5.3-clock*4.+swell.x*5.);
+ wave+=eddy*vec2(ring-.5,.18-ring*.41);
+ // Only a very low flyby moves the surface. Split the downdraft into a
+ // short diverging wake in the pilot's track, in world metres.
+ vec2 offset=p-skim.xy;
+ float behind=-dot(offset,skim.zw);
+ float wedge=abs(dot(offset,vec2(skim.w,-skim.z)))-.26*behind;
+ float trail=wash*smoothstep(-1.,2.,behind)*(1.-smoothstep(3.,21.,behind));
+ float spray=trail*(1.-smoothstep(.09,1.8,abs(wedge+chop.y*.59)));
+ wave+=spray*capillary;
+ #endif
  vec3 N=normalize(vec3(wave.x*.225,1.,wave.y*.17));
- float fres=pow(1.-max(0.,dot(N,V)),3.);
+ float fres=pow(1.-clamp(dot(N,V),0.,1.),3.);
  vec3 r=reflect(-V,N);
  float shimmer=max(0.,dot(r,sun));
  vec3 env=sky*(.64+.4*r.y);
@@ -70,6 +104,34 @@ void main(){
  vec3 day=mix(vec3(.075,.174,.23),vec3(.54,.265,.192),edge*(.62+.36*r.x));
  env=mix(day,env,.37)+vec3(1.,.638,.31)*pow(max(0.,shimmer),12.)*.28;
  #endif
+ #ifdef TAMSUI
+ // Use the same cloud photograph and azimuth as the skydome. On low
+ // quality this avoids rendering the city a second time for the mirror.
+ vec2 azSun=normalize(sun.xz),azRay=normalize(r.xz+vec2(.000001));
+ float a=dot(azSun,azRay),side=azRay.x*azSun.y-azRay.y*azSun.x;
+ float cloudU=mix(side*.558,atan(side,a)*.302,smoothstep(-.18,.19,a));
+ float cloudV=clamp(abs(r.y)*.97+.043,.02,.99);
+ vec3 clouds=texture2D(sunset,vec2(.5+cloudU+.0025*sin(clock*.035),cloudV)).rgb;
+ clouds*=mix(vec3(1.04,.5,.35),vec3(.24,.33,.71),smoothstep(.055,.43,cloudV));
+ env=mix(env,clouds,.86*smoothstep(-.025,.084,r.y)*(1.-smoothstep(.72,1.,cloudV)));
+ // Approximate the deck and pier reflection analytically when the planar
+ // reflection is disabled. Ray hit tests use the existing crossing frame.
+ if(reflective<.5 && abs(local.y)<890.){
+   vec2 ray=toBridge*r.xz;
+   float depth=max(.004,V.y+wave.y*.091);
+   vec2 deckHit=local+ray*(21.6/depth);
+   float deckEdge=abs(deckHit.y)-spans[0].w;
+   float under=(1.-smoothstep(-2.,3.8,deckEdge))*(1.-smoothstep(461.,493.,abs(deckHit.x)));
+   float toPier=-local.y/(abs(ray.y)<.001?.001:ray.y);
+   float hitX=abs(local.x+ray.x*toPier);
+   float post=abs(mod(hitX+.5*span,span)-.5*span);
+   float inRow=step(0.,toPier)*step(span*.5,hitX)*step(hitX,span*4.49);
+   float column=inRow*(1.-smoothstep(1.7,5.,post))*(1.-smoothstep(18.,22.,toPier*depth));
+   env=mix(env,vec3(.038,.05,.068),max(under,column)*.93);
+   float marker=1.-smoothstep(0.,3.5,abs(abs(deckHit.x)-38.));
+   env+=vec3(1.,.51,.16)*under*(.32+.7*marker)*smoothstep(-9.,-.5,deckEdge);
+ }
+ #endif
  env=mix(env,reflected,alpha);
  vec3 tint=water*(.72+.88*abs(s.y)+.41*b.x)+vec3(.02,.12,.13)*max(0.,V.y);
  vec3 col=mix(tint,env,.28+.58*fres);
@@ -80,6 +142,13 @@ void main(){
  col+=vec3(.23,.285,.28)*crest*(.29+.67*shimmer);
  float shadow=clamp(cover*.69+lee*.4,0.,.87);
  col=mix(col,vec3(.015,.04,.056)+col*.19,shadow);
+ #endif
+ #ifdef TAMSUI
+ float white=clamp(.37+chop.x*.47+capillary.x*.53+ring*.43,0.,1.);
+ col=mix(col,vec3(.64,.76,.77),white*min(.83,eddy*.68+spray*.67));
+ // Break the sun path into elongated glints instead of an even bright band.
+ float glint=pow(shimmer,164.)*smoothstep(.14,.46,chop.x+capillary.y*.66);
+ col+=shine*glint*reach*(1.-shadow)*2.2;
  #endif
  col=mix(col,sky,1.-exp(-dist*dist*haze*haze*.82));
  gl_FragColor=vec4(col,1.);
@@ -94,7 +163,10 @@ export function makeOcean(scene,map,sky,quality,world){
   const spans=world.crossings?.map(r=>new T.Vector4(r.x,r.z,r.length*.5,r.width*.5));
   const bearings=world.crossings?.map(r=>new T.Vector2(Math.cos(r.angle),Math.sin(r.angle)));
   if(spans?.length===1){spans.push(new T.Vector4(1e5,1e5,1,1));bearings.push(new T.Vector2(1,0));}
+  const mapped=map==='taipei' && !!world.roads && spans?.length===2;
   const uniforms={
+    sunset:sky.sky?.material?.uniforms?.cirrus??{value:sky.weather},
+    skim:{value:new T.Vector4()},wash:{value:0},
     spans:{value:spans},bearings:{value:bearings},
     surface:{value:sky.weather},sun:{value:sky.sun},water:{value:new T.Color(config.base)},
     sky:{value:new T.Color(config.fog)},shine:{value:new T.Color(config.warm).multiplyScalar(map==='tokyo'?.45:1)},
@@ -105,7 +177,7 @@ export function makeOcean(scene,map,sky,quality,world){
   // a grazing angle to cover dry terrain. Subdivide without changing the
   // sea level, plane extent, river path, reflection pass or draw-call count.
   const plane=new T.Mesh(new T.PlaneGeometry(58000,58000,16,16),new T.ShaderMaterial({
-    vertexShader:vertex,fragmentShader:fragment,uniforms,defines:spans?.length===2?{ESTUARY:1}:{}
+    vertexShader:vertex,fragmentShader:fragment,uniforms,defines:mapped?{ESTUARY:1,TAMSUI:1}:spans?.length===2?{ESTUARY:1}:{}
   }));
   plane.rotation.x=-Math.PI/2;
   plane.name='water';
@@ -121,6 +193,10 @@ export function makeOcean(scene,map,sky,quality,world){
     update(t,pos,camera,renderer){
       uniforms.clock.value=t;
       plane.position.set(pos.x,0,pos.z);
+      if(mapped){
+        uniforms.skim.value.set(pos.x,pos.z,Math.sin(pos.track),-Math.cos(pos.track));
+        uniforms.wash.value=T.MathUtils.smoothstep(pos.speed,30,118)*(1-T.MathUtils.smoothstep(pos.y,2.9,8));
+      }
       const dry=map==='wild' && (pos.z< -6150||pos.z>16300) && pos.y<1200;
       if(!rt || dry || (world.nearWater && !world.nearWater(pos.x,pos.z,1500+pos.y*.65))) {uniforms.reflective.value=0;return;}
       // Re-entering a launch site can roll simulation time back. Never sample

@@ -1,4 +1,4 @@
-import {VERSION,VIEWS,RIDERS,MAPS,MODES,BIOMES,craft,items} from './config.js';
+import {VERSION,VIEWS,RIDERS,MAPS,MODES,BIOMES,craft,items} from './config.js?v=r5';
 import {icon} from './icons.js';
 import {translate,langs} from './i18n.js';
 
@@ -61,7 +61,7 @@ export function screen(state) {
            ${button('exit',t('exit'),'exit')}
          </div>
        </section>
-       <div class="version">R4 &nbsp; &nbsp; v${VERSION}${dev?' &nbsp; · &nbsp; '+t('training'):''}</div>
+       <div class="version">R5 &nbsp; &nbsp; v${VERSION}${dev?' &nbsp; · &nbsp; '+t('training'):''}</div>
       </section>`;
     case 'modes':return `
       <section class="page modes">${row('modeTitle','01')}
@@ -99,6 +99,7 @@ export function screen(state) {
         </section>
         <footer class="picker-foot">
           ${person?`<div class="stats">${range(t('velocity'),spec.max/465)}${range(t('handling'),spec.yaw/1.89)}${range(t('stamina'),12/spec.cost)}</div>`:
+            pick.map==='taipei'&&pick.mode==='free'?ctrl(t('choosePoint'),'departure',['soarA','soarB','soarC'].map((k,i)=>option(i,t(k),pick.departure)).join('')):
             pick.map==='wild'?ctrl(t('choosePoint'),'zone',BIOMES.map(k=>option(k,t(k),pick.zone)).join('')):
             `<div class="place-line">${icon('pin')}<strong>${t(choice)}</strong><span>${t(choice+'Desc')}</span></div>`}
           ${button(person?'maps':'launch',t(person?'next':'start'),person?'map':'free',true)}
@@ -143,7 +144,8 @@ export function screen(state) {
       <header><div class="heading"><span class="kicker">SKYBOUND RIDERS &nbsp; / &nbsp; ${t(pick.mode)}</span><h1>${t('summary')}</h1></div>
       <div class="rule"></div><span class="outcome">${t(result.end)}</span></header>
       <div class="summary">
-        <div class="stamp"><img alt="" src="${portrait(pick.id)}"><strong>${t(pick.id)}</strong></div>
+        <button type="button" class="stamp" data-do="riders"><img alt="" src="${portrait(pick.id)}">
+          <strong>${t(pick.id)}<small>${t('riderTitle')} ›</small></strong></button>
         <div class="readout">
          <h3>${icon('pin')}${t(pick.map)}<span>${duration(result.time)}</span></h3>
          <div class="result-row">${t('distance')}<b>${(result.distance/1000).toFixed(2)} <small>km</small></b></div>

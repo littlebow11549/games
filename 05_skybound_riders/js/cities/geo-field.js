@@ -4,14 +4,19 @@ import * as T from '../../vendor/three/three.module.js';
 import {clamp} from '../math.js';
 const landURL=new URL('../../assets/runtime/models/skybound_riders_map01_taipei.bin',import.meta.url);
 const reliefURL=new URL('../../assets/runtime/models/skybound_riders_map01_relief.bin',import.meta.url);
-export const geoLinks={landURL,reliefURL};
+const pathsURL=new URL('../../assets/runtime/models/skybound_riders_map01_paths.bin',import.meta.url);
+export const geoLinks={landURL,reliefURL,pathsURL};
 const zipped=async url=>{
   const response=await fetch(url);
   if(!response.ok)throw Error('Map data unavailable '+response.status);
   return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 };
 export async function geoField(read=zipped){
-  const [city,terrain]=await Promise.all([read(landURL),read(reliefURL)]);
+  const [city,terrain,detail]=await Promise.all([read(landURL),read(reliefURL),read(pathsURL)]);
+  if(detail.byteLength!==4096*4096)throw Error('Invalid Taipei path atlas');
+  const walks=new Uint8Array(detail);
+  const surface=(x,z)=>Math.max(Math.abs(x),Math.abs(z))>=6144?0:
+    walks[Math.floor((x+6144)/3)+4096*Math.floor((z+6144)/3)];
   const data=new DataView(city),relief=new DataView(terrain);
   const n=data.getUint16(4,true),extent=data.getUint16(6,true),cells=n*n;
   const count=data.getUint32(8,true),routes=data.getUint32(12,true);
@@ -90,5 +95,5 @@ export async function geoField(read=zipped){
     t.needsUpdate=true;
     return t;
   }
-  return {ground,land,heightAt,nearWater,atlas,heights,records,lines,count,routes,side,pitch,extent};
+  return {ground,land,walks,surface,heightAt,nearWater,atlas,heights,records,lines,count,routes,side,pitch,extent};
 }

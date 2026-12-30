@@ -205,7 +205,7 @@ PR74合併aa88dfa07799834b750c546b0aae94b175672355；全站後續部署519167139
 
 - js/player-stride.js、player-attack.js、protagonist-punch.js、punch-arm-path.js、motion-transition.js、visuals.js。學生小快步直拳、上班族穩步轉肩勾拳、勇氣闊步沉身重拳、惡夢低身交替速拳、小天使輕步雙手施法。出招時保留離場步相，手比腳提早完成銜接。保留移速、攻擊判定、戰鬥時鐘與關卡規則。index、play、motion-review 及 js/main.js、motion-review.js 同步刷新入口。
 - js/player-skin.js、skin-seams.js。袖口、手腕、衣襬、髮尾、英靈翼根、龍爪及部分敵人衣物在幾何副本上修正。假森及假忙森拆開手套與褲側並補內面，沿用原圖色塊。1-4 惡夢首領沿用原攻擊軌並獨立套用手套修正。近看補面邊緣仍可能有小折角，換 GLB 須重驗權重、分界與貼圖。
-- [逐角彙總](2026-12-30-BG-06-roles.csv) · [逐動作數值](2026-12-30-BG-06-details.csv)。遊戲目錄執行 `node tools/check-motion-mesh.mjs`，另以 `NPC=1 node tools/check-motion-mesh.mjs nightmare` 測共模首領。31 種角色 308 段，各取 25 相，另 1-4 首領 15 段。最大額外邊長相對身高 30.066% 降到 9.442%（幹譙龍 skill3），超過一成 30 段降到 0。這是極端拉伸篩查，未涵蓋所有視角與相鄰取樣間的短暫穿模。
+- [31 角慢放檢查表](2026-12-30-BG-06-review.md) · [逐角彙總](2026-12-30-BG-06-roles.csv) · [逐動作數值](2026-12-30-BG-06-details.csv)。遊戲目錄執行 `node tools/check-motion-mesh.mjs`，另以 `NPC=1 node tools/check-motion-mesh.mjs nightmare` 測共模首領。31 種角色 308 段，各取 25 相，另 1-4 首領 15 段。最大額外邊長相對身高 30.066% 降到 9.442%（幹譙龍 skill3），超過一成 30 段降到 0。這是極端拉伸篩查，未涵蓋所有視角與相鄰取樣間的短暫穿模。
 - game-qa 獨立量測 2,089 次切換及全 308 段。覆核同鏡走跑、出拳與手套補面。檢視器強制在小天使 skill2 中途切 hit 時手部移動仍快，正常戰鬥不會強制切換。新增 tools/player-attack.test.mjs，遊戲全套 452/452 通過。gate 03～12 自動通過，01、02、13、14 無自動檢查，依本工單、同鏡比較、獨立 QA 和部署回讀分別核實。
 - [全 16 關](https://littlebow11549.github.io/games/02_brave_guy/?dev=all&previewStage=all&v=20261230attack3) · [動作逐格檢視](https://littlebow11549.github.io/games/02_brave_guy/motion-review.html?role=nightmare&action=attack2&view=side&v=20261230attack3)。本機手機視窗已驗全關、五套步態轉攻擊、一般存檔隔離。
 
@@ -213,8 +213,16 @@ PR74合併aa88dfa07799834b750c546b0aae94b175672355；全站後續部署519167139
 
 側面檢查 31 角各自連片變形較多的姿勢。bfb5a71 之後另修最終型態夢魘超人出拳時手套、披風受腿部牽拉，披風下兩片改由圍巾骨帶動，並補惡夢超人對話與受擊時的手套。兩角再驗 34 段，峰值分別降至 2.341% 與 3.429%。同一版新增兩項回歸測試，保留 4-1 直接打王。
 
-BG-06 ████████░░ 80%（8/10），待部署回讀及實體手機複驗。
+獨立補驗最終王與惡夢超人玩家、首領共 49 段，每段 37 相，另驗 16 組切換。最終王第二拳同幀超過身高 2% 的邊數峰值由 760 降至 0。31 角慢放表共 45 個動作連結，角色與動作鍵均核對。
+
+### 正式站
+
+角色提交 aaeaae8 隨道具更新合入 401c27c，[Pages 部署成功](https://github.com/littlebow11549/games/actions/runs/52664229000)。遊戲入口與動作版本 20261230attack3，主程式 20261230all2。合併後遊戲測試 452 項全部通過。22 個公開網址與發布檔案逐一比對一致。
+
+正式站 Chromium 390 × 844 觸控視窗已核對 16 個關卡按鈕可選、測試與一般存檔隔離、五角走跑轉攻擊。1-4 以鍵盤事件與 WebGL 複測小天使及惡夢超人跑步、攻擊、回跑與停步。4-1 開場只出現一名夢魘超人，無狂潮佇列。慢放頁實測最終王第二擊、惡夢第二擊、小天使步行、錢經理召喚，四分之一倍速與角色、視角、動作均正確。未逐關全程通關。
+
+BG-06 █████████░ 90%（9/10），待實體手機複驗。
 
 ### 貼到新對話
 
-請接手《勇氣超人》BG-06 角色動作 QA，先讀預設分支 AGENTS.md、game-library/README.md、最新交接與 BG-06。工作分支 codex/brave-attack-live，20261230attack3 已實裝，續驗正式站和實體手機。
+請接手《勇氣超人》BG-06，先讀預設分支 AGENTS.md、game-library/README.md 與最新交接。分支 codex/brave-attack-live，正式版 401c27c 已發布，請用實體手機複驗走跑接招和模型拉伸。
