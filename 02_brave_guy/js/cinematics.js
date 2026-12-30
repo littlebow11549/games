@@ -1,9 +1,9 @@
-import { createVictoryStoryboard } from './victory-storyboard.js?v=20261226duo';
-import { createPictureFilm } from './picture-film.js?v=20261226duo';
+import { createVictoryStoryboard } from './victory-storyboard.js?v=20261230story2';
+import { createPictureFilm } from './picture-film.js?v=20261230story2';
 import { waitForArtwork, cancelArtwork } from './loading.js?v=20261227rush1';
 import { words } from './run-records.js?v=20261226duo';
 import { BOSS_BANTER } from './boss-banter.js?v=20261226duo';
-import { BOSS_STORYBOARDS, createBossStoryboard } from './boss-storyboards.js?v=20261226duo';
+import { BOSS_STORYBOARDS, createBossStoryboard } from './boss-storyboards.js?v=20261230story2';
 import { t, lang } from './i18n.js?v=20261227rush1';
 export const BOSS_PROFILES = {
  jiamangKing:['假忙森主管','jiamang','#71dfdc','papers','你的鍋，接回去！','zhuangxiong'],
@@ -32,7 +32,7 @@ const endingLines = [
  ['','真正的強大，是不再把自己交給別人的聲音。'],
 ];
 const roles=['企劃・導演','故事・角色設計','美術・動畫','程式・遊戲設計','音樂・音效','測試・製作'];
-const AWAKENING_SHOTS=[
+export const AWAKENING_SHOTS=[
  {file:'awakening_armor_a',row:0,duration:2.4,role:'boss',line:['你以為，這就是我的全部？','You think this is all I am?','これが俺のすべてだと思ったか？']},
  {file:'awakening_armor_a',row:1,duration:1.1,role:'boss',line:['你每一次退縮，都成了我的鎧甲。','Every retreat became my armor.','お前が逃げるたび、俺の鎧になった。']},
  {file:'awakening_armor_a',row:2,duration:1.2,role:'boss',line:['你每一次退縮，都成了我的鎧甲。','Every retreat became my armor.','お前が逃げるたび、俺の鎧になった。']},
@@ -88,10 +88,12 @@ export function createCinematics(_renderer,audioProvider,blocked=()=>false,rende
    let index=0,start=0;while(index<active.kinds.length-1&&elapsed>=start+BOSS_STORYBOARDS[active.kinds[index]].duration){start+=BOSS_STORYBOARDS[active.kinds[index++]].duration;}
    const key=active.kinds[index],profile=BOSS_PROFILES[key];if(active.index!==index){active.index=index;storyboard.start(key);root.dataset.motif=profile[3];root.style.setProperty('--cinema-color',profile[2]);}
    const local=elapsed-start;
+   const [first,second]=BOSS_STORYBOARDS[key].cuts;
+   const beat=local<first?0:local<second?1:2,role=beat===1?'hero':'boss';line(index*3+beat,t(beat===1?'主角':profile[0]),words(lang,...BOSS_BANTER[key][beat]),role,true);
    storyboard.render(local,reduced,profile[2]);
-   const beat=Number(root.dataset.beat),role=beat===1?'hero':'boss';line(index*3+beat,t(beat===1?'主角':profile[0]),words(lang,...BOSS_BANTER[key][beat]),role,true);
   }else if(active.mode==='victory'){
-   const beat=Math.min(2,Math.floor(elapsed/2));victoryArt.render(elapsed,reduced);const lines=[['這一次，換我說了算！','My turn to call the shots!','今度は俺が決める！'],['把你的廢話，全都打回去！','Take your excuses back!','その言い訳、全部返す！'],['我還會害怕，但我不會再退。','I still feel fear. I will not back down.','怖くても、もう引かない。']];line(beat,t('主角'),words(lang,...lines[beat]),'hero',beat===1,beat===2?'boom':'hit_heavy');
+   const beat=Math.min(2,Math.floor(elapsed/2));const lines=[['這一次，換我說了算！','My turn to call the shots!','今度は俺が決める！'],['把你的廢話，全都打回去！','Take your excuses back!','その言い訳、全部返す！'],['我還會害怕，但我不會再退。','I still feel fear. I will not back down.','怖くても、もう引かない。']];line(beat,t('主角'),words(lang,...lines[beat]),'hero',beat===1,beat===2?'boom':'hit_heavy');
+   victoryArt.render(elapsed,reduced);
   }else if(active.mode==='awakening'){
    let index=0,start=0;while(index<AWAKENING_SHOTS.length-1&&elapsed>=start+AWAKENING_SHOTS[index].duration)start+=AWAKENING_SHOTS[index++].duration;
    const shot=AWAKENING_SHOTS[index],local=elapsed-start,burst=index===6,impact=burst?Math.max(0,1-local/1.1):index===1||index===2?Math.max(0,1-local/.3):0;
@@ -104,12 +106,13 @@ export function createCinematics(_renderer,audioProvider,blocked=()=>false,rende
    line(index,t(shot.role==='hero'?'主角':'夢魘超人'),words(lang,...shot.line),shot.role,index===1,shot.sound);
    film.render([shot],elapsed,{reduced,impact,color:'#caff69',zoom:index===1&&!reduced?1+Math.max(0,.06-local*.1):1});
   }else if(active.mode==='defeat'){
-   const beat=active.short||elapsed>=7?3:elapsed<2?0:elapsed<4?1:2;root.dataset.defeatShot=String(beat);film.render([beat===3?{file:'defeat_retry',rows:1,row:0}:{file:'defeat_storyboard',row:beat}],elapsed,{reduced,color:beat===3?'#baff66':'#b39acf'});
+   const beat=active.short||elapsed>=7?3:elapsed<2?0:elapsed<4?1:2;root.dataset.defeatShot=String(beat);
    const lines=[['他的勇氣，碎在恐懼面前。','His courage shattered before fear.','彼の勇気は、恐怖の前に砕けた。'],['腳步停下來，那些聲音卻還追著他。','His feet stopped. The voices kept coming.','足が止まっても、声はまだ追ってくる。'],['逃兵與懦夫……這就是放棄後的我？','A quitter and a coward… Is this who I become if I quit?','逃げ腰の臆病者……諦めた先の俺なのか？'],['我不甘心，我還要再試一次！','I refuse to give up. Let me try again!','諦められない。もう一度挑戦する！']];line(beat,beat>=2?t('主角'):words(lang,'如果就此放棄','IF YOU GIVE UP','ここで諦めたら'),words(lang,...lines[beat]),beat>=2?'hero':'boss',false,beat===3?'courage_full':'guilt_tick');
+   film.render([beat===3?{file:'defeat_retry',rows:1,row:0}:{file:'defeat_storyboard',row:beat}],elapsed,{reduced,color:beat===3?'#baff66':'#b39acf'});
   }else{
    const index=Math.min(6,Math.floor(elapsed/4.5)),staff=elapsed>=31.5;root.dataset.act=staff?'credits':String(index);
    if(staff){delete root.dataset.location;root.style.removeProperty('--picture-opacity');film.stop();title.hidden=subtitle.hidden=true;if(!active.credits){active.credits=true;credits.hidden=false;audioProvider()?.stopCelebration?.();audioProvider()?.playBgm('bgm_credits');$('.cinema-kicker').textContent='STAFF';}credits.style.transform=reduced?'none':`translateY(${innerHeight-(elapsed-31.5)/5*(innerHeight+credits.offsetHeight+30)}px)`;}
-   else{film.render([{file:'ending_applause_final',row:0,rows:1}],elapsed,{reduced,color:'#ffe5a0'});line(index,t(endingLines[index][0]||'找回自己'),t(endingLines[index][1]),index===0||index>=5?'hero':'boss');if(elapsed>=4.5&&!active.cheered){active.cheered=true;audioProvider()?.sfx('victory_human_cheer',{sampleOnly:true});}}
+   else{line(index,t(endingLines[index][0]||'找回自己'),t(endingLines[index][1]),index===0||index>=5?'hero':'boss');film.render([{file:'ending_applause_final',row:0,rows:1}],elapsed,{reduced,color:'#ffe5a0'});if(elapsed>=4.5&&!active.cheered){active.cheered=true;audioProvider()?.sfx('victory_human_cheer',{sampleOnly:true});}}
   }
   $('.cinema-progress i').style.transform=`scaleX(${Math.min(1,active.creditsOnly?(elapsed-31.5)/5:elapsed/active.duration)})`;
   if(elapsed>=active.duration)finish();return true;

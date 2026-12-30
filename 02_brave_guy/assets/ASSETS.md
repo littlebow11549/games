@@ -439,3 +439,11 @@ minimap_sheet外框、敵人三種與主角箭頭已經js/minimap-art.js接入�
 已查既有16張合輯與CHARACTERS職場變體說明；缺少獨立的加班鬼、加班鬼王、假忙森、假忙森主管、錢經理、藍經理設定集。使用者已於本日明確同意補這六款；沿用原角色與正式Logo，不重繪已有16張。
 
 - Little Angel shoulder support uses the genuine skinned `assets/runtime/stage-art/brave_guy_charactor02_angel_companion.glb` derivative (manifest model `angel`); see [provenance and QA](../../docs/handoffs/2026-11-27-little-angel-companion.md). The playable GLB and all reference art are unchanged.
+
+## AR-028a
+
+2026-12-30 BG-08 候選，game-cinematic / Codex。以本作 54-2 作為角色與場景參考，由 ImageGen 產出無字雙人圖，原檔 exec-43352db5-0190-44eb-9995-642bacabeac3.png。第一輪暫名 57_prologue_resolve，為避免與既有 57_tf_room 衝突，改為 58。1024×1536 RGB，WebP 無損編碼後像素差異為 0。引用於 js/story-opening.js 封面及第七幕，公開站尚未採用。
+
+- [PNG 母檔](source/pic/cinematics/brave_guy_cinematic58_prologue_resolve.png) SHA256 ba047471af9c09b81c018446806dff29c2877cc2f66b3f186830d5ea5878b627
+- [WebP](runtime/pic/cinematics/brave_guy_cinematic58_prologue_resolve.webp) SHA256 da258c4af0593eee57412616b478b0213fdc54053efbada000f0c250fd5aa30a
+- 第一至五幕依序採 53-1、53-2、53-3、54-1、54-2，第六幕採 57_tf_room_tall、34_tf_waiting_1_cutout 及 56_transform_reactions_route-1。54-3 的帶翼生物不符合 1-0，保留原始歸檔，不在新開場載入。

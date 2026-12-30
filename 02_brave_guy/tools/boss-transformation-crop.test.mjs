@@ -3,6 +3,12 @@ import {createPictureFilm} from '../js/picture-film.js';
 
 import {readFileSync} from 'node:fs';
 import {assetPath} from '../js/asset-paths.js';
+// Independent reference points from the first-edition horizontal separators.
+const ranges={
+  awakening_armor_a:[[0,508],[515,472],[994,542]],
+  awakening_armor_b:[[0,435],[446,478],[935,601]],
+  incubus_firststrike:[[0,508],[514,506],[1024,512]],
+};
 const atlas={};
 const sizes=new Map();
 for(const key of ['awakening_armor_a','awakening_armor_b','incubus_firststrike']){
@@ -35,7 +41,7 @@ for(const [w,h] of [[320,568],[390,844],[844,390],[1280,720]]){
   for(const reduced of [false,true]){
     for(const [file,rows] of Object.entries(atlas)){
       for(const [row,url] of rows.entries()){
-        const [sw,height]=sizes.get(url),sh=height/rows.length;
+        const [sw]=sizes.get(url),[sy,sh]=ranges[file][row];
         calls.length=0;
         film.start();
         film.render([{file,row}],10.92,{reduced,impact:1,zoom:1.08});
@@ -43,7 +49,7 @@ for(const [w,h] of [[320,568],[390,844],[844,390],[1280,720]]){
         assert.equal(draws.length,2);
         for(const [,image,...drawing] of draws){
           assert.equal(image.url,url);
-          assert.deepEqual(drawing.slice(0,4),[0,row*sh,sw,sh],file+' shot '+row+' leaks into adjacent panel');
+          assert.deepEqual(drawing.slice(0,4),[0,sy,sw,sh],file+' shot '+row+' leaks into adjacent panel');
         }
         const [,,,,,,x,y,dw,dh]=draws[1];
         assert(x>=0 && x+dw<=w && y>=header.offsetTop+header.offsetHeight && y+dh<caption.offsetTop,'sharp art fits between actual overlay controls');

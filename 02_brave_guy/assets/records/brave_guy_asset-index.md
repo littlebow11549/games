@@ -1,5 +1,7 @@
 # brave_guy 素材索引
 
+- AR-028a 序章雙人主圖 58，舊版 33 張戰鬥圖切線見 [cinema-panels.js](../../js/cinema-panels.js)。[來源、雜湊與使用狀態](../ASSETS.md#ar-028a)
+
 - AR-029 前景深度圖依各關底圖的物件輪廓產生。[尺寸、SHA256 與取樣座標](brave_guy_foreground_masks.json)
 
 - AR-028 關卡過場共有 36 張三格原稿與 1 張透明反應圖集。112 幅遊戲圖片的原稿、裁切範圍與雜湊見[過場素材清冊](brave_guy_ar028_cinema_frames.json)。
