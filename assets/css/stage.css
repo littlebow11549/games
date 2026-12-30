@@ -125,3 +125,27 @@ footer{padding:0 var(--edge) 40px;font-size:13px;color:var(--faint)}
 [data-gui=ar082] .grid .game-card{min-height:220px}
 [data-gui=ar082] .fav{width:44px;height:44px;top:4px;right:4px}
 [data-gui=ar082] .tile-info{padding-inline:8px}}
+
+/* The shark and the localized mark are separate images. The square rail
+   keeps the eyes above the lower 38% of the picture on every device. */
+.pick.pick-shark{flex:0 0 auto;aspect-ratio:1}
+.pick-shark-logo{left:9%;bottom:5%;width:82%;height:38%;object-fit:contain;object-position:center bottom}
+.tile [data-art=shark-rush] .art-bg{object-position:50% 8%}
+[data-game-id=shark-rush] .tile-logo{left:9%;bottom:5%;width:82%;height:38%;object-position:center bottom}
+@media(min-width:761px){
+ #world [data-art=shark-rush] .art-bg{object-position:94% 21%}
+ :root:not([data-gui=ar082]) .few-1 [data-game-id=shark-rush] .art-bg{object-fit:contain;background:#03234b}
+ :root:not([data-gui=ar082]) .few-1 [data-game-id=shark-rush] .tile-logo{width:100%;left:0}
+}
+@media(max-width:760px){
+ #world [data-art=shark-rush] .art-bg{object-position:center 12%}
+}
+
+/* The alternate grid reserves a fixed 66px caption below its artwork. */
+[data-gui=ar082] [data-game-id=shark-rush] .tile-logo{
+ bottom:calc(66px + (100% - 66px)*.05);height:calc((100% - 66px)*.38)
+}
+@media(hover:hover){
+ :root:not([data-gui=ar082]) [data-game-id=shark-rush] .tile-info{line-height:1.4;bottom:14px}
+ :root:not([data-gui=ar082]) [data-game-id=shark-rush] .tile:is(:hover,:focus-visible) .tile-logo{transform:translateY(-66px)}
+}
