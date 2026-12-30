@@ -22,7 +22,7 @@ const game=origin+'05_skybound_riders/flight/';
       assert.equal(await credits.count(),0);
       assert.deepEqual(fetched,[]);assert.deepEqual(errors,[]);return;
     }
-    assert.equal(fetched.filter(f=>f.endsWith('.bin')).length,2);
+    assert.equal(fetched.filter(f=>f.endsWith('.bin')).length,3);
     assert.equal(await p.evaluate(()=>srAir.session.world.count),104827);
     const testHUD=async screen=>{
       assert(await credits.isVisible());
@@ -78,7 +78,7 @@ const game=origin+'05_skybound_riders/flight/';
       await data.goto(game+'data.html?lang='+lang);
       assert.equal(await data.evaluate(()=>document.documentElement.lang),lang);
       const urls=await data.locator('a[download]').evaluateAll(links=>links.map(a=>a.href).sort());
-      assert.deepEqual(urls,['relief','taipei'].map(key=>new URL('../assets/runtime/models/skybound_riders_map01_'+key+'.bin',game).href));
+      assert.deepEqual(urls,['paths','relief','taipei'].map(key=>new URL('../assets/runtime/models/skybound_riders_map01_'+key+'.bin',game).href));
       console.log(lang,await data.title());
     }
     for(const link of await data.locator('a[download]').all()){
@@ -92,7 +92,7 @@ const game=origin+'05_skybound_riders/flight/';
         const digest=await crypto.subtle.digest('SHA-256',await r.arrayBuffer());
         return [url.pathname.split('/').at(-1),Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')];
       });
-      assert.match(name,/^skybound_riders_map01_(taipei|relief)\.bin$/);
+      assert.match(name,/^skybound_riders_map01_(taipei|relief|paths)\.bin$/);
       assert.equal(sha,hash('assets/runtime/models/'+name));
     }
     assert.deepEqual(errors,[]);console.log('PASS',mode);

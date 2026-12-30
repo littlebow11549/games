@@ -93,7 +93,7 @@ export class Goals {
   navigate(key){this.waypoint=this.world.places.find(p=>p.key===key)||null;}
   update(f,prev){
     if(this.end || f.takeoff<1)return;
-    const elapsed=Math.max(0,f.time-2.25);
+    const elapsed=f.flow?f.time:Math.max(0,f.time-2.25);
     if(f.speed>=10&&Math.hypot(f.x-prev.x,f.z-prev.z,f.y-prev.y)>.05)this.moving+=elapsed-this.time;
     this.time=elapsed;
     if(f.sonic)this.sonic=true;

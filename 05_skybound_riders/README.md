@@ -1,6 +1,6 @@
 # 天際行者 SKYBOUND RIDERS
 
-這是 littlebow11549/games 遊戲中心第 05 款公開試玩版。中心入口為 [台北街廓試飛](flight/?map=streets&from=dive&view=first&lang=zh-Hant)，站內可切換至全部模式。用靜態 HTTP 服務掛載整個 repo，從 `/05_skybound_riders/` 或 `/?game=skybound-riders` 進入。請保留上層共用的中心圖示和三語字標。支援 WebGL 2、ES 模組，無線上套件依賴。
+這是 littlebow11549/games 遊戲中心第 05 款公開試玩版。本分支 R5 是待確認的試玩版本。[完整入口](./?map=streets&from=game-center&lang=zh-Hant) 依序進入三語主選單、模式、五人選角和五個場景。台北自由飛行可選高空滑翔、信義俯衝或橋下掠水。點結算立繪可換人。用靜態 HTTP 服務掛載整個 repo，從 `/05_skybound_riders/` 或 `/?game=skybound-riders` 進入。請保留上層共用的中心圖示和三語字標。支援 WebGL 2、ES 模組，無線上套件依賴。
 
 - 遊戲內選自由飛行、競速、任務或生存。自由飛行可在暫停時指定景點，從大世界七個區域中的任何一處起飛。排行榜保存在目前瀏覽器。
 - A／D 轉向，W 加速、S 煞車，E 上升、Shift 俯衝，空白鍵衝刺。也可拖曳或用方向鍵控制。Q 暫看後方。V 在第一人稱和第三人稱之間切換。頭後近景請從試飛的「操作」或完整遊戲的「設定」選取。Esc 或 P 暫停。
@@ -37,6 +37,13 @@ node tests/scenes.cjs
 
 `python3 tools/pack.py <獨立輸出目錄>` 產生隔離私測包。僅打包中心與第 05 款的執行內容，其他四作連回原站。正式環境不會因打包而改動。
 
+## R5 街廓與視角驗收
+
+- `node tests/roster.cjs` 從遊戲中心讀取實際目的地，在相同介面的隔離存檔中驗證五人、三個出發點、視角切換、暫停、結算、重新選角。
+- `SR_ALL=1 node tests/course.mjs taipei` 驗證完整街廓上的競速與任務。
+- `SR_CPU_COMPOSITE=1 SR_OUT=/tmp/sky-0 node tests/taipei-film.cjs 0` 以 90 Hz 物理、15 fps 取樣，輸出實際遊戲和儀表、風聲 PCM、每幀輸入及軌跡。依序傳 0、1、2 並指定三個輸出目錄，素材不插幀。支援 Mesa 的無螢幕 Linux 環境可另設 `SR_MESA=1 LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless`。
+- 舊的 `flight/?map=streets` 書籤保留語言、起點和視角轉至完整入口。加 `quick=1` 可用單獨飛行實驗頁。下方為舊版紀錄。
+
 ## 飛越台北　R4.4
 
 在 `/05_skybound_riders/flight/` 直接從空中起飛，或傳 `?from=high`、`?from=dive`、`?from=river`。可加 `lang=zh-Hant|en|ja` 或 `view=first|head|third`，以 & 連接。支援觸控、方向鍵、V 在第一人稱和第三人稱間直接切換、H 收儀表、M 風聲、Esc 暫停。初次使用以第一人稱開始。`?view=first` 與 `?view=third` 均支援直接開場。試飛上方兩個文字按鈕或鍵盤 V 即時切換。頭後近景留在「操作」，原五人版從「設定」選擇。第一人稱依側傾及拉起加速度帶入雙臂。畫面上的「全部模式」返回五角色版本。此入口不寫入分數。
@@ -54,7 +61,7 @@ node tests/scenes.cjs
 
 ### SR-06.2、SR-08.2 遊戲中心台北街廓
 
-正式遊戲中心的主按鈕與遊戲卡片使用 `flight/?map=streets&from=dive&view=first&lang=zh-Hant`。`from=high` 為高空起飛，`from=river` 為橋下穿越。既有未傳 `map=streets` 的連結保留手工台北。街廓版需要 WebGL 2 和 DecompressionStream。此版使用開放地形、道路和簡化建物，詳見[圖資授權、製作方式及高度限制](tools/taipei/DATA.md)。
+R4.4 遊戲中心的主按鈕與遊戲卡片使用 `flight/?map=streets&from=dive&view=first&lang=zh-Hant`。`from=high` 為高空起飛，`from=river` 為橋下穿越。既有未傳 `map=streets` 的連結保留手工台北。街廓版需要 WebGL 2 和 DecompressionStream。此版使用開放地形、道路和簡化建物，詳見[圖資授權、製作方式及高度限制](tools/taipei/DATA.md)。
 
 - `node tests/geography.mjs` 和 `node tests/geography.mjs --base` 檢查四個場景位置、七條飛行軌跡、地標、河道、邊界及碰撞。
 - `node tests/streets.cjs mobile`、`node tests/streets.cjs pc`、`node tests/streets.cjs base` 檢查不同螢幕、起飛、切視角、暫停、出處連結、三語下載檔及舊版入口的請求清單。

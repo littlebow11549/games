@@ -1,10 +1,10 @@
-import {createRenderer,createSession} from './engine.js?v=r4.4';
+import {createRenderer,createSession} from './engine.js?v=r5';
 import {Controller} from './controls.js?v=r4.3';
-import {AudioBus} from './audio.js';
-import {neutral} from './flight.js?v=r4.3';
-import {depart,departures} from './soar.js?v=r4.4';
+import {AudioBus} from './audio.js?v=r5';
+import {neutral} from './flight.js?v=r5';
+import {depart,departures} from './soar.js?v=r5';
 import {icon} from './icons.js';
-import {nextView,VIEWS} from './config.js';
+import {nextView,VIEWS,RIDERS} from './config.js';
 import {createStore} from './goals.js';
 import {preferences,translate} from './i18n.js';
 
@@ -170,7 +170,7 @@ function pause(){
 }
 function start(){
   if(!session||!['ready','paused'].includes(phase)||help)return;
-  sound.start('blade');
+  sound.start(session.options.id);
   sound.loading?.then(()=>{if(!sound.air&&playing()&&settings.audio)notify(t('soarNoSound'));});
   if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
   restart=false;control.clear();last=0;since=0;startFrame=0;
@@ -266,7 +266,8 @@ window.addEventListener('pagehide',()=>{if(playing())pause();});
 async function load(){
   install();
   renderer=createRenderer(canvas);
-  const options={map:'taipei',mode:'free',id:'blade',zone:'dunes',quality:settings.quality,
+  const chosen=q.get('rider')||storage.read('skybound-riders.rider','blade');
+  const options={map:'taipei',mode:'free',id:RIDERS.includes(chosen)?chosen:'blade',zone:'dunes',quality:settings.quality,
     soar:true,streets,seed:45291,reduced:settings.reduced,view:settings.view};
   session=await createSession(renderer,options,emit);
   depart(session,selected);resize();

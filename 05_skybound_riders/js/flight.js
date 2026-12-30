@@ -1,4 +1,4 @@
-import {glide,senseAir} from './soar.js';
+import {glide,senseAir,handling} from './soar.js?v=r5';
 import {craft, items, SONIC} from './config.js';
 import {angleDiff, clamp, damp, mix, smooth} from './math.js';
 
@@ -108,15 +108,17 @@ export class Flight {
     // Any deliberate steering immediately takes priority over this nudge.
     const assist=input.turn===0?this.slideSide*smooth(0,.38,this.slideTime)*.82:0;
     const steer=mix(input.turn*enabled+assist,clamp(home*2.5,-1,1),this.edge);
-    this.turn=damp(this.turn,steer,this.flow?5.8:this.id==='pilot'?5.6:8.2,dt);
+    const response=this.flow && handling[this.id];
+    this.turn=damp(this.turn,steer,response?.bank??(this.id==='pilot'?5.6:8.2),dt);
     this.yaw+=this.turn*st.yaw*speedTurn*(input.brake?1.47:1)*dt;
-    this.track+=angleDiff(this.yaw,this.track)*(1-Math.exp(-dt*(this.id==='pilot'?5:8)));
+    this.track+=angleDiff(this.yaw,this.track)*(1-Math.exp(-dt*(response?.track??(this.id==='pilot'?5:8))));
     this.roll=damp(this.roll,-this.turn*mix(.48,1.12,smooth(0,200,this.speed)),5,dt);
     this.rebound=Math.max(0,this.rebound-dt);
     const pitch=this.rebound>0?.65:input.pitch*enabled*(this.flow?1.03:1.09);
     const neutralPitch=this.flow&&!pitch;
     if(this.flow&&(pitch||this.pitch>-.39))this.flow.descending=false;
-    const rate=neutralPitch ? (this.flow.descending?.23:1.72):this.flow?3.52:this.id==='angel'?5.9:4.9;
+    const rate=neutralPitch ? (this.flow.descending?.23:response.level)
+      : response?.pitch??(this.id==='angel'?5.9:4.9);
     this.pitch=damp(this.pitch,pitch,rate,dt);
     // Hover controls remain effective even with the throttle closed.
     this.vertical=damp(this.vertical,Math.sin(this.pitch)*Math.max(36,this.speed),10,dt);

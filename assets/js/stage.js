@@ -96,9 +96,9 @@ if(flightSample){
   bg:trialPic+'desktop.webp',portrait:trialPic+'mobile.webp',tint:'#06172b'
  });
  listedGames.find(g=>g.id==='skybound-riders').icon=trialPic+'icon.webp';
- COPY['zh-Hant'].skyboundDescription='飛越台北街廓，掠過 101 和淡水河。';
- COPY.en.skyboundDescription='Fly over Taipei’s streets, past Taipei 101 and along the Tamsui River.';
- COPY.ja.skyboundDescription='台北の街並みを飛び越え、台北101から淡水河へ。';
+ COPY['zh-Hant'].skyboundDescription='選擇五位飛行者之一，從台北 101 飛向五大空域。';
+ COPY.en.skyboundDescription='Pick one of five riders and explore five skies, starting with Taipei.';
+ COPY.ja.skyboundDescription='5人のライダーから選び、台北をはじめとする5つの空を飛ぼう。';
 }
 const SUFFIX={'zh-Hant':'zh',en:'en',ja:'ja'};
 // Newest first, by the date each game was started. New games go at the front.
@@ -117,7 +117,7 @@ let current=0,filter='all';
 // 只有讀得懂 lang 的站內遊戲才帶參數
 const READS_LANG=['05_skybound_riders','01_memory_crash/crew','02_brave_guy','03_endless_war','04_idle_party'];
 function href(g){
- if(flightSample&&g.id==='skybound-riders')return g.folder+'/flight/?map=streets&from=dive&view=first&lang='+language;
+ if(flightSample&&g.id==='skybound-riders')return g.folder+'/?map=streets&from=game-center&lang='+language;
  return g.url?g.url+'?from=game-center&lang='+(language==='zh-Hant'?'zh':'en')+'&hub_lang='+language:g.folder+'/'+(READS_LANG.includes(g.folder)?'?from=game-center&lang='+language:'');}
 function logoSrc(g){
  if(flightSample && g.id==='skybound-riders')return trialPic+'logo_'+SUFFIX[language]+'.webp';

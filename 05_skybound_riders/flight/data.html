@@ -26,8 +26,9 @@
     <p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
       <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a><br>
       <a href="https://download.geofabrik.de/asia/taiwan.html">Geofabrik Taiwan</a> · 2026-12-28</p>
-    <p id="terms">下方完整衍生資料庫採用開放資料庫授權條款 ODbL 1.0。內容含旋轉建築體塊、道路線段、地表類別和投影遮罩。</p>
+    <p id="terms">下方完整衍生資料庫採用開放資料庫授權條款 ODbL 1.0。內容含旋轉建築體塊、道路線段、步道與巷道、地表類別和投影遮罩。</p>
     <a class="dl" download href="../assets/runtime/models/skybound_riders_map01_taipei.bin">↓ SRC1　3.31 MB</a>
+    <a class="dl" download href="../assets/runtime/models/skybound_riders_map01_paths.bin">↓ Paths　1.81 MB</a>
   </article>
   <article>
     <h2 id="ground">地形高程</h2>
@@ -35,13 +36,13 @@
     <p id="relief">獨立高程檔以 32 公尺取樣，經過平滑處理。遊戲載入後再依河道修整岸線。</p>
     <a class="dl" download href="../assets/runtime/models/skybound_riders_map01_relief.bin">↓ SRH1　1.07 MB</a>
   </article>
-  <footer><p id="format">兩檔皆以 gzip 壓縮，檔案格式和來源資訊隨專案附上。</p>
+  <footer><p id="format">三檔皆以 gzip 壓縮，檔案格式和來源資訊隨專案附上。</p>
     <a href="../assets/runtime/models/CREDITS.txt" id="credits">完整來源與授權</a></footer>
   <script>
     const lang=new URLSearchParams(location.search).get('lang');
     const copy={
-      'en':['Taipei map data','The SKYBOUND RIDERS map of Taipei uses simplified footprints, estimated building heights and adjusted terrain and bridges. Unsuitable for navigation.','Streets, waterways and buildings','The complete derived database below is available under the Open Database License 1.0. It includes oriented building volumes, road segments, surface classes and shadow masks.','Elevation','A separate smoothed, 32-metre elevation grid. Shorelines are adjusted in the game after loading.','Both files are gzip streams. Format notes and sources are included in the project.','Full credits and licensing'],
-      'ja':['台北の地図データ','SKYBOUND RIDERS の台北飛行マップです。建物の形状と高さには簡略化や推定が含まれます。地形や橋の高さも調整しているため、実際のナビゲーションには使えません。','道路・河川・建物','建物の立体形状、道路の線分、地表の種類、影のマスクを収録した派生データベース全体を ODbL 1.0 で提供します。','標高','32 m 間隔で平滑化した独立の標高データです。水際は読み込み後に調整されます。','両ファイルとも gzip 形式です。フォーマットと出典の詳細はプロジェクトに同梱しています。','クレジット・ライセンス']
+      'en':['Taipei map data','The SKYBOUND RIDERS map of Taipei uses simplified footprints, estimated building heights and adjusted terrain and bridges. Unsuitable for navigation.','Streets, waterways and buildings','The complete derived database below is available under the Open Database License 1.0. It includes oriented building volumes, road segments, pedestrian paths, local streets, surface classes and shadow masks.','Elevation','A separate smoothed, 32-metre elevation grid. Shorelines are adjusted in the game after loading.','All three files are gzip streams. Format notes and sources are included in the project.','Full credits and licensing'],
+      'ja':['台北の地図データ','SKYBOUND RIDERS の台北飛行マップです。建物の形状と高さには簡略化や推定が含まれます。地形や橋の高さも調整しているため、実際のナビゲーションには使えません。','道路・河川・建物','建物の立体形状、道路の線分、歩道、路地、地表の種類、影のマスクを収録した派生データベース全体を ODbL 1.0 で提供します。','標高','32 m 間隔で平滑化した独立の標高データです。水際は読み込み後に調整されます。','3つのファイルとも gzip 形式です。フォーマットと出典の詳細はプロジェクトに同梱しています。','クレジット・ライセンス']
     };
     if(Object.hasOwn(copy,lang)){
       document.documentElement.lang=lang;

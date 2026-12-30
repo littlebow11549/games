@@ -6,9 +6,12 @@ const out=path.resolve(process.env.SR_OUT||path.join(require('node:os').tmpdir()
 fs.mkdirSync(out,{recursive:true});
 const origin='https://game.test/';
 async function launch(){
+  const angle=process.env.SR_MESA?
+    ['--use-gl=angle','--use-angle=gl-egl','--ignore-gpu-blocklist','--ozone-platform=headless','--disable-software-rasterizer']:
+    ['--use-angle=swiftshader','--enable-unsafe-swiftshader'];
   return chromium.launch({
     executablePath:process.env.CHROME_PATH||'/usr/bin/chromium',
-    args:[...(process.env.SR_CPU_COMPOSITE?['--disable-gpu-compositing']:[]),'--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']
+    args:[...(process.env.SR_CPU_COMPOSITE?['--disable-gpu-compositing']:[]),'--no-sandbox',...angle,'--disable-dev-shm-usage']
   });
 }
 async function newPage(browser,width,height,touch=false,locale='zh-TW'){

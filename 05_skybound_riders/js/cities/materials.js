@@ -146,6 +146,14 @@ vec3 facade(vec3 p, vec3 n, vec2 panel, vec3 tint, float kind, float phase) {
       body=glass*.29+vec3(.008,.026,.034)+(.037+.33*flood)*turquoise*t.b;
       body+=turquoise*(.031*reveal.y+.33*flood+.09*rib)*(.21+.79*t.b);
       body+=vec3(1.,.68,.19)*t.r*.91;
+      if(kind>4.5){
+        float mullion=smoothstep(.4-aa.x,.5+aa.x,cell.x);
+        float shade=smoothstep(.23-aa.y,.35+aa.y,cell.y);
+        vec3 jadeGlass=mix(vec3(.011,.058,.068),vec3(.028,.148,.153),t.b);
+        jadeGlass+=glass*.51+sky*.06+turquoise*flood*.16;
+        jadeGlass+=lights*.86*(1.-shade);
+        body=mix(jadeGlass,vec3(.021,.056,.059),.54*shade+.34*mullion);
+      }
     } else {
       body*=vec3(.78,.834,.92);
       body+=vec3(1.,.48,.085)*t.r*window*(.12+.69*phase);

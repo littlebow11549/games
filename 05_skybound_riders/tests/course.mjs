@@ -7,6 +7,13 @@ import {Encounters} from '../js/encounters.js';
 import {angleDiff,clamp} from '../js/math.js';
 import {makeWilderness} from '../js/wild/index.js';
 import {createCity} from '../js/cities/index.js';
+import {mappedTaipei} from '../js/cities/geo-city.js';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+const readMap=url=>{
+ const b=gunzipSync(readFileSync(url));
+ return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);
+};
 const dt=1/90;
 const failures=[];
 const quality=process.env.SR_QUALITY||'low';
@@ -54,7 +61,8 @@ function exercise(world,options){
 }
 for(const map of MAPS)for(const zone of map==='wild'?BIOMES:['']){
  if(filters.length&&!filters.includes(map)&&!filters.includes(zone))continue;
- const world=map==='wild'?makeWilderness(quality,zone,null):await createCity(map,quality,seed);
+ const world=map==='wild'?makeWilderness(quality,zone,null):
+   map==='taipei'?await mappedTaipei(quality,seed,readMap):await createCity(map,quality,seed);
  for(const id of roles)for(const mode of ['race','mission']){
    if(process.env.SR_MODE&&mode!==process.env.SR_MODE)continue;
    exercise(world,{mode,map,zone,id,quality,seed});

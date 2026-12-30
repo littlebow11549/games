@@ -11,7 +11,7 @@ export const departures=[
 export function depart(session,index){
   const p=(session.world?.departures||departures)[index];
   const {f,chase,options}=session;
-  if(!options.soar||options.map!=='taipei'||!p)throw Error('Invalid departure');
+  if(!(options.soar||options.streets)||options.map!=='taipei'||!p)throw Error('Invalid departure');
   f.reset(p);
   Object.assign(f,{takeoff:1,speed:p.speed,throttle:p.speed,pitch:p.pitch,vertical:Math.sin(p.pitch)*p.speed});
   f.flow={left:0,right:0,ceiling:0,ground:0,pressure:0,lean:0,pull:0,acceleration:0,
@@ -67,6 +67,17 @@ export function senseAir(f,dt){
   a.pass=damp(a.pass,Math.max(a.ceiling,a.left,a.right),11,dt);
 }
 const sideSteps=[3.1,7,14,27,48],upSteps=[3,6,10,15];
+
+// Street flight response rates (s⁻¹) and sustained boost thrust (m/s²).
+// The same cruise, turn limits, max speed and fuel costs as the full game
+// still come from craft. All five use the same takeoff positions and entry speeds.
+export const handling={
+  blade:{bank:5.8, track:8,   pitch:3.52, level:1.72, boost:122},
+  angel:{bank:6.5, track:9.5, pitch:4.3,  level:2.46, boost:103},
+  pilot:{bank:4.2, track:5,   pitch:2.9,  level:1.48, boost:136},
+  psy:  {bank:9.4, track:13,  pitch:5.6,  level:2.02, boost:129},
+  armor:{bank:5.3, track:7,   pitch:3.85, level:1.61, boost:166}
+};
 // Pulling out of a dive conserves momentum. At idle, drag gradually
 // returns the rider to a 57 m/s glide and the horizon levels gently.
 export function glide(f,input,dt){
@@ -74,11 +85,14 @@ export function glide(f,input,dt){
   if(input.brake)f.throttle=Math.max(2,f.throttle-83*dt);
   else if(input.throttle)f.throttle=Math.min(st.cruise,f.throttle+input.throttle*st.accel*dt);
   else f.throttle=damp(f.throttle,57,.32,dt);
-  const target=f.burn?st.max:f.throttle;
+  let target=f.burn?st.max:f.throttle;
+  if(f.effects.turbo)target=Math.max(target*1.14,st.max*.83);
+  if(f.effects.slow)target*=.46;
+  if(input.brake&&!f.burn)target=Math.min(target,f.throttle);
   const potential=-Math.sin(f.pitch)*33;
   const liftDrag=2.1*Math.abs(f.roll)+f.speed*.015*Math.abs(f.pitch);
   const recovery=f.rebound>0?1.6:.64;
-  const thrust=clamp((target-f.speed)*(input.brake?5:f.burn?2:recovery),input.brake?-110:-65,f.burn?122:st.accel);
+  const thrust=clamp((target-f.speed)*(input.brake?5:f.burn?2:recovery),input.brake?-110:-65,f.burn?handling[f.id].boost:st.accel);
   f.speed=clamp(f.speed+(thrust+potential-liftDrag)*dt,0,st.max);
 }
 
