@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[天際行者 SR-20.1／20.7／20.8｜無限衝刺已公開，R56 十招、立體道具及金色流星試玩驗收](handoffs/2026-12-30-skybound-emblems.md)
+[天際行者 SR-20.1／20.7／20.8｜無限衝刺、長按確認，R56 十招、立體道具及流星已開放試玩](handoffs/2026-12-30-skybound-emblems.md)
 
 [星之旅途 R6.8｜29d-5-2 主線怪群與夢魘精英護衛](handoffs/2026-12-30-star-journey-road-packs.md)
 

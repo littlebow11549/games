@@ -1,4 +1,4 @@
-import {bindBoostSecret} from './boost-secret.js?v=r54-infinity';
+import {bindBoostSecret} from './boost-secret.js?v=r56-hold';
 import {createRenderer,createSession} from './engine.js?v=r56-art';
 import {FramePacer} from './pacing.js?v=r54-infinity';
 import {Controller} from './controls.js?v=r55-flight';

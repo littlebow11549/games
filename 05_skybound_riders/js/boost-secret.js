@@ -26,10 +26,14 @@ export function bindBoostSecret({canHold,active,t,pause,resume,change}){
   notice.className='boost-note';
   notice.setAttribute('role','status');
   document.body.append(card,cue,notice);
-  let dismiss=0;
-  function cancel(){
+  let dismiss=0,choice=null;
+  function endHold(){
     if(!pointer)return;
     clearTimeout(timer);pointer=null;cue.hidden=true;
+  }
+  function cancel(){
+    choice=null;
+    endHold();
   }
   function toggle(on){
     change(on);
@@ -59,8 +63,13 @@ export function bindBoostSecret({canHold,active,t,pause,resume,change}){
   const excluded='button,a,input,select,textarea,label,dialog,[role=button],[data-stick],[data-do],[data-action],[data-key],[data-spot],[contenteditable]';
   const listen=(event,fn)=>window.addEventListener(event,fn,true);
   listen('pointerdown',e=>{
+    if(card.open){
+      const button=e.target.closest?.('.boost-choices button');
+      choice=button&&e.isPrimary&&e.button===0?{button,id:e.pointerId,released:false}:null;
+      return;
+    }
     if(pointer){cancel();return;}
-    if(!e.isPrimary||e.button!==0||card.open||e.target.closest(excluded)||!canHold(e.target))return;
+    if(!e.isPrimary||e.button!==0||e.target.closest(excluded)||!canHold(e.target))return;
     pointer={id:e.pointerId,x:e.clientX,y:e.clientY,target:e.target};
     cue.hidden=false;
     timer=setTimeout(reveal,5000);
@@ -69,12 +78,26 @@ export function bindBoostSecret({canHold,active,t,pause,resume,change}){
     if(pointer&&pointer.id===e.pointerId&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>16)cancel();
   });
   listen('contextmenu',e=>{if(pointer)e.preventDefault()});
-  for(const type of ['pointerup','pointercancel','lostpointercapture','orientationchange','pagehide','keydown'])listen(type,cancel);
+  listen('pointerup',e=>{
+    endHold();
+    if(choice)choice.released=e.pointerId===choice.id&&e.target.closest?.('.boost-choices button')===choice.button;
+  });
+  listen('lostpointercapture',endHold);
+  for(const type of ['pointercancel','orientationchange','pagehide','keydown'])listen(type,cancel);
   window.addEventListener('blur',cancel);
   document.addEventListener('visibilitychange',cancel);
   window.screen.orientation?.addEventListener?.('change',cancel);
-  card.querySelector('#boost-no').onclick=()=>finish(false);
-  card.querySelector('#boost-yes').onclick=()=>finish(true);
+  // A touch held on the logo can be released over a newly opened button.
+  // Mobile browsers can then synthesize a click on that button. Accept a
+  // fresh press on the choice itself, or a keyboard / assistive activation.
+  for(const button of card.querySelectorAll('.boost-choices button')){
+    button.addEventListener('click',e=>{
+      const confirmed=choice?.released&&choice.button===button;
+      choice=null;
+      if((e.detail||e.pointerType)&&!confirmed)return;
+      finish(button.id==='boost-yes');
+    });
+  }
   card.addEventListener('cancel',e=>{e.preventDefault();finish(false)});
   card.addEventListener('keydown',e=>e.stopPropagation());
   return {cancel,get opened(){return card.open}};
