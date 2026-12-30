@@ -405,3 +405,7 @@ R2 發布後的 R2.1 開發項目合併至 R3，包含編隊拖放與只看已�
 - 總監 stones_director 指派，game-engineering 帳號及存檔、game-ui 長按與彈窗由中央承辦，game-qa 的 stones_qa 獨立複驗。沿用 R6 登記名次與雙裝置規則，保留現有進度。
 - 設計調用紀錄。查共用技能庫 games 與本作 UI 指南。採用 game-workflow、threejs-game-ui-designer、mobile-viewport 及 T07／T08／T12。關鍵時刻為長按成功後可先核對金額，確認後等伺服器入帳才更新。沿用勇氣超人 secret-toggle.js 五秒、16 px 容差、失焦取消及既有雙框確認視窗。沿用文字與控制，不新增對話角色、音效或 3D 場景。
 - 驗收首位、第十與第十一位、取消及重複操作、失敗、唯讀、持久化。以本機帳號服務及手機尺寸 Chromium 驗證，保留原標題頁評測手勢。
+
+### 29g-1a　iPhone 長按防放大（原單補充）
+- stones_director 指派，中央負責 game-ui 觸控與 game-engineering 瀏覽器輸入，stones_qa 另驗。採 T07、T12、mobile-viewport 與既有 viewport-lock。只處理原生選字、放大鏡及觸控被瀏覽器攔走，保留標題評測、遠征長按五秒、輸入欄、查看立繪和捲動。沒有新增美術或帳務功能。
+- 原本只對圖片、畫布及部分卡片限制選取。用 WebKit 手機版面及 Chromium 觸控序列驗證，實機系統輔助縮放不在頁面控制範圍。

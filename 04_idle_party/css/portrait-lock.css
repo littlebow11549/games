@@ -1,6 +1,20 @@
 /* Disable native long-press image preview without intercepting touch drags or scroll. */
 html { -webkit-text-size-adjust:100%; }
-body :is(img,canvas) { -webkit-touch-callout:none; -webkit-user-drag:none; user-select:none; }
+/* Keep iOS selection handles and the loupe out of the game, including
+   labels and modal text. Let account fields keep native copy/paste. */
+body, dialog {
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+body :is(input,textarea,select,[contenteditable]:not([contenteditable="false"])) {
+  -webkit-user-select:text;
+  user-select:text;
+  -webkit-touch-callout:default;
+}
+body :is(img,canvas) { -webkit-user-drag:none; }
+/* This canvas never scrolls. Panels and swipeable lists keep pan-x/pan-y. */
+#trail { touch-action:none; }
 html[data-portrait-locked], html[data-portrait-locked] body { overflow:hidden; }
 #portrait-lock:not([open]) {display:none}
 #portrait-lock[open] {

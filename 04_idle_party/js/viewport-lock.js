@@ -2,7 +2,15 @@
 (() => {
   const capture = {capture: true, passive: false};
   const cancel = event => event.preventDefault();
-  document.addEventListener('contextmenu', cancel, capture);
+  const editing = target => {
+    const element = target instanceof Element ? target : target?.parentElement;
+    return element?.isContentEditable || element?.closest('input, textarea, select');
+  };
+  for (const name of ['selectstart', 'contextmenu']) {
+    document.addEventListener(name, event => {
+      if (!editing(event.target)) cancel(event);
+    }, capture);
+  }
   document.addEventListener('wheel', event => {
     if (event.ctrlKey || event.metaKey) cancel(event);
   }, capture);
@@ -10,7 +18,7 @@
   const zoomKeys = new Set(['=', '+', '-', '_', '0', 'Add', 'Subtract']);
   document.addEventListener('keydown', event => {
     if ((event.ctrlKey || event.metaKey) && zoomKeys.has(event.key)) cancel(event);
-    if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) cancel(event);
+    if (!editing(event.target) && (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10'))) cancel(event);
   }, capture);
 
   for (const name of ['gesturestart', 'gesturechange', 'gestureend']) {
