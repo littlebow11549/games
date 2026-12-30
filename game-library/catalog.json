@@ -1751,6 +1751,20 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/skybound-mobile-r51/record.json",
+      "git": "f8f98f2e4acfb1614a59dc9d6505d3ac6351a5c3",
+      "asset": "game-library/records/skybound-mobile-r51/asset.zip",
+      "id": "skybound-mobile-r51",
+      "date": "2026-12-30",
+      "title": "天際行者｜直式技能、全場景玩法與公開站驗收 R5.1",
+      "source": "https://github.com/littlebow11549/games/actions/runs/52668835738",
+      "use": "Chromium 軟體繪製，非實體手機幀率。遊戲中心公開站、完整選單、技能及飛行視角，與本機街廓效能和場景檢測分列。© OpenStreetMap contributors，ODbL 1.0，Geofabrik Taiwan。地形 Mapzen Terrain Tiles／USGS SRTM。",
+      "tags": "天際行者 台北 街廓 直向 多指 技能 競速 生存 飛行 手機 效能",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "6908e547356dab540935b315bfb25e35bd9a4682ded6870a7268826bcc5c9da7"
+    },
+    {
       "path": "game-library/records/skybound-psy-v1/record.json",
       "git": "aea24e516685806a26f86d4c095701bf8f35765e",
       "asset": "game-library/records/skybound-psy-v1/asset.png",
