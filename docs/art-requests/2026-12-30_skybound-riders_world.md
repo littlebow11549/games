@@ -25,3 +25,7 @@
 ### SR-18.6　台北 101 護盾對照
 
 以同樣的御劍路線，對照普通受擊與護盾抵擋。固定起點、碰撞體、視角及操作，另外保留半速同步回放。實際受擊的當步須清除接近提示及距離，震動只送一次，護盾生效不震。衍生比較頁與影片由共用收件庫歸檔。
+
+[遊戲中心 26838e7](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant&v=r54-contact) 已發布。由「設定選項 → 撞擊震動 → 試震」播放 575 毫秒三段節奏。強度由手機控制，iPhone Safari 缺少網頁震動介面。實際街廓兩趟接觸台北 101 時，普通受擊與格擋分別顯示「碰撞減速」「護盾抵擋」，同一步隱藏舊距離。低中高畫質共 780 趟模擬，普通受擊 255 次各送一次，護盾 255 次、關閉 255 次和安全穿橋 15 趟均未震動。公開站另從主圖選台北，按住俯衝觸發一次瀏覽器震動請求。尚未實測手機馬達。
+
+[花林與倒影 M92](../../game-library/records/skybound-r54-canopy/record.json) · [發現 11 m 殘留的初版 M93](../../game-library/records/skybound-r54-strike-first/record.json) · [撞擊與護盾 M94](../../game-library/records/skybound-r54-strike/asset.mp4) · [互動比對 M95](../../game-library/records/skybound-r54-strike-board/asset.zip) · [公開試飛與驗收 M96](../../game-library/records/skybound-r54-contact-live/asset.zip)
