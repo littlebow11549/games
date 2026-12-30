@@ -2029,6 +2029,20 @@
       "sha256": "99ea702785ea1766559568cab55d0611819f55431b2eb467788cea75fc6821a6"
     },
     {
+      "path": "game-library/records/skybound-r54-canopy/record.json",
+      "git": "75e7e0d50ed2c81737dee52f16dc5ab29d35d99a",
+      "asset": "game-library/records/skybound-r54-canopy/asset.zip",
+      "id": "skybound-r54-canopy",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.4｜花林、倒影與繪製效能同鏡位比較",
+      "source": "https://github.com/littlebow11549/games/commit/000fe8c72b60d8faa985f9ddd637436a7c9e960b",
+      "use": "SR-18.5。低中高 28 張 WebGL 畫面零像素差異。對照森林總三角形、換區耗時和主視錐以外的倒影。含真實遊戲中心觸控流程和公開檔案驗證。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 花海 反射 近景 區塊 視錐 直式 效能",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "c03a2435303f6b8896544ecc37fb9465f331a2e6e245efe54c4083afec5ecb2e"
+    },
+    {
       "path": "game-library/records/skybound-r54-cities-film/record.json",
       "git": "338cdf78201dc97c0d8d9dd7e386bc742b177470",
       "asset": "game-library/records/skybound-r54-cities-film/asset.mp4",
@@ -2208,6 +2222,48 @@
       "status": "原件",
       "file": "asset.mp4",
       "sha256": "8abeeb834ecb0d54d2a0df2bb8658cfb71453646b7afd1bf7f4e69e85fc4dc0b"
+    },
+    {
+      "path": "game-library/records/skybound-r54-strike-board/record.json",
+      "git": "6a1087649f25161ac8e836bce720c6c6473df2e2",
+      "asset": "game-library/records/skybound-r54-strike-board/asset.zip",
+      "id": "skybound-r54-strike-board",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.4｜八支實錄的互動比對頁及撞擊逐格紀錄",
+      "source": "https://github.com/littlebow11549/games/commit/26838e78fe07d130ab3db4a1c7fc4e208f5501fb",
+      "use": "SR-18.6。台北 101 兩趟 192 格的碰撞及操作核對。比對頁可開 8 支影片，28 個段落、90 個時間點與 165 幅畫面。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 互動 QA 手機比對 影片 時間軸 聲畫 震動",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "63a48250ab883af3e919fe98e5db7fd444eb6a8dca55fe42be09eb14a6373f3e"
+    },
+    {
+      "path": "game-library/records/skybound-r54-strike-first/record.json",
+      "git": "c8c0c5554e06d8a9a944be69eed90af85bc578b7",
+      "asset": "game-library/records/skybound-r54-strike-first/asset.mp4",
+      "id": "skybound-r54-strike-first",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.4｜台北 101 震動與護盾初次比對片",
+      "source": "https://github.com/littlebow11549/games/commit/000fe8c72b60d8faa985f9ddd637436a7c9e960b",
+      "use": "SR-18.4。逐格核對時發現撞擊瞬間顯示舊距離，保留此版重現問題。優先用後續撞擊與護盾定稿。 實際遊戲畫面逐格擷取，音訊按飛行事件重播。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 撞擊 感覺 震動 護盾 警告 殘留",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "8ce457e71c35c7abf45592817a8b37d27ea6434065ccb27184ba97c498b99192"
+    },
+    {
+      "path": "game-library/records/skybound-r54-strike/record.json",
+      "git": "8a97096e3f8bbcb3886e94608c32b35acfbab761",
+      "asset": "game-library/records/skybound-r54-strike/asset.mp4",
+      "id": "skybound-r54-strike",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.4｜撞擊與護盾的手機震動比對片",
+      "source": "https://github.com/littlebow11549/games/commit/26838e78fe07d130ab3db4a1c7fc4e208f5501fb",
+      "use": "SR-18.6。10 秒。台北 101 相同輸入與速度，接觸後清空過時距離。原速兩趟後於 6.4 秒起同步半速。震動條按呼叫時序呈現，沒有測量裝置馬達。 實際遊戲畫面逐格擷取，音訊按飛行事件重播。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 碰撞 護盾 預警 震動 速度指示 台北101",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "d85335cc19b15f55210274cc027084ceec3b0152b36bbf5c245d6f9b4fd0c543"
     },
     {
       "path": "game-library/records/skybound-r54-water-v1/record.json",

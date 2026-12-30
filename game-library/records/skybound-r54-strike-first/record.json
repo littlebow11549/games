@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r54-strike-first",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.4｜台北 101 震動與護盾初次比對片",
+  "source": "https://github.com/littlebow11549/games/commit/000fe8c72b60d8faa985f9ddd637436a7c9e960b",
+  "use": "SR-18.4。逐格核對時發現撞擊瞬間顯示舊距離，保留此版重現問題。優先用後續撞擊與護盾定稿。 實際遊戲畫面逐格擷取，音訊按飛行事件重播。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 撞擊 感覺 震動 護盾 警告 殘留",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "8ce457e71c35c7abf45592817a8b37d27ea6434065ccb27184ba97c498b99192"
+}

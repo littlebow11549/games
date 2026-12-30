@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r54-canopy",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.4｜花林、倒影與繪製效能同鏡位比較",
+  "source": "https://github.com/littlebow11549/games/commit/000fe8c72b60d8faa985f9ddd637436a7c9e960b",
+  "use": "SR-18.5。低中高 28 張 WebGL 畫面零像素差異。對照森林總三角形、換區耗時和主視錐以外的倒影。含真實遊戲中心觸控流程和公開檔案驗證。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 花海 反射 近景 區塊 視錐 直式 效能",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "c03a2435303f6b8896544ecc37fb9465f331a2e6e245efe54c4083afec5ecb2e"
+}

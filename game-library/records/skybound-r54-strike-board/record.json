@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r54-strike-board",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.4｜八支實錄的互動比對頁及撞擊逐格紀錄",
+  "source": "https://github.com/littlebow11549/games/commit/26838e78fe07d130ab3db4a1c7fc4e208f5501fb",
+  "use": "SR-18.6。台北 101 兩趟 192 格的碰撞及操作核對。比對頁可開 8 支影片，28 個段落、90 個時間點與 165 幅畫面。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 互動 QA 手機比對 影片 時間軸 聲畫 震動",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "63a48250ab883af3e919fe98e5db7fd444eb6a8dca55fe42be09eb14a6373f3e"
+}
