@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[天際行者 R5.2｜AR-122 五人已上線，入口與 156 份檔案回讀、三語檢視器調整](handoffs/2026-12-30-skybound-tripo-live.md)
+[天際行者 R5.2｜AR-122 五人及三語檢視器 f523a85 已上線，M69～71 與正式站複驗](handoffs/2026-12-30-skybound-tripo-live.md)
 
 [遊戲中心 GC-13.2｜三款原創無字縮圖、長短交錯滿版收藏](handoffs/2026-12-30-game-center-gc13-v2.md)
 

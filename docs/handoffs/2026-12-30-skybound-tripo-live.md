@@ -1,8 +1,8 @@
 # 天際行者 R5.2｜AR-122／SR-14 五名飛行者替換
 
-[遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant&v=r52-ar122b) · [直接選角](https://littlebow11549.github.io/games/05_skybound_riders/?stage=riders&map=streets&lang=zh-Hant&v=r52-ar122b) · [3D 角色檢視](https://littlebow11549.github.io/games/05_skybound_riders/?stage=studio&rider=blade&lang=zh-Hant&v=r52-ar122b) · [製作紀錄](../../05_skybound_riders/PLAN.md)
+[遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant&v=r52-f523a85) · [直接選角](https://littlebow11549.github.io/games/05_skybound_riders/?stage=riders&map=streets&lang=zh-Hant&v=r52-ar122b) · [3D 角色檢視](https://littlebow11549.github.io/games/05_skybound_riders/?stage=studio&rider=blade&lang=zh-Hant&v=r52-ar122b) · [製作紀錄](../../05_skybound_riders/PLAN.md)
 
-2026-12-30，遊戲內版本 v0.5.2。熊隊長已在私人候選後指示「替換上去」與「模型如果有問題就修到好再上」。已經過部門自檢、總監檢查、獨立 QA release_review 兩輪及中央修復複查。發行目標為預設分支 `claude/fervent-ride-4h0vjm`，由 `codex/skybound-scenery-r52` 整合，納入 9791741 的 GC-13.2。保留新版輪播縮圖、交錯收藏卡及首頁六個核准槽位、其餘遊戲與原有存檔。[f9f6c3a](https://github.com/littlebow11549/games/tree/f9f6c3a/05_skybound_riders) 已完成[正式部署](https://github.com/littlebow11549/games/actions/runs/52687303893)及兩條入口的試飛。窄螢幕標題修訂另列。
+2026-12-30，遊戲內版本 v0.5.2。熊隊長已在私人候選後指示「替換上去」與「模型如果有問題就修到好再上」。已經過部門自檢、總監檢查、獨立 QA release_review 兩輪及中央修復複查。發行目標為預設分支 `claude/fervent-ride-4h0vjm`，由 `codex/skybound-scenery-r52` 整合，納入 9791741 的 GC-13.2。保留新版輪播縮圖、交錯收藏卡及首頁六個核准槽位、其餘遊戲與原有存檔。[f9f6c3a](https://github.com/littlebow11549/games/tree/f9f6c3a/05_skybound_riders) 已完成[正式部署](https://github.com/littlebow11549/games/actions/runs/52687303893)及兩條入口的試飛。[f523a85](https://github.com/littlebow11549/games/tree/f523a85/05_skybound_riders) 的窄螢幕標題修訂也已[發布成功](https://github.com/littlebow11549/games/actions/runs/52688883669)。
 
 ## 工單和分工
 
@@ -37,10 +37,16 @@
 - 公開版日文戰甲長音在 390×844 換行。補測發現日文駕駛、英文劍仙也有斷行。調整檢視區標題欄，維持兩側按鈕及名稱。新增 [studio-layout.cjs](../../05_skybound_riders/tests/studio-layout.cjs)，15 種尺寸、三語、五角色、近看及全身共 450 組，Chromium 從 38 組異常修至 0，WebKit 複測亦 0。品質部 release_review 獨立複查無阻擋。樣式及入口快取版 r52-ar122b。遊戲邏輯、本體、裝備和材質位元不變。
 - Pages 此次成功，但 Actions 提示全站 artifact 達 1,549,180,176 bytes，超出 1 GB 建議／限制，後續部署有容量風險。另有 Actions 的 Node 20 棄用提示。未改其他作品、Pages 工作流程和發行範圍。
 
+### f523a85 發布後複查
+
+- 正式站重新下載 156 份檔案，逐件符合 f523a85。相較首次發布，只有兩個入口 HTML、首頁導向程式和 `css/panels.css` 改變。全部 15 份本體、遊戲程式和場景一致。
+- 依公開網址重跑手機模擬主按鈕和桌機收藏卡。兩條路均通過語系、名單、動作、起飛、專屬技能、視角、暫停及繼續，手機另驗直橫直。實際 3D 頁逐項確認日文戰甲 390×844、英文劍仙 351×720、日文駕駛 360×800 使用新版樣式，三個名稱都保持單行，返回時保留角色。
+- 平台部署與模擬測試已完成。實體手機長時錄影、幀率與溫度、玩家對人物及場景的最終主觀評價仍待確認。預設分支併入 1eaabe8 的其他遊戲交接，未移除既有資源。
+
 ## LIB-01
 
-M58、M59 只採原片研究結果。M65 手機基準、M67 三視、M68 高模與 M69 [五份組裝檔及驗證](../../game-library/records/skybound-r52-actors/asset.zip) 分別留存。M70 [五段原片與逐格紀錄](../../game-library/records/skybound-r52-films/asset.zip) 是 540×960、24 格／秒固定步進的遊戲畫面，非實體手機計時。共用方法已推送至 skill-library [E50、E55](https://github.com/littlebow11549/skill-library/commit/0d9ccc7) 和 [E59](https://github.com/littlebow11549/skill-library/commit/a5e99b9)。© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，ODbL 1.0，Geofabrik Taiwan。地形採 Mapzen Terrain Tiles／USGS SRTM。[圖資及授權](https://littlebow11549.github.io/games/05_skybound_riders/flight/data.html?lang=zh-Hant)。
+M58、M59 只採原片研究結果。M65 手機基準、M67 三視、M68 高模與 M69 [五份組裝檔及驗證](../../game-library/records/skybound-r52-actors/asset.zip) 分別留存。M70 [五段原片與逐格紀錄](../../game-library/records/skybound-r52-films/asset.zip) 是 540×960、24 格／秒固定步進的遊戲畫面，非實體手機計時。M71 [五人合輯、13 條航線對照及正式站紀錄](../../game-library/records/skybound-r52-live/asset.zip) 包含兩次回讀、行動版旋轉、影像比對資料與 SHA-256。共用方法已推送至 skill-library [E50、E55](https://github.com/littlebow11549/skill-library/commit/0d9ccc7)、[E56](https://github.com/littlebow11549/skill-library/commit/9119247) 和 [E59](https://github.com/littlebow11549/skill-library/commit/a5e99b9)。© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，ODbL 1.0，Geofabrik Taiwan。地形採 Mapzen Terrain Tiles／USGS SRTM。[圖資及授權](https://littlebow11549.github.io/games/05_skybound_riders/flight/data.html?lang=zh-Hant)。
 
 ## 貼到新對話
 
-接手 littlebow11549/games《天際行者》R5.2，AR-122／SR-14。先 fetch 預設分支 claude/fervent-ride-4h0vjm，讀 AGENTS.md、game-library/README.md、docs/HANDOFF.md 和 docs/handoffs/2026-12-30-skybound-tripo-live.md。遵守 LIB-01，保留五份原件，勿重送 Tripo、勿強推。五人三檔及九動作 f9f6c3a 已上線，先核對窄螢幕標題修訂與實體手機幀時，再依熊隊長的實玩結果調整。
+接手 littlebow11549/games《天際行者》R5.2，AR-122／SR-14。先 fetch 預設分支 claude/fervent-ride-4h0vjm，讀 AGENTS.md、game-library/README.md、docs/HANDOFF.md 和 docs/handoffs/2026-12-30-skybound-tripo-live.md。遵守 LIB-01，保留五份原件，勿重送 Tripo、勿強推。五人三檔、九動作及窄版標題 f523a85 已上線。查 M69～71，優先實體手機直式測 101 俯衝、橋下掠水、雙指技能與旋轉，再依熊隊長的實玩結果調整。

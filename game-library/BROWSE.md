@@ -101,6 +101,7 @@
 - [天際行者｜信義俯衝 6 秒](../game-library/records/skybound-r5-xinyi/record.json) · 原件 · [下載](../game-library/records/skybound-r5-xinyi/asset.mp4)
 - [天際行者｜AR-122 五位飛行者含獨立裝備、骨架與九段動作](../game-library/records/skybound-r52-actors/record.json) · 原件 · [下載](../game-library/records/skybound-r52-actors/asset.zip)
 - [天際行者 R5.2｜五人試飛原片與逐格控制記錄](../game-library/records/skybound-r52-films/record.json) · 原件 · [下載](../game-library/records/skybound-r52-films/asset.zip)
+- [天際行者 R5.2｜五位飛行者試飛合輯、13 條同位航線與正式站驗收](../game-library/records/skybound-r52-live/record.json) · 原件 · [下載](../game-library/records/skybound-r52-live/asset.zip)
 - [天際行者｜分離式細劍試稿退回](../game-library/records/skybound-sword-draft-retired/record.json) · 原件 · [下載](../game-library/records/skybound-sword-draft-retired/asset.png)
 - [天際行者｜御劍台北手機直幅](../game-library/records/skybound-taipei-phone/record.json) · 原件 · [下載](../game-library/records/skybound-taipei-phone/asset.png)
 - [天際行者｜御劍飛越台北橫幅](../game-library/records/skybound-taipei-wide/record.json) · 原件 · [下載](../game-library/records/skybound-taipei-wide/asset.png)

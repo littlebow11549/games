@@ -1947,6 +1947,20 @@
       "sha256": "1114016d984b44c83c3b63ebe39585aebc3293a32eb064ead1168ce6856d68f7"
     },
     {
+      "path": "game-library/records/skybound-r52-live/record.json",
+      "git": "6653f8befe76d530e2b9857b2772ac82619d8720",
+      "asset": "game-library/records/skybound-r52-live/asset.zip",
+      "id": "skybound-r52-live",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.2｜五位飛行者試飛合輯、13 條同位航線與正式站驗收",
+      "source": "https://github.com/littlebow11549/games/actions/runs/52688883669",
+      "use": "AR-122／SR-14。含五章 25 秒影片、十三條同位對照及兩次 Pages 正式站三語雙入口測試。WebGL 固定步進與手機視窗模擬，無實體手機幀率證據。© OpenStreetMap contributors，ODbL 1.0，Geofabrik Taiwan。地形 Mapzen Terrain Tiles／USGS SRTM。",
+      "tags": "天際行者 影片 模型 AR-122 手機 3D 遊戲中心 三語 角色 直式 驗收 上線 場景",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "25283a4482c8c2a37300d2b303c1d2e06b13025bb263783ed7e82d7b4b0a7b35"
+    },
+    {
       "path": "game-library/records/skybound-sword-draft-retired/record.json",
       "git": "988f1f9676f3ddeb0ca32dd59d037ffce59ff699",
       "asset": "game-library/records/skybound-sword-draft-retired/asset.png",
