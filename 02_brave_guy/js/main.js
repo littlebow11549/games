@@ -491,10 +491,12 @@ function placeRouteLabel() {
     const messages = [bubble, coach].filter(e=>!e.hidden).map(e=>e.getBoundingClientRect());
     if (messages.some(r=>overlaps(home,r))) {
       const q = document.querySelector('.quest').getBoundingClientRect();
-      const top = q.bottom + 3;
+      // A persistent lesson can sit below the quest. Leave the lower half for
+      // the hero and controls, even with a long translation or expanded quest.
+      const top = Math.max(q.bottom, coach.hidden ? 0 : coach.getBoundingClientRect().bottom) + 3;
       const slot = {left:q.left, top, right:q.left+w, bottom:top+h};
       const obstacles = [...messages, $('minimap').getBoundingClientRect(), $('btn-view').getBoundingClientRect()];
-      if (top <= y && !obstacles.some(r=>overlaps(slot,r))) shift = `${q.left-x}px ${top-y}px`;
+      if (slot.bottom <= innerHeight / 2 && !obstacles.some(r=>overlaps(slot,r))) shift = `${q.left-x}px ${top-y}px`;
       else visibility = 'hidden';
     }
   }

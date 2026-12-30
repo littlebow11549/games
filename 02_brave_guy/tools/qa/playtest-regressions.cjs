@@ -102,6 +102,12 @@ async function battleChecks(browser) {
     await f.waitForFunction(()=>!document.querySelector('#coach').hidden && document.querySelector('#coach').textContent.includes('ultimate'));
     assert(await ult.isVisible());
     assert(await ult.evaluate(e=>e.classList.contains('ready')));
+    await f.locator('#route-guide').waitFor();
+    assert(await f.evaluate(()=>{
+      const hint = document.querySelector('#route-guide').getBoundingClientRect();
+      const lesson = document.querySelector('#coach').getBoundingClientRect();
+      return hint.top >= lesson.bottom;
+    }),'the direction and the ultimate lesson should both be readable');
     await shot('ult-on');
     await f.evaluate(()=>{__game.hero.silenceT=30;});
     await f.waitForFunction(()=>!document.querySelector('[data-action=ult]').classList.contains('ready'));
