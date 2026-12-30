@@ -1,7 +1,7 @@
 import * as T from '../vendor/three/three.module.js';
 import {makeWake} from './wake.js?v=r54-world';
 import {makeSpray} from './spray.js?v=r54-world';
-import {craft} from './config.js?v=r54-world';
+import {craft} from './config.js?v=r54-infinity';
 import {clamp, mix, smooth, randomSeed, disposeTree,TAU} from './math.js?v=r54-world';
 
 export function radial(size=128,core=.02){

@@ -2,7 +2,7 @@
 // individually along the wrist. Folded quills lie down the back; the spread
 // sweeps from leading edge to tips on launch and reverses in a dive.
 import { Vector3 } from '../../vendor/three/three.module.js';
-import { paint, sides, clamp, smooth } from './rig.js?v=r54-world';
+import { paint, sides, clamp, smooth } from './rig.js?v=r54-infinity';
 
 const { sin,cos,PI }=Math;
 const mix=(a,b,t)=>a+(b-a)*t;

@@ -9,14 +9,15 @@
   <link rel="icon" type="image/webp" href="../../assets/runtime/pic/stage/skybound-riders_flight_icon.webp">
   <link rel="apple-touch-icon" href="../../assets/runtime/pic/stage/skybound-riders_flight_icon.webp">
   <link rel="stylesheet" href="../css/flight.css?v=r54-impact">
+  <link rel="stylesheet" href="../css/boost.css?v=r54-infinity">
   <link rel="preload" as="font" type="font/woff2" href="../assets/runtime/fonts/rajdhani-latin-700-normal.woff2" crossorigin>
   <script type="module">
     // Previous game-center bookmarks now enter the complete game.
     const query=new URLSearchParams(location.search);
     if(!query.has('quick')&&query.get('dev')!=='all'){
-      query.set('map','streets');query.set('v','r54-contact');
+      query.set('map','streets');query.set('v','r54-infinity');
       location.replace('../?'+query);
-    }else import('../js/flight-study.js?v=r54-contact');
+    }else import('../js/flight-study.js?v=r54-infinity');
   </script>
 </head>
 <body data-phase="load">

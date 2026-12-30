@@ -1,7 +1,7 @@
 import * as T from '../../vendor/three/three.module.js';
 import { heightAt, terrainColor, falls } from './land.js?v=r54-world';
 import {islandRibs} from './island-ribs.js?v=r54-world';
-import { outcropHeader } from './outcrop-light.js?v=r54-world';
+import { outcropHeader } from './outcrop-light.js?v=r54-infinity';
 import {makeStone,strata,sediment} from './strata.js?v=r54-world';
 import {talus} from './talus.js?v=r54-world';
 import {bankMaterial,strand,cascadeRock,wetGlint,snowfield,seaCliff} from './geology.js?v=r54-world';

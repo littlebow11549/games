@@ -1,9 +1,9 @@
 import { Matrix4, Quaternion, Vector3 } from '../../vendor/three/three.module.js';
 // Aurora Striker. Six independent plasma outlets remain on the animated
 // shoulder blades, gauntlets and soles. The armour is a powered suit.
-import { paint, sides, smooth, clamp } from './rig.js?v=r54-world';
-import { human, carbon, ink, silver, steel } from './anatomy.js?v=r54-world';
-import { hairSilver, hairline, waveLock } from './hair.js?v=r54-world';
+import { paint, sides, smooth, clamp } from './rig.js?v=r54-infinity';
+import { human, carbon, ink, silver, steel } from './anatomy.js?v=r54-infinity';
+import { hairSilver, hairline, waveLock } from './hair.js?v=r54-infinity';
 
 const {sin,cos,PI}=Math;
 const titanium=paint(0xa2b5d0,.24,.82);

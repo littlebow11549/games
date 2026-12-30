@@ -1,7 +1,7 @@
 // Articulated humanoid with independent rigid accessories, continuous fabric
 // around elbows and knees, and a two-link solver for grips / boot contact.
 import { Quaternion, Vector3 } from '../../vendor/three/three.module.js';
-import { clamp, paint, sides } from './rig.js?v=r54-world';
+import { clamp, paint, sides } from './rig.js?v=r54-infinity';
 
 export const carbon = paint(0x101722,.56,.08);
 export const ink = paint(0x060913,.67);

@@ -19,7 +19,7 @@ async function launch(){
   });
 }
 async function newPage(browser,width,height,touch=false,locale='zh-TW'){
-  const page=await browser.newPage({...(process.env.SR_WEBKIT&&touch?devices['iPhone 13']:{}),viewport:{width,height},deviceScaleFactor:1,locale,hasTouch:touch,
+  const page=await browser.newPage({...(process.env.SR_WEBKIT&&touch?devices['iPhone 13']:{}),viewport:{width,height},deviceScaleFactor:Number(process.env.SR_DPR||1),locale,hasTouch:touch,
     isMobile:touch,reducedMotion:'reduce'});
   const errors=[];
   if(process.env.SR_MODELS==='classic'){

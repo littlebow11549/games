@@ -1,16 +1,17 @@
 import {watchViewport} from './viewport.js?v=r54-world';
+import {bindBoostSecret} from './boost-secret.js?v=r54-infinity';
 import {prefetchStart} from './atlas/surface.js?v=r54-world';
-import {openChart} from './atlas/chart.js?v=r54-world';
+import {openChart} from './atlas/chart.js?v=r54-infinity';
 import {discovery,tourFor,localKey} from './atlas/catalog.js?v=r54-world';
-import {FramePacer} from './pacing.js?v=r54-world';
+import {FramePacer} from './pacing.js?v=r54-infinity';
 import {sealsKey} from './feats.js?v=r54-world';
-import {screen} from './views.js?v=r54-impact';
-import {translate,preferences} from './i18n.js?v=r54-impact';
-import {PREFS_KEY,nextView,RIDERS,VIEWS} from './config.js?v=r54-world';
-import {createStore,saveFlight,records} from './goals.js?v=r54-world';
-import {Controller} from './controls.js?v=r54-world';
-import {neutral} from './flight.js?v=r54-world';
-import {Hud} from './hud.js?v=r54-world';
+import {screen} from './views.js?v=r54-infinity';
+import {translate,preferences} from './i18n.js?v=r54-infinity';
+import {PREFS_KEY,nextView,RIDERS,VIEWS} from './config.js?v=r54-infinity';
+import {createStore,saveFlight,records} from './goals.js?v=r54-infinity';
+import {Controller} from './controls.js?v=r54-infinity';
+import {neutral} from './flight.js?v=r54-infinity';
+import {Hud} from './hud.js?v=r54-infinity';
 import {impactFeedback} from './impact.js?v=r54-impact';
 import {AudioBus} from './audio.js?v=r54-world';
 
@@ -38,6 +39,20 @@ const state={page:'intro',canVibrate:impact.supported,settings,storage,pick,sess
 const sound=new AudioBus(settings);
 const playing=()=>state.page==='flight'&&!!state.session;
 const controller=new Controller(flight,playing,pause);
+state.unlimited=false;
+const secret=bindBoostSecret({
+  canHold:el=>state.page==='main'&&!!el.closest('.intro-page')||
+    playing()&&el.classList.contains('winds')||state.page==='pause'&&!!el.closest('.veil'),
+  active:()=>state.unlimited,
+  t:key=>translate(settings.lang,key),
+  pause:()=>{if(!playing())return false;pause();return true;},resume,
+  change:on=>{
+    state.unlimited=on;
+    state.session?.f.setUnlimited(on);
+    if(playing())hud.render(state.session);
+    else paint();
+  }
+});
 const tick=1/90;
 let renderer,hud,studio,chart,chartOrigin;
 const pacer=new FramePacer();
@@ -55,7 +70,7 @@ async function inspectRider(room){
   // A quick Back while the modules or atlases are downloading must not
   // resurrect the old rider, or gain ownership of a live flight.
   try{
-    const [{createRenderer},{openStudio}]=await Promise.all([import('./engine.js?v=r54-contact'),import('./studio.js?v=r54-world')]);
+    const [{createRenderer},{openStudio}]=await Promise.all([import('./engine.js?v=r54-infinity'),import('./studio.js?v=r54-infinity')]);
     if(!room.isConnected)return;
     renderer??=createRenderer(canvas);
     studio=openStudio(renderer,room,pick.id,settings,fitted);
@@ -119,6 +134,7 @@ function paint(){
   }
 }
 function show(page){
+  secret.cancel();
   if(state.page==='settings'||state.page==='result')impact.stop();
   if(state.page==='result'&&page!=='result')sound.voice?.stop();
   state.page=page;
@@ -288,11 +304,13 @@ function scheduleResize(){
 // A turn of the device changes the projection and controls, never the active flight.
 watchViewport(turned=>{
   if(turned){
+    secret.cancel();
     controller.clear();pacer.reset();
     if(state.session)state.session.chase.reset=true;
   }
   scheduleResize();
 });
+window.addEventListener('pagehide',()=>{if(playing())pause();});
 function pause(){
   if(!playing())return;
   impact.stop();
@@ -350,7 +368,7 @@ async function launch(){
   const options={...pick,fitted,mapped:pick.map!=='wild',streets:pick.map==='taipei',view:settings.view,quality:settings.quality,reduced:settings.reduced,
     seed:dev?45291:crypto.getRandomValues(new Uint32Array(1))[0]};
   try{
-    const js=import('./engine.js?v=r54-contact');
+    const js=import('./engine.js?v=r54-infinity');
     prefetchStart(options);
     await nextFrame();await nextFrame();
     const {createRenderer,createSession}=await js;
@@ -366,6 +384,7 @@ async function launch(){
     if(id!==epoch){s.dispose();return;}
     pending=null;
     state.session=s;
+    s.f.setUnlimited(state.unlimited);
     if(pick.mode==='free'&&state.plan)setGuide(state.plan);
     storage.write(riderKey,options.id);
     if(dev)window.review3D=s.review;

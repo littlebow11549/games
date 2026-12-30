@@ -1,5 +1,5 @@
 import * as T from '../../vendor/three/three.module.js';
-import { SKY } from '../config.js?v=r54-world';
+import { SKY } from '../config.js?v=r54-infinity';
 import { makeStone } from './strata.js?v=r54-world';
 
 // The mobile preset has no renderer shadow pass. Store the nearest sandstone

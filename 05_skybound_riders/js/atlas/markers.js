@@ -1,5 +1,5 @@
 import {disc,line,player} from './surface.js?v=r54-world';
-import {traffic} from './radar.js?v=r54-world';
+import {traffic} from './radar.js?v=r54-infinity';
 
 const paths={
   gate:'M-8 -6Q0 -4 8 -6M-8 -2H8M-5 -5V7M5 -5V7M0 -4V-2',

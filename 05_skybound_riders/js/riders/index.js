@@ -1,11 +1,11 @@
 import { flightMotion } from './inertia.js?v=r54-world';
 import { fitActor } from './costume.js?v=r54-world';
-import { Atelier } from './rig.js?v=r54-world';
-import { createBlade } from './blade.js?v=r54-world';
-import { createAngel } from './angel.js?v=r54-world';
-import { createPilot } from './pilot.js?v=r54-world';
-import { createPsy } from './psy.js?v=r54-world';
-import { createArmor } from './armor.js?v=r54-world';
+import { Atelier } from './rig.js?v=r54-infinity';
+import { createBlade } from './blade.js?v=r54-infinity';
+import { createAngel } from './angel.js?v=r54-infinity';
+import { createPilot } from './pilot.js?v=r54-infinity';
+import { createPsy } from './psy.js?v=r54-infinity';
+import { createArmor } from './armor.js?v=r54-infinity';
 
 const sculptors = {
   blade: createBlade, angel: createAngel, pilot: createPilot, psy: createPsy, armor: createArmor

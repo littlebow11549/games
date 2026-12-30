@@ -1,4 +1,4 @@
-import {neutral} from './flight.js?v=r54-world';
+import {neutral} from './flight.js?v=r54-infinity';
 import {clamp} from './math.js?v=r54-world';
 
 export const controls = new Set(['KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight','KeyE',
@@ -41,12 +41,13 @@ export class Controller{
         this.drag={id,el,cx:e.clientX,cy:e.clientY,r:Math.min(area.width,area.height)*.14};
         el.classList.add('grabbing');
       } else return;
-      el.setPointerCapture(id);
+      // A native iOS gesture may already have cancelled this contact.
+      try{el.setPointerCapture(id);}catch{if(e.isTrusted){release(e);return;}}
       e.preventDefault();
     });
     on(root,'pointermove',e=>{
       if(!active())return;
-      const aim=[this.stick,this.drag].find(s=>s?.id===e.pointerId);
+      const aim=this.stick?.id===e.pointerId?this.stick:this.drag?.id===e.pointerId?this.drag:null;
       if(aim){this.aim(aim,e);e.preventDefault();}
     });
     const release=e=>{

@@ -1,10 +1,10 @@
 import {discovery,launchNames,detailFor,mapFile} from './atlas/catalog.js?v=r54-world';
 import {clips} from './riders/motions.js?v=r54-world';
-import {VERSION,VIEWS,RIDERS,MAPS,MODES,BIOMES,craft,items} from './config.js?v=r54-world';
+import {VERSION,VIEWS,RIDERS,MAPS,MODES,BIOMES,craft,items} from './config.js?v=r54-infinity';
 import {sealsKey,region} from './feats.js?v=r54-world';
 import {abilities} from './abilities.js?v=r54-world';
 import {icon} from './icons.js?v=r54-world';
-import {translate,langs} from './i18n.js?v=r54-impact';
+import {translate,langs} from './i18n.js?v=r54-infinity';
 
 const logo=lang=>'../assets/runtime/pic/stage/skybound-riders_flight_logo_'+(lang==='zh-Hant'?'zh':lang)+'.webp';
 const portrait=id=>'assets/runtime/pic/menu/skybound_riders_charactor0'+(RIDERS.indexOf(id)+1)+'_'+id+'_portrait'+(id==='psy'?'_v3':'')+'.webp';
@@ -68,7 +68,7 @@ export function screen(state) {
            </div>
          </div>
        </section>
-       <div class="version">v${VERSION}${dev?' &nbsp; · &nbsp; '+t('training'):''}</div>
+       <div class="version">${state.unlimited?'∞ '+t('unlimited')+'　':''}v${VERSION}${dev?' &nbsp; · &nbsp; '+t('training'):''}</div>
       </section>`;
     case 'modes':return `
       <section class="page modes">${row('modeTitle','01')}
@@ -183,7 +183,7 @@ export function screen(state) {
       </div>${button('back',t('apply'),'check',true)}`);
     case 'pause':return dialog('paused',`
       ${state.frameStats?`<output class="flight-timing">${state.frameStats}</output>`:''}
-      <div class="brief flight-location"><span>${t(pick.map==='wild'?pick.zone:pick.map)} · ${(session.f.distance/1000).toFixed(2)} km</span>
+      <div class="brief flight-location"><span>${state.unlimited?'∞ ':''}${t(pick.map==='wild'?pick.zone:pick.map)} · ${(session.f.distance/1000).toFixed(2)} km</span>
         <button type="button" data-do="chart">${icon('map')}${t('mapShort')}</button></div>
       ${session.goals.feat?`<div class="brief"><span>${t(session.goals.feat.key+'Feat')}</span><b>${session.goals.feat.won?'✓':Math.floor(session.goals.feat.time)+' / '+session.goals.feat.duration+'s'}</b></div>`:''}
       ${pick.mode==='free'?ctrl(t('waypoint'),'waypoint',option('',t('none'),state.waypoint)+discovery[pick.map].map(p=>option(p.key,t(p.key),state.waypoint)).join('')):''}
@@ -193,7 +193,7 @@ export function screen(state) {
         ${button('finish',t('finish'),'race')}
       </div>`);
     case 'result':return `<section class="page results">
-      <header><div class="heading"><span class="kicker">SKYBOUND RIDERS &nbsp; / &nbsp; ${t(pick.mode)}</span><h1>${t('summary')}</h1></div>
+      <header><div class="heading"><span class="kicker">${result.assisted?'∞ '+t('assisted'):'SKYBOUND RIDERS'} &nbsp; / &nbsp; ${t(pick.mode)}</span><h1>${t('summary')}</h1></div>
       <div class="rule"></div><span class="outcome">${result.seal?'✓ '+t('sealWon'):t(result.end)}</span></header>
       <div class="summary">
         <button type="button" class="stamp" data-do="riders"><img alt="" src="${portrait(pick.id)}">

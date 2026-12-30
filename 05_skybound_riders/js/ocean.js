@@ -1,5 +1,5 @@
 import * as T from '../vendor/three/three.module.js';
-import {SKY} from './config.js?v=r54-world';
+import {SKY} from './config.js?v=r54-infinity';
 
 const vertex=`
 varying vec3 vWorld;

@@ -1,13 +1,14 @@
-import {createRenderer,createSession} from './engine.js?v=r54-contact';
-import {Controller} from './controls.js?v=r54-world';
+import {createRenderer,createSession} from './engine.js?v=r54-infinity';
+import {Controller} from './controls.js?v=r54-infinity';
+import {bindBoostSecret} from './boost-secret.js?v=r54-infinity';
 import {impactFeedback} from './impact.js?v=r54-impact';
 import {AudioBus} from './audio.js?v=r54-world';
-import {neutral} from './flight.js?v=r54-world';
+import {neutral} from './flight.js?v=r54-infinity';
 import {depart,departures} from './soar.js?v=r54-world';
 import {icon} from './icons.js?v=r54-world';
-import {nextView,VIEWS,RIDERS,PREFS_KEY} from './config.js?v=r54-world';
-import {createStore} from './goals.js?v=r54-world';
-import {preferences,translate} from './i18n.js?v=r54-impact';
+import {nextView,VIEWS,RIDERS,PREFS_KEY} from './config.js?v=r54-infinity';
+import {createStore} from './goals.js?v=r54-infinity';
+import {preferences,translate} from './i18n.js?v=r54-infinity';
 
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
 const streets=q.get('map')==='streets';
@@ -52,6 +53,17 @@ if(streets){
 }
 document.body.classList.toggle('reduced',settings.reduced);
 const control=new Controller(touch,playing,pause);
+let unlimited=false;
+const secret=bindBoostSecret({
+  canHold:el=>!help&&(playing()&&el.classList.contains('winds')||
+    ['ready','paused'].includes(phase)&&deck.contains(el)),
+  active:()=>unlimited,t,resume:start,
+  pause:()=>{if(!playing())return false;pause();return true;},
+  change:on=>{
+    unlimited=on;session.f.setUnlimited(on);
+    document.body.classList.toggle('infinite',on);
+  }
+});
 const name=(id)=>t(startLabels[id]);
 const put=(e,s)=>{if(e.textContent!==s)e.textContent=s;};
 const button=(action,img,label,extra='')=>`<button class="tool" data-action="${action}" title="${label}" aria-label="${label}" ${extra}>${icon(img)}</button>`;
@@ -62,6 +74,7 @@ function notify(s){
   clearMsg=setTimeout(()=>$('notice').hidden=true,1450);
 }
 function set(p){
+  secret.cancel();
   phase=p;document.body.dataset.phase=p;
   $('boot').hidden=p!=='load';
   $('fault').hidden=p!=='fault';
@@ -162,7 +175,7 @@ function paint(dt,look=0,phase){
 function select(i,draw=true){
   if(!session||!departures[i]||help||playing())return;
   selected=i;restart=true;
-  depart(session,selected);hits=0;accumulator=0;
+  depart(session,selected);session.f.setUnlimited(unlimited);hits=0;accumulator=0;
   drawPanel();if(draw)paint(0);
 }
 function pause(){

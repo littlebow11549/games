@@ -14,9 +14,32 @@ const zipped=async (url,signal)=>{
   if(!response.ok)throw Error('Map data unavailable '+response.status);
   return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 };
-export async function geoField(read=zipped,signal,id='taipei'){
+export async function loadSurveyLayers(id,signal,read=zipped){
   const {landURL,reliefURL,pathsURL}=geoLinksFor(id);
-  const [city,terrain,detail]=await Promise.all([landURL,reliefURL,pathsURL].map(url=>read===zipped?read(url,signal):read(url)));
+  const urls=[landURL,reliefURL,pathsURL];
+  const aborted=()=>signal?.reason||new DOMException('Map loading cancelled','AbortError');
+  if(signal?.aborted)throw aborted();
+  if(read!==zipped)return Promise.all(urls.map(url=>read(url)));
+  if(typeof DecompressionStream==='function')return Promise.all(urls.map(url=>zipped(url,signal)));
+  // Safari 16.0–16.3 has module workers but no native gzip stream.
+  // Termination also cancels pending requests and in-progress decoding.
+  const worker=new Worker(new URL('./survey-gzip.js?v=r54-infinity',import.meta.url),{type:'module'});
+  let cancel;
+  try{
+    return await new Promise((resolve,reject)=>{
+      cancel=()=>reject(aborted());
+      signal?.addEventListener('abort',cancel,{once:true});
+      worker.onerror=worker.onmessageerror=()=>reject(Error('Could not load map decoder'));
+      worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data.layers);
+      worker.postMessage(urls.map(url=>url.href));
+    });
+  }finally{
+    signal?.removeEventListener('abort',cancel);
+    worker.terminate();
+  }
+}
+export async function geoField(read,signal,id='taipei'){
+  const [city,terrain,detail]=await loadSurveyLayers(id,signal,read);
   if(detail.byteLength!==4096*4096)throw Error('Invalid street path atlas');
   const walks=new Uint8Array(detail);
   const surface=(x,z)=>Math.max(Math.abs(x),Math.abs(z))>=6144?0:

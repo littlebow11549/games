@@ -1,4 +1,4 @@
-import {paint} from './rig.js?v=r54-world';
+import {paint} from './rig.js?v=r54-infinity';
 const pearl=paint(0xf2f6ed,.49,.12,.07),navy=paint(0x17324b,.47,.24,.02);
 const gold=paint(0xeaa342,.28,.76,.13),light=paint(0xffebae,.32,.4,1.54);
 const jade=paint(0x50eedf,.24,.22,.76);

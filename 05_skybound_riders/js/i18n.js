@@ -1,5 +1,5 @@
 import {extraLabels} from './atlas/catalog.js?v=r54-world';
-import {PREFS_KEY,VIEWS} from './config.js?v=r54-world';
+import {PREFS_KEY,VIEWS} from './config.js?v=r54-infinity';
 
 export const langs=['zh-Hant','en','ja'];
 const dict=new Map();
@@ -198,6 +198,15 @@ height|離地|AGL|対地高度
 boost|衝刺|Boost|ブースト
 charge|充能中|Recharging|回復中
 energyBar|衝刺能量|Boost energy|エネルギー
+unlimited|無限衝刺|Infinite Boost|無限ブースト
+unlimitedTitle|開啟無限衝刺？|Enable Infinite Boost?|無限ブーストをオンにする？
+unlimitedHow|按住衝刺就能持續加速，不消耗能量。再長按空白處 5 秒即可關閉。|Hold Boost without draining energy. Hold an empty spot for 5 seconds to turn it off.|エネルギーを消費せず、押し続けるだけでブースト。何もない場所をもう一度5秒長押しすると解除できます。
+unlimitedRule|使用密技的航程照常結算，不列入排行榜。重新載入後關閉。|Assisted flights show results but stay off the leaderboard. Reload to reset.|使ったフライトは結果のみ表示され、ランキングには残りません。再読み込みでオフになります。
+unlimitedNo|取消|Cancel|キャンセル
+unlimitedYes|開啟密技|Enable|オンにする
+unlimitedOn|∞　無限衝刺已開啟|∞　Infinite Boost on|∞　無限ブースト オン
+unlimitedOff|已恢復一般衝刺|Normal Boost restored|通常ブーストに戻りました
+assisted|密技飛行|Assisted|アシスト
 up|上升|Climb|上昇
 down|俯衝|Dive|急降下
 accelerate|加速|Throttle|加速

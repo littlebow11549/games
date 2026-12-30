@@ -1,7 +1,7 @@
 // Each relic is one solid, faceted mesh. A single additive pass is shared by
 // all active relics. No image, font, texture upload or per-item lighting pass.
 import * as T from '../vendor/three/three.module.js';
-import {items} from './config.js?v=r54-world';
+import {items} from './config.js?v=r54-infinity';
 
 const capacity=8; // Encounters.placeItem
 const vertex=/* glsl */`

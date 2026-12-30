@@ -1,5 +1,5 @@
 import * as T from '../vendor/three/three.module.js';
-import {makePickups} from './pickups.js?v=r54-world';
+import {makePickups} from './pickups.js?v=r54-infinity';
 import {TAU,disposeTree} from './math.js?v=r54-world';
 import {makeAirliner,makeFlock} from './aircraft.js?v=r54-world';
 

@@ -1,7 +1,7 @@
 // Front-painted UVs and self-occlusion for the articulated mesh. The head,
 // hands, cloth, wings, armour and hair still take their light from the sky.
 import {TextureLoader,SRGBColorSpace} from '../../vendor/three/three.module.js';
-import {RIDERS} from '../config.js?v=r54-world';
+import {RIDERS} from '../config.js?v=r54-infinity';
 const facesURL=new URL('../../assets/runtime/pic/menu/skybound_riders_cast01_faces.webp',import.meta.url).href;
 const weaveURL=new URL('../../assets/runtime/pic/world/skybound_riders_surface01_weaves.webp',import.meta.url).href;
 const lightURL=q=>new URL('../../assets/runtime/models/skybound_riders_light01_'+q+'.bin',import.meta.url).href;

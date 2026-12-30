@@ -1,11 +1,11 @@
-import {Radar} from './atlas/radar.js?v=r54-world';
+import {Radar} from './atlas/radar.js?v=r54-infinity';
 import {abilities} from './abilities.js?v=r54-world';
 import {icon} from './icons.js?v=r54-world';
-import {translate} from './i18n.js?v=r54-world';
-import {duration} from './views.js?v=r54-world';
-import {items,nextView} from './config.js?v=r54-world';
+import {translate} from './i18n.js?v=r54-infinity';
+import {duration} from './views.js?v=r54-infinity';
+import {items,nextView} from './config.js?v=r54-infinity';
 import {clamp} from './math.js?v=r54-world';
-import {bearing} from './goals.js?v=r54-world';
+import {bearing} from './goals.js?v=r54-infinity';
 
 // A 94-degree sweep leaves the forward sightline clear. One moving stroke,
 // one pointer and fixed sub-divisions. All units remain selectable live text.
@@ -156,12 +156,14 @@ export class Hud{
     put(ui.distance,(f.distance/1000).toFixed(2));
     put(ui.altitude,String(Math.round(f.alt)));
     const energy=Math.ceil(f.energy);
-    if(this.energy!==energy){
-      put(ui.percent,energy+'%');
+    if(this.energy!==energy||this.unlimited!==f.unlimited){
+      this.unlimited=f.unlimited;
+      this.root.classList.toggle('infinite',!!f.unlimited);
+      put(ui.percent,f.unlimited?'∞':energy+'%');
       ui.blocks.style.transform='scaleX('+(energy*.01)+')';
       this.energy=energy;
     }
-    put(ui.level,t(f.burn?'boost':energy<100?'charge':'energyBar'));
+    put(ui.level,t(f.unlimited?'unlimited':f.burn?'boost':energy<100?'charge':'energyBar'));
     this.root.classList.toggle('burning',!!f.burn);
     this.root.classList.toggle('empty',!!f.dry);
     const buffs=Object.entries(f.effects).map(([k,left])=>

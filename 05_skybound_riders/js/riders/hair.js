@@ -1,4 +1,4 @@
-import { paint, TAU, sides, clamp } from './rig.js?v=r54-world';
+import { paint, TAU, sides, clamp } from './rig.js?v=r54-infinity';
 
 export const hairDark = [
   paint(0x0b0a11,.43), paint(0x1d1c27,.36), paint(0x493c3e,.32),

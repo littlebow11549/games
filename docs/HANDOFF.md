@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[天際行者 SR-20.1／20.4｜0.5.4.1 無限衝刺、25 m 拾取、舊 Safari 地圖與畫面排程](handoffs/2026-12-30-skybound-infinity.md)
+
 [新遊戲工具箱｜鐵則第 22 條、選用表與開工檢查](handoffs/2026-12-30-new-game-toolbox.md)
 
 [天際行者 SR-15～18｜R5.4 已發布 26838e7，撞擊三段震動、護盾試飛、四城七區、右上地圖及八支實錄 M75～96](handoffs/2026-12-30-skybound-world.md)

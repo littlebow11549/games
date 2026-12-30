@@ -1,0 +1,53 @@
+/* The empty sky and title screen are the two hold surfaces on iOS. */
+.intro-page,.winds,.veil[data-dialog=paused],#deck{-webkit-touch-callout:none}
+.intro-page{touch-action:none}
+.boost-pass,.boost-hold,.boost-note{font-family:var(--body,system-ui,sans-serif);color:#f8fcff;text-align:center;line-height:1.44}
+.boost-pass{
+ box-sizing:border-box;position:fixed;inset:0;padding:1.4em 1.5em 1.3em;overflow:auto;z-index:80;
+ border:1px solid #a2eaff70;border-radius:1.08em;margin:auto;user-select:none;-webkit-user-select:none;
+ width:min(24em,calc(100vw - 38px));max-height:calc(98dvh - max(20px,env(safe-area-inset-top),env(safe-area-inset-bottom))*2);
+ font-size:clamp(15px,min(4.1vw,2.6vh),21px);
+ background:radial-gradient(ellipse at 50% 0%,#195072 0%,transparent 67%),linear-gradient(145deg,#132b42,#071422 81%);
+ box-shadow:0 24px 80px #010a158a,inset 0 0 1px #fff6
+}
+.boost-pass::backdrop{background:#030e1ab0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.boost-cut{position:absolute;top:0;height:3px;left:18%;right:18%;background:linear-gradient(90deg,transparent,#78f4ff,#fff,#78f4ff,transparent)}
+.boost-stamp{height:3.3em;color:#88f1ff;filter:drop-shadow(0 0 .6em #48e5ff9e)}
+.boost-stamp svg{height:100%;width:100%}
+.boost-word{display:block;font:700 .84em/1.6 var(--nums,system-ui);color:#9cefff;letter-spacing:.21em}
+.boost-word span{color:#ffd38a}
+.boost-pass h2{font:850 1.54em/1.24 var(--body,system-ui);letter-spacing:.01em;text-wrap:balance;margin:.25em 0 .66em}
+.boost-pass p{margin:.66em 0;font-weight:500;color:#e7f3ff;text-wrap:pretty}
+#boost-save{color:#bbcfe2;font-size:.86em;line-height:1.6}
+.boost-choices{display:grid;grid-template-columns:1fr 1.36fr;gap:.66em;margin-top:1.24em}
+.boost-choices button{
+ appearance:none;cursor:pointer;display:grid;place-items:center;min-height:max(46px,3em);
+ font:800 1em var(--body,system-ui);border:1px solid #d3ebff42;border-radius:.52em;color:white;
+ background:#dceeff0c;letter-spacing:.03em;padding:.21em;touch-action:manipulation
+}
+.boost-choices button:focus-visible{outline:2px solid #ffc37e;outline-offset:2px}
+#boost-yes{background:linear-gradient(118deg,#ff9f35,#ff641f);color:#25160e;border-color:#ffc683}
+.boost-hold,.boost-note{
+ box-sizing:border-box;pointer-events:none;position:fixed;left:50%;top:max(calc(env(safe-area-inset-top) + 8px),9%);
+ z-index:32;padding:8px 15px;translate:-50% 0;letter-spacing:.032em;font-size:14px;font-weight:800;
+ border-radius:28px;background:#04162eea;border:1px solid #a6e8ff63;color:#a8f6ff;white-space:nowrap
+}
+.boost-hold:not([hidden]){display:flex;align-items:center;gap:.46em;animation:unlock-hint 1.88s step-end both}
+.boost-hold b{font:700 24px/1 system-ui}
+.boost-hold span{display:block;width:65px;height:4px;border-radius:1em;background:#509eb2;overflow:hidden}
+.boost-hold span:after{content:"";display:block;width:100%;height:100%;transform-origin:0 0;background:#aefaff;animation:unlock-fill 5s linear both}
+.boost-note:empty{display:none}
+@keyframes unlock-hint{from{opacity:0}to{opacity:1}}
+@keyframes unlock-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#flight.infinite .fuel-state b{font:bold 1.75em/.7 system-ui;color:#9dfcff}
+#flight.infinite .fuel-state span{letter-spacing:.03em;white-space:nowrap}
+#flight.infinite .blocks>div{background:linear-gradient(100deg,#42cde5,#bffff2)}
+#flight.infinite .touch-key.boost{box-shadow:inset 0 0 .74em #ffba70ba,0 0 0 2px #092438,0 0 0 3px #96f6ff}
+body.infinite #metrics:after{content:"∞";font:700 1.7em/1 system-ui;color:#a8f6ff}
+@media(max-height:440px){
+ .boost-pass{width:min(32em,calc(100vw - 90px));padding:.78em 1.15em}
+ .boost-stamp{display:none}
+ .boost-pass h2{font-size:1.24em;margin:.08em 0}
+ .boost-choices,.boost-pass p{margin:.44em 0 .12em}
+}
+@media(prefers-reduced-motion:reduce){.boost-hold span:after{animation-timing-function:steps(5)}}

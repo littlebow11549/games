@@ -1,7 +1,7 @@
 import {routes} from './atlas/routes.js?v=r54-world';
 import {FlightFeat} from './feats.js?v=r54-world';
 import {angleDiff,clamp,segmentDistanceSquared} from './math.js?v=r54-world';
-import {MODES,RIDERS,MAPS,SCORE_KEY} from './config.js?v=r54-world';
+import {MODES,RIDERS,MAPS,SCORE_KEY} from './config.js?v=r54-infinity';
 
 export function createStore(review){
   const memory=new Map();
@@ -29,6 +29,7 @@ export function records(storage){
     &&Number.isFinite(r.score)&&r.score>=0&&Number.isFinite(r.time)&&r.time>=0).slice(0,40);
 }
 export function saveFlight(storage,record){
+  if(record.assisted)return false;
   const prev=records(storage);
   const rank=(a,b)=>a.mode==='race'?a.time-b.time||b.score-a.score:b.score-a.score||b.distance-a.distance;
   if(record.end==='unfinished'||(record.mode==='mission'&&record.end!=='success')||record.distance<10)return false;
@@ -144,6 +145,8 @@ export class Goals {
       f.nearMiss*85+f.peak*1.1+Number(this.sonic)*305-f.hits*135+
       (this.mode==='survive'?this.moving*21:0)+(end==='success'?Math.max(300,2650-time*13):0)));
     const grade=score>=3500?'S':score>=1750?'A':score>=810?'B':'C';
-    return {mode,id,map,score,time,grade,end,seal:this.feat?.won?this.feat.key:null,distance:f.distance,peak:f.peak,collected:f.collected,hits:f.hits};
+    const result={mode,id,map,score,time,grade,end,seal:this.feat?.won?this.feat.key:null,distance:f.distance,peak:f.peak,collected:f.collected,hits:f.hits};
+    if(f.usedUnlimited)result.assisted=true;
+    return result;
   }
 }

@@ -1,7 +1,7 @@
 import {waterResponse} from './waterskim.js?v=r54-world';
 import {abilities} from './abilities.js?v=r54-world';
 import {glide,senseAir,handling} from './soar.js?v=r54-world';
-import {craft, items, SONIC} from './config.js?v=r54-world';
+import {craft, items, SONIC} from './config.js?v=r54-infinity';
 import {angleDiff, clamp, damp, mix, smooth} from './math.js?v=r54-world';
 
 export const neutral = () => ({turn:0, pitch:0, throttle:0, brake:false, burst:false});
@@ -24,7 +24,7 @@ export class Flight {
       throttle:86, vertical:0, energy:100, dry:false, burn:false, boost:0, boom:0,
       distance:0, peak:0, time:0, takeoff:0, alt:0, hit:0, shieldHit:0, invincible:0,
       collected:0, hits:0, nearMiss:0, effects:{}, recall:0, rebound:0, sonic:false,
-      skillTime:0, skillCooldown:0,
+      skillTime:0, skillCooldown:0, unlimited:false,usedUnlimited:false,
       skim:{wet:false,pressure:0,resistance:0,loss:0,level:0,entry:0,at:-1},
       edge:0, edgeWarning:false, slideSide:0, slideTime:0
     });
@@ -32,6 +32,12 @@ export class Flight {
   }
   ground(x=this.x,z=this.z){
     return Math.max(0,this.world.heightAt(x,z));
+  }
+  setUnlimited(on){
+    this.unlimited=!!on;
+    if(!on)return;
+    this.usedUnlimited=true;
+    this.dry=false;this.energy=100;
   }
   castSkill(){
     if(this.takeoff<1||this.skillCooldown>0)return false;
@@ -68,7 +74,7 @@ export class Flight {
     this.hit=1;
     this.hits++;
     this.speed=Math.max(20,this.speed*.39);
-    this.energy=Math.max(0,this.energy-24);
+    if(!this.unlimited)this.energy=Math.max(0,this.energy-24);
     this.emit('hit',kind);
   }
   update(dt,input){
@@ -106,7 +112,7 @@ export class Flight {
     if(overdrive&&input.brake)this.skillTime=0;
     const burn=overdrive?!input.brake:input.burst && !this.dry && this.takeoff>.65 && this.hit<.72;
     if(burn!==this.burn){this.burn=burn;if(burn)this.emit('boost');}
-    if(burn&&!overdrive) {
+    if(burn&&!overdrive&&!this.unlimited) {
       this.energy=Math.max(0,this.energy-st.cost*dt);
       if(this.energy===0)this.dry=true;
     } else if(!burn)this.energy=clamp(this.energy+(this.effects.energy?19:7)*dt,0,100);

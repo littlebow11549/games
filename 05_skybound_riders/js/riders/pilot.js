@@ -1,8 +1,8 @@
 import * as T from '../../vendor/three/three.module.js';
-import { paint, sides, smooth, clamp } from './rig.js?v=r54-world';
-import { human, reach, lockRotation, ink, carbon, steel, silver, gold } from './anatomy.js?v=r54-world';
-import { hairDark, sweptHair } from './hair.js?v=r54-world';
-import { bike, cyan, yellow, graphite, grips } from './turbines.js?v=r54-world';
+import { paint, sides, smooth, clamp } from './rig.js?v=r54-infinity';
+import { human, reach, lockRotation, ink, carbon, steel, silver, gold } from './anatomy.js?v=r54-infinity';
+import { hairDark, sweptHair } from './hair.js?v=r54-infinity';
+import { bike, cyan, yellow, graphite, grips } from './turbines.js?v=r54-infinity';
 
 const { cos,sin } = Math;
 const leather = paint(0x272631,.61,.07);

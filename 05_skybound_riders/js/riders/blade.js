@@ -1,10 +1,10 @@
-import {yoke} from './accents.js?v=r54-world';
+import {yoke} from './accents.js?v=r54-infinity';
 import { Quaternion, Vector3 } from '../../vendor/three/three.module.js';
-import { paint, sides, clamp, smooth, TAU } from './rig.js?v=r54-world';
-import { human, gold, silver, pearl, reach, lockRotation } from './anatomy.js?v=r54-world';
-import { hairDark, flowChain } from './hair.js?v=r54-world';
+import { paint, sides, clamp, smooth, TAU } from './rig.js?v=r54-infinity';
+import { human, gold, silver, pearl, reach, lockRotation } from './anatomy.js?v=r54-infinity';
+import { hairDark, flowChain } from './hair.js?v=r54-infinity';
 import { ocean, midnight, jade, silk, snow, brass, crest, ribbon, swirl,
-  longHair, mantle, waveChain } from './regalia.js?v=r54-world';
+  longHair, mantle, waveChain } from './regalia.js?v=r54-infinity';
 
 const { sin,cos,PI } = Math;
 const bladeGlow = paint(0x70ffef,.24,.22,2.2);

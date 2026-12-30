@@ -92,7 +92,7 @@ assert.equal(new Set(disposed).size,resources.size);assert.equal(scene.children.
 console.log('Projection heights (px)',widths);
 console.log(triangles,'facets, 36 eight-item spawn/clear cycles,',resources.size,'resources disposed once');
 
-for(const key of keys)for(const [offset,expect] of [[0,1],[14.9,1],[15.1,0]]){
+for(const key of keys)for(const [offset,expect] of [[0,1],[14.9,1],[15.1,1],[24.9,1],[25,1],[25.1,0]]){
   const world={heightAt:()=>0,probe:()=>null,radius:35500};
   const f=new Flight('blade',world,{x:0,y:700,z:0,yaw:0},()=>{});
   const e=new Encounters({mode:'mission',map:'wild',zone:'isles'},world,()=>{});
@@ -110,4 +110,4 @@ for(const key of keys)for(const [offset,expect] of [[0,1],[14.9,1],[15.1,0]]){
   assert.equal(e.cargo.length,1-expect);
   if(expect)assert.equal(f.effects[key],items[key].duration);
 }
-console.log('All 5 pickups: through-centre, 14.9m and 15.1m, triggers and durations passed');
+console.log('All 5 pickups: through-centre, old 15m threshold and new 25m boundary, triggers and durations passed');

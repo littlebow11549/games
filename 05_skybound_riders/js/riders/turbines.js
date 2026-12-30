@@ -1,7 +1,7 @@
 // Windrider. Two exposed thrust-vectoring nacelles on a triangulated frame.
 // The surrounding fairings, cockpit and grip positions share one body frame.
-import { paint, sides, TAU, clamp } from './rig.js?v=r54-world';
-import { ink, steel } from './anatomy.js?v=r54-world';
+import { paint, sides, TAU, clamp } from './rig.js?v=r54-infinity';
+import { ink, steel } from './anatomy.js?v=r54-infinity';
 
 const { sin,cos,PI } = Math;
 export const yellow = paint(0xff9905,.219,.39,.035);

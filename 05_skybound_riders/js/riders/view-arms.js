@@ -2,8 +2,8 @@
 // wrist, and five articulated digits per side, in one skinned draw.
 // The main camera and sun light the mesh. It never draws in the HUD.
 import {Vector3,Quaternion,Euler} from '../../vendor/three/three.module.js';
-import {Atelier,paint,sides} from './rig.js?v=r54-world';
-import {UPPER_ARM,FOREARM,reach,lockRotation,gold,steel,carbon,ink} from './anatomy.js?v=r54-world';
+import {Atelier,paint,sides} from './rig.js?v=r54-infinity';
+import {UPPER_ARM,FOREARM,reach,lockRotation,gold,steel,carbon,ink} from './anatomy.js?v=r54-infinity';
 import {abilities} from '../abilities.js?v=r54-world';
 import {clamp,mix,smooth} from '../math.js?v=r54-world';
 

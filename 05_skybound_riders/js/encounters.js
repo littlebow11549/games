@@ -1,9 +1,28 @@
 import {formation} from './formations.js?v=r54-world';
-import {items} from './config.js?v=r54-world';
-import {bearing} from './goals.js?v=r54-world';
+import {items} from './config.js?v=r54-infinity';
+import {bearing} from './goals.js?v=r54-infinity';
 import {clamp,randomSeed,segmentDistanceSquared} from './math.js?v=r54-world';
 
 const colors=Object.keys(items);
+export const pickupRadius={near:25,magnet:72,tide:200};
+// Distances are squared metres. The epsilon is below 0.001 micrometres
+// at these radii and prevents a diagonal tangent missing on subtraction.
+const within=(d,r)=>d<=r*r+1e-8;
+// The extra pickup reach is forgiving around the silhouette, not a way
+// to collect through the side of a building. Retain the established short
+// range and the two powers that pull items from beyond the flight path.
+function accessible(world,prev,f,c,d){
+  if(within(d,15))return true;
+  const dx=f.x-prev.x,dy=f.y-prev.y,dz=f.z-prev.z;
+  const s=clamp(((c.x-prev.x)*dx+(c.y-prev.y)*dy+(c.z-prev.z)*dz)/(dx*dx+dy*dy+dz*dz||1));
+  const px=prev.x+dx*s,py=prev.y+dy*s,pz=prev.z+dz*s;
+  const n=Math.ceil(Math.sqrt(d)/3);
+  for(let i=1;i<n;i++){
+    const t=i/n,x=px+(c.x-px)*t,y=py+(c.y-py)*t,z=pz+(c.z-pz)*t;
+    if(world.heightAt(x,z)>y||world.probe(x,y,z,1.52))return false;
+  }
+  return true;
+}
 const threats=['flock','crows','plane'];
 const len2=(x,y,z)=>x*x+y*y+z*z;
 const sq=n=>n*n;
@@ -218,7 +237,9 @@ export class Encounters{
     for(let i=this.cargo.length-1;i>=0;i--){
       const c=this.cargo[i];
       const d=segmentDistanceSquared(prev,f,c);
-      if(pull?d<=sq(200):d<sq(f.effects.magnet?72:15)){
+      const caught=pull?within(d,pickupRadius.tide):f.effects.magnet?within(d,pickupRadius.magnet):
+        within(d,pickupRadius.near)&&accessible(this.world,prev,f,c,d);
+      if(caught){
         f.collect(c.key);this.cargo.splice(i,1);
       }else if(f.time>c.until||d>sq(3700))this.cargo.splice(i,1);
     }

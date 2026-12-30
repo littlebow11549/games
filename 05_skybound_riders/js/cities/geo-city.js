@@ -1,6 +1,6 @@
 import * as THREE from '../../vendor/three/three.module.js';
 import {sunsetHorizon} from './geo-sun.js?v=r54-world';
-import {geoField} from './geo-field.js?v=r54-world';
+import {geoField} from './geo-field.js?v=r54-infinity';
 import {riverDetails} from './geo-river.js?v=r54-world';
 import {mappedTerrain} from './geo-terrain.js?v=r54-world';
 import {mappedBlocks} from './geo-blocks.js?v=r54-world';

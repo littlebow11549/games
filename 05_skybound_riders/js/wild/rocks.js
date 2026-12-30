@@ -1,7 +1,7 @@
 import * as T from '../../vendor/three/three.module.js';
 import {noise,hash,randomSeed,mix,clamp,TAU} from '../math.js?v=r54-world';
 import {heightAt,ravine} from './land.js?v=r54-world';
-import {outcropLight} from './outcrop-light.js?v=r54-world';
+import {outcropLight} from './outcrop-light.js?v=r54-infinity';
 import {strata,sediment} from './strata.js?v=r54-world';
 
 function sculpt(seed,quality){

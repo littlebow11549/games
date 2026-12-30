@@ -1,16 +1,16 @@
 import * as T from '../vendor/three/three.module.js';
 import {makeSpeedLines} from './velocity.js?v=r54-world';
-import { makeSky } from './sky.js?v=r54-world';
-import { makeOcean, loadTides } from './ocean.js?v=r54-world';
+import { makeSky } from './sky.js?v=r54-infinity';
+import { makeOcean, loadTides } from './ocean.js?v=r54-infinity';
 import { airflow,senseAir } from './soar.js?v=r54-world';
 import { Chase } from './chase.js?v=r54-world';
-import { createFx } from './fx.js?v=r54-world';
-import { Goals } from './goals.js?v=r54-world';
-import { Encounters } from './encounters.js?v=r54-contact';
-import { makeAirspace } from './airspace.js?v=r54-world';
-import { Flight } from './flight.js?v=r54-world';
+import { createFx } from './fx.js?v=r54-infinity';
+import { Goals } from './goals.js?v=r54-infinity';
+import { Encounters } from './encounters.js?v=r54-infinity';
+import { makeAirspace } from './airspace.js?v=r54-infinity';
+import { Flight } from './flight.js?v=r54-infinity';
 import { presentation } from './presentation.js?v=r54-world';
-import { createRider } from './riders/index.js?v=r54-world';
+import { createRider } from './riders/index.js?v=r54-infinity';
 
 export function createRenderer(canvas){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
@@ -34,11 +34,11 @@ export async function createSession(renderer,options,emit=()=>{},{signal,progres
   };
   const skyTask=makeSky(scene,map,quality);
   const tideTask=map==='wild'?loadTides().catch(()=>null):null;
-  const hands=import('./riders/view-arms.js?v=r54-world');
-  const terrain=options.streets||options.mapped?import('./cities/geo-city.js?v=r54-world').then(m=>{
+  const hands=import('./riders/view-arms.js?v=r54-infinity');
+  const terrain=options.streets||options.mapped?import('./cities/geo-city.js?v=r54-infinity').then(m=>{
     signal?.throwIfAborted?.();return m.mappedCity(map,quality,seed,undefined,signal);
   }):
-    map==='wild'?Promise.all([import('./wild/index.js?v=r54-grove'),skyTask]).then(([m,sky])=>{signal?.throwIfAborted?.();return m.createWild(quality,sky,zone)}):
+    map==='wild'?Promise.all([import('./wild/index.js?v=r54-infinity'),skyTask]).then(([m,sky])=>{signal?.throwIfAborted?.();return m.createWild(quality,sky,zone)}):
     import('./cities/index.js?v=r54-world').then(m=>{
       signal?.throwIfAborted?.();return m.createCity(map,quality,seed,options.soar);
     });

@@ -1,10 +1,10 @@
 import {icon} from '../icons.js?v=r54-world';
-import {translate} from '../i18n.js?v=r54-world';
+import {translate} from '../i18n.js?v=r54-infinity';
 import {clamp} from '../math.js?v=r54-world';
 import {launchNames,atlas,detailFor,departuresFor,discovery,portals,tourFor,localKey,
         gatesFor,meters,horizontal,nearestZone,zones,contains} from './catalog.js?v=r54-world';
 import {loadTile,retryTile,view,grid,tickDistance,terrain,surround,clampPosition} from './surface.js?v=r54-world';
-import {markers} from './markers.js?v=r54-world';
+import {markers} from './markers.js?v=r54-infinity';
 import {mapGestures} from './gestures.js?v=r54-world';
 
 function starts(o){

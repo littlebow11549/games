@@ -1,10 +1,10 @@
-import {nimbus} from './accents.js?v=r54-world';
+import {nimbus} from './accents.js?v=r54-infinity';
 import { Vector3 } from '../../vendor/three/three.module.js';
-import { paint, sides, smooth, clamp, TAU } from './rig.js?v=r54-world';
-import { human } from './anatomy.js?v=r54-world';
-import { hairGold, flowChain, smoothPath } from './hair.js?v=r54-world';
-import { longHair, ribbon, waveChain } from './regalia.js?v=r54-world';
-import { wings } from './feathers.js?v=r54-world';
+import { paint, sides, smooth, clamp, TAU } from './rig.js?v=r54-infinity';
+import { human } from './anatomy.js?v=r54-infinity';
+import { hairGold, flowChain, smoothPath } from './hair.js?v=r54-infinity';
+import { longHair, ribbon, waveChain } from './regalia.js?v=r54-infinity';
+import { wings } from './feathers.js?v=r54-infinity';
 
 const {sin,cos,PI,abs}=Math;
 const blush=paint(0xffdcce,.71,0,.23);
