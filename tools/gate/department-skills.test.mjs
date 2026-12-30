@@ -26,6 +26,7 @@ test('production table covers the repository and each entry point resolves', () 
 test('departments recall prior use even without search terms', () => {
   assert.match(run('game-vfx').stdout, /T03 視覺特效/);
   assert.match(run('central-release').stdout, /LIB-09/);
+  assert.match(run('central-plan').stdout, /game-toolbox/);
 });
 
 test('conditional skills reach the relevant departments', () => {

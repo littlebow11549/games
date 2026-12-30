@@ -72,6 +72,8 @@ try {
     console.log('LIB-02～10 game-library/ADOPTION.md · game-library/USAGE.md　按工單主動採用，未用記原因，交接附證據。');
     if (row.role === 'central-release' || row.role === 'game-qa')
       console.log('LIB-09 發版前執行 --check，按工單核對實作、評測、正式入口與驗收，缺證據標待驗。');
+    if (row.role === 'central-plan')
+      console.log('鐵則 22 新遊戲或大改版先調用工具箱 https://github.com/littlebow11549/skill-library/blob/main/skills/game-toolbox/SKILL.md\n填 PLAN.md「工具箱選用」後執行 node tools/gate/toolbox-check.mjs --game NN_game');
     const query = process.argv.slice(3).join(' ');
     const lookup = query ? ['find', '--', query] : ['department', row.role];
     execFileSync('python3', ['game-library/library.py', ...lookup], {cwd: root, stdio: 'inherit'});

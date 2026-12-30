@@ -15,6 +15,8 @@ description: 在本 games repo 製作、修改、評測或驗收任何遊戲（�
 
 ## 0. 一次下令模式（新遊戲或大改版）
 
+**開局先調用[新遊戲工具箱](https://github.com/littlebow11549/skill-library/blob/main/skills/game-toolbox/SKILL.md)（鐵則第 22 條）**：寫一頁簡報，在 `PLAN.md` 填「工具箱選用」表，通過 `node tools/gate/toolbox-check.mjs --game NN_game` 才開始設計。
+
 1. **確認期（以專業遊戲製作人、高級顧問 AI 身分主導）**：收到構想後，先寫 3～5 行「我的理解」，再依 `templates/producer-questions.md` 問第一輪選擇題（最多 8 題，建議選項放第一個，可用 AskUserQuestion，每次 4 題）。依回答交出確認單（`templates/kickoff-brief.md`）、參考畫面板（3～6 款參考遊戲截圖）、灰模可玩原型、3 張風格示意圖（開需求單請 GPT 畫），再問第二輪（含品質等級，最後一題問「開工？」）。只在這裡來回。
 2. **使用者回覆「開工」後**：寫 `NN_game/PLAN.md`，接著一次開完全部需求單（`templates/art-request.md`，登錄到 `docs/art-requests/README.md`），每張都附參考畫面和實機或灰模截圖。關卡母圖需求單例外：要等場景部的副本規劃通過 `tools/gate/dungeon-check.mjs`（鐵則第 19 條），附平面圖、設計說明與房間清單才開。
 3. **雙軌並行**：程式軌先做骨架（模組切分、單一 `?v=` 來源、`?dev=all`、載入預算測試、QA 腳本），再給全部用途 ID 放佔位圖，GPT 交付後直接換檔。場景依鐵則第 18、19 條：每關先好好設計（Hollowcore 水準的副本深度：設計說明、依主題定目標與結構、相鄰關卡結構不同；範例圖不照抄），通過 `dungeon-check` 並經中央審過 → 視覺母圖 → Tripo 帶貼圖模型 → 完整可玩地圖 → 逐關自檢；Tripo 相關工作一律交給美術部門 GPT 執行；點數不足屬於「需要付費」，經中央請使用者同意，不改用平面背景或佔位。每個模塊先照生產線 §3.2 的 14 個模塊 skill 串接順序讀 skill。

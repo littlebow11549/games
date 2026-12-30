@@ -12,6 +12,8 @@
 
 **交接提示詞鐵則（全 repo 遊戲）**　每次交接都在交接文件末尾及給玩家的回覆附上「貼到新對話」提示詞。提示詞須按當次角色、工單、分支與實際進度填好，讓玩家可以整段複製。[交接提示詞規格](docs/GAME_DEV_PROCESS.md#handoff-prompt)
 
+**新遊戲工具箱鐵則（全 repo 遊戲，使用者 2026-12-30 指示）**　每次做新遊戲或大改版，先調用 [game-toolbox](https://github.com/littlebow11549/skill-library/blob/main/skills/game-toolbox/SKILL.md)：寫一頁簡報，在 `NN_game/PLAN.md` 逐項填五款工具的決定與原因，通過 `node tools/gate/toolbox-check.mjs --game NN_game` 才開始設計。細則見 [鐵則第 22 條](docs/GAME_DEV_PROCESS.md#0-遊戲製作鐵則每次進入製作必讀)。
+
 ## 模塊式開發方式（全 repo 共用，使用者 2026-12-14 指示）
 
 **VIS-01 遊戲場景製作**　現有遊戲及新作涉及畫面、場景或動態時，先讀[跨遊戲取景與複測](tools/scene-review/SKILL.md)。先看玩家操作時的畫面，記錄基準。每輪針對一個問題修改，回到同場景比較，再交由品質複核。

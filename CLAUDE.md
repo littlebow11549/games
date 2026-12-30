@@ -6,6 +6,8 @@
 
 **[LIB-02～10 技能採用鐵則](game-library/ADOPTION.md)**　所有遊戲開工、接手或返工，先查[逐作紀錄](game-library/USAGE.md)與核准範例。適用時主動採用，不等玩家提醒。工單記錄用途或未用原因，新收件逐作評估，交接更新缺口及證據。發版前複驗，未驗不得宣稱已套用。
 
+**新遊戲工具箱鐵則（全 repo 遊戲，使用者 2026-12-30 指示）**　每次做新遊戲或大改版，先調用 [game-toolbox](https://github.com/littlebow11549/skill-library/blob/main/skills/game-toolbox/SKILL.md)：寫一頁簡報，在 `NN_game/PLAN.md` 逐項填五款工具的決定與原因，通過 `node tools/gate/toolbox-check.mjs --game NN_game` 才開始設計。細則見 [鐵則第 22 條](docs/GAME_DEV_PROCESS.md#0-遊戲製作鐵則每次進入製作必讀)。
+
 ## 模塊式開發方式（全 repo 共用，使用者 2026-12-14 指示）
 
 **每次接單先讀**　[共用分工、技能前查與本案對照](MODULAR_WORKFLOW.md#skill-check) · [最新交接](docs/HANDOFF.md)。進入部門先查技能並記錄選用決定，再製作或複核。小修和返工同樣適用。

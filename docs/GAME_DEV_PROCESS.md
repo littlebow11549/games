@@ -88,6 +88,11 @@ LIB-08 提示詞須帶相關技能編號、實作及驗收連結、缺口和下�
     - `game-director` 依 `VISUAL_DIRECTION.md`、已定案規範（方向、按鈕、文字）與一般遊戲常識逐畫面審：缺少基本功能（例如沒有暫停鍵）、大小或對齊不一致、違反已定規範、佔位畫面沒有標示，一律列出。
     - 總監將問題退回原部門修正，經總監審核、QA 獨立複核及中央驗收後，再由中央交給使用者；仍是灰模或佔位的部分，交付時主動寫明，不等使用者發現。
     - 推上線前，單元測試必須全部通過；有失敗就不推。
+22. **每次做新遊戲，先調用新遊戲工具箱（使用者 2026-12-30 指示）。** 開新遊戲或大改版，確認期就讀共用技能庫的 [game-toolbox](https://github.com/littlebow11549/skill-library/blob/main/skills/game-toolbox/SKILL.md)：
+    - 寫一頁簡報（使用者原話、樣子與參考、第一分鐘、挑戰、系統、保留、避免、這次不做），附進開工確認單。
+    - 在 `NN_game/PLAN.md` 填「工具箱選用」表。工作室範本、Unreal、Blender、Audio2Face、ACE-Step 五款逐項寫決定與原因。調用是逐項判斷，不是全部安裝。
+    - 執行 `node tools/gate/toolbox-check.mjs --game NN_game`，沒過不得開始設計。新遊戲的 `tools/gate.json` 模塊 01 要登錄這項檢查。
+    - 安裝、付費、扣點或使用使用者的電腦，先問過使用者。
 
 ### 0.1 新遊戲／新活動的完整美術上架包（AR-063／AR-064，2026-12-23 使用者鐵則）
 
@@ -115,6 +120,7 @@ LIB-08 提示詞須帶相關技能編號、實作及驗收連結、缺口和下�
 | 階段表 | 骨架 → 垂直切片 → 量產 → 整合 → 自我 QA 與優化 → 交付總驗收，每階段寫輸出和完成標準 |
 | 雙軌工作 | 程式軌（工程部）與美術軌（GPT，含 Tripo）逐項列出，標明依賴、用途 ID 和佔位方式 |
 | 副本規劃 | 全作關卡的結構與目標分配表（避免相鄰重複）；每關的 `levels/<關卡>.dungeon.json`（設計說明、節奏、房間圖）、檢查結果與 SVG 平面圖；中央審過才開母圖需求單 |
+| 工具箱選用 | 依 §0 第 22 條，照 [game-toolbox](https://github.com/littlebow11549/skill-library/blob/main/skills/game-toolbox/SKILL.md) 的表格，五款工具逐項寫決定、原因、用在哪與怎麼驗 |
 | 需求單清單 | 預計的 AR 編號、內容、尺寸、交付資料夾、可平行製作的分組 |
 | skill 串接 | 每個模塊採用的 skill 與順序（依 §3.2，引擎分支已定） |
 | 預算 | 首屏與每關載入上限、模型面數、貼圖尺寸、目標幀率 |
@@ -127,6 +133,7 @@ LIB-08 提示詞須帶相關技能編號、實作及驗收連結、缺口和下�
 
 中央以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩輪選擇題內定案，需求方不必寫規格。
 
+0. **先調用新遊戲工具箱（鐵則第 22 條）。** 讀 [game-toolbox](https://github.com/littlebow11549/skill-library/blob/main/skills/game-toolbox/SKILL.md)，寫一頁簡報草稿。
 1. **收到構想，第一輪提問（方向）。** 依[製作人提問標準](../.claude/skills/game-workflow/templates/producer-questions.md)第一輪，最多 8 題。題目前先附一段「我對這個構想的理解」，3～5 行，讓需求方確認 中央沒有聽錯。
 2. **依回答做出四樣東西：**
    - **開工確認單**：依[範本](../.claude/skills/game-workflow/templates/kickoff-brief.md)填寫，需求方給的標「設定」，中央推想的標「提案」。
