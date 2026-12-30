@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[BG-06 勇氣超人｜五套走路與攻擊、31 種角色網格檢查、1-4 首領共模修正，20261230attack1 待部署複驗](handoffs/2026-12-26-brave-guy-motion-v2.md#bg-06)
+
 [SR-01 至 08 天際行者｜第 05 款遊戲中心三語主視覺與 R4.4 台北街廓試飛，第一／第三人稱一鍵切換，AR-122 Kevin 待接件](handoffs/2026-12-29-skybound-riders.md)
 
 [SR-08.2 直接試飛台北街廓](https://littlebow11549.github.io/games/05_skybound_riders/flight/?map=streets&from=dive&view=first&lang=zh-Hant) · [圖資與實測](handoffs/2026-12-29-library-skybound.md)

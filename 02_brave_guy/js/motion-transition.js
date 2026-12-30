@@ -21,6 +21,7 @@ export class PoseTransition {
   }
 
   to(next,duration) {
+    this.shape=null;
     const time=next.time;
     if(this.current && duration>0){
       // Read live bones before stopping actions: stop() may restore bindings.
@@ -45,6 +46,8 @@ export class PoseTransition {
     if(!this.duration)return;
     this.elapsed=Math.min(this.duration,this.elapsed+Math.max(0,dt));
     const t=this.elapsed/this.duration,w=t*t*(3-2*t);
+    if(t<1)this.shape?.(t,w);
+    else this.shape=null;
     this.pose.setEffectiveWeight(1-w);this.current.setEffectiveWeight(w);
     if(t===1){this.pose.stop();this.current.setEffectiveWeight(1);this.duration=0;}
   }
