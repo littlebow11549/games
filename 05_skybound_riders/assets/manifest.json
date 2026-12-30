@@ -1,6 +1,6 @@
 {
   "ticket": "AR-SR01",
-  "build": "SR-R5.2",
+  "build": "SR-R5.4",
   "relativeTo": "littlebow11549/games",
   "images": [
     {
@@ -737,6 +737,760 @@
       }
     },
     {
+      "id": "atlas01_taipei",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas01_taipei.png",
+        "bytes": 1644335,
+        "sha256": "37650f462df2687fb619a916109e63d8ded89cd2cc9efb672bd28bfe09c1ca48",
+        "width": 1664,
+        "height": 1664,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas01_taipei.webp",
+        "bytes": 1628206,
+        "sha256": "0b7c4c0c1fe96a0fda99e8acb609135b4b744a1920938929f71cb20b1f6be4a8",
+        "width": 1664,
+        "height": 1664,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas02_shanghai",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas02_shanghai.png",
+        "bytes": 1433075,
+        "sha256": "5b38c29fccb4ba492387bc10726e3564f80d8883909b8f626074869e48eb5137",
+        "width": 1664,
+        "height": 1664,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas02_shanghai.webp",
+        "bytes": 1409448,
+        "sha256": "cb805a70d34fb6a0c154c9377d274cfe60aa258243c480869dc257a49d4a0757",
+        "width": 1664,
+        "height": 1664,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas03_tokyo",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas03_tokyo.png",
+        "bytes": 1770477,
+        "sha256": "45a8b2e2f485a0f3c43317050758bd5afc91c857915cb46e2c2bd6e7ad6b608e",
+        "width": 1664,
+        "height": 1664,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas03_tokyo.webp",
+        "bytes": 1744360,
+        "sha256": "80b2ec4dcc5d98ffe889fa33fd7ab038e4c511290fdba64bb4a59ce18aad1d76",
+        "width": 1664,
+        "height": 1664,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas04_hollywood",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas04_hollywood.png",
+        "bytes": 1665345,
+        "sha256": "133c5c68b22b68c5301ab52d57205174cb50cd6d388376cc0c6c6f696ffedfa1",
+        "width": 1664,
+        "height": 1664,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas04_hollywood.webp",
+        "bytes": 1695356,
+        "sha256": "834e2e7982314c8e653a412eb96ac9c8943c5aa298bb804c767eaf66e9531110",
+        "width": 1664,
+        "height": 1664,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas05_taipei_core",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas05_taipei_core.png",
+        "bytes": 1344627,
+        "sha256": "add290fcff11dfd88070a16f57d353e7a0e9454369e8d2da20dd72a94fcb326e",
+        "width": 1664,
+        "height": 1664,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas05_taipei_core.webp",
+        "bytes": 1342154,
+        "sha256": "a46850f61af465051e6c90cb0926b54994134dd406ae3e920b4e13bba9d0fa97",
+        "width": 1664,
+        "height": 1664,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas05_taipei_core_mini",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas05_taipei_core_mini.png",
+        "bytes": 77375,
+        "sha256": "6f5c0b3d195d21a77ecd9121a48c448d03888bc737887c3efa481aeff2d9d252",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas05_taipei_core_mini.webp",
+        "bytes": 56064,
+        "sha256": "168c8bc071f163f29cda10b07b07e0de1a6cf148c99bbfc79f1cf66412c78845",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas06_shanghai_core",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas06_shanghai_core.png",
+        "bytes": 1108785,
+        "sha256": "83827652c67505a714a90ddba6c63b3c5449e73b9060c46cd8d4f1393c6928ef",
+        "width": 1664,
+        "height": 1664,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas06_shanghai_core.webp",
+        "bytes": 1097922,
+        "sha256": "5a5a50402574fb6099694cbcb2e8011eb7289944734ac7b67d6bcf543e85a517",
+        "width": 1664,
+        "height": 1664,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas06_shanghai_core_mini",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas06_shanghai_core_mini.png",
+        "bytes": 73878,
+        "sha256": "7975eb54f3ab4a2a01086e890b81c8654669f69efead0e7b992eda7c7f181b6b",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas06_shanghai_core_mini.webp",
+        "bytes": 55566,
+        "sha256": "be93f75ce6e3819a3c8df314cabab260c5886f81a7341fdbb09c0367d2707276",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas07_tokyo_core",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas07_tokyo_core.png",
+        "bytes": 1782956,
+        "sha256": "f9e228074ad3196f0ee7ff84522a530d793cb6366c8bf1a93cd12271d86035d2",
+        "width": 1664,
+        "height": 1664,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas07_tokyo_core.webp",
+        "bytes": 1763594,
+        "sha256": "031b47c663625d2b8d6c7c70c2a1087737cadea3d661a9f02c7ff98f28b168e5",
+        "width": 1664,
+        "height": 1664,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas07_tokyo_core_mini",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas07_tokyo_core_mini.png",
+        "bytes": 78479,
+        "sha256": "5d1676a055adb40e515fd0dbf9b9d3c6860e04cb46bb3ebc341c04e8efc53bc3",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas07_tokyo_core_mini.webp",
+        "bytes": 57608,
+        "sha256": "2e4eeaad33041c99d45087600479958317e2c585051a483efb1ab91afefaf22d",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas08_hollywood_core",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas08_hollywood_core.png",
+        "bytes": 895145,
+        "sha256": "ff885d3477968f4a7e0ba44806611435cde460c6c11278427e8d2f6d1291c67e",
+        "width": 1664,
+        "height": 1664,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas08_hollywood_core.webp",
+        "bytes": 839564,
+        "sha256": "7ccdf4876044ee3a85b7699afaad646eb874df63a68f3ce3f24ee8ebda6a2180",
+        "width": 1664,
+        "height": 1664,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas08_hollywood_core_mini",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas08_hollywood_core_mini.png",
+        "bytes": 73374,
+        "sha256": "3e0124f3ab9390720380abac0a05e22910036465e5e8f950a687d91d3be020ca",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas08_hollywood_core_mini.webp",
+        "bytes": 50148,
+        "sha256": "2ada8206d5625385e821c1cd0639b573d878a77185c402ffd771006560c447e0",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas09_wild",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas09_wild.png",
+        "bytes": 1926135,
+        "sha256": "a112d7b046121ac577221bd2bcb8a3fc2e7ae4e2b035e6f7a98c8b135820ca63",
+        "width": 1792,
+        "height": 1792,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas09_wild.webp",
+        "bytes": 1875294,
+        "sha256": "d77417627de4a8f6e9b1821732aa807add1a038585ee66aa9f9bc6d4dc84c557",
+        "width": 1792,
+        "height": 1792,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas10_dunes",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas10_dunes.png",
+        "bytes": 792496,
+        "sha256": "71e1089e62a8b04908eb6123285b21517d11336a3fd78b6610dfc45a15352b99",
+        "width": 1152,
+        "height": 1152,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas10_dunes.webp",
+        "bytes": 664922,
+        "sha256": "7ec33fc44c291e9ea5cf97df0972f6df4a6ca821e5d66aca14ceb14d328212f6",
+        "width": 1152,
+        "height": 1152,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas10_dunes_mini",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas10_dunes_mini.png",
+        "bytes": 86022,
+        "sha256": "8243cb498767f5535f8c66e92ec0835e848f91cc728548d7fb52d3688ad7600a",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas10_dunes_mini.webp",
+        "bytes": 59600,
+        "sha256": "c0d16e385bcc7834140bd5a82276cfd3d0ea08328a7d365a2e496705a57a73a9",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas11_grove",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas11_grove.png",
+        "bytes": 754355,
+        "sha256": "fef04df37d119e6feb9c469a0a34dbaf76595715819ea7ab69833577af644260",
+        "width": 1152,
+        "height": 1152,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas11_grove.webp",
+        "bytes": 661160,
+        "sha256": "6056348d426cf021a498c94ddb4c6ef6979ad4321e0b0d394b6de7020327f82f",
+        "width": 1152,
+        "height": 1152,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas11_grove_mini",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas11_grove_mini.png",
+        "bytes": 76197,
+        "sha256": "cf0f5ea32a524befcf1f8248989c739b62e63b8fdbc78808edcbdcdff4e12d21",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas11_grove_mini.webp",
+        "bytes": 51446,
+        "sha256": "368ce8004178a1a329061d8d32ebc28645fdd25b639980fcdb4a81005f2514a8",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas12_cascade",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas12_cascade.png",
+        "bytes": 961169,
+        "sha256": "754e292c230e2831b541ca5aa44c094b3b1b363f8754e08ce030d86ad1a571d0",
+        "width": 1152,
+        "height": 1152,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas12_cascade.webp",
+        "bytes": 890494,
+        "sha256": "9933fa633e6b8f0e239c59c74a7232696b8a196ac22d82a3827d420f9d262c10",
+        "width": 1152,
+        "height": 1152,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas12_cascade_mini",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas12_cascade_mini.png",
+        "bytes": 79600,
+        "sha256": "0436bb6342eec906d2c5c4a16c8aad7ab385c57b8b43d1d6a4d0395665d80831",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas12_cascade_mini.webp",
+        "bytes": 55392,
+        "sha256": "893bf118617b2ff0961492ca49509cb325ccaa36f7ad18db581068e0da51102e",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas13_frost",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas13_frost.png",
+        "bytes": 815413,
+        "sha256": "36950d8c914013974616d99d4370712da1a4051ed06514f2c165a9a6ed05bbe0",
+        "width": 1152,
+        "height": 1152,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas13_frost.webp",
+        "bytes": 705034,
+        "sha256": "4f040a5f04d78ba20bebd7b2ba92abf8f942ef2022d4120687d11ab3f2e0175f",
+        "width": 1152,
+        "height": 1152,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas13_frost_mini",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas13_frost_mini.png",
+        "bytes": 78219,
+        "sha256": "1bc7401ba2177585da1bba222166536a54c5bf5158595424d43c772f77b8231a",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas13_frost_mini.webp",
+        "bytes": 47390,
+        "sha256": "95dfc680acf5f393f4971ec99623cc53e192caa79efa0610d00bae483be09878",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas14_canyon",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas14_canyon.png",
+        "bytes": 681035,
+        "sha256": "e1d3c1293c629fad3f567e3483d90b00477a9e8eeeea1f606d1c6a7145e2e99c",
+        "width": 1152,
+        "height": 1152,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas14_canyon.webp",
+        "bytes": 539354,
+        "sha256": "b09b9fa2fedd88c993175e29377dccfdf71dc60605caa67afcb2dc343075bf92",
+        "width": 1152,
+        "height": 1152,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas14_canyon_mini",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas14_canyon_mini.png",
+        "bytes": 84355,
+        "sha256": "e5c24d9fdf1e42d6ebed7e5b26aa5ca336ba34388970bde3288741c62920dfcb",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas14_canyon_mini.webp",
+        "bytes": 55964,
+        "sha256": "e2edd254eb4210277dfa6db146cbe903a62da326bd6ed9035b8e45459323713d",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas15_isles",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas15_isles.png",
+        "bytes": 358969,
+        "sha256": "2cf9cad058b80efc90297ce5ce96c7bb944663800210c041854f1a41ab53e11d",
+        "width": 1152,
+        "height": 1152,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas15_isles.webp",
+        "bytes": 265344,
+        "sha256": "35e59ae9871034b9d55bb1086d3c71da7311a5e91c751e880abec1903ee43937",
+        "width": 1152,
+        "height": 1152,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas15_isles_mini",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas15_isles_mini.png",
+        "bytes": 49779,
+        "sha256": "c1cfa4103c38cb5f5406cfe016b6fa10a34f0bb1dde33b206d1b4b24f08ecc0d",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas15_isles_mini.webp",
+        "bytes": 33618,
+        "sha256": "7ee304726c30b8b1f4d6b303eade0b85114dca63142a89357dbcfbed627e6bfb",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas16_shore",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas16_shore.png",
+        "bytes": 657621,
+        "sha256": "d2076d0d9b6ef6cb87a304144ed1bbd7f9038b08b2c06ccdbadb49fcc4e89bbe",
+        "width": 1152,
+        "height": 1152,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas16_shore.webp",
+        "bytes": 550268,
+        "sha256": "38957827c77489519b5e59d3e2572fde36c31878ce344b12d331c6fb9be3f6a1",
+        "width": 1152,
+        "height": 1152,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "atlas16_shore_mini",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas16_shore_mini.png",
+        "bytes": 76092,
+        "sha256": "fe43bf04d9b408e1ec3b43ddd66e2deefe77663b0128476f58caac9265e692c6",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "consumer": "05_skybound_riders/js/views.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas16_shore_mini.webp",
+        "bytes": 50104,
+        "sha256": "eae10a3fd9d1a6dd91946eb7ab1431383cbd4b927da3dc33bdf6666aea485a93",
+        "width": 176,
+        "height": 176,
+        "space": "srgb",
+        "hasAlpha": false
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "item01_pickups",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/icons/skybound_riders_item01_pickups.png",
+        "bytes": 616283,
+        "sha256": "3200cb77f6ac64ab3ad1ee0ede133b4e07f5a04b1ef1d546ce34a37e21770473",
+        "width": 2560,
+        "height": 512,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "consumer": "05_skybound_riders/js/icons.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/icons/skybound_riders_item01_pickups.webp",
+        "bytes": 332370,
+        "sha256": "2e9b9c3462cc0dbd87a8ad822e02945349291ecd3d3c9e71d8a5b11dbb976f41",
+        "width": 2560,
+        "height": 512,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "skill01_abilities",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/icons/skybound_riders_skill01_abilities.png",
+        "bytes": 1652741,
+        "sha256": "fa60eca9586738a32220e1ac2a3e5a32103e440ec34b9e73216595dcb69dfa99",
+        "width": 2560,
+        "height": 512,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "consumer": "05_skybound_riders/js/icons.js",
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/icons/skybound_riders_skill01_abilities.webp",
+        "bytes": 879136,
+        "sha256": "5fa8fa2caba75a811a2ddc2c73364131fd74895e092092a14c2bab4ed5634ea4",
+        "width": 2560,
+        "height": 512,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
       "id": "flightDesktop",
       "source": {
         "path": "assets/source/pic/hub-stage/game_center_stage_skybound-riders_desktop_flight_v1.png",
@@ -948,6 +1702,112 @@
         "seconds": 3.2
       },
       "consumer": "05_skybound_riders/js/audio.js"
+    },
+    {
+      "source": {
+        "path": "05_skybound_riders/assets/source/sfx/skybound_riders_sfx03_spray.wav",
+        "bytes": 1075244,
+        "sha256": "1cb7ec9facc7e694c38d49fd34439d88be14c12df949220fa7307457c7fe959e",
+        "type": 1,
+        "channels": 2,
+        "rate": 48000,
+        "bits": 16,
+        "seconds": 5.6
+      },
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/audio/sfx/skybound_riders_sfx03_spray.wav",
+        "bytes": 944684,
+        "sha256": "c848f965235d7b9692e5c121296c04bb37a11d41a4adedd1fc34e7cfea37e36c",
+        "type": 1,
+        "channels": 2,
+        "rate": 48000,
+        "bits": 16,
+        "seconds": 4.92
+      },
+      "consumer": "05_skybound_riders/js/surf-audio.js"
+    },
+    {
+      "source": {
+        "path": "05_skybound_riders/assets/source/sfx/skybound_riders_sfx04_splash.wav",
+        "bytes": 441644,
+        "sha256": "1c0f2a4c602065f60aa901a41466813f37aa980e0053077a56cb711df8c10d0b",
+        "type": 1,
+        "channels": 2,
+        "rate": 48000,
+        "bits": 16,
+        "seconds": 2.3
+      },
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/audio/sfx/skybound_riders_sfx04_splash.wav",
+        "bytes": 345644,
+        "sha256": "fe5aee420a8b720ccb639949a4b57758d858096695580c20b12bf17b7258e927",
+        "type": 1,
+        "channels": 2,
+        "rate": 48000,
+        "bits": 16,
+        "seconds": 1.8
+      },
+      "consumer": "05_skybound_riders/js/surf-audio.js"
+    },
+    {
+      "source": {
+        "path": "05_skybound_riders/assets/source/sfx/skybound_riders_sfx05_zh.wav",
+        "bytes": 2723084,
+        "sha256": "5573357b2e7202fd97dee9060963ad4bd9fee5efe8fcd51201a5c90b0cb61d0c",
+        "type": 1,
+        "channels": 1,
+        "rate": 48000,
+        "bits": 16,
+        "seconds": 28.365
+      },
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/audio/sfx/skybound_riders_sfx05_zh.mp3",
+        "bytes": 317444,
+        "sha256": "b9b60cbb95f5d9179a624016b0c4ff92cc3a8f183b551aedda8ca32ca19104da",
+        "seconds": 28.365,
+        "segments": 18
+      },
+      "consumer": "05_skybound_riders/js/navigator.js"
+    },
+    {
+      "source": {
+        "path": "05_skybound_riders/assets/source/sfx/skybound_riders_sfx06_en.wav",
+        "bytes": 2422124,
+        "sha256": "eb3f68f895e471dddc88bf219c68627c148cc201c00a0d98e53420e7a9247ac4",
+        "type": 1,
+        "channels": 1,
+        "rate": 48000,
+        "bits": 16,
+        "seconds": 25.23
+      },
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/audio/sfx/skybound_riders_sfx06_en.mp3",
+        "bytes": 285284,
+        "sha256": "bd5592901ab31a9ee85802b7587aa7e9908d8c9f4d34bf28426a9b26de1aede7",
+        "seconds": 25.23,
+        "segments": 18
+      },
+      "consumer": "05_skybound_riders/js/navigator.js"
+    },
+    {
+      "source": {
+        "path": "05_skybound_riders/assets/source/sfx/skybound_riders_sfx07_ja.wav",
+        "bytes": 3123884,
+        "sha256": "ad68880427103937dfd575866dc5109f1474daaa00ab2c0fc938b2b3de9d0d68",
+        "type": 1,
+        "channels": 1,
+        "rate": 48000,
+        "bits": 16,
+        "seconds": 32.54
+      },
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/audio/sfx/skybound_riders_sfx07_ja.mp3",
+        "bytes": 369356,
+        "sha256": "aba0c6ed28371872b71798618d2957f876a93d418ac53639c3dd93a951f47586",
+        "seconds": 32.54,
+        "segments": 19
+      },
+      "consumer": "05_skybound_riders/js/navigator.js"
     }
   ],
   "licenses": [
@@ -1778,6 +2638,83 @@
       "path": "05_skybound_riders/assets/runtime/models/skybound_riders_map02_tides.bin",
       "bytes": 671805,
       "sha256": "9b59a4f8f1f780bdfde564275e60d7db779cd5a8f4e7c4932c6adf5f3d218781"
+    },
+    {
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_map03_paths.bin",
+      "bytes": 1594970,
+      "sha256": "b976dc12b597b9102a483ff667cedbd78d2180aa1dc47afa418ccf187bc16294"
+    },
+    {
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_map03_relief.bin",
+      "bytes": 15000,
+      "sha256": "92c321dcc0b217c9b5deafaa187649709e0bcf46833319f62078b26e9c7e8488"
+    },
+    {
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_map03_shanghai.bin",
+      "bytes": 3026065,
+      "sha256": "8de3610fb891e48d5b5959cde3cafebd03fc04921d0defa25af12e725c9b4832"
+    },
+    {
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_map04_paths.bin",
+      "bytes": 2436033,
+      "sha256": "fe7a59f4e024da2318c97c0ccb255cfbc967ac33456bc521a50dcf39584c08f9"
+    },
+    {
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_map04_relief.bin",
+      "bytes": 331479,
+      "sha256": "21d29cc1b6b74f84b67f25dfd79858ea3ec27127671b1f66c578f3c8d048242b"
+    },
+    {
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_map04_tokyo.bin",
+      "bytes": 5751931,
+      "sha256": "99f4c12eaf2dd39dba71161bdba7d6c25f3751acd0c7bc50dac30f7447cc9cc8"
+    },
+    {
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_map05_hollywood.bin",
+      "bytes": 4841707,
+      "sha256": "da915524de458e01fde057eaa47d9a1703fbb21c6caf73dbba990142ae87e455"
+    },
+    {
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_map05_paths.bin",
+      "bytes": 2410085,
+      "sha256": "a125e51c431daf1e3a66b0e5ed617b5c4922ad64efc96292a05599898ce47375"
+    },
+    {
+      "path": "05_skybound_riders/assets/runtime/models/skybound_riders_map05_relief.bin",
+      "bytes": 767745,
+      "sha256": "c86b9f253eb07fa5ee74acb76ad3862c3be6e39911f89042f1d4394d7480f771"
+    }
+  ],
+  "credits": [
+    {
+      "path": "05_skybound_riders/assets/runtime/models/CREDITS.txt",
+      "bytes": 3538,
+      "sha256": "a2932ce28e82a4a7c82aed0620c8755ecab755851ecd061a689a0188135ed155"
+    },
+    {
+      "path": "05_skybound_riders/assets/records/geodata.json",
+      "bytes": 16555,
+      "sha256": "66b4aa5544bb663084840f39c0e39bcb9fc95a1ee3fc533ae1393523e51c6687"
+    },
+    {
+      "path": "05_skybound_riders/assets/records/landmarks-taiwan.md",
+      "bytes": 3086,
+      "sha256": "4ac529de1ec244f9b7bfb9cb3a08d613796aeda22a083461cc991497f7ab3735"
+    },
+    {
+      "path": "05_skybound_riders/assets/records/landmarks.md",
+      "bytes": 9804,
+      "sha256": "c039e00c6131a331c4acb621250c78f0c5ff14aa3e01b82437b793b1b578cdb1"
+    },
+    {
+      "path": "05_skybound_riders/assets/records/navigation-voice.json",
+      "bytes": 5847,
+      "sha256": "0598a096f3a59a594a6fe35368d997908e1da67a8590893b258c1a5c25f0b14f"
+    },
+    {
+      "path": "05_skybound_riders/assets/records/flight-icons.json",
+      "bytes": 1733,
+      "sha256": "67ada05d12a744ce8a911e7ab7e27832596306e311785ea851836d28fa641a52"
     }
   ]
 }

@@ -1,0 +1,84 @@
+{
+  "ticket": "AR-SR16A",
+  "generator": "tools/icons/render.cjs",
+  "origin": "top-left",
+  "units": "px",
+  "sheets": [
+    {
+      "png": "source/pic/icons/skybound_riders_skill01_abilities.png",
+      "webp": "runtime/pic/icons/skybound_riders_skill01_abilities.webp",
+      "width": 2560,
+      "height": 512,
+      "frames": {
+        "blade": {
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        "angel": {
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        "pilot": {
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        "psy": {
+          "x": 1536,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        "armor": {
+          "x": 2048,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        }
+      }
+    },
+    {
+      "png": "source/pic/icons/skybound_riders_item01_pickups.png",
+      "webp": "runtime/pic/icons/skybound_riders_item01_pickups.webp",
+      "width": 2560,
+      "height": 512,
+      "frames": {
+        "turbo": {
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        "slow": {
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        "energy": {
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        "shield": {
+          "x": 1536,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        "magnet": {
+          "x": 2048,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        }
+      }
+    }
+  ]
+}

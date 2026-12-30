@@ -30,7 +30,7 @@ const assert=require('node:assert/strict');
    const state=await p.evaluate(()=>{
     const {f,options,world}=srReview.session;
     srReview.step(.35);
-    return [f.id,options.departure,world.count,options.view,f.hits];
+    return [f.id,options.departure,world.count+world.replacements.replaced,options.view,f.hits];
    });
    console.log(id,state);
    assert.deepEqual(state,[id,point,104827,'third',0]);

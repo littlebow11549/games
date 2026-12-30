@@ -1,5 +1,5 @@
 import * as T from '../vendor/three/three.module.js';
-import {TAU} from './math.js?v=r52-ar122';
+import {TAU} from './math.js?v=r54-world';
 
 // The aircraft's model axis is -Z. One merged batch contains the hull, windows, fins and nacelles.
 function buildJet(){

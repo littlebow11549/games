@@ -1,6 +1,6 @@
 import * as T from '../../vendor/three/three.module.js';
-import {architecture} from './architecture.js?v=r52-ar122';
-import {huangpu} from './profiles.js?v=r52-ar122';
+import {architecture} from './architecture.js?v=r54-world';
+import {huangpu} from './profiles.js?v=r54-world';
 
 function vessel(ctx,paint,index) {
   const a=architecture(ctx,'Huangpu · illuminated ferry '+(index+1));

@@ -1,6 +1,6 @@
 import * as T from '../../vendor/three/three.module.js';
-import {block,hash,huangpu,keelung,xinyiCurve,tamsui,tamsuiWidth,la,valleyRoad,parkway} from './profiles.js?v=r52-ar122';
-import {globals,glazing,finish} from './materials.js?v=r52-ar122';
+import {block,hash,huangpu,keelung,xinyiCurve,tamsui,tamsuiWidth,la,valleyRoad,parkway} from './profiles.js?v=r54-world';
+import {globals,glazing,finish} from './materials.js?v=r54-world';
 
 const streetVert = /* glsl */`
 #include <fog_pars_vertex>

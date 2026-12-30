@@ -1,5 +1,5 @@
 import * as T from '../vendor/three/three.module.js';
-import {mix,clamp,damp,smooth,angleDiff} from './math.js?v=r52-ar122';
+import {mix,clamp,damp,smooth,angleDiff} from './math.js?v=r54-world';
 
 export class Chase {
   constructor(camera,flight,world){
@@ -13,12 +13,15 @@ export class Chase {
     this.eyes=new T.Vector3();
     this.view='third';
   }
-  update(f,rider,dt,reduced,look,view='third'){
+  update(f,rider,dt,reduced,look,view='third',kick=0){
     const {world,camera,target,center,trail}=this;
     // Rear look is momentary and never changes the saved camera.
     const mode=look?'third':view;
     if(mode!==this.view){this.reset=true;this.view=mode;}
     const t=f.time;
+    // The transient is applied outside the normal lens damping. It cannot
+    // accumulate when the same frame is drawn twice.
+    const punch=reduced?0:kick*(mode==='third'?5.35:3.2)*smooth(.25,1,f.takeoff);
     const slow=reduced?.25:1;
     const level=smooth(0,1,f.takeoff);
     const speed=smooth(35,390,f.speed);
@@ -57,7 +60,7 @@ export class Chase {
     rider.rotation.set(f.pitch,-f.yaw,f.roll,'YXZ');
     rider.visible=true;
     if(mode!=='third'){
-      this.closeup(f,rider,mode,widen,narrow,dt,reduced);
+      this.closeup(f,rider,mode,widen,narrow,dt,reduced,punch);
       return;
     }
     const r=this.range;
@@ -80,7 +83,8 @@ export class Chase {
     camera.position.copy(target);
     const fov=(camera.aspect<1.45?64:58)+narrow*15+widen*(16-6*narrow)+speed*4*slow+f.boom*4*slow;
     camera.near=.22;
-    camera.fov=this.reset?fov:damp(camera.fov,fov,6,dt);
+    this.lens=this.reset?fov:damp(this.lens,fov,6,dt);
+    camera.fov=this.lens+punch;
     camera.updateProjectionMatrix();
     // Low central silhouette leaves room for the horizon and warning area.
     const framing=((f.id==='pilot'?.18:.15)-.059*narrow)*r+(1-level)*-.65;
@@ -95,7 +99,7 @@ export class Chase {
     this.reset=false;
   }
 
-  closeup(f,rider,mode,widen,narrow,dt,reduced){
+  closeup(f,rider,mode,widen,narrow,dt,reduced,punch){
     const {camera,world,eyes,center,target,trail}=this;
     // Use the animated head joint for position. Gaze follows the horizon independently
     // of the costume and the character's idle, impact and wing animations.
@@ -148,7 +152,8 @@ export class Chase {
     }
     const fov=glide?65+narrow*21+(reduced?0:7.1*smooth(15,137,f.speed)+3.6*flow.pressure+7.5*widen):
       (first?74:65)+narrow*(first?13:18)+(first?12:13)*widen;
-    camera.fov=this.reset?fov:damp(camera.fov,fov,6,dt);
+    this.lens=this.reset?fov:damp(this.lens,fov,6,dt);
+    camera.fov=this.lens+punch;
     camera.near=first?.21:.154;
     camera.updateProjectionMatrix();camera.updateMatrixWorld();
     this.reset=false;

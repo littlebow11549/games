@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[天際行者 SR-15～18｜R5.4 四城七區、右上地圖、疊加光效、掠水及五人動作驗收](handoffs/2026-12-30-skybound-world.md)
+
 [天際行者 SR-12.2／SR-15｜直式優先 9df67c9 公開驗證及 M74，四城七區地圖](handoffs/2026-12-30-skybound-portrait-atlas.md)
 
 [天際行者 R5.2｜AR-122 五人及三語檢視器 f523a85 已上線，M69～71 與正式站複驗](handoffs/2026-12-30-skybound-tripo-live.md)

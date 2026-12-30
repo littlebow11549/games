@@ -5,8 +5,7 @@ import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {BIOMES,MAPS} from '../js/config.js';
 import {Encounters} from '../js/encounters.js';
-import {createCity} from '../js/cities/index.js';
-import {mappedTaipei} from '../js/cities/geo-city.js';
+import {mappedCity} from '../js/cities/geo-city.js';
 import {makeWilderness} from '../js/wild/index.js';
 import {Flight,neutral} from '../js/flight.js';
 import {Goals} from '../js/goals.js';
@@ -44,8 +43,7 @@ for(const map of MAPS)for(const zone of map==='wild'?BIOMES:['']){
     schedule.push([h.kind,h.heading]);
   }
   schedules.add(JSON.stringify(schedule));
-  const world=map==='wild'?makeWilderness('low',zone,null):map==='taipei'?
-    await mappedTaipei('low',seed,read):await createCity(map,'low',seed);
+  const world=map==='wild'?makeWilderness('low',zone,null):await mappedCity(map,'low',seed,read);
   for(const o of [mission,survival]){
     const pilot=new Flight('pilot',world,world.spawn,emit);
     const encounters=new Encounters(o,world,emit);

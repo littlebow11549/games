@@ -1,9 +1,9 @@
 // Zhongxiao's low-level crossing. The channel and the two water margins come
 // from the same ground query as physics. The furnishings are illustrative.
 import {LOD,Group} from '../../vendor/three/three.module.js';
-import {clipBanks} from './corridors.js?v=r52-ar122';
-import {architecture} from './architecture.js?v=r52-ar122';
-import {hash} from './profiles.js?v=r52-ar122';
+import {clipBanks} from './corridors.js?v=r54-world';
+import {architecture} from './architecture.js?v=r54-world';
+import {hash} from './profiles.js?v=r54-world';
 const steel=0x354451,stone=0xa19788,light=0xffce81;
 
 export function riverDetails(ctx){

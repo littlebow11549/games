@@ -1,0 +1,82 @@
+# 天際行者 R5.4｜SR-15～18 右上小地圖、四城七區、衝刺、角色及掠水
+
+[遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant&v=r54-world) · [直接進入](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=game-center&v=r54-world&lang=zh-Hant) · [製作清單](../../05_skybound_riders/PLAN.md) · [素材索引](../../05_skybound_riders/assets/ASSETS.md) · [SR-12.2、15](2026-12-30-skybound-portrait-atlas.md) · [AR-122 模型](2026-12-30-skybound-tripo-live.md)
+
+2026-12-30。遊戲內版號 **0.5.4**，資源版號 `r54-world`。整合分支 `codex/skybound-scenery-r52`，目標 `littlebow11549/games` 預設分支 `claude/fervent-ride-4h0vjm`。從 4c66737 整合，保留 GC-14 收藏排列。實際首張與卡片同走 `assets/js/stage.js`，入口仍列試玩，首頁只換該腳本的快取版本。
+
+## 發布與玩家路徑
+
+- 本次提交為遊戲中心試玩更新，發布後需在此補上 Actions 執行結果、回讀與影片。其他遊戲、CMS 系統與已定案的主圖均未重製。沿用玩家指示「直接更新到遊戲中心」及「插畫不要動」。
+- 開始遊戲 → 自由飛行 → 選角色 → 場景。台北可選「高空滑翔」「信義俯衝」「橋下掠水」。上海可選「南浦橋下」，東京可選「彩虹橋下」，洛杉磯可由「海岸碼頭」飛向碼頭。大世界七個出發區域連成同一塊地形。
+- 場景頁可先開地圖選導航，起飛後按右上視角和暫停下方的小地圖或 M，飛行與倒數一起暫停。可自由選點、跟著建議航線，或清除導航。畫面中央沒有自動操舵。相機按鈕或 V 在第一人稱與第三人稱間切換，選項另可選頭後。桌機預設直式，手機隨實際方向轉換。
+- 每區有自由探索、8 門競速、90 秒內收集 5 件並突破音障的任務、累計 3 次受擊結束的生存。另有 13 枚自由飛行徽章。遊戲偏好及紀錄延續原儲存位置。預設觸控低檔目標 30 幀，設定可選畫質與 30 或 60 幀，實際值依裝置而異。沿用降低動態時會關閉衝刺鏡頭和速度線。
+
+## 製作與分工
+
+| 交付 | 承辦與重現入口 | 決議與驗收 |
+|---|---|---|
+| SR-15 ／ [AR-SR15](../art-requests/2026-12-30_skybound-riders_atlas.md) | 城市底圖 characters、自然區 desert，中央製圖、投影和導航，release_review 複查。[atlas](../../05_skybound_riders/js/atlas/) | 16 張區域圖與詳圖、11 張小圖。地圖採世界公尺座標，北向 −Z。分區載入、預讀與錯誤重試。競速顯示剩餘航門和順序。 |
+| SR-15.5b～c | 中央 [HUD](../../05_skybound_riders/css/hud.css)、[直式](../../05_skybound_riders/css/portrait.css)、[右上位置測試](../../05_skybound_riders/tests/radar-layout.cjs) | 玩家最新紅框優先。按鈕回原位，圓盤放正下方。底部保留圖資署名及手勢區。修正英文窄螢幕導航與切換鏡位提示碰撞，測按鍵中心及下緣。 |
+| SR-16 ／ [AR-SR16](../art-requests/2026-12-30_skybound-riders_speed.md) | characters 原創技能和道具，desert 實體道具，中央整合。[圖集](../../05_skybound_riders/assets/records/flight-icons.json) · [3D 拾取物](../../05_skybound_riders/js/pickups.js) | 兩張 2560×512 透明圖集，10 個 512² 功能圖。五種物體合批。飛劍加速與轉向、天使護盾及回能、飛行器免費衝刺、念力吸附及減速、裝甲範圍震盪。 |
+| SR-16.3c | 中央 [速度線](../../05_skybound_riders/js/velocity.js) · [追尾](../../05_skybound_riders/js/chase.js) · [風聲](../../05_skybound_riders/js/audio.js) | 取遊戲場景底色做 Overlay。普通加速、轉衝刺、持續和煞車分別控制。前緣、光束、細線與掠過痕在主視圖一次繪製，1182 個三角形。每次可見做一次 GPU 畫面複製，反射及低動態不複製。沒有提高材質或降低場景物件數作為特效開關。 |
+| SR-17.1～3 ／ [AR-SR17、18](../art-requests/2026-12-30_skybound-riders_world.md) | 街廓 taipei，海外地標 cities，中央整合。參見[圖資](../../05_skybound_riders/tools/geodata/README.md)、[台北建築](../../05_skybound_riders/assets/records/landmarks-taiwan.md)、[三城地標](../../05_skybound_riders/assets/records/landmarks.md) | 上海、東京與洛杉磯採 WGS84 當地投影。新增 9 個資料檔，連台北共 12 個。海外 32 個導航點含 30 立體地標、2 處水域。台北加強紀念堂、車站、圓山飯店、松山機場等。洛杉磯海岸補救生站、球場與植被。 |
+| SR-17.4 | 中央 [導航](../../05_skybound_riders/js/navigator.js) · [語音分段](../../05_skybound_riders/assets/records/navigation-voice.json) | 已獲准在 Sound 私人工作區儲存台灣華語與日語兩個聲音，英語採原聲庫。按語系載入已剪完的短句，18／18／19 段，含起飛、技能、導航與避險。無權限資料或聲模識別碼。讀音不合格的華語音障、磁力，英語音障、護盾，日語磁力沿用提示音與畫面。短促警告不說錯誤的危險種類。 |
+| SR-18.1、1b、1c | desert 自然區、花海，cities 翻沙，中央水面整合。[水面](../../05_skybound_riders/js/waterskim.js) · [飛沫](../../05_skybound_riders/js/spray.js) · [自然區](../../05_skybound_riders/js/wild/) | 接觸按當地水位判斷，平掠阻力、側傾雙側尾跡、入水衝量與回彈、飛沫落回和岸界剔除。新增單獨的掠水及撞水聲。自然七區保留細節，花田加逆光、飄瓣與風壓，沙丘加地紋及雙側翻沙。 |
+| SR-18.2、2b | characters 與中央 [動作](../../05_skybound_riders/js/riders/inertia.js) · [顯示取樣](../../05_skybound_riders/js/presentation.js) | 用骨架解算前的姿態過渡處理施技、收招、受擊及轉向，避免腳底和握把漂移。實際畫面在兩個已完成的固定步之間取樣，最多多一個 90 Hz 物理步約 11 毫秒。計分、碰撞和輸入仍用模擬狀態。 |
+| SR-18.3 | release_review 與中央 [測試及錄製](../../05_skybound_riders/tests/) | 直橫安全區、選角、三語、航圖、姿態、音效和水陸交界。實機對照採瀏覽器內的遊戲程式與真實模型，沒有以生成圖片代替。實體手機流暢度、熱降頻及實機 GPU 還未驗到。 |
+
+## 版本保護與限制
+
+以 9df67c9 核對 36 項既有圖片及交付、15 個 AR-122 遊戲 GLB。插畫、人物卡、入口圖、字標、原始五位 Tripo 母模與各檔模型沒有改動，未使用追加點數。現有 65 份圖片原件、60 件無損交付、5 張三視圖只作來源、7 個音效及語音組，另有獨立的模型及授權資料。新增資料目錄分開存放二維航圖、圖示、地標與各自可重建工具。測試、工具、原件及收件庫沿用 Pages 排除規則。
+
+- 街廓依 © OpenStreetMap contributors 經 Geofabrik，ODbL 1.0，地形為 Mapzen Terrain Tiles／Skadi。海外抽取日期 2026-12-29。投影測試只驗定位公式，未測繪每一幢建物。部分街區資料不全，以地面輪廓、遊戲建物或估算高度表現。全圖、立體地標與自然區不可當作真實導航。詳見[來源、授權及衍生檔下載](../../05_skybound_riders/flight/data.html)。
+- 參考 M27、M28 只作鏡頭、植被及動勢比對，不重製或轉載第三方遊戲角色、畫面與聲軌。強光時天空最亮處光束會變淡。低空植被斜看仍有局部重複，石門與遠山某些角度可見簡化的輪廓。未宣稱已達兩段參考影片的畫質。
+- 使用者提供紅框截圖的對話內影像沒有獨立檔案，按 LIB-01 記 M75 待補原件。其餘原件與操作紀錄按項目封存。共用做法已更新 [skill-library ffe9fff](https://github.com/littlebow11549/skill-library/commit/ffe9fffa7522a15576173ca82b4b23c9487df1af)，含 E54、55、57、58、59、61。索引檢查 0 錯誤，已核對遠端 main。
+
+## 檢查與重製
+
+在 `05_skybound_riders` 內以 Node 22.12 或以上、Playwright、Sharp、@napi-rs/canvas、FFmpeg 執行。Chromium 使用 ANGLE Mesa llvmpipe。WebKit 視本機安裝設定 `SR_WEBKIT`。軟體渲染的每幀擷取需額外時間，勿當作實際播放幀率。每日清單和採用紀錄見 [PLAN](../../05_skybound_riders/PLAN.md) 及 [USAGE](../../game-library/USAGE.md)。
+
+```bash
+node tools/audit.cjs
+node tests/landmarks.mjs --integrated
+node tests/landmarks-taiwan.mjs --city
+node tools/atlas/city-check.mjs
+node tests/tours.mjs
+node tests/feats.mjs
+SR_ALL=1 node tests/course.mjs
+node tests/layout.cjs
+node tests/radar-layout.cjs
+SR_ALL=1 node tests/atlas.cjs
+node tests/atlas-recovery.cjs
+node tests/portrait.cjs
+node tests/velocity.mjs
+node tests/velocity.cjs
+node tests/skim.mjs
+node tests/spray.mjs
+node tests/spray.cjs
+node tests/navigation-voice.cjs
+node tests/motion.mjs
+node tests/presentation.mjs
+node tests/bloom.mjs
+node tests/sand.mjs
+```
+
+飛行比對依 `tests/reel-r54.cjs` 的初始條件和輸入，兩版皆逐幀繪製。遊戲相機 480×960、30 格／秒，中檔，種子 45291。`SR_PRE` 指向 9df67c9 的遊戲目錄，`SR_TREE` 指定擷取的舊版，`SR_OUT` 各用獨立工作目錄。遊戲影片按 `tests/reel-sound.cjs` 以實際事件及原 Web Audio 節點混音，剪接點省略會被截斷的短句與重複起飛播報。動作檢查片則以 `tests/reel-actors.cjs` 讀取兩版真實骨架，同光線同視距，每人 390 幀，60 格／秒，沒有聲音。`tests/reel-cut.cjs` 用 `SR_WORK/font/Bold.otf` 和 `Regular.otf` 的 Noto Sans CJK TC，加章節和左右標籤，不插幀。衝刺片左側是本輪首次速度線候選，其餘左右比較以 9df67c9 為準。四城中三個海外起點改依新地標，逐城同操作，地理位置有差異。
+
+## 已歸檔項目
+
+- [M75 玩家定位](../../game-library/records/skybound-r54-marked/record.json) · [M76 五人動作、圖示與導航](../../game-library/records/skybound-r54-motion/record.json) · [M77 城市和地標](../../game-library/records/skybound-r54-cities/record.json) · [M78 自然七區與貼地](../../game-library/records/skybound-r54-nature/record.json)
+- [M79 掠水初版](../../game-library/records/skybound-r54-water-v1/record.json) 是先前已交付、仍採舊版地圖與速度線的對照。[M80 衝刺光效](../../game-library/records/skybound-r54-boost/record.json) 已改用右上錨點和疊加。
+
+- [M81 五人動作](../../game-library/records/skybound-r54-riders/record.json) 32.5 秒，60 格／秒。M80、M81 已核對 H.264 解碼、逐章時間及總幀數。兩支均為實際程式輸出。
+
+## 候選測試
+
+- Node 實際生產模組完成三檔地標及整城碰撞、四城七區 88 道門、20 出發位置、94 次到站與三語 117 筆標籤。競速與任務全角色 110 次模擬在前一輪通過，發版時再次驗證中。13 組自由飛行徽章均通過。空中高速動作測試和水面檢查涵蓋五人。
+- 直式、橫式及三語操作 276 組，另含手勢列與署名的 117 組。航圖 144 組、連續兩次 503 恢復、暫停再返回。三語導航共 55 句，Chromium、WebKit 分別啟用、靜音與切換。原圖及模型指紋、音訊與整庫素材結構檢查通過。
+- 低檔施技單幀最大跳動依角色減少約 81～84%，收招約 86～89%。五人 30、60、90、120 Hz 飛行狀態及顯示取樣測試通過。飛沫以重力 9.81 m/s² 更新，河岸測 12,826 次可見飛沫樣本，16,896 點水位快取與精確取樣相符。緋林 630 公尺跨格檢查 64 次，低中高三檔無近花根位突變。量測值限各測試情境，不外推為實機幀率。
+
+## 貼到新對話
+
+請以主開發接手 littlebow11549/games 的 05_skybound_riders，SR-15～18。先 fetch 預設分支 claude/fervent-ride-4h0vjm，不強推。依 LIB-01 讀 AGENTS.md、game-library/README.md、docs/HANDOFF.md 與 [R5.4 交接](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/docs/handoffs/2026-12-30-skybound-world.md)，對照 [PLAN](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/05_skybound_riders/PLAN.md) 及 E54、55、57～59、61。整合分支 codex/skybound-scenery-r52。保留插畫、直式優先、右上兩鍵下方的地圖及疊加光效。核對遊戲中心 0.5.4 實際入口和回讀，優先補實體手機幀時與熱降頻。

@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r54-motion",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.4｜五人骨架、技能與三語導航驗收",
+  "source": "https://github.com/littlebow11549/games/tree/claude/fervent-ride-4h0vjm/05_skybound_riders",
+  "use": "SR-16、17.4、18.2。五位 AR-122 的固定輸入姿態、十個功能圖示與三語短句。沒有私人聲模或原始語音。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 角色 施技 收招 碰撞 檢查 技能 拾取 三語 配音",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "8f5e9395856d2a8ced25e1afbb95d71101ff5453da49202cb28afb5b1e02eb46"
+}

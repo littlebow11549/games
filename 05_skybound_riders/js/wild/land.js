@@ -1,5 +1,5 @@
 // The same continuous height field drives contact, navigation, planting and terrain LOD.
-import {noise, smooth, mix, clamp} from '../math.js?v=r52-ar122';
+import {noise, smooth, mix, clamp} from '../math.js?v=r54-world';
 
 export const RADIUS=35500;
 export const river = z => 510*Math.sin(z*.00078+1)+340*Math.sin(z*.00168+.3)+680;

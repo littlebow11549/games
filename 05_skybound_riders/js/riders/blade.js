@@ -1,10 +1,10 @@
-import {yoke} from './accents.js?v=r52-ar122';
+import {yoke} from './accents.js?v=r54-world';
 import { Quaternion, Vector3 } from '../../vendor/three/three.module.js';
-import { paint, sides, clamp, smooth, TAU } from './rig.js?v=r52-ar122';
-import { human, gold, silver, pearl, reach, lockRotation } from './anatomy.js?v=r52-ar122';
-import { hairDark, flowChain } from './hair.js?v=r52-ar122';
+import { paint, sides, clamp, smooth, TAU } from './rig.js?v=r54-world';
+import { human, gold, silver, pearl, reach, lockRotation } from './anatomy.js?v=r54-world';
+import { hairDark, flowChain } from './hair.js?v=r54-world';
 import { ocean, midnight, jade, silk, snow, brass, crest, ribbon, swirl,
-  longHair, mantle, waveChain } from './regalia.js?v=r52-ar122';
+  longHair, mantle, waveChain } from './regalia.js?v=r54-world';
 
 const { sin,cos,PI } = Math;
 const bladeGlow = paint(0x70ffef,.24,.22,2.2);
@@ -249,18 +249,20 @@ export function createBlade(r) {
   if(r.fitted)yoke(r,chest);
   const target=new Vector3(),pole=new Vector3();
   const bootGoals=sides.map(s=>new Quaternion().setFromAxisAngle(new Vector3(0,1,0),s<0?.077:-.55));
-  return r.build(({time,speed,turn,pitch,hit,boost,takeoff,reduced},power)=>{
+  return r.build(({time,speed,turn,pitch,hit,boost,takeoff,reduced,
+    bankLoad=0,liftLoad=0,thrust=0,pulse=0},power)=>{
     const fly=smooth(takeoff), velocity=clamp(speed/238);
     const wind=clamp(fly*.53+velocity*.39+boost*.26);
+    const drift=turn-.78*bankLoad;
     const kick=hit*(reduced?.25:1);
     const sway=reduced?0:.022*sin(time*2.37);
     base.position.y=(1-fly)*sway-.026*kick;
     base.rotation.set(-.081*boost+.029*fly+.07*kick,turn*.053,-turn*.103+kick*.18);
-    hips.position.set(.038*turn,-.126-.071*fly-.083*boost-.063*kick+sway*.39,.005);
-    chest.rotation.set(-.121-.33*wind-.233*boost+pitch*.084+.304*kick,
-      -.293-.159*turn,-turn*.241+sway,'YXZ');
+    hips.position.set(.038*turn,-.126-.071*fly-.083*boost-.063*kick+sway*.39-.042*thrust-.031*pulse,.005);
+    chest.rotation.set(-.121-.33*wind-.233*boost+pitch*.084+.304*kick-.106*thrust+.107*liftLoad,
+      -.293-.159*turn,-turn*.241+sway-.137*bankLoad,'YXZ');
     head.rotation.set(.051+.285*wind+.123*boost+pitch*.027-.152*kick,
-      .288-turn*.29+.037*sin(time),turn*.103-sway,'YXZ');
+      .288-turn*.29-.23*bankLoad+.037*sin(time),turn*.103-sway,'YXZ');
     for(let i=0;i<limbs.length;i++) {
       const {s,arm,fore,hand,thigh,shin,foot}=limbs[i];
       target.set(s*.069,r.fitted?(s<0?-.9125:-.9085):-.906,s*.231).sub(hips.position);
@@ -268,21 +270,21 @@ export function createBlade(r) {
       reach(thigh,shin,target,pole);
       lockRotation(foot,null,thigh,shin,bootGoals[i]);
       if(s<0) {
-        arm.rotation.set(-.12-.413*wind+.17*pitch,
+        arm.rotation.set(-.12-.413*wind+.17*pitch+.169*pulse,
           .07-.29*turn,-.236-.534*fly-.29*turn-.41*power+boost*.18-kick*.22,'YXZ');
-        fore.rotation.set(.356+.37*fly+.217*boost+.52*power,.17+.176*turn,-.13-.24*sway);
+        fore.rotation.set(.356+.37*fly+.217*boost+.52*power-.231*pulse,.17+.176*turn,-.13-.24*sway);
         hand.rotation.set(.228+.126*pitch,.12,.226+.27*turn);
       } else {
         arm.rotation.set(-.28-.84*wind-.213*boost-.12*pitch,
-          -.231+.214*turn,.219+.47*fly-.19*turn+kick*.43,'YXZ');
+          -.231+.214*turn,.219+.47*fly-.19*turn+kick*.43+.185*bankLoad,'YXZ');
         fore.rotation.set(.47-.203*fly,.47,.09+.33*turn);
         hand.rotation.set(.24+kick*.27,.227,-.066+.118*turn);
       }
       const {train,scarf,front}=tails[i];
-      waveChain(train,time,1.346-.985*wind-.17*power,s*(.073+.16*power),turn,wind,reduced,s*.43);
-      waveChain(scarf,time,1.053-.914*wind-.24*power,s*(.197+.24*power),turn,wind,reduced,s*1.55);
-      waveChain(front,time,1.571-.806*wind,s*.26,turn,wind,reduced,s*.97);
+      waveChain(train,time,1.346-.985*wind-.17*power+.18*liftLoad,s*(.073+.16*power),drift,wind,reduced,s*.43);
+      waveChain(scarf,time,1.053-.914*wind-.24*power+.24*liftLoad,s*(.197+.24*power),drift,wind,reduced,s*1.55);
+      waveChain(front,time,1.571-.806*wind,s*.26,drift,wind,reduced,s*.97);
     }
-    waveChain(hair,time,1.018-.862*wind+.156*boost,.055,turn,wind,reduced,.38);
+    waveChain(hair,time,1.018-.862*wind+.156*boost,.055,drift,wind,reduced,.38);
   });
 }

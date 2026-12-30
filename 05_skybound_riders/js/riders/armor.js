@@ -1,9 +1,9 @@
 import { Matrix4, Quaternion, Vector3 } from '../../vendor/three/three.module.js';
 // Aurora Striker. Six independent plasma outlets remain on the animated
 // shoulder blades, gauntlets and soles. The armour is a powered suit.
-import { paint, sides, smooth, clamp } from './rig.js?v=r52-ar122';
-import { human, carbon, ink, silver, steel } from './anatomy.js?v=r52-ar122';
-import { hairSilver, hairline, waveLock } from './hair.js?v=r52-ar122';
+import { paint, sides, smooth, clamp } from './rig.js?v=r54-world';
+import { human, carbon, ink, silver, steel } from './anatomy.js?v=r54-world';
+import { hairSilver, hairline, waveLock } from './hair.js?v=r54-world';
 
 const {sin,cos,PI}=Math;
 const titanium=paint(0xa2b5d0,.24,.82);
@@ -523,7 +523,8 @@ export function createArmor(r) {
     hand.quaternion.setFromRotationMatrix(basis.makeBasis(x,y,z))
       .premultiply(upstream.invert());
   }
-  return r.build(({time,speed,turn,pitch,hit,boost,takeoff,reduced},power)=>{
+  return r.build(({time,speed,turn,pitch,hit,boost,takeoff,reduced,
+    bankLoad=0,liftLoad=0,thrust=0,pulse=0},power)=>{
     const fly=smooth(takeoff);
     const load=clamp(speed/265);
     const tuck=clamp(.66*fly+.24*load+.19*boost);
@@ -531,26 +532,26 @@ export function createArmor(r) {
     const motion=reduced?.1:1;
     const wake=sin(fly*PI);
     const idle=sin(time*3.47)*motion;
-    const lean=-.029-.76*fly-.29*tuck-.143*boost+.109*pitch+.274*impact;
+    const lean=-.029-.76*fly-.29*tuck-.143*boost+.109*pitch+.274*impact-.109*thrust+.127*liftLoad;
     hips.position.set(turn*.071,.039*idle*(1-.83*fly)+.096*wake,.028*impact);
     hips.rotation.set(lean,-turn*.211,-turn*.157+.13*impact,'YXZ');
     chest.rotation.set(.327*fly+.015*boost+.071*impact+.018*idle,
-      -turn*.148-.145*power,-turn*.116-.131*power);
+      -turn*.148-.145*power-.176*pulse,-turn*.116-.131*power);
     head.rotation.set(-lean*.679-.043+.127*pitch-.187*impact,
-      -turn*.268+.029*idle+.125*power,turn*.147+.077*impact,'YXZ');
+      -turn*.268-.24*bankLoad+.029*idle+.125*power,turn*.147+.077*impact,'YXZ');
     for(let i=0;i<limbs.length;i++) {
       const {s,arm,fore,hand,thigh,shin,foot}=limbs[i];
-      jets[i].rotation.set(-.062-.57*fly+.095*boost-.336*impact-.081*pitch*fly,
-        s*(.083-.068*power)-.086*turn,
+      jets[i].rotation.set(-.062-.57*fly+.095*boost-.336*impact-.081*pitch*fly-.146*liftLoad,
+        s*(.083-.068*power)-.086*turn-.08*bankLoad,
         .271*turn+.178*power-s*(.255+.127*wake+.057*load+.058*boost+.141*power-.142*impact));
       // Lead with a bent gauntlet on ignition, then flare the other arm
       // into the turn. Keep the opposite leg flexed for counterbalance.
       const lead=s<0?power:0;
-      arm.rotation.set(-.213-.491*fly-.177*tuck+.13*impact+.097*s*turn+1.27*lead,
+      arm.rotation.set(-.213-.491*fly-.177*tuck+.13*impact+.097*s*turn+1.27*lead+(s<0?-.32:.16)*pulse,
         -.234*s-turn*.103,s*(.227+.447*fly-.193*boost+.119*wake+.416*power-.349*lead)+turn*.137,'YXZ');
-      fore.rotation.set(.61-.109*fly-.241*boost+.113*impact+.237*power+.401*lead,-.123*s,.191*s);
+      fore.rotation.set(.61-.109*fly-.241*boost+.113*impact+.237*power+.401*lead+(s<0?.46:0)*pulse,-.123*s,.191*s);
       vectorPalm(s,arm,fore,hand,fly);
-      thigh.rotation.set(.146+s*(.193+.082*fly-.071*tuck)+.217*wake-.123*boost+.051*idle*s+.31*(power-lead),
+      thigh.rotation.set(.146+s*(.193+.082*fly-.071*tuck)+.217*wake-.123*boost+.051*idle*s+.31*(power-lead)-.147*liftLoad,
         -.077*s,s*(.084+.084*tuck-.079*boost)+turn*.094);
       shin.rotation.set(-.293-.261*s*(1-tuck)-.073*fly+.234*boost-.24*impact-.344*(power-lead),0,0);
       foot.rotation.set(-.148+.152*tuck+.053*boost-.08*pitch,.042*s,.039*s);

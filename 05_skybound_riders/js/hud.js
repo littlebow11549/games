@@ -1,10 +1,11 @@
-import {abilities} from './abilities.js?v=r52-ar122';
-import {icon} from './icons.js?v=r52-ar122';
-import {translate} from './i18n.js?v=r52-ar122';
-import {duration} from './views.js?v=r52-ar122';
-import {items,nextView} from './config.js?v=r52-ar122';
-import {clamp,randomSeed,TAU} from './math.js?v=r52-ar122';
-import {bearing} from './goals.js?v=r52-ar122';
+import {Radar} from './atlas/radar.js?v=r54-world';
+import {abilities} from './abilities.js?v=r54-world';
+import {icon} from './icons.js?v=r54-world';
+import {translate} from './i18n.js?v=r54-world';
+import {duration} from './views.js?v=r54-world';
+import {items,nextView} from './config.js?v=r54-world';
+import {clamp} from './math.js?v=r54-world';
+import {bearing} from './goals.js?v=r54-world';
 
 // A 94-degree sweep leaves the forward sightline clear. One moving stroke,
 // one pointer and fixed sub-divisions. All units remain selectable live text.
@@ -38,7 +39,6 @@ function body(t,touch,mode){
   const key=(a,b)=>'<span><kbd>'+a+'</kbd>'+t(b)+'</span>';
   const control=(k,art)=>`<button aria-label="${t(k)}" class="touch-key ${k}" data-key="${k}">${icon(art)}<span>${t(k)}</span></button>`;
   return `<div class="winds" data-view></div>
-    <canvas class="pressure" data-ref="pressure" aria-hidden="true"></canvas>
     <div class="pulse" data-ref="pulse"></div>
     <div class="instruments">
       <div class="trip">${stat('distance','km')}${stat('altitude','m')}</div>
@@ -50,6 +50,9 @@ function body(t,touch,mode){
     <button type="button" data-do="skill" data-ref="skill" class="skill-key">
       <svg class="recharge" viewBox="0 0 52 52" fill="none" aria-hidden="true"><circle cx="26" cy="26" r="24" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" data-ref="cool"></circle></svg>
       <span data-ref="glyph"></span><b data-ref="wait"></b>${touch?'':'<kbd>F</kbd>'}
+    </button>
+    <button type="button" class="radar" data-do="chart" title="${t('chart')} (M)" aria-label="${t('chart')}">
+      <canvas width="176" height="176" data-ref="radar" aria-hidden="true"></canvas><span aria-hidden="true">N</span><i>${icon('map')}</i>
     </button>
     <div class="aim" aria-hidden="true">${icon('sight')}</div>
     <div class="signals">
@@ -85,16 +88,10 @@ export class Hud{
     root.className=this.touch?'touch':'';
     root.innerHTML=body(this.t,this.touch,mode);
     this.ui=Object.fromEntries([...root.querySelectorAll('[data-ref]')].map(el=>[el.dataset.ref,el]));
-    this.drag=this.ui.pressure.getContext('2d');
     this.flash=0;this.until=0;this.lastBuffs='';
     this.speed=-1;
-    const rand=randomSeed(152);
-    this.lines=Array.from({length:62},()=>{
-      const a=rand()*TAU;
-      return [Math.cos(a),Math.sin(a),rand(),rand()*.5+.55,rand()];
-    });
+    this.radar=new Radar(this.ui.radar);
     this.setView(settings.view||'third');
-    this.resize();
   }
   setView(view,announce=false){
     const {camera,viewName}=this.ui;
@@ -108,14 +105,6 @@ export class Hud{
     viewName.hidden=!announce;
     this.viewUntil=announce?performance.now()+1360:0;
     if(announce)document.getElementById('announce').textContent=viewName.textContent;
-  }
-  resize(){
-    // Transparent streaks need no supersampled full-size canvas on a tablet.
-    const {width,height}=this.root.parentElement.getBoundingClientRect();
-    const scale=Math.min(1,1280/width,Math.sqrt(620000/(width*height)));
-    const canvas=this.ui.pressure,w=Math.round(width*scale),h=Math.round(height*scale);
-    if(canvas.width!==w)canvas.width=w;
-    if(canvas.height!==h)canvas.height=h;
   }
   cue(event,key,f){
     if(!['seal','skill','collect','arrival','gate','hit','blocked','edge','sonic'].includes(event))return;
@@ -134,6 +123,7 @@ export class Hud{
   render(session){
     const {f,goals,encounters}=session;
     const {ui,t}=this;
+    this.radar.draw(session);
     if(this.viewUntil&&performance.now()>=this.viewUntil){ui.viewName.hidden=true;this.viewUntil=0;}
     if(this.skillId!==f.id){
       this.skillId=f.id;
@@ -207,29 +197,8 @@ export class Hud{
       put(ui.navText,t(target.key)+(target.key==='gate'?' '+(goals.index+1):'')+' · '+t(dir));
       put(ui.navMeter,meters(distance));
     }
-    this.rush(f,session.chase.wind);
-  }
-  rush(f,wind=0){
-    const {ui,drag:c}=this;
-    const reduced=this.settings.reduced;
     const glow=clamp((this.flash-f.time)*2.45);
     if(!glow)ui.pulse.style.setProperty('--flash',f.hit?'#ff4e2e':'#9cdfff');
-    ui.pulse.style.opacity=(reduced?.095:.48)*Math.max(glow,f.hit,f.boom);
-    const force=reduced?0:clamp(f.boost*.77+(f.speed-93)*.0022+.56*wind);
-    if(!force&&!this.active)return;
-    this.active=!!force;
-    const {width:w,height:h}=c.canvas;
-    c.clearRect(0,0,w,h);
-    if(!force)return;
-    c.save();c.translate(w*(.5+f.turn*.045),h*(.49-f.pitch*.06));
-    for(const [x,y,o,s,l] of this.lines){
-      const r=.32+.43*((o+f.time*s*2.6)%1);
-      const end=r+(.04+l*.21)*force;
-      const dx=x*w,dy=y*h;
-      c.beginPath();c.moveTo(dx*r,dy*r);c.lineTo(dx*end,dy*end);
-      c.strokeStyle='rgba(205,233,255,'+(.47*force*(1-s*.3)*(r-.21))+')';
-      c.lineWidth=(.76+l*.86)*h/620;c.stroke();
-    }
-    c.restore();
+    ui.pulse.style.opacity=(this.settings.reduced?.095:.48)*Math.max(glow,f.hit,f.boom);
   }
 }

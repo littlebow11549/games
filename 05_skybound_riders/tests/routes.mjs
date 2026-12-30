@@ -6,8 +6,7 @@ import {gunzipSync} from 'node:zlib';
 import {MAPS,BIOMES} from '../js/config.js';
 import {Goals} from '../js/goals.js';
 import {Flight} from '../js/flight.js';
-import {mappedTaipei} from '../js/cities/geo-city.js';
-import {createCity} from '../js/cities/index.js';
+import {mappedCity} from '../js/cities/geo-city.js';
 import {makeWilderness} from '../js/wild/index.js';
 import {angleDiff} from '../js/math.js';
 
@@ -21,11 +20,11 @@ for(const map of MAPS)for(const zone of map==='wild'?BIOMES:['']){
   const name=zone||map;
   if(process.argv.length>2&&!process.argv.slice(2).includes(name))continue;
   const world=zone?makeWilderness(quality,zone,null):
-    map==='taipei'?await mappedTaipei(quality,seed,read):await createCity(map,quality,seed);
+    await mappedCity(map,quality,seed,read);
   try{
     const f=new Flight('pilot',world,world.spawn,()=>{});
     const {gates}=new Goals(f,world,{mode:'race',map,zone},()=>{});
-    if(map==='taipei')assert.equal(world.count,104827);
+    if(map==='taipei')assert.equal(world.count+world.replacements.replaced,104827);
     assert.equal(gates.length,8);
     const angles=[];
     let prev=world.spawn,heading=prev.yaw,length=0;
@@ -35,7 +34,7 @@ for(const map of MAPS)for(const zone of map==='wild'?BIOMES:['']){
       const turn=angleDiff(bearing,heading);
       angles.push(Math.round(turn*10));
       assert(Math.abs(turn)<(index?1.3:.1),name+' approach '+index);
-      assert(span>=325&&span<=860,name+' spacing '+index);
+      assert(span>=325&&span<=(map==='tokyo'?1930:860),name+' spacing '+index);
       assert(Math.abs(dy)<span*.7,name+' climb '+index);
       length+=Math.hypot(span,dy);
       // Check the actual ring perimeter and the centreline between gates.

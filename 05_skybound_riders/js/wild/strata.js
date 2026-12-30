@@ -1,5 +1,5 @@
 import * as T from '../../vendor/three/three.module.js';
-import {clamp} from '../math.js?v=r52-ar122';
+import {clamp} from '../math.js?v=r54-world';
 
 // A periodic relief field, shared by mountains, canyon walls and the arch.
 // Pack slope in RG, the fractured surface height in B and sheltered pits in A.
@@ -93,5 +93,29 @@ vec3 escarpment(vec3 p,vec3 n,vec3 clouds,float bedding,out vec3 relief) {
   float ore=clamp(.39*clouds.g+.45*rock.b+.29*rift.b+.137*band+.083*edge-.13*ledge,0.,1.);
   float detail=(.35+rock.b*.69+rock.a*.35+.094*edge-.27*ledge+.19*rift.b)*(.43+rift.a*.62);
   return vec3(ore,detail,rock.a);
+}
+`;
+
+// Iron-rich layers run through both the ravine and its embedded boulders.
+// Keep their bedding phases continuous at the join. A second, coarser
+// projection makes the hanging flutes perpendicular to the sediment.
+export const sediment=/* glsl */`
+vec3 weatheredSandstone(vec3 p,vec3 n,vec3 detail,inout vec3 slope){
+  float strike=.66*p.x+.75*p.z;
+  vec2 axis=vec2(strike-.09*p.y,p.y+.037*p.x-.021*p.z);
+  vec4 ribs=texture2D(rockRelief,axis*vec2(.0034,.00096));
+  vec4 sheet=texture2D(rockRelief,axis*vec2(.0019,.0082)+ribs.bg*.071);
+  float fold=axis.y*.194+1.1*ribs.b+.84*sheet.b;
+  float cut=sin(fold)*.43+sin(.417*fold+.62*ribs.b)*.42+.27*sin(2.74*fold+detail.r*2.4);
+  float rust=smoothstep(.11,.84,.42*ribs.b+.71*detail.r+.39*sheet.b-.17+.28*cut);
+  float seam=(1.-smoothstep(.24,.72,sheet.a))*(1.-smoothstep(.36,.8,detail.r));
+  float flute=smoothstep(.27,.89,ribs.b+.19*sheet.b+.095*ribs.g);
+  vec3 oxide=mix(vec3(.069,.014,.01),vec3(.711,.246,.078),rust);
+  vec3 pale=vec3(.946,.533,.229)*(.73+.26*detail.g);
+  oxide=mix(oxide,pale,smoothstep(.48,.92,cut)*(.28+.41*flute));
+  float shadow=(.43+.64*flute)*(.93+.21*cut-.47*seam)*(.29+.79*detail.g);
+  vec3 facets=vec3(.66*(ribs.r-.5),sheet.g-.5,.75*(ribs.r-.5));
+  slope+=(facets-n*dot(facets,n))*.79;
+  return oxide*max(.12,shadow);
 }
 `;

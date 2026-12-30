@@ -2,7 +2,7 @@
 // channel per vertex keeps enamel, cloth and luminous inlays in one draw.
 import * as T from '../../vendor/three/three.module.js';
 
-import { riderLight, surfaceGLSL } from './surfaces.js?v=r52-ar122';
+import { riderLight, surfaceGLSL } from './surfaces.js?v=r54-world';
 
 const { abs, sin, cos, PI, sign, pow } = Math;
 export const TAU = 2 * PI;

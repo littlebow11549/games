@@ -1,10 +1,10 @@
-import {nimbus} from './accents.js?v=r52-ar122';
+import {nimbus} from './accents.js?v=r54-world';
 import { Vector3 } from '../../vendor/three/three.module.js';
-import { paint, sides, smooth, clamp, TAU } from './rig.js?v=r52-ar122';
-import { human } from './anatomy.js?v=r52-ar122';
-import { hairGold, flowChain, smoothPath } from './hair.js?v=r52-ar122';
-import { longHair, ribbon, waveChain } from './regalia.js?v=r52-ar122';
-import { wings } from './feathers.js?v=r52-ar122';
+import { paint, sides, smooth, clamp, TAU } from './rig.js?v=r54-world';
+import { human } from './anatomy.js?v=r54-world';
+import { hairGold, flowChain, smoothPath } from './hair.js?v=r54-world';
+import { longHair, ribbon, waveChain } from './regalia.js?v=r54-world';
+import { wings } from './feathers.js?v=r54-world';
 
 const {sin,cos,PI,abs}=Math;
 const blush=paint(0xffdcce,.71,0,.23);
@@ -286,7 +286,8 @@ export function createAngel(r) {
   const flap=wings(r,h);
   const veils=drapes(r,h,skirt);
   const anchor=new Vector3();
-  return r.build(({time,speed,turn,pitch,hit,boost,takeoff,reduced},power)=>{
+  return r.build(({time,speed,turn,pitch,hit,boost,takeoff,reduced,
+    bankLoad=0,liftLoad=0,thrust=0,pulse=0},power)=>{
     const fly=smooth(takeoff);
     const wind=clamp(fly*.57+clamp(speed/244)*.346+boost*.18);
     const open=smooth(clamp(takeoff*1.21));
@@ -295,22 +296,22 @@ export function createAngel(r) {
     const motion=reduced?.17:1;
     const breath=.034*sin(time*1.94)*motion;
     const step=sin(time*2.13)*motion;
-    const tilt=-.018-.302*fly-.263*boost+.21*power-.084*dive+.131*impact;
+    const tilt=-.018-.302*fly-.263*boost+.21*power-.084*dive+.131*impact-.124*thrust+.09*liftLoad;
     hips.position.set(.027*turn,-.037+breath+.059*fly-.041*impact,0);
     hips.rotation.set(tilt,-turn*.114,-turn*.117+impact*.094,'YXZ');
     chest.rotation.set(-.079*wind+.041*pitch-.12*impact+breath*.56,-turn*.113,
       -.079*turn+.051*impact);
     head.rotation.set(-tilt*.751+.018+.06*pitch-.15*impact,
-      -turn*.237+.048*sin(time*1.21),turn*.134+.073*cos(time*.936),'YXZ');
-    flap(time,turn,pitch,boost,wind,open,impact,reduced,power);
+      -turn*.237-.209*bankLoad+.048*sin(time*1.21),turn*.134+.073*cos(time*.936),'YXZ');
+    flap(time,turn,pitch,boost,wind,open,impact,reduced,power,bankLoad,liftLoad,thrust,pulse);
     for(let i=0;i<limbs.length;i++) {
       const {s,arm,fore,hand,thigh,shin,foot}=limbs[i];
       const glide=open*(1-boost*.49-dive*.29);
       arm.rotation.set(-.111-.359*wind-.116*boost+impact*.311,
-        -.074*s-turn*.227,s*(.417+.562*glide+.057*step+.46*power)+turn*.187,'YXZ');
+        -.074*s-turn*.227,s*(.417+.562*glide+.057*step+.46*power-.172*pulse)+turn*.187-.16*bankLoad,'YXZ');
       fore.rotation.set(.183+.101*glide+.171*impact,.333*s,s*.091);
       hand.rotation.set(-.146-.111*glide+.101*step,-s*.184,s*.137+turn*.122);
-      thigh.rotation.set(.089-.16*wind-s*(.079+.068*fly)+step*.042*s,
+      thigh.rotation.set(.089-.16*wind-s*(.079+.068*fly)+step*.042*s-.15*liftLoad,
         -.054*s,s*(.03+.031*wind)+turn*.041);
       shin.rotation.set(-.124-(s<0?.266*fly:.076*fly)-impact*.171+step*.049*s,0,0);
       foot.rotation.set(-.182-.784*wind-step*.114*s,0,.06*s);
@@ -319,9 +320,9 @@ export function createAngel(r) {
         .applyQuaternion(hips.quaternion).add(hips.position);
       veils[i].a.position.copy(anchor);
       waveChain(veils[i],time*.627,1.331-.952*wind,
-        s*.344,turn,wind,reduced,s*.86);
+        s*.344,turn-.61*bankLoad,wind,reduced,s*.86);
     }
-    waveChain(skirt.chain,time*.614,1.527-.314*wind,.023*sin(time*1.73)*motion,turn*.316,wind,reduced,.29);
-    waveChain(hair,time*.68,1.171-.739*wind,.016,turn*.574,wind,reduced,.58);
+    waveChain(skirt.chain,time*.614,1.527-.314*wind+.128*liftLoad,.023*sin(time*1.73)*motion,(turn-.69*bankLoad)*.316,wind,reduced,.29);
+    waveChain(hair,time*.68,1.171-.739*wind,.016,(turn-.66*bankLoad)*.574,wind,reduced,.58);
   });
 }

@@ -1,0 +1,178 @@
+/* The same artwork identifies an ability from pilot selection to cooldown. */
+.ico.insignia{display:inline-block;flex:none;vertical-align:middle;pointer-events:none;
+  background-size:500% 100%;background-position:calc(var(--cell) * 25%) center;background-repeat:no-repeat}
+.insignia.ability{background-image:url('../assets/runtime/pic/icons/skybound_riders_skill01_abilities.webp')}
+.insignia.item{background-image:url('../assets/runtime/pic/icons/skybound_riders_item01_pickups.webp')}
+#flight .skill-key{border:0;background:#05172ac2;box-shadow:0 2px 8px #020c15ba}
+.skill-key .ico.ability{position:absolute;inset:-2%;height:104%;width:104%}
+#flight .skill-key:disabled:not(.live) .ability{filter:grayscale(.65) brightness(.55)}
+.skill-key .recharge{z-index:1;filter:drop-shadow(0 1px 2px #001025)}
+.skill-key b,.skill-key kbd{z-index:2}
+#flight .skill-key.live{box-shadow:0 0 1.1em var(--tint)}
+.riders .skill-brief{position:relative;padding-left:3.6em}
+.riders .skill-brief b .ico.ability{position:absolute;left:0;top:50%;transform:translateY(-50%);width:2.9em;height:2.9em}
+.riders .skill-brief b{gap:0}
+.perks .ico.item{width:1.6em;height:1.6em}
+.power-ups .ico.item{width:1.45em;height:1.45em}
+@container frame (max-height:400px) or (max-width:365px){
+ .riders .skill-brief{padding-left:2.97em}
+ .riders .skill-brief b .ico.ability{width:2.48em;height:2.48em}
+}
+
+.maps .focus-label>div{min-width:0}
+.open-chart{position:relative;isolation:isolate;flex:none;display:flex;align-items:end;justify-content:center;
+ width:clamp(74px,5.7em,140px);height:clamp(46px,3.86em,108px);border-radius:.64em;overflow:hidden;
+ border:1px solid #d1f3ffbd;box-shadow:0 3px 12px #03112499;background:#133344}
+.open-chart img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+.open-chart:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0012220d,#0315229e 55%,#05182ae6)}
+.open-chart span{display:flex;align-items:center;justify-content:center;gap:.35em;color:white;font-weight:850;
+ font-size:.94em;line-height:1.4;padding-bottom:.45em;text-shadow:0 2px 3px #03131e}
+.open-chart .ico{color:var(--gold)}
+.open-chart:hover{border-color:var(--gold)}
+.flight-location button{display:flex;align-items:center;gap:.4em;min-height:44px;color:var(--gold);margin-block:-.4em}
+#game[data-page=maps]:has(#map-credit:not([hidden])) .maps{--bottom:max(25px,calc(20px + env(safe-area-inset-bottom)))}
+#game[data-page=maps] #map-credit,#game[data-page=chart] #map-credit{font-size:max(10px,min(2.8cqw,12px));bottom:env(safe-area-inset-bottom)}
+@container frame (orientation:portrait) and (max-width:430px){
+ .maps .focus-label{gap:.63em}
+ .maps .focus-label b{font-size:1.48em}
+ .maps .focus-label small{font-size:.8em}
+ .maps .focus-label .focus-num{font-size:2.86em}
+ .maps .focus-label>div{padding-left:.66em}
+}
+@container frame (orientation:landscape) and (max-width:940px){
+ .maps .focus-label{gap:.45em;right:4%}
+ .maps .focus-label b{font-size:1.4em}
+ .maps .focus-label small{font-size:.86em}
+ .maps .focus-label>div{padding-left:.53em}
+ .maps .focus-label .focus-num{font-size:2.65em}
+}
+@container frame (orientation:landscape) and (max-width:689px){
+ .maps .focus-label .focus-num{display:none}
+ .maps .focus-label>div{border-left:0;padding-left:0}
+}
+
+/* The survey button anchors the top-right flight controls in every camera. */
+.radar{
+  position:absolute;right:var(--radar-right);top:var(--radar-top);
+  width:var(--radar-size);aspect-ratio:1;border-radius:50%;
+  background:#051422b0;box-shadow:0 2px 10px #01122666,inset 0 0 0 1px #ecf6ffb3;
+  color:white;isolation:isolate;padding:3px;cursor:pointer
+}
+.radar canvas{display:block;width:100%;height:100%;border-radius:50%}
+.radar span,.radar i{position:absolute;display:grid;place-items:center;
+  border:1px solid #b3cfdf9e;border-radius:50%;background:#0c1c2bef;box-shadow:0 2px 5px #00152480}
+.radar span{left:50%;top:-.54em;transform:translateX(-50%);width:1.45em;height:1.45em;font:700 clamp(10px,.85em,16px)/1 var(--nums)}
+.radar i{bottom:-.12em;right:-2px;width:1.85em;height:1.85em;color:#ffcf83}
+.radar i .ico{width:1.12em;height:1.12em}
+.radar:hover,.radar:focus-visible{box-shadow:0 0 0 2px var(--gold),0 3px 15px #031322c4}
+@container frame (orientation:landscape){
+ .radar i{width:1.65em;height:1.65em}
+}
+
+/* Full-screen flight planner. The paper and the hit regions share the
+   exact same rectangle and resize when the handset turns mid-route. */
+.chart{
+ --g:max(3.7cqw,12px);--cb:max(12px,2cqh,env(safe-area-inset-bottom));
+ --unit:clamp(44px,2.98em,68px);
+ width:100%;height:100%;display:flex;flex-direction:column;background:#081724;
+ color:#edf6ff;isolation:isolate
+}
+#game:has(#map-credit:not([hidden])) .chart{--cb:calc(max(21px,1.28em) + env(safe-area-inset-bottom))}
+.chart-header{
+ flex:none;display:flex;align-items:center;gap:.8em;min-width:0;padding:max(1.7cqh,env(safe-area-inset-top)) var(--g) 1.55cqh;
+ background:linear-gradient(120deg,#122e45,#0c1d30 73%);border-bottom:var(--line);box-shadow:0 4px 18px #03102161;z-index:1
+}
+.chart-header>.tool{flex:none;background:#0514218a;border:var(--line)}
+.chart-header>div:first-of-type{flex:1;min-width:0}
+.chart-header small{display:block;color:var(--soft);font-weight:650;line-height:1.35;letter-spacing:.045em;font-size:.8em}
+.chart-header small i{font:italic 800 1.15em var(--speed);color:var(--orange);padding:0 .08em}
+.chart-header h1{font-size:1.4em;line-height:1.35;letter-spacing:.04em}
+.chart-tabs{display:flex;flex:none;padding:3px;border-radius:.67em;background:#03101e96;border:var(--line)}
+.chart-tabs button{height:max(40px,2.2em);min-width:3.7em;padding:0 .67em;text-align:center;border-radius:.54em;font-size:.89em;color:#bdd0e4}
+.chart-tabs button[aria-pressed=true]{background:#244663;color:#fff;box-shadow:inset 0 0 0 1px #95cfe64d}
+.chart-viewport{position:relative;min-height:0;min-width:0;flex:1;overflow:hidden;isolation:isolate;background:#0c2530}
+.survey{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.survey:active{cursor:grabbing}
+.survey:focus-visible{outline-offset:-2px;outline-color:#a3dfef6b}
+.map-tools,.map-north,.chart-scale,.chart-reload,.map-hint{position:absolute}
+.map-tools{right:var(--g);bottom:var(--g);display:flex;flex-direction:column;border-radius:.8em;background:#081c2df0;
+ border:1px solid #b7d9f060;box-shadow:0 4px 14px #010c17ab}
+.atlas-action{display:grid;place-items:center;color:#f5fcff;width:var(--unit);height:var(--unit);font:600 1.65em/1 var(--nums);--unit:clamp(44px,1.76em,68px)}
+.atlas-action+.atlas-action{border-top:var(--line)}
+.atlas-action .ico{width:.86em;height:.86em;color:var(--blue)}
+.atlas-action:disabled{color:#a3b7c566}
+.atlas-action:not(:disabled):hover,.chart-tabs button:hover{color:var(--gold)}
+.map-north,.chart-scale{pointer-events:none;left:var(--g);text-align:center;font:700 max(.94em,13px)/1.2 var(--nums);
+ text-shadow:0 1px 4px #030d18,0 1px 1px #030d18;filter:drop-shadow(0 1px 2px #03131e)}
+.map-north{top:var(--g);display:grid;justify-items:center}
+.chart-scale{bottom:var(--g);height:6px;border:solid #e5f0fc;border-width:0 2px 2px;white-space:nowrap;display:flex;justify-content:center;align-items:flex-end;padding-bottom:.24em}
+.chart-reload,.map-hint{top:50%;left:50%;transform:translate(-50%,-50%);color:white;display:flex;align-items:center;
+ padding:.83em 1em;background:#0b2035f5;border:var(--line);border-radius:.7em;gap:.5em;text-align:center}
+.chart-panel{
+ flex:none;padding:1.6cqh var(--g) var(--cb);display:grid;gap:1.52cqh;
+ background:linear-gradient(#10283d,#081724 65%);border-top:1px solid #a5d5ee47;box-shadow:0 -4px 20px #030d1966;z-index:1
+}
+.chart-key,.chart-key span,.chart-caption,.chart-actions,.map-fields,.map-select{display:flex;align-items:center;min-width:0}
+.chart-key{gap:1.3em;font-size:max(.82em,12px);color:#d2e4f2;justify-content:space-between}
+.chart-key span{gap:.35em;white-space:nowrap}
+.chart-key .location .ico{color:#45dffe}.chart-key .way .ico{color:#ffbc6e}
+.chart-key .loot i,.chart-key .risk i{width:.6em;height:.6em;transform:rotate(45deg);background:#96f5a6}
+.chart-key .risk i{border-radius:50%;background:#ff7372}
+.chart-key .chart-hint{color:#a2bdd3;margin-left:auto;font-weight:500}
+.map-fields{gap:.56em}
+.map-select{flex:1;position:relative;border-radius:.55em;background:#132e44;border:1px solid #6287a680}
+.map-select .ico{position:absolute;top:50%;transform:translateY(-50%);font-size:.93em;left:.74em;color:#aed6ec}
+.map-select .ico:last-child{left:auto;right:.63em;color:var(--amber);font-size:.78em}
+.map-select select{min-width:0;width:100%;height:var(--unit);padding:0 2.05em 0 2.4em;border:0;border-radius:inherit;-webkit-appearance:none;appearance:none;
+ color:#fff;font-size:.95em;background:transparent;text-overflow:ellipsis;white-space:nowrap}
+.map-select option{background:#112c44}
+.chart-caption{justify-content:space-between;gap:.8em;font-size:.96em}
+.chart-caption strong{font-weight:750;line-height:1.3;color:var(--gold)}
+.chart-caption span{font-size:.93em;white-space:nowrap;color:#cbe5f5}
+.chart-actions{gap:.85em}
+.chart-actions .button.gold{flex:1;letter-spacing:.045em;font-size:1.09em;height:clamp(48px,6.9cqh,84px)}
+.chart-actions .edge{right:.93em}
+.chart-actions [data-cmd=clear]{border:1px solid #83accc73;background:#112336;color:#d5e8f5;border-radius:.53em;
+ font-size:.92em;height:var(--unit);min-width:25%;text-align:center;padding-inline:.82em}
+@container frame (max-width:370px) or (max-height:640px){
+ .chart-header{gap:.48em}
+ .chart-header h1{font-size:1.25em}
+ .chart-tabs button{padding:0 .44em}
+ .chart-key{gap:.55em}
+ .chart-actions{gap:.53em}
+ .chart-actions .button.gold{font-size:1.02em;padding-inline:.7em;letter-spacing:0}
+ .chart-actions .edge{display:none}
+ .chart-actions [data-cmd=clear]{padding-inline:.7em}
+ .chart-panel{gap:1.29cqh}
+ .chart-caption{font-size:.91em}
+}
+@container frame (orientation:landscape){
+ .chart{--g:clamp(10px,1.6cqw,31px);display:grid;grid-template-columns:minmax(0,1fr) clamp(261px,38cqw,40em);grid-template-rows:auto minmax(0,1fr)}
+ .chart-header{grid-column:1/-1;padding:max(1.6cqh,env(safe-area-inset-top)) max(var(--g),env(safe-area-inset-right)) 1.6cqh max(var(--g),env(safe-area-inset-left))}
+ .chart-header>div:first-of-type{display:flex;align-items:center;flex-direction:row-reverse;justify-content:flex-end;gap:.82em}
+ .chart-viewport{grid-column:1}
+ .map-tools{bottom:max(var(--g),var(--cb))}
+ .map-north,.chart-scale{left:max(var(--g),env(safe-area-inset-left))}
+ .chart-panel{display:flex;flex-direction:column;justify-content:center;gap:2.1cqh;border-left:var(--line);border-top:0;
+  padding:var(--g) max(var(--g),env(safe-area-inset-right)) var(--cb) var(--g);min-height:0}
+ .chart-key{gap:.55em}
+ .chart-key .chart-hint{white-space:normal;text-align:right;font-size:.92em}
+ .map-fields{display:grid;gap:1.55cqh}
+ .chart-actions .button.gold{font-size:1.05em;padding-inline:.66em}
+ .chart-actions .edge{display:none}
+ .chart-caption{font-size:.92em}
+}
+@container frame (orientation:landscape) and (max-height:385px){
+ .chart-panel{gap:1.55cqh}
+ .chart-key .chart-hint{display:none}
+ .chart-key{justify-content:flex-start;gap:.91em}
+ .chart-header,.chart-panel{padding-top:1cqh}
+ .chart-header{padding-bottom:1cqh}
+ .chart-header .chart-tabs button{height:38px}
+}
+@container frame (orientation:landscape) and (max-height:335px){
+ .chart-panel{gap:1cqh}
+ .chart-caption{font-size:.87em}
+ .chart-key{font-size:11px}
+ .map-fields{gap:1cqh}
+}

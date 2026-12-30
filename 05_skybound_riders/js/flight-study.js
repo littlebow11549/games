@@ -1,12 +1,12 @@
-import {createRenderer,createSession} from './engine.js?v=r52-ar122';
-import {Controller} from './controls.js?v=r52-ar122';
-import {AudioBus} from './audio.js?v=r52-ar122';
-import {neutral} from './flight.js?v=r52-ar122';
-import {depart,departures} from './soar.js?v=r52-ar122';
-import {icon} from './icons.js?v=r52-ar122';
-import {nextView,VIEWS,RIDERS} from './config.js?v=r52-ar122';
-import {createStore} from './goals.js?v=r52-ar122';
-import {preferences,translate} from './i18n.js?v=r52-ar122';
+import {createRenderer,createSession} from './engine.js?v=r54-world';
+import {Controller} from './controls.js?v=r54-world';
+import {AudioBus} from './audio.js?v=r54-world';
+import {neutral} from './flight.js?v=r54-world';
+import {depart,departures} from './soar.js?v=r54-world';
+import {icon} from './icons.js?v=r54-world';
+import {nextView,VIEWS,RIDERS} from './config.js?v=r54-world';
+import {createStore} from './goals.js?v=r54-world';
+import {preferences,translate} from './i18n.js?v=r54-world';
 
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
 const streets=q.get('map')==='streets';
@@ -150,10 +150,10 @@ function resize(){
   session.resize(innerWidth,innerHeight,scaled);
   paint(0);
 }
-function paint(dt,look=0){
-  session.draw(dt,look);
+function paint(dt,look=0,phase){
+  session.draw(dt,look,phase);
   refresh();
-  if(playing())sound.update(session.f);
+  if(playing())sound.update(session.f,session.spray);
 }
 function select(i,draw=true){
   if(!session||!departures[i]||help||playing())return;
@@ -179,10 +179,10 @@ function start(){
   if(document.hidden)pause();
   else if(!frozen)frame=requestAnimationFrame(loop);
 }
-function step(seconds,input,draw=true){
+function step(seconds,input,draw=true,live=false){
   accumulator+=seconds;
   while(accumulator+1e-9>=tick){session.step(tick,input);accumulator-=tick;}
-  if(draw)paint(Math.min(seconds,.12),input.look||0);
+  if(draw)paint(Math.min(seconds,.12),input.look||0,live?accumulator/tick:undefined);
 }
 function loop(now){
   if(!playing()||frozen)return;
@@ -194,7 +194,7 @@ function loop(now){
       resizePending=false;
       session.resize(innerWidth,innerHeight,scaled);
     }
-    step(Math.min(.135,delta*.001),control.read());
+    step(Math.min(.135,delta*.001),control.read(),true,true);
   }
   catch(error){fail(error);return;}
   if(dev){durations.push(delta);if(durations.length>360)durations.shift();}

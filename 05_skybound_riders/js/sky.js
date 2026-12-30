@@ -1,6 +1,6 @@
 import * as T from '../vendor/three/three.module.js';
-import {SKY} from './config.js?v=r52-ar122';
-import {mix,hash,clamp} from './math.js?v=r52-ar122';
+import {SKY} from './config.js?v=r54-world';
+import {mix,hash,clamp} from './math.js?v=r54-world';
 
 // Seamless noise channels shared by clouds, ground, oceans and spray.
 let weatherPixels;

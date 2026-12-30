@@ -1,6 +1,6 @@
 import * as T from '../../vendor/three/three.module.js';
-import {architecture} from './architecture.js?v=r52-ar122';
-import {finish} from './materials.js?v=r52-ar122';
+import {architecture} from './architecture.js?v=r54-world';
+import {finish} from './materials.js?v=r54-world';
 
 // Arclength, rather than the road's z coordinate, sets the speed of the
 // headlight streaks. The two carriageways move in opposite directions.

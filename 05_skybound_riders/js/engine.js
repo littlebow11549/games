@@ -1,14 +1,16 @@
 import * as T from '../vendor/three/three.module.js';
-import { makeSky } from './sky.js?v=r52-ar122';
-import { makeOcean, loadTides } from './ocean.js?v=r52-ar122';
-import { airflow,senseAir } from './soar.js?v=r52-ar122';
-import { Chase } from './chase.js?v=r52-ar122';
-import { createFx } from './fx.js?v=r52-ar122';
-import { Goals } from './goals.js?v=r52-ar122';
-import { Encounters } from './encounters.js?v=r52-ar122';
-import { makeAirspace } from './airspace.js?v=r52-ar122';
-import { Flight } from './flight.js?v=r52-ar122';
-import { createRider } from './riders/index.js?v=r52-ar122';
+import {makeSpeedLines} from './velocity.js?v=r54-world';
+import { makeSky } from './sky.js?v=r54-world';
+import { makeOcean, loadTides } from './ocean.js?v=r54-world';
+import { airflow,senseAir } from './soar.js?v=r54-world';
+import { Chase } from './chase.js?v=r54-world';
+import { createFx } from './fx.js?v=r54-world';
+import { Goals } from './goals.js?v=r54-world';
+import { Encounters } from './encounters.js?v=r54-world';
+import { makeAirspace } from './airspace.js?v=r54-world';
+import { Flight } from './flight.js?v=r54-world';
+import { presentation } from './presentation.js?v=r54-world';
+import { createRider } from './riders/index.js?v=r54-world';
 
 export function createRenderer(canvas){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
@@ -32,12 +34,12 @@ export async function createSession(renderer,options,emit=()=>{},{signal,progres
   };
   const skyTask=makeSky(scene,map,quality);
   const tideTask=map==='wild'?loadTides().catch(()=>null):null;
-  const hands=import('./riders/view-arms.js?v=r52-ar122');
-  const terrain=options.streets?import('./cities/geo-city.js?v=r52-ar122').then(m=>{
-    signal?.throwIfAborted?.();return m.mappedTaipei(quality,seed,undefined,signal);
+  const hands=import('./riders/view-arms.js?v=r54-world');
+  const terrain=options.streets||options.mapped?import('./cities/geo-city.js?v=r54-world').then(m=>{
+    signal?.throwIfAborted?.();return m.mappedCity(map,quality,seed,undefined,signal);
   }):
-    map==='wild'?Promise.all([import('./wild/index.js?v=r52-ar122'),skyTask]).then(([m,sky])=>{signal?.throwIfAborted?.();return m.createWild(quality,sky,zone)}):
-    import('./cities/index.js?v=r52-ar122').then(m=>{
+    map==='wild'?Promise.all([import('./wild/index.js?v=r54-world'),skyTask]).then(([m,sky])=>{signal?.throwIfAborted?.();return m.createWild(quality,sky,zone)}):
+    import('./cities/index.js?v=r54-world').then(m=>{
       signal?.throwIfAborted?.();return m.createCity(map,quality,seed,options.soar);
     });
   const rider=createRider(id,quality,options.fitted);
@@ -65,8 +67,8 @@ export async function createSession(renderer,options,emit=()=>{},{signal,progres
   const fx=createFx(scene,rider,id,quality,world,sky.weather);
   const f=new Flight(id,world,world.spawn,emit);
   const chase=new Chase(camera,f,world);
-  if(options.streets&&!options.soar&&options.mode==='free'){
-    const {depart}=await import('./soar.js?v=r52-ar122');
+  if((options.streets||options.mapped)&&!options.soar&&options.mode==='free'){
+    const {depart}=await import('./soar.js?v=r54-world');
     depart({f,chase,options,world},options.departure);
   }
   // Distinguish sensory feedback from the Taipei free-flight controls.
@@ -74,6 +76,7 @@ export async function createSession(renderer,options,emit=()=>{},{signal,progres
   const goals=new Goals(f,world,options,emit);
   const encounters=new Encounters(options,world,emit);
   const airspace=options.soar?null:makeAirspace(scene,encounters,goals);
+  const lines=makeSpeedLines(scene);
   const previous=new T.Vector3();
   let disposed=false;
   let ratio=1;
@@ -86,17 +89,20 @@ export async function createSession(renderer,options,emit=()=>{},{signal,progres
     ratio=Math.min(devicePixelRatio,quality==='high'?1.75:1.32,
       Math.sqrt(({low:540000,medium:1250000,high:2400000})[quality]/(width*height)))*scale;
     renderer.setDrawingBufferSize(width,height,ratio);
+    lines.size(width,height);
     camera.aspect=width/height;
     camera.updateProjectionMatrix();
   }
   resize();
-  function draw(dt,look=0){
+  const display=presentation(f);
+  function draw(dt,look=0,phase){
     const {reduced}=options;
     if(disposed)return;
+    const f=display.sample(phase,dt);
     renderer.info.reset();
     rider.update({time:f.time,dt,speed:f.speed,turn:f.turn,pitch:f.pitch,boost:f.boost,hit:f.hit,
       skill:f.skillTime>0?1:0,takeoff:f.takeoff,idle:f.takeoff===0,reduced});
-    chase.update(f,rider.root,dt,reduced,look,options.view);
+    chase.update(f,rider.root,dt,reduced,look,options.view,lines.kick);
     world.update({time:f.time,x:f.x,y:f.y,z:f.z,camera,quality,reduced,dt});
     const time=reduced?f.time*.33:f.time;
     sky.update(f,time,camera);
@@ -104,16 +110,21 @@ export async function createSession(renderer,options,emit=()=>{},{signal,progres
     // In first person the body is a camera anchor, never a veil over the skyline.
     if(chase.view==='first')rider.root.visible=false;
     // Only the avatar receives dynamic shadows in the city. Skip an empty depth pass.
-    if(options.soar||options.streets)renderer.shadowMap.enabled=quality!=='low'&&rider.root.visible;
+    if(options.soar||options.streets||options.mapped)renderer.shadowMap.enabled=quality!=='low'&&rider.root.visible;
     fx.update(f,time,reduced,chase.view);
+    world.upperWake?.(f,fx.spray);
     arms.root.visible=false;
-    ocean.update(time,f,camera,renderer);
+    lines.hide();
+    ocean.update(time,f,camera,renderer,fx.spray);
+    lines.draw(f,reduced,camera,chase.view);
     if(chase.view==='first')arms.update({f,camera,reduced});
     renderer.render(scene,camera);
   }
   function step(dt,intent){
+    display.beforeStep();
     previous.set(f.x,f.y,f.z);
     f.update(dt,intent);
+    lines.step(f,intent,dt);
     if(!f.flow)senseAir(f,dt);
     if(!options.soar)encounters.update(dt,f,previous);
     goals.update(f,previous);
@@ -121,9 +132,9 @@ export async function createSession(renderer,options,emit=()=>{},{signal,progres
   function dispose(){
     if(disposed)return;
     disposed=true;
-    airspace?.dispose();arms?.dispose();fx.dispose();rider.dispose();world.dispose();ocean.dispose();sky.dispose();
+    lines.dispose();airspace?.dispose();arms?.dispose();fx.dispose();rider.dispose();world.dispose();ocean.dispose();sky.dispose();
     scene.clear();renderer.renderLists.dispose();
   }
-  return {camera,scene,sky,world,rider,arms,f,chase,goals,encounters,options,resize,step,draw,dispose,
+  return {camera,scene,sky,world,rider,arms,f,spray:fx.spray,chase,goals,encounters,options,resize,step,draw,dispose,
     review:{scene,camera,renderer,THREE:T},get ratio(){return ratio;}};
 }

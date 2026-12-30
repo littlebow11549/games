@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-29",
-  "release": "SR-R5.2",
+  "date": "2026-12-30",
+  "release": "SR-R5.4",
   "ticket": "AR-SR01",
   "generator": "OpenAI ImageGen",
   "paths": "repository relative",
@@ -227,6 +227,296 @@
         1536,
         1024
       ]
+    },
+    {
+      "id": "atlas01_taipei",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas01_taipei.png",
+      "sha256": "37650f462df2687fb619a916109e63d8ded89cd2cc9efb672bd28bfe09c1ca48",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas01_taipei.webp",
+      "generator": "tools/atlas/city.mjs",
+      "credit": "© OpenStreetMap contributors, Geofabrik. ODbL 1.0. Mapzen Terrain Tiles, USGS SRTM.",
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js"
+    },
+    {
+      "id": "atlas02_shanghai",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas02_shanghai.png",
+      "sha256": "5b38c29fccb4ba492387bc10726e3564f80d8883909b8f626074869e48eb5137",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas02_shanghai.webp",
+      "generator": "tools/atlas/city.mjs",
+      "credit": "© OpenStreetMap contributors, Geofabrik. ODbL 1.0. Mapzen Terrain Tiles, USGS SRTM.",
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js"
+    },
+    {
+      "id": "atlas03_tokyo",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas03_tokyo.png",
+      "sha256": "45a8b2e2f485a0f3c43317050758bd5afc91c857915cb46e2c2bd6e7ad6b608e",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas03_tokyo.webp",
+      "generator": "tools/atlas/city.mjs",
+      "credit": "© OpenStreetMap contributors, Geofabrik. ODbL 1.0. Mapzen Terrain Tiles, USGS SRTM.",
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js"
+    },
+    {
+      "id": "atlas04_hollywood",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas04_hollywood.png",
+      "sha256": "133c5c68b22b68c5301ab52d57205174cb50cd6d388376cc0c6c6f696ffedfa1",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas04_hollywood.webp",
+      "generator": "tools/atlas/city.mjs",
+      "credit": "© OpenStreetMap contributors, Geofabrik. ODbL 1.0. Mapzen Terrain Tiles, USGS SRTM.",
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js"
+    },
+    {
+      "id": "atlas05_taipei_core",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas05_taipei_core.png",
+      "sha256": "add290fcff11dfd88070a16f57d353e7a0e9454369e8d2da20dd72a94fcb326e",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas05_taipei_core.webp",
+      "generator": "tools/atlas/city.mjs",
+      "credit": "© OpenStreetMap contributors, Geofabrik. ODbL 1.0. Mapzen Terrain Tiles, USGS SRTM.",
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js"
+    },
+    {
+      "id": "atlas05_taipei_core_mini",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas05_taipei_core_mini.png",
+      "sha256": "6f5c0b3d195d21a77ecd9121a48c448d03888bc737887c3efa481aeff2d9d252",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas05_taipei_core_mini.webp",
+      "generator": "tools/atlas/tiles.mjs",
+      "credit": "© OpenStreetMap contributors, Geofabrik. ODbL 1.0. Mapzen Terrain Tiles, USGS SRTM.",
+      "consumer": "05_skybound_riders/js/views.js"
+    },
+    {
+      "id": "atlas06_shanghai_core",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas06_shanghai_core.png",
+      "sha256": "83827652c67505a714a90ddba6c63b3c5449e73b9060c46cd8d4f1393c6928ef",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas06_shanghai_core.webp",
+      "generator": "tools/atlas/city.mjs",
+      "credit": "© OpenStreetMap contributors, Geofabrik. ODbL 1.0. Mapzen Terrain Tiles, USGS SRTM.",
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js"
+    },
+    {
+      "id": "atlas06_shanghai_core_mini",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas06_shanghai_core_mini.png",
+      "sha256": "7975eb54f3ab4a2a01086e890b81c8654669f69efead0e7b992eda7c7f181b6b",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas06_shanghai_core_mini.webp",
+      "generator": "tools/atlas/tiles.mjs",
+      "credit": "© OpenStreetMap contributors, Geofabrik. ODbL 1.0. Mapzen Terrain Tiles, USGS SRTM.",
+      "consumer": "05_skybound_riders/js/views.js"
+    },
+    {
+      "id": "atlas07_tokyo_core",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas07_tokyo_core.png",
+      "sha256": "f9e228074ad3196f0ee7ff84522a530d793cb6366c8bf1a93cd12271d86035d2",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas07_tokyo_core.webp",
+      "generator": "tools/atlas/city.mjs",
+      "credit": "© OpenStreetMap contributors, Geofabrik. ODbL 1.0. Mapzen Terrain Tiles, USGS SRTM.",
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js"
+    },
+    {
+      "id": "atlas07_tokyo_core_mini",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas07_tokyo_core_mini.png",
+      "sha256": "5d1676a055adb40e515fd0dbf9b9d3c6860e04cb46bb3ebc341c04e8efc53bc3",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas07_tokyo_core_mini.webp",
+      "generator": "tools/atlas/tiles.mjs",
+      "credit": "© OpenStreetMap contributors, Geofabrik. ODbL 1.0. Mapzen Terrain Tiles, USGS SRTM.",
+      "consumer": "05_skybound_riders/js/views.js"
+    },
+    {
+      "id": "atlas08_hollywood_core",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas08_hollywood_core.png",
+      "sha256": "ff885d3477968f4a7e0ba44806611435cde460c6c11278427e8d2f6d1291c67e",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas08_hollywood_core.webp",
+      "generator": "tools/atlas/city.mjs",
+      "credit": "© OpenStreetMap contributors, Geofabrik. ODbL 1.0. Mapzen Terrain Tiles, USGS SRTM.",
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js"
+    },
+    {
+      "id": "atlas08_hollywood_core_mini",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas08_hollywood_core_mini.png",
+      "sha256": "3e0124f3ab9390720380abac0a05e22910036465e5e8f950a687d91d3be020ca",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas08_hollywood_core_mini.webp",
+      "generator": "tools/atlas/tiles.mjs",
+      "credit": "© OpenStreetMap contributors, Geofabrik. ODbL 1.0. Mapzen Terrain Tiles, USGS SRTM.",
+      "consumer": "05_skybound_riders/js/views.js"
+    },
+    {
+      "id": "atlas09_wild",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas09_wild.png",
+      "sha256": "a112d7b046121ac577221bd2bcb8a3fc2e7ae4e2b035e6f7a98c8b135820ca63",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas09_wild.webp",
+      "generator": "tools/atlas/wild.mjs, tools/atlas/wild-chart.py",
+      "credit": "遊戲地形測繪",
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js"
+    },
+    {
+      "id": "atlas10_dunes",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas10_dunes.png",
+      "sha256": "71e1089e62a8b04908eb6123285b21517d11336a3fd78b6610dfc45a15352b99",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas10_dunes.webp",
+      "generator": "tools/atlas/wild.mjs, tools/atlas/wild-chart.py",
+      "credit": "遊戲地形測繪",
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js"
+    },
+    {
+      "id": "atlas10_dunes_mini",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas10_dunes_mini.png",
+      "sha256": "8243cb498767f5535f8c66e92ec0835e848f91cc728548d7fb52d3688ad7600a",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas10_dunes_mini.webp",
+      "generator": "tools/atlas/tiles.mjs",
+      "credit": "遊戲地形測繪",
+      "consumer": "05_skybound_riders/js/views.js"
+    },
+    {
+      "id": "atlas11_grove",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas11_grove.png",
+      "sha256": "fef04df37d119e6feb9c469a0a34dbaf76595715819ea7ab69833577af644260",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas11_grove.webp",
+      "generator": "tools/atlas/wild.mjs, tools/atlas/wild-chart.py",
+      "credit": "遊戲地形測繪",
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js"
+    },
+    {
+      "id": "atlas11_grove_mini",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas11_grove_mini.png",
+      "sha256": "cf0f5ea32a524befcf1f8248989c739b62e63b8fdbc78808edcbdcdff4e12d21",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas11_grove_mini.webp",
+      "generator": "tools/atlas/tiles.mjs",
+      "credit": "遊戲地形測繪",
+      "consumer": "05_skybound_riders/js/views.js"
+    },
+    {
+      "id": "atlas12_cascade",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas12_cascade.png",
+      "sha256": "754e292c230e2831b541ca5aa44c094b3b1b363f8754e08ce030d86ad1a571d0",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas12_cascade.webp",
+      "generator": "tools/atlas/wild.mjs, tools/atlas/wild-chart.py",
+      "credit": "遊戲地形測繪",
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js"
+    },
+    {
+      "id": "atlas12_cascade_mini",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas12_cascade_mini.png",
+      "sha256": "0436bb6342eec906d2c5c4a16c8aad7ab385c57b8b43d1d6a4d0395665d80831",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas12_cascade_mini.webp",
+      "generator": "tools/atlas/tiles.mjs",
+      "credit": "遊戲地形測繪",
+      "consumer": "05_skybound_riders/js/views.js"
+    },
+    {
+      "id": "atlas13_frost",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas13_frost.png",
+      "sha256": "36950d8c914013974616d99d4370712da1a4051ed06514f2c165a9a6ed05bbe0",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas13_frost.webp",
+      "generator": "tools/atlas/wild.mjs, tools/atlas/wild-chart.py",
+      "credit": "遊戲地形測繪",
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js"
+    },
+    {
+      "id": "atlas13_frost_mini",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas13_frost_mini.png",
+      "sha256": "1bc7401ba2177585da1bba222166536a54c5bf5158595424d43c772f77b8231a",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas13_frost_mini.webp",
+      "generator": "tools/atlas/tiles.mjs",
+      "credit": "遊戲地形測繪",
+      "consumer": "05_skybound_riders/js/views.js"
+    },
+    {
+      "id": "atlas14_canyon",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas14_canyon.png",
+      "sha256": "e1d3c1293c629fad3f567e3483d90b00477a9e8eeeea1f606d1c6a7145e2e99c",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas14_canyon.webp",
+      "generator": "tools/atlas/wild.mjs, tools/atlas/wild-chart.py",
+      "credit": "遊戲地形測繪",
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js"
+    },
+    {
+      "id": "atlas14_canyon_mini",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas14_canyon_mini.png",
+      "sha256": "e5c24d9fdf1e42d6ebed7e5b26aa5ca336ba34388970bde3288741c62920dfcb",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas14_canyon_mini.webp",
+      "generator": "tools/atlas/tiles.mjs",
+      "credit": "遊戲地形測繪",
+      "consumer": "05_skybound_riders/js/views.js"
+    },
+    {
+      "id": "atlas15_isles",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas15_isles.png",
+      "sha256": "2cf9cad058b80efc90297ce5ce96c7bb944663800210c041854f1a41ab53e11d",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas15_isles.webp",
+      "generator": "tools/atlas/wild.mjs, tools/atlas/wild-chart.py",
+      "credit": "遊戲地形測繪",
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js"
+    },
+    {
+      "id": "atlas15_isles_mini",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas15_isles_mini.png",
+      "sha256": "c1cfa4103c38cb5f5406cfe016b6fa10a34f0bb1dde33b206d1b4b24f08ecc0d",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas15_isles_mini.webp",
+      "generator": "tools/atlas/tiles.mjs",
+      "credit": "遊戲地形測繪",
+      "consumer": "05_skybound_riders/js/views.js"
+    },
+    {
+      "id": "atlas16_shore",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas16_shore.png",
+      "sha256": "d2076d0d9b6ef6cb87a304144ed1bbd7f9038b08b2c06ccdbadb49fcc4e89bbe",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas16_shore.webp",
+      "generator": "tools/atlas/wild.mjs, tools/atlas/wild-chart.py",
+      "credit": "遊戲地形測繪",
+      "consumer": "05_skybound_riders/js/atlas/chart.js / 05_skybound_riders/js/atlas/radar.js"
+    },
+    {
+      "id": "atlas16_shore_mini",
+      "ticket": "AR-SR15",
+      "path": "05_skybound_riders/assets/source/pic/atlas/skybound_riders_atlas16_shore_mini.png",
+      "sha256": "fe43bf04d9b408e1ec3b43ddd66e2deefe77663b0128476f58caac9265e692c6",
+      "runtime": "05_skybound_riders/assets/runtime/pic/atlas/skybound_riders_atlas16_shore_mini.webp",
+      "generator": "tools/atlas/tiles.mjs",
+      "credit": "遊戲地形測繪",
+      "consumer": "05_skybound_riders/js/views.js"
+    },
+    {
+      "id": "item01_pickups",
+      "ticket": "AR-SR16A",
+      "path": "05_skybound_riders/assets/source/pic/icons/skybound_riders_item01_pickups.png",
+      "sha256": "3200cb77f6ac64ab3ad1ee0ede133b4e07f5a04b1ef1d546ce34a37e21770473",
+      "runtime": "05_skybound_riders/assets/runtime/pic/icons/skybound_riders_item01_pickups.webp",
+      "generator": "tools/icons/render.cjs",
+      "credit": "自製遊戲操作圖示",
+      "consumer": "05_skybound_riders/js/icons.js"
+    },
+    {
+      "id": "skill01_abilities",
+      "ticket": "AR-SR16A",
+      "path": "05_skybound_riders/assets/source/pic/icons/skybound_riders_skill01_abilities.png",
+      "sha256": "fa60eca9586738a32220e1ac2a3e5a32103e440ec34b9e73216595dcb69dfa99",
+      "runtime": "05_skybound_riders/assets/runtime/pic/icons/skybound_riders_skill01_abilities.webp",
+      "generator": "tools/icons/render.cjs",
+      "credit": "自製遊戲操作圖示",
+      "consumer": "05_skybound_riders/js/icons.js"
     }
   ],
   "superseded": [
@@ -289,6 +579,61 @@
       "consumer": "05_skybound_riders/js/audio.js",
       "runtime": "05_skybound_riders/assets/runtime/audio/sfx/skybound_riders_sfx02_boom.wav",
       "edit": "PCM 原樣"
+    },
+    {
+      "generator": "OpenAI Sound",
+      "description": "持續掠水。無音樂、無語音。",
+      "seconds": 5.6,
+      "path": "05_skybound_riders/assets/source/sfx/skybound_riders_sfx03_spray.wav",
+      "sha256": "1cb7ec9facc7e694c38d49fd34439d88be14c12df949220fa7307457c7fe959e",
+      "runtime": "05_skybound_riders/assets/runtime/audio/sfx/skybound_riders_sfx03_spray.wav",
+      "deliverySeconds": 4.92,
+      "consumer": "05_skybound_riders/js/surf-audio.js",
+      "edit": "tools/shore-audio.py"
+    },
+    {
+      "generator": "OpenAI Sound",
+      "description": "撞水瞬間。無音樂、無語音。",
+      "seconds": 2.3,
+      "path": "05_skybound_riders/assets/source/sfx/skybound_riders_sfx04_splash.wav",
+      "sha256": "1c0f2a4c602065f60aa901a41466813f37aa980e0053077a56cb711df8c10d0b",
+      "runtime": "05_skybound_riders/assets/runtime/audio/sfx/skybound_riders_sfx04_splash.wav",
+      "deliverySeconds": 1.8,
+      "consumer": "05_skybound_riders/js/surf-audio.js",
+      "edit": "tools/shore-audio.py"
+    },
+    {
+      "generator": "OpenAI Sound",
+      "description": "遊戲成品導航語音。各句與用途見 assets/records/navigation-voice.json。",
+      "seconds": 28.365,
+      "path": "05_skybound_riders/assets/source/sfx/skybound_riders_sfx05_zh.wav",
+      "sha256": "5573357b2e7202fd97dee9060963ad4bd9fee5efe8fcd51201a5c90b0cb61d0c",
+      "runtime": "05_skybound_riders/assets/runtime/audio/sfx/skybound_riders_sfx05_zh.mp3",
+      "deliverySeconds": 28.365,
+      "consumer": "05_skybound_riders/js/navigator.js",
+      "edit": "剪輯、濾波、逐句電平校正、單聲道 48k、MP3 VBR q2。"
+    },
+    {
+      "generator": "OpenAI Sound",
+      "description": "遊戲成品導航語音。各句與用途見 assets/records/navigation-voice.json。",
+      "seconds": 25.23,
+      "path": "05_skybound_riders/assets/source/sfx/skybound_riders_sfx06_en.wav",
+      "sha256": "eb3f68f895e471dddc88bf219c68627c148cc201c00a0d98e53420e7a9247ac4",
+      "runtime": "05_skybound_riders/assets/runtime/audio/sfx/skybound_riders_sfx06_en.mp3",
+      "deliverySeconds": 25.23,
+      "consumer": "05_skybound_riders/js/navigator.js",
+      "edit": "剪輯、濾波、逐句電平校正、單聲道 48k、MP3 VBR q2。"
+    },
+    {
+      "generator": "OpenAI Sound",
+      "description": "遊戲成品導航語音。各句與用途見 assets/records/navigation-voice.json。",
+      "seconds": 32.54,
+      "path": "05_skybound_riders/assets/source/sfx/skybound_riders_sfx07_ja.wav",
+      "sha256": "ad68880427103937dfd575866dc5109f1474daaa00ab2c0fc938b2b3de9d0d68",
+      "runtime": "05_skybound_riders/assets/runtime/audio/sfx/skybound_riders_sfx07_ja.mp3",
+      "deliverySeconds": 32.54,
+      "consumer": "05_skybound_riders/js/navigator.js",
+      "edit": "剪輯、濾波、逐句電平校正、單聲道 48k、MP3 VBR q2。"
     }
   ]
 }

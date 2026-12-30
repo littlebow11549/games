@@ -15,9 +15,9 @@ const sizes=[[320,568],[350,700],[351,720],[360,800],[375,667],[390,844],[412,91
   for(const [width,height] of sizes){
    await p.setViewportSize({width,height});
    const result=await p.evaluate(async()=>{
-    const {screen}=await import('./js/views.js?v=r52-ar122');
-    const {translate}=await import('./js/i18n.js?v=r52-ar122');
-    const {RIDERS}=await import('./js/config.js?v=r52-ar122');
+    const {screen}=await import('./js/views.js?v=r54-world');
+    const {translate}=await import('./js/i18n.js?v=r54-world');
+    const {RIDERS}=await import('./js/config.js?v=r54-world');
     const menu=document.querySelector('#menu'),problems=[];
     let n=0;
     for(const lang of ['zh-Hant','en','ja']){

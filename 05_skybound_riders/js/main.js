@@ -1,14 +1,17 @@
-import {watchViewport} from './viewport.js?v=r52-upright';
-import {FramePacer} from './pacing.js?v=r52-ar122';
-import {sealsKey} from './feats.js?v=r52-ar122';
-import {screen} from './views.js?v=r52-ar122';
-import {translate,preferences} from './i18n.js?v=r52-ar122';
-import {PREFS_KEY,nextView,RIDERS,VIEWS} from './config.js?v=r52-ar122';
-import {createStore,saveFlight,records} from './goals.js?v=r52-ar122';
-import {Controller} from './controls.js?v=r52-upright';
-import {neutral} from './flight.js?v=r52-ar122';
-import {Hud} from './hud.js?v=r52-upright';
-import {AudioBus} from './audio.js?v=r52-ar122';
+import {watchViewport} from './viewport.js?v=r54-world';
+import {prefetchStart} from './atlas/surface.js?v=r54-world';
+import {openChart} from './atlas/chart.js?v=r54-world';
+import {discovery,tourFor,localKey} from './atlas/catalog.js?v=r54-world';
+import {FramePacer} from './pacing.js?v=r54-world';
+import {sealsKey} from './feats.js?v=r54-world';
+import {screen} from './views.js?v=r54-world';
+import {translate,preferences} from './i18n.js?v=r54-world';
+import {PREFS_KEY,nextView,RIDERS,VIEWS} from './config.js?v=r54-world';
+import {createStore,saveFlight,records} from './goals.js?v=r54-world';
+import {Controller} from './controls.js?v=r54-world';
+import {neutral} from './flight.js?v=r54-world';
+import {Hud} from './hud.js?v=r54-world';
+import {AudioBus} from './audio.js?v=r54-world';
 
 const app=document.querySelector('#game');
 const menu=document.querySelector('#menu');
@@ -29,12 +32,12 @@ const pick={mode:'free',id:RIDERS.includes(savedRider)?savedRider:'blade',
 const credit=document.querySelector('#map-credit');
 const dataLink=document.querySelector('#map-data');
 credit.addEventListener('click',()=>{if(playing())pause();});
-const state={page:'intro',settings,storage,pick,session:null,dev,result:null,waypoint:'',tab:'free'};
+const state={page:'intro',settings,storage,pick,session:null,dev,result:null,waypoint:'',plan:'',tab:'free'};
 const sound=new AudioBus(settings);
 const playing=()=>state.page==='flight'&&!!state.session;
 const controller=new Controller(flight,playing,pause);
 const tick=1/90;
-let renderer,hud,studio;
+let renderer,hud,studio,chart,chartOrigin;
 const pacer=new FramePacer();
 let frame=0,buffer=0;
 let frozen=false,epoch=0,pending;
@@ -50,7 +53,7 @@ async function inspectRider(room){
   // A quick Back while the modules or atlases are downloading must not
   // resurrect the old rider, or gain ownership of a live flight.
   try{
-    const [{createRenderer},{openStudio}]=await Promise.all([import('./engine.js?v=r52-upright'),import('./studio.js?v=r52-upright')]);
+    const [{createRenderer},{openStudio}]=await Promise.all([import('./engine.js?v=r54-world'),import('./studio.js?v=r54-world')]);
     if(!room.isConnected)return;
     renderer??=createRenderer(canvas);
     studio=openStudio(renderer,room,pick.id,settings,fitted);
@@ -62,7 +65,37 @@ async function inspectRider(room){
     room.querySelector('.studio-wait').textContent=translate(settings.lang,'studioError');
   }
 }
+function setGuide(value,area=pick){
+  const {goals}=state.session;
+  if(value==='tour')goals.follow(tourFor(area),localKey(area));
+  else goals.navigate(value,discovery[pick.map]);
+  state.waypoint=goals.waypoint?.key||'';
+  if(hud)hud.radar.last=-1;
+}
+function viewChart(){
+  if(!['maps','flight','pause'].includes(state.page))return;
+  chartOrigin=state.page;
+  if(playing())pause();
+  show('chart');
+}
+function closeChart(decision){
+  if(decision){
+    if(!state.session){
+      pick.departure=decision.departure;pick.zone=decision.zone;
+      state.plan=decision.plan;
+    }else if(pick.mode==='free'){
+      setGuide(decision.plan,decision);
+      state.session.sayGuide=!!decision.plan;
+    }
+  }
+  if(chartOrigin==='flight')resume();
+  else{
+    show(chartOrigin);
+    menu.querySelector('[data-do=chart]')?.focus({preventScroll:true});
+  }
+}
 function paint(){
+  chart?.dispose();chart=null;
   if(studio){studio.dispose();studio=null;}
   const {page,session}=state;
   app.classList.toggle('flying',!!session && page!=='loading');
@@ -71,18 +104,20 @@ function paint(){
   document.documentElement.classList.toggle('reduced',settings.reduced);
   document.title=translate(settings.lang,'title')+' · SKYBOUND RIDERS';
   flight.hidden=!playing();
-  credit.hidden=!session?.options.streets;
+  credit.hidden=!(session?.options.mapped||(['maps','chart'].includes(page)&&pick.map!=='wild'));
   if(!credit.hidden){
-    dataLink.href='./flight/data.html?lang='+settings.lang;
+    dataLink.href='./flight/data.html?lang='+settings.lang+'#'+pick.map;
     dataLink.textContent=settings.lang==='ja'?'地図データ':settings.lang==='en'?'Map data':'圖資下載';
   }
   menu.innerHTML=screen(state);
+  if(page==='chart')chart=openChart(menu,state,closeChart);
   if(page==='studio'){
     menu.querySelector('.orbit-space').focus({preventScroll:true});
     inspectRider(menu.querySelector('.studio'));
   }
 }
 function show(page){
+  if(state.page==='result'&&page!=='result')sound.voice?.stop();
   state.page=page;
   paint();
 }
@@ -91,6 +126,7 @@ function dialog(page){
   show(page);
 }
 function back(){
+  if(state.page==='chart'){closeChart();return;}
   if(state.page==='loading')changeScene();
   else if(state.page==='pause')resume();
   else if(['settings','help','studio','board'].includes(state.page)){
@@ -116,10 +152,11 @@ function updateUi(e){
   const k=el.dataset.pref;
   if(!k)return;
   const value=el.value;
-  if(k==='departure'){pick.departure=Number(value);paint();return;}
-  if(k==='zone'){pick.zone=value;paint();return;}
+  if(k==='departure'){state.plan='';pick.departure=Number(value);paint();return;}
+  if(k==='zone'){state.plan='';pick.zone=value;paint();return;}
   if(k==='waypoint'){
-    state.waypoint=value;state.session.goals.navigate(value);
+    setGuide(value);
+    state.session.sayGuide=!!value;
     return;
   }
   if(k==='volume'){
@@ -128,6 +165,7 @@ function updateUi(e){
   }
   if(k==='fps')settings.fps=Number(value);
   else if(k==='lang'||k==='quality'||k==='view')settings[k]=value;
+  if(k==='lang')sound.voice?.refresh();
   save();paint();
 }
 app.addEventListener('change',updateUi);
@@ -153,11 +191,13 @@ app.addEventListener('click',e=>{
     case 'exit':location.assign('../?game=skybound-riders');break;
     case 'riders':case 'modes':case 'maps':show(act);break;
     case 'studio':dialog('studio');break;
+    case 'chart':viewChart();break;
     case 'pose':studio?.pose(id);break;
     case 'inspect':studio?.inspect();break;
     case 'settings':dialog('settings');break;
     case 'controls':dialog('help');break;
     case 'motion':settings.reduced=!settings.reduced;save();paint();break;
+    case 'voice':settings.voice=!settings.voice;sound.refresh();save();paint();break;
     case 'sound':settings.audio=!settings.audio;sound.refresh();sound.play('ui');save();paint();break;
     case 'full':
       (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});
@@ -165,11 +205,11 @@ app.addEventListener('click',e=>{
     case 'ranking':state.board=records(storage);state.tab=pick.mode;dialog('board');break;
     case 'mode':
       if(id==='rank'){state.board=records(storage);state.tab=pick.mode;dialog('board');}
-      else{pick.mode=id;show('riders');}
+      else{state.plan='';pick.mode=id;show('riders');}
       break;
     case 'tab':state.tab=id;paint();break;
     case 'select':
-      if(state.page==='maps')pick.map=id;else pick.id=id;
+      if(state.page==='maps'){if(pick.map!==id){state.plan='';pick.departure=id==='taipei'?1:0;}pick.map=id;}else pick.id=id;
       paint();
       if(e.detail===0)menu.querySelector('.selected')?.focus();
       break;
@@ -183,10 +223,14 @@ app.addEventListener('click',e=>{
 });
 // The gallery and live session own their camera during a viewport change.
 document.addEventListener('fullscreenchange',()=>{
-  if(!playing()&&state.page!=='studio'&&state.page!=='loading')paint();
+  if(!playing()&&state.page!=='studio'&&state.page!=='chart'&&state.page!=='loading')paint();
 });
 window.addEventListener('keydown',e=>{
   if(e.defaultPrevented || e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.code==='KeyM'&&!e.target.closest('select,input')){
+    if(state.page==='chart')closeChart();else viewChart();
+    return;
+  }
   if(playing()&&e.code==='KeyF'){e.preventDefault();state.session.f.castSkill();return;}
   if(playing()&&e.code==='KeyV'){e.preventDefault();switchCamera();return;}
   if(state.page==='intro'&&(e.code==='Space'||e.code==='Enter')){
@@ -212,14 +256,13 @@ function emit(event,key){
     const saved=storage.read(sealsKey,{});
     storage.write(sealsKey,{...saved,[key]:true});
   }
-  sound.play(event,key);
-  if(event==='arrival')state.waypoint='';
+  sound.play(event,key,state.session?.goals);
+  if(event==='arrival')state.waypoint=state.session?.goals.waypoint?.key||'';
   if(hud&&state.session)hud.cue(event,key,state.session.f);
 }
 function resize(){
   if(!state.session)return;
   state.session.resize(undefined,undefined,pacer.scale);
-  hud?.resize();
   if(!playing()||frozen)draw(0,0);
 }
 function scheduleResize(){
@@ -258,6 +301,7 @@ function resume(){
   show('flight');
   hud.render(s);
   if(document.hidden){pause();return;}
+  if(s.sayGuide){s.sayGuide=false;sound.voice?.say('navigate',true);}
   if(!frozen)frame=requestAnimationFrame(loop);
 }
 function changeScene(){dispose();show('maps');}
@@ -267,6 +311,7 @@ function finish(){
   state.result=goals.report(f);
   state.best=saveFlight(storage,state.result);
   dispose();show('result');
+  if(goals.end&&!document.hidden)sound.voice?.say(goals.end==='success'?'success':'failed');
 }
 function dispose(){
   epoch++;
@@ -283,10 +328,11 @@ async function launch(){
   pending=new AbortController();
   const {signal}=pending;
   sound.preload();
-  const options={...pick,fitted,streets:pick.map==='taipei',view:settings.view,quality:settings.quality,reduced:settings.reduced,
+  const options={...pick,fitted,mapped:pick.map!=='wild',streets:pick.map==='taipei',view:settings.view,quality:settings.quality,reduced:settings.reduced,
     seed:dev?45291:crypto.getRandomValues(new Uint32Array(1))[0]};
   try{
-    const js=import('./engine.js?v=r52-upright');
+    const js=import('./engine.js?v=r54-world');
+    prefetchStart(options);
     await nextFrame();await nextFrame();
     const {createRenderer,createSession}=await js;
     if(id!==epoch)return;
@@ -301,6 +347,7 @@ async function launch(){
     if(id!==epoch){s.dispose();return;}
     pending=null;
     state.session=s;
+    if(pick.mode==='free'&&state.plan)setGuide(state.plan);
     storage.write(riderKey,options.id);
     if(dev)window.review3D=s.review;
     totalFrames=0;state.frameStats='';
@@ -333,10 +380,10 @@ function advance(seconds,input){
     if(s.goals.end)break;
   }
 }
-function draw(dt,look){
+function draw(dt,look,phase){
   const s=state.session;
-  s.draw(dt,look);hud?.render(s);
-  if(playing())sound.update(s.f);
+  s.draw(dt,look,phase);hud?.render(s);
+  if(playing())sound.update(s.f,s.spray);
 }
 function loop(now){
   if(!playing()||frozen)return;
@@ -347,7 +394,8 @@ function loop(now){
   try{
     if(resizePending){resize();resizePending=false;}
     const intent=controller.read();
-    advance(dt,intent);draw(dt,intent.look);
+    advance(dt,intent);
+    draw(dt,intent.look,state.session.goals.end?undefined:buffer/tick);
     if(state.session.goals.end){finish();return;}
   }catch(err){failure(err);return;}
   if(diagnostics)timings[totalFrames++%timings.length]=delta;
@@ -382,6 +430,9 @@ if(dev){
     },
     async fly(options){
       if(!frozen||state.page==='loading')throw Error('Freeze before selecting an airspace');
+      state.plan='';
+      if(options.map&&options.map!==pick.map)pick.departure=options.map==='taipei'?1:0;
+      if(Number.isInteger(options.departure))pick.departure=options.departure;
       for(const k of ['id','map','zone','mode'])if(options[k])pick[k]=options[k];
       for(const k of ['quality','reduced','view'])if(options[k]!=null)settings[k]=options[k];
       await launch();

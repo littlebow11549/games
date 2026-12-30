@@ -1,5 +1,6 @@
 import * as T from '../vendor/three/three.module.js';
-import {clamp,randomSeed,smooth,TAU} from './math.js?v=r52-ar122';
+import {clamp,randomSeed,TAU} from './math.js?v=r54-world';
+import {makeSandWake} from './wild/sand-wake.js?v=r54-world';
 
 function quill(){
   const pts=[],hues=[],idx=[];
@@ -39,47 +40,7 @@ export function makeWake(root,id,quality,world,weather){
     orbits.instanceMatrix.setUsage(T.DynamicDrawUsage);
     root.add(orbits);
   }
-  // A pair of expanding vortices over sand or open water. View-space particles
-  // stay attached to the ground instead of banking with the engines.
-  const count=low?24:51;
-  const slots=new T.BufferGeometry();
-  const clouds=new T.BufferAttribute(new Float32Array(count*3),3);
-  const samples=Array.from({length:count},()=>[rnd(),rnd(),rnd(),rnd()]);
-  slots.setAttribute('position',clouds);
-  const scale=new T.BufferAttribute(new Float32Array(count*2),2);
-  slots.setAttribute('sizeAndOpacity',scale);
-  const uniforms={weather:{value:weather},size:{value:0},sand:{value:0},time:{value:0}};
-  const dust=new T.Points(slots,new T.ShaderMaterial({
-    uniforms,transparent:true,depthWrite:false,
-    vertexShader:`
-      uniform float size;
-      attribute vec2 sizeAndOpacity;
-      varying float alpha;
-      varying float seed;
-      void main(){
-        vec4 p=modelViewMatrix*vec4(position,1.);
-        seed=position.x*.47;
-        alpha=sizeAndOpacity.y*smoothstep(.5,2.5,-p.z);
-        gl_PointSize=clamp(size*sizeAndOpacity.x/max(.25,-p.z),1.,200.);
-        gl_Position=projectionMatrix*p;
-      }`,
-    fragmentShader:`
-      uniform sampler2D weather;
-      uniform float time;
-      uniform float sand;
-      varying float alpha;
-      varying float seed;
-      void main(){
-        vec2 uv=gl_PointCoord-.5;
-        vec2 drift=vec2(seed*.16-time*.025,seed*.077+time*.14);
-        vec3 f=texture2D(weather,uv*.28+drift).rgb;
-        float density=(1.-smoothstep(.035,.247,dot(uv,uv)+.081*(f.g-.5)));
-        vec3 tint=mix(vec3(.8,.96,1.),vec3(1.,.783,.515),sand);
-        gl_FragColor=vec4(tint,density*alpha*(.27+.91*f.g+.19*f.b));
-      }`
-  }));
-  dust.frustumCulled=false;dust.name='slipstream';
-  root.add(dust);
+  const sandWake=makeSandWake(root,id,quality,world,weather);
   return function wake(f,t,reduced,rider,view){
     const power=clamp(f.speed/211);
     if(orbits){
@@ -110,26 +71,6 @@ export function makeWake(root,id,quality,world,weather){
         orbits.instanceMatrix.needsUpdate=true;
       }
     }
-    const surface=world.heightAt(f.x,f.z);
-    const sand=world.radius>30000&&f.z< -3600&&surface>0;
-    const water=surface<0;
-    const height=water?8:id==='pilot'?17:10;
-    const strength=smooth(height,1.8,f.alt)*smooth(26,118,f.speed);
-    dust.visible=(sand||water)&&!reduced&&strength>.035;
-    if(!dust.visible)return;
-    uniforms.time.value=t;uniforms.sand.value=sand?1:0;uniforms.size.value=Math.min(innerHeight,1080)*.68;
-    dust.position.set(f.x,surface>0?surface:0,f.z);
-    dust.rotation.y=-f.track;
-    for(let k=0;k<count;k++){
-      const [a,b,c,d]=samples[k];
-      const age=(a+t*(1.43+.46*b+power*.89))%1;
-      const curl=3.6*age+1.7*c;
-      const side=k%2?1:-1;
-      const span=(.58+.56*d+age*(1.35+1.33*b))*(id==='pilot'?1:.73);
-      clouds.setXYZ(k,side*(span+.34*Math.sin(curl)),.18+age*(.24+f.alt*.19+b)+.23*Math.cos(curl),
-        .72+age*7.23+.49*d);
-      scale.setXY(k,1.04+age*3.19+c*.67,(.125+.22*c)*strength*Math.sin(age*Math.PI));
-    }
-    clouds.needsUpdate=scale.needsUpdate=true;
+    sandWake(f,t,reduced,view);
   };
 }

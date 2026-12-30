@@ -1,5 +1,5 @@
 import * as T from '../vendor/three/three.module.js';
-import {SKY} from './config.js?v=r52-ar122';
+import {SKY} from './config.js?v=r54-world';
 
 const vertex=`
 varying vec3 vWorld;
@@ -21,16 +21,14 @@ uniform vec3 shine;
 uniform float reflective;
 uniform float clock;
 uniform float haze;
-#if defined(TAMSUI) || defined(PELAGIC)
+#if defined(TAMSUI) || defined(PELAGIC) || defined(CITY_SURFACE)
 uniform sampler2D sunset;
 #endif
 #ifdef PELAGIC
 uniform sampler2D seabed;
 #endif
-#ifdef TAMSUI
 uniform vec4 skim;
-uniform float wash;
-#endif
+uniform vec4 wash;
 #ifdef ESTUARY
 uniform vec4 spans[2];
 uniform vec2 bearings[2];
@@ -65,6 +63,22 @@ void main(){
    lee+=bridge(spans[i],bearings[i],p,14.);
  }
  #endif
+ #ifdef CITY_SURFACE
+ // Capillary ripples form fine scales near the camera and merge into
+ // longer swells in the distance. Follow the bearing of the coastline.
+ vec2 tangent=vec2(.706,.708);
+ #ifdef SHANGHAI
+   tangent=normalize(vec2(-.13+.8*cos(p.y*.00184),1.));
+ #elif defined(TOKYO)
+   tangent=vec2(.06,.9982);
+ #endif
+ vec2 bayUV=mat2(tangent.x,-tangent.y,tangent.y,tangent.x)*p;
+ vec2 undulate=texture2D(surface,bayUV*vec2(.0043,.0013)+clock*vec2(.015,.007)).gb-.5;
+ vec2 broken=texture2D(surface,bayUV*vec2(.112,.024)+undulate*.17+clock*vec2(.079,-.017)).bg-.5;
+ vec2 froth=texture2D(surface,bayUV*vec2(.047,.087)-broken*.05+clock*vec2(.047,-.023)).gb-.5;
+ float localMix=1.-smoothstep(60.,420.,dist);
+ wave=wave*.74+undulate*.71+localMix*(broken*.76+froth*.51);
+ #endif
  #ifdef TAMSUI
  // Wind ripples run obliquely across the ebb. Texture mip levels control
  // the distant roughness while two longer swells break up the horizon.
@@ -85,14 +99,6 @@ void main(){
  float eddy=(1.-smoothstep(.05,3.6,pierDist))*byPiers;
  float ring=.5+.5*sin(pierDist*5.3-clock*4.+swell.x*5.);
  wave+=eddy*vec2(ring-.5,.18-ring*.41);
- // Only a very low flyby moves the surface. Split the downdraft into a
- // short diverging wake in the pilot's track, in world metres.
- vec2 offset=p-skim.xy;
- float behind=-dot(offset,skim.zw);
- float wedge=abs(dot(offset,vec2(skim.w,-skim.z)))-.26*behind;
- float trail=wash*smoothstep(-1.,2.,behind)*(1.-smoothstep(3.,21.,behind));
- float spray=trail*(1.-smoothstep(.09,1.8,abs(wedge+chop.y*.59)));
- wave+=spray*capillary;
  #endif
  #ifdef PELAGIC
  // Local flow follows the river south to the estuary. Longer offshore
@@ -105,7 +111,53 @@ void main(){
  float waterDepth=max(0.,texture2D(seabed,soundings).r*63.75-8.);
  float outside=max(abs(soundings.x-.5),abs(soundings.y-.5));
  waterDepth=mix(waterDepth,50.,smoothstep(.487,.5,outside));
+ // The R8 chart is sampled every 16 m in quarter-metre increments.
+ // Interpolate in metres here to avoid stepped foam on low precision
+ // filtering hardware. Reuse the four depths for the onshore normal.
+ float ebb=.0;
+ float surf=.0;
+ vec2 bubbles=vec2(.0);
+ if(waterDepth<12. && dist<820. && outside<.488){
+   vec2 at=soundings*2048.-.5;
+   ivec2 cell=ivec2(floor(at));
+   vec2 f=fract(at);
+   vec4 h=vec4(texelFetch(seabed,cell,0).r,
+     texelFetch(seabed,cell+ivec2(1,0),0).r,
+     texelFetch(seabed,cell+ivec2(0,1),0).r,
+     texelFetch(seabed,cell+ivec2(1),0).r)*63.75-8.;
+   vec2 rows=mix(h.xz,h.yw,f.x);
+   float weight=(1.-smoothstep(7.,12.,waterDepth))*(1.-smoothstep(419.,820.,dist));
+   waterDepth=mix(waterDepth,max(0.,mix(rows.x,rows.y,f.y)),weight);
+   vec2 gradient=vec2(mix(h.y-h.x,h.w-h.z,f.y),rows.y-rows.x);
+   vec2 shore=-gradient*inversesqrt(max(.042,dot(gradient,gradient)));
+   bubbles=texture2D(surface,mat2(.061,.043,-.027,.073)*p+foamNoise*.043-clock*.061).gb-.5;
+   // Positive time moves the wave toward decreasing depth. Foam retreats
+   // through the same small channels during the trough that follows.
+   float phase=waterDepth*3.76+clock*2.48+breaker.x*.91+s.x*2.73;
+   surf=(1.-smoothstep(.56,4.2,waterDepth))*weight;
+   ebb=sin(phase+foamNoise.g*.7)*surf;
+   wave+=shore*ebb*.84+bubbles*surf*.73;
+ }
  #endif
+ // The bow pushes two diverging wave trains out from the course. These
+ // perturb both the reflection and the water normal, including low quality.
+ float churn=0.;
+ if(wash.x>.002 && dist<135.){
+   vec2 offset=p-skim.xy;
+   float age=wash.y-dot(offset,skim.zw);
+   float u=clamp(age/wash.z,0.,1.);
+   vec2 side=vec2(-skim.w,skim.z);
+   float transverse=dot(offset,side)+wash.w*age*u*.17;
+   float radius=.28+max(0.,age)*.205;
+   float center=abs(transverse)-radius;
+   float displacement=center+.53*w.y+.17*s.x;
+   float envelope=wash.x*smoothstep(.0,2.8,age)*(1.-smoothstep(.18,1.,u));
+   float band=1.-smoothstep(.04,1.4+u*1.35,abs(displacement));
+   float swell=sin(4.7*displacement-.24*age-3.1*clock);
+   vec2 crossWave=sign(transverse)*side-skim.zw*.253;
+   wave+=envelope*(swell*band*crossWave*.77+w*.52);
+   churn=clamp(envelope*(band*(.43+.32*swell+.44*w.g)+.145*(1.-smoothstep(.42,1.05,abs(transverse)/radius))),0.,1.);
+ }
  vec3 N=normalize(vec3(wave.x*.225,1.,wave.y*.17));
  float fres=pow(1.-clamp(dot(N,V),0.,1.),3.);
  vec3 r=reflect(-V,N);
@@ -120,6 +172,52 @@ void main(){
  float edge=pow(max(0.,1.-abs(r.y)),4.);
  vec3 day=mix(vec3(.075,.174,.23),vec3(.54,.265,.192),edge*(.62+.36*r.x));
  env=mix(day,env,.37)+vec3(1.,.638,.31)*pow(max(0.,shimmer),12.)*.28;
+ #endif
+ #ifdef CITY_SURFACE
+ // Match the skydome plate, rotation and lighting. The surface stays
+ // animated even when a phone cannot afford a second city render.
+ vec2 sunAz=normalize(sun.xz),viewAz=normalize(r.xz+vec2(.00001));
+ float angleAlong=dot(sunAz,viewAz),angleSide=viewAz.x*sunAz.y-viewAz.y*sunAz.x;
+ float u0=mix(angleSide*.558,atan(angleSide,angleAlong)*.302,smoothstep(-.18,.19,angleAlong));
+ vec2 sampleUV=vec2(.5+u0+.0025*sin(clock*.035),clamp(abs(r.y)*.97+.043,.02,.996));
+ vec3 bank=texture2D(sunset,sampleUV).rgb;
+ float lum=dot(bank,vec3(.24,.66,.10));
+ #ifdef TOKYO
+   bank=vec3(.049,.177,.365)*(.94-.61*abs(r.y))+vec3(.97,.92,.935)*smoothstep(.21,.87,lum);
+   bank+=vec3(.12,.071,.07)*exp(-abs(r.y)*8.);
+ #elif defined(SHANGHAI)
+   bank=vec3(.005,.009,.061)+vec3(.061,.022,.121)*lum;
+   // Riverfront window colours scattered along the view ray. Bright
+   // spines use actual city-space tower positions below.
+   vec2 shore=p+viewAz*(182.+abs(p.y)*.036);
+   float facing=dot(shore,normalize(vec2(.33,.94)));
+   // Keep the far water quiet. Broken vertical strips, in bank-relative
+   // metres, pick up the windows without painting pink islands on the river.
+   vec2 cells=vec2(facing*.024+wave.x*.14+broken.y*.04,dot(shore,tangent)*.0025);
+   vec2 panes=texture2D(surface,cells).bg;
+   float band=smoothstep(.43,.77,panes.y)*smoothstep(.015,.11,r.y);
+   float blur=1.-smoothstep(130.,1600.,dist);
+   vec3 hue=mix(vec3(.042,.093,.24),vec3(.199,.068,.134),smoothstep(.45,.85,panes.x));
+   bank+=hue*band*(.12+.38*blur+max(0.,undulate.x)*.63);
+   bank+=vec3(.14,.057,.12)*smoothstep(.011,.1,r.y)*exp(-abs(r.y)*8.);
+   if(reflective<.5){
+     for(int i=0;i<4;i++){
+       vec2 site=(i==0?vec2(406.,-764.):i==1?vec2(978.,-61.):i==2?vec2(1147.,-175.):vec2(-510.,-404.))-p;
+       float along=dot(site,viewAz);
+       float side=abs(dot(site,vec2(-viewAz.y,viewAz.x)));
+       float maxHeight=i==0?468.:i==1?632.:i==2?492.:90.;
+       float h=along*r.y/max(length(r.xz),.05);
+       vec3 lights=i==0?vec3(1.21,.162,.59):i==1?vec3(.13,.39,1.16):
+         i==2?vec3(.55,.71,.94):vec3(1.2,.51,.13);
+       float trace=(1.-smoothstep(10.,66.+max(along,0.)*.095,side))*step(0.,along);
+       float reach=(1.-smoothstep(maxHeight*.91,maxHeight*1.1,h))*smoothstep(.1,17.,h);
+       bank+=lights*reach*trace*(.096+.82*pow(.5+.5*sin(h*.91),7.))*(.39+.94*froth.y);
+     }
+   }
+ #else
+   bank=mix(bank,bank*vec3(.77,.47,.39),smoothstep(.06,.76,abs(r.y)));
+ #endif
+ env=mix(sky*.72,bank,.44+.52*smoothstep(.002,.08,r.y));
  #endif
  #ifdef TAMSUI
  // Use the same cloud photograph and azimuth as the skydome. On low
@@ -160,7 +258,15 @@ void main(){
  #endif
  env=mix(env,reflected,alpha);
  vec3 tint=water*(.72+.88*abs(s.y)+.41*b.x)+vec3(.02,.12,.13)*max(0.,V.y);
+ #ifdef SHANGHAI
+   tint=tint*vec3(.4,.19,.47);
+ #endif
  vec3 col=mix(tint,env,.28+.58*fres);
+ #ifdef CITY_SURFACE
+   float spray=localMix*smoothstep(.39,.89,undulate.y+broken.x*.68+froth.x*.47);
+   col+=vec3(.19,.28,.30)*spray;
+   col=mix(col,env,.25);
+ #endif
  #ifdef PELAGIC
  float plunge=smoothstep(5600.,11900.,p.y);
  float slope=smoothstep(.4,10.,waterDepth);
@@ -172,9 +278,12 @@ void main(){
  float skyLight=.097+fres*.61;
  col=mix(body,env,skyLight);
  float depthEdge=1.-smoothstep(.62,3.7,waterDepth);
- float surge=.5+.5*cos(waterDepth*3.9-2.24*clock+b.x*12.+foamNoise.x*1.7);
- float lace=smoothstep(.14,.84,surge*.77+foamNoise.y+breaker.x);
- float contact=depthEdge*(.094+lace*.73);
+ float surge=.5+.5*cos(waterDepth*3.76+2.48*clock+s.x*2.73+breaker.x*.91+foamNoise.x*.78);
+ float lace=smoothstep(.29,.91,surge*.78+foamNoise.y*.71+breaker.x*.58+bubbles.x*.71);
+ float veil=1.-smoothstep(.12,.85,waterDepth+.27*foamNoise.x+.19*ebb);
+ float contact=depthEdge*(.053+lace*.78)+veil*(.257+.49*bubbles.y);
+ float caustic=pow(max(.0,1.-abs(.59*foamNoise.x+bubbles.x-.24*breaker.x)),19.);
+ col+=surf*(vec3(.035,.112,.086)*caustic+vec3(.03,.055,.061)*ebb);
  float eddies=smoothstep(.37,.69,breaker.y+foamNoise.x)*.039;
  col=mix(col,vec3(.72,.88,.92),min(.83,contact+eddies));
  col+=vec3(.19,.24,.17)*pow(shimmer,30.)*smoothstep(.12,.53,foamNoise.y+breaker.y);
@@ -191,11 +300,12 @@ void main(){
  #endif
  #ifdef TAMSUI
  float white=clamp(.37+chop.x*.47+capillary.x*.53+ring*.43,0.,1.);
- col=mix(col,vec3(.64,.76,.77),white*min(.83,eddy*.68+spray*.67));
+ col=mix(col,vec3(.64,.76,.77),white*min(.83,eddy*.68));
  // Break the sun path into elongated glints instead of an even bright band.
  float glint=pow(shimmer,164.)*smoothstep(.14,.46,chop.x+capillary.y*.66);
  col+=shine*glint*reach*(1.-shadow)*2.2;
  #endif
+ col=mix(col,vec3(.75,.95,1.05),churn);
  col=mix(col,sky,1.-exp(-dist*dist*haze*haze*.82));
  #ifdef TAMSUI
  // Let the river mouth meet the same rose haze as the distant basin.
@@ -241,7 +351,7 @@ export function makeOcean(scene,map,sky,quality,world,tides){
   const uniforms={
     seabed:{value:tides},
     sunset:sky.sky?.material?.uniforms?.cirrus??{value:sky.weather},
-    skim:{value:new T.Vector4()},wash:{value:0},
+    skim:{value:new T.Vector4()},wash:{value:new T.Vector4()},
     spans:{value:spans},bearings:{value:bearings},
     surface:{value:sky.weather},sun:{value:sky.sun},water:{value:new T.Color(config.base)},
     sky:{value:new T.Color(config.fog)},shine:{value:new T.Color(config.warm).multiplyScalar(map==='tokyo'?.45:1)},
@@ -252,11 +362,13 @@ export function makeOcean(scene,map,sky,quality,world,tides){
   // a grazing angle to cover dry terrain. Subdivide without changing the
   // sea level, plane extent, river path, reflection pass or draw-call count.
   const plane=new T.Mesh(new T.PlaneGeometry(58000,58000,16,16),new T.ShaderMaterial({
-    vertexShader:vertex,fragmentShader:fragment,uniforms,defines:tides?{PELAGIC:1}:mapped?{ESTUARY:1,TAMSUI:1}:spans?.length===2?{ESTUARY:1}:{}
+    vertexShader:vertex,fragmentShader:fragment,uniforms,defines:tides?{PELAGIC:1}:mapped?{ESTUARY:1,TAMSUI:1}:{
+      ...(spans?.length===2?{ESTUARY:1}:{}),...(world.roads?{CITY_SURFACE:1,[map.toUpperCase()]:1}:{})
+    }
   }));
   plane.rotation.x=-Math.PI/2;
   plane.name='water';
-  if(mapped)plane.renderOrder=50;
+  if(world.roads)plane.renderOrder=50;
   plane.frustumCulled=false;
   scene.add(plane);
   const mirror=new T.PerspectiveCamera();
@@ -266,13 +378,15 @@ export function makeOcean(scene,map,sky,quality,world,tides){
   let last=-5;
   const lastEye=new T.Vector3(),lastAim=new T.Quaternion();
   return {
-    update(t,pos,camera,renderer){
+    update(t,pos,camera,renderer,spray){
       uniforms.clock.value=t;
       if(tides)uniforms.sky.value.copy(scene.fog.color);
       plane.position.set(pos.x,0,pos.z);
-      if(mapped){
+      const wash=uniforms.wash.value;
+      wash.x=spray?.water&&spray.level===0?spray.strength:0;
+      if(wash.x>.002){
         uniforms.skim.value.set(pos.x,pos.z,Math.sin(pos.track),-Math.cos(pos.track));
-        uniforms.wash.value=T.MathUtils.smoothstep(pos.speed,30,118)*(1-T.MathUtils.smoothstep(pos.y,2.9,8));
+        wash.y=spray.bow;wash.z=25+Math.min(61,.186*spray.speed);wash.w=pos.turn;
       }
       const dry=map==='wild' && (pos.z< -6150||pos.z>16300) && pos.y<1200;
       if(!rt || dry || (world.nearWater && !world.nearWater(pos.x,pos.z,1500+pos.y*.65))) {uniforms.reflective.value=0;return;}

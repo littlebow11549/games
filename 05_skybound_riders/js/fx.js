@@ -1,7 +1,8 @@
 import * as T from '../vendor/three/three.module.js';
-import {makeWake} from './wake.js?v=r52-ar122';
-import {craft} from './config.js?v=r52-ar122';
-import {clamp, mix, smooth, randomSeed, disposeTree,TAU} from './math.js?v=r52-ar122';
+import {makeWake} from './wake.js?v=r54-world';
+import {makeSpray} from './spray.js?v=r54-world';
+import {craft} from './config.js?v=r54-world';
+import {clamp, mix, smooth, randomSeed, disposeTree,TAU} from './math.js?v=r54-world';
 
 export function radial(size=128,core=.02){
   const c=document.createElement('canvas');c.width=c.height=size;
@@ -109,9 +110,11 @@ export function createFx(scene,rider,id,quality,world,weather){
   shadow.rotation.x=-Math.PI/2;
   root.add(shadow);
   const updateWake=makeWake(root,id,quality,world,weather);
+  const spray=makeSpray(root,id,quality,world,weather);
   const groundDir=new T.Vector3();
   const forward=new T.Vector3(0,0,1);
   return {
+    spray:spray.state,
     update(f,t,reduced,view){
       const power=clamp(f.speed/180),boost=f.boost;
       const intensity=.45+power*.38+boost*.31;
@@ -166,8 +169,9 @@ export function createFx(scene,rider,id,quality,world,weather){
         sparks.material.opacity=.61+.33*boost;
       }
       updateWake(f,t,reduced,rider,view);
+      spray.update(f,reduced,rider);
       const groundY=world.heightAt(f.x,f.z);
-      shadow.visible=groundY>0&&f.alt<39;
+      shadow.visible=!spray.state.water&&groundY>0&&f.alt<39;
       if(shadow.visible){
         const size=id==='pilot'?9:6;
         shadow.scale.set(size+f.alt*.56,size*.68+f.alt*.49,1);

@@ -1,7 +1,7 @@
 // Windrider. Two exposed thrust-vectoring nacelles on a triangulated frame.
 // The surrounding fairings, cockpit and grip positions share one body frame.
-import { paint, sides, TAU, clamp } from './rig.js?v=r52-ar122';
-import { ink, steel } from './anatomy.js?v=r52-ar122';
+import { paint, sides, TAU, clamp } from './rig.js?v=r54-world';
+import { ink, steel } from './anatomy.js?v=r54-world';
 
 const { sin,cos,PI } = Math;
 export const yellow = paint(0xff9905,.219,.39,.035);
@@ -462,16 +462,16 @@ export function bike(r) {
   const drives = sides.map(s=>motor(r,body,s));
   return {
     body,
-    animate(time,turn,pitch,speed,boost,impact,fly,reduced,power) {
+    animate(time,turn,pitch,speed,boost,impact,fly,reduced,power,bankLoad,liftLoad,thrust,pulse) {
       const wave = reduced ? 0 : sin(time*4.8)*.005;
       const jet = clamp(speed/185);
       body.rotation.set(.087*(1-fly)-boost*.045+wave+impact*.11,
         turn*.046,-turn*(.04+.061*jet)+impact*.137);
       body.position.y = (reduced?0:.032*sin(time*3.42)*(1-fly)) - impact*.052;
       for (const {s,engine,fan,wing} of drives) {
-        wing.rotation.z = s*(.087*(1-fly)+boost*.07+wave*.8+.34*power)-turn*.159;
-        wing.rotation.x = .12*(1-fly)+.027+.08*boost-.061*pitch-.13*power;
-        engine.rotation.x = -.167*(1-fly)-.068*pitch+s*.054*turn+.019*boost;
+        wing.rotation.z = s*(.087*(1-fly)+boost*.07+wave*.8+.34*power+.18*pulse)-turn*.159-.167*bankLoad;
+        wing.rotation.x = .12*(1-fly)+.027+.08*boost-.061*pitch-.13*power-.19*liftLoad;
+        engine.rotation.x = -.167*(1-fly)-.068*pitch+s*.054*turn+.019*boost+s*.071*bankLoad+.073*thrust;
         engine.rotation.y = -.062*turn+s*(.018*(1-boost)+.056*power);
         fan.rotation.z = s*time*(reduced?3:21);
       }

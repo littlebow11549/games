@@ -1,4 +1,4 @@
-SKYBOUND RIDERS  /  TAIPEI  /  SR-06.4
+SKYBOUND RIDERS  /  TAIPEI · SHANGHAI · TOKYO · LOS ANGELES  /  SR-17
 本試飛場景採用簡化的地形和街廓。高度包含依樓層或用途推算的數值。限遊戲使用情境，請勿用於導航。
 This scene generalizes buildings, ground elevations and bridge heights for flight. Unsuitable for navigation.
 飛行用に地形や高さを調整した地図です。実際のナビゲーションには使えません。
@@ -10,7 +10,18 @@ https://download.geofabrik.de/asia/taiwan.html
 2026-12-28 snapshot. The derived city database including land cover, estimated shadows, simplified
 oriented building volumes, and road segments is available as skybound_riders_map01_taipei.bin.
 skybound_riders_map01_paths.bin holds the separate 3 m paths, local streets and land-use layer.
-Each database is offered under the Open Database License 1.0 (ODbL).
+The following public Geofabrik extracts use 2026-12-29 OSM data.
+https://download.geofabrik.de/asia/china/shanghai.html
+https://download.geofabrik.de/asia/japan/kanto.html
+https://download.geofabrik.de/north-america/us/california/socal.html
+For each of the stems below, add .bin to the indicated suffixes.
+skybound_riders_map03_  shanghai, paths, relief
+skybound_riders_map04_  tokyo, paths, relief
+skybound_riders_map05_  hollywood, paths, relief
+The city and paths databases use OSM extracts as documented in assets/records/geodata.json.
+Projected landmark coordinates and additional footprint corrections are in
+js/cities/landmarks/sites.js, js/cities/landmarks/taiwan-sites.js and js/cities/geo-field.js.
+These derived OSM databases are offered under the Open Database License 1.0 (ODbL).
 https://opendatacommons.org/licenses/odbl/1-0/
 The scene's original characters, game code and artwork are separate from the database.
 
@@ -18,6 +29,8 @@ Relief, in a separate file skybound_riders_map01_relief.bin, uses resampled and 
 Mapzen Terrain Tiles / AWS Open Data. The elevation database does not contain OSM features.
 https://registry.opendata.aws/terrain-tiles/
 USGS SRTM. Source tiles N25E121 and N24E121. This area is in Taiwan.
+Other independent relief files use N31E121 (Shanghai), N35E139 (Tokyo),
+N33W119 and N34W119 (Los Angeles). See tools/geodata/README.md.
 Full Mapzen terrain attribution notice follows for completeness.
 https://github.com/tilezen/joerd/blob/master/docs/attribution.md
 

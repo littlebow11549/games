@@ -1,9 +1,11 @@
 import * as T from '../../vendor/three/three.module.js';
-import { heightAt, terrainColor, falls } from './land.js?v=r52-ar122';
-import {islandRibs} from './island-ribs.js?v=r52-ar122';
-import { outcropHeader } from './outcrop-light.js?v=r52-ar122';
-import {makeStone,strata} from './strata.js?v=r52-ar122';
-import {makeDrifts} from './wind-sand.js?v=r52-ar122';
+import { heightAt, terrainColor, falls } from './land.js?v=r54-world';
+import {islandRibs} from './island-ribs.js?v=r54-world';
+import { outcropHeader } from './outcrop-light.js?v=r54-world';
+import {makeStone,strata,sediment} from './strata.js?v=r54-world';
+import {talus} from './talus.js?v=r54-world';
+import {bankMaterial,strand,cascadeRock,wetGlint,snowfield,seaCliff} from './geology.js?v=r54-world';
+import {makeDrifts} from './wind-sand.js?v=r54-world';
 
 // Directional shadows fade before the orthographic map cuts off across the sand.
 const lightChunk=T.ShaderChunk.lights_fragment_begin.replace(
@@ -113,7 +115,7 @@ function selectArc(grid,frustum,mirror){
   geom.setDrawRange(start,regions[last&7].end+(last>7?count:0)-start);
 }
 
-export function buildSurface(quality,noiseMap,sun,treeShade,rockShade) {
+export function buildSurface(quality,noiseMap,sun,treeShade,rockShade,skyHorizon) {
   const root=new T.Group(),windClock={value:0};
   const mat=quality==='low'?new T.MeshLambertMaterial({vertexColors:true})
     :new T.MeshStandardMaterial({vertexColors:true,roughness:1});
@@ -122,6 +124,7 @@ export function buildSurface(quality,noiseMap,sun,treeShade,rockShade) {
   mat.onBeforeCompile=shader=>{
     shader.uniforms.windMap={value:noiseMap};
     shader.uniforms.windClock=windClock;
+    shader.uniforms.skyHorizon=skyHorizon||{value:new T.Color(0xd49c79)};
     shader.uniforms.plunge={value:new T.Vector2(falls.x,falls.z)};
     shader.uniforms.sunDir={value:sun};
     shader.uniforms.rockRelief={value:relief};
@@ -130,12 +133,14 @@ export function buildSurface(quality,noiseMap,sun,treeShade,rockShade) {
       `#include <begin_vertex>
       if(crag>0.){
         float dist=length(position.xz-cameraPosition.xz);
-        float show=smoothstep(128.,810.,dist)*(1.-smoothstep(5020.,7100.,dist));
-        transformed.y-=crag*(1.-show);
+        bool alpine=crag<2.;
+        float show=alpine?smoothstep(205.,1010.,dist)*(1.-smoothstep(7240.,9530.,dist))
+                         :smoothstep(128.,810.,dist)*(1.-smoothstep(5020.,7100.,dist));
+        transformed.y-=(alpine?675.:crag)*(1.-show);
       }
       vLand=transformed;vFacing=normal;vShade=shelter;`);
-    shader.fragmentShader=strata+(rockShade?outcropHeader:'')+(treeShade?.header||'')+
-      'varying vec3 vLand,vFacing; varying float vShade; uniform sampler2D windMap; uniform vec3 sunDir; uniform float windClock; uniform vec2 plunge;\n'+shader.fragmentShader
+    shader.fragmentShader=strata+sediment+(rockShade?outcropHeader:'')+(treeShade?.header||'')+
+      'varying vec3 vLand,vFacing; varying float vShade; uniform sampler2D windMap; uniform vec3 sunDir,skyHorizon; uniform float windClock; uniform vec2 plunge;\n'+shader.fragmentShader
     .replace('#include <lights_fragment_begin>',lightChunk)
     .replace('#include <color_fragment>',`
     #include <color_fragment>
@@ -154,29 +159,39 @@ export function buildSurface(quality,noiseMap,sun,treeShade,rockShade) {
     if(littoral>.001){
       float bevel=(1.-upness)*1.87+.17*(weather.g-.49)+.17*(ground.b-.47);
       shelf=max(shelf,littoral*smoothstep(5.,36.,vLand.y)*smoothstep(.041,.248,bevel));
+      float gorge=smoothstep(.37,.77,.59*weather.g+.34*ground.g+.29*ground.b);
+      shelf=max(shelf,littoral*.58*smoothstep(21.,131.,vLand.y)*gorge);
     }
+    ${bankMaterial}
     float alpine=smoothstep(610.,1070.,vLand.y)*(1.-dune);
     float exposure=max(shelf,alpine);
     float sand=dune*(1.-shelf);
     float sparkle=0.,snow=0.;
     vec3 relief=vec3(0.);
     if(sand>.001){
-      // Wind-sculpted dunes. The lee face is steeper than the sunlit
-      // slope. Vary the amplitude and reject subpixel corrugations.
-      vec2 axis=vec2(dot(tc,vec2(.83,.56)),dot(tc,vec2(-.56,.83)));
-      float phase=axis.x*9.32+weather.g*17.8+ground.g*4.1+ground.b*1.62;
-      float coarse=phase*.504+ground.g*1.58;
-      float wind=(sin(phase)+.34*cos(2.*phase))*(1.-smoothstep(.38,2.34,fwidth(phase)));
-      float ripples=wind*.63+sin(coarse)*.55*(1.-smoothstep(.54,2.23,fwidth(coarse)));
-      ripples*=.28+smoothstep(.34,.73,ground.g+.19*grain.g);
+      // Wind sorts the surface into fine ripples crossing longer beds. A
+      // meandering crest splits as it passes a pocket of coarser material.
+      vec2 axis=vec2(dot(tc,vec2(.71,.704)),dot(tc,vec2(-.704,.71)));
+      float sweep=sin(.163*axis.y+.087*axis.x+weather.g*8.33);
+      float bed=axis.x*8.92+weather.g*36.2+ground.g*5.4+ground.b*.85+sweep*6.1;
+      float bend=sin(axis.y*.46+ground.g*3.72+bed*.071);
+      float phase=bed*2.64+bend*2.46+ground.b*.72+.097*(grain.b-.5);
+      // Use the pixel footprint of both frequencies. The finer harmonic
+      // dies out first and leaves a broader crest beyond the flight path.
+      float width=fwidth(phase);
+      float comb=sin(phase)+.36*cos(2.*phase)*(1.-smoothstep(.44,1.42,width));
+      float crest=comb*(1.-smoothstep(.54,2.57,width));
+      float secondary=sin(bed+bend*1.07)*(1.-smoothstep(.71,2.69,fwidth(bed)));
+      float crust=smoothstep(.28,.76,ground.g+.17*ground.b);
+      float ripples=(.64+.39*crust)*crest+(.25+.17*(1.-crust))*secondary;
       vec3 scud=texture2D(windMap,axis*vec2(.004,.024)+weather.bg*.032-vec2(windClock*.041,0.)).rgb;
-      float slip=smoothstep(.43,.86,scud.g+.19*(scud.b-.5))*(1.-smoothstep(110.,390.,eyeDistance));
-      float grainLight=.92+.27*(grain.r-.5)+.34*(ground.g-.5)+.16*(ground.b-.5)+.32*(weather.g-.5);
-      float lee=smoothstep(-.04,.2,lit);
-      vec3 ochre=mix(vec3(.51,.51,.72),vec3(1.43,1.11,.89),lee)*grainLight;
-      diffuseColor.rgb*=mix(vec3(1.),ochre*(1.+ripples*.14+slip*.32),sand);
-      relief+=vec3(-.83,0.,-.56)*ripples*.074*sand;
-      sparkle=sand*(.035*slip+.14*smoothstep(.84,.999,grain.r))*lee;
+      float slip=smoothstep(.48,.93,scud.g+.23*(scud.b-.5))*(1.-smoothstep(110.,390.,eyeDistance));
+      float grainLight=.97+.21*(grain.r-.5)+.25*(ground.g-.5)+.13*(ground.b-.5)+.36*(weather.g-.5);
+      float lee=smoothstep(-.045,.234,lit);
+      vec3 ochre=mix(vec3(.565,.59,1.18),vec3(1.33,1.072,.977),lee)*grainLight;
+      diffuseColor.rgb*=mix(vec3(1.),ochre*(1.+ripples*.183+slip*.263),sand);
+      relief+=vec3(-.71,0.,-.704)*ripples*.087*sand;
+      sparkle=sand*(.045*slip+.19*smoothstep(.842,.999,grain.r))*lee;
     }
     if(dune<.999&&exposure<.999){
       // Grass, dry sand and damp tidal bands follow height rather than
@@ -187,46 +202,17 @@ export function buildSurface(quality,noiseMap,sun,treeShade,rockShade) {
       diffuseColor.rgb*=mix(vec3(1.),meadow*(.82+.31*ground.g+.24*(grain.r-.5)),grass);
       vec3 bank=mix(vec3(.29,.153,.081),vec3(.95,.72,.41),smoothstep(.28,3.3,vLand.y+.74*ground.g));
       diffuseColor.rgb=mix(diffuseColor.rgb,bank*(.55+.83*ground.g+.24*(grain.r-.5)),beach);
+      ${strand}
     }
     if(exposure>.001){
       vec3 stoneNormal;
       vec3 detail=escarpment(vLand,face,weather,dune,stoneNormal);
       vec3 slate=mix(vec3(.024,.027,.052),vec3(.38,.282,.205),detail.r);
-      vec3 rust=mix(vec3(.095,.021,.017),vec3(.58,.175,.051),smoothstep(.2,.87,detail.r));
-      vec3 stone=mix(slate,rust,dune)*detail.g;
-      if(littoral>.001){
-        vec2 cliffUV=vec2(tc.x-.44*tc.y,vLand.y*.42+.29*tc.y)*.0024+weather.bg*.064;
-        vec4 fissure=texture2D(rockRelief,cliffUV);
-        float cut=smoothstep(.35,.86,.65*fissure.b+.4*detail.r);
-        vec3 basalt=mix(vec3(.019,.025,.043),vec3(.355,.306,.285),cut);
-        vec3 lichen=vec3(.057,.086,.024)*(.48+ground.g);
-        float moss=smoothstep(.47,.78,upness*.42+fissure.b*.29+weather.g*.48-.12);
-        stone=mix(stone,mix(basalt,lichen,moss)*detail.g*(.39+.72*fissure.a),littoral);
-        stoneNormal+=vec3(fissure.r-.5,fissure.g-.5,.5-fissure.r)*littoral;
-      }
-      vec2 bank=tc-plunge;
-      if(abs(bank.x)<590.&&abs(bank.y)<580.){
-        float foam=1.-smoothstep(118.,489.,length(bank));
-        vec3 fault=texture2D(rockRelief,vec2((bank.x+bank.y*.39)*.0134,vLand.y*.0043)+weather.bg*.052).rgb;
-        float moss=smoothstep(.43,.74,fault.b+ground.g*.26+upness*.31-.19);
-        vec3 wall=mix(vec3(.086,.066,.057),vec3(.048,.079,.032),moss);
-        stone=mix(stone,wall*(.41+1.85*fault.b)*detail.g*(.67+.59*detail.r),foam);
-        stoneNormal+=vec3(fault.r-.5,fault.g-.5,.0)*foam*1.6;
-      }
-      // Snow gathers on shelves. Cooler exposed rock shows through the
-      // steep ribs of a ridge instead of coating all the peaks in gray.
-      if(alpine>.001&&littoral<.999){
-        vec4 ribs=texture2D(rockRelief,tc*.000574+vec2(vLand.y*.00014,-vLand.y*.000072)+weather.gb*.017);
-        vec4 vein=texture2D(rockRelief,vec2(.8*tc.x+.6*tc.y,.6*tc.x-.8*tc.y)*vec2(.00191,.00098)+vLand.y*.000135);
-        float flake=ribs.b*.73+vein.b*.62-.16+(.12*detail.r-.06);
-        vec3 reliefAxis=vec3(ribs.r+vein.r-1.,.0,ribs.g+vein.g-1.);
-        stoneNormal+=reliefAxis*.74;
-        float line=vLand.y+(upness-.64)*890.+(weather.g-.5)*590.+(flake-.52)*670.;
-        snow=alpine*smoothstep(1110.,1370.,line)*smoothstep(.18,.4,flake+upness*.085);
-        vec3 ice=mix(vec3(.63,.73,.94),vec3(.99,1.,1.08),smoothstep(-.32,.16,lit));
-        stone*=.37+.99*flake;
-        stone=mix(stone,ice*(.71+.19*detail.g+.39*flake+.17*(ground.g-.5)),snow);
-      }
+      vec3 stone=slate*detail.g;
+      if(dune>.001)stone=mix(stone,weatheredSandstone(vLand,face,detail,stoneNormal),dune);
+      ${seaCliff}
+      ${cascadeRock}
+      ${snowfield}
       diffuseColor.rgb=mix(diffuseColor.rgb,stone,exposure);
       relief+=stoneNormal*exposure*(1.-snow*.75)*.94;
     }
@@ -242,25 +228,40 @@ export function buildSurface(quality,noiseMap,sun,treeShade,rockShade) {
         float backlight=pow(toSun,8.);
         outgoingLight+=vec3(1.,.724,.41)*sparkle*(1.+backlight);
         ${rockShade?'outgoingLight*=mix(vec3(1.),vec3(.29,.39,.64),dune*stoneShade(vLand,eyeDistance));':''}
-        float veil=(1.-exp(-eyeDistance*.00112))*dune;
-        outgoingLight=mix(outgoingLight,vec3(.59,.273,.138)+vec3(.88,.59,.29)*backlight,veil*.67);
-        outgoingLight+=vec3(.26,.14,.051)*backlight*smoothstep(8.,74.,eyeDistance)*dune;
+        float rim=pow(1.-clamp(dot(-direction,face),0.,1.),3.);
+        outgoingLight+=shelf*dune*(diffuseColor.rgb*vec3(.267,.193,.141)+vec3(.066,.023,.011)*rim);
+        // Forward scattering picks up along the grazing sun line. Keep
+        // nearby lee faces cool and let distant dunes merge into the haze.
+        float forward=backlight*backlight;
+        float air=1.-exp(-eyeDistance*(.00147-.00091*shelf));
+        float haze=air*dune*(.718-.217*shelf);
+        vec3 dust=mix(vec3(.627,.298,.163),vec3(.37,.167,.134),shelf);
+        outgoingLight=mix(outgoingLight,dust+vec3(.93,.65,.379)*backlight,haze);
+        float grazing=forward*smoothstep(3.,41.,eyeDistance)*(1.-.86*shelf);
+        outgoingLight+=vec3(.434,.227,.089)*grazing*dune;
       }
       if(dune<.999){
         ${treeShade?.glsl||''}
+        ${wetGlint}
         if(littoral>.001){
           float rim=smoothstep(.46,1.,1.-max(0.,dot(-direction,face)));
           float glint=.24+.76*pow(toSun,8.);
           vec3 stoneGlow=vec3(1.,.687,.35)*(.018+.091*rim)*glint;
-          outgoingLight+=littoral*shelf*(diffuseColor.rgb*vec3(.22,.19,.26)+stoneGlow*rim);
+          outgoingLight+=littoral*shelf*(diffuseColor.rgb*vec3(.28,.27,.29)+stoneGlow*rim);
           float mist=(1.-smoothstep(8.,379.,vLand.y+135.*(weather.g-.5)))*smoothstep(245.,2310.,eyeDistance);
           vec3 spray=mix(vec3(.042,.123,.18),vec3(.43,.311,.275),glint*.71);
-          outgoingLight=mix(outgoingLight,spray,mist*littoral*.43);
+          outgoingLight=mix(outgoingLight,spray,mist*littoral*.27);
         }
         float haze=1.-exp(-eyeDistance*.00021);
         vec3 distanceTint=mix(vec3(.087,.139,.258),vec3(.51,.39,.37),pow(toSun,5.));
         outgoingLight=mix(outgoingLight,distanceTint,(1.-dune)*haze*.47);
       }
+      // Snowline views expose tiny, distant strips of sea between the
+      // ridges. Put both in the same camera-dependent air before tone
+      // mapping. Reduce the local, cliff-specific haze over that interval.
+      float basin=smoothstep(6200.,10800.,eyeDistance);
+      float horizonFade=basin*(1.-exp(-eyeDistance*eyeDistance*.00000000725));
+      outgoingLight=mix(outgoingLight,skyHorizon,horizonFade);
       #include <opaque_fragment>
     `)
     .replace('#include <fog_fragment>',`
@@ -275,7 +276,7 @@ export function buildSurface(quality,noiseMap,sun,treeShade,rockShade) {
         vec3 vapor=mix(highAir,sunlit,tint);
         float belt=smoothstep(220.,1780.,vLand.y);
         vapor=mix(fogColor,vapor,.56+.35*belt);
-        gl_FragColor.rgb=mix(gl_FragColor.rgb,vapor,mist*(.95-.16*belt));
+        gl_FragColor.rgb=mix(gl_FragColor.rgb,vapor,mist*(.95-.16*belt)*(1.-.85*basin));
       #else
         #include <fog_fragment>
       #endif
@@ -374,6 +375,9 @@ export function buildSurface(quality,noiseMap,sun,treeShade,rockShade) {
     }
     return heightAt(x,z);
   }
+  // Dust contacts the triangles actually visible at the selected detail level.
+  root.userData.sandFloor=floor;
+  const chips=talus(root,quality,floor,relief);
   const drifts=makeDrifts(root,noiseMap,floor),isles=islandRibs(root,mat);
   return {
     root,floor,
@@ -395,9 +399,13 @@ export function buildSurface(quality,noiseMap,sun,treeShade,rockShade) {
         selectArc(g,camera?frustum:null,reflection?mirror:null);
       }
       for(let i=changed;i>=0;i--)horizon(grids[i],grids[i+1],sun);
-      if(state)drifts.update(state);
+      if(state){
+        drifts.update(state);
+        chips.update(state,frustum,reflection?mirror:null,changed>=0);
+      }
       if(camera)isles.update(x,z,frustum,reflection?mirror:null);
+      else if(Number.isFinite(state?.yaw))isles.update(x,z,null,null,state.yaw);
     },
-    dispose(){drifts.dispose();isles.dispose();grids.forEach(g=>g.geom.dispose());mat.dispose();if(!rockShade)relief.dispose();}
+    dispose(){chips.dispose();drifts.dispose();isles.dispose();grids.forEach(g=>g.geom.dispose());mat.dispose();if(!rockShade)relief.dispose();}
   };
 }

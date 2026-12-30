@@ -1,5 +1,9 @@
 # 美術需求單（給 GPT）
 
+[AR-SR17／18 天際行者｜真實街廓、地標、掠水、動作及配音](2026-12-30_skybound-riders_world.md)
+
+[AR-SR16 天際行者｜技能徽記、道具及加速速度線](2026-12-30_skybound-riders_speed.md)
+
 [AR-SR15 天際行者｜四城全圖、市區詳圖、大世界及七區飛行圖](2026-12-30_skybound-riders_atlas.md)
 
 [AR-SL02 巔峰極限｜無字圖示、直橫插畫與繁英日字標](2026-12-30_summit-limit.md)

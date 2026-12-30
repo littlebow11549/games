@@ -1,4 +1,5 @@
-import {PREFS_KEY,VIEWS} from './config.js?v=r52-ar122';
+import {extraLabels} from './atlas/catalog.js?v=r54-world';
+import {PREFS_KEY,VIEWS} from './config.js?v=r54-world';
 
 export const langs=['zh-Hant','en','ja'];
 const dict=new Map();
@@ -74,7 +75,8 @@ first|第一人稱|First person|一人称
 skillHelp|按 F 或輕點右側技能鍵，倒數結束後可再次施放。|Press F or tap the skill on the right. Use it again when the countdown ends.|F キーまたは右のスキルボタンで発動。カウント終了後に再使用できます。
 viewHelp|點鏡頭或按 V 在第一人稱與第三人稱之間切換。可在設定選擇頭後近景。|Tap the camera or press V to switch between first and third person. Close chase is available in Settings.|カメラボタンか V で、一人称と三人称を切り替えます。近接追従は設定で選べます。
 motion|降低動態效果|Reduce motion|動きを抑える
-audio|音效|Sound effects|効果音
+audio|遊戲聲音|Game audio|ゲーム音声
+pilotVoice|導航語音|Flight callouts|ナビ音声
 volume|音量|Volume|音量
 off|關閉|Off|オフ
 on|開啟|On|オン
@@ -149,7 +151,17 @@ hollywood|好萊塢|Hollywood|ハリウッド
 wild|大世界|Wilderness|大自然
 taipeiDesc|暮色盆地．台北 101|Dusk over Taipei 101|夕暮れの台北 101
 shanghaiDesc|浦江夜航．東方明珠|Neon on the Huangpu|黄浦江のネオン
-tokyoDesc|春櫻晴空．富士山|Sakura and Mount Fuji|桜と富士山
+tokyoDesc|東京鐵塔．臨海灣岸|Tokyo Tower and the bay|東京タワーと湾岸
+shSky|浦東高空|Pudong heights|浦東の上空
+shBund|外灘夜航|Bund by night|外灘の夜景
+shRiver|南浦橋下|Nanpu fly-under|南浦大橋の下
+jpSouth|東京鐵塔|Tokyo Tower|東京タワー
+jpTree|晴空塔|Skytree|スカイツリー
+jpBay|彩虹橋下|Rainbow Bridge|レインボー橋の下
+laHill|山脊字牌|Sign ridge|山のサイン
+laStars|天文台|Observatory|天文台
+laSurf|海岸碼頭|Pier skim|海岸の桟橋
+laDowntown|市中心|Downtown|中心街
 hollywoodDesc|加州金光．太平洋|Pacific sunset|太平洋の夕日
 wildDesc|七處起點．無縫探索|7 starting points · One world|7 地点から自由に探索
 101|台北 101|Taipei 101|台北 101
@@ -191,7 +203,7 @@ steer|轉向|Turn|旋回
 rear|回望|Look back|後方確認
 drag|滑鼠拖曳控制方向|Drag to steer|ドラッグで方向操作
 pad|左側搖桿轉向與升降，按住右側按鈕衝刺、升降或調速。|Steer and pitch with the left stick. Hold a button on the right to boost, change height or speed.|左スティックで旋回・昇降。右ボタンを長押ししてブースト、昇降、速度を操作。
-keys|W 加速　S 減速　A D 轉向　E 上升　Shift 俯衝　Space 衝刺　Q 回望　Esc 暫停|W accelerate · S brake · A/D steer · E climb · Shift dive · Space boost · Q rear · Esc pause|W 加速　S 減速　A/D 旋回　E 上昇　Shift 急降下　Space ブースト　Q 後方　Esc 停止
+keys|W 加速　S 減速　A D 轉向　E 上升　Shift 俯衝　Space 衝刺　Q 回望　M 地圖　Esc 暫停|W accelerate · S brake · A/D steer · E climb · Shift dive · Space boost · Q rear · M map · Esc pause|W 加速　S 減速　A/D 旋回　E 上昇　Shift 急降下　Space ブースト　Q 後方　M 地図　Esc 停止
 tips|鬆開油門會回到滑翔速度。減速配合轉向可急轉彎。|Release the throttle to glide. Brake and steer for a tighter turn.|加速をやめると滑空します。減速しながら旋回すると小回りが利きます。
 waypoint|導航目標|Waypoint|目的地
 none|不導航|Off|なし
@@ -258,8 +270,46 @@ soarDone|完成|Done|完了
 soarScreen|畫面|Display|画面
 soarDrag|拖動空白處控制升降與方向。按住右側按鈕加速、煞車或衝刺。|Drag on the sky to steer and change altitude. Hold the controls on the right to accelerate, brake or boost.|空をドラッグして上下左右に移動。右側のボタンを長押しして加速、減速、ブースト。
 `);
+define(`
+chart|飛行地圖|Flight map|飛行マップ
+mapShort|地圖|Map|マップ
+areaDetail|詳圖|Local|詳細
+areaAll|全圖|Overview|全域
+landmarks|地標|Landmarks|名所
+tour|巡遊航線|Scenic route|周遊ルート
+tourStart|沿航線導航|Follow route|ルート案内
+chooseTarget|導航到此|Set waypoint|ここへ案内
+cancelTarget|取消導航|Clear route|案内解除
+planned|已規劃|Route set|設定済み
+takeHere|選擇此起點|Set launch point|ここから出発
+explore|自由探索|Explore|自由探索
+mapArea|分區|Region|エリア
+mapTour|地標巡遊|Sightseeing|名所巡り
+mapGates|競速航線|Race course|レースコース
+position|目前位置|Your position|現在地
+recenter|回到我的位置|Recenter|現在地へ
+zoomIn|放大|Zoom in|拡大
+zoomOut|縮小|Zoom out|縮小
+viewField|航圖範圍|Flight area|飛行エリア
+mapHelp|點選地標或拖移地圖|Tap a landmark or drag the map|名所をタップ、地図をドラッグ
+mapMissing|底圖未能載入|Map unavailable|地図を読み込めません
+mapLoading|地圖載入中|Loading map|地図を読み込み中
+chartStop|站|stops|地点
+lineLength|直線距離|Direct distance|直線距離
+seaLevel|海拔|Altitude|標高
+cargoDot|道具|Pickups|アイテム
+dangerDot|障礙|Hazards|障害物
+trailDot|航跡|Trail|飛行経路
+raceLine|賽道|Course|コース
+endPoint|終點|Finish|ゴール
+mapKeys|點小地圖或按 M 查看航線。|Tap the minimap or press M for routes.|ミニマップをタップ、または M で地図を表示。
+chartStart|起點|Start|出発
+routeEnd|巡遊完成|Route complete|周遊完了
+changeStart|更換起點|Launch point|出発地点
+destination|目的地|Destination|目的地
+`);
 export function translate(lang,key){
-  const vals=dict.get(String(key));
+  const vals=extraLabels.get(String(key))||dict.get(String(key));
   return vals?.[langs.indexOf(lang)]??vals?.[0]??key;
 }
 export function preferences(params,storage){
@@ -271,5 +321,6 @@ export function preferences(params,storage){
     fps:valid(saved?.fps,[30,60],touch?30:60),
     reduced:valid(saved?.reduced,[false,true],matchMedia('(prefers-reduced-motion: reduce)').matches),
     audio:valid(saved?.audio,[false,true],true),
+    voice:valid(saved?.voice,[false,true],true),
     volume:Number.isFinite(saved?.volume)?Math.max(0,Math.min(1,saved.volume)):.58};
 }

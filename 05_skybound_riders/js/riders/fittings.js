@@ -1,5 +1,5 @@
 import {Bone} from '../../vendor/three/three.module.js';
-import {measure} from './dimensions.js?v=r52-ar122';
+import {measure} from './dimensions.js?v=r54-world';
 
 // Keep the inner feather mantle attached to the rotating shoulder-blades.
 // The outside primaries are articulated separately, right to the tips.
@@ -34,7 +34,8 @@ export function addFittings(actor){
       // The roots sit on the neck. Keep the first lock closer than the
       // lighter tips to avoid sweeping the shoulder-length hair into view.
       const wind=pose.takeoff*(.66+.22*pose.boost);
-      hair.rotation.x=(angel?1.48:1.335)-wind*(angel?.38:.84)+
+      hair.rotation.x=(angel?1.48:1.335)-wind*(angel?.38:.84)
+        +.159*(pose.liftLoad??0)-.114*(pose.thrust??0)+
         (pose.reduced?0:.04*Math.sin(pose.time*2.1));
     }
     for(const {s,mount,knuckle,tip} of hands){

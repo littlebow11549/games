@@ -1,8 +1,8 @@
-import {architecture} from './architecture.js?v=r52-ar122';
-import {ferries} from './ferries.js?v=r52-ar122';
-import {express} from './viaducts.js?v=r52-ar122';
-import {lightway} from './lightways.js?v=r52-ar122';
-import {huangpu,hash} from './profiles.js?v=r52-ar122';
+import {architecture} from './architecture.js?v=r54-world';
+import {ferries} from './ferries.js?v=r54-world';
+import {express} from './viaducts.js?v=r54-world';
+import {lightway} from './lightways.js?v=r54-world';
+import {huangpu,hash} from './profiles.js?v=r54-world';
 
 const {cos,sin,PI,sqrt,atan2} = Math;
 const blue=0x96e4ff, steel=0x98b3cd, ice=0xf2ebff, gold=0xffbd55;

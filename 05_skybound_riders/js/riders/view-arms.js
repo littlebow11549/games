@@ -2,9 +2,10 @@
 // wrist, and five articulated digits per side, in one skinned draw.
 // The main camera and sun light the mesh. It never draws in the HUD.
 import {Vector3,Quaternion,Euler} from '../../vendor/three/three.module.js';
-import {Atelier,paint,sides} from './rig.js?v=r52-ar122';
-import {UPPER_ARM,FOREARM,reach,lockRotation,gold,steel,carbon,ink} from './anatomy.js?v=r52-ar122';
-import {clamp,mix,smooth} from '../math.js?v=r52-ar122';
+import {Atelier,paint,sides} from './rig.js?v=r54-world';
+import {UPPER_ARM,FOREARM,reach,lockRotation,gold,steel,carbon,ink} from './anatomy.js?v=r54-world';
+import {abilities} from '../abilities.js?v=r54-world';
+import {clamp,mix,smooth} from '../math.js?v=r54-world';
 
 // Match the third-person outfits without loading a second full character rig.
 const goldTrim=paint(0xe6af65,.35,.41,.23), pearl=paint(0xfff8e9,.28,.17,.31);
@@ -194,6 +195,10 @@ export function makeViewArms(quality,id='blade'){
     const level=Math.max(Math.abs(bank),pull);
     r.root.visible=level>.04;
     if(!r.root.visible)return;
+    // A short, clocked gesture, only when the hands are already in view.
+    // Cooldown keeps ticking if protection is consumed or boost is cut.
+    const age=abilities[id].cooldown-(f.skillCooldown||0);
+    const cast=motion*smooth(0,.18,age)*(1-smooth(.39,.84,age));
     r.root.position.copy(camera.position);
     r.root.quaternion.copy(camera.quaternion);
     for(const {s,upper,fore,hand,digits} of limbs){
@@ -214,18 +219,23 @@ export function makeViewArms(quality,id='blade'){
       // Palms catch the air. The thumb is medial in both hands.
       e.set(PI/2+mix(-.32,.173,active)+.078*pull+wave,
         s*(.22+.103*outside+.009*narrow),s*(.207+.20*outside-.105*pull)+bank*.064,'YXZ');
-      const twist=s*(.49+.215*outside+.066*pull-.166*narrow);
+      const twist=s*(.49+.215*outside+.066*pull-.166*narrow+
+        cast*(id==='psy'?.39:id==='angel'?.25:id==='pilot'?-.09:-.16));
       goal.setFromEuler(e).multiply(pronate.setFromAxisAngle(axis,twist));
       lockRotation(hand,null,upper,fore,goal);
       for(const {a,b,c,spread,thumb,i} of digits){
         // Open palms for gliding, a firmer closed grip for the pilot.
-        const curl=(id==='pilot'?.69:id==='armor'?.23:.093)+.084*(1-push)+.036*i+.016*motion*sin(t*4.58+i+s);
+        // Two extended sword fingers, open palms, throttle grip,
+        // asymmetric telekinetic grasp and a leading armoured fist.
+        const grip=id==='blade'?(i<2?-.082:.70):id==='angel'?-.098:
+          id==='pilot'?.18:id==='psy'?(s>0?.084*i:.32):s<0?.67:.2;
+        const curl=cast*grip+(id==='pilot'?.69:id==='armor'?.23:.093)+.084*(1-push)+.036*i+.016*motion*sin(t*4.58+i+s);
         if(thumb){
           a.rotation.set(-.13-.18*(1-active),s*1.03,s*(spread+.12*(1-push)),'ZXY');
           b.rotation.set(-.23,-s*.13,s*.365);
           c.rotation.set(-.19,s*.044,s*.159);
         }else{
-          a.rotation.set(.089-curl*.69,0,s*spread*(id==='pilot'?.56:.96+.73*push),'ZXY');
+          a.rotation.set(.089-curl*.69,0,s*spread*(id==='pilot'?.56:.96+.73*push+cast*(id==='psy'?.62:id==='angel'?.33:-.71)),'ZXY');
           b.rotation.x=-curl*1.18;
           c.rotation.x=-curl*.74;
         }

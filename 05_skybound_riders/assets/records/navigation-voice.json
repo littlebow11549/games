@@ -1,0 +1,301 @@
+{
+  "credit": "Sound original dialogue · 48 kHz mono / MP3 VBR. Final in-game dialogue only. Times in seconds [offset, duration, line].",
+  "languages": {
+    "zh-Hant": {
+      "source": "skybound_riders_sfx05_zh.wav",
+      "runtime": "skybound_riders_sfx05_zh.mp3",
+      "seconds": 28.365,
+      "segments": {
+        "launch": [
+          0.0,
+          1.57,
+          "準備好了，起飛！"
+        ],
+        "navigate": [
+          1.83,
+          1.27,
+          "航線已設定。"
+        ],
+        "arrival": [
+          3.36,
+          1.23,
+          "抵達目的地。"
+        ],
+        "seal": [
+          4.85,
+          1.68,
+          "拿到飛行徽章了！"
+        ],
+        "danger": [
+          6.79,
+          2.0,
+          "小心，前方有障礙！"
+        ],
+        "edge": [
+          9.05,
+          2.16,
+          "快到邊界了，請轉向。"
+        ],
+        "last": [
+          11.47,
+          1.42,
+          "最後一道門！"
+        ],
+        "success": [
+          13.15,
+          1.12,
+          "挑戰成功！"
+        ],
+        "failed": [
+          14.53,
+          1.18,
+          "再試一次吧。"
+        ],
+        "blade": [
+          15.97,
+          0.61,
+          "破空！"
+        ],
+        "angel": [
+          16.84,
+          0.99,
+          "曦光守護！"
+        ],
+        "pilot": [
+          18.09,
+          1.16,
+          "雙渦超頻！"
+        ],
+        "psy": [
+          19.52,
+          1.19,
+          "念力引潮！"
+        ],
+        "armor": [
+          20.96,
+          1.12,
+          "極光震盪！"
+        ],
+        "turbo": [
+          22.34,
+          1.1,
+          "加速！"
+        ],
+        "slow": [
+          23.7,
+          1.55,
+          "注意，減速了！"
+        ],
+        "energy": [
+          25.52,
+          1.21,
+          "能量補充。"
+        ],
+        "shield": [
+          26.98,
+          1.12,
+          "護盾啟動。"
+        ]
+      }
+    },
+    "en": {
+      "source": "skybound_riders_sfx06_en.wav",
+      "runtime": "skybound_riders_sfx06_en.mp3",
+      "seconds": 25.23,
+      "segments": {
+        "launch": [
+          0.0,
+          1.28,
+          "Ready for takeoff!"
+        ],
+        "navigate": [
+          1.54,
+          0.98,
+          "Route set."
+        ],
+        "arrival": [
+          2.78,
+          0.91,
+          "You’ve arrived."
+        ],
+        "seal": [
+          3.95,
+          1.17,
+          "Flight seal earned!"
+        ],
+        "danger": [
+          5.38,
+          1.36,
+          "Watch out for traffic!"
+        ],
+        "edge": [
+          7.0,
+          1.88,
+          "Edge of the zone. Turn back!"
+        ],
+        "last": [
+          9.14,
+          1.25,
+          "One gate to go!"
+        ],
+        "success": [
+          10.65,
+          1.37,
+          "Challenge complete!"
+        ],
+        "failed": [
+          12.28,
+          1.28,
+          "Let’s try again."
+        ],
+        "blade": [
+          13.82,
+          0.83,
+          "Sky Splitter!"
+        ],
+        "angel": [
+          14.91,
+          0.87,
+          "Dawn Guard!"
+        ],
+        "pilot": [
+          16.04,
+          0.87,
+          "Twin Burn!"
+        ],
+        "psy": [
+          17.17,
+          1.08,
+          "Gravity Tide!"
+        ],
+        "armor": [
+          18.51,
+          1.13,
+          "Aurora Pulse!"
+        ],
+        "turbo": [
+          19.9,
+          1.03,
+          "Speed boost!"
+        ],
+        "slow": [
+          21.19,
+          1.02,
+          "Slowing down!"
+        ],
+        "energy": [
+          22.47,
+          1.16,
+          "Energy restored."
+        ],
+        "magnet": [
+          23.89,
+          1.08,
+          "Magnet on!"
+        ]
+      }
+    },
+    "ja": {
+      "source": "skybound_riders_sfx07_ja.wav",
+      "runtime": "skybound_riders_sfx07_ja.mp3",
+      "seconds": 32.54,
+      "segments": {
+        "launch": [
+          0.0,
+          1.77,
+          "準備完了、離陸！"
+        ],
+        "navigate": [
+          2.03,
+          1.94,
+          "ルートを設定しました。"
+        ],
+        "arrival": [
+          4.23,
+          1.64,
+          "目的地に到着。"
+        ],
+        "seal": [
+          6.13,
+          1.74,
+          "飛行バッジ獲得！"
+        ],
+        "danger": [
+          8.13,
+          1.43,
+          "障害物に注意！"
+        ],
+        "edge": [
+          9.82,
+          2.31,
+          "エリアの端です。旋回して！"
+        ],
+        "last": [
+          12.39,
+          1.45,
+          "最後のゲート！"
+        ],
+        "success": [
+          14.1,
+          1.51,
+          "チャレンジ成功！"
+        ],
+        "failed": [
+          15.87,
+          2.03,
+          "もう一度、挑戦しよう！"
+        ],
+        "sonic": [
+          18.16,
+          1.47,
+          "音速突破！"
+        ],
+        "blade": [
+          19.89,
+          0.99,
+          "破空の剣！"
+        ],
+        "angel": [
+          21.14,
+          1.25,
+          "暁の守り！"
+        ],
+        "pilot": [
+          22.65,
+          1.18,
+          "ツインブースト！"
+        ],
+        "psy": [
+          24.09,
+          1.33,
+          "念動の渦！"
+        ],
+        "armor": [
+          25.68,
+          1.03,
+          "極光波！"
+        ],
+        "turbo": [
+          26.97,
+          0.68,
+          "加速！"
+        ],
+        "slow": [
+          27.91,
+          1.38,
+          "注意、減速中！"
+        ],
+        "energy": [
+          29.55,
+          1.25,
+          "エネルギー補給。"
+        ],
+        "shield": [
+          31.06,
+          1.22,
+          "シールド展開。"
+        ]
+      }
+    }
+  }
+}

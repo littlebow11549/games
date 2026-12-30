@@ -2,11 +2,16 @@
 /* Leave the middle third clear for the pilot, gates and ground. */
 #flight{
  --gutter:max(4.4cqw,env(safe-area-inset-left),env(safe-area-inset-right));--ht:max(2.7cqh,env(safe-area-inset-top));
+ --radar-size:clamp(56px,min(20.5cqw,10cqh),148px);
+ --radar-top:calc(var(--ht) + var(--tool-size) + clamp(16px,3.2cqh,48px));
+ --nav-top:calc(var(--radar-top) + var(--radar-size) + clamp(6px,1cqh,12px));
  --hb:max(3.7cqh,env(safe-area-inset-bottom));--stick:clamp(90px,min(30.7cqw,16cqh),162px);
  --btn:clamp(44px,min(14.33cqw,7.55cqh),86px);--gap:clamp(5px,1.72cqw,14px);
  --controls:max(var(--stick),calc(var(--btn)*2 + var(--gap)));
  font-size:clamp(12px,min(3.52cqw,1.82cqh),21px)
 }
+/* Keep every touch target clear of the attribution above the home indicator. */
+#flight.touch:has(+ #map-credit:not([hidden])){--hb:max(3.7cqh,calc(22px + env(safe-area-inset-bottom)))}
 .touch-buttons{--btn:inherit;--gap:inherit;bottom:calc(var(--hb) + (var(--controls) - var(--btn)*2 - var(--gap))/2)}
 [data-stick]{width:var(--stick);bottom:calc(var(--hb) + (var(--controls) - var(--stick))/2);left:calc(var(--gutter) + 1.35cqw)}
 .touch-key{font-size:.84em}
@@ -20,20 +25,23 @@
 .touch .dial{bottom:calc(var(--hb) + var(--controls) + 1.64cqh)}
 .dial>span{font-size:.77em}.read-speed small{font-size:1.13em}
 .key-help{display:none}
-.trip{gap:1.17em}
-.stat+.stat{padding-left:1.17em}
+/* Keep distance and height level with the buttons. The mission and effects
+   start below the buttons, including long Japanese and Chinese objectives. */
+.trip{gap:.76em;height:var(--tool-size);align-items:center}
+.stat+.stat{padding-left:.76em}
 .stat span{font-size:.76em;letter-spacing:.047em}
-.stat b{font-size:1.82em}
+.stat b{font-size:1.63em}
 .goal{font-size:.85em;gap:.53em;padding:.34em .88em}
 .goal .ico{display:block}
-.power-ups{position:absolute;max-width:90cqw;width:max-content;margin-top:.45em;gap:.33em}
-.power-ups>div{padding:.23em .56em}
+.power-ups{position:absolute;max-width:47cqw;width:max-content;margin-top:.45em;gap:.22em}
+.power-ups>div{padding:.23em .34em;gap:.275em}
 .power-ups span{display:none}
-.signals{top:calc(var(--ht) + 8.86em);font-size:1.06em;gap:.78em;max-width:100%}
+.signals{top:var(--nav-top);font-size:1.06em;gap:.78em;max-width:100%}
+#flight:has(.vector:not([hidden])) .signals{top:calc(var(--nav-top) + 4.55em)}
 .warning,.event{font-size:.94em;gap:.5em;padding:.4em 1.03em}
 .warning b{display:block}
 .warning span{font-size:.95em}
-.vector{bottom:auto;top:calc(var(--ht) + 4.26em);left:auto;right:var(--gutter);transform:none;padding:.35em .61em;max-width:42cqw;
+.vector{bottom:auto;top:var(--nav-top);left:auto;right:var(--gutter);transform:none;padding:.35em .61em;max-width:42cqw;
  flex-wrap:wrap;gap:.1em .5em;font-size:.86em;justify-content:start;line-height:1.22;background:#03162ab3}
 .vector>div{position:absolute;left:.4em}
 .vector span,.vector b{margin-left:2.36em;width:100%;white-space:normal}
@@ -41,16 +49,20 @@
 @container frame (max-width:365px){
  .power-ups{gap:.24em}.power-ups>div{padding-inline:.36em}
  .warning b{display:none}
- .trip{gap:.73em}
- .stat+.stat{padding-left:.73em}
- .stat b{font-size:1.56em}
- #flight{--gutter:max(3.7cqw,env(safe-area-inset-left),env(safe-area-inset-right))}
+ .trip{gap:.52em}
+ .stat+.stat{padding-left:.52em}
+ .stat b{font-size:1.5em}
+ #flight{--gutter:max(3.7cqw,env(safe-area-inset-left),env(safe-area-inset-right));--radar-size:clamp(56px,17.5cqw,64px)}
  .goal{font-size:.79em;gap:.35em}.goal .ico{display:none}
  .touch-key:lang(en){font-size:.71em}
 }
+@container frame (max-height:740px){
+ .signals{gap:.15em;font-size:.95em;line-height:1.16}
+ .warning,.event,.view-toast{padding-block:.12em}
+ #flight:has(.vector:not([hidden])) .signals{top:calc(var(--nav-top) + 5.35em)}
+}
 @container frame (min-width:600px){.power-ups{max-width:53cqw}.touch-key:lang(en){font-size:.71em}}
 
-#flight .camera-key{top:var(--ht);right:calc(var(--gutter) + max(44px,2.75em) + .68em)}
 .view-toast{font-size:.89em}
 /* Dominant hand just above the dial, clear of the horizon and the wing tips. */
 #flight.touch .skill-key{top:min(56%,calc(100% - var(--hb) - var(--controls) - 19cqh - 44px));right:calc(var(--gutter) + 1cqw)}

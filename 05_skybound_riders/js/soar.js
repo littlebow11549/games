@@ -1,4 +1,4 @@
-import {clamp,damp,mix,smooth} from './math.js?v=r52-ar122';
+import {clamp,damp,mix,smooth} from './math.js?v=r54-world';
 
 // Same coordinates, obstructions and 90 Hz flight integrator as the full game.
 // A starting velocity and pitch are initial conditions only. No waypoints or autopilot.
@@ -16,7 +16,7 @@ export function airflow(f){
 export function depart(session,index){
   const p=(session.world?.departures||departures)[index];
   const {f,chase,options}=session;
-  if(!(options.soar||options.streets)||options.map!=='taipei'||!p)throw Error('Invalid departure');
+  if(!(options.mapped||options.map==='taipei'&&(options.soar||options.streets))||!p)throw Error('Invalid departure');
   f.reset(p);
   Object.assign(f,{takeoff:1,speed:p.speed,throttle:p.speed,pitch:p.pitch,vertical:Math.sin(p.pitch)*p.speed});
   f.flow=airflow(f);

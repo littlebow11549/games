@@ -1,17 +1,26 @@
 #flight{
  --gutter:max(3.15cqw,env(safe-area-inset-left),env(safe-area-inset-right));
  --ht:max(4.6cqh,env(safe-area-inset-top));--hb:max(4cqh,env(safe-area-inset-bottom));
+ /* Centre the compass under both tools, keeping its north cap clear of both hit areas. */
+ --radar-size:clamp(56px,min(10.8cqw,17cqh),112px);
+ --radar-top:calc(var(--ht) + var(--tool-size) + clamp(10px,2cqh,18px));
+ --radar-right:max(calc(env(safe-area-inset-right) + 5px),calc(var(--gutter) + max(0px, (2*var(--tool-size) + var(--tool-gap) - var(--radar-size))/2)));
+ --tool-size:max(44px,2.75em);--tool-gap:clamp(5px,1.55cqw,12px);
+ --pause-right:var(--gutter);
+ --nav-top:calc(var(--radar-top) + (var(--radar-size) - 3em)/2);
+ --nav-right:calc(var(--radar-right) + var(--radar-size) + var(--tool-gap));
  font-size:clamp(12px,min(1.36cqw,2.34cqh),26px);pointer-events:none;touch-action:none;
  text-shadow:0 1px 4px #010714,0 1px 12px #011121a6;color:#fff;
  background:linear-gradient(#04101e6b,transparent 22%,transparent 65%,#04101a1a 74%,#04101e66);
 }
 #flight button,[data-stick],.winds{pointer-events:auto;touch-action:none}
-.winds,.pressure,.pulse{position:absolute;inset:0;width:100%;height:100%}
+.winds,.pulse{position:absolute;inset:0;width:100%;height:100%}
 .winds{cursor:grab}
 .winds.grabbing{cursor:grabbing}
 .pulse{opacity:0;background:radial-gradient(ellipse,transparent 25%,var(--flash,#ffc283))}
 #flight .hold,#flight .camera-key{
- position:absolute;right:var(--gutter);top:var(--ht);width:2.75em;height:2.75em;min-width:44px;min-height:44px;
+ position:absolute;right:var(--pause-right);top:var(--ht);
+ width:var(--tool-size);height:var(--tool-size);
  color:white;background:#06132085;box-shadow:0 2px 5px #03122126,inset 0 0 0 1px #e8f8ff30
 }
 .instruments{position:absolute;top:var(--ht);left:var(--gutter)}
@@ -114,7 +123,7 @@
 @container frame (max-height:520px) or (max-width:850px){
  #flight{--ht:max(3.6cqh,env(safe-area-inset-top));--hb:max(3.6cqh,env(safe-area-inset-bottom))}
  .warning{gap:.38em;padding:.39em 1.5em;font-size:.94em}.signals{top:var(--ht)}
- .vector{bottom:auto;top:var(--ht);left:auto;right:calc(var(--gutter) + 4.2em);transform:none;flex-wrap:wrap;max-width:12em;gap:.2em .5em;padding:.42em .56em;background:#03162ab3}
+ .vector{bottom:auto;top:var(--nav-top);left:auto;right:var(--nav-right);transform:none;flex-wrap:wrap;max-width:12em;gap:.2em .5em;padding:.42em .56em;background:#03162ab3}
  .vector>div{position:absolute;left:.4em}.vector span,.vector b{margin-left:2.4em;width:100%}
  .vector b{line-height:1;font-size:1.15em}
 
@@ -139,17 +148,18 @@
 
 /* Keep the heading pointer clear of the speed dial on landscape tablets. */
 @container frame (orientation:landscape){
- .touch .vector{bottom:auto;top:var(--ht);left:auto;right:calc(var(--gutter) + max(52px,4.2em));transform:none;
-   max-width:min(21cqw,15em);flex-wrap:wrap;gap:.18em .5em;padding:.43em .67em;background:#03162ab3}
+ #flight.touch:has(+ #map-credit:not([hidden])){--hb:max(4cqh,calc(22px + env(safe-area-inset-bottom)))}
+ .touch .vector{bottom:auto;top:var(--nav-top);left:auto;right:var(--nav-right);transform:none;
+   max-width:min(26cqw,18em);flex-wrap:wrap;gap:.18em .5em;padding:.43em .67em;background:#03162ab3}
  .touch .vector>div{position:absolute;left:.42em}
  .touch .vector span,.touch .vector b{margin-left:2.4em;width:100%;white-space:normal}
  .touch .vector b{line-height:1;font-size:1.17em}
 }
 @container frame (orientation:landscape) and (max-width:640px){
  .warning{padding-inline:.72em}
- .touch .vector{max-width:19.3cqw}
+ .touch .vector{max-width:23.3cqw;line-height:1.15}
 }
-#flight .camera-key{top:calc(var(--ht) + max(44px,2.75em) + .7em);color:#fff2db}
+#flight .camera-key{right:calc(var(--pause-right) + var(--tool-size) + var(--tool-gap));color:#fff2db}
 .camera-key .ico{width:1.55em;height:1.55em}
 .camera-key kbd{display:grid;place-items:center;position:absolute;right:-.25em;bottom:-.42em;background:#06214f;color:white;text-shadow:none;font:700 .84em/1 var(--nums);width:1.23em;height:1.23em;border:1px solid #89c8ff96;border-radius:.25em}
 .view-toast{font-size:.91em;font-weight:700;white-space:nowrap;color:#ffe28d;background:linear-gradient(90deg,transparent,#051632cf 15% 85%,transparent);padding:.31em 1.85em}
@@ -157,7 +167,7 @@
 #flight[data-camera=first] .aim{display:block}
 .aim .ico{height:1.8em;width:1.8em;stroke-width:1.16}
 @container frame (orientation:landscape) and (max-height:525px){
- .view-toast{font-size:.84em}
+ .view-toast{font-size:.84em;padding-inline:.65em}
 }
 #flight .skill-key{
  position:absolute;right:var(--gutter);top:48%;transform:translateY(-50%);
@@ -171,4 +181,4 @@
 .skill-key b:empty{display:none}.skill-key:disabled kbd{display:none}
 #flight .skill-key:disabled:not(.live){color:#adc0cf}
 #flight .skill-key.live{box-shadow:inset 0 0 1em currentColor,0 0 .7em currentColor}
-@container frame (orientation:landscape) and (max-height:370px){#flight .skill-key{top:46%;width:44px;min-width:44px}}
+@container frame (orientation:landscape) and (max-height:370px){#flight .skill-key{width:44px;min-width:44px}}

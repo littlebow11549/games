@@ -1,7 +1,7 @@
 import * as T from '../../vendor/three/three.module.js';
-import {block,hash,tamsui,tamsuiWidth,keelung,huangpu,pacific,signal,valleyRoad,parkway,inlet} from './profiles.js?v=r52-ar122';
-import {colliders} from './colliders.js?v=r52-ar122';
-import {globals,finish} from './materials.js?v=r52-ar122';
+import {block,hash,tamsui,tamsuiWidth,keelung,huangpu,pacific,signal,valleyRoad,parkway,inlet} from './profiles.js?v=r54-world';
+import {colliders} from './colliders.js?v=r54-world';
+import {globals,finish} from './materials.js?v=r54-world';
 
 const {PI,sin,cos,abs,floor,min}=Math;
 const vert=/* glsl */`
@@ -208,7 +208,7 @@ function forestBatch(ctx,palm,limit,quality=ctx.quality) {
   geo.instanceCount=0;
   const shade=shadeBatch(ctx,geo.attributes.grove);
   const paint=ctx.mat.shader('Street canopy',vert,frag,{side:T.DoubleSide,alphaTest:.5,
-    defines:ctx.mapped?{TAIPEI_SURVEY:1}:{}});
+    defines:ctx.mapped&&ctx.id==='taipei'?{TAIPEI_SURVEY:1}:{}});
   const mesh=new T.Mesh(geo,paint);
   mesh.name=palm?'Fan palms':'Boulevard, blossom and hillside groves';
   mesh.frustumCulled=false;
@@ -365,7 +365,11 @@ export function trees(ctx) {
   // Geometry, clearance, and colour of each planted grove are deterministic.
   // Resolve these once instead of re-querying the tower girders every refresh.
   function seedTree(x,z,h,kind) {
+    if(ctx.custom?.paved(x,z,h*.27))return null;
     const y=field.heightAt(x,z);
+    // The broad sandy foreshore of Santa Monica is open to the pier.
+    if(id==='hollywood'&&ctx.mapped&&y<12&&-x*.76+z*.65>11660&&
+       (x+11888)*.76-(z-4466)*.65<205)return null;
     if(ctx.mapped&&(field.land(x,z)>175||field.surface(x,z)>=80||
       // Avoid canopies on top of low roofs and across elevated decks.
       collision.probe(x,y+2.25,z,1.2)||collision.probe(x,y+h*.55,z,1.35)))return null;
@@ -397,7 +401,13 @@ export function trees(ctx) {
       const s=u>.56?12:-12;
       const h=ctx.mapped?6+9*hash(row,j,seed+47):8+10*u;
       const woody=id==='hollywood'&& !hilly ? 'palm' : id==='tokyo'&&k<3?'blossom':'oak';
-      if(hilly||ctx.mapped)plant(px+u*block,pz+v*block,h,id==='hollywood'?'brush':'oak');
+      if(hilly||ctx.mapped){
+        const blossom=id==='tokyo'&&field.land(px,pz)<120&&k%4===1;
+        const dry=id==='hollywood';
+        const avenue=dry&&y<100&&k%4===0;
+        plant(px+u*block,pz+v*block,dry&&y>215?h*(.32+.38*v):h,
+          dry?(avenue?'palm':'brush'):blossom?'blossom':'oak');
+      }
       else if(k%2)plant(px+offset,pz+s,h,woody);
       else plant(px+s,pz+offset,h,woody);
     }
@@ -443,7 +453,9 @@ export function trees(ctx) {
             }
             const xx=r.x+t*r.u+side*r.v*r.width,zz=r.z+t*r.v-side*r.u*r.width;
             if((xx-x)**2+(zz-z)**2>810**2)continue;
-            sites[slot]=seedTree(xx,zz,8+4*hash(floor(xx),floor(zz),seed),'oak');
+            const tree=id==='hollywood'&&r.width>=8?'palm':
+              id==='tokyo'&&Math.abs(xx+1420)<660&&Math.abs(zz+1480)<600?'blossom':'oak';
+            sites[slot]=seedTree(xx,zz,(tree==='palm'?15:8)+4*hash(floor(xx),floor(zz),seed),tree);
             assign(sites[slot]);
           }
         }

@@ -1,6 +1,8 @@
 import * as T from '../../vendor/three/three.module.js';
-import {falls,heightAt} from './land.js?v=r52-ar122';
-import {noise,randomSeed,disposeTree} from '../math.js?v=r52-ar122';
+import {headwater,streamShader,makeVeils} from './headwater.js?v=r54-world';
+import {wornRock} from './geology.js?v=r54-world';
+import {falls,heightAt} from './land.js?v=r54-world';
+import {noise,randomSeed,disposeTree} from '../math.js?v=r54-world';
 
 const sprayVertex=`
 attribute vec3 drift;
@@ -9,34 +11,48 @@ varying vec2 seed;
 varying float alpha;
 uniform float elapsed;
 uniform float scale;
+uniform vec3 sunlight;
+varying vec3 bow;
 void main(){
   float f=fract(elapsed*drift.y+drift.x);
   float plume=step(.28,drift.z);
   vec3 p=position;
-  p.y+=f*(64.-f*49.)*(.65+drift.z);
+  float life=1./drift.y;
+  p.y+=mix(4.905*f*(1.-f)*life*life,f*(64.-f*49.)*(.65+drift.z),plume);
   p.x+=(12.+sin(drift.x*6.28)*27.)*f;
   p.z-=f*(19.+drift.z*24.);
   vec4 mv=modelViewMatrix*vec4(p,1.);
   seed=vec2(drift.x+f*.09,drift.z-f*.2);
-  alpha=sin(f*3.14159)*mix(.8,.268,plume)*smoothstep(1.,31.,-mv.z);
+  // Primary rainbow appears only in suspended spray, about 42 degrees
+  // off the antisolar direction. Move or turn and the coloured band moves.
+  float arc=dot(normalize(cameraPosition-(modelMatrix*vec4(p,1.)).xyz),sunlight);
+  vec3 wavelength=clamp(1.-abs(vec3(.736,.748,.761)-arc)*47.,0.,1.);
+  bow=wavelength*wavelength*plume;
+  alpha=sin(f*3.14159)*mix(.82,.204,plume)*smoothstep(1.,31.,-mv.z);
   tint=mix(vec3(.79,.95,1.16),vec3(1.45,1.12,.78),drift.x);
-  gl_PointSize=clamp(mix(.34,(.43+f)*30.,plume)*scale/max(1.,-mv.z),1.,96.);
+  gl_PointSize=clamp(mix(.34,(.37+f)*27.,plume)*scale/max(1.,-mv.z),1.,96.);
   gl_Position=projectionMatrix*mv;
 }`;
 const sprayFragment=`
 varying float alpha;
 varying vec3 tint;
 varying vec2 seed;
+varying vec3 bow;
 uniform sampler2D noiseMap;
 void main(){
  vec2 r=gl_PointCoord*2.-1.;
  float a=1.-smoothstep(.0,1.,dot(r,r));
  float swirl=texture2D(noiseMap,gl_PointCoord*.43+seed).g;
- gl_FragColor=vec4(tint,alpha*a*(.32+swirl*1.38));
+ gl_FragColor=vec4(tint+bow*.84,alpha*a*(.38+swirl*1.43));
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`;
 const waterVertex=`
+#ifndef PLUNGE_POOL
+attribute float streamDepth;
+varying vec3 river;
+varying float bed;
+#endif
 uniform float elapsed;
 varying vec2 flow;
 varying float fog;
@@ -44,7 +60,10 @@ void main(){
  flow=uv;
  vec3 p=position;
  #ifndef PLUNGE_POOL
- p.z+=.82*sin(position.x*.43-uv.y*19.+elapsed*4.)*uv.y;
+ float curtain=smoothstep(.45,.58,uv.y);
+ p.z+=.82*sin(position.x*.43-uv.y*19.+elapsed*4.)*curtain;
+ river=p;
+ bed=streamDepth;
  #endif
  vec4 q=modelViewMatrix*vec4(p,1.);
  fog=1.-exp(-length(q.xyz)*.00032);
@@ -55,28 +74,47 @@ varying vec2 flow;
 varying float fog;
 uniform float elapsed;
 uniform sampler2D noiseMap;
+${streamShader}
 void main(){
- // Stable volumes at the rock lip, accelerating foam beneath the lip.
- float fall=smoothstep(.355,.515,flow.y);
  float fringe=abs(flow.x-.5)*2.;
- float stream=texture2D(noiseMap,vec2(flow.x*1.43,.34)).g;
- float lane=texture2D(noiseMap,vec2(flow.x*3.16,.67)).b;
- vec2 q=vec2(flow.x*2.75,flow.y*1.08-elapsed*.205);
- vec3 wave=texture2D(noiseMap,q).rgb;
- vec2 shear=vec2(wave.g*.021+wave.b*.013,.057*stream);
- vec3 detail=texture2D(noiseMap,vec2(q.x*2.28,q.y*1.13-elapsed*.082)+shear).rgb;
- float flux=.63*stream+.39*lane+.26*wave.g+.16*detail.g-.23*fringe;
- float white=clamp(.026+fall*smoothstep(.16,.81,flux)+smoothstep(.71,.984,flow.y)*.41,0.,1.);
- vec3 base=vec3(.004,.108,.185)+wave.g*vec3(.061,.195,.215);
- vec3 crest=mix(vec3(.37,.691,.84),vec3(1.2,1.21,1.1),smoothstep(.31,.91,flux));
- vec3 foam=mix(base,crest,white)*(.34+.77*detail.g+.33*wave.g+.28*lane);
- foam*=mix(vec3(.25,.51,.69),vec3(1.02),smoothstep(.18,.61,stream*.63+lane*.37+detail.g*.17));
- foam+=vec3(.72,.52,.24)*pow(wave.b,4.)*fall;
- float edge=1.-smoothstep(mix(.98,.74,fall),1.,fringe+.12*(wave.g-.5)*fall);
- float gap=mix(1.,smoothstep(.139,.415,flux),fall);
- float alpha=edge*gap*(1.-.22*fall*(1.-white));
- if(alpha<.026)discard;
- gl_FragColor=vec4(mix(foam,vec3(.47,.389,.373),fog),alpha);
+ float lip=smoothstep(.352,.504,flow.y);
+ float fall=smoothstep(.427,.535,flow.y);
+ float edge=1.-smoothstep(.966,1.,fringe);
+ vec3 water=vec3(.0);
+ if(fall<1.)water=stream(lip);
+ float alpha=edge;
+ if(fall>.0){
+   // The mesh encodes the parabola of the stream. A 119 m fall takes
+   // 4.93 seconds, row 16 of 36 is the start of the drop.
+   float age=(flow.y-.4444444)*1.8;
+   float travel=age-elapsed*.203;
+   vec2 phase=vec2(flow.x,travel);
+   vec2 tongue=texture2D(noiseMap,vec2(flow.x*1.43,.34)).gb;
+   vec2 lane=texture2D(noiseMap,vec2(flow.x*3.16,.67)).gb;
+   vec3 wave=texture2D(noiseMap,phase*vec2(2.75,.618)).rgb;
+   vec2 shear=vec2(wave.g*.021+wave.b*.013,.057*tongue.x);
+   vec3 spray=texture2D(noiseMap,phase*vec2(6.41,.86)+shear).rgb;
+   vec3 bubbles=texture2D(noiseMap,phase*vec2(2.17,1.93)+spray.bg*.032).rgb;
+   float weave=.47*tongue.x+.31*lane.y+.22*lane.x;
+   float flux=.79*weave+.24*wave.g+.31*spray.g-.24*fringe;
+   float boil=smoothstep(.4,.99,age);
+   float broken=smoothstep(.245,.842,flux+boil*.229+.097*bubbles.g);
+   vec3 under=mix(vec3(.006,.054,.098),vec3(.165,.482,.557),wave.g);
+   vec3 ivory=mix(vec3(.101,.371,.412),vec3(.943,1.021,1.033),smoothstep(.36,.882,flux));
+   float broad=.263+.58*spray.g+.47*wave.g+.18*lane.x;
+   vec3 film=mix(under,ivory,broken)*broad;
+   film*=mix(vec3(.31,.51,.65),vec3(1.03),smoothstep(.17,.62,weave+.19*bubbles.g));
+   float seam=smoothstep(.23,.79,spray.g*.72+wave.g*.49-.19*tongue.y+.13*bubbles.b);
+   film+=vec3(.28,.376,.421)*boil*(bubbles.g*.69+spray.b*.51);
+   film*=mix(vec3(.287,.451,.484),vec3(1.06),seam);
+   film+=vec3(.61,.47,.26)*pow(wave.b,4.);
+   water=mix(water,film,fall);
+   edge=1.-smoothstep(mix(.965,.71,fall),1.,fringe+.13*(wave.g-.5)*fall);
+   float foot=smoothstep(-1.,8.,river.y+5.4*(spray.g-.5)+3.6*(bubbles.g-.5));
+   alpha=edge*mix(1.,smoothstep(.134,.383,flux),fall)*(1.-.21*fall*(1.-broken))*foot;
+ }
+ if(alpha<.018)discard;
+ gl_FragColor=vec4(mix(water,vec3(.47,.389,.373),fog),alpha);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`;
@@ -112,7 +150,7 @@ void main(){
 
 // Gravel fans at the foot of the walls. Each crown stays within 1.2 m
 // of the real bank or waterline, below the minimum flying clearance.
-function wetShingle(){
+function* wetShingle(relief){
   const p=[],c=[],idx=[],rnd=randomSeed(9432);
   const rings=[[-2.15,.88],[.13,1],[.73,.71],[1,.31]],n=7;
   for(const side of [-1,1])for(let i=0;i<31;i++){
@@ -136,17 +174,54 @@ function wetShingle(){
     }
     const top=first+3*n;
     for(let k=2;k<n;k++)idx.push(top,top+k,top+k-1);
+    yield;
+  }
+  // Irregular slate outcrops on both sides of the upper stream. The
+  // channel narrows upstream so measure the actual hillside at each fan.
+  // The four metre skirt remains buried on the steepest banks.
+  for(const side of [-1,1])for(let i=0;i<63;i++){
+    const z=32+8.47*i+11.6*(rnd()-.5);
+    const cluster=noise(z*.036,side*7.68);
+    if(cluster<.31)continue;
+    let a=11,b=137;
+    for(let pass=0;pass<6;pass++){
+      const d=.5*(a+b);
+      if(heightAt(falls.x+side*d,falls.z+z)<115.4)a=d;
+      else b=d;
+    }
+    const x=side*(b-3.4+rnd()**2*15);
+    const w=1+4.48*rnd()**2,d=1.08+6.17*rnd()**2;
+    const h=.48+.66*rnd(),tint=.42+.63*rnd(),first=p.length/3;
+    for(let j=0;j<3;j++)for(let k=0;k<n;k++){
+      const angle=(k+.13*j)*Math.PI*2/n+.61*z;
+      const radius=(.74+.51*rnd())*(j===2?.64:1);
+      const sx=x+Math.cos(angle)*radius*w,sz=z+Math.sin(angle)*radius*d;
+      const floor=heightAt(falls.x+sx,falls.z+sz);
+      const level=floor+(j===2?h:j===1?.44*h:-4.1)-.15*rnd();
+      p.push(sx,level,sz);
+      const v=tint*(j===2?1:j===1?.43:.19)*(.74+.52*rnd());
+      c.push(.198*v,.197*v,.189*v);
+      if(j){
+        const q=first+(j-1)*n+k,b=first+(j-1)*n+(k+1)%n;
+        idx.push(q,q+n,b,b,q+n,b+n);
+      }
+    }
+    const top=first+2*n;
+    for(let k=2;k<n;k++)idx.push(top,top+k,top+k-1);
+    yield;
   }
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(p,3));
   g.setAttribute('color',new T.Float32BufferAttribute(c,3));
   g.setIndex(idx);g.computeVertexNormals();
-  const mesh=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true}));
+  const material=new T.MeshLambertMaterial({vertexColors:true});
+  material.onBeforeCompile=shader=>wornRock(shader,relief,false);
+  const mesh=new T.Mesh(g,material);
   mesh.name='plunge-gravel';
   return mesh;
 }
 
-export function makeFalls(surface,quality,map){
+export function makeFalls(surface,quality,map,sky,floor=heightAt,relief){
   const root=new T.Group();
   root.position.set(falls.x,0,falls.z);
   surface.add(root);
@@ -170,6 +245,8 @@ export function makeFalls(surface,quality,map){
   }
   geometry.setAttribute('position',new T.Float32BufferAttribute(p,3));
   geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geometry.setIndex(index);
+  const upper=headwater(geometry,sky);
+  Object.assign(uniforms,upper.uniforms);
   const curtain=new T.Mesh(geometry,new T.ShaderMaterial({
     uniforms,vertexShader:waterVertex,fragmentShader:waterFragment,
     side:T.DoubleSide,transparent:true,depthWrite:true,forceSinglePass:true
@@ -194,15 +271,33 @@ export function makeFalls(surface,quality,map){
   mist.computeBoundingSphere();mist.boundingSphere.radius+=58;
   const cloud=new T.Points(mist,new T.ShaderMaterial({uniforms,vertexShader:sprayVertex,
     fragmentShader:sprayFragment,transparent:true,depthWrite:false}));
-  cloud.renderOrder=2;cloud.name='mist';
+  cloud.renderOrder=3;cloud.name='mist';
   root.add(pool,curtain,cloud);
-  let shingle;
-  return {update({x,z,time=0,reduced,camera}){
+  let shingle,veils,gravel;
+  return {upperWake:upper.wake,update({x,z,time=0,reduced,camera}){
     const d2=(x-falls.x)**2+(z-falls.z)**2;
     root.visible=d2<6200**2;
+    upper.uniforms.response.value=reduced?.33:1.;
     if(!root.visible)return;
-    if(!shingle&&d2<3100**2)root.add(shingle=wetShingle());
+    // Start surveying the banks well before they occupy a pixel. Crossing
+    // into the valley must not synchronously sample thousands of heights.
+    if(!shingle&&d2<4680**2){
+      gravel??=wetShingle(relief);
+      const deadline=performance.now()+.34,immediate=d2<1240**2;
+      do{
+        const section=gravel.next();
+        if(section.done){
+          root.add(shingle=section.value);
+          gravel=null;
+          break;
+        }
+      }while(immediate||performance.now()<deadline);
+    }
+    if(shingle)shingle.visible=d2<2410**2;
+    if(shingle&&d2<4300**2)upper.sample(floor,d2<1240**2);
+    if(d2<1560**2&&!veils)root.add(veils=makeVeils(geometry,m,uniforms));
+    if(veils)veils.visible=d2<1540**2;
     elapsed.value=time*(reduced?.43:1);
     scale.value=(typeof innerHeight==='number'?innerHeight:540)*(camera?.projectionMatrix.elements[5]??1)*.5;
-  },dispose(){disposeTree(root);}};
+  },dispose(){gravel=null;upper.dispose();disposeTree(root);}};
 }

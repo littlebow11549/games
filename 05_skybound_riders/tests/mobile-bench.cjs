@@ -46,7 +46,7 @@ const tag=process.env.SR_TAG||'trial',count=Number(process.env.SR_FRAMES||12);
      if(o.isMesh)q.tri+=Math.round((g.index?.count||g.attributes.position.count)*(g.instanceCount??o.count??1)/3);
     }
     const percentile=(a,q=.5)=>[...a].sort((x,y)=>x-y)[Math.ceil(q*a.length)-1];
-    return {i,gpu,buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],buildings:s.world.count,p50:percentile(samples),p95:percentile(samples,.95),
+    return {i,gpu,buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],buildings:s.world.count+s.world.replacements.replaced,p50:percentile(samples),p95:percentile(samples,.95),
       cpu:percentile(submits),tri:percentile(tris),calls:percentile(calls),err:gl.getError(),samples,submits,groups};
    },{i,count});
    const {groups,samples,submits,...brief}=result;

@@ -105,6 +105,13 @@
 - [天際行者 R5.2｜五人試飛原片與逐格控制記錄](../game-library/records/skybound-r52-films/record.json) · 原件 · [下載](../game-library/records/skybound-r52-films/asset.zip)
 - [天際行者 R5.2｜五位飛行者試飛合輯、13 條同位航線與正式站驗收](../game-library/records/skybound-r52-live/record.json) · 原件 · [下載](../game-library/records/skybound-r52-live/asset.zip)
 - [天際行者 R5.2｜直式預設、旋轉復飛及遊戲中心實際入口](../game-library/records/skybound-r52-portrait/record.json) · 原件 · [下載](../game-library/records/skybound-r52-portrait/asset.zip)
+- [天際行者 R5.4｜台北兩段衝刺比對片](../game-library/records/skybound-r54-boost/record.json) · 原件 · [下載](../game-library/records/skybound-r54-boost/asset.mp4)
+- [天際行者 R5.4｜四城街廓、地標及低空飛行](../game-library/records/skybound-r54-cities/record.json) · 原件 · [下載](../game-library/records/skybound-r54-cities/asset.zip)
+- [天際行者 R5.4｜紅框指定小地圖位置](../game-library/records/skybound-r54-marked/record.json) · 待補原件
+- [天際行者 R5.4｜五人骨架、技能與三語導航驗收](../game-library/records/skybound-r54-motion/record.json) · 原件 · [下載](../game-library/records/skybound-r54-motion/asset.zip)
+- [天際行者 R5.4｜七區地形、風壓花海與翻沙](../game-library/records/skybound-r54-nature/record.json) · 原件 · [下載](../game-library/records/skybound-r54-nature/asset.zip)
+- [天際行者 R5.4｜五位角色動作比對片](../game-library/records/skybound-r54-riders/record.json) · 原件 · [下載](../game-library/records/skybound-r54-riders/asset.mp4)
+- [天際行者 R5.4｜初版掠水比對片](../game-library/records/skybound-r54-water-v1/record.json) · 原件 · [下載](../game-library/records/skybound-r54-water-v1/asset.mp4)
 - [天際行者｜分離式細劍試稿退回](../game-library/records/skybound-sword-draft-retired/record.json) · 原件 · [下載](../game-library/records/skybound-sword-draft-retired/asset.png)
 - [天際行者｜御劍台北手機直幅](../game-library/records/skybound-taipei-phone/record.json) · 原件 · [下載](../game-library/records/skybound-taipei-phone/asset.png)
 - [天際行者｜御劍飛越台北橫幅](../game-library/records/skybound-taipei-wide/record.json) · 原件 · [下載](../game-library/records/skybound-taipei-wide/asset.png)

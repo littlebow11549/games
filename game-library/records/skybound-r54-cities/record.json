@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r54-cities",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.4｜四城街廓、地標及低空飛行",
+  "source": "https://github.com/littlebow11549/games/tree/claude/fervent-ride-4h0vjm/05_skybound_riders",
+  "use": "SR-17。原創地標、碰撞、接近鏡位及街廓成本測量。高度與外觀為遊戲近似。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 OSM 飛行 街廓 地標 台北 東京 上海 洛杉磯",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "a0b92c9a28ab1f1a308b39fa504cd962aaac7e41f1b1baf3a438b820655de01b"
+}

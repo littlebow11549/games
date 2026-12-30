@@ -1,6 +1,6 @@
 import * as T from '../../vendor/three/three.module.js';
-import {hash} from './profiles.js?v=r52-ar122';
-import {globals,finish} from './materials.js?v=r52-ar122';
+import {hash} from './profiles.js?v=r54-world';
+import {globals,finish} from './materials.js?v=r54-world';
 
 // Windows follow the local street bearing. The same rotated footprints are
 // registered with the collision system, independently of render distance.
@@ -44,7 +44,15 @@ vec3 basinAir(vec3 radiance,float metres,float forwardSun){
   // separate rows of buildings readable through the backlit air.
   float scatter=smoothstep(590.,5430.,metres);
   vec3 air=mix(vec3(.119,.101,.191),vec3(.66,.252,.123),forwardSun);
-  return mix(radiance,air,scatter*(.22+.218*forwardSun));
+  #ifdef SHANGHAI
+    air=mix(vec3(.023,.027,.077),vec3(.082,.035,.127),forwardSun);
+    return mix(radiance,air,scatter*(.53+.18*forwardSun));
+  #elif defined(TOKYO)
+    air=mix(vec3(.258,.37,.54),vec3(.68,.58,.466),forwardSun);
+    return mix(radiance,air,scatter*(.39+.18*forwardSun));
+  #else
+    return mix(radiance,air,scatter*(.22+.218*forwardSun));
+  #endif
 }
 `;
 const fragment=`
@@ -71,7 +79,7 @@ void main(){
   float forwardSun=sunLobe(dot(ray,sun));
   vec3 reflection=reflect(ray,n);
   float glint=sunLobe(dot(reflection,sun));
-  float shadowHeight=texture2D(occlusion,(world.xz+n.xz*5.)/24576.+.5).r*510.;
+  float shadowHeight=texture2D(occlusion,(world.xz+n.xz*5.)/SURVEY_SPAN+.5).r*510.;
   float light=1.-smoothstep(world.y+2.,world.y+17.,shadowHeight);
   float blush=max(0.,dot(n,sun))*light;
   vec3 col;
@@ -163,6 +171,12 @@ void main(){
     skylineColor+=vec3(1.,.404,.109)*(glint*(.16+light*(.65+1.56*glint))+.19*blush);
     skylineColor+=vec3(.244,.087,.052)*horizonLine*forwardSun*sheen;
     vec3 glass=skylineColor*(.86+sheen*sheen*.69)*(.21+.86*office.b);
+    #ifdef SHANGHAI
+      glass=glass*vec3(.58,.63,1.14)+vec3(.002,.003,.022)*skyView;
+      glass+=vec3(.018,.037,.12)*glint*skyView*reflectedCloud;
+    #elif defined(TOKYO)
+      glass=glass*vec3(.98,1.37,1.7)+vec3(.112,.152,.215)*skyView*(.3+.6*reflectedCloud);
+    #endif
     float facing=.88+.19*direction;
     vec3 stone=mix(vec3(.326,.176,.125),vec3(.759,.597,.428),glazingType);
     if(seed<.24)stone=vec3(.498,.63,.762);
@@ -172,6 +186,19 @@ void main(){
     vec3 glow=office.r*lamp+office.g*vec3(.254,.657,1.);
     float led=fract(seed*21.47);
     float brightness=.14+1.76*led*led;
+    #ifdef SHANGHAI
+      // Contrasting offices and cool riverfront façades, using the same
+      // window atlas so the thermal budget is independent of city time.
+      facade*=vec3(.22,.31,.69);
+      lamp=mix(vec3(.171,.428,1.12),vec3(1.,.54,.164),step(.57,glazingType));
+      glow=office.r*lamp+office.g*vec3(.42,.69,1.13);
+      brightness*=1.24;
+    #elif defined(TOKYO)
+      float porcelain=.54+.27*seed;
+      vec3 ceramic=mix(vec3(.41,.379,.348),vec3(.679,.702,.721),glazingType);
+      facade=mix(facade,ceramic*(.267+.474*blush+.12*light),porcelain);
+      glow*=.12;
+    #endif
     vec2 halfCell=abs(fract(grid)-.5);
     vec2 aa=min(vec2(.44),max(vec2(.012),fwidth(grid)*.48));
     float slab=seam(grid.y,1.,.12);
@@ -216,7 +243,16 @@ void main(){
     col+=accent*border*(.024+high*.46+.42*crown)*(.35+.65*led);
     col+=vec3(1.,.395,.086)*border*light*(.09+.56*forwardSun)*skyView;
     col+=accent*edge*high*step(.55,led)*.29;
+    #ifdef SHANGHAI
+      col*=mix(vec3(.46,.591,.93),vec3(.81,.88,1.),smoothstep(34.,145.,spec.w));
+      col+=accent*edge*high*step(.69,led)*.32;
+    #endif
   }
+  #ifdef TOKYO
+    if(n.y>.5)col=col*vec3(1.29,1.51,1.68)+vec3(.108,.121,.137)*light;
+  #elif defined(SHANGHAI)
+    if(n.y>.5)col=col*vec3(.13,.22,.58)+vec3(.007,.018,.072)*seed;
+  #endif
   gl_FragColor=vec4(basinAir(col,d,forwardSun),1.);
   ${finish}
 }`;
@@ -251,7 +287,7 @@ void main(){
   tint=mix(tint,vec3(.023,.058,.107),glass);
   // Reuse the rooftop horizon for the skyline. At several km the windows
   // are smaller than a pixel but lit ridgelines and long shadows still read.
-  float horizonHeight=texture2D(occlusion,(world.xz+n.xz*7.)/24576.+.5).r*510.;
+  float horizonHeight=texture2D(occlusion,(world.xz+n.xz*7.)/SURVEY_SPAN+.5).r*510.;
   float sunlit=1.-smoothstep(world.y+2.,world.y+14.,horizonHeight);
   float upper=smoothstep(12.,112.,world.y);
   float edgeLight=max(0.,dot(n,vec3(.823,0.,-.568)));
@@ -267,6 +303,11 @@ void main(){
     float rim=(1.-smoothstep(.79,2.76,top))*smoothstep(28.,83.,spec.w);
     color+=mix(vec3(.91,.344,.103),vec3(.21,.617,.942),step(.67,led))*rim;
   }
+  #ifdef TOKYO
+    color=mix(color,vec3(.304,.339,.39)*(.62+.55*sunward+.19*seed),.38+.25*sunlit);
+  #elif defined(SHANGHAI)
+    color*=mix(vec3(.48,.71,1.25),vec3(.202,.282,.708),n.y);
+  #endif
   gl_FragColor=vec4(basinAir(color,d,forwardSun),1.);
   ${finish}
 }`;
@@ -281,37 +322,58 @@ export async function mappedBlocks(ctx){
   // Do not send the hidden underside of each instance to the rasterizer.
   geometry.setIndex(new T.BufferAttribute(geometry.index.array.filter(
     i=>geometry.attributes.normal.getY(i)>-.5),1));
-  const material=mat.shader('Street-fronts · Taipei',vertex,fragment,{
+  const material=mat.shader('Survey · street-fronts',vertex,fragment,{
     uniforms:{occlusion:{value:ctx.horizon.texture}}});
-  const distanceMaterial=mat.shader('Taipei · distant skyline',vertex,distantFragment,{
+  const distanceMaterial=mat.shader('Survey · distant skyline',vertex,distantFragment,{
     uniforms:{occlusion:{value:ctx.horizon.texture}}});
   const low=quality==='low';
   const factor=low?.86:quality==='high'?1.13:1;
   // Keep the ranked layers continuous across block edges. Large offices
   // remain out to the foothills while small homes fill nearby street rows.
-  const thresholds=[60,43,34,27,22,17,12,0];
+  // A single stable counting pass groups instances by tile and detail.
+  // Staging pages never grow or re-box doubles. Record order is preserved
+  // inside each tier, including rooftop additions emitted by a single parcel.
+  const register=collision.surveyBoxes?.(count);
+  const active=[],pages=[],pageSize=8192,tiers=8;
+  let page;
   const ranges=[9750,7100,5300,3700,2850,1940,1250,640];
   function add(x,y,z,w,d,h,c,s,kind,phase,rank){
     const a=Math.floor(x/tileEdge),b=Math.floor(z/tileEdge),key=a+b*64;
     let tile=tiles.get(key);
     if(!tile){
-      tile={x:(a+.5)*tileEdge,z:(b+.5)*tileEdge,min:y-h*.5,max:y+h*.5,groups:thresholds.map(()=>[])};
+      tile={x:(a+.5)*tileEdge,z:(b+.5)*tileEdge,min:y-h*.5,max:y+h*.5,
+        index:active.length,counts:new Uint32Array(tiers),rx:0,rz:0,y:0,ry:0,packed:null,records:null};
       tiles.set(key,tile);
+      active.push(tile);
     }
     tile.min=Math.min(tile.min,y-h*.5);
     tile.max=Math.max(tile.max,y+h*.5);
-    const detail=thresholds.findIndex(v=>rank>=v);
-    tile.groups[detail].push(x,y,z,h,w,d,c,s,kind,phase);
+    const detail=rank>=27?(rank>=43?(rank>=60?0:1):(rank>=34?2:3)):
+      (rank>=17?(rank>=22?4:5):(rank>=12?6:7));
+    tile.counts[detail]++;
+    if(!page||page.used===pageSize){
+      page={data:new Float32Array(pageSize*10),groups:new Uint32Array(pageSize),used:0};
+      pages.push(page);
+    }
+    const j=page.used++,offset=10*j,p=page.data;
+    page.groups[j]=tile.index*tiers+detail;
+    p[offset]=x;p[offset+1]=y;p[offset+2]=z;p[offset+3]=h;
+    p[offset+4]=w;p[offset+5]=d;p[offset+6]=c;p[offset+7]=s;
+    p[offset+8]=kind;p[offset+9]=phase;
+    // Compute bounds on the actual GPU float values, including roof overhang.
+    const ac=Math.abs(p[offset+6]),as=Math.abs(p[offset+7]);
+    tile.rx=Math.max(tile.rx,Math.abs(p[offset]-tile.x)+.5*(ac*p[offset+4]+as*p[offset+5]));
+    tile.rz=Math.max(tile.rz,Math.abs(p[offset+2]-tile.z)+.5*(as*p[offset+4]+ac*p[offset+5]));
   }
   let num=0;
   for(let i=0;i<count;i++){
-    if(i%3072===0)await yieldIfBusy();
+    if(i%1536===0)await yieldIfBusy();
     const p=i*14,x=records.getInt16(p,true)*.5,z=records.getInt16(p+2,true)*.5;
     const w=records.getUint16(p+4,true)*.25,d=records.getUint16(p+6,true)*.25;
     const a=records.getUint16(p+8,true)*Math.PI/65535,h=records.getUint16(p+10,true)*.25;
     const family=records.getUint8(p+12),flag=records.getUint8(p+13);
     const base=field.ground(x,z);
-    if(base<1.4||!field.land(x,z))continue;
+    if(base<(ctx.id==='taipei'?1.4:.28)||!field.land(x,z)||ctx.custom?.replaces(x,z,w,d,a,h))continue;
     const c=Math.cos(a),s=Math.sin(a);
     const v=hash(Math.round(x*2),Math.round(z*2),ctx.seed);
     const fractSeed=hash(i,37,ctx.seed);
@@ -380,32 +442,31 @@ export async function mappedBlocks(ctx){
       }
     }
     // An upper mechanical floor never exceeds the declared roof.
-    collision.box(x,base-section,z,w,d,base+h,-a);
+    if(register)register(x,base-section,z,w,d,base+h,c,-s);
+    else collision.box(x,base-section,z,w,d,base+h,-a);
     num++;
   }
-  let groupId=0;
-  const active=[];
-  for(const tile of tiles.values()){
-    if(!(groupId++%46))await yieldIfBusy();
-    const packed=new Float32Array(tile.groups.reduce((n,g)=>n+g.length,0));
-    const counts=[];
-    let offset=0;
-    for(const group of tile.groups){
-      packed.set(group,offset);
-      offset+=group.length;
-      counts.push(offset/10);
-    }
-    delete tile.groups;
-    // Bounds include every rotated footprint, even those crossing a tile edge.
-    let rx=0,rz=0;
-    for(let i=0;i<packed.length;i+=10){
-      const c=Math.abs(packed[i+6]),s=Math.abs(packed[i+7]);
-      rx=Math.max(rx,Math.abs(packed[i]-tile.x)+.5*(c*packed[i+4]+s*packed[i+5]));
-      rz=Math.max(rz,Math.abs(packed[i+2]-tile.z)+.5*(s*packed[i+4]+c*packed[i+5]));
-    }
-    active.push({...tile,packed,counts,rx,rz,y:(tile.min+tile.max)*.5,ry:(tile.max-tile.min)*.5});
-  }
   tiles.clear();
+  const offsets=new Uint32Array(active.length*tiers);
+  for(const t of active){
+    let n=0;
+    for(let k=0;k<tiers;k++){
+      offsets[t.index*tiers+k]=n*10;
+      n+=t.counts[k];
+      t.counts[k]=n;
+    }
+    t.packed=new Float32Array(n*10);
+    t.y=(t.min+t.max)*.5;t.ry=(t.max-t.min)*.5;
+  }
+  for(const {data,groups,used} of pages){
+    await yieldIfBusy();
+    for(let i=0,j=0;i<used;i++,j+=10){
+      const group=groups[i],dst=active[group>>>3].packed,start=offsets[group];
+      for(let k=0;k<10;k++)dst[start+k]=data[j+k];
+      offsets[group]=start+10;
+    }
+  }
+  pages.length=0;page=null;
 
   // Keep the original per-tile LOD and material decisions. Stream only the
   // visible records to one reusable draw per shader, never one draw per tile.

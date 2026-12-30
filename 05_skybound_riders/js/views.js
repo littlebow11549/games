@@ -1,9 +1,10 @@
-import {clips} from './riders/motions.js?v=r52-ar122';
-import {VERSION,VIEWS,RIDERS,MAPS,MODES,BIOMES,craft,items} from './config.js?v=r52-ar122';
-import {sealsKey,region} from './feats.js?v=r52-ar122';
-import {abilities} from './abilities.js?v=r52-ar122';
-import {icon} from './icons.js?v=r52-ar122';
-import {translate,langs} from './i18n.js?v=r52-ar122';
+import {discovery,launchNames,detailFor,mapFile} from './atlas/catalog.js?v=r54-world';
+import {clips} from './riders/motions.js?v=r54-world';
+import {VERSION,VIEWS,RIDERS,MAPS,MODES,BIOMES,craft,items} from './config.js?v=r54-world';
+import {sealsKey,region} from './feats.js?v=r54-world';
+import {abilities} from './abilities.js?v=r54-world';
+import {icon} from './icons.js?v=r54-world';
+import {translate,langs} from './i18n.js?v=r54-world';
 
 const logo=lang=>'../assets/runtime/pic/stage/skybound-riders_flight_logo_'+(lang==='zh-Hant'?'zh':lang)+'.webp';
 const portrait=id=>'assets/runtime/pic/menu/skybound_riders_charactor0'+(RIDERS.indexOf(id)+1)+'_'+id+'_portrait'+(id==='psy'?'_v3':'')+'.webp';
@@ -92,7 +93,9 @@ export function screen(state) {
           <img alt="" src="${person?portrait(choice):sceneArt(choice)}">
           <div class="focus-label" aria-live="polite"><span class="focus-num" aria-hidden="true">${pad(choices.indexOf(choice)+1)}</span>
             <div><b>${t(choice)}</b><small>${t(choice+(person?'Style':'Desc'))}</small></div>
-            ${person?`<button type="button" class="studio-open" data-do="studio" aria-label="${t('studio')}">${icon('orbit')} 3D</button>`:''}
+            ${person?`<button type="button" class="studio-open" data-do="studio" aria-label="${t('studio')}">${icon('orbit')} 3D</button>`:`<button type="button" class="open-chart" data-do="chart" aria-label="${t('chart')}" title="${t('chart')} (M)">
+              <img src="${mapFile(detailFor(pick),true)}" alt="" decoding="async"><span>${icon('map')}${t('mapShort')}</span>
+            </button>`}
           </div>
         </aside>
         <section class="choices" role="group" aria-label="${t(person?'riderTitle':'mapTitle')}">
@@ -111,14 +114,14 @@ export function screen(state) {
           <small>${abilities[choice].duration}s · ${t('cooldown')} ${abilities[choice].cooldown}s</small>
         </div>`:''}
         ${!person?`<div class="skill-brief zone-brief">
-          <b>${icon(pick.mode)}${free?t('optional'):t(area+'Run')}</b>
-          <span>${free?t(area+'Feat'):t(pick.mode+'Desc')}</span>
+          <b>${icon(pick.mode)}${free&&state.plan?t('planned'):free?t('optional'):t(area+'Run')}</b>
+          <span>${free&&state.plan?t(state.plan):free?t(area+'Feat'):t(pick.mode+'Desc')}</span>
           ${free&&storage.read(sealsKey,{})[area]?`<small>✓ ${t('sealWon')}</small>`:''}
         </div>`:''}
         <footer class="picker-foot">
           ${person?`<div class="stats">${range(t('velocity'),spec.max/465)}${range(t('handling'),spec.yaw/1.89)}${range(t('stamina'),12/spec.cost)}</div>`:
             `<div class="departure-prefs">
-              ${pick.map==='taipei'&&pick.mode==='free'?ctrl(t('choosePoint'),'departure',['soarA','soarB','soarC'].map((k,i)=>option(i,t(k),pick.departure)).join('')):
+              ${pick.map!=='wild'&&pick.mode==='free'?ctrl(t('choosePoint'),'departure',launchNames[pick.map].map((k,i)=>option(i,t(k),pick.departure)).join('')):
                 pick.map==='wild'?ctrl(t('choosePoint'),'zone',BIOMES.map(k=>option(k,t(k),pick.zone)).join('')):''}
               ${ctrl(t('view'),'view',VIEWS.map(k=>option(k,t(k),settings.view)).join(''))}
             </div>`}
@@ -162,6 +165,7 @@ export function screen(state) {
         ${ctrl(t('fps'),'fps',[30,60].map(k=>option(k,k+' FPS',settings.fps)).join(''))}
         ${toggle('motion','motion',settings.reduced)}
         ${toggle('sound','audio',settings.audio)}
+        ${toggle('voice','pilotVoice',settings.voice)}
         <label>${t('volume')}<input aria-label="${t('volume')}" type="range" min="0" max="100" data-pref="volume" value="${Math.round(settings.volume*100)}"></label>
       </div>${button('back',t('apply'),'check',true)}`);
     }
@@ -172,9 +176,10 @@ export function screen(state) {
       </div>${button('back',t('apply'),'check',true)}`);
     case 'pause':return dialog('paused',`
       ${state.frameStats?`<output class="flight-timing">${state.frameStats}</output>`:''}
-      <div class="brief"><span>${t(pick.id)} &nbsp; / &nbsp; ${t(pick.map)}</span><b>${(session.f.distance/1000).toFixed(2)} km</b></div>
+      <div class="brief flight-location"><span>${t(pick.map==='wild'?pick.zone:pick.map)} · ${(session.f.distance/1000).toFixed(2)} km</span>
+        <button type="button" data-do="chart">${icon('map')}${t('mapShort')}</button></div>
       ${session.goals.feat?`<div class="brief"><span>${t(session.goals.feat.key+'Feat')}</span><b>${session.goals.feat.won?'✓':Math.floor(session.goals.feat.time)+' / '+session.goals.feat.duration+'s'}</b></div>`:''}
-      ${pick.mode==='free'?ctrl(t('waypoint'),'waypoint',option('',t('none'),state.waypoint)+session.world.places.map(p=>option(p.key,t(p.key),state.waypoint)).join('')):''}
+      ${pick.mode==='free'?ctrl(t('waypoint'),'waypoint',option('',t('none'),state.waypoint)+discovery[pick.map].map(p=>option(p.key,t(p.key),state.waypoint)).join('')):''}
       <div class="actions">
         ${button('resume',t('continue'),'play',true)}
         <div class="pair">${button('settings',t('options'),'options')}${button('controls',t('controls'),'help')}</div>

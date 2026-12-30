@@ -6,8 +6,7 @@ import {Goals} from '../js/goals.js';
 import {Encounters} from '../js/encounters.js';
 import {angleDiff,clamp} from '../js/math.js';
 import {makeWilderness} from '../js/wild/index.js';
-import {createCity} from '../js/cities/index.js';
-import {mappedTaipei} from '../js/cities/geo-city.js';
+import {mappedCity} from '../js/cities/geo-city.js';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 const readMap=url=>{
@@ -62,7 +61,7 @@ function exercise(world,options){
 for(const map of MAPS)for(const zone of map==='wild'?BIOMES:['']){
  if(filters.length&&!filters.includes(map)&&!filters.includes(zone))continue;
  const world=map==='wild'?makeWilderness(quality,zone,null):
-   map==='taipei'?await mappedTaipei(quality,seed,readMap):await createCity(map,quality,seed);
+   await mappedCity(map,quality,seed,readMap);
  for(const id of roles)for(const mode of ['race','mission']){
    if(process.env.SR_MODE&&mode!==process.env.SR_MODE)continue;
    exercise(world,{mode,map,zone,id,quality,seed});

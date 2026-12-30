@@ -1,7 +1,8 @@
-import {abilities} from './abilities.js?v=r52-ar122';
-import {glide,senseAir,handling} from './soar.js?v=r52-ar122';
-import {craft, items, SONIC} from './config.js?v=r52-ar122';
-import {angleDiff, clamp, damp, mix, smooth} from './math.js?v=r52-ar122';
+import {waterResponse} from './waterskim.js?v=r54-world';
+import {abilities} from './abilities.js?v=r54-world';
+import {glide,senseAir,handling} from './soar.js?v=r54-world';
+import {craft, items, SONIC} from './config.js?v=r54-world';
+import {angleDiff, clamp, damp, mix, smooth} from './math.js?v=r54-world';
 
 export const neutral = () => ({turn:0, pitch:0, throttle:0, brake:false, burst:false});
 
@@ -24,6 +25,7 @@ export class Flight {
       distance:0, peak:0, time:0, takeoff:0, alt:0, hit:0, shieldHit:0, invincible:0,
       collected:0, hits:0, nearMiss:0, effects:{}, recall:0, rebound:0, sonic:false,
       skillTime:0, skillCooldown:0,
+      skim:{wet:false,pressure:0,resistance:0,loss:0,level:0,entry:0,at:-1},
       edge:0, edgeWarning:false, slideSide:0, slideTime:0
     });
     this.alt=this.y-this.ground();
@@ -118,13 +120,23 @@ export class Flight {
     if(this.effects.turbo) target=Math.max(target*1.14,st.max*.83);
     if(this.effects.slow) target*=.46;
     if(input.brake && !burn) target=Math.min(target,this.throttle);
+    // In a powered cruise the controller would otherwise replace every bit
+    // of drag on its next tick. Let thrust rebuild the lost speed over time.
+    this.skim.loss*=Math.exp(-dt*1.12);
+    target-=this.skim.loss;
     const impulse=target>this.speed?(burn?132:st.accel*1.5):input.brake?175:88;
     this.speed+=clamp(launch*Math.max(0,target)*(1-.68*this.hit)-this.speed,-dt*impulse,dt*impulse);
   }
   steer(dt,input,st){
     const enabled=smooth(.25,.85,this.takeoff)*(1-.84*this.hit);
     const speedTurn=mix(1.22,.52,smooth(35,365,this.speed));
-    this.edge=smooth(this.world.radius-2100,this.world.radius-200,Math.hypot(this.x,this.z));
+    // Estimate room for a half turn from actual speed. Keep slow coast
+    // passes parallel to the boundary steerable, and release on re-entry.
+    const r=Math.hypot(this.x,this.z);
+    const outward=(this.x*Math.sin(this.track)-this.z*Math.cos(this.track))/Math.max(1,r);
+    const margin=this.world.radius-r;
+    const lead=Math.min(2450,590+3.83*this.speed);
+    this.edge=smooth(lead,lead*.49,margin)*smooth(-.37,.16,outward);
     if(this.edge>.05 && !this.edgeWarning) { this.edgeWarning=true;this.emit('edge'); }
     if(this.edge<.014) this.edgeWarning=false;
     const home=angleDiff(Math.atan2(-this.x,this.z),this.yaw);
@@ -147,6 +159,12 @@ export class Flight {
     this.pitch=damp(this.pitch,pitch,rate,dt);
     // Hover controls remain effective even with the throttle closed.
     this.vertical=damp(this.vertical,Math.sin(this.pitch)*Math.max(36,this.speed),10,dt);
+    // Take the normal impulse off the water while the rider is still
+    // pitched down. Steering takes over as soon as its lift is stronger.
+    const since=this.time-this.skim.at;
+    if(this.rebound>0&&this.skim.wet&&this.skim.entry>=34&&since<.29){
+      this.vertical=Math.max(this.vertical,Math.min(7,.11*this.skim.entry)-9.81*since);
+    }
   }
   // The highest collider can belong to a stacked floor or a bridge deck.
   // Prefer a checked tangent over snapping the rider to its roof.
@@ -191,10 +209,11 @@ export class Flight {
     const ground=this.ground(x,z);
     const min=ground+2.55;
     let y=this.y+this.vertical*dt;
+    waterResponse(this,x,y,z,ground,dt);
     // A pressure cushion lets level flight skim dunes. A deliberate steep dive still impacts.
     if(y<min) {
       if((this.vertical < -34 && this.alt>1.9) || (ground-old>Math.max(.32,span*.94) && this.alt<4)) {
-        this.collide(ground>0?'ground':'water');
+        this.collide(this.skim.wet?'water':'ground');
         this.rebound=.54;
       }
       y=min;

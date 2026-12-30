@@ -1,5 +1,5 @@
 import * as T from '../../vendor/three/three.module.js';
-import {hash} from './profiles.js?v=r52-ar122';
+import {hash} from './profiles.js?v=r54-world';
 
 // A deterministic data atlas, measured in facade panels rather than screen pixels.
 // R and G are lit offices of different temperatures, B is the reflected sky,

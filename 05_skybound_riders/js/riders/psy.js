@@ -1,9 +1,9 @@
 // Psyonic Master. Cropped varsity jacket, silver curls, loose cargo pants,
 // high-tops and a grounded, athletic stance that opens into levitation.
-import { paint, sides, TAU, smooth, clamp } from './rig.js?v=r52-ar122';
-import { human, ink, silver } from './anatomy.js?v=r52-ar122';
-import { hairSilver, flowChain, smoothPath } from './hair.js?v=r52-ar122';
-import { ribbon, waveChain } from './regalia.js?v=r52-ar122';
+import { paint, sides, TAU, smooth, clamp } from './rig.js?v=r54-world';
+import { human, ink, silver } from './anatomy.js?v=r54-world';
+import { hairSilver, flowChain, smoothPath } from './hair.js?v=r54-world';
+import { ribbon, waveChain } from './regalia.js?v=r54-world';
 
 const { sin,cos,PI,abs,sqrt }=Math;
 const roots=paint(0x211925,.61);
@@ -449,7 +449,8 @@ export function createPsy(r) {
     highTops(r,limb);
     hands.push(aura(r,limb));
   }
-  return r.build(({time,speed,turn,pitch,hit,boost,takeoff,reduced},power)=>{
+  return r.build(({time,speed,turn,pitch,hit,boost,takeoff,reduced,
+    bankLoad=0,liftLoad=0,thrust=0,pulse=0},power)=>{
     const fly=smooth(takeoff);
     const energy=clamp(speed/261);
     const wind=clamp(fly*.586+energy*.371+boost*.17);
@@ -457,28 +458,28 @@ export function createPsy(r) {
     const motion=reduced?.126:1;
     const wave=sin(time*2.93)*motion;
     const impact=hit*(reduced?.26:1);
-    const tilt=-.037-.339*wind-.401*boost-.141*clamp(-pitch);
+    const tilt=-.037-.339*wind-.401*boost-.141*clamp(-pitch)-.153*thrust+.099*pulse;
     hips.position.set(turn*.073+.018*wave,.087*wave*(1-.56*fly)+wake*.169,0);
     hips.rotation.set(tilt+impact*.213,-turn*.313-.14*fly,-turn*.237+.17*impact,'YXZ');
     chest.rotation.set(-.143*wind+.078*pitch-.041*wave,.171+.234*fly-.273*turn,
-      -.202*turn+.091*impact);
+      -.202*turn+.091*impact-.151*bankLoad);
     head.rotation.set(-tilt*.811-.062+.161*pitch-.169*impact,
-      -.165-.089*fly-turn*.224+.067*wave,turn*.17-.039,'YXZ');
-    waveChain(strap,time*.792,1.33-.976*wind,.136,turn*.748,wind,reduced,.7);
+      -.165-.089*fly-turn*.224-.174*bankLoad+.067*wave,turn*.17-.039,'YXZ');
+    waveChain(strap,time*.792,1.33-.976*wind,.136,(turn-.78*bankLoad)*.748,wind,reduced,.7);
     for(let i=0;i<limbs.length;i++) {
       const {s,arm,fore,hand,thigh,shin,foot}=limbs[i];
       const sideLift=.056*motion*cos(time*3.81+s*.793);
       const reach=s>0?1:0;
       // His right hand leads the lift, while his left arm trails behind.
       arm.rotation.set(.071-.741*wind+reach*(.29+1.131*fly+.491*wake)
-        -.211*boost+.242*impact,-.144*s-turn*.199,
+        -.211*boost+.242*impact+reach*.277*pulse+s*.191*liftLoad,-.144*s-turn*.199,
         s*(.311+(.192+.251*reach)*fly+.231*wake+.199*turn*s+sideLift+.46*power),'YXZ');
-      fore.rotation.set(.302+reach*(.379+.149*fly-.32*power)+.089*wave+impact*.19,-.321*s,s*.178);
+      fore.rotation.set(.302+reach*(.379+.149*fly-.32*power+.256*pulse)+.089*wave+impact*.19,-.321*s,s*.178);
       hand.rotation.set(-.159+.125*wave+.177*pitch,-s*(.693+.137*wave+.147*reach),.184*s);
       hands[i].rotation.x=s*time*4.11*motion;
       hands[i].scale.setScalar(.831+.209*fly+.148*boost+sideLift+power*(.56+.23*reach));
-      thigh.rotation.set(.135+s*(.167+.319*fly)+reach*.294*fly+wave*.063*s+.269*wake,
-        -.091*s,s*(.074+.067*wind)+turn*.097);
+      thigh.rotation.set(.135+s*(.167+.319*fly)+reach*.294*fly+wave*.063*s+.269*wake-.204*liftLoad,
+        -.091*s,s*(.074+.067*wind)+turn*.097-.191*bankLoad);
       shin.rotation.set(-.177-reach*(.27+.308*fly)-.267*wake-impact*.31+sideLift,0,0);
       foot.rotation.set(-.377-.408*wind-.07*wave,0,.069*s);
     }

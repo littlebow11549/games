@@ -33,9 +33,9 @@ const assert=require('node:assert/strict');
           hud.setView('head',true);
           hud.cue('sonic',null,f);
           hud.render({f,chase:{wind:0},goals:{mode,index:2,sonic:true,time:185,target:['free','race'].includes(mode)?
-            {key:mode==='race'?'gate':'hollywood',x:32640,y:120,z:-1210}:null},
+            {key:mode==='race'?'gate':'shinjuku',x:32640,y:120,z:-1210}:null},
             encounters:{warning:{kind:'flock',direction:'behind',distance:1220}}});
-          const names=['.trip','.goal','.hold','.skill-key','.camera-key','.view-toast','.warning','.event','.vector','.dial','.fuel','[data-stick]',
+          const names=['.radar','.trip','.goal','.hold','.skill-key','.camera-key','.view-toast','.warning','.event','.vector','.dial','.fuel','[data-stick]',
             '.boost','.up','.down','.accelerate','.brake',...Array.from({length:4},(_,i)=>'.power-ups>div:nth-child('+(i+1)+')')];
           const visible=names.map(name=>[name,rect(root.querySelector(name))]).filter(([,r])=>r.width>0&&r.height>0);
           for(const [i,[k,a]] of visible.entries()){
@@ -47,7 +47,7 @@ const assert=require('node:assert/strict');
               if(width>1&&height>1)issues.push([mode,k,l,Math.round(width),Math.round(height)]);
             }
           }
-          for(const el of root.querySelectorAll('.touch-key,.stat b,.stat span,.goal,.goal span,.vector,.vector span,.blocks,.hold,.skill-key,.camera-key')){
+          for(const el of root.querySelectorAll('.touch-key,.stat b,.stat span,.goal,.goal span,.vector,.vector span,.blocks,.hold,.skill-key,.camera-key,.radar')){
             if(!el.clientWidth)continue;
             if(el.scrollWidth>el.clientWidth+3)issues.push([mode,el.className||el.innerText,'overflow',el.scrollWidth-el.clientWidth]);
             if(el.matches('button')){

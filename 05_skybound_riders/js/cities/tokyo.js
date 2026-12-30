@@ -1,7 +1,7 @@
-import {architecture} from './architecture.js?v=r52-ar122';
-import {express} from './viaducts.js?v=r52-ar122';
-import {lightway} from './lightways.js?v=r52-ar122';
-import {inlet,parkway} from './profiles.js?v=r52-ar122';
+import {architecture} from './architecture.js?v=r54-world';
+import {express} from './viaducts.js?v=r54-world';
+import {lightway} from './lightways.js?v=r54-world';
+import {inlet,parkway} from './profiles.js?v=r54-world';
 
 const {sin,cos,PI}=Math;
 const white=0xfff5dc, red=0xe73b19, orange=0xf34919, ivory=0xe6e1ce;

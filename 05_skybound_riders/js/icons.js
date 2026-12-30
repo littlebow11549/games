@@ -49,7 +49,10 @@ const paths={
 };
 paths.energy=paths.boost;
 paths.shield=paths.survive.split('M12 7')[0];
+const symbols=['bladeSkill','angelSkill','pilotSkill','psySkill','armorSkill','turbo','slow','energy','shield','magnet'];
 export function icon(key,cls=''){
+  const cell=symbols.indexOf(key);
+  if(cell>=0)return '<i aria-hidden="true" class="ico insignia '+(cell<5?'ability':'item')+' '+cls+'" style="--cell:'+cell%5+'"></i>';
   return '<svg class="ico '+cls+'" viewBox="0 0 24 24" aria-hidden="true" fill="'+
     (key==='play'||key==='pause'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+
     (paths[key]||paths.next)+'"/></svg>';

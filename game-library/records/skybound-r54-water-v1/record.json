@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r54-water-v1",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.4｜初版掠水比對片",
+  "source": "https://github.com/littlebow11549/games/tree/claude/fervent-ride-4h0vjm/05_skybound_riders",
+  "use": "SR-18.1。先前交付的第一輪候選。地圖仍在左側，速度線及鏡頭已另行改版。 實際遊戲畫面逐格擷取，音訊按飛行事件重播。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 版本對照 水花 遊戲 錄影",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "0ed27956844b1b224c3a68756f69615696cdb72208258fb90ce303b2c804197a"
+}

@@ -20,3 +20,7 @@
 - 在 `05_skybound_riders` 中以 `assets/source/pic/atlas/skybound_riders_atlasNN_用途.png` 封存原稿，以 `assets/runtime/pic/atlas/` 同名無損 WebP 交付。禁止以小圖放大充數。每張至少 1024 × 1024。各圖位置與公尺範圍記錄在 `js/atlas/cities.js` 及 `js/atlas/wild.js`。製圖程式歸檔於 `tools/atlas`。
 - 台北用專案既有街廓與地形資料。所有台北地圖畫面均附 © OpenStreetMap contributors、ODbL 及 [資料來源與下載](../../05_skybound_riders/flight/data.html)。其他城市和大世界以遊戲空間為依據，不能宣傳為實際導航資料。
 - 驗收包含原圖對照、圖內可飛地標、三語、直式和橫式操作、航線及導航方向、舊機與窄畫面的可讀性、遊戲中心實際入口。保留實畫證據於 game-library，通用做法同步 skill-library。
+
+### SR-15.5b～c 最後決議
+
+依玩家後續紅框，直橫式皆在右上視角與暫停兩鍵正下方顯示圓形地圖，中央留給飛行。保留北方帽及展開角標，校驗 703×1520 參考比例、裝置安全區與按鍵下緣。圖資署名和按鍵分開。原稿 16 張，另有 11 份 176² 專用小圖。隨 SR-17 改接四城實測投影，上海、東京、洛杉磯也須保留圖資署名與下載。七個自然區依遊戲地形設計。見 [交付規格](../../05_skybound_riders/assets/ASSETS.md)。

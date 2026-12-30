@@ -1,11 +1,12 @@
 import * as T from '../../vendor/three/three.module.js';
-import {hash} from '../math.js?v=r52-ar122';
+import {hash} from '../math.js?v=r54-world';
 
 // Drifting sheets of spindrift and sand. A strip follows the sampled surface
 // under it instead of facing the camera. Keep its world anchors between tiles.
 const vertex=`
 attribute vec3 drift;
 uniform float time;
+uniform bool dry;
 varying vec3 plume;
 varying float alpha;
 void main(){
@@ -16,12 +17,19 @@ void main(){
   vec4 mv=modelViewMatrix*vec4(p,1.);
   float distance=length(mv.xyz);
   alpha=smoothstep(12.,46.,distance)*(1.-smoothstep(128.,228.,distance));
+  if(dry){
+    // A thin sheet has little projected volume when viewed edge on.
+    vec2 sight=cameraPosition.xz-p.xz;
+    float across=abs(dot(sight,vec2(-.56,.83)))/max(.01,length(sight));
+    alpha*=smoothstep(.08,.44,across);
+  }
   gl_Position=projectionMatrix*mv;
 }`;
 const fragment=`
 uniform sampler2D pattern;
 uniform float time;
 uniform vec3 glint;
+uniform bool dry;
 varying vec3 plume;
 varying float alpha;
 void main(){
@@ -31,7 +39,17 @@ void main(){
   float abundance=smoothstep(.16,.74,air.g+.26*air.b-.18*st.y);
   float envelope=smoothstep(0.,.19,st.x)*(1.-smoothstep(.61,1.,st.x));
   envelope*=smoothstep(.0,.25,st.y)*(1.-smoothstep(.17,.97,st.y));
-  gl_FragColor=vec4(glint,alpha*envelope*abundance*(.14+.18*air.g));
+  vec3 tone=glint;
+  if(dry){
+    // Fine blown sand settles quickly, leaving wispy tongues above a
+    // denser, lower layer. Keep the snow shader and its timing intact.
+    float curl=texture2D(pattern,uv*vec2(.42,1.48)+vec2(-.041*time,air.b*.034)).g;
+    float veil=smoothstep(.21,.84,curl*.53+air.g*.69-.11*st.y);
+    abundance*=.58+1.12*veil;
+    envelope*=1.25-.73*st.y;
+    tone=mix(glint,vec3(1.49,.69,.275),veil*.48);
+  }
+  gl_FragColor=vec4(tone,alpha*envelope*abundance*(.14+.18*air.g));
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
@@ -48,7 +66,7 @@ export function makeDrifts(parent,weather,floor){
   geom.setIndex(indices);
   const time={value:0},glint={value:new T.Color()};
   const mat=new T.ShaderMaterial({
-    uniforms:{time,glint,pattern:{value:weather}},vertexShader:vertex,fragmentShader:fragment,
+    uniforms:{time,glint,dry:{value:false},pattern:{value:weather}},vertexShader:vertex,fragmentShader:fragment,
     transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true
   });
   const wisps=new T.Mesh(geom,mat);
@@ -84,6 +102,7 @@ export function makeDrifts(parent,weather,floor){
     wisps.visible=!reduced&&(dry||y>940)&&y-floor(x,z)<224;
     if(!wisps.visible)return;
     time.value=t||0;
+    mat.uniforms.dry.value=dry;
     if(dry)glint.value.setRGB(1.14,.564,.222);
     else glint.value.setRGB(.72,.89,1.19);
     const a=Math.floor(x/step),b=Math.floor(z/step);

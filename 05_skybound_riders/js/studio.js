@@ -1,9 +1,9 @@
 // Inspect the same skinned rider, joints and material used by the flight scene.
 // Render only while this screen owns the main canvas. No extra WebGL context.
 import * as T from '../vendor/three/three.module.js';
-import {frame as clipFrame,durationOf} from './riders/motions.js?v=r52-ar122';
-import { createRider } from './riders/index.js?v=r52-ar122';
-import { translate } from './i18n.js?v=r52-ar122';
+import {frame as clipFrame,durationOf} from './riders/motions.js?v=r54-world';
+import { createRider } from './riders/index.js?v=r54-world';
+import { translate } from './i18n.js?v=r54-world';
 
 function backdrop(){
   const panel=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({

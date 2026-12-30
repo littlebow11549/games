@@ -1,0 +1,709 @@
+{
+  "task": "SR-17.1",
+  "osm_replication_timestamp": "2026-12-29T21:22:51Z",
+  "street_data": "© OpenStreetMap contributors via Geofabrik, 2026-12-29, ODbL 1.0",
+  "street_license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "elevation": "Mapzen Terrain Tiles, Skadi. See assets/runtime/models/CREDITS.txt.",
+  "documentation": "tools/geodata/README.md",
+  "inputs": [
+    {
+      "url": "https://download.geofabrik.de/asia/china/shanghai/shanghai-261229.osm.pbf",
+      "sha256": "e4198e8651b58a190035596c168f3966914cc3918e438d164849002607377cb3"
+    },
+    {
+      "url": "https://download.geofabrik.de/asia/japan/kanto/kanto-261229.osm.pbf",
+      "sha256": "abb8a301ce2e4ea68762a1f4ad61afb52058f4ce675a3f988c62c1626c8831de"
+    },
+    {
+      "url": "https://download.geofabrik.de/north-america/us/california/socal/socal-261229.osm.pbf",
+      "sha256": "4bb5d61c9504c8023848f2d6bacf3c180527927765f7e02313b333cc56a5fce1"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N31/N31E121.hgt.gz",
+      "sha256": "d2bb8786c5412677214268bb20afabf9e4229628e9caeb551b5081b3caa2aba6"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N35/N35E139.hgt.gz",
+      "sha256": "86b6ceed267a6ae6f23cedaf8a9ce07de049df07880464c7d897eaf297002f1b"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N34/N34W119.hgt.gz",
+      "sha256": "e78bc17e42039111c5de01f73265b3b9997e7ec9501d1c845ceb592c4397d115"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N33/N33W119.hgt.gz",
+      "sha256": "ab3ece8e172559771180a82e9f0ffbbbe4a1a6fd89ae86e9c135862356dd2011"
+    }
+  ],
+  "cities": [
+    {
+      "id": "shanghai",
+      "index": "03",
+      "origin_lon_lat": [
+        121.491,
+        31.235
+      ],
+      "metres_per_degree": [
+        95269.2541963052,
+        110873.51206546923
+      ],
+      "extent_m": 12288,
+      "files": {
+        "shanghai": {
+          "path": "assets/runtime/models/skybound_riders_map03_shanghai.bin",
+          "bytes": 3026065,
+          "sha256": "8de3610fb891e48d5b5959cde3cafebd03fc04921d0defa25af12e725c9b4832"
+        },
+        "relief": {
+          "path": "assets/runtime/models/skybound_riders_map03_relief.bin",
+          "bytes": 15000,
+          "sha256": "92c321dcc0b217c9b5deafaa187649709e0bcf46833319f62078b26e9c7e8488"
+        },
+        "paths": {
+          "path": "assets/runtime/models/skybound_riders_map03_paths.bin",
+          "bytes": 1594970,
+          "sha256": "b976dc12b597b9102a483ff667cedbd78d2180aa1dc47afa418ccf187bc16294"
+        }
+      },
+      "building_records": 69822,
+      "height_tags": 876,
+      "levels_tags": 6382,
+      "estimates": 62564,
+      "building_parts": 580,
+      "road_segments": 36841,
+      "bridge_segments": 8494,
+      "dem_range_m": [
+        5.0,
+        17.5
+      ],
+      "water_cells": 825470,
+      "path_codes": [
+        0,
+        20,
+        40,
+        80,
+        100,
+        120,
+        160,
+        180,
+        200
+      ],
+      "linked_water_cells": 714813,
+      "checks": [
+        {
+          "label": "Oriental Pearl site",
+          "lon_lat": [
+            121.4952608,
+            31.2418925
+          ],
+          "xz_m": [
+            405.92,
+            -764.2
+          ],
+          "category": "land",
+          "class": 149,
+          "dem_m": 5.0
+        },
+        {
+          "label": "Shanghai Tower",
+          "lon_lat": [
+            121.5012706,
+            31.2355547
+          ],
+          "xz_m": [
+            978.47,
+            -61.5
+          ],
+          "category": "volume",
+          "class": 149,
+          "dem_m": 5.0,
+          "height_m": 632,
+          "offset_m": 6.72
+        },
+        {
+          "label": "Jin Mao",
+          "lon_lat": [
+            121.5014016,
+            31.2372498
+          ],
+          "xz_m": [
+            990.95,
+            -249.44
+          ],
+          "category": "volume",
+          "class": 149,
+          "dem_m": 5.0,
+          "height_m": 420.5,
+          "offset_m": 1.55
+        },
+        {
+          "label": "SWFC",
+          "lon_lat": [
+            121.5030405,
+            31.2365768
+          ],
+          "xz_m": [
+            1147.09,
+            -174.83
+          ],
+          "category": "volume",
+          "class": 149,
+          "dem_m": 5.0,
+          "height_m": 492,
+          "offset_m": 0.2
+        },
+        {
+          "label": "Waibaidu Bridge",
+          "lon_lat": [
+            121.4857363,
+            31.2453136
+          ],
+          "xz_m": [
+            -501.47,
+            -1143.51
+          ],
+          "category": "bridge",
+          "class": 0,
+          "dem_m": 5.0,
+          "offset_m": 0.03
+        },
+        {
+          "label": "Bund Customs House",
+          "lon_lat": [
+            121.4856441,
+            31.2386397
+          ],
+          "xz_m": [
+            -510.25,
+            -403.55
+          ],
+          "category": "land",
+          "class": 149,
+          "dem_m": 6.0
+        },
+        {
+          "label": "Huangpu north extent",
+          "lon_lat": [
+            121.53943,
+            31.34224
+          ],
+          "xz_m": [
+            4613.89,
+            -11890.08
+          ],
+          "category": "water",
+          "class": 0,
+          "dem_m": 5.0,
+          "open_cross_section_x_m": [
+            3792,
+            5406
+          ]
+        },
+        {
+          "label": "Huangpu north",
+          "lon_lat": [
+            121.4889,
+            31.242
+          ],
+          "xz_m": [
+            -200.07,
+            -776.11
+          ],
+          "category": "water",
+          "class": 0,
+          "dem_m": 5.0,
+          "open_cross_section_x_m": [
+            -438,
+            48
+          ]
+        },
+        {
+          "label": "Huangpu centre",
+          "lon_lat": [
+            121.491,
+            31.235
+          ],
+          "xz_m": [
+            0.0,
+            0.0
+          ],
+          "category": "water",
+          "class": 0,
+          "dem_m": 5.0,
+          "open_cross_section_x_m": [
+            -252,
+            408
+          ]
+        },
+        {
+          "label": "Huangpu bend",
+          "lon_lat": [
+            121.503,
+            31.2239
+          ],
+          "xz_m": [
+            1143.23,
+            1230.7
+          ],
+          "category": "water",
+          "class": 0,
+          "dem_m": 5.0,
+          "open_cross_section_x_m": [
+            936,
+            1392
+          ]
+        },
+        {
+          "label": "Nanpu Bridge channel",
+          "lon_lat": [
+            121.5009255,
+            31.2075287
+          ],
+          "xz_m": [
+            945.59,
+            3045.84
+          ],
+          "category": "water",
+          "class": 0,
+          "dem_m": 5.0,
+          "open_cross_section_x_m": [
+            750,
+            1140
+          ]
+        },
+        {
+          "label": "Huangpu south extent",
+          "lon_lat": [
+            121.46323,
+            31.13083
+          ],
+          "xz_m": [
+            -2645.63,
+            11549.69
+          ],
+          "category": "water",
+          "class": 0,
+          "dem_m": 5.0,
+          "open_cross_section_x_m": [
+            -2976,
+            -2328
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tokyo",
+      "index": "04",
+      "origin_lon_lat": [
+        139.766,
+        35.673
+      ],
+      "metres_per_degree": [
+        90534.4394157329,
+        110952.9505273882
+      ],
+      "extent_m": 12288,
+      "files": {
+        "tokyo": {
+          "path": "assets/runtime/models/skybound_riders_map04_tokyo.bin",
+          "bytes": 5751931,
+          "sha256": "99f4c12eaf2dd39dba71161bdba7d6c25f3751acd0c7bc50dac30f7447cc9cc8"
+        },
+        "relief": {
+          "path": "assets/runtime/models/skybound_riders_map04_relief.bin",
+          "bytes": 331479,
+          "sha256": "21d29cc1b6b74f84b67f25dfd79858ea3ec27127671b1f66c578f3c8d048242b"
+        },
+        "paths": {
+          "path": "assets/runtime/models/skybound_riders_map04_paths.bin",
+          "bytes": 2436033,
+          "sha256": "fe7a59f4e024da2318c97c0ccb255cfbc967ac33456bc521a50dcf39584c08f9"
+        }
+      },
+      "building_records": 156000,
+      "height_tags": 47850,
+      "levels_tags": 14770,
+      "estimates": 93380,
+      "building_parts": 1058,
+      "road_segments": 53833,
+      "bridge_segments": 11389,
+      "dem_range_m": [
+        5.0,
+        60.5
+      ],
+      "water_cells": 3143295,
+      "path_codes": [
+        0,
+        20,
+        40,
+        80,
+        100,
+        120,
+        160,
+        180,
+        200
+      ],
+      "linked_water_cells": 2979829,
+      "checks": [
+        {
+          "label": "Tokyo Tower",
+          "lon_lat": [
+            139.7454465,
+            35.6585907
+          ],
+          "xz_m": [
+            -1860.8,
+            1598.75
+          ],
+          "category": "land",
+          "class": 149,
+          "dem_m": 29.25
+        },
+        {
+          "label": "Tokyo Skytree",
+          "lon_lat": [
+            139.8107138,
+            35.7100453
+          ],
+          "xz_m": [
+            4048.14,
+            -4110.29
+          ],
+          "category": "land",
+          "class": 149,
+          "dem_m": 5.0
+        },
+        {
+          "label": "Tokyo Station",
+          "lon_lat": [
+            139.7659174,
+            35.6812188
+          ],
+          "xz_m": [
+            -7.48,
+            -911.9
+          ],
+          "category": "land",
+          "class": 68,
+          "dem_m": 5.0
+        },
+        {
+          "label": "Odaiba island",
+          "lon_lat": [
+            139.775,
+            35.625
+          ],
+          "xz_m": [
+            814.81,
+            5325.74
+          ],
+          "category": "land",
+          "class": 149,
+          "dem_m": 5.75
+        },
+        {
+          "label": "Sumida by Asakusa",
+          "lon_lat": [
+            139.79907,
+            35.710304
+          ],
+          "xz_m": [
+            2993.97,
+            -4138.99
+          ],
+          "category": "water",
+          "class": 0,
+          "dem_m": 5.0,
+          "open_cross_section_x_m": [
+            2916,
+            3072
+          ]
+        },
+        {
+          "label": "Arakawa",
+          "lon_lat": [
+            139.848344,
+            35.713332
+          ],
+          "xz_m": [
+            7454.97,
+            -4474.95
+          ],
+          "category": "water",
+          "class": 0,
+          "dem_m": 5.0,
+          "open_cross_section_x_m": [
+            7248,
+            7650
+          ]
+        },
+        {
+          "label": "Tokyo Bay",
+          "lon_lat": [
+            139.771,
+            35.604
+          ],
+          "xz_m": [
+            452.67,
+            7655.75
+          ],
+          "category": "water",
+          "class": 0,
+          "dem_m": 5.0,
+          "open_cross_section_x_m": [
+            84,
+            1716
+          ]
+        },
+        {
+          "label": "Rainbow Bridge channel",
+          "lon_lat": [
+            139.7631599,
+            35.6365728
+          ],
+          "xz_m": [
+            -257.13,
+            4041.71
+          ],
+          "category": "water",
+          "class": 0,
+          "dem_m": 5.0,
+          "open_cross_section_x_m": [
+            -1122,
+            1194
+          ]
+        },
+        {
+          "label": "Rainbow Bridge south",
+          "lon_lat": [
+            139.7631599,
+            35.63342
+          ],
+          "xz_m": [
+            -257.13,
+            4391.52
+          ],
+          "category": "water",
+          "class": 0,
+          "dem_m": 5.0,
+          "open_cross_section_x_m": [
+            -618,
+            -42
+          ]
+        },
+        {
+          "label": "Rainbow Bridge",
+          "lon_lat": [
+            139.7631599,
+            35.6365728
+          ],
+          "xz_m": [
+            -257.13,
+            4041.71
+          ],
+          "category": "bridge",
+          "class": 0,
+          "dem_m": 5.0,
+          "offset_m": 1.33
+        }
+      ]
+    },
+    {
+      "id": "hollywood",
+      "index": "05",
+      "origin_lon_lat": [
+        -118.369,
+        34.049
+      ],
+      "metres_per_degree": [
+        92331.70606843368,
+        110923.27135481403
+      ],
+      "extent_m": 14336,
+      "files": {
+        "hollywood": {
+          "path": "assets/runtime/models/skybound_riders_map05_hollywood.bin",
+          "bytes": 4841707,
+          "sha256": "da915524de458e01fde057eaa47d9a1703fbb21c6caf73dbba990142ae87e455"
+        },
+        "relief": {
+          "path": "assets/runtime/models/skybound_riders_map05_relief.bin",
+          "bytes": 767745,
+          "sha256": "c86b9f253eb07fa5ee74acb76ad3862c3be6e39911f89042f1d4394d7480f771"
+        },
+        "paths": {
+          "path": "assets/runtime/models/skybound_riders_map05_paths.bin",
+          "bytes": 2410085,
+          "sha256": "a125e51c431daf1e3a66b0e5ed617b5c4922ad64efc96292a05599898ce47375"
+        }
+      },
+      "building_records": 156000,
+      "height_tags": 149621,
+      "levels_tags": 665,
+      "estimates": 5714,
+      "building_parts": 207,
+      "road_segments": 52496,
+      "bridge_segments": 3167,
+      "dem_range_m": [
+        5.0,
+        784.25
+      ],
+      "water_cells": 1423633,
+      "path_codes": [
+        0,
+        20,
+        40,
+        80,
+        100,
+        120,
+        160,
+        180,
+        200
+      ],
+      "linked_water_cells": 1300280,
+      "checks": [
+        {
+          "label": "Mount Lee",
+          "lon_lat": [
+            -118.321652,
+            34.1340991
+          ],
+          "xz_m": [
+            4371.72,
+            -9439.47
+          ],
+          "category": "ridge",
+          "class": 68,
+          "dem_m": 475.25
+        },
+        {
+          "label": "Griffith Observatory",
+          "lon_lat": [
+            -118.3003722,
+            34.1182134
+          ],
+          "xz_m": [
+            6336.52,
+            -7677.38
+          ],
+          "category": "ridge",
+          "class": 149,
+          "dem_m": 331.25
+        },
+        {
+          "label": "Downtown",
+          "lon_lat": [
+            -118.2544207,
+            34.0510655
+          ],
+          "xz_m": [
+            10579.3,
+            -229.11
+          ],
+          "category": "volume",
+          "class": 149,
+          "dem_m": 100.25,
+          "height_m": 309.9,
+          "offset_m": 0.23
+        },
+        {
+          "label": "Hollywood Freeway",
+          "lon_lat": [
+            -118.3286874,
+            34.1065781
+          ],
+          "xz_m": [
+            3722.13,
+            -6386.75
+          ],
+          "category": "freeway",
+          "class": 227,
+          "dem_m": 139.0,
+          "offset_m": 0.07
+        },
+        {
+          "label": "Santa Monica dry beach",
+          "lon_lat": [
+            -118.495,
+            34.012
+          ],
+          "xz_m": [
+            -11633.79,
+            4104.16
+          ],
+          "category": "land",
+          "class": 149,
+          "dem_m": 8.75
+        },
+        {
+          "label": "Santa Monica Pier approach",
+          "lon_lat": [
+            -118.49775,
+            34.008735
+          ],
+          "xz_m": [
+            -11887.71,
+            4466.33
+          ],
+          "category": "land",
+          "class": 149,
+          "dem_m": 5.0
+        },
+        {
+          "label": "Santa Monica Pier seaward",
+          "lon_lat": [
+            -118.4987,
+            34.008735
+          ],
+          "xz_m": [
+            -11975.42,
+            4466.33
+          ],
+          "category": "water",
+          "class": 0,
+          "dem_m": 5.0,
+          "open_cross_section_x_m": [
+            null,
+            -11900
+          ]
+        },
+        {
+          "label": "Santa Monica offshore",
+          "lon_lat": [
+            -118.504,
+            34.005
+          ],
+          "xz_m": [
+            -12464.78,
+            4880.62
+          ],
+          "category": "water",
+          "class": 0,
+          "dem_m": 5.0,
+          "open_cross_section_x_m": [
+            null,
+            -11480
+          ]
+        },
+        {
+          "label": "Venice offshore",
+          "lon_lat": [
+            -118.485,
+            33.985
+          ],
+          "xz_m": [
+            -10710.48,
+            7099.09
+          ],
+          "category": "water",
+          "class": 0,
+          "dem_m": 5.0,
+          "open_cross_section_x_m": [
+            null,
+            -9751
+          ]
+        }
+      ]
+    }
+  ]
+}

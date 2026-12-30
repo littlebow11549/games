@@ -31,8 +31,8 @@ function wave(p){
     if(kind==='data')bytes=len;
     pos+=8+len+(len&1);
   }
-  assert.equal(format.type,1);assert.equal(format.channels,2);assert.equal(format.bits,16);
-  return {...file(p),...format,seconds:bytes/format.rate/4};
+  assert.equal(format.type,1);assert([1,2].includes(format.channels));assert.equal(format.bits,16);
+  return {...file(p),...format,seconds:bytes/format.rate/format.channels/2};
 }
 async function run(){
   const seen=new Set();
@@ -63,8 +63,29 @@ async function run(){
     catalog.images.push(target);
   }
   for(const s of own.sounds){
-    const source=wave(s.path),runtime=wave(s.runtime);
-    assert.equal(source.seconds,s.seconds);assert.equal(runtime.seconds,s.path.includes('_wind')?8.7:3.2);
+    const source=wave(s.path),speech=s.runtime.endsWith('.mp3');
+    if(s.sha256)assert.equal(source.sha256,s.sha256);
+    assert(fs.existsSync(s.consumer));assert.equal(source.seconds,s.seconds);
+    assert.equal(source.channels,speech?1:2);
+    let runtime;
+    if(speech){
+      const info=json(asset+'records/navigation-voice.json');
+      const language=Object.values(info.languages).find(row=>row.runtime===path.basename(s.runtime));
+      assert.equal(language.source,path.basename(s.path));
+      let end=0;
+      for(const [start,duration,line] of Object.values(language.segments)){
+        assert(start>=end&&duration>.3&&line.trim());
+        end=start+duration;
+      }
+      assert(end<source.seconds);
+      const audio=fs.readFileSync(s.runtime);
+      assert(audio.length>20000&&audio.toString('ascii',0,3)==='ID3');
+      runtime={...file(s.runtime),seconds:language.seconds,segments:Object.keys(language.segments).length};
+    }else{
+      runtime=wave(s.runtime);
+      assert.equal(runtime.channels,2);
+    }
+    assert.equal(runtime.seconds,s.deliverySeconds??(s.path.includes('_wind')?8.7:3.2));
     catalog.sounds.push({source,runtime,consumer:s.consumer});
   }
   const fonts=asset+'runtime/fonts/';
@@ -107,17 +128,28 @@ async function run(){
   }
   assert.equal(catalog.characters.length,15);
   catalog.geometry=fs.readdirSync(models).filter(n=>n.endsWith('.bin')).sort().map(n=>file(models+n));
+  const coordinates=json(asset+'records/geodata.json');
+  assert.equal(catalog.geometry.length,16);
+  assert.equal(coordinates.cities.length,3);
+  for(const city of coordinates.cities){
+    assert.equal(Object.keys(city.files).length,3);
+    for(const db of Object.values(city.files)){
+      assert.deepEqual(catalog.geometry.find(f=>f.path===game+db.path),{path:game+db.path,bytes:db.bytes,sha256:db.sha256});
+    }
+  }
+  catalog.credits=[file(models+'CREDITS.txt'),...['geodata.json','landmarks-taiwan.md','landmarks.md',
+    'navigation-voice.json','flight-icons.json'].map(n=>file(asset+'records/'+n))];
   const tracked=new Set([...catalog.images,...catalog.sounds].flatMap(x=>[x.source,x.spec,x.runtime])
     .filter(Boolean).map(x=>x.path));
   for(const dir of ['source','runtime']){
     for(const name of fs.readdirSync(asset+dir,{recursive:true})){
-      if(/\.(png|webp|wav)$/i.test(name))assert(tracked.has(asset+dir+'/'+name),name+' orphan');
+      if(/\.(png|webp|wav|mp3)$/i.test(name))assert(tracked.has(asset+dir+'/'+name),name+' orphan');
     }
   }
   const out=asset+'manifest.json';
   if(process.argv.includes('--write'))fs.writeFileSync(out,JSON.stringify(catalog,null,2)+'\n');
   else assert.deepEqual(json(out),catalog);
   console.log(catalog.images.length,'originals,',catalog.images.filter(x=>x.runtime).length,
-    'lossless deliveries,',catalog.sounds.length,'stereo sounds,',catalog.licenses.length,'licenses');
+    'lossless deliveries,',catalog.sounds.length,'sounds (effects and cue banks),',catalog.licenses.length,'licenses');
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

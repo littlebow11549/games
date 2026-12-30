@@ -1,5 +1,5 @@
-import {neutral} from './flight.js?v=r52-ar122';
-import {clamp} from './math.js?v=r52-ar122';
+import {neutral} from './flight.js?v=r54-world';
+import {clamp} from './math.js?v=r54-world';
 
 export const controls = new Set(['KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight','KeyE',
   'ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyQ']);

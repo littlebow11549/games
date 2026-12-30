@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0d1a2a">
-  <title>台北圖資 · SKYBOUND RIDERS</title>
+  <title>城市圖資 · SKYBOUND RIDERS</title>
   <link rel="icon" type="image/webp" href="../../assets/runtime/pic/stage/skybound-riders_flight_icon.webp">
   <style>
     :root{color-scheme:dark;background:#0d1a2a;color:#e8f2fb;font:1em/1.65 system-ui,sans-serif}
@@ -14,40 +14,87 @@
     article{border-top:1px solid #40516a;margin:2em 0;padding-top:1.4em}
     h2{font-size:1.12em;margin:0 0 .45em}p{margin:.5em 0 1em}
     .dl{background:#ffdb93;color:#0d1a2a;border-radius:2rem;display:inline-block;padding:.55em 1.2em;text-decoration:none;font-weight:650}
+    .places{display:grid;grid-template-columns:1fr 1fr;gap:1.1em;margin:1.9em 0}
+    .places article{background:#152840;border-radius:1.2em;margin:0;padding:1.15em 1.35em}
+    .places p{margin:0 0 1em;font-size:.86em;word-break:break-word}
+    .dl{border-radius:.6em;background:#1a3954;color:#ffe4af;font-size:.91em;width:100%;box-sizing:border-box;
+      margin-top:.5em;border:1px solid #405876}
+    a:is(:hover,:focus-visible){color:white}
+    @media(max-width:680px){.places{grid-template-columns:1fr}}
+    .source{display:flex;gap:1em 1.5em;flex-wrap:wrap}
     footer{font-size:.875em;color:#b7c9dd}
   </style>
 </head>
 <body>
-  <header>SKYBOUND RIDERS　／　TAIPEI</header>
-  <h1 id="title">台北街廓與地形資料</h1>
-  <p id="intro">這是《天際行者》的台北飛行地圖。建物有簡化和推估高度，橋梁淨空與地勢經過遊戲調整，請勿用於實際導航。</p>
-  <article>
-    <h2 id="city">街廓、河道與建物</h2>
-    <p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
-      <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a><br>
-      <a href="https://download.geofabrik.de/asia/taiwan.html">Geofabrik Taiwan</a> · 2026-12-28</p>
-    <p id="terms">下方完整衍生資料庫採用開放資料庫授權條款 ODbL 1.0。內容含旋轉建築體塊、道路線段、步道與巷道、地表類別和投影遮罩。</p>
-    <a class="dl" download href="../assets/runtime/models/skybound_riders_map01_taipei.bin">↓ SRC1　3.31 MB</a>
-    <a class="dl" download href="../assets/runtime/models/skybound_riders_map01_paths.bin">↓ Paths　1.81 MB</a>
-  </article>
-  <article>
-    <h2 id="ground">地形高程</h2>
-    <p><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · USGS SRTM · N25E121 / N24E121</p>
-    <p id="relief">獨立高程檔以 32 公尺取樣，經過平滑處理。遊戲載入後再依河道修整岸線。</p>
-    <a class="dl" download href="../assets/runtime/models/skybound_riders_map01_relief.bin">↓ SRH1　1.07 MB</a>
-  </article>
-  <footer><p id="format">三檔皆以 gzip 壓縮，檔案格式和來源資訊隨專案附上。</p>
-    <a href="../assets/runtime/models/CREDITS.txt" id="credits">完整來源與授權</a></footer>
+  <header>SKYBOUND RIDERS　／　FLIGHT ATLAS</header>
+  <h1 id="title">城市圖資與地形下載</h1>
+  <p id="intro">《天際行者》依照台北、上海、東京和洛杉磯的道路與水系製作。部分建物經過抽樣、簡化或推估高度，遊戲會調整橋梁淨空、河岸和地勢。請勿用於實際導航。</p>
+  <p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+    <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+  <p id="terms">每座城市的完整衍生資料庫採 ODbL 1.0 授權。SRC1 收錄建物、主要道路、水域、地表分類及陰影遮罩。Paths 另存巷道、步道及土地使用。</p>
+  <p><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · USGS SRTM</p>
+  <p id="relief">SRH1 為獨立的地形高程檔，每 32 公尺取樣並平滑處理。所有下載檔均為 gzip 格式。</p>
+  <div class="places">
+    <article id="taipei">
+      <h2 data-en="Taipei" data-ja="台北">台北</h2>
+      <p><a href="https://download.geofabrik.de/asia/taiwan.html">Geofabrik · Taiwan</a> · 2026-12-28</p>
+      <a class="dl" download href="../assets/runtime/models/skybound_riders_map01_taipei.bin">↓ SRC1　3.31 MB</a>
+      <a class="dl" download href="../assets/runtime/models/skybound_riders_map01_paths.bin">↓ Paths　1.81 MB</a>
+      <a class="dl" download href="../assets/runtime/models/skybound_riders_map01_relief.bin">↓ SRH1　1.07 MB</a>
+    </article>
+    <article id="shanghai">
+      <h2 data-en="Shanghai" data-ja="上海">上海</h2>
+      <p><a href="https://download.geofabrik.de/asia/china/shanghai.html">Geofabrik · Shanghai</a> · 2026-12-29</p>
+      <a class="dl" download href="../assets/runtime/models/skybound_riders_map03_shanghai.bin">↓ SRC1　3.03 MB</a>
+      <a class="dl" download href="../assets/runtime/models/skybound_riders_map03_paths.bin">↓ Paths　1.59 MB</a>
+      <a class="dl" download href="../assets/runtime/models/skybound_riders_map03_relief.bin">↓ SRH1　0.01 MB</a>
+    </article>
+    <article id="tokyo">
+      <h2 data-en="Tokyo" data-ja="東京">東京</h2>
+      <p><a href="https://download.geofabrik.de/asia/japan/kanto.html">Geofabrik · Kanto</a> · 2026-12-29</p>
+      <a class="dl" download href="../assets/runtime/models/skybound_riders_map04_tokyo.bin">↓ SRC1　5.75 MB</a>
+      <a class="dl" download href="../assets/runtime/models/skybound_riders_map04_paths.bin">↓ Paths　2.44 MB</a>
+      <a class="dl" download href="../assets/runtime/models/skybound_riders_map04_relief.bin">↓ SRH1　0.33 MB</a>
+    </article>
+    <article id="hollywood">
+      <h2 data-en="Los Angeles · Hollywood" data-ja="ロサンゼルス・ハリウッド">洛杉磯・好萊塢</h2>
+      <p><a href="https://download.geofabrik.de/north-america/us/california/socal.html">Geofabrik · SoCal</a> · 2026-12-29</p>
+      <a class="dl" download href="../assets/runtime/models/skybound_riders_map05_hollywood.bin">↓ SRC1　4.84 MB</a>
+      <a class="dl" download href="../assets/runtime/models/skybound_riders_map05_paths.bin">↓ Paths　2.41 MB</a>
+      <a class="dl" download href="../assets/runtime/models/skybound_riders_map05_relief.bin">↓ SRH1　0.77 MB</a>
+    </article>
+  </div>
+  <footer>
+    <p class="source">
+      <a href="../assets/runtime/models/CREDITS.txt" id="credits">完整來源與授權</a>
+      <a href="https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/05_skybound_riders/assets/records/geodata.json" id="record">檔案紀錄</a>
+      <a href="https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/05_skybound_riders/tools/taipei/DATA.md" id="format">台北資料格式</a>
+      <a href="https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/05_skybound_riders/tools/geodata/README.md" id="methods">三城製作方式</a>
+    </p>
+    <p class="source">
+      <a href="../js/cities/landmarks/taiwan-sites.js" id="tw">台北地標座標</a>
+      <a href="https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/05_skybound_riders/assets/records/landmarks-taiwan.md" id="twsource">台北地標說明</a>
+      <a href="../js/cities/landmarks/sites.js" id="sites">三城地標座標</a>
+      <a href="https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/05_skybound_riders/assets/records/landmarks.md" id="source">三城地標說明</a>
+    </p>
+  </footer>
   <script>
     const lang=new URLSearchParams(location.search).get('lang');
     const copy={
-      'en':['Taipei map data','The SKYBOUND RIDERS map of Taipei uses simplified footprints, estimated building heights and adjusted terrain and bridges. Unsuitable for navigation.','Streets, waterways and buildings','The complete derived database below is available under the Open Database License 1.0. It includes oriented building volumes, road segments, pedestrian paths, local streets, surface classes and shadow masks.','Elevation','A separate smoothed, 32-metre elevation grid. Shorelines are adjusted in the game after loading.','All three files are gzip streams. Format notes and sources are included in the project.','Full credits and licensing'],
-      'ja':['台北の地図データ','SKYBOUND RIDERS の台北飛行マップです。建物の形状と高さには簡略化や推定が含まれます。地形や橋の高さも調整しているため、実際のナビゲーションには使えません。','道路・河川・建物','建物の立体形状、道路の線分、歩道、路地、地表の種類、影のマスクを収録した派生データベース全体を ODbL 1.0 で提供します。','標高','32 m 間隔で平滑化した独立の標高データです。水際は読み込み後に調整されます。','3つのファイルとも gzip 形式です。フォーマットと出典の詳細はプロジェクトに同梱しています。','クレジット・ライセンス']
+      en:['City maps and elevation','SKYBOUND RIDERS follows the streets and waterways of Taipei, Shanghai, Tokyo and Los Angeles. Buildings are sampled and simplified. Some heights are estimated. The game adapts clearances, shorelines and terrain. Unsuitable for navigation.',
+        'The complete derived databases are available under ODbL 1.0. SRC1 covers buildings, roads, water, land cover and shadow masks. Paths holds local streets, paths and land use.',
+        'SRH1 is a separate, smoothed elevation grid at 32-metre spacing. Downloads use gzip.',
+        'Credits and licences','File records','Taipei data format','Three-city build notes','Taipei coordinates','Taipei landmarks','Other coordinates','Other landmarks'],
+      ja:['都市の地図・標高データ','SKYBOUND RIDERS は台北、上海、東京、ロサンゼルスの道路と水系をもとに制作しました。建物を抽出・簡略化し、高さの一部を推定しています。橋の高さ、水際、地形はゲーム向けに調整しているため、実際のナビゲーションには使えません。',
+        '各都市の派生データベース全体を ODbL 1.0 で提供します。SRC1 に建物、主要道路、水域、土地被覆、影のマスクを、Paths に路地、歩道、土地利用を収録しています。',
+        'SRH1 は 32 m 間隔で平滑化した独立の標高データです。すべてのファイルは gzip 形式です。',
+        'クレジット・ライセンス','ファイルの記録','台北のデータ形式','3都市の制作手順','台北の座標','台北のランドマーク','3都市の座標','3都市のランドマーク']
     };
     if(Object.hasOwn(copy,lang)){
       document.documentElement.lang=lang;
       document.title=copy[lang][0]+' · SKYBOUND RIDERS';
-      ['title','intro','city','terms','ground','relief','format','credits'].forEach((id,i)=>document.getElementById(id).textContent=copy[lang][i]);
+      ['title','intro','terms','relief','credits','record','format','methods','tw','twsource','sites','source'].forEach((id,i)=>document.getElementById(id).textContent=copy[lang][i]);
+      for(const name of document.querySelectorAll('h2'))name.textContent=name.dataset[lang];
     }
   </script>
 </body>

@@ -1,6 +1,6 @@
-import {sightPlanes,clipRoads} from './corridors.js?v=r52-ar122';
+import {sightPlanes,clipRoads} from './corridors.js?v=r54-world';
 import * as T from '../../vendor/three/three.module.js';
-import {globals,finish} from './materials.js?v=r52-ar122';
+import {globals,finish} from './materials.js?v=r54-world';
 
 // All road paint, pools of light and traffic are measured in local metres.
 // Decks and piers are solids. Ground streets sit just above the matching
@@ -69,6 +69,13 @@ void main(){
       float pool=pow(.5+.5*cos(u*.175+sign(v)*1.3),5.);
       float intensity=(.46+.62*phase)*(.62+.58*broad+.62*rise);
       vec3 sodium=vec3(1.,.506,.209);
+      #ifdef TOKYO
+        sodium=vec3(.34,.4,.46);
+        intensity*=.21;
+        col+=vec3(.072,.077,.08);
+      #elif defined(SHANGHAI)
+        sodium=mix(vec3(.23,.466,.997),vec3(1.,.376,.152),step(.41,phase));
+      #endif
       vec3 head=mix(vec3(1.,.061,.016),vec3(.83,.965,1.),step(0.,v));
       col+=vec3(.93,.69,.28)*split*fine;
       col+=vec3(.64,.663,.61)*(.38*rim+stripe*step(4.3,h))*fine;
@@ -97,23 +104,19 @@ void main(){
     }
     if(rise<.5)col=mix(col,vec3(.082,.089,.11),smoothstep(1260.,2480.,dist)*.57);
   }
-  float occlusion=smoothstep(world.y+1.,world.y+18.,texture2D(skyline,world.xz/24576.+.5).r*510.);
+  float occlusion=smoothstep(world.y+1.,world.y+18.,texture2D(skyline,world.xz/SURVEY_SPAN+.5).r*510.);
   col*=1.-.32*occlusion;
   gl_FragColor=vec4(col,1.);
   ${finish}
 }`;
 
 const pitch=1184;
-function inSpan(x,z){
-  const dx=x+2493,dz=z+910,c=Math.cos(-.548),s=Math.sin(-.548);
-  return Math.abs(c*dx-s*dz)<545&&Math.abs(s*dx+c*dz)<45;
-}
-
 export async function roadways(ctx){
   const {field,root,mat,collision,quality,yieldIfBusy}=ctx;
   const {lines}=field;
+  const {span:inSpan,grade,stats}=ctx.custom;
   const tiles=new Map(),shapes=new T.BoxGeometry(1,1,1);
-  const material=mat.shader('Taipei · street markings and traffic',vs,fs,{clipping:true});
+  const material=mat.shader('Survey · street markings and traffic',vs,fs,{clipping:true});
   // Far groups hold raised spans and broad corridors. The existing surface
   // atlas carries the residential street pattern outside vector range.
   function put(rank,x,y,z,len,c,s,width,depth,kind,raised,phase,delta){
@@ -144,20 +147,31 @@ export async function roadways(ctx){
       const base=field.ground(x,z);
       const y0=field.ground(x-c*len*.5,z-s*len*.5),y1=field.ground(x+c*len*.5,z+s*len*.5);
       const delta=y1-y0;
-      if(Math.max(y0,y1,base)>102||Math.abs(delta)>len*.18)continue;
+      if((ctx.id==='taipei'&&Math.max(y0,y1,base)>102)||Math.abs(delta)>len*(raised?.65:.24))continue;
       if(raised){
-        if(inSpan(x,z))continue;
-        const top=5+Math.max(1,layer)*6.7+(type===9?1.25:type>3?1.1:0)+Math.max(0,Math.max(y0,y1,base)-5);
+        if(inSpan(x,z,c,s,width)){stats.removedDecks++;continue;}
+        const pavement=5+Math.max(1,layer)*6.7+(type===9?1.25:type>3?1.1:0)+Math.max(0,Math.max(y0,y1,base)-5);
         const depth=type>=5?2.05:1.42;
         const span=len+Math.min(width*.24,1.45);
-        put(0,x,top-depth*.5,z,span,c,s,width,depth,type,1,phase,0);decks++;
-        collision.box(x,top-depth,z,span,width,top,angle);
+        // Match the surveyed raised lane tangents to the custom bridge's
+        // absolute deck. Keep every collider inside the same sloping slab.
+        const rise0=grade(x-c*len*.5,z-s*len*.5,c,s,width,pavement);
+        const rise1=grade(x+c*len*.5,z+s*len*.5,c,s,width,pavement);
+        const top=(rise0+rise1)*.5,slope=rise1-rise0;
+        put(0,x,top-depth*.5,z,span,c,s,width,depth,type,1,phase,slope);decks++;
+        if(top!==pavement)stats.approaches++;
+        const n=Math.max(1,Math.ceil(Math.abs(slope)/.91));
+        for(let k=0;k<n;k++){
+          const f=(k+.5)/n-.5,t=top+slope*f;
+          collision.box(x+c*f*span,t-depth,z+s*f*span,span/n,width,t,angle);
+        }
         const px=x-c*len*.44,pz=z-s*len*.44;
-        const floor=field.heightAt(px,pz)-.4,clear=top-depth-floor;
-        if(clear>2&&len>=18&&!inSpan(px,pz)&&!collision.probe(px,top-depth-1.65,pz,1.2)){
+        const footTop=top-depth-slope*.44;
+        const floor=field.heightAt(px,pz)-.4,clear=footTop-floor;
+        if(clear>2&&len>=18&&!inSpan(px,pz,c,s,width)&&!collision.probe(px,footTop-1.65,pz,1.2)){
           const w=Math.min(4.5,width*.36);
           put(0,px,floor+clear*.5,pz,2.1,c,s,w,clear,0,1,phase,0);piers++;
-          collision.box(px,floor,pz,2.1,w,top-depth,angle);
+          collision.box(px,floor,pz,2.1,w,footTop,angle);
         }
       }else{
         if(!field.land(x,z)||Math.abs(base-(y0+y1)*.5)>.92)continue;
@@ -182,7 +196,7 @@ export async function roadways(ctx){
     for(const [key,k] of [['startLen',0],['section',4],['grade',8]])g.setAttribute(key,new T.InterleavedBufferAttribute(buffer,4,k));
     g.boundingSphere=new T.Sphere(new T.Vector3(cell.x,39,cell.z),cell.radius);
     const mesh=new T.Mesh(g,material);
-    mesh.name='Taipei · traffic corridor';mesh.matrixAutoUpdate=false;mesh.visible=false;
+    mesh.name=ctx.id==='taipei'?'Taipei · traffic corridor':'Survey · traffic corridor';mesh.matrixAutoUpdate=false;mesh.visible=false;
     root.add(mesh);cells.push({...cell,mesh,counts});
   }
   tiles.clear();

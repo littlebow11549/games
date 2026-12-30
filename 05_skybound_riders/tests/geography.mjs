@@ -76,7 +76,7 @@ try{
   });
   if(geo){
     assert.equal(world.routeCount,32159);
-    assert.equal(world.count,104827);
+    assert.equal(world.count+world.replacements.replaced,104827);
     assert(world.heightAt(bridge[0],bridge[1])<.5);
     assert.equal(world.heightAt(tower[0],tower[1]),5);
     assert(world.roads.surface>15000&&world.roads.decks>6000&&world.roads.piers>2000);

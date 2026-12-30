@@ -1,7 +1,7 @@
-import {formation} from './formations.js?v=r52-ar122';
-import {items} from './config.js?v=r52-ar122';
-import {bearing} from './goals.js?v=r52-ar122';
-import {clamp,randomSeed,segmentDistanceSquared} from './math.js?v=r52-ar122';
+import {formation} from './formations.js?v=r54-world';
+import {items} from './config.js?v=r54-world';
+import {bearing} from './goals.js?v=r54-world';
+import {clamp,randomSeed,segmentDistanceSquared} from './math.js?v=r54-world';
 
 const colors=Object.keys(items);
 const threats=['flock','crows','plane'];
@@ -276,7 +276,8 @@ export class Encounters{
         const base=this.world.heightAt(p.x,p.z);
         let kind;
         if(p.y<Math.max(0,base)+2.2&&(vy< -22||base>f.y+16)){
-          kind=base<=0?'water':'ground';
+          const water=this.world.waterAt?this.world.waterAt(p.x,p.z):base<0?0:null;
+          kind=water==null?'ground':'water';
         }else{
           const wall=this.world.probe(p.x,Math.max(p.y,base+2.55),p.z,3.4);
           if(wall)kind=wall.kind;

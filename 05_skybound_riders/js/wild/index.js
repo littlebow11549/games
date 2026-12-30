@@ -1,11 +1,12 @@
 import * as T from '../../vendor/three/three.module.js';
-import { RADIUS, heightAt, wildSpawns, wildSpawn } from './land.js?v=r52-ar122';
-import { buildSurface } from './tiles.js?v=r52-ar122';
-import { loadFoliage,makeForest } from './forest.js?v=r52-ar122';
-import { woodland } from './woodland.js?v=r52-ar122';
-import { Stands } from './stands.js?v=r52-ar122';
-import { makeFalls } from './waterfall.js?v=r52-ar122';
-import { makeRocks } from './rocks.js?v=r52-ar122';
+import { RADIUS, heightAt, wildSpawns, wildSpawn } from './land.js?v=r54-world';
+import { buildSurface } from './tiles.js?v=r54-world';
+import { loadFoliage,makeForest } from './forest.js?v=r54-world';
+import { woodland } from './woodland.js?v=r54-world';
+import { Stands } from './stands.js?v=r54-world';
+import { waterField } from './spring.js?v=r54-world';
+import { makeFalls } from './waterfall.js?v=r54-world';
+import { makeRocks } from './rocks.js?v=r54-world';
 
 export function makeWilderness(quality,key,weather){
   const root=new T.Group();
@@ -23,14 +24,16 @@ export function createWild(quality,sky,key='dunes'){
   const land=makeWilderness(quality,key,sky.weather);
   const {root,spawn,places,rocks,stands}=land;
   const treeShade=woodland(sky.sun);
-  const surface=buildSurface(quality,sky.weather,sky.sun,treeShade,rocks.shade);
+  const horizon=sky.sky?.material?.uniforms?.horizon;
+  const surface=buildSurface(quality,sky.weather,sky.sun,treeShade,rocks.shade,horizon);
   root.add(surface.root);
-  const waterfall=makeFalls(root,quality,sky.weather);
+  const waterfall=makeFalls(root,quality,sky.weather,sky,surface.floor,rocks.shade.uniforms.rockRelief.value);
+  const liquid=waterField(root,heightAt);
   let forest,pending,disposed=false,retryAfter=0;
   function plant(){
     if(!pending)pending=loadFoliage().then(maps=>{
       if(disposed){maps.forEach(m=>m.dispose());return;}
-      forest=makeForest(root,quality,maps,stands,treeShade);
+      forest=makeForest(root,quality,maps,stands,treeShade,surface.floor);
     });
     return pending;
   }
@@ -46,7 +49,7 @@ export function createWild(quality,sky,key='dunes'){
   }
   update(spawn);
   return {
-    root,spawn,radius:RADIUS,heightAt,places,update,
+    root,spawn,radius:RADIUS,...liquid,places,update,upperWake:waterfall.upperWake,
     get ready(){return pending;},get forest(){return forest;},
     probe:land.probe,
     dispose(){disposed=true;waterfall.dispose();forest?.dispose();treeShade.dispose();surface.dispose();land.dispose();}

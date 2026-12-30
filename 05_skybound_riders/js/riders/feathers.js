@@ -2,7 +2,7 @@
 // individually along the wrist. Folded quills lie down the back; the spread
 // sweeps from leading edge to tips on launch and reverses in a dive.
 import { Vector3 } from '../../vendor/three/three.module.js';
-import { paint, sides, clamp, smooth } from './rig.js?v=r52-ar122';
+import { paint, sides, clamp, smooth } from './rig.js?v=r54-world';
 
 const { sin,cos,PI }=Math;
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -140,7 +140,7 @@ function wing(r,base,s) {
 export function wings(r,h) {
   const wings=sides.map(s=>wing(r,r.base,s));
   const pivot=new Vector3();
-  return (time,turn,pitch,boost,wind,open,impact,reduced,power)=>{
+  return (time,turn,pitch,boost,wind,open,impact,reduced,power,bankLoad,liftLoad,thrust,pulse)=>{
     const wave = reduced ? .14 : 1;
     const dive=clamp(-pitch)*wind;
     const fold=clamp(1-open+(dive*.51+boost*.18)*(1-power));
@@ -153,6 +153,9 @@ export function wings(r,h) {
       root.rotation.set(.024*open-.078*pitch,
         -s*(.061*wind+.207*dive+.159*boost)-turn*.047,
         s*(.209*stroke+.176*wind+.193*impact)-turn*.146,'ZXY');
+      // Let the tips trail the shoulder on a bank or pull-up. The wing
+      // origin remains rigidly mounted even while the outer primaries bow.
+      const bend=open*(.207*s*bankLoad-.224*liftLoad-.089*thrust+.297*pulse);
       for(let i=0;i<bones.length;i++) {
         const p=i/(bones.length-1), bone=bones[i];
         const lift=smooth(clamp((open-.23*p)/.77));
@@ -163,12 +166,12 @@ export function wings(r,h) {
         const lag=wave*.061*sin(time*2.34-p*1.97);
         bone.position.set(
           s*mix(spread,.083+.264*p+.054*sin(p*PI),sweep),
-          mix(.043+.51*sin(2.84*p)+.216*p*p+.15*stroke*p+.35*power*p*p+lag*p,
+          mix(.043+.51*sin(2.84*p)+.216*p*p+.15*stroke*p+(.35*power+bend)*p*p+lag*p,
             .079+.437*sin(2.97*p),sweep)+dip*p,
           mix(.014-.252*sin(3.31*p)+p*.083,.09+.344*p,sweep)+p*bank*.066
         );
         const reach=.093+.789*p**1.72;
-        const flex=(.11+.19*stroke)*p+dip*1.42-lag*p;
+        const flex=(.11+.19*stroke)*p+dip*1.42-lag*p+.42*bend*p;
         bone.rotation.set(
           mix(.428-.259*p+flex,1.257+.195*p,sweep)+impact*.153,
           s*mix(reach,.052-.214*p,sweep)-turn*.111,

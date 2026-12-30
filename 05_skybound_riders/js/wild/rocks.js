@@ -1,8 +1,8 @@
 import * as T from '../../vendor/three/three.module.js';
-import {noise,hash,randomSeed,mix,clamp,TAU} from '../math.js?v=r52-ar122';
-import {heightAt,ravine} from './land.js?v=r52-ar122';
-import {outcropLight} from './outcrop-light.js?v=r52-ar122';
-import {strata} from './strata.js?v=r52-ar122';
+import {noise,hash,randomSeed,mix,clamp,TAU} from '../math.js?v=r54-world';
+import {heightAt,ravine} from './land.js?v=r54-world';
+import {outcropLight} from './outcrop-light.js?v=r54-world';
+import {strata,sediment} from './strata.js?v=r54-world';
 
 function sculpt(seed,quality){
   // Subsample one profile at all LODs. A closed, tapered foot keeps a
@@ -18,7 +18,7 @@ function sculpt(seed,quality){
     const t=steps[j],h=clamp(t);
     const cap=style===0?.33:style===1?.53:.72;
     const slope=style===0?h:h*h;
-    const base=(1.-cap*slope)*(t<-.29?.16:t<0?.76:1);
+    const base=(1.-cap*slope)*(t<-.29?.55:t<0?.94:1);
     for(let i=0;i<n;i++){
       const a=TAU*i/n;
       const u=Math.cos(a),v=Math.sin(a);
@@ -54,35 +54,45 @@ function sandstone(map,shade,quality){
     shader.uniforms.pattern={value:map};
     shader.uniforms.rockRelief=shade.uniforms.rockRelief;
     shader.uniforms.stoneSun={value:shade.light};
-    shader.vertexShader='attribute vec2 foot; varying vec3 vRock,vPlane; varying float vBank;\n'+shader.vertexShader
+    shader.vertexShader='attribute vec3 foot; varying vec3 vRock,vPlane; varying float vBank;\n'+shader.vertexShader
       .replace('#include <begin_vertex>',`
       #include <begin_vertex>
-      transformed.xz+=foot*(1.-smoothstep(-.33,.09,position.y));`)
+      // Eroded flanks lean into the host wall. Pull the exposed underside
+      // furthest inward; the cap and the full collision proxy stay put.
+      float width=length(foot.xy);
+      float projection=dot(position.xz,foot.xy)/max(.001,width);
+      float exposed=clamp(-projection,0.,1.);
+      float toe=1.-smoothstep(-.12,.71,position.y);
+      // Recess the underside into the nearby wall. Short outcrops at the
+      // foot of the canyon stay broad, with only a small horizontal shift.
+      float pull=smoothstep(.27,1.23,foot.z);
+      transformed.xz+=foot.xy*toe*(.21+.53*exposed)*(.49+.66*pull);
+      transformed.y-=foot.z*(1.-smoothstep(-.09,.31,position.y))*(.76+.51*exposed);`)
       .replace('#include <worldpos_vertex>',
       `#include <worldpos_vertex>
       vRock=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;
       vPlane=inverseTransformDirection(transformedNormal,viewMatrix);
-      vBank=smoothstep(.02,.53,length(foot))*(1.-smoothstep(-.12,.94,position.y));
+      vBank=smoothstep(.02,.53,length(foot.xy))*(1.-smoothstep(.26,.94,position.y));
       vec2 gradient=(instanceMatrix*vec4(foot.x,0.,foot.y,0.)).xz;
       vec3 wall=normalize(vec3(-gradient.x,max(.1,.37*length(gradient)),-gradient.y));
       vPlane=mix(vPlane,wall,.78*vBank);`);
-    shader.fragmentShader=strata+'uniform sampler2D pattern; varying vec3 vRock,vPlane; varying float vBank; uniform vec3 stoneSun;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+    shader.fragmentShader=strata+sediment+'uniform sampler2D pattern; varying vec3 vRock,vPlane; varying float vBank; uniform vec3 stoneSun;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
     #include <color_fragment>
     vec3 viewRay=vRock-cameraPosition;
     float rockDist=length(viewRay);
     vec3 rayDir=viewRay/max(.0001,rockDist);
     vec3 rockPlane=normalize(vPlane);
-    vec3 mottling=texture2D(pattern,vec2(vRock.x*.0016+vRock.z*.0012,vRock.y*.0019-vRock.x*.0007)).rgb;
+    vec3 mottling=texture2D(pattern,vRock.xz*.00034).rgb;
     vec3 relief;
     vec3 ledges=escarpment(vRock,rockPlane,mottling,1.,relief);
     float sunHaze=pow(max(dot(rayDir,stoneSun),0.),7.);
-    float sandFog=1.-exp(-rockDist*(.00053+sunHaze*.00051));
+    float sandFog=1.-exp(-rockDist*(.00046+sunHaze*.00051));
     float icing=smoothstep(.54,.98,rockPlane.y+.36*(mottling.g-.51));
     vec3 oxide=mix(vec3(.27,.21,.34),vec3(1.36,1.39,1.19),smoothstep(.18,.92,ledges.r));
     diffuseColor.rgb*=oxide*ledges.g;
     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.42,.147)*ledges.g,icing*.69);
-    vec3 wall=mix(vec3(.095,.021,.017),vec3(.58,.175,.051),smoothstep(.2,.87,ledges.r));
-    diffuseColor.rgb=mix(diffuseColor.rgb,wall*ledges.g,vBank);
+    vec3 wall=weatheredSandstone(vRock,rockPlane,ledges,relief);
+    diffuseColor.rgb=mix(diffuseColor.rgb,wall,.47+.53*vBank);
     `).replace('#include <normal_fragment_maps>',`
       #include <normal_fragment_maps>
       normal=normalize(mat3(viewMatrix)*(rockPlane+relief*.96));
@@ -90,7 +100,8 @@ function sandstone(map,shade,quality){
       float rim=pow(1.-clamp(dot(rockPlane,-rayDir),0.,1.),3.);
       outgoingLight+=vec3(.64,.276,.065)*rim*sunHaze*(.18+.82*ledges.z);
       outgoingLight*=mix(vec3(.78,.82,1.04),vec3(1.05,.98,.95),smoothstep(-.85,.07,dot(rockPlane,stoneSun)));
-      outgoingLight=mix(outgoingLight,vec3(.34,.163,.116)+vec3(.65,.375,.188)*sunHaze,sandFog*.85);
+      outgoingLight+=diffuseColor.rgb*vec3(.249,.182,.139)*(.53+.54*vBank);
+      outgoingLight=mix(outgoingLight,vec3(.34,.163,.116)+vec3(.65,.375,.188)*sunHaze,sandFog*(.69-.17*vBank));
       #include <opaque_fragment>
     `);
   };
@@ -167,13 +178,13 @@ export function makeRocks(root,quality,map){
     m.frustumCulled=false;
     m.userData.active=[];m.userData.elevation=[];
     if(shade)m.geometry.setAttribute('foot',new T.InstancedBufferAttribute(
-      new Float32Array(m.instanceMatrix.count*2),2).setUsage(T.DynamicDrawUsage));
+      new Float32Array(m.instanceMatrix.count*3),3).setUsage(T.DynamicDrawUsage));
     m.instanceMatrix.setUsage(T.DynamicDrawUsage);
   }
   function withinView(s,camera){
     if(!camera)return true;
     const {x,y,z,w,h,d=w}=s;
-    const r=Math.max(w,d)*1.84+h*.66;
+    const r=Math.max(w,d)*1.84+h*(.66+.38*(s.drop||0));
     if(quality!=='low'&&(x-camera.position.x)**2+(z-camera.position.z)**2<(r+440)**2)return true;
     bounds.center.set(x,y+h*.34,z);
     bounds.radius=r+4;
@@ -195,19 +206,26 @@ export function makeRocks(root,quality,map){
       // Tuck the underside of a projecting ledge back into its host wall.
       // Its navigable upper surface and its collision proxy stay in place.
       if(s.footX===undefined){
-        s.footX=s.footZ=0;
+        s.footX=s.footZ=s.drop=0;
         if(m!==mesh&&s.w>3&&Math.abs(s.x-ravine(s.z))<470){
-          const dx=heightAt(s.x+4,s.z)-heightAt(s.x-4,s.z);
-          const dz=heightAt(s.x,s.z+4)-heightAt(s.x,s.z-4);
-          const grade=Math.hypot(dx,dz);
-          if(grade>5){
-            const u=Math.cos(s.turn),v=Math.sin(s.turn),pull=.85*clamp((grade-5)/10)/grade;
+          // The gradient at the centre of a shelf misses an adjacent
+          // escarpment. Measure the footprint once, then recess its foot
+          // to the lower bank instead of ending it halfway up the wall.
+          const r=s.w*.91;
+          const west=heightAt(s.x-r,s.z),east=heightAt(s.x+r,s.z);
+          const north=heightAt(s.x,s.z-r),south=heightAt(s.x,s.z+r);
+          const dx=east-west,dz=south-north,len=Math.hypot(dx,dz);
+          const grade=len/r;
+          if(grade>.56){
+            const u=Math.cos(s.turn),v=Math.sin(s.turn),pull=.82*clamp((grade-.5)/1.83)/len;
             s.footX=pull*(u*dx-v*dz);
             s.footZ=pull*(v*dx+u*dz);
+            const lower=Math.min(west,east,north,south,heightAt(s.x-r*dx/len,s.z-r*dz/len));
+            s.drop=clamp((s.y-lower+.21*s.h)/s.h,.14,1.55);
           }
         }
       }
-      m.geometry.attributes.foot.setXY(k,s.footX,s.footZ);
+      m.geometry.attributes.foot.setXYZ(k,s.footX,s.footZ,s.drop);
     }
     dummy.scale.set(s.w,s.h<3?s.h:s.h+s.y-support,s.d??s.w);
     dummy.rotation.y=s.turn||0;
@@ -223,7 +241,10 @@ export function makeRocks(root,quality,map){
   function submit(camera,floor){
     if(camera)frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
     for(const m of batches)m.count=0;
-    for(const b of bridges)if(withinView(b,camera))show(b,mesh);
+    for(const b of bridges){
+      if(camera&&(b.x-camera.position.x)**2+(b.z-camera.position.z)**2>11500**2)continue;
+      if(withinView(b,camera))show(b,mesh);
+    }
     for(const s of candidates)if(withinView(s,camera))show(s,groups[s.batch],floor);
     for(const m of batches){
       m.visible=m.count>0;

@@ -35,7 +35,7 @@ function steer(t){
    srReview.freeze();
    srReview.state.settings.audio=false;
    srReview.state.pick.departure=course.from??1;
-   window.readAirMix=(await import('./js/soar.js?v=r52-ar122')).airMix;
+   window.readAirMix=(await import('./js/soar.js?v=r54-world')).airMix;
    await srReview.fly({id,map:course.map,zone:course.zone||'dunes',mode:'free',view:'third',reduced:false,quality});
    const s=srReview.session;
    const gl=s.review.renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');

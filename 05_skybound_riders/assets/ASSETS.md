@@ -4,7 +4,7 @@
 
 ## 發行區與來源
 
-R5.2 圖片清冊共 36 項，包含遊戲中心與五張建模參考。來源與指定角色改稿可追至 2026-12-29 AR-SR01。中心美術在上層，遊戲執行時不存取 source 或 records。圖片由 ImageGen 獨立製作，透明植被及藝術字保留 alpha。壓縮只用無損 WebP。遊戲運行中的地形、人物、建物、道具、飛機、危險鳥群和尾流以 Three.js 幾何、骨架、動畫及材質製成。
+R5.4 圖片清冊共 65 項，含原有 36 項（遊戲中心、插畫與五張建模參考）及新增 29 項功能圖。來源與指定角色改稿可追至 2026-12-29 AR-SR01。中心美術在上層，遊戲執行時不存取 source 或 records。圖片由 ImageGen 獨立製作，透明植被及藝術字保留 alpha。壓縮只用無損 WebP。遊戲運行中的地形、人物、建物、道具、飛機、危險鳥群和尾流以 Three.js 幾何、骨架、動畫及材質製成。
 
 |檔案組|原稿 PNG|使用位置／說明|
 |---|---|---|
@@ -32,3 +32,17 @@ R5.2 圖片清冊共 36 項，包含遊戲中心與五張建模參考。來源�
 - 五份原始靜態 Tripo 交件仍在 [AR-122](../../docs/art-requests/deliveries/AR-122/manifest-v1.json)，不隨網站發行。角色美術／中央製作，編號 charactor01～05 依序為凌霄劍仙、曦光聖翼、逐風駕駛、超能力者、極光戰神。`runtime/models/skybound_riders_charactor0N_ID_ar122_{low,medium,high}.glb` 是本次專用本體，三檔合計 15 份。由 `js/riders/costume.js` 載入，`js/riders/fittings.js` 等提供獨立裝備，預覽及實飛共用。
 - 衍生模型使用三張內嵌 JPEG 紋理。低／中／高的基色邊長分別為 1536／2048／4096，法線與粗糙金屬為 512／1024／1536。手機低檔單位角色為 1,756,888～2,935,608 bytes。圖庫原圖與母模原件不變。遊戲 GLB 與組裝檢視版請勿互換。
 - [製程及驗證步驟](../tools/actors/README.md) · [逐檔 SHA、骨架、裝備、接觸量測](records/skybound_riders_record03_ar122.json) · [M69 五位組裝檔](../../game-library/records/skybound-r52-actors/asset.zip)。
+
+## R5.4　SR-15～18　航圖、技能、地標與語音
+
+原本的 36 項圖片與既有 15 個 AR-122 角色檔維持原樣。地圖、技能、道具為獨立介面素材。三城資料和地標僅用於遊戲模擬，建築樣式、高度、植被及裝飾物含推估，不能拿來導航。荒野七區為原創地形。遊玩時只會讀取當前區域、語系及畫質。
+
+| 新增組別 | 檔案、來源與規格 | 用途及核對 |
+|---|---|---|
+| AR-SR15 | `source/pic/atlas` 原製 27 張 PNG，`runtime/pic/atlas` 對應無損 WebP。四城區域及核心、荒野全域及七區 16 幅，原尺寸 1152、1664 或 1792 方形。另 11 張 176² 小圖 | `tools/atlas/` 使用遊戲投影和地形作圖。`js/atlas/` 另繪目前位置、航點、航道、地標、道具與移動障礙。小圖用於提早顯示，點擊展開完整圖。 |
+| AR-SR16A | `source/pic/icons`、`runtime/pic/icons`，兩份 2560×512 PNG 和無損 WebP | `tools/icons/render.cjs` 製作五種角色技能和五種道具。[分格與座標](records/flight-icons.json) 以左上角為原點。空中的道具用 `js/pickups.js` 實體化。 |
+| SR-17 | `runtime/models/skybound_riders_map03–05_*.bin`。滬、東京及洛杉磯分別有建物、道路水系及高程 3 檔，共 9 檔 | [資料清冊及 SHA-256](records/geodata.json) · [可重建流程](../tools/geodata/README.md) · [臺北](records/landmarks-taiwan.md) · [海外地標](records/landmarks.md)。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0，地形 Mapzen Terrain Tiles／Skadi。詳見[資料與下載](../flight/data.html)及[出處](runtime/models/CREDITS.txt)。 |
+| SR-18 | `source/sfx` 與 `runtime/audio/sfx` 的 sfx03～04，48 kHz WAV | `tools/shore-audio.py` 合成掠水和撞水聲。`js/surf-audio.js` 隨接水深度、速度及撞擊混音。速度線、沙塵和水花由程式產生，沒有替換天空或人物原稿。 |
+| SR-17.4 導航 | `source/sfx` 的 sfx05～07，完成剪輯的 48 kHz 單聲道 WAV，發行版三個 MP3 共 972,084 bytes | Sound 原創導航。華語、英語各 18 段，日語 19 段。[逐句、秒數與文字](records/navigation-voice.json)。只收錄已通過的遊戲片段。使用者核准儲存的兩個原創聲音及服務端識別資料不在此倉庫。 |
+
+執行 `node tools/audit.cjs` 檢核 PNG／WebP 像素、雜湊、音訊、模型與授權。勿把 Geofabrik 大區 PBF、私有聲模、未剪配音或第三方參考片納入公開發行目錄。

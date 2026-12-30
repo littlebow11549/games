@@ -1,8 +1,8 @@
 import * as T from '../../vendor/three/three.module.js';
-import { paint, sides, smooth, clamp } from './rig.js?v=r52-ar122';
-import { human, reach, lockRotation, ink, carbon, steel, silver, gold } from './anatomy.js?v=r52-ar122';
-import { hairDark, sweptHair } from './hair.js?v=r52-ar122';
-import { bike, cyan, yellow, graphite, grips } from './turbines.js?v=r52-ar122';
+import { paint, sides, smooth, clamp } from './rig.js?v=r54-world';
+import { human, reach, lockRotation, ink, carbon, steel, silver, gold } from './anatomy.js?v=r54-world';
+import { hairDark, sweptHair } from './hair.js?v=r54-world';
+import { bike, cyan, yellow, graphite, grips } from './turbines.js?v=r54-world';
 
 const { cos,sin } = Math;
 const leather = paint(0x272631,.61,.07);
@@ -261,7 +261,8 @@ export function createPilot(r) {
   const handGoals = sides.map(s => new T.Quaternion().setFromRotationMatrix(
     new T.Matrix4().set(0,0,s,0, s,0,0,0, 0,1,0,0, 0,0,0,1)
   ));
-  return r.build(({time,turn,pitch,speed,boost,hit,takeoff,reduced},power) => {
+  return r.build(({time,turn,pitch,speed,boost,hit,takeoff,reduced,
+    bankLoad=0,liftLoad=0,thrust=0,pulse=0},power) => {
     const fly=smooth(takeoff);
     const impact=hit*(reduced?.33:1);
     const energy=clamp(speed/220);
@@ -270,12 +271,12 @@ export function createPilot(r) {
     // rider braces forward on impact at low speed, then recoils in cruise.
     const brace=.134*Math.abs(turn)+.108*impact;
     const lean=.49+.37*fly+energy*.16+boost*.155-pitch*.102*fly+breath
-      +(brace+(r.fitted?.112:0))*(1-fly)-impact*.052*fly+.098*power;
-    vehicle.animate(time,turn,pitch,speed,boost,impact,fly,reduced,power);
+      +(brace+(r.fitted?.112:0))*(1-fly)-impact*.052*fly+.098*power+.072*thrust+.064*pulse-.06*liftLoad;
+    vehicle.animate(time,turn,pitch,speed,boost,impact,fly,reduced,power,bankLoad,liftLoad,thrust,pulse);
     hips.position.set(0,.211+.013*boost+.012*impact,.318+.022*impact);
-    chest.rotation.set(-lean,-turn*.14,-turn*.28+impact*.11,'YXZ');
+    chest.rotation.set(-lean,-turn*.14,-turn*.28+impact*.11-.087*bankLoad,'YXZ');
     head.rotation.set(lean*.944-.082+pitch*.16-impact*.22,
-      -turn*.33+.034*sin(time*1.44),turn*.093-.07*impact,'YXZ');
+      -turn*.33-.246*bankLoad+.034*sin(time*1.44),turn*.093-.07*impact,'YXZ');
     inverse.copy(chest.quaternion).invert();
     for (let i=0;i<limbs.length;i++) {
       const {s,arm,fore,hand,thigh,shin,foot}=limbs[i];

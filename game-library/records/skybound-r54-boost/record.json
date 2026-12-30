@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r54-boost",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.4｜台北兩段衝刺比對片",
+  "source": "https://github.com/littlebow11549/games/tree/claude/fervent-ride-4h0vjm/05_skybound_riders",
+  "use": "SR-16.3c。左為首版速度線候選，右為取樣背景的疊加光束與兩次起峰。操作及起點一致。 實際遊戲畫面逐格擷取，音訊按飛行事件重播。 瀏覽器與軟體繪圖，未量實體手機效能。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 衝刺 濾鏡 速度線 Overlay 第一人稱",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "99ea702785ea1766559568cab55d0611819f55431b2eb467788cea75fc6821a6"
+}

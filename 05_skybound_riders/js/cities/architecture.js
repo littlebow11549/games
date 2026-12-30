@@ -1,5 +1,5 @@
 import * as T from '../../vendor/three/three.module.js';
-import {globals,glazing,finish} from './materials.js?v=r52-ar122';
+import {globals,glazing,finish} from './materials.js?v=r54-world';
 
 const vert = /* glsl */`
 #include <fog_pars_vertex>

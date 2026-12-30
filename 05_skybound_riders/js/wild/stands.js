@@ -1,5 +1,5 @@
-import {noise,hash,clamp,smooth} from '../math.js?v=r52-ar122';
-import {heightAt,wildSpawns,falls} from './land.js?v=r52-ar122';
+import {noise,hash,clamp,smooth} from '../math.js?v=r54-world';
+import {heightAt,wildSpawns,falls} from './land.js?v=r54-world';
 
 const spacing=16,cell=8;
 const [dx,dz]=wildSpawns.grove;

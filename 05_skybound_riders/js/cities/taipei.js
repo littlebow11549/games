@@ -1,7 +1,7 @@
-import {architecture} from './architecture.js?v=r52-ar122';
-import {lightway} from './lightways.js?v=r52-ar122';
-import {express} from './viaducts.js?v=r52-ar122';
-import {tamsui,keelung,tamsuiWidth,xinyiCurve} from './profiles.js?v=r52-ar122';
+import {architecture} from './architecture.js?v=r54-world';
+import {lightway} from './lightways.js?v=r54-world';
+import {express} from './viaducts.js?v=r54-world';
+import {tamsui,keelung,tamsuiWidth,xinyiCurve} from './profiles.js?v=r54-world';
 
 const jade=0x239188, deep=0x125c5e, pale=0xb4d0bc, trim=0x8bb7a9;
 const gold=0xffa53f, sky=0x56f9ea;
@@ -153,7 +153,7 @@ export function stadium(ctx,dx=-1340,dz=-228){
 }
 export async function taipei(ctx) {
   if(ctx.study){
-    const {embankment}=await import('./waterfront.js?v=r52-ar122');
+    const {embankment}=await import('./waterfront.js?v=r54-world');
     embankment(ctx);
     await ctx.yieldIfBusy();
   }

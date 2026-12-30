@@ -1,13 +1,13 @@
 import * as T from '../../vendor/three/three.module.js';
 
-// Fixed Taipei sunset. Rasterize each rotated footprint once, then sweep the
+// Fixed sun direction. Rasterize each rotated footprint once, then sweep the
 // highest sunward occluder across the basin in parallel rays. The result is an
 // approximate height in flight metres, shared by streets, roofs and terrain.
 // No depth camera or per-frame rendering pass is needed.
 export function sunsetHorizon(extent,sun){
   const side=2048, step=extent*2/side, data=new Uint8Array(side*side);
   const texture=new T.DataTexture(data,side,side,T.RedFormat);
-  texture.name='Taipei · sunset occlusion heights';
+  texture.name='City · directional occlusion heights';
   texture.magFilter=T.LinearFilter;texture.minFilter=T.LinearFilter;
   function footprint(x,z,w,d,c,s,top){
     const h=Math.min(255,Math.round(top*.5));
@@ -31,9 +31,12 @@ export function sunsetHorizon(extent,sun){
     for(let j=0;j<side;j++){
       if(j%256===0)await yieldIfBusy();
       const jump=Math.round(j*slope)-Math.round((j-1)*slope);
-      for(let i=side-1;i>=0;i--){
+      // Sweep away from the sun, or a negative jump would read overwritten
+      // neighbours and sample beyond the last column (Tokyo and Shanghai).
+      const sign=jump<0?1:-1;
+      for(let i=jump<0?0:side-1;i>=0&&i<side;i+=sign){
         const k=i+j*side;
-        const occluder=i>=jump?previous[i-jump]-fall:0;
+        const occluder=i>=jump&&i-jump<side?previous[i-jump]-fall:0;
         previous[i]=Math.max(data[k],occluder);
         data[k]=Math.round(previous[i]);
       }
