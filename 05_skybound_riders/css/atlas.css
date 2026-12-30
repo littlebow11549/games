@@ -54,7 +54,8 @@
 /* The survey button anchors the top-right flight controls in every camera. */
 .radar{
   position:absolute;right:var(--radar-right);top:var(--radar-top);
-  width:var(--radar-size);aspect-ratio:1;border-radius:50%;
+  /* Size both axes. WebKit may add button padding to an automatic height. */
+  width:var(--radar-size);height:var(--radar-size);border-radius:50%;
   background:#051422b0;box-shadow:0 2px 10px #01122666,inset 0 0 0 1px #ecf6ffb3;
   color:white;isolation:isolate;padding:3px;cursor:pointer
 }

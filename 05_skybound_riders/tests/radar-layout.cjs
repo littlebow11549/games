@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const devices=[ // width, height, top inset, side insets, bottom inset
   [390,844,0,0,0],[703,1520,0,0,0],[320,568,0,0,0],[360,640,24,0,0],[390,844,47,0,34],[430,932,59,0,34],
   [568,320,0,0,21],[740,360,0,32,21],[667,375,0,0,0],[844,390,0,47,21],[932,430,0,59,21],
-  [768,1024,24,0,20],[1024,768,24,0,20]
+  [560,1000,46,0,20],[768,1024,24,0,20],[1024,1376,28,0,20],[1024,768,24,0,20]
 ];
 (async()=>{
   const browser=await launch(),report=[],failures=[];
@@ -57,13 +57,20 @@ const devices=[ // width, height, top inset, side insets, bottom inset
         const root=document.querySelector('#flight'),issues=[];
         const rect=selector=>root.querySelector(selector).getBoundingClientRect();
         const describe=e=>e.className||e.getAttribute('aria-label')||e.tagName;
-        let radar;
+        let radar,minGap=null;
         const screenshotProportion=!top&&innerWidth/innerHeight<.48;
         for(const lang of ['zh-Hant','en','ja'])for(const view of ['first','third','head']){
           sample(view,lang);
           const bad=(...args)=>issues.push([lang,view,...args]);
           const a=rect('.radar'),b=rect('.hold'),c=rect('.camera-key');
           const center=r=>r.top+r.height/2;
+          const disc=rect('.radar canvas');
+          if(Math.abs(a.width-a.height)>.5||Math.abs(disc.width-disc.height)>.5)bad('compass ratio',a.width,a.height);
+          if(innerHeight>innerWidth){
+            const gap=rect('.vector').top-Math.max(a.bottom,rect('.radar i').bottom);
+            minGap=minGap==null?gap:Math.min(minGap,gap);
+            if(gap<3)bad('navigation gap',gap);
+          }
           if(a.width<55||a.left<innerWidth*.65||a.top>b.bottom+49)bad('corner');
           if(screenshotProportion&&Math.abs((a.left+a.width/2)/innerWidth-.825)>.055)bad('red box x');
           if(screenshotProportion&&Math.abs(center(a)/innerHeight-.166)>.046)bad('red box y');
@@ -84,7 +91,7 @@ const devices=[ // width, height, top inset, side insets, bottom inset
             }
           }
         }
-        return {radar,issues};
+        return {radar,minGap,issues};
       },{top,side,bottom});
       const result={width,height,top,side,bottom,...row};
       report.push(result);

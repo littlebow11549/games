@@ -1,8 +1,8 @@
 # 天際行者 R5.4｜SR-15～18 右上小地圖、四城七區、衝刺、角色及掠水
 
-[遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant&v=r54-1458273) · [直接進入](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=game-center&v=r54-world&lang=zh-Hant) · [製作清單](../../05_skybound_riders/PLAN.md) · [素材索引](../../05_skybound_riders/assets/ASSETS.md) · [SR-12.2、15](2026-12-30-skybound-portrait-atlas.md) · [AR-122 模型](2026-12-30-skybound-tripo-live.md)
+[遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant&v=r54-world2) · [直接進入](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=game-center&v=r54-world2&lang=zh-Hant) · [製作清單](../../05_skybound_riders/PLAN.md) · [素材索引](../../05_skybound_riders/assets/ASSETS.md) · [SR-12.2、15](2026-12-30-skybound-portrait-atlas.md) · [AR-122 模型](2026-12-30-skybound-tripo-live.md)
 
-2026-12-30。遊戲內版號 **0.5.4**，資源版號 `r54-world`。整合分支 `codex/skybound-scenery-r52`，目標 `littlebow11549/games` 預設分支 `claude/fervent-ride-4h0vjm`。從 4c66737 整合，保留 GC-14 收藏排列。實際首張與卡片同走 `assets/js/stage.js`，入口仍列試玩，首頁只換該腳本的快取版本。
+2026-12-30。遊戲內版號 **0.5.4**，腳本版號 `r54-world`，遊戲入口、直式與地圖樣式版號 `r54-world2`。整合分支 `codex/skybound-scenery-r52`，目標 `littlebow11549/games` 預設分支 `claude/fervent-ride-4h0vjm`。從 4c66737 整合，保留 GC-14 收藏排列。實際首張與卡片同走 `assets/js/stage.js`，入口仍列試玩，首頁只換該腳本的快取版本。
 
 ## 發布與玩家路徑
 
@@ -73,12 +73,18 @@ node tests/sand.mjs
 
 - [M82 六種畫幅的 144 組航圖](../../game-library/records/skybound-r54-atlas/record.json) · [M83 遊戲中心主圖與卡片](../../game-library/records/skybound-r54-live/record.json)。原始量測與截圖見各紀錄的 `asset.zip`。
 
+## SR-15.5d　導航框和右上小地圖的間距
+
+WebKit 先測出 703 × 1520 和 768 × 1024 的導航框重疊小地圖。game-ui 固定按鈕寬高相等，統一使用飛行介面的字級計算右上按鍵高度，保留紅框位置、署名與插畫。game-qa 以 15 種尺寸、三語、第一人稱／第三人稱／頭後三種視角重跑，Chromium 135 組與 WebKit 135 組全過。核對小地圖及畫布均為正圓，直式導航框與含圖示的地圖至少相距 4.56 CSS 像素，原兩組分別為 9.48 和 8.02。測試使用瀏覽器尺寸模擬。
+
+中心首頁保留 SL07 的活動連結，僅調整載入版本。遊戲內劇本、模型、圖資與飛行計算不變。`tests/radar-layout.cjs` 新增圓形外框、畫布、右下圖示和導航間距檢查，`tests/hub.cjs` 驗證桌機、手機試玩連結。
+
 ## 線上驗證
 
 - 由遊戲中心主圖進入，390 × 844 繁中觸控模擬。五人可選，天使九動作，台北高空滑翔，右上小地圖開圖再返回、曦光守護、第一人稱、844 × 390 橫式、第三人稱、恢復直式、暫停續飛。小地圖外框與按鍵列的距離為 27、10、27 CSS 像素。另以桌機 960 × 540 由下方卡片進入，預設直式，飛行器從橋下掠水出發並使用雙渦超頻。
 - 兩入口都驗證繁中、英文、日文網址，飛行流程使用繁中。兩次都確認未啟用開發模式，並檢查版本、載入圖資、模型、腳本與回應錯誤。公開站 `239/239` 檔案 SHA-256 與提交一致，包含中心及遊戲入口、腳本、樣式、圖資、15 GLB、27 航圖、2 功能圖集與 3 語音檔。
 - 其後 SL07 更新中心內另一款活動網址，保留 [b3cf13a](https://github.com/littlebow11549/games/commit/b3cf13affbdac81b4e307e57e92f3c31b6cf8923)。[第二次部署](https://github.com/littlebow11549/games/actions/runs/52723595045) 後複查中心首頁、入口程式、遊戲首頁、設定模組四個檔案指紋及六條入口，版本仍為 0.5.4。
-- [手機幀時入口](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=dive&v=r54-world&lang=zh-Hant&timings=1) 在遊戲暫停頁額外顯示最近最多 240 格的平均 FPS、P95 幀距與畫面緩衝大小。沿用現行正式程式，沒有遠端蒐集。實體 iPhone、Android 及長時間熱降頻尚未驗證。
+- [手機幀時入口](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=dive&v=r54-world2&lang=zh-Hant&timings=1) 在遊戲暫停頁額外顯示最近最多 240 格的平均 FPS、P95 幀距與畫面緩衝大小。沿用現行正式程式，沒有遠端蒐集。實體 iPhone、Android 及長時間熱降頻尚未驗證。
 
 ## 測試紀錄
 

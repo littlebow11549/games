@@ -1,6 +1,10 @@
 @container frame (orientation:portrait){
 /* Leave the middle third clear for the pilot, gates and ground. */
 #flight{
+ /* Tool height in em would resolve against the smaller waypoint label,
+    moving it into the compass on large portrait screens. */
+ --hud-unit:clamp(12px,min(3.52cqw,1.82cqh),21px);
+ --tool-size:max(44px,calc(2.75 * var(--hud-unit)));
  --gutter:max(4.4cqw,env(safe-area-inset-left),env(safe-area-inset-right));--ht:max(2.7cqh,env(safe-area-inset-top));
  --radar-size:clamp(56px,min(20.5cqw,10cqh),148px);
  --radar-top:calc(var(--ht) + var(--tool-size) + clamp(16px,3.2cqh,48px));
@@ -8,7 +12,7 @@
  --hb:max(3.7cqh,env(safe-area-inset-bottom));--stick:clamp(90px,min(30.7cqw,16cqh),162px);
  --btn:clamp(44px,min(14.33cqw,7.55cqh),86px);--gap:clamp(5px,1.72cqw,14px);
  --controls:max(var(--stick),calc(var(--btn)*2 + var(--gap)));
- font-size:clamp(12px,min(3.52cqw,1.82cqh),21px)
+ font-size:var(--hud-unit)
 }
 /* Keep every touch target clear of the attribution above the home indicator. */
 #flight.touch:has(+ #map-credit:not([hidden])){--hb:max(3.7cqh,calc(22px + env(safe-area-inset-bottom)))}
