@@ -57,7 +57,7 @@ const lathe = (pts, n = 32) => new THREE.LatheGeometry(pts.map(([x, y]) => new T
 const tube = (pts, r, n = 24) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), n, r, 8);
 /** The same bench with everything added to it moved as one piece. */
 function within(b, at, r = [0, 0, 0], k = 1) {
-  const on = new THREE.Matrix4().compose(new THREE.Vector3(...at), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)), new THREE.Vector3(k, k, k)), w = { add(g, o) { b.add(g, { ...o, on }); return w; } }; return w;
+  const on = new THREE.Matrix4().compose(new THREE.Vector3(...at), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)), new THREE.Vector3(k, k, k)), w = { add(g, o = {}) { b.add(g, { ...o, on: o.on ? on.clone().multiply(o.on) : on }); return w; } }; return w;
 }
 /** A closed tube that swells and thins along its path: poured liquid, steam. `flat` squeezes it towards the viewer. */
 function swell(pts, radii, flat = 1, n = 28, sides = 10) {
@@ -66,6 +66,8 @@ function swell(pts, radii, flat = 1, n = 28, sides = 10) {
   g.computeVertexNormals(); return g;
 }
 const flow = (b, pts, radii, { flat = 1, o = .016, n = 18, ...rest }) => b.add(swell(pts, radii, flat, n), { ...rest, hull: swell(pts, radii.map((r) => r + o), flat, n) });
+/** Hard faces, so a round part catches the light in planes. */
+const facet = (g) => { g = g.index ? g.toNonIndexed() : g; g.computeVertexNormals(); return g; };
 const drop = (b, at, r, k, c, o = .014) => b.add(lathe([[0, -.5], [.3, -.42], [.44, -.18], [.4, .06], [.2, .36], [0, .72]].map(([x, y]) => [x * k, y * k]), 14), { c, at, r, o });
 const plane = (w, h) => new THREE.PlaneGeometry(w, h);
 /** Rounded slab lying in the xy plane. */
@@ -176,7 +178,7 @@ const MODELS = {
 };
 const TOSSED = [(b) => pencil(b), (b) => eraser(b), notebook, (b) => pencil(b, [0, 0, 0], [0, 0, 0], '#ff4d72'), (b) => ruler(b)];
 const KINDS = Object.keys(MODELS), FOODS = ['riceball', 'chicken', 'bento', 'bun', 'cocoa'];
-const SETS = { campus: { ...MODELS, tossed: TOSSED, pour: true, puddle: { inner: '#d6fbffd8', mid: '#78d8f2c8', outer: '#3f9fe0d8', shore: '#f2ffffee', deep: '#2f86c890' } }, ...themedModels({ lathe, tube, plane, slab, paint, text, decoy, within, flow, drop }) }; const own = ownModels({ lathe, tube, plane, slab, paint, text, standee: (who) => standees.get(who), within, flow, drop }); Object.assign(SETS, { angel: own.angel, nightmare: own.nightmare });
+const SETS = { campus: { ...MODELS, tossed: TOSSED, pour: true, puddle: { inner: '#d6fbffd8', mid: '#78d8f2c8', outer: '#3f9fe0d8', shore: '#f2ffffee', deep: '#2f86c890' } }, ...themedModels({ lathe, tube, plane, slab, paint, text, decoy, within, flow, drop, facet }) }; const own = ownModels({ lathe, tube, plane, slab, paint, text, standee: (who) => standees.get(who), within, flow, drop, facet }); Object.assign(SETS, { angel: own.angel, nightmare: own.nightmare });
 const built = new Map();
 const model = (key, build) => { if (!built.has(key)) { const b = bench(); build(b); built.set(key, b.done()); } return built.get(key).clone(); };
 export const itemModel = (kind, set = 'campus') => own.food[kind] ? model('food' + kind + tongue(), own.food[kind]) : model(set + kind + tongue(), SETS[set][kind]);
