@@ -149,3 +149,15 @@ footer{padding:0 var(--edge) 40px;font-size:13px;color:var(--faint)}
  :root:not([data-gui=ar082]) [data-game-id=shark-rush] .tile-info{line-height:1.4;bottom:14px}
  :root:not([data-gui=ar082]) [data-game-id=shark-rush] .tile:is(:hover,:focus-visible) .tile-logo{transform:translateY(-66px)}
 }
+
+/* Summit Limit has a square icon with a dark lower region reserved for the localized mark. */
+.pick:has([data-art=summit-limit]){flex:0 0 auto;aspect-ratio:1}
+.pick .pick-mark{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);display:flow-root}
+.pick .pick-mark img{position:static;max-width:none;height:auto}
+.mosaic [data-game-id=summit-limit]{order:-5}
+@media(min-width:1001px){
+ .mosaic [data-game-id=summit-limit]{grid-column:span 8}
+ .grid [data-art=summit-limit] .art-bg{object-position:74% 18%}
+ .mosaic [data-game-id=summit-limit] .tile-logo{width:40%;height:43%}
+}
+.copy:has([data-game=summit-limit]) .hero-text{text-wrap:balance}
