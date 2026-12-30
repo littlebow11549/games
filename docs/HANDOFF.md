@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[天際行者 AR-122／SR-14｜玩家自行 Tripo 建模，五套三視原稿、15 張分檔與交接文字](handoffs/2026-12-29-skybound-kevin.md)
+
 [巨鯊狂襲 UI-16／AR-SH16｜遊戲中心三語與六項圖片，c020d5a 部署成功，待真機驗收](handoffs/2026-12-30-shark-rush-hub.md)
 
 [勇氣超人 BG-07.1 評測修正與 BG-08 七幕新序章｜20261230qa1 待正式站複驗](handoffs/2026-12-30-brave-playtest-opening.md)
@@ -10,11 +12,11 @@
 
 [BG-06 勇氣超人｜五套走路與攻擊、31 種角色網格檢查、1-4 首領共模修正，20261230attack3 正式版 401c27c，待實體手機](handoffs/2026-12-26-brave-guy-motion-v2.md#bg-06) · [31 角慢放檢查表](handoffs/2026-12-30-BG-06-review.md)
 
-[SR-01 至 08 天際行者｜第 05 款遊戲中心三語主視覺與 R4.4 台北街廓試飛，第一／第三人稱一鍵切換，AR-122 Kevin 待接件](handoffs/2026-12-29-skybound-riders.md)
+[SR-01 至 08 天際行者｜第 05 款遊戲中心三語主視覺與 R4.4 台北街廓試飛，第一／第三人稱一鍵切換，AR-122 改由玩家建模](handoffs/2026-12-29-skybound-riders.md)
 
 [SR-08.2 直接試飛台北街廓](https://littlebow11549.github.io/games/05_skybound_riders/flight/?map=streets&from=dive&view=first&lang=zh-Hant) · [圖資與實測](handoffs/2026-12-29-library-skybound.md)
 
-[AR-122 天際行者｜Kevin 五位飛行者建模交接，待接件，SR-02b 先驗飛行姿勢與眼位](handoffs/2026-12-29-skybound-kevin.md) · [需求單及十張原稿](art-requests/2026-12-29_skybound-riders_characters.md)
+[AR-122 天際行者｜五位飛行者分檔交接，待玩家回傳 GLB，SR-02b 先驗飛行姿勢與眼位](handoffs/2026-12-29-skybound-kevin.md) · [需求單及十張原稿](art-requests/2026-12-29_skybound-riders_characters.md)
 
 [AR-121 勇氣超人｜25/25 已接入正式版，0 點](handoffs/2026-12-29-brave-ar121-stage-items.md)
 

@@ -200,3 +200,4 @@
 | M64 | 七幕序章與五隻小幹譙 | - | brave-opening-ganqiao | 適用 | 實作 | 適用 | 適用 | 適用 | 研究 | 勇氣超人 BG-08 於 20261230story3 正式採用。已驗三語分格、手部與頭像樣式隔離，實測兩種全開入口。其他作品供直幅過場驗收參考，庭院試玩未有相同劇情流程。[交接](../docs/handoffs/2026-12-30-brave-playtest-opening.md) |
 | M65 | 天際行者 R5.1 手機直式、五角色與全景玩法 | - | skybound-mobile-r51 | 適用 | 適用 | 適用 | 適用 | 評測 | 研究 | SR-09～12。借用 E59、VIS02 與兩支原片的動態參照，驗證鏡像、雙指技能、旋轉及 11 地航線，實體 GPU 待驗。[交接](../docs/handoffs/2026-12-30-skybound-mobile.md) |
 | M66 | 暫停重入、技能提示與失敗回退 | - | brave-playtest-regression | 適用 | 實作 | 適用 | 適用 | 適用 | 研究 | 勇氣超人 BG-07.1 採 E60，以觸控、鍵盤與字型斷線驗證。其他作可用於選擇取消與載入回退，庭院尚無相同戰鬥教學。[評測修正](../docs/handoffs/2026-12-30-brave-playtest-opening.md) · [瀏覽器回歸](../02_brave_guy/tools/qa/playtest-regressions.cjs) |
+| M67 | 三視分檔與 Tripo 人物交接 | - | skybound-tripo-turnarounds | 適用 | 適用 | 適用 | 適用 | 製作 | 研究 | E14、E62 五套同尺度 T 姿、15 張分檔逐點比對，玩家自行建模。其他作品用於三視分件與指尖覆核，無人形不套用。 [交接](../docs/handoffs/2026-12-29-skybound-kevin.md) |
