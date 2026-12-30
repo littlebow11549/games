@@ -5,7 +5,7 @@ import { sheet, word as say, printShop } from './item-prints.js?v=20261229stage1
 const PI = Math.PI, INK = '#1d1426';
 const wave = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
 
-export function themedModels({ lathe, tube, plane, slab, paint, text, decoy }) {
+export function themedModels({ lathe, tube, plane, slab, paint, text, decoy, within, flow, drop }) {
   const shop = printShop({ paint, text });
   const at = (p, r) => new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)), new THREE.Vector3(1, 1, 1));
   /** Parts added through the returned function move together. */
@@ -16,18 +16,27 @@ export function themedModels({ lathe, tube, plane, slab, paint, text, decoy }) {
 
   // ---- night: pine cones, stones, acorns
   function pinecone(b, p, r, k = 1) {
-    const put = group(b, p, r); put(new THREE.SphereGeometry(.17 * k, 14, 12).scale(1, 1.55, 1), { k: 'rubber', c: '#5b3620', o: .02 });
-    for (let j = 0; j < 9; j++) { const v = (j + .5) / 9, y = (.5 - v) * .56 * k, R = (.06 + .165 * Math.sin(Math.min(1, v * 1.08) * PI) ** .7) * k, n = Math.max(5, Math.round(R / k * 48)); for (let i = 0; i < n; i++) { const a = (i + j * .5) / n * 2 * PI, s = new THREE.SphereGeometry(.052 * k, 7, 5).scale(1.05, .55, 1.25); put(s, { k: 'paper', c: (q, g) => (Math.hypot(g.attributes.position.getX(q), g.attributes.position.getZ(q)) > 0 && (q + i) % 7 < 3 ? '#d9a468' : '#a5703d'), at: [Math.sin(a) * R, y, Math.cos(a) * R], r: [.45, a, 0], o: 0 }); } }
-    put(new THREE.CylinderGeometry(.022 * k, .03 * k, .1 * k, 8), { k: 'paper', c: '#6d4526', at: [0, .31 * k, 0], o: .012 });
+    const put = group(b, p, r), scale = new THREE.CylinderGeometry(.42, 1, 1, 4, 1).rotateX(PI / 2).toNonIndexed(); scale.computeVertexNormals(); // a four-sided stud with a blunt tip
+    put(new THREE.SphereGeometry(.178 * k, 18, 14).scale(1, 1.74, 1), { k: 'rubber', c: '#4a240f', hull: new THREE.SphereGeometry(.236 * k, 18, 14).scale(1, 1.42, 1) });
+    const rows = 8, n = 8, tones = ['#8f4315', '#dd8336', '#f7ad57', '#b96220', '#e08a3c'];
+    for (let j = 0; j < rows; j++) {
+      const v = (j + .5) / rows, y = (.5 - v) * .60 * k, R = .205 * Math.sqrt(1 - ((v - .5) / .60) ** 2) * k, stud = scale.clone().scale(PI * R / n * 1.04, .073 * k, .06 * k).rotateX((v - .55) * 1.7);
+      for (let i = 0; i < n; i++) { const a = (i + (j % 2) * .5) / n * 2 * PI, dim = .84 + wave(j * 9 + i) * .1; put(stud.clone(), { k: 'paper', c: (q) => new THREE.Color(tones[q < 24 ? Math.floor(q / 6) : 4]).multiplyScalar(dim), at: [Math.sin(a) * R, y, Math.cos(a) * R], r: [0, a, 0], o: 0 }); }
+    }
+    put(new THREE.ConeGeometry(.125 * k, .15 * k, 6), { k: 'paper', c: (q) => (Math.floor(q / 3) % 2 ? '#dd8336' : '#b96220'), at: [0, .30 * k, 0], o: 0 });
   }
-  function stone(b, p, r, k = 1, seed = 1, tone = '#8f97b4') {
-    const g = new THREE.IcosahedronGeometry(.25 * k, 2), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), n = 1 + .13 * Math.sin(x * 13 / k + seed) * Math.cos(y * 11 / k + seed * 2) + .1 * Math.sin(z * 15 / k + seed * 3); P.setXYZ(i, x * n * 1.18, y * n * .84, z * n); } g.computeVertexNormals();
-    const base = new THREE.Color(tone), dark = '#' + base.clone().multiplyScalar(.8).getHexString();
-    group(b, p, r)(g, { k: 'paper', c: (i, m) => { const f = Math.floor(i / 3) * 3, y = m.attributes.normal.getY(f); return y > .62 ? '#7fc46a' : Math.floor(i / 3) % 3 ? tone : dark; }, o: .022 });
+  function stone(b, p, r, k = 1, seed = 1, tone = '#8387bd') {
+    const lump = (detail, grow) => { const g = new THREE.IcosahedronGeometry(.25 * k, detail), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), n = grow * (1 + .13 * Math.sin(x * 13 / k + seed) * Math.cos(y * 11 / k + seed * 2) + .1 * Math.sin(z * 15 / k + seed * 3)); P.setXYZ(i, x * n * 1.18, y * n * .84, z * n); } return g; };
+    const g = lump(1, 1.04); g.computeVertexNormals(); const base = new THREE.Color(tone), N = g.attributes.normal, shade = (i) => { const f = Math.floor(i / 3) * 3; return base.clone().multiplyScalar(.66 + .44 * (N.getY(f) * .5 + .5) + .10 * Math.max(0, -N.getX(f)) + (wave(f + seed) - .5) * .12); }, tones = Array.from({ length: N.count }, (_, i) => shade(i)), put = group(b, p, r);
+    put(g, { k: 'paper', c: (i) => tones[i], o: .024 });
+    // moss sits on top and drips over the edge
+    const m = lump(6, 1.09), P = m.attributes.position, keep = []; for (let i = 0; i < P.count; i += 3) { const x = (P.getX(i) + P.getX(i + 1) + P.getX(i + 2)) / 3, y = (P.getY(i) + P.getY(i + 1) + P.getY(i + 2)) / 3, z = (P.getZ(i) + P.getZ(i + 1) + P.getZ(i + 2)) / 3; if (y > (.118 + .030 * Math.sin(Math.atan2(z, x) * 9 + seed)) * k) for (let q = 0; q < 3; q++) keep.push(P.getX(i + q), P.getY(i + q), P.getZ(i + q)); }
+    const moss = new THREE.BufferGeometry(); moss.setAttribute('position', new THREE.Float32BufferAttribute(keep, 3)); moss.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(keep.length / 3 * 2), 2)); const N3 = []; for (let i = 0; i < keep.length; i += 3) { const v = new THREE.Vector3(keep[i] / 1.4, keep[i + 1] * 1.4, keep[i + 2]).normalize(); N3.push(v.x, v.y, v.z); } moss.setAttribute('normal', new THREE.Float32BufferAttribute(N3, 3));
+    put(moss, { k: 'rubber', c: (i) => (keep[Math.floor(i / 3) * 9 + 1] > .19 * k ? '#a2e83a' : '#86d226'), o: .010 });
   }
   function acorn(b, p, r, k = 1) {
-    group(b, p, r)(lathe([[0, -.24], [.02, -.225], [.05, -.19], [.12, -.12], [.15, -.02], [.145, .06]].map(([x, y]) => [x * k, y * k]), 22), { c: '#dc9b45', o: .02 })
-      (lathe([[.13, .035], [.18, .05], [.185, .08], [.15, .14], [.08, .18], [0, .195]].map(([x, y]) => [x * k, y * k]), 22), { k: 'rubber', c: '#7d5330', o: .02 })(new THREE.CylinderGeometry(.018 * k, .024 * k, .09 * k, 8), { k: 'paper', c: '#5e3c22', at: [0, .22 * k, 0], o: .01 });
+    group(b, p, r)(lathe([[0, -.24], [.02, -.225], [.05, -.19], [.12, -.12], [.15, -.02], [.145, .06]].map(([x, y]) => [x * k, y * k]), 22), { c: '#f39a2c', o: .02 })
+      (lathe([[.13, .035], [.18, .05], [.185, .08], [.15, .14], [.08, .18], [0, .195]].map(([x, y]) => [x * k, y * k]), 22), { k: 'rubber', c: '#8a4526', o: .02 })(new THREE.CylinderGeometry(.018 * k, .024 * k, .09 * k, 8), { k: 'rubber', c: '#73371d', at: [0, .22 * k, 0], o: .014 });
   }
   const leaf = (put, p, r, c, k = 1) => { const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(.12 * k, .12 * k, 0, .34 * k); s.quadraticCurveTo(-.12 * k, .12 * k, 0, 0); put(new THREE.ExtrudeGeometry(s, { depth: .012, bevelThickness: .008, bevelSize: .008, bevelSegments: 1 }), { k: 'paper', c, at: p, r, o: .014 }); put(new THREE.BoxGeometry(.008, .28 * k, .034), { k: 'paper', c: '#3f7d3a', at: [p[0] - Math.sin(r[2]) * .16 * k, p[1] + Math.cos(r[2]) * .16 * k, p[2] + .008], r, o: 0 }); };
 
@@ -103,33 +112,37 @@ export function themedModels({ lathe, tube, plane, slab, paint, text, decoy }) {
     b.add(tube([[.44, .02, -.28], [.60, .10, -.32], [.64, .34, -.24], [.55, .50, -.16]], .021), { k: 'rubber', c: '#2a2f45', o: .011 }); for (const x of [-.36, .36]) b.add(slab(.12, .06, .5, .02), { k: 'rubber', c: '#2a2f45', at: [x, -.43, 0], o: .014 });
   }
   function chair(b) {
-    const C = '#2f6fd0', D = '#26304a', M = '#dfe6f0';
-    b.add(slab(.64, .58, .14, .16, .05).rotateX(PI / 2), { k: 'rubber', c: C, at: [0, -.02, .02], o: .026 }).add(slab(.50, .44, .05, .14, .02).rotateX(PI / 2), { k: 'rubber', c: '#4a8cec', at: [0, .055, .02], o: 0 });
-    b.add(slab(.58, .64, .13, .16, .05), { k: 'rubber', c: C, at: [0, .48, -.29], r: [-.12, 0, 0], o: .026 }).add(slab(.44, .20, .05, .08, .02), { k: 'rubber', c: '#4a8cec', at: [0, .60, -.235], r: [-.12, 0, 0], o: 0 }).add(slab(.46, .18, .06, .08, .02), { k: 'rubber', c: '#4a8cec', at: [0, .36, -.21], r: [-.12, 0, 0], o: 0 });
-    b.add(tube([[0, -.08, -.20], [0, -.02, -.40], [0, .22, -.38]], .036, 14), { k: 'metal', c: M, o: .014 }).add(new THREE.CylinderGeometry(.05, .05, .26, 14), { k: 'metal', c: M, at: [0, -.20, 0], o: .014 }).add(new THREE.CylinderGeometry(.075, .085, .12, 14), { c: D, at: [0, -.32, 0], o: .014 });
-    for (const s of [-1, 1]) b.add(tube([[.30 * s, -.03, .06], [.385 * s, .03, .05], [.385 * s, .20, .02]], .026, 14), { k: 'metal', c: M, o: .012 }).add(slab(.10, .34, .06, .05, .02).rotateX(PI / 2), { k: 'rubber', c: D, at: [.385 * s, .23, -.0], o: .016 });
-    for (let i = 0; i < 5; i++) { const a = i / 5 * 2 * PI, x = Math.sin(a), z = Math.cos(a); b.add(slab(.075, .34, .05, .03, .015).rotateX(PI / 2), { k: 'metal', c: '#aab6ca', at: [x * .19, -.36, z * .19], r: [0, a, 0], o: .014 }).add(new THREE.CylinderGeometry(.058, .058, .06, 14), { c: D, at: [x * .355, -.435, z * .355], r: [0, a + .5, PI / 2], o: .012 }).add(new THREE.CylinderGeometry(.026, .026, .066, 10), { k: 'metal', c: M, at: [x * .355, -.435, z * .355], r: [0, a + .5, PI / 2], o: 0 }); }
+    const C = '#0f62ee', L = '#3a8dff', D = '#3a3f58', M = '#e4e9f4';
+    b.add(slab(.68, .60, .15, .15, .045).rotateX(PI / 2), { k: 'rubber', c: C, at: [0, .025, .02], o: .026 }).add(slab(.54, .46, .05, .12, .02).rotateX(PI / 2), { k: 'plastic', c: L, at: [0, .095, .02], o: 0 });
+    b.add(slab(.60, .68, .13, .15, .045), { k: 'rubber', c: C, at: [0, .53, -.27], r: [-.10, 0, 0], o: .026 }).add(slab(.46, .23, .05, .08, .02), { k: 'plastic', c: L, at: [0, .66, -.215], r: [-.10, 0, 0], o: .010 }).add(slab(.48, .22, .06, .08, .02), { k: 'plastic', c: L, at: [0, .395, -.19], r: [-.10, 0, 0], o: .010 });
+    b.add(tube([[0, -.06, -.20], [0, .0, -.40], [0, .24, -.37]], .040, 14), { k: 'metal', c: M, o: .014 }).add(new THREE.CylinderGeometry(.05, .05, .28, 14), { k: 'metal', c: M, at: [0, -.19, 0], o: .014 }).add(new THREE.CylinderGeometry(.085, .10, .10, 14), { c: D, at: [0, -.33, 0], o: .014 });
+    for (const s of [-1, 1]) b.add(slab(.12, .05, .07, .02), { k: 'metal', c: M, at: [.365 * s, .0, .0], o: .012 }).add(slab(.05, .30, .07, .02), { k: 'metal', c: M, at: [.40 * s, .135, .0], o: .012 }).add(slab(.13, .36, .085, .05, .025).rotateX(PI / 2), { k: 'rubber', c: D, at: [.40 * s, .32, .02], o: .018 });
+    for (let i = 0; i < 5; i++) { const a = i / 5 * 2 * PI + .34, x = Math.sin(a), z = Math.cos(a); b.add(slab(.085, .40, .055, .03, .018).rotateX(PI / 2 + .12), { k: 'metal', c: '#a9b2cc', at: [x * .21, -.365, z * .21], r: [0, a, 0], o: .014 }).add(new THREE.CylinderGeometry(.068, .068, .075, 16), { c: D, at: [x * .40, -.455, z * .40], r: [0, -.9, PI / 2], o: .014 }).add(new THREE.CylinderGeometry(.034, .034, .083, 12), { k: 'metal', c: M, at: [x * .40, -.455, z * .40], r: [0, -.9, PI / 2], o: 0 }); }
   }
   function coffee(b) {
     const drawn = shop.print('coffeecup', 1280, 256, (g) => shop.letter(g, say('cup'), 640, 130, 400, 80, '#5a3420'), 'coffeecup', .455), label = drawn || once('coffee', () => paint(512, 192, (g, w, h) => { g.fillStyle = '#b98450'; g.fillRect(0, 0, w, h); g.fillStyle = '#a5723f'; for (let i = 0; i < 32; i++) g.fillRect(i * 16, 0, 6, h); for (const x of [0, 256, 512]) { g.fillStyle = '#fffaf0'; g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.roundRect(x - 100, 24, 200, 144, 18); g.fill(); g.stroke(); text(g, '加班', x, 72, 62, '#5a3420'); text(g, '特調', x, 132, 50, '#1b8f8a'); } }));
     const top = once('latte', () => paint(256, 256, (g) => { const q = g.createRadialGradient(110, 100, 10, 128, 128, 135); q.addColorStop(0, '#b9753f'); q.addColorStop(.7, '#7d4826'); q.addColorStop(1, '#5a3018'); g.fillStyle = q; g.fillRect(0, 0, 256, 256); g.lineCap = 'round'; g.strokeStyle = '#f7e2bd'; g.lineWidth = 15; g.beginPath(); for (let i = 0; i < 60; i++) { const a = i * .2, r = 8 + i * 1.35; g[i ? 'lineTo' : 'moveTo'](128 + Math.cos(a) * r, 128 + Math.sin(a) * r); } g.stroke(); }));
-    b.add(lathe([[0, -.42], [.235, -.42], [.245, -.40], [.325, .28], [.35, .29], [.352, .325], [.325, .335], [.305, .30]], 36), { k: 'paper', c: '#fffaf0', hull: lathe([[0, -.448], [.262, -.448], [.352, .26], [.38, .275], [.38, .35], [.31, .36]], 36) })
-      .add(new THREE.CylinderGeometry(.314, .272, .36, 36, 1, true), { k: 'paper', map: label, at: [0, -.05, 0], o: 0 }).add(new THREE.CircleGeometry(.312, 32), { map: top, at: [0, .25, 0], r: [-PI / 2, 0, 0], o: 0 });
-    if (drawn) group(b, [.20, .47, -.20], [.75, 0, -.6])(lathe([[0, -.07], [.345, -.07], [.365, -.055], [.365, -.015], [.33, .005], [.30, .01], [.285, .065], [.25, .075], [.235, .045], [0, .045]], 36), { c: '#5d4b68', o: .02 })(slab(.09, .03, .02, .012, .004).rotateX(-PI / 2), { c: '#2a2030', at: [0, .05, .16], o: 0 });
-    else b.add(lathe([[0, .0], [.33, .0], [.36, -.02], [.36, -.06], [.34, -.07]], 32), { c: '#3a2a3a', at: [.18, .45, -.20], r: [.9, 0, -.75], o: .018 });
-    for (const [x, h] of [[-.12, .3], [.04, .38]]) b.add(tube([[x, .33, .04], [x + .06, .33 + h * .35, .04], [x - .04, .33 + h * .7, .04], [x + .03, .33 + h, .04]], .022, 18), { k: 'paper', c: '#e8f7fb', o: .01 });
+    const w = within(b, [-.04, -.06, .04], [.10, 0, .24]), BREW = '#7a3b1c', LIGHT = '#a9602f';
+    w.add(lathe([[0, -.46], [.225, -.46], [.236, -.44], [.325, .30], [.35, .31], [.356, .33], [.350, .355], [.325, .36], [.305, .32]], 36), { k: 'paper', c: '#fff4ec', hull: lathe([[0, -.488], [.252, -.488], [.352, .28], [.38, .295], [.386, .33], [.38, .38], [.31, .385]], 36) })
+      .add(new THREE.CylinderGeometry(.314, .272, .36, 36, 1, true), { k: 'paper', map: label, at: [0, -.05, 0], o: 0 }).add(new THREE.CircleGeometry(.316, 32), { map: top, at: [0, .30, 0], r: [-PI / 2, 0, 0], o: 0 });
+    // the spill: over the low lip, hanging in a thick drip
+    const brew = (q, g) => { const x = g.attributes.normal.getX(q), y = g.attributes.normal.getY(q); return y > .45 && y < .85 || (x > -.75 && x < -.4) ? LIGHT : BREW; };
+    flow(b, [[.02, .24, .12], [-.18, .235, .15], [-.355, .185, .17], [-.43, .08, .18], [-.45, -.06, .18]], [.03, .075, .080, .055, .010], { flat: .8, o: .018, c: brew }); flow(b, [[-.28, .19, .20], [-.33, .13, .22], [-.34, .06, .22], [-.34, -.01, .22]], [.04, .045, .036, .008], { o: .016, c: brew });
+    for (const [x, y, k, q] of [[-.55, -.15, .15, -.12], [-.61, .06, .10, -.3], [-.42, -.24, .075, .2]]) drop(b, [x, y, .18], [0, 0, q], k, BREW, .016);
+    const lid = within(b, [.40, .31, -.12], [.62, 0, -.42]); lid.add(lathe([[0, -.09], [.27, -.09], [.285, -.075], [.285, .005], [.27, .02], [.245, .025], [.232, .105], [.21, .12], [.19, .095], [0, .09]], 14), { c: '#5f4a72', o: .024 }).add(slab(.10, .034, .02, .014, .004).rotateX(-PI / 2), { c: '#221629', at: [.0, .096, .10], o: 0 });
+    for (const [x, y, k] of [[-.22, .33, .78], [-.02, .36, 1.05]]) flow(b, [[x, y, .04], [x + .07 * k, y + .10 * k, .04], [x - .03 * k, y + .24 * k, .04], [x + .05 * k, y + .38 * k, .04]], [.006, .042 * k, .046 * k, .004], { flat: .6, o: .013, k: 'paper', c: '#fff6ee' });
   }
 
   return {
     night: {
-      toss(b) { pinecone(b, [-.04, .02, .08], [.2, 0, .25], 1.25); stone(b, [.32, -.2, .10], [0, .5, .1], .9, 2); stone(b, [-.36, -.22, .02], [0, 1.4, 0], .8, 5, '#a4a0bd'); acorn(b, [.30, .24, .02], [.1, 0, -.5], 1.05); acorn(b, [-.36, .22, -.02], [0, 0, .7], .85); },
-      tossed: [(b) => pinecone(b), (b) => stone(b, [0, 0, 0], [0, 0, 0], 1, 2), (b) => acorn(b, [0, 0, 0], [0, 0, 0], 1.3), (b) => stone(b, [0, 0, 0], [0, 0, 0], .9, 5, '#a4a0bd'), (b) => pinecone(b, [0, 0, 0], [0, 0, 0], .85)],
+      toss(b) { pinecone(b, [-.03, .0, .10], [.12, 0, -.24], 1.28); stone(b, [.31, -.24, .16], [0, .5, .1], 1.12, 2); stone(b, [-.38, -.23, .02], [0, 1.4, 0], .82, 5, '#9a97cf'); acorn(b, [.33, .20, -.02], [.15, 0, -.48], 1.25); acorn(b, [-.30, .24, -.10], [.1, 0, .46], 1.08); },
+      tossed: [(b) => pinecone(b), (b) => stone(b, [0, 0, 0], [0, 0, 0], 1, 2), (b) => acorn(b, [0, 0, 0], [0, 0, 0], 1.3), (b) => stone(b, [0, 0, 0], [0, 0, 0], .9, 5, '#9a97cf'), (b) => pinecone(b, [0, 0, 0], [0, 0, 0], .85)],
       bomb: pumpkin, roll: barrel, slip: sapPail, decoy: scarecrow, view: { roll: -.95 }, puddle: { inner: '#fbffc4e0', mid: '#cfe654d8', outer: '#86b32ce0', shore: '#f6ffd0f2', deep: '#5e8a1c90' },
     },
     office: {
       toss(b) { folder(b, [-.06, .10, -.10], [0, .1, .16]); folder(b, [.12, .16, -.24], [0, -.1, -.22], '#5a9bea', '再改一版', '其實第一版好'); stapler(b, [.10, -.22, .22], [.15, -.35, .1]); stickies(b, [-.30, -.20, .16], [0, .2, .25]); },
       tossed: [(b) => stapler(b), (b) => stickies(b), (b) => folder(b), (b) => stickies(b, [0, 0, 0], [0, 0, 0], '#ff9cc4', '速回'), (b) => folder(b, [0, 0, 0], [0, 0, 0], '#5a9bea', '再改一版', '其實第一版好')],
-      bomb: printer, roll: chair, slip: coffee, decoy: (b) => decoy(b, 'office', '加班中', '其實在放空'), view: { roll: -.65 }, glide: true, puddle: { inner: '#c98a55e8', mid: '#8d5530e6', outer: '#5f361de8', shore: '#d9fff8f2', deep: '#f1d3a090' },
+      bomb: printer, roll: chair, slip: coffee, decoy: (b) => decoy(b, 'office', '加班中', '其實在放空'), view: { roll: -.65 }, glide: true, pour: true, puddle: { inner: '#c98a55e8', mid: '#8d5530e6', outer: '#5f361de8', shore: '#d9fff8f2', deep: '#f1d3a090' },
     },
   };
 }

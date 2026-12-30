@@ -1,7 +1,7 @@
 // Random items: defeated enemies drop them, the player carries one and uses it with one button.
 // Drops, throws and traps live here; damage goes through the callbacks supplied by main.js.
 import * as THREE from '../vendor/three/three.module.min.js';
-import { itemModel, tossedModel, puddleTexture, fuseSpark, glides } from './item-models.js?v=20261229stage1';
+import { itemModel, tossedModel, puddleTexture, fuseSpark, glides, pours } from './item-models.js?v=20261230fit1';
 
 export const ITEMS = Object.freeze({
   toss: { count: 6, spread: 1.15, range: 7, speed: 17, mult: .8, kb: 5, width: .55 },
@@ -82,7 +82,7 @@ export function createFieldItems({ scene, hero, fx, sfx, targets, strike, constr
     toss(yaw) { const d = ITEMS.toss; for (let i = 0; i < d.count; i++) { const a = yaw + (i / (d.count - 1) - .5) * d.spread; live.push({ kind: 'toss', pos: hero.pos.clone(), yaw: a, left: d.range, t: -i * .025, root: place(tossedModel(i, theme), hero.pos, 1.2) }); } },
     bomb(yaw) { const to = reach(hero.pos, yaw, ITEMS.bomb.ahead), root = place(new THREE.Group().add(itemModel('bomb', theme), fuseSpark()), hero.pos, 1.2), mark = disc(ITEMS.bomb.radius, SAFE, .16); place(mark, to, .05); live.push({ kind: 'bomb', from: hero.pos.clone(), pos: to, t: 0, beep: 0, root, mark }); },
     roll(yaw) { live.push({ kind: 'roll', pos: reach(hero.pos, yaw, .8), vx: Math.sin(yaw), vz: Math.cos(yaw), t: 0, bounces: 0, hit: new Set(), root: place(new THREE.Group().add(itemModel('roll', theme)), hero.pos, .5) }); },
-    slip(yaw) { const p = reach(hero.pos, yaw, ITEMS.slip.ahead), root = new THREE.Group(), pool = new THREE.Mesh(new THREE.PlaneGeometry(ITEMS.slip.radius * 2.3, ITEMS.slip.radius * 2.3), new THREE.MeshBasicMaterial({ map: puddle, transparent: true, depthWrite: false, toneMapped: false })), rim = new THREE.Mesh(new THREE.RingGeometry(.86, .92, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, toneMapped: false })), pail = itemModel('slip', theme); pool.rotation.x = rim.rotation.x = -Math.PI / 2; pool.rotation.z = random() * 6; pool.position.y = .04; rim.position.y = .05; pail.rotation.set(0, random() * 6, 1.45); pail.position.y = .36; root.add(pool, rim, pail); live.push({ kind: 'slip', pos: p, t: 0, slid: new Map(), root: place(root, p, 0), pool, rim }); },
+    slip(yaw) { const p = reach(hero.pos, yaw, ITEMS.slip.ahead), root = new THREE.Group(), pool = new THREE.Mesh(new THREE.PlaneGeometry(ITEMS.slip.radius * 2.3, ITEMS.slip.radius * 2.3), new THREE.MeshBasicMaterial({ map: puddle, transparent: true, depthWrite: false, toneMapped: false })), rim = new THREE.Mesh(new THREE.RingGeometry(.86, .92, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, toneMapped: false })), pail = itemModel('slip', theme); pool.rotation.x = rim.rotation.x = -Math.PI / 2; pool.rotation.z = random() * 6; pool.position.y = .04; rim.position.y = .05; pail.rotation.set(0, pours(theme) ? (random() - .5) * 1.2 : random() * 6, pours(theme) ? 0 : 1.45); pail.position.y = pours(theme) ? .47 : .36; root.add(pool, rim, pail); live.push({ kind: 'slip', pos: p, t: 0, slid: new Map(), root: place(root, p, 0), pool, rim }); },
     decoy(yaw) { const p = reach(hero.pos, yaw, ITEMS.decoy.ahead), root = place(itemModel('decoy', theme), p, .8); root.scale.setScalar(1.2); root.rotation.y = yaw + Math.PI; live.push({ kind: 'decoy', pos: p, t: 0, root, yaw: yaw + Math.PI }); fx.ring(p, .3, 3, SAFE, .5); },
   };
 
