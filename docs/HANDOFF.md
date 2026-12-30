@@ -2,6 +2,8 @@
 
 [星之旅途 R6.7｜29g-1／1a 前十組長按補充星石及 iPhone 防選字](handoffs/2026-12-21-star-journey-r6.md)
 
+[星之旅途 29d-5-2｜主線怪群與夢魘精英護衛，下一版 1／10，未發布](handoffs/2026-12-30-star-journey-road-packs.md)
+
 [天際行者 SR-20.1／20.4｜0.5.4.1 無限衝刺、25 m 拾取、舊 Safari 地圖與畫面排程](handoffs/2026-12-30-skybound-infinity.md)
 
 [新遊戲工具箱｜鐵則第 22 條、選用表與開工檢查](handoffs/2026-12-30-new-game-toolbox.md)

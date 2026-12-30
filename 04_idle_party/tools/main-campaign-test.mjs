@@ -22,9 +22,13 @@ for (const [i,dungeon] of DUNGEONS.entries()) {
 }
 function defeatCurrent(state) {
   if (state.phase !== 'battle') encounter(state);
-  state.enemy.hp=1;
-  state.party[0].attackTimer=0;
-  simulate(state,.05);
+  const count=1+(state.enemy.pack?.others.length??0);
+  for(let i=0;i<count;i++) {
+    assert.equal(state.phase,'battle');
+    state.enemy.hp=1;
+    state.party[0].attackTimer=0;
+    simulate(state,.05);
+  }
   assert.equal(state.phase,'march');
 }
 assert.ok(!switchTo(party,'nightmare').ok);

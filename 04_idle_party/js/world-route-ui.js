@@ -178,6 +178,8 @@ function mountMap(container,status,practice) {
     difficulty.disabled=Boolean(state.readOnly || state.sideBattle);
     const waiting=visible.find(item=>item.id===campaign.pending);
     help.textContent=waiting?'本場以'+mode.label+'結算，下一場接續'+waiting.label+'進度。':'各難度分別記錄關卡進度。';
+    const encounters={hard:'路上每場隨機 1～3 隻。',hell:'路上每場 4 隻。',nightmare:'路上每場 1 隻精英帶 3 隻小怪。'};
+    if (encounters[selected]) help.textContent+=encounters[selected]+'首領單獨出戰。';
     for (const [i,entry] of entries.entries()) {
       entry.update(mode.parts[i],node?.district===i+1?node.sublevel:0,mode.id,difficulty.disabled,entering);
     }

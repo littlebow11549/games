@@ -118,7 +118,7 @@ def run(browser,base):
       const s=JSON.parse(localStorage.getItem(key));
       s.mainDifficulty='hell';s.mainNodeIndex=1;s.stage=1;s.distance=0;s.phase='march';s.worldRoute.stageOffset=0;
       delete s.stationShelter;
-      encounter(s);s.enemy.hp=1;
+      encounter(s);for(const mob of [s.enemy,...s.enemy.pack.others])mob.hp=1;
       for(const hero of s.party){hero.hp=hero.maxHp;hero.attackTimer=0;hero.hold=false;}
       for(let i=0;i<10&&!s.mainCampaign.runs.hell.clears.includes(1);i++)advance(s,0.4);
       if(!s.mainCampaign.runs.hell.clears.includes(1))throw Error('final real victory not credited');

@@ -60,8 +60,7 @@ export function addWeapon(state, id) {
   return weapon;
 }
 
-export function grantWeaponDrop(state, boss, random = Math.random) {
-  const patrol = state.enemy?.mechanic === 'patrolCharge';
+export function grantWeaponDrop(state, boss, random = Math.random, patrol = state.enemy?.mechanic === 'patrolCharge') {
   if (!boss && random() >= (patrol ? 0.30 : 0.20)) return null;
   const pick = random();
   const rarity = boss ? (pick < 0.70 ? 'R' : 'SR') : (pick < (patrol ? 0.70 : 0.80) ? 'N' : 'R');

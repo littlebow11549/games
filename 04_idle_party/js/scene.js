@@ -608,7 +608,7 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
         const bespoke=fighting&&!lowMotion&&!shine&&evt.seq>art09Boundary&&evt.type==='cast'
           &&aftercast.accept(party.find(m=>m.slot===evt.slot),evt,party,now,art09Active.has(evt.slot));
         if(fighting&&evt.seq>art09Boundary&&['attack','enemyAttack','cast','heavy'].includes(evt.type))
-          events.effects.push({t:now,type:evt.type,slot:Number.isInteger(evt.slot)?evt.slot:0,targetSlot:evt.targetSlot,skillId:evt.skillId,interrupted:evt.interrupted,bespoke});
+          events.effects.push({t:now,type:evt.type,foeIndex:evt.foeIndex,slot:Number.isInteger(evt.slot)?evt.slot:0,targetSlot:evt.targetSlot,skillId:evt.skillId,interrupted:evt.interrupted,bespoke});
       }
     }
     events.effects=events.effects.filter(e=>now-e.t<.52&&now>=e.t);
@@ -688,6 +688,25 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
       const limit=ep[2]*1.75;
       ep[0]+=Math.max(-limit,Math.min(limit,w*.72-ep[0]))*approach;
     }
+    // Keep lanes stable as targets fall. The short-phone HUD is stacked on the left.
+    const pack=fighting && foe?.pack;
+    const focus=pack ? foe.lane : 0;
+    const lanes=[];
+    if(pack){
+      const narrow=h<450;
+      const step=Math.min(w*(narrow?.16:.20),h*.21);
+      const center=w*(narrow?.65:.5);
+      const slots=pack.size===4?[.5,-.5,1.5,-1.5]:pack.size===3?[0,-1,1]:[.5,-.5];
+      for(const [index,x] of slots.entries()){
+        const strike=events.effects.findLast(e=>e.foeIndex===index);
+        const rush=strike&&!lowMotion ? Math.sin(Math.min(1,(now-strike.t)/.32)*Math.PI) : 0;
+        const large=index===focus && foe.elite;
+        const span=step*(large?1:.79);
+        const feet=h*(narrow?.425:.378)+step*(large?.06:0)+rush*step*.12;
+        lanes.push([center+x*step,feet,span/(large?4.85:3.38)]);
+      }
+      ep.splice(0,3,...lanes[focus]);
+    }
     if(shine){
       if(fighting&&foe){
         const U=Math.min(ep[2]*(foe.elite?4.85:3.38),h*(stageArt?.43:.235),w*.27);
@@ -698,7 +717,11 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
         if(evt.type==='cast')shine.cast(actor,evt,art09Active.has(evt.slot));
         else if(evt.type==='attack')shine.attack(actor);
         else if(evt.type==='heavy'&&!Number.isInteger(evt.slot))shine.foeHeal();
-        else shine.foeHit(evt.type==='heavy'?party.filter(m=>m.row===actor?.row).map(m=>m.slot):[evt.slot],evt.type==='heavy');
+        else {
+          const origin=lanes[evt.foeIndex];
+          shine.foeHit(evt.type==='heavy'?party.filter(m=>m.row===actor?.row).map(m=>m.slot):[evt.slot],evt.type==='heavy',
+            origin && {x:origin[0],y:origin[1]-origin[2]*1.4});
+        }
       }
     }
     if((fighting&&foe)||walking){
@@ -706,11 +729,11 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
       const elite=fighting ? !!foe.elite : boss || node?.elitePatrol;
       const name=(fighting&&foe.name) || node?.name ||
         (elite ? dungeon.bossName : dungeon.mobs[dungeon.stageInDungeon-1]);
-      const sprite=monsters.request(name);
-      const wind=fighting&&Number(foe.windup)>0;
-      objects.push({z:foeZ,draw:()=>{
+      function drawFoe(ep,elite,focused,index,name){
+        const sprite=monsters.request(name);
+        const wind=focused&&fighting&&Number(foe.windup)>0;
         const s=ep[2]*(elite?.086:.066);
-        const t=lowMotion?0:now;
+        const t=lowMotion?0:now+index*.55;
         let tellY=ep[1]-s*48;
         c.save();c.translate(ep[0],ep[1]);
         if(motion?.fall){
@@ -729,6 +752,10 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
           const radius=Math.max(width*.33,span*.2);
           ellipse(c,0,0,radius,span*.063,'#21142b55');
           if(!art.airborne)ellipse(c,0,0,radius*.77,span*.032,'#21142b59');
+          if(pack&&focused&&!wind){
+            ring(c,0,0,span*.44,span*.095,'#452136',3);
+            ring(c,0,0,span*.44,span*.095,'#ffe18d',1.6);
+          }
           if(wind){
             const flare=span*(.43+.022*Math.sin(8*t));
             ring(c,0,0,flare,span*.104,'#5c2433',3.6);
@@ -764,6 +791,10 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
           c.fillStyle='#263235ed';c.fillRect(ep[0]-tw/2,ly-7,tw,14);
           c.fillStyle=foe.targetRow==='self'?'#decff3':'#ffd69e';c.fillText(label,ep[0],ly);c.restore();
         }
+      }
+      objects.push({z:foeZ,draw:()=>{
+        for(let i=lanes.length-1;i>focus;i--) drawFoe(lanes[i],false,false,i,pack.others[i-focus-1].name);
+        drawFoe(ep,elite,true,focus,name);
       }});
     }
     if(fighting&&!lowMotion&&!shine) {
@@ -789,7 +820,7 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
       if(e.bespoke||shine)continue;
       let p=pos[e.slot];if(!p)continue;
       let t=(now-e.t)/.52, ease=Math.sin(t*Math.PI);
-      const isEnemy=e.type==='heavy'||e.type==='enemyAttack', from=isEnemy?ep:p,to=isEnemy?p:ep;
+      const isEnemy=e.type==='heavy'||e.type==='enemyAttack', from=isEnemy?(lanes[e.foeIndex]??ep):p,to=isEnemy?p:ep;
       const source=[from[0],from[1]-from[2]*1.12], target=[to[0],to[1]-to[2]*1.05];
       c.save();c.globalAlpha=ease;if(glow)c.globalCompositeOperation='lighter';
       if(e.type==='cast'){

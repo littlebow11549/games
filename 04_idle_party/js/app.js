@@ -194,6 +194,9 @@ function paint(view) {
   const routeNode = currentMainNode(view);
   const goal = routeNode?.distance ?? view.nextMilestone;
   const start = routeNode ? mainNodeStart(view,routeNode) : goal - 100;
+  const pack = view.enemy?.pack;
+  if (pack && view.phase==='battle' && playing && !view.readOnly && !view.bagFull && !view.cloudMessage)
+    el('phase').textContent = '剩餘 ' + (pack.others.length + 1) + '/' + pack.size + ' 隻';
   el('range').textContent = routeNode ? (routeNode.elitePatrol ? '精英 ' : '小關 ') + routeNode.code + ' · ' + difficultyFor(view.enemy?.difficulty || (view.enemy ? 'normal' : view.mainDifficulty)).label : '第 ' + view.stage + ' 路段';
   el('distance').textContent = money(view.distance);
   el('next').textContent = money(goal) + ' m';
