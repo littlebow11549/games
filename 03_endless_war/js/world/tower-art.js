@@ -34,7 +34,7 @@ export function installTowerArt(sys) {
   const noise = keep(noiseMap()), mats = hullMaterials(keep, clock), rooms = {};
   const hemi = g.scene.children.find(o => o.isHemisphereLight), before = { fog: g.scene.fog?.color.getHex(), bg: g.scene.background?.getHex?.(), sun: [g.sun?.color.getHex(), g.sun?.intensity], hemi: hemi && [hemi.color.getHex(), hemi.groundColor.getHex(), hemi.intensity] };
 
-  const floors = FLOORS.map((_, i) => { const group = new THREE.Group(); group.name = 'Floor' + (i + 1); root.add(group); return { group, kit: new Kit(), bars: { rock: [], brass: [], glow: [], steel: [] } }; });
+  const floors = FLOORS.map((_, i) => { const group = new THREE.Group(); group.name = 'Floor' + (i + 1); root.add(group); return { group, kit: new Kit(true), bars: { rock: [], brass: [], glow: [], steel: [] } }; });
   const floorAt = z => z > 117 ? 0 : z > 79 ? 1 : z > 49 ? 2 : 3;
   const deckGeo = keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2));
 

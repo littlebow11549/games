@@ -1,3 +1,4 @@
+import { casing, carvedScene } from './scene-carving.js';
 // Storm city set pieces. Pieces are merged per island and finish; none of them collide.
 import * as THREE from 'three';
 import { mergeGeometries } from '../../vendor/three/utils/BufferGeometryUtils.js';
@@ -6,7 +7,7 @@ import { stream } from './storm-surfaces.js';
 export const INK = { gun: 0x8c98c4, dark: 0x4a5278, brass: 0xffd9a0, rock: 0xb4b2dc, amber: 0xffa24a, warm: 0xffd28a, cyan: 0x6fdcff, violet: 0xb58cff, red: 0xd8492f, orange: 0xf07a35, wood: 0xe0b8a0, cream: 0xe9ddc8, white: 0xf2f4ff };
 
 export class Kit {
-  constructor() { this.parts = {}; this.at = new THREE.Matrix4(); this.tint = new THREE.Color(); }
+  constructor(architecture=false) { this.carve=architecture && carvedScene(); this.parts = {}; this.at = new THREE.Matrix4(); this.tint = new THREE.Color(); }
   add(role, color, geo, matrix) {
     let g = geo.index ? geo.toNonIndexed() : geo;
     if (g !== geo) geo.dispose();
@@ -20,7 +21,13 @@ export class Kit {
   place(x, y, z, ry = 0, rx = 0, rz = 0) {
     return this.at.makeRotationFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ')).setPosition(x, y, z);
   }
-  box(role, color, x, y, z, w, h, d, ry, rx, rz) { this.add(role, color, new THREE.BoxGeometry(w, h, d), this.place(x, y, z, ry, rx, rz)); }
+  box(role, color, x, y, z, w, h, d, ry, rx, rz) {
+    // Trim substantial cabinets, pilasters and plinths only. Skip thin braces,
+    // luminous planes and large island foundations. Merge as a single batch.
+    const mill=this.carve && role!=='glow' && h>=.18 && y>=0 &&
+      Math.min(w,d)>=.36 && Math.max(w,d)<5 && Math.max(w,d)<Math.min(w,d)*6;
+    this.add(role, color, mill ? casing(w,h,d,.105) : new THREE.BoxGeometry(w,h,d), this.place(x,y,z,ry,rx,rz));
+  }
   drum(role, color, x, y, z, top, base, h, n = 10, ry, rx, rz) { this.add(role, color, new THREE.CylinderGeometry(top, base, h, n), this.place(x, y, z, ry, rx, rz)); }
   hoop(role, color, x, y, z, r, tube, ry, rx = Math.PI / 2, seg = 24) { this.add(role, color, new THREE.TorusGeometry(r, tube, 6, seg), this.place(x, y, z, ry, rx)); }
   lathe(role, color, x, y, z, profile, n = 14) { this.add(role, color, new THREE.LatheGeometry(profile.map(p => new THREE.Vector2(...p)), n), this.place(x, y, z)); }

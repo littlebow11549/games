@@ -41,14 +41,25 @@ function fittings() {
   fluting.needsUpdate=true;
   return fluting;
 }
-function buildSpear() {
+function buildSpear(detailed) {
   const g = new THREE.Group();
   g.name = 'Shenting_ThunderSpear';
   const mats = PAL.map(([color,emissive,emissiveIntensity]) =>
     new THREE.MeshStandardMaterial({map:fittings(),color,emissive,emissiveIntensity,roughness:.53,metalness:.22}));
   for (const [a,b,r0,r1,m] of ranges) {
-    const o = new THREE.Mesh(new THREE.CylinderGeometry(r1,r0,b-a,6,1),mats[m]);
+    const o = new THREE.Mesh(new THREE.CylinderGeometry(r1,r0,b-a,detailed?16:6,1),mats[m]);
     o.position.y = (a+b)/2; g.add(o);
+  }
+  if(detailed){
+    // Raised grip and machined collars follow the existing tapered profile.
+    for(const [y,r] of [[-.66,.026],[-.6,.023],[-.11,.022],[.136,.022],[.65,.03],[.706,.037]]){
+      const collar=new THREE.Mesh(new THREE.TorusGeometry(r,.0035,5,16),mats[1]);
+      collar.rotation.x=Math.PI/2;collar.position.y=y;g.add(collar);
+    }
+    for(let i=0;i<9;i++){
+      const grip=new THREE.Mesh(new THREE.TorusGeometry(.021,.002,4,12),mats[0]);
+      grip.rotation.x=Math.PI/2-.23;grip.position.y=-.086+.024*i;g.add(grip);
+    }
   }
   for (const side of [-1,1]) {
     const mirror = points => points.map(([x,y])=>[x*side,y]);
@@ -85,12 +96,12 @@ function buildSpear() {
   }
   return group;
 }
-export function equipThunderSpear(model, heroId) {
+export function equipThunderSpear(model, heroId, detailed = false) {
   if (heroId !== 'shenting') return null;
   let hand = null;
   model.traverse(o => { if (o.isBone && /lefthand$/i.test(o.name)) hand = o; });
   if (!hand) return null;
-  const weapon = buildSpear();
+  const weapon = buildSpear(detailed);
   // Reference is left-handed. Centre the shaft between the Mixamo palm and fingers.
   weapon.position.set(.004,.046,-.014);
   hand.add(weapon);

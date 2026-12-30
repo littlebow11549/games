@@ -1,3 +1,4 @@
+import { refineProp } from './prop-detail.js';
 // Authored 3-1 props. Each host keeps its built-in shape until the GLB is ready, and for good if it fails.
 import * as THREE from 'three';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
@@ -28,6 +29,7 @@ export function stormModels(load = url => new GLTFLoader().loadAsync(url)) {
       if (closed) return free(scene);
       // No environment map in the maze: hold metal back and lift the baked colour to the night key.
       scene.traverse(o => { if (o.isMesh) { o.material.metalness = .3; o.material.color.setScalar(1.45); o.material.emissiveIntensity = 1.25; o.castShadow = o.receiveShadow = false; } });
+      scene.traverse(o=>refineProp(o,id));
       owned.push(scene); ready.set(id, scene);
       for (const host of waiting.get(id)) fit(host, id);
       waiting.delete(id);

@@ -1,5 +1,6 @@
 // EW-AUDIT.3.6 | actor-only, linear light before Three's output conversion.
 // The source UVs, skin weights, shadow casters and authored animation stay intact.
+import { embroider } from './hero-detail.js';
 import * as T from 'three';
 export const filmOn=typeof location!=='undefined' && new URLSearchParams(location.search).get('look')==='film';
 const lined=new WeakSet(),prepared=new WeakSet(), coated=new WeakSet();
@@ -132,7 +133,8 @@ export function finishCast(root,role,edge,tint) {
       if(role!=='moon'&&edge&&o.isSkinnedMesh&&!lined.has(o)&&!m.transparent&&!m.alphaTest)bodies.push(o);
       coated.add(m);
       const old=m.onBeforeCompile,cache=m.customProgramCacheKey();
-      m.customProgramCacheKey=()=>cache+'|ew-film-1';
+      const tailoring=o.geometry.userData.ewTailoring;
+      m.customProgramCacheKey=()=>cache+'|ew-film-1'+(tailoring?'|tailored':'');
       m.onBeforeCompile=function(s,renderer){
         old.call(this,s,renderer);
         s.uniforms.ewStyle={value:new T.Vector2(lift,this.emissiveMap===this.map && role.endsWith('.glb') ? .4 : 1)};
@@ -142,6 +144,7 @@ export function finishCast(root,role,edge,tint) {
         s.fragmentShader='uniform vec2 ewStyle; uniform vec3 ewTint; uniform float ewCue;\n'+s.fragmentShader
           .replace('#include <map_fragment>','diffuseColor*=texture2D(map,vMapUv,-.5);')
           .replace('#include <opaque_fragment>',paint);
+        if(tailoring)embroider(s,tailoring);
       };
       m.needsUpdate=true;
     }

@@ -121,7 +121,7 @@ export function installSkyArt(sys, look) {
   const box = keep(new THREE.BoxGeometry(1, 1, 1)), flat = keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2));
 
   // ---------- terraces and the sea of cloud ----------
-  const kits = new Map(map.rooms.map(r => [r.id, new Kit()]));
+  const kits = new Map(map.rooms.map(r => [r.id, new Kit(true)]));
   for (const r of map.rooms) {
     const deck = new THREE.Mesh(flat, deckMaterial(keep, r, clock, noise, look.decks[r.id], { wet: '0.', warm: '#5a4a68',
       finish: atlas ? c => { grounding(c,r,sys.solids); if(master) threshold(c,r); if(atelier) marquetry(c,r,!look.eye); } : relic ? c => finishFloor(c, r, sys.solids, stream(r.x0 * 31 + r.z0 * 7 + 911)) : null }));

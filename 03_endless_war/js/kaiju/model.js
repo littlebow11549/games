@@ -1,3 +1,4 @@
+import { carveBeast } from '../world/beast-detail.js';
 import { useBattleFoe } from '../world/rig-policy.js';
 import { finishCast } from '../world/cinematic.js';
 import { refineSkin, rig4 } from '../world/rig4-weights.js';
@@ -354,6 +355,7 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
       if (o.isBone) bones.set(o.name,o);
       if (o.isMesh && slug === 'zhuyan') for (const mat of [].concat(o.material ?? [])) refineMaterial(mat,renderer,player);
     });
+    carveBeast(gltf.scene,key);
     finishCast(gltf.scene,key);
     const box = new THREE.Box3().setFromObject(gltf.scene, true);
     const size = box.getSize(new THREE.Vector3());

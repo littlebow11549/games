@@ -1,0 +1,1345 @@
+{
+  "ar112/guard": {
+    "tri": 3044,
+    "primitives": 6,
+    "vertices": 3248,
+    "clips": 7,
+    "bones": 66,
+    "maps": {
+      "normal": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "metallicRoughness": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 847296
+  },
+  "ar112/miner": {
+    "tri": 2900,
+    "primitives": 3,
+    "vertices": 3470,
+    "clips": 6,
+    "bones": 65,
+    "maps": {
+      "normal": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "baseColor": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "metallicRoughness": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 862224
+  },
+  "ar112/yanlie": {
+    "tri": 7900,
+    "primitives": 1,
+    "vertices": 7694,
+    "clips": 6,
+    "bones": 67,
+    "maps": {
+      "normal": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "metallicRoughness": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 1080388
+  },
+  "ar112/zhulong-far": {
+    "tri": 8414,
+    "primitives": 8,
+    "vertices": 9689,
+    "clips": 9,
+    "bones": 16,
+    "maps": {
+      "normal": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "baseColor": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "metallicRoughness": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 1018920
+  },
+  "ar112/zhulong": {
+    "tri": 19914,
+    "primitives": 8,
+    "vertices": 18521,
+    "clips": 9,
+    "bones": 16,
+    "maps": {
+      "normal": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "baseColor": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "metallicRoughness": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    "bytes": 1998880
+  },
+  "ar114/jiuwei": {
+    "tri": 11716,
+    "primitives": 1,
+    "vertices": 9727,
+    "clips": 5,
+    "bones": 48,
+    "maps": {
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 1036988
+  },
+  "ar114/wenyao": {
+    "tri": 10988,
+    "primitives": 1,
+    "vertices": 8026,
+    "clips": 5,
+    "bones": 20,
+    "maps": {
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 785804
+  },
+  "ar114/xuangui": {
+    "tri": 11932,
+    "primitives": 1,
+    "vertices": 9246,
+    "clips": 5,
+    "bones": 26,
+    "maps": {
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 1230332
+  },
+  "beast01-maze": {
+    "tri": 11232,
+    "primitives": 1,
+    "vertices": 25474,
+    "clips": 0,
+    "bones": 78,
+    "maps": {
+      "baseColor": [
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    "bytes": 2954760
+  },
+  "beast01": {
+    "tri": 18782,
+    "primitives": 2,
+    "vertices": 16413,
+    "clips": 6,
+    "bones": 57,
+    "maps": {
+      "baseColor": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "emissive": [
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    "bytes": 2215196
+  },
+  "beast02": {
+    "tri": 8725,
+    "primitives": 1,
+    "vertices": 11220,
+    "clips": 1,
+    "bones": 39,
+    "maps": {
+      "baseColor": [
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    "bytes": 2358064
+  },
+  "boathouse-fishing-boat-tripo-v2": {
+    "tri": 8850,
+    "primitives": 1,
+    "vertices": 10712,
+    "clips": 0,
+    "bones": 0,
+    "maps": {
+      "baseColor": [
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    "bytes": 1636072
+  },
+  "enemy01": {
+    "tri": 2499,
+    "primitives": 1,
+    "vertices": 2249,
+    "clips": 3,
+    "bones": 33,
+    "maps": {
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 449328
+  },
+  "enemy02": {
+    "tri": 2821,
+    "primitives": 1,
+    "vertices": 2814,
+    "clips": 3,
+    "bones": 89,
+    "maps": {
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 1585008
+  },
+  "enemy03": {
+    "tri": 2684,
+    "primitives": 1,
+    "vertices": 2728,
+    "clips": 3,
+    "bones": 34,
+    "maps": {
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 505968
+  },
+  "enemy04": {
+    "tri": 2668,
+    "primitives": 1,
+    "vertices": 2236,
+    "clips": 3,
+    "bones": 28,
+    "maps": {
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 1366228
+  },
+  "enemy05": {
+    "tri": 2826,
+    "primitives": 1,
+    "vertices": 2913,
+    "clips": 2,
+    "bones": 66,
+    "maps": {
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 1518340
+  },
+  "enemy06": {
+    "tri": 2726,
+    "primitives": 1,
+    "vertices": 2312,
+    "clips": 3,
+    "bones": 28,
+    "maps": {
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 1261444
+  },
+  "enemy07": {
+    "tri": 2836,
+    "primitives": 1,
+    "vertices": 2232,
+    "clips": 6,
+    "bones": 53,
+    "maps": {
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 633952
+  },
+  "enemy09": {
+    "tri": 4196,
+    "primitives": 1,
+    "vertices": 3495,
+    "clips": 6,
+    "bones": 53,
+    "maps": {
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 610816
+  },
+  "half-sunken-fishing-boat": {
+    "tri": 1474,
+    "primitives": 8,
+    "vertices": 2692,
+    "clips": 0,
+    "bones": 0,
+    "maps": {},
+    "bytes": 102088
+  },
+  "model01": {
+    "tri": 9907,
+    "primitives": 1,
+    "vertices": 7160,
+    "clips": 7,
+    "bones": 65,
+    "maps": {
+      "normal": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "baseColor": [
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    "bytes": 3291224
+  },
+  "model02": {
+    "tri": 9374,
+    "primitives": 1,
+    "vertices": 6808,
+    "clips": 7,
+    "bones": 65,
+    "maps": {
+      "normal": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "baseColor": [
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    "bytes": 3006040
+  },
+  "model03": {
+    "tri": 9856,
+    "primitives": 1,
+    "vertices": 7354,
+    "clips": 7,
+    "bones": 65,
+    "maps": {
+      "normal": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "baseColor": [
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    "bytes": 3333384
+  },
+  "model04": {
+    "tri": 10238,
+    "primitives": 1,
+    "vertices": 22048,
+    "clips": 0,
+    "bones": 65,
+    "maps": {
+      "baseColor": [
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    "bytes": 3033100
+  },
+  "model05": {
+    "tri": 10140,
+    "primitives": 1,
+    "vertices": 21906,
+    "clips": 0,
+    "bones": 65,
+    "maps": {
+      "baseColor": [
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    "bytes": 2950388
+  },
+  "model06-shield": {
+    "tri": 2200,
+    "primitives": 1,
+    "vertices": 2211,
+    "clips": 0,
+    "bones": 0,
+    "maps": {
+      "normal": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 886960
+  },
+  "model06": {
+    "tri": 9800,
+    "primitives": 1,
+    "vertices": 9733,
+    "clips": 14,
+    "bones": 65,
+    "maps": {
+      "normal": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "baseColor": [
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    "bytes": 3322856
+  },
+  "model08": {
+    "tri": 4285,
+    "primitives": 1,
+    "vertices": 5033,
+    "clips": 9,
+    "bones": 50,
+    "maps": {
+      "baseColor": [
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    "bytes": 1283528
+  },
+  "pickup-loot": {
+    "tri": 1490,
+    "primitives": 1,
+    "vertices": 4470,
+    "clips": 0,
+    "bones": 0,
+    "maps": {
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 1418396
+  },
+  "pickup-shard": {
+    "tri": 1482,
+    "primitives": 1,
+    "vertices": 4446,
+    "clips": 0,
+    "bones": 0,
+    "maps": {
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 938204
+  },
+  "pickup-supply": {
+    "tri": 1479,
+    "primitives": 1,
+    "vertices": 4437,
+    "clips": 0,
+    "bones": 0,
+    "maps": {
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 1283804
+  },
+  "prop_echostele": {
+    "tri": 2544,
+    "primitives": 1,
+    "vertices": 3095,
+    "clips": 0,
+    "bones": 0,
+    "maps": {
+      "emissive": [
+        [
+          512,
+          512
+        ]
+      ],
+      "normal": [
+        [
+          512,
+          512
+        ]
+      ],
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 315880
+  },
+  "prop_nestcore": {
+    "tri": 8161,
+    "primitives": 2,
+    "vertices": 6683,
+    "clips": 0,
+    "bones": 0,
+    "maps": {
+      "emissive": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "baseColor": [
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    "bytes": 5787668
+  },
+  "prop_stormguardian": {
+    "tri": 2980,
+    "primitives": 1,
+    "vertices": 3961,
+    "clips": 0,
+    "bones": 0,
+    "maps": {
+      "emissive": [
+        [
+          512,
+          512
+        ]
+      ],
+      "normal": [
+        [
+          512,
+          512
+        ]
+      ],
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 380960
+  },
+  "prop_stormtrain_car": {
+    "tri": 2354,
+    "primitives": 1,
+    "vertices": 2625,
+    "clips": 0,
+    "bones": 0,
+    "maps": {
+      "emissive": [
+        [
+          512,
+          512
+        ]
+      ],
+      "normal": [
+        [
+          512,
+          512
+        ]
+      ],
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 233696
+  },
+  "prop_stormtrain_head": {
+    "tri": 3104,
+    "primitives": 1,
+    "vertices": 3455,
+    "clips": 0,
+    "bones": 0,
+    "maps": {
+      "emissive": [
+        [
+          512,
+          512
+        ]
+      ],
+      "normal": [
+        [
+          512,
+          512
+        ]
+      ],
+      "baseColor": [
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "bytes": 293280
+  },
+  "stage11": {
+    "tri": 119856,
+    "primitives": 170,
+    "vertices": 142679,
+    "clips": 19,
+    "bones": 0,
+    "maps": {
+      "baseColor": [
+        [
+          1024,
+          1024
+        ],
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "bytes": 6716156
+  },
+  "stage12": {
+    "tri": 163827,
+    "primitives": 254,
+    "vertices": 198661,
+    "clips": 19,
+    "bones": 0,
+    "maps": {
+      "baseColor": [
+        [
+          1024,
+          1024
+        ],
+        [
+          2048,
+          2048
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          2048,
+          2048
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "bytes": 8948040
+  },
+  "tripo4/di-far": {
+    "tri": 8414,
+    "primitives": 9,
+    "vertices": 9740,
+    "clips": 6,
+    "bones": 43,
+    "maps": {
+      "normal": [
+        [
+          1024,
+          1024
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "baseColor": [
+        [
+          1024,
+          1024
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "metallicRoughness": [
+        [
+          1024,
+          1024
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          128,
+          128
+        ]
+      ]
+    },
+    "bytes": 3012160
+  },
+  "tripo4/di": {
+    "tri": 19602,
+    "primitives": 9,
+    "vertices": 20425,
+    "clips": 6,
+    "bones": 43,
+    "maps": {
+      "normal": [
+        [
+          2048,
+          2048
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "baseColor": [
+        [
+          2048,
+          2048
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "metallicRoughness": [
+        [
+          2048,
+          2048
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    "bytes": 7855128
+  },
+  "tripo4/kui-far": {
+    "tri": 8476,
+    "primitives": 6,
+    "vertices": 9084,
+    "clips": 6,
+    "bones": 21,
+    "maps": {
+      "normal": [
+        [
+          1024,
+          1024
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "baseColor": [
+        [
+          1024,
+          1024
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "metallicRoughness": [
+        [
+          1024,
+          1024
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    "bytes": 2056272
+  },
+  "tripo4/kui": {
+    "tri": 19300,
+    "primitives": 6,
+    "vertices": 17976,
+    "clips": 6,
+    "bones": 21,
+    "maps": {
+      "normal": [
+        [
+          2048,
+          2048
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "baseColor": [
+        [
+          2048,
+          2048
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "metallicRoughness": [
+        [
+          2048,
+          2048
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "bytes": 5222224
+  },
+  "tripo4/mini-far": {
+    "tri": 8100,
+    "primitives": 3,
+    "vertices": 6820,
+    "clips": 6,
+    "bones": 23,
+    "maps": {
+      "normal": [
+        [
+          1024,
+          1024
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "baseColor": [
+        [
+          1024,
+          1024
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "metallicRoughness": [
+        [
+          1024,
+          1024
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    "bytes": 1767484
+  },
+  "tripo4/mini": {
+    "tri": 18836,
+    "primitives": 3,
+    "vertices": 14291,
+    "clips": 6,
+    "bones": 23,
+    "maps": {
+      "normal": [
+        [
+          2048,
+          2048
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "baseColor": [
+        [
+          2048,
+          2048
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "metallicRoughness": [
+        [
+          2048,
+          2048
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "bytes": 4403512
+  },
+  "tripo4/pao-far": {
+    "tri": 8470,
+    "primitives": 2,
+    "vertices": 9943,
+    "clips": 6,
+    "bones": 36,
+    "maps": {
+      "normal": [
+        [
+          1024,
+          1024
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "baseColor": [
+        [
+          1024,
+          1024
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "metallicRoughness": [
+        [
+          1024,
+          1024
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    "bytes": 2754396
+  },
+  "tripo4/pao": {
+    "tri": 19632,
+    "primitives": 2,
+    "vertices": 20782,
+    "clips": 6,
+    "bones": 36,
+    "maps": {
+      "normal": [
+        [
+          2048,
+          2048
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "baseColor": [
+        [
+          2048,
+          2048
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "metallicRoughness": [
+        [
+          2048,
+          2048
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "bytes": 7357968
+  }
+}

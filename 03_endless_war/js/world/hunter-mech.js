@@ -70,6 +70,29 @@ export function hunterMech(keep, cube, { shell: hull, joints: metal, lamps: ligh
       plate(shell, .37 * sign, .24, .07, .46, .4, .66);
       plate(lamps, .68 * sign, 1.34, .44, .27, .07, .06, -sign * .27);
     }
+    if(battle){
+      // Keep greebles in the same material batches, with the original
+      // gait targets, so there are no free-floating panels or extra draws.
+      for(const sign of [-1,1]){
+        const x=sign*.68;
+        plate(joints,x,1.52,.04,.37,.058,.68);
+        plate(joints,x,1.25,.445,.35,.20,.055);
+        plate(shell,x,1.25,.485,.28,.14,.064);
+        plate(lamps,x,1.25,.524,.17,.055,.035);
+        for(const y of [.93,1.04,1.15]){
+          plate(joints,sign*.27,y,.403,.27,.035,.04,sign*.18);
+          plate(joints,sign*.28,y,-.405,.32,.044,.06);
+        }
+        for(const z of [-.18,.06,.30])plate(joints,sign*.37,.069,z,.49,.068,.10);
+        for(const y of [.64,.79])plate(joints,sign*.72,y,.44,.28,.045,.047);
+        joints.push(new THREE.CylinderGeometry(.142,.142,.082,12).rotateZ(Math.PI/2).translate(sign*.89,1.22,-.06));
+        lamps.push(new THREE.CylinderGeometry(.078,.078,.088,12).rotateZ(Math.PI/2).translate(sign*.9,1.22,-.06));
+      }
+      plate(joints,0,1.16,.4,.15,.32,.067);
+      plate(lamps,0,1.14,.444,.068,.16,.041);
+      plate(joints,0,1.58,.437,.67,.193,.042);
+      plate(lamps,0,1.58,.48,.54,.071,.035);
+    }
     for (const [plates, material, role] of [[shell, hull, 'shell'], [joints, metal, 'bronze'], [lamps, light, 'lens']]) {
       const geometry=keep(mergeGeometries(plates));
       if (battle) {

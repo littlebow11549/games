@@ -1,0 +1,60 @@
+✔ Playable floor effects require both preview flags and preserve the station pair (19.673304ms)
+✔ Each later district adds one lighting response after the native pass on shared decks (64.262482ms)
+✔ 2-1 compacts only static fixtures and restores colour and transform on return (17.142147ms)
+✔ 2-2 compacts only static fixtures and restores colour and transform on return (10.470751ms)
+✔ 3-1 compacts only static fixtures and restores colour and transform on return (1.42952ms)
+✔ 3-2 compacts only static fixtures and restores colour and transform on return (52.967357ms)
+✔ 4-1 compacts only static fixtures and restores colour and transform on return (1.401408ms)
+✔ 4-2 compacts only static fixtures and restores colour and transform on return (0.966864ms)
+✔ 5-1 compacts only static fixtures and restores colour and transform on return (19.358149ms)
+✔ 5-2 compacts only static fixtures and restores colour and transform on return (0.872432ms)
+✔ 6-1 compacts only static fixtures and restores colour and transform on return (6.324178ms)
+✔ 1-1 static detail bounds retain all visible instances and colours across camera moves (250.183591ms)
+✔ 1-2 static detail bounds retain all visible instances and colours across camera moves (46.897426ms)
+✔ 1-1 正式貼圖保留原模型與貼圖，隱藏批次共用材質 (10.25768ms)
+✔ 1-2 正式貼圖保留原模型與貼圖，隱藏批次共用材質 (6.471134ms)
+✔ 2-1 正式貼圖保留原模型與貼圖，隱藏批次共用材質 (5.408436ms)
+✔ 2-2 正式貼圖保留原模型與貼圖，隱藏批次共用材質 (2.61234ms)
+✔ Audit is opt-in. All eleven dungeons preload district-specific AR118 textures. (70.159247ms)
+✔ Preserve PBR decks, actors and transparent effects (4.310554ms)
+✔ No UVs required. Isolate shared materials, retain AR107, restore and free on exit. (6.85422ms)
+✔ District facade detail precedes authored seams and gloss. PRISM remains independent. (5.177479ms)
+✔ AR118 queues only five district sheets and allows retry without affecting default terrain (2.520061ms)
+✔ Late train, statue and harbour GLB retain native normal maps and release listeners (1.197722ms)
+✔ Dynamic opacity remains simulation-driven. Warning colours are not treated as glass. (2.035502ms)
+✔ Standalone detail owner reuses the full source albedo and frees only its own texture (0.765791ms)
+1-1 plaza { sites: 119, faces: 372, visible: 4 }
+1-2 boss { sites: 171, faces: 444, visible: 2 }
+2-1 harbor { sites: 160, faces: 292, visible: 10 }
+2-2 boss { sites: 153, faces: 284, visible: 5 }
+3-1 mill { sites: 133, faces: 348, visible: 4 }
+3-2 drumhall { sites: 131, faces: 348, visible: 17 }
+4-1 conveyor { sites: 146, faces: 392, visible: 2 }
+4-2 boss { sites: 161, faces: 416, visible: 2 }
+5-1 observatory { sites: 170, faces: 340, visible: 6 }
+5-2 boss { sites: 157, faces: 348, visible: 2 }
+6-1 frag1 { sites: 171, faces: 284, visible: 2 }
+✔ Only the dual flag mills rigid large set pieces, preserving actors and luminous planes (30.070554ms)
+✔ Chamfers keep the original box extents, outward normals and finite UVs (1.429039ms)
+✔ 1-1 brackets use closed edges and the correct shared surface without changing room data (56.969497ms)
+✔ 1-2 brackets use closed edges and the correct shared surface without changing room data (13.817796ms)
+✔ 2-1 brackets use closed edges and the correct shared surface without changing room data (7.378269ms)
+✔ 2-2 brackets use closed edges and the correct shared surface without changing room data (17.551161ms)
+✔ 3-1 brackets use closed edges and the correct shared surface without changing room data (11.944067ms)
+✔ 3-2 brackets use closed edges and the correct shared surface without changing room data (9.383786ms)
+✔ 4-1 brackets use closed edges and the correct shared surface without changing room data (7.808065ms)
+✔ 4-2 brackets use closed edges and the correct shared surface without changing room data (35.645891ms)
+✔ 5-1 brackets use closed edges and the correct shared surface without changing room data (7.822597ms)
+✔ 5-2 brackets use closed edges and the correct shared surface without changing room data (6.410113ms)
+✔ 6-1 brackets use closed edges and the correct shared surface without changing room data (11.893851ms)
+✔ Candidate pickups preserve the source paint and reuse the sampler for relief (24.443088ms)
+✔ Solid wearable surfaces receive the trim pass without touching eyes, emissive targets or glass (13.91393ms)
+✔ Unpainted runtime GLB slots have explicit owners, including inactive boat and character details (800.778543ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2738.41967

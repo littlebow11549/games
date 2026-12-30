@@ -1,0 +1,71 @@
+✔ Playable floor effects require both preview flags and preserve the station pair (13.63532ms)
+✔ Each later district adds one lighting response after the native pass on shared decks (10.897882ms)
+✔ 2-1 compacts only static fixtures and restores colour and transform on return (10.249966ms)
+✔ 2-2 compacts only static fixtures and restores colour and transform on return (3.977837ms)
+✔ 3-1 compacts only static fixtures and restores colour and transform on return (2.922678ms)
+✔ 3-2 compacts only static fixtures and restores colour and transform on return (9.764961ms)
+✔ 4-1 compacts only static fixtures and restores colour and transform on return (2.054111ms)
+✔ 4-2 compacts only static fixtures and restores colour and transform on return (2.85053ms)
+✔ 5-1 compacts only static fixtures and restores colour and transform on return (3.135339ms)
+✔ 5-2 compacts only static fixtures and restores colour and transform on return (1.746649ms)
+✔ 6-1 compacts only static fixtures and restores colour and transform on return (2.27923ms)
+✔ weiyan battle effects use finite attributes, retire and respect low motion (29.179556ms)
+✔ shenting battle effects use finite attributes, retire and respect low motion (2.953705ms)
+✔ baizhi battle effects use finite attributes, retire and respect low motion (4.187682ms)
+✔ yueli battle effects use finite attributes, retire and respect low motion (11.359456ms)
+✔ hailan battle effects use finite attributes, retire and respect low motion (1.606627ms)
+✔ shipo battle effects use finite attributes, retire and respect low motion (4.18615ms)
+✔ rock finisher marks original radius, projectile contact does not change a hostile shot (4.296511ms)
+✔ Battle rig requires both flags and keeps simulation facing, shield and release exact (10.981367ms)
+✔ Mech feet advance independently on shared geometry, stop on a wall and respect reduced motion (38.324077ms)
+✔ Ground, flying and boss clips retain phase at contact and recover without leaking actions (993.862341ms)
+✔ tailoring only follows the paired battle preview (1.092905ms)
+weiyan 9907 → 18478
+shenting 9374 → 15605
+baizhi 9856 → 18696
+yueli 10238 → 19418
+hailan 10140 → 17202
+shipo 9800 → 18472
+shield 2200 → 8078
+✔ Six gameplay bodies and mounted shell keep all original vertices, seams and unit skin weights (1542.642847ms)
+✔ AR-061 mirror retains original topology, UVs, colour and scale, with reflection in preview only (2.17974ms)
+✔ Static pickup midpoint bends and carries both UV islands without separating their boundary (2.504329ms)
+✔ Lacquer, glass and gold have distinct roughness and metal masks (2.191417ms)
+1-1 plaza { sites: 119, faces: 372, visible: 4 }
+1-2 boss { sites: 171, faces: 444, visible: 2 }
+2-1 harbor { sites: 160, faces: 292, visible: 10 }
+2-2 boss { sites: 153, faces: 284, visible: 5 }
+3-1 mill { sites: 133, faces: 348, visible: 4 }
+3-2 drumhall { sites: 131, faces: 348, visible: 17 }
+4-1 conveyor { sites: 146, faces: 392, visible: 2 }
+4-2 boss { sites: 161, faces: 416, visible: 2 }
+5-1 observatory { sites: 170, faces: 340, visible: 6 }
+5-2 boss { sites: 157, faces: 348, visible: 2 }
+6-1 frag1 { sites: 171, faces: 284, visible: 2 }
+✔ Only the dual flag mills rigid large set pieces, preserving actors and luminous planes (31.678887ms)
+✔ Chamfers keep the original box extents, outward normals and finite UVs (3.875723ms)
+✔ 1-1 brackets use closed edges and the correct shared surface without changing room data (31.930446ms)
+✔ 1-2 brackets use closed edges and the correct shared surface without changing room data (39.037321ms)
+✔ 2-1 brackets use closed edges and the correct shared surface without changing room data (10.39263ms)
+✔ 2-2 brackets use closed edges and the correct shared surface without changing room data (20.132018ms)
+✔ 3-1 brackets use closed edges and the correct shared surface without changing room data (9.336221ms)
+✔ 3-2 brackets use closed edges and the correct shared surface without changing room data (11.98673ms)
+✔ 4-1 brackets use closed edges and the correct shared surface without changing room data (5.967911ms)
+✔ 4-2 brackets use closed edges and the correct shared surface without changing room data (7.850996ms)
+✔ 5-1 brackets use closed edges and the correct shared surface without changing room data (13.532686ms)
+✔ 5-2 brackets use closed edges and the correct shared surface without changing room data (8.454615ms)
+✔ 6-1 brackets use closed edges and the correct shared surface without changing room data (11.630053ms)
+✔ Candidate pickups preserve the source paint and reuse the sampler for relief (2.758221ms)
+✔ Solid wearable surfaces receive the trim pass without touching eyes, emissive targets or glass (17.52467ms)
+✔ Unpainted runtime GLB slots have explicit owners, including inactive boat and character details (317.174638ms)
+✔ storm props swap in when ready and keep the built-in shape on failure (9.669983ms)
+✔ models arriving after the stage closes are released, not attached (14.134692ms)
+✔ every storm prop is a registered shipped model (0.727154ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2311.317343

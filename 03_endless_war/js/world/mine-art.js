@@ -41,7 +41,7 @@ export function installMineArt(sys) {
 
   // ---------- ground, plinths and the land below ----------
   const deckGeo = keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2));
-  const kits = new Map(map.rooms.map(r => [r.id, new Kit()]));
+  const kits = new Map(map.rooms.map(r => [r.id, new Kit(true)]));
   for (const r of map.rooms) {
     const deck = new THREE.Mesh(deckGeo, withTerrainRoom(ar107FormalTerrain()&&ar107TargetRoom(stage.id,r.id,'pit'),()=>deckMaterial(keep, r, clock, noise, mineDecks[r.id], { wet: '0.', warm: '#6a3410' })));
     deck.position.set(r.cx, 0, r.cz); deck.scale.set(r.w, 1, r.h); deck.receiveShadow = true; deck.name = 'Deck_' + r.id; root.add(deck);

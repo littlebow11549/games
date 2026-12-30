@@ -1,3 +1,4 @@
+import { carveBeast } from './beast-detail.js';
 import { finishCast } from './cinematic.js';
 import { refineSkin, rig4 } from './rig4-weights.js';
 import { finishTrim } from './scene-trim.js';
@@ -53,6 +54,7 @@ function rig(key) {
   if (!asset) return null;
   const root = new THREE.Group(), model = clone(asset.scene), mixer = new THREE.AnimationMixer(model), bones = {}, owned = [];
   root.name = 'AR112_' + key; root.add(model);
+  carveBeast(model,key);
   finishCast(model,key);
   model.traverse(o => {
     if (o.isBone) bones[o.name] = o;
@@ -83,6 +85,7 @@ function rig(key) {
         if (!made.has(o.material)) { const m = o.material.clone(); edit?.(m); made.set(o.material, m); owned.push(m); }
         o.material = made.get(o.material);
       });
+      carveBeast(model,key);
       finishCast(model,key);
       return [...made.values()];
     },
@@ -246,6 +249,7 @@ export function miners(list, parent, keep, candidate=auditMotion||rig4) {
       if (o.isMesh && o.material.name === 'Miner_Uniform_shared_atlas' && tint[k]) o.material = cloth[k] ??= Object.assign(keep(o.material.clone()), { color: new THREE.Color(...tint[k]) });
       if (o.isMesh && o.material.name === 'Miner_Headlamp_Emission') o.material = cloth[3] ??= keep(o.material.clone());
     });
+    carveBeast(r.model,'miner');
     finishCast(r.model,'miner');
     r.root.scale.setScalar(LOOK[k] / 1.75); parent.add(r.root);
     return { r, m, bridge:candidate?stateBridge(r.model):null, lamp: r.model.getObjectByName('miner_headlamp_anchor'), speed: pace(), low: 1, fall: 0, clock: i * .37, step: i * .29 % 1, hurt: 0, cage: 0, owed: 0 };

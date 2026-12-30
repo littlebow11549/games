@@ -1,3 +1,5 @@
+import { useBattleFoe } from './rig-policy.js';
+import { refineProp, prepareReflection } from './prop-detail.js';
 // AR-061: render-only replacement. Stage owns proximity, rewards and save data.
 import * as THREE from 'three';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
@@ -27,16 +29,18 @@ export function pickupFinish(map, kind, detailed = auditOn()) {
   });
 }
 export function preparePickups() {
-  if (auditOn()) return Promise.all(Object.keys(HEIGHT).map(prototypeFor));
+  if (auditOn() || useBattleFoe()) return Promise.all(Object.keys(HEIGHT).map(prototypeFor));
 }
 async function loadPrototype(kind) {
-  const { scene:model } = await loader.loadAsync(pickupModelUrl(kind));
+  const [{ scene:model },reflection] = await Promise.all([loader.loadAsync(pickupModelUrl(kind)),
+    kind==='shard' ? prepareReflection() : null]);
   let count = 0;
   model.traverse(obj => {
     if (!obj.isMesh) return;
     const map = obj.material?.map;
     if (!map) throw new Error('Pickup missing base color');
-    obj.material = pickupFinish(map,kind);
+    obj.material = pickupFinish(map,kind,auditOn() || useBattleFoe());
+    refineProp(obj,kind,reflection);
     count++;
   });
   const box = new THREE.Box3().setFromObject(model);

@@ -1,0 +1,328 @@
+{
+  "rows": [
+    {
+      "key": "mini",
+      "counts": [
+        {
+          "tris": 18836,
+          "calls": 3,
+          "maxWeightError": 4.842877388000488e-8,
+          "projected": false
+        },
+        {
+          "tris": 26686,
+          "calls": 3,
+          "maxWeightError": 4.842877388000488e-8,
+          "projected": true
+        }
+      ]
+    },
+    {
+      "key": "pao",
+      "counts": [
+        {
+          "tris": 19632,
+          "calls": 2,
+          "maxWeightError": 4.470348358154297e-8,
+          "projected": false
+        },
+        {
+          "tris": 42368,
+          "calls": 2,
+          "maxWeightError": 4.770890882355161e-8,
+          "projected": true
+        }
+      ]
+    },
+    {
+      "key": "kui",
+      "counts": [
+        {
+          "tris": 19300,
+          "calls": 6,
+          "maxWeightError": 4.470348358154297e-8,
+          "projected": false
+        },
+        {
+          "tris": 36638,
+          "calls": 6,
+          "maxWeightError": 4.691537469625473e-8,
+          "projected": true
+        }
+      ]
+    },
+    {
+      "key": "di",
+      "counts": [
+        {
+          "tris": 19602,
+          "calls": 9,
+          "maxWeightError": 4.3535735017030674e-8,
+          "projected": false
+        },
+        {
+          "tris": 44760,
+          "calls": 9,
+          "maxWeightError": 4.470348358154297e-8,
+          "projected": true
+        }
+      ]
+    },
+    {
+      "key": "enemy08",
+      "counts": [
+        {
+          "tris": 192,
+          "calls": 3,
+          "maxWeightError": 0,
+          "projected": false
+        },
+        {
+          "tris": 792,
+          "calls": 3,
+          "maxWeightError": 0,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "enemy01",
+      "counts": [
+        {
+          "tris": 2499,
+          "calls": 1,
+          "maxWeightError": 4.6566128730773926e-8,
+          "projected": false
+        },
+        {
+          "tris": 9867,
+          "calls": 1,
+          "maxWeightError": 4.842877388000488e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "enemy02",
+      "counts": [
+        {
+          "tris": 2821,
+          "calls": 1,
+          "maxWeightError": 4.842877388000488e-8,
+          "projected": false
+        },
+        {
+          "tris": 10857,
+          "calls": 1,
+          "maxWeightError": 5.21540641784668e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "enemy03",
+      "counts": [
+        {
+          "tris": 2684,
+          "calls": 1,
+          "maxWeightError": 4.470348358154297e-8,
+          "projected": false
+        },
+        {
+          "tris": 10440,
+          "calls": 1,
+          "maxWeightError": 4.6566128730773926e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "enemy04",
+      "counts": [
+        {
+          "tris": 2668,
+          "calls": 1,
+          "maxWeightError": 4.516914486885071e-8,
+          "projected": false
+        },
+        {
+          "tris": 9848,
+          "calls": 1,
+          "maxWeightError": 5.21540641784668e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "enemy05",
+      "counts": [
+        {
+          "tris": 2826,
+          "calls": 1,
+          "maxWeightError": 4.842877388000488e-8,
+          "projected": false
+        },
+        {
+          "tris": 9318,
+          "calls": 1,
+          "maxWeightError": 4.842877388000488e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "enemy06",
+      "counts": [
+        {
+          "tris": 2726,
+          "calls": 1,
+          "maxWeightError": 5.21540641784668e-8,
+          "projected": false
+        },
+        {
+          "tris": 10782,
+          "calls": 1,
+          "maxWeightError": 5.21540641784668e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "enemy07",
+      "counts": [
+        {
+          "tris": 2836,
+          "calls": 1,
+          "maxWeightError": 4.842877388000488e-8,
+          "projected": false
+        },
+        {
+          "tris": 9572,
+          "calls": 1,
+          "maxWeightError": 4.842877388000488e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "enemy09",
+      "counts": [
+        {
+          "tris": 4188,
+          "calls": 1,
+          "maxWeightError": 5.21540641784668e-8,
+          "projected": false
+        },
+        {
+          "tris": 10776,
+          "calls": 1,
+          "maxWeightError": 5.21540641784668e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "beast01",
+      "counts": [
+        {
+          "tris": 18782,
+          "calls": 2,
+          "maxWeightError": 5.21540641784668e-8,
+          "projected": false
+        },
+        {
+          "tris": 44366,
+          "calls": 2,
+          "maxWeightError": 5.21540641784668e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "beast01-maze",
+      "counts": [
+        {
+          "tris": 11232,
+          "calls": 1,
+          "maxWeightError": 4.470348358154297e-8,
+          "projected": false
+        },
+        {
+          "tris": 30920,
+          "calls": 1,
+          "maxWeightError": 4.889443516731262e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "beast02",
+      "counts": [
+        {
+          "tris": 8725,
+          "calls": 1,
+          "maxWeightError": 4.470348358154297e-8,
+          "projected": false
+        },
+        {
+          "tris": 21898,
+          "calls": 1,
+          "maxWeightError": 5.21540641784668e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "model08",
+      "counts": [
+        {
+          "tris": 4285,
+          "calls": 1,
+          "maxWeightError": 5.21540641784668e-8,
+          "projected": false
+        },
+        {
+          "tris": 14978,
+          "calls": 1,
+          "maxWeightError": 5.21540641784668e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "guard",
+      "counts": [
+        {
+          "tris": 3050,
+          "calls": 7,
+          "maxWeightError": 4.563480615615845e-8,
+          "projected": false
+        },
+        {
+          "tris": 8818,
+          "calls": 7,
+          "maxWeightError": 4.563480615615845e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "zhulong",
+      "counts": [
+        {
+          "tris": 19914,
+          "calls": 8,
+          "maxWeightError": 4.470348358154297e-8,
+          "projected": false
+        },
+        {
+          "tris": 41022,
+          "calls": 8,
+          "maxWeightError": 4.470348358154297e-8,
+          "projected": false
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,90 @@
+{
+  "rows": [
+    {
+      "key": "miner",
+      "counts": [
+        {
+          "tris": 2900,
+          "calls": 3,
+          "maxWeightError": 4.470348358154297e-8,
+          "projected": false
+        },
+        {
+          "tris": 8673,
+          "calls": 3,
+          "maxWeightError": 5.21540641784668e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "yanlie",
+      "counts": [
+        {
+          "tris": 7900,
+          "calls": 1,
+          "maxWeightError": 4.470348358154297e-8,
+          "projected": false
+        },
+        {
+          "tris": 17356,
+          "calls": 1,
+          "maxWeightError": 5.21540641784668e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "jiuwei",
+      "counts": [
+        {
+          "tris": 11716,
+          "calls": 1,
+          "maxWeightError": 4.423782229423523e-8,
+          "projected": false
+        },
+        {
+          "tris": 37094,
+          "calls": 1,
+          "maxWeightError": 4.470348358154297e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "wenyao",
+      "counts": [
+        {
+          "tris": 10988,
+          "calls": 1,
+          "maxWeightError": 4.3497493606992066e-8,
+          "projected": false
+        },
+        {
+          "tris": 38530,
+          "calls": 1,
+          "maxWeightError": 4.842877388000488e-8,
+          "projected": false
+        }
+      ]
+    },
+    {
+      "key": "xuangui",
+      "counts": [
+        {
+          "tris": 11932,
+          "calls": 1,
+          "maxWeightError": 4.470348358154297e-8,
+          "projected": false
+        },
+        {
+          "tris": 39056,
+          "calls": 1,
+          "maxWeightError": 4.6566128730773926e-8,
+          "projected": false
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

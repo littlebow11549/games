@@ -32,7 +32,7 @@ export function installStormArt(sys) {
   const common = new Kit(), pool = (kit, roles) => { for (const role of roles) if (kit.parts[role]) { (common.parts[role] ??= []).push(...kit.parts[role]); delete kit.parts[role]; } };
   const deckGeo = keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2));
   map.rooms.forEach((r, i) => {
-    const kit = new Kit();
+    const kit = new Kit(true);
     if (r.id !== 'train' && r.id !== 'vault' && r.id !== 'secret' && r.id !== 'bridge') island(kit, r.x0, r.z0, r.x1, r.z1, 101 + i * 37, 5.5 + r.w * .12);
     dressRoom(kit, r);
     const deck = new THREE.Mesh(deckGeo, deckMaterial(keep, r, clock, noise));
@@ -103,7 +103,7 @@ export function installStormArt(sys) {
     for (const [a, b] of [[[31, -.6, 110], [47, -.8, 104]], [[73, -.8, 88], [91, -1, 78]], [[47, -1, 60], [27, -.8, 74]], [[67, -1, 138], [89, -1, 121]], [[53, -1, 141], [31, -1, 122]]]) chain(kit, a, b, 2.6, 1.5);
     pool(kit, ['glow', 'steel', 'rock']); }
   const sw = cfg.switch;
-  { const cover = new Kit(); for (const [x, z, r, kind] of sys.solids) { if (kind !== 'statue') { block(cover, x, z, r, kind); continue; } const kit = new Kit(); block(kit, 0, 0, 1.5, kind); const s = models.host('prop_stormguardian', kit.build(mats, keep, 'Guardian')); s.position.set(x, 0, z); s.scale.setScalar(r / 1.5); root.add(s); } leverBase(cover, sw); pool(cover, ['glow', 'ceramic', 'wood', 'rock', 'brass']); root.add(cover.build(mats, keep, 'Cover')); }
+  { const cover = new Kit(true); for (const [x, z, r, kind] of sys.solids) { if (kind !== 'statue') { block(cover, x, z, r, kind); continue; } const kit = new Kit(); block(kit, 0, 0, 1.5, kind); const s = models.host('prop_stormguardian', kit.build(mats, keep, 'Guardian')); s.position.set(x, 0, z); s.scale.setScalar(r / 1.5); root.add(s); } leverBase(cover, sw); pool(cover, ['glow', 'ceramic', 'wood', 'rock', 'brass']); root.add(cover.build(mats, keep, 'Cover')); }
   { const set = common.build(mats, keep, 'CityShared', false); set.children.forEach(m => { m.frustumCulled = false; }); root.add(set); }
   const beacon = tower(mats, keep); root.add(beacon);
 

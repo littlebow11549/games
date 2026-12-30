@@ -1,3 +1,4 @@
+import { carvedScene } from './scene-carving.js';
 import { auditOn, auditTiles, isAuditTile } from './scene-audit.js';
 // Material masters are independent of gameplay masks. Composite each deck once,
 // below its original inlays, tracks and room-specific warnings.
@@ -33,10 +34,11 @@ export function surface(name) { return (name.startsWith('ar107-') || terrainOn()
 export async function prepareSurfaces(id) {
   const token=++generation, extra={'3-2':'ar107-indigo','4-1':'ar107-schist','4-2':'ar107-iron'}[id];
   const formal=ar107FormalTerrain()&&!!extra, explicit=typeof location!=='undefined'&&new URLSearchParams(location.search).get('scene')==='ar107-v2';
-  if (!terrainOn()&&!formal&&!explicit&&!auditOn()){loaded.clear();return;}
+  const detail=auditOn()||carvedScene();
+  if (!terrainOn()&&!formal&&!explicit&&!detail){loaded.clear();return;}
   const names=(terrainOn()||formal)?[...(surfaces[id]||[])]:[];
   if(extra&&(formal||explicit))names.push(extra);
-  if (auditOn()) for (const key of auditTiles(id)) if (!names.includes(key)) names.push(key);
+  if (detail) for (const key of auditTiles(id)) if (!names.includes(key)) names.push(key);
   if ((artOn() && names.includes('jade-floor')) || (studioOn() && id.startsWith('3-'))) names.push('heavens');
   for (const name of loaded.keys()) if (!names.includes(name)) loaded.delete(name);
   // Bound concurrent full-size decodes. Only one district's working set survives.

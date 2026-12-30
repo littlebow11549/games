@@ -1,3 +1,7 @@
+import { useBattleFoe } from './rig-policy.js';
+import { carveBeast } from './beast-detail.js';
+import { tailorActor } from './hero-detail.js';
+import { refineProp } from './prop-detail.js';
 import { finishCast } from './cinematic.js';
 import { refineSkin, rig4 } from './rig4-weights.js';
 import { auditOn, detailMaterial } from './scene-audit.js';
@@ -243,6 +247,7 @@ export async function mountSummon(root) {
     };
     node.material = Array.isArray(node.material) ? node.material.map(tint) : tint(node.material);
   });
+  carveBeast(model,'zhuyan');
   finishCast(model,'zhuyan');
   model.name = 'SummonedZhuyan';
   root.add(model);
@@ -535,7 +540,8 @@ export function enableHero(hero, data, review = false, motion = false, candidate
       if (node.isBone && /RightHand$/i.test(node.name)) right=node;
     });
     m.userData.artHero = { model, mixer, clips, review, auditMotion:candidate, lift:0, support:candidate?soleSamples(model,hero.def.stats.height*1.32,rock,hero.id):null, personalIdle:authored.length>0, animatedMaze, left, right, current:null, mode:null, cue:null, mazeStyle:data.mazeStyle, mazeActions:data.mazeActions, restY:model.position.y, bodyHeight:hero.def.stats.height*1.32,
-      profile, arcs:profile?battleArcs(hero.id,clips):null, activeFor:0, speed:0, weapon: equipThunderSpear(model, hero.id), shell };
+      profile, arcs:profile?battleArcs(hero.id,clips):null, activeFor:0, speed:0, weapon: equipThunderSpear(model, hero.id, !!profile), shell };
+    if(profile)tailorActor(model,hero.id);
     if (!motion && data.mazeStyle==='sea' && data.mazeActions) {
       void loadTidalClip(data).then(result=>{
         for(const clip of result) clips.set(clip.name,clip);
@@ -686,12 +692,13 @@ export function mountCore(foe, data) {
     o.geometry = o.geometry.clone();
     o.castShadow = true; o.receiveShadow = true;
     const copy = m => {
-      const tile = auditOn() && !m.map && auditSource('basalt');
+      const tile = (auditOn() || useBattleFoe()) && !m.map && auditSource('basalt');
       const n = tile ? detailMaterial(m.clone(),'basalt',tile,.48) : m.clone();
       if (n.emissive) materials.push({ mat:n, glow:n.emissive.clone(), strength:n.emissiveIntensity });
       return n;
     };
     o.material = Array.isArray(o.material) ? o.material.map(copy) : copy(o.material);
+    refineProp(o,'core');
   });
   foe.mesh.add(pivot);
   foe.mesh.userData.coreArt = materials;
@@ -745,6 +752,7 @@ export function enableEnemy(foe, candidate=auditMotion||rig4) {
       const make = m => { const n=m.clone(); mats.push({n,glow:n.emissive?.clone(),strength:n.emissiveIntensity}); return n; };
       o.material = Array.isArray(o.material) ? o.material.map(make) : make(o.material);
     });
+    carveBeast(model,key);
     finishCast(model,key);
     mesh.add(model);
     const mixer = new THREE.AnimationMixer(model);

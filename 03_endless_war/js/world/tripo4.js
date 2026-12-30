@@ -1,3 +1,4 @@
+import { carveBeast } from './beast-detail.js';
 import { finishCast } from './cinematic.js';
 import { useFittedRig, useBattleFoe } from './rig-policy.js';
 import { localWeights } from './tripo4-weights.js';
@@ -19,7 +20,12 @@ export async function prepare(key,far) {
   const suffix = far ? '-far' : '';
   const url = new URL('../../assets/runtime/models/tripo4/'+key+suffix+'.glb', import.meta.url);
   url.searchParams.set('v',globalThis.EW.VERSION);
-  const asset = await loader.loadAsync(url.href);
+  const [asset,sculpt] = await Promise.all([
+    loader.loadAsync(url.href),
+    useBattleFoe()&&!far ? import('./beast-relief.js').catch(()=>null) : null,
+  ]);
+  asset.relief=sculpt?.relief[key];
+  asset.far=far;
   if (!clips.every(n=>asset.animations.some(a=>a.name===n))) throw Error('missing clips');
   if(key==='kui') await finishTrim(asset.scene);
   assets.set(key,asset);
@@ -131,10 +137,14 @@ export function make(key,fallback,candidate=releasedMotion) {
   const asset=assets.get(key);
   if(!asset) return fallback();
   const root=clone(asset.scene);
-  finishCast(root,key);
+  if(!useBattleFoe())finishCast(root,key);
   root.name='Tripo4_'+key;
   root.traverse(obj=>{if(obj.isSkinnedMesh)obj.frustumCulled=false});
   if(candidate)softenBeastSkin(root,key);
+  if(useBattleFoe()){
+    if(!asset.far)carveBeast(root,key,asset.relief);
+    finishCast(root,key);
+  }
   const mixer=new T.AnimationMixer(root);
   const actions=Object.fromEntries(asset.animations.map(clip=>{
     const action=mixer.clipAction(clip);

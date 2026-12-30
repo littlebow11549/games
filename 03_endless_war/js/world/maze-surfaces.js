@@ -1,3 +1,4 @@
+import { carvedScene, dressArchitecture } from './scene-carving.js';
 import { prepareCityView } from './city-props.js';
 import { auditOn, installSceneAudit } from './scene-audit.js';
 import { auditSource } from './terrain-art.js';
@@ -306,9 +307,10 @@ export function installRims(stage) {
       }
     }
   }
+  dressArchitecture(stage,group,keep);
   stage.g.scene.add(group);
   dressBattleCourts(stage);
-  if (auditOn()) stage.sceneAudit = installSceneAudit(stage,auditSource);
+  if (auditOn() || carvedScene()) stage.sceneAudit = installSceneAudit(stage,auditSource);
   return ()=>{
     if (stage.battleView) delete stage.battleView;
     stage.sceneAudit?.dispose();
@@ -452,9 +454,7 @@ const fixedBatches={
 // day/night treatments, before the first render. Shared harbour and mirror
 // instances must be wrapped once, even if the first room starts invisible.
 export function dressBattleCourts(stage) {
-  if (!Object.hasOwn(courtLights,stage.id) || typeof location==='undefined') return;
-  const q=new URLSearchParams(location.search);
-  if (q.get('look')!=='film'||q.get('battle')!=='1') return;
+  if (!carvedScene()) return;
   const seen=new Set(), fixed=[];
   stage.g.scene.traverse(mesh=>{
     if (!mesh.isMesh || Array.isArray(mesh.material)) return;
@@ -462,7 +462,7 @@ export function dressBattleCourts(stage) {
     if (mesh.isInstancedMesh && !mesh.castShadow && mesh.count>=8 &&
         !mat.transparent && !mat.isShaderMaterial &&
         (mesh.userData.staticCityBatch || fixedBatches[stage.id]?.test(mesh.name))) fixed.push(mesh);
-    if (!mat.map || seen.has(mat) || !(mesh.name.startsWith('Deck_') || mat.userData.courtFinish)) return;
+    if (!Object.hasOwn(courtLights,stage.id) || !mat.map || seen.has(mat) || !(mesh.name.startsWith('Deck_') || mat.userData.courtFinish)) return;
     seen.add(mat);
     courtFinish(mat,stage.id,mat.userData.courtFinish==='continuous');
   });

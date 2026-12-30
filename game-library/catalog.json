@@ -939,6 +939,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/ew-detail-r37/record.json",
+      "git": "a4d594dd1e7c6d3fec96ef6cdff86da3bf8cd4ad",
+      "id": "ew-detail-r37",
+      "date": "2026-12-30",
+      "title": "無盡之戰｜3D 模型與貼圖盤點、原件與實景比對",
+      "source": "自有 WebGL 取樣、模型檢視、鏡片與六人影片，03_endless_war/review/ew-audit/detail/",
+      "use": "47 個 GLB 加一組機甲，按原骨架與角色輪廓比較高模投射、長邊和表面。對照 11 關與 6 名隊員。AR-061 原模保留，倒影為試樣。詳 docs/handoffs/ew-audit-r11/README.md。r37-team.mp4 H264 無聲 800×792 30 fps 15.6 秒 SHA-256 c3797cdfc8bad38652057744c158ff4557c43a428176897f703d9ef5305b68c1",
+      "tags": "無盡之戰 模型 材質 貼圖 三角面 動作 影片 E53 M73",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/ew-tripo4-highpoly-qa/record.json",
       "git": "9ce0c228333e53f07d1c0186a69fa3ed52a08b9c",
       "asset": "game-library/records/ew-tripo4-highpoly-qa/asset.jpg",

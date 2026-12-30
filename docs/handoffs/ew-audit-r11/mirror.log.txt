@@ -1,0 +1,19 @@
+[
+  '?dev=all&stage=1-1&lang=zh-Hant&handheld=1&look=film&battle=1&h5=1',
+  '1-1',
+  true,
+  'weiyan',
+  false,
+  'combat',
+  65
+]
+{
+  version: '20261230r37',
+  result: {
+    name: 'AR061-shard',
+    triangles: 1482,
+    reflection: 'ew-reflected-platform'
+  },
+  room: 'secret',
+  bad: 0
+} []

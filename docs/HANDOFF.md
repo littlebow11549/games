@@ -34,6 +34,8 @@
 
 [AR-120 勇氣超人｜15 張主圖、9 張模型貼圖已接入正式版，0 點](handoffs/2026-12-29-brave-ar120-own-items.md)
 
+[EW-AUDIT.3.9 無盡之戰 r37 模型與貼圖檢視台、世界碎片原模與倒影試樣](handoffs/ew-audit-r11/README.md)
+
 [EW-AUDIT.3.8D 無盡之戰 r36 九關及六人雙影片，手機待測](handoffs/ew-audit-r10/README.md)
 
 [EW-AUDIT.3.8 A–C 無盡之戰 r35 兩關戰鬥試玩、七張對照及短片，手機待測](handoffs/ew-audit-r9/README.md)

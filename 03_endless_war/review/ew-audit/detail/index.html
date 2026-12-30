@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>無盡之戰｜3D 模型與貼圖檢視</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f1f5ff;background:#080f19;font:15px/1.6 system-ui,"Noto Sans TC",sans-serif}main{width:min(1230px,94vw);margin:auto;padding:36px 0 100px}
+header,nav,.row,.tabs,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}header{border-bottom:1px solid #2b3c52;padding-bottom:24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,46px);letter-spacing:.04em}h2{font-size:21px}h3{font-size:19px}small,.tag{font:700 12px/1.4 system-ui;letter-spacing:.07em;color:#7debd8}p{color:#acc1d5}a{color:#96edde;text-decoration:none}a:hover{text-decoration:underline}nav{position:sticky;top:0;padding:14px 0;background:#080f19f5;z-index:2}input,button,select,.go{color:inherit;background:#142137;min-height:42px;padding:8px 14px;border:1px solid #364c67;border-radius:5px;font:inherit;cursor:pointer}input{cursor:text;min-width:120px;flex:1}button[aria-pressed=true],button:hover,.go{color:#111e2f;background:#75f0d5;border-color:#75f0d5}.go{background:#ffc960;border-color:#ffc960;font-weight:800}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,425px),1fr));gap:22px;margin-top:18px}article{background:#101c2c;border:1px solid #203148;border-radius:9px;overflow:hidden;min-width:0}article>div{padding:16px 18px}article img{width:100%;display:block}article>a{display:block;background:#131f30}article p{margin-top:8px}.meta{font:13px/1.65 ui-monospace,monospace;color:#adc4d6;overflow-wrap:anywhere}.line{justify-content:space-between;color:#adc4d6;font-size:14px;padding:8px 18px}.legend{display:flex;gap:14px;justify-content:space-between;font-size:13px;color:#b7c9e1}.legend b{color:#7debd8}.hint{font-size:14px;max-width:900px;margin:8px 0 16px}.intro{padding:20px 0 2px}.intro p{max-width:840px}video{width:100%;max-height:75vh;display:block;background:#09121f}.tabs{gap:6px}.tabs button{font-weight:700}#count{color:#fad28b;font-weight:700}article label{display:block;font-size:13px;color:#9db5ca}textarea{background:#0a1524;color:white;border:1px solid #344c65;width:100%;border-radius:5px;resize:vertical;font-size:16px;padding:9px;min-height:55px}article details{border-top:1px solid #22374d;padding:10px 18px}summary{cursor:pointer;color:#9cd9df}details .row{margin:10px 0}footer{margin-top:32px;color:#95aac1;font-size:13px}#filters{display:flex;gap:6px;flex-wrap:wrap}#filters[hidden]{display:none}#filters select{max-width:100%}
+@media(max-width:680px){main{padding-top:18px}nav{gap:7px}#filters{width:100%}nav input,nav select,.tabs button{font-size:14px;padding:7px 10px}header{padding-bottom:15px}#grid{gap:15px}.intro{padding-top:14px}.row h3{font-size:17px}}
+</style>
+</head>
+<body><main>
+<header><div><small>無盡之戰　/　EW-AUDIT.3.9　　R37</small><h1>3D 模型與貼圖檢視</h1><p>47 個 GLB　·　1 組程式機甲　·　11 關</p></div><a class="go" href="../../../?dev=all&stage=2-1&lang=zh-Hant&look=film&battle=1" target="_blank" rel="noopener">進入精細試玩 ↗</a></header>
+<nav><div class="tabs"><button data-mode="models">模型</button><button data-mode="scenes">場景</button><button data-mode="clips">影片</button></div>
+<div id="filters"><select id="kind" aria-label="分類"><option value="">全部類別</option></select><input id="query" type="search" placeholder="搜尋角色或檔名" aria-label="搜尋"></div></nav>
+<section class="intro"><div class="row"><h2 id="title"></h2><span id="count"></span></div><p class="hint" id="summary"></p><div class="row"><button id="save">匯出檢視紀錄</button><span class="meta" id="status"></span></div></section>
+<div id="grid" aria-live="polite"></div>
+<footer>R37 試玩使用 look=film 與 battle=1。移除這兩個參數可查看預設版。原始 GLB、角色插畫與正式存檔均保留。<br>檢視記錄只存在這台裝置的瀏覽器。匯出 JSON 後傳給製作人即可交付意見。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),grid=$('grid'),store='ew-detail-review-37';
+let reviews={},models=[],mode='models';
+try{reviews=JSON.parse(localStorage.getItem(store))||{}}catch{}
+const stages=['中央車站','反應爐街區','貨櫃港','九首之井','廢棄風車園','雷鼓大廳','輸送帶坡道','大坩堝','觀測迴廊','山海核','鏡淵之底'];
+const scenes=stages.map((name,i)=>{
+ const id=(1+Math.floor(i/2))+'-'+(i%2+1);
+ return {key:id,title:id+'　'+name,group:'場景',pic:i%2?'battle-'+id:'r37-field-'+id,note:i%2?'遊戲內戰鬥截圖。兩側復播同一組輸入，含角色、敵人與環境變化。':'同相機位置拍攝兩版場景，遇敵與特效的時點可能不同。',status:i%2?'戰鬥取樣':'定點觀察'};
+});
+const clips=[
+ {key:'r37-team',title:'六人動作近照',src:'r37-team.mp4',note:'本輪精細模型。使用遊戲骨架檢視器，半速播放跑步、連擊、閃避及技能。'},
+ {key:'r36-stages',title:'前一輪九關戰鬥',src:'../motion/r36-stages.mp4',note:'R36 戰鬥試玩留檔。保留實際介面與相機，20 fps 原速。R37 的模型與場景請看上方分頁。'}
+];
+function state(){let n=Object.values(reviews).filter(x=>x.choice||x.note).length;$('status').textContent='這台裝置已記錄 '+n+' 項'}
+function editable(item,card){
+ let r=reviews[item.key]||{choice:'',note:''},details=document.createElement('details');
+ details.innerHTML='<summary>評定與備註</summary><div class="row"><button>通過</button><button>需要調整</button></div><label>備註<textarea maxlength="2000" placeholder="例如左肩護甲、眼睛或衣領"></textarea></label>';
+ const note=details.querySelector('textarea');note.value=r.note;
+ function write(){
+  reviews[item.key]={...r,title:item.title};try{localStorage.setItem(store,JSON.stringify(reviews));state()}catch{$('status').textContent='儲存空間不足，請立即匯出'}
+  sync();
+ }
+ function sync(){details.querySelector('summary').textContent=(r.choice||'評定')+(r.note?'　已填備註':' 與備註');
+  for(const b of details.querySelectorAll('button'))b.setAttribute('aria-pressed',b.textContent===r.choice)}
+ for(const b of details.querySelectorAll('button'))b.onclick=()=>{r.choice=r.choice===b.textContent?'':b.textContent;write()};
+ note.oninput=()=>{r.note=note.value;write()};sync();card.append(details)
+}
+function draw(){
+ grid.replaceChildren();
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ $('filters').hidden=mode!=='models';
+ const query=$('query').value.toLowerCase().trim();
+ const list=mode==='models'?models.filter(x=>(!$('kind').value||x.group===$('kind').value)&&[x.title,x.key,x.note,x.status].join(' ').toLowerCase().includes(query)):mode==='scenes'?scenes:clips;
+ $('title').textContent={models:'模型近照與原檔盤點',scenes:'十一關遊戲畫面',clips:'動作對照影片'}[mode];
+ $('summary').textContent={models:'點圖可看原尺寸。面數取自模型渲染或 GLB，色圖尺寸為原件最大邊。人物與敵獸同光線比對，臉和手仍有簡化。遠景檔與舊資產另列。',scenes:'建築加入實體倒角與飾件，按區域補上金屬、石材與木紋。每關展示一處，點選試玩可進入該關。',clips:'影片在 Chromium 的 WebGL 環境中取樣，沒有插幀。實體手機的持續幀率尚待量測。'}[mode];
+ $('count').textContent=list.length+' 項';
+ for(const item of list){
+  const {key,title,pic,note,status,after,before,size}=item;
+  const card=document.createElement('article');
+  const head='<div class="row"><h3>'+title+'</h3><span class="tag">'+(status||'MP4')+'</span></div>';
+  const media=item.src?'<video controls playsinline preload="metadata" src="'+item.src+'"></video>':pic?'<div class="line"><span>調整前</span><span class="tag">精細試玩</span></div><a href="pairs/'+pic+'.webp" target="_blank" rel="noopener"><img loading="lazy" alt="'+title+'前後對照" src="pairs/'+pic+'.webp"></a>':'';
+  let info=mode==='scenes'?'<a href="../../../?dev=all&stage='+key+'&lang=zh-Hant&look=film&battle=1" target="_blank" rel="noopener">試玩這一關 ↗</a>':item.src?'<a href="'+item.src+'" download>下載影片 ↓</a>':'<span class="meta">'+key+(key==='enemy08'?' · 程式模型':'.glb')+'<br>'+before.toLocaleString()+(after?' → '+after.toLocaleString():'')+' 面'+(size?' · 色圖 '+size+' px':'')+'</span>';
+  card.innerHTML=head+media+'<div>'+(key==='pickup-shard'?'<a href="pairs/shard-front.webp" target="_blank" rel="noopener">正面對照 ↗</a> · <a href="pairs/mirror-game.png" target="_blank" rel="noopener">實戰尺寸 ↗</a> · <a href="../../../assets/runtime/pic/chapters/mirror_platform.webp" target="_blank" rel="noopener">倒影來源 ↗</a><br>':'')+info+'<p>'+note+'</p></div>';
+  editable(item,card);grid.append(card);
+ }
+}
+$('save').onclick=()=>{
+ const items=Object.fromEntries(Object.entries(reviews).filter(([,x])=>x.note||x.choice));
+ const url=URL.createObjectURL(new Blob([JSON.stringify({version:'r37',items},null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='EW-3D-review-r37.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;draw();window.scrollTo(0,0)});
+$('query').oninput=draw;$('kind').onchange=draw;
+fetch('inventory.json').then(r=>r.json()).then(rows=>{
+ models=rows;for(const group of new Set(rows.map(x=>x.group)))$('kind').add(new Option(group,group));
+ draw();state();
+}).catch(()=>{$('title').textContent='盤點清單讀取失敗，請重新整理。'});
+</script></body></html>

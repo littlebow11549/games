@@ -1,3 +1,4 @@
+import { useBattleFoe } from './rig-policy.js';
 // Keep skinned trim independent of room geometry. Sample in rest coordinates,
 // so the pattern follows the articulated shield and the folded sash.
 import { auditSource } from './terrain-art.js';
@@ -24,7 +25,7 @@ const trim = {
   Shield_SilverFrame:'steel', Shield_CyanTrim:'jade'
 };
 export async function finishTrim(root) {
-  if(!auditOn()) return;
+  if(!auditOn() && !useBattleFoe()) return;
   const materials=new Map();
   root.traverse(o=>{
     const source=o.material, role=trim[source?.name];

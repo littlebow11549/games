@@ -1,3 +1,4 @@
+import { carvedScene } from './scene-carving.js';
 // EW-AUDIT.5. Only the candidate installs the pass. No new draw calls or
 // collision meshes. Material variants, textures and listeners belong to a stage.
 import * as THREE from 'three';
@@ -256,8 +257,14 @@ export function detailMaterial(source,role,canvas,strength=.22) {
 export function installSceneAudit(stage,read) {
   const tiles=new Map(), originals=new Map(), variants=new Map(), entries=[], events=[];
   const expected=auditTiles(stage.id);
+  const battle=carvedScene()&&!auditOn();
   function visit(mesh,late=false) {
     if (!mesh.isMesh || originals.has(mesh)) return;
+    if (battle) {
+      // These separate GLB owners install their own maps. Never clone live
+      // action and pickup materials into the scenery pass.
+      for(let p=mesh;p;p=p.parent)if(stormProp.test(p.name)||/^(prop_echostele|BoathouseFishingBoat|Pickup)/.test(p.name))return;
+    }
     const source=mesh.material;
     const materials=[].concat(source).map(mat=>{
       const role=surfaceRole(stage.id,mesh,mat), type=treatment(stage.id,mesh,mat,role);
@@ -277,6 +284,7 @@ export function installSceneAudit(stage,read) {
       entries.push({mesh,mat:actual,role:actual===mat?'':role,type,late});
       return actual;
     });
+    if (battle && materials.every((m,i)=>m===(Array.isArray(source)?source[i]:source)))return;
     originals.set(mesh,source);
     mesh.material=Array.isArray(source)?materials:materials[0];
   }

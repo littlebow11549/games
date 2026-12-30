@@ -959,3 +959,7 @@ User authorized default for three target rooms only. 20261227ar107v2; rollback s
 
 ### EW-AUDIT.3.8D　全關戰鬥試玩與動作銜接　2026-12-30
 使用者指定延伸至其餘九關、全隊與敵獸。原版 9df67c9c 的 r35b，候選雙開關 look=film&battle=1。依 LIB-01 查 M24、M25、M26 與 VIS02 材質檢查、E47 連續中斷、E53 戰鬥採樣。保留插畫、操作、判定和正式外觀，不做配音、水花、物理或付費建模。release/ew-four 中央統籌特效、錄影及版本，ew_scene10 調整九關場景，ew_motion10 優化六名角色的出招與銜接，ew_beasts10 處理敵獸動態。先以原遊戲鏡頭和相同輸入比較，分開記錄重播與原時鐘，再交獨立驗收。
+
+### EW-AUDIT.3.9　模型與貼圖盤點及精細試玩　2026-12-30
+
+沿用雙開關。由 ew_cast11 負責六人、盾槍，ew_scene10 處理十一關支座與材質，ew_beasts10 做敵獸與原高模投射，中央負責 AR-061 原件、道具、人物、變身整合、比對及檢視台。E53、VIS-01、AR-061、LIB-01 收件 M73。世界碎片依熊隊長最新指示移除自訂星盤，改回 dd8d923c 原薄鏡片網格，倒影試樣待確認。[工作記錄](../docs/handoffs/ew-audit-r11/README.md)

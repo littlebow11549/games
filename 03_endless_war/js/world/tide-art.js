@@ -1,3 +1,4 @@
+import { carveBeast } from './beast-detail.js';
 import { finishCast } from './cinematic.js';
 import { reviewScenery } from './review-scenery.js';
 import { shoreRelief } from './city-props.js';
@@ -237,6 +238,7 @@ export function installTideArt(sys) {
         return null;
       }
       model.name='MazeXiangliu3D';
+      carveBeast(model,'xiangliu');
       finishCast(model,'xiangliu');
       model.scale.setScalar(scale);
       model.position.set(-center.x*scale,.04-bounds.min.y*scale,-center.z*scale);

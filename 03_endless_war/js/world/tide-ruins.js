@@ -1,3 +1,4 @@
+import { refineProp } from './prop-detail.js';
 // Turned stone, chased bronze, lamps and timberwork. Instances never enter the collision map.
 import * as THREE from 'three';
 import { SCREEN } from '../combat/screen-light.js';
@@ -381,6 +382,7 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
         scene.scale.setScalar(scale);
         scene.traverse(o=>{ if(o.isMesh) {
           o.receiveShadow=true; o.castShadow=false;
+          refineProp(o,'boat');
           keep(o.geometry); keep(o.material);
         } });
         root.add(scene);

@@ -144,3 +144,11 @@ Chromium 桌面及 390 像素視窗，搜尋、篩選、放大、翻頁、備註
 
 
 接手無盡之戰 EW-AUDIT.3.8D。先 fetch 預設分支，讀 AGENTS.md、game-library/README.md、docs/HANDOFF.md 及 docs/handoffs/ew-audit-r10/README.md。用雙開關試玩與預設比較，優先在真機驗證 3-2 和六人急轉。保留插畫與正式預設，不加水花、物理或配音，不扣點。
+
+## EW-AUDIT.3.9 r37
+
+[模型與貼圖盤點、六人影片、十一關及原版鏡片比對](ew-audit-r11/README.md)。精細版保留雙開關。AR-061 原始薄鏡片造型不變，倒影待核對。
+
+## 貼到新對話
+
+接手 EW-AUDIT.3.9。先 fetch 預設分支並讀共用庫和 ew-audit-r11，核對世界碎片原稿、檢視台回饋和手機效能，保留插畫及正式預設。

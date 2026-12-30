@@ -1,0 +1,146 @@
+{
+  "pickup-loot": [
+    {
+      "tri": 1490,
+      "draws": 1,
+      "detail": 0,
+      "bent": 0,
+      "texels": 0
+    },
+    {
+      "tri": 1490,
+      "draws": 1,
+      "detail": 1,
+      "bent": 0,
+      "texels": 1048576
+    }
+  ],
+  "pickup-supply": [
+    {
+      "tri": 1479,
+      "draws": 1,
+      "detail": 0,
+      "bent": 0,
+      "texels": 0
+    },
+    {
+      "tri": 1479,
+      "draws": 1,
+      "detail": 1,
+      "bent": 0,
+      "texels": 1048576
+    }
+  ],
+  "pickup-shard": [
+    {
+      "tri": 1482,
+      "draws": 1,
+      "detail": 0,
+      "bent": 0,
+      "texels": 0
+    },
+    {
+      "tri": 1482,
+      "draws": 1,
+      "detail": 1,
+      "bent": 0,
+      "texels": 1048576
+    }
+  ],
+  "prop_echostele": [
+    {
+      "tri": 2544,
+      "draws": 1,
+      "detail": 0,
+      "bent": 0,
+      "texels": 0
+    },
+    {
+      "tri": 10176,
+      "draws": 1,
+      "detail": 1,
+      "bent": 895,
+      "texels": 1048576
+    }
+  ],
+  "prop_stormguardian": [
+    {
+      "tri": 2980,
+      "draws": 1,
+      "detail": 0,
+      "bent": 0,
+      "texels": 0
+    },
+    {
+      "tri": 11920,
+      "draws": 1,
+      "detail": 1,
+      "bent": 1477,
+      "texels": 1048576
+    }
+  ],
+  "prop_stormtrain_head": [
+    {
+      "tri": 3104,
+      "draws": 1,
+      "detail": 0,
+      "bent": 0,
+      "texels": 0
+    },
+    {
+      "tri": 12416,
+      "draws": 1,
+      "detail": 1,
+      "bent": 1557,
+      "texels": 1048576
+    }
+  ],
+  "prop_stormtrain_car": [
+    {
+      "tri": 2354,
+      "draws": 1,
+      "detail": 0,
+      "bent": 0,
+      "texels": 0
+    },
+    {
+      "tri": 9416,
+      "draws": 1,
+      "detail": 1,
+      "bent": 1193,
+      "texels": 1048576
+    }
+  ],
+  "boathouse-fishing-boat-tripo-v2": [
+    {
+      "tri": 8850,
+      "draws": 1,
+      "detail": 0,
+      "bent": 0,
+      "texels": 0
+    },
+    {
+      "tri": 8850,
+      "draws": 1,
+      "detail": 1,
+      "bent": 0,
+      "texels": 1048576
+    }
+  ],
+  "prop_nestcore": [
+    {
+      "tri": 8161,
+      "draws": 2,
+      "detail": 0,
+      "bent": 0,
+      "texels": 0
+    },
+    {
+      "tri": 8161,
+      "draws": 2,
+      "detail": 1,
+      "bent": 0,
+      "texels": 1048576
+    }
+  ]
+}
