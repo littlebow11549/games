@@ -1,4 +1,4 @@
-# 巔峰極限 · SL03／AR-SL02
+# 巔峰極限 · SL05、SL06／AR-SL02
 
 使用者要求完成後從 CMS 的 Event 與遊戲中心都能玩。中央交總監指派④美術的六槽上架套圖、⑩介面的三語選單及連結、⑫獨立檢查的跨站遊玩，由 Codex 逐段承辦。基準與素材規格見 [AR-SL02](../art-requests/2026-12-30_summit-limit.md)。已讀共用技能庫與遊戲庫的 N01、N03、N04、N16、E56、AR-063、AR-064 及 VIS-01，以直式觸控畫面優先。遊戲中心僅承接上架，對照 CMS 原創角色和三語標題，沒有新增獨立遊戲目錄。保留同期 AR-SH16、SR-14 和 BG-07.1。
 
@@ -21,6 +21,14 @@
 - [繁中直達](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant) 可固定此款首圖，無參數首頁會輪播。繁英日 × 360、390、820、1440 寬均核對主圖、字標、收藏與連結，390 的三語和 1440 繁中另點進遊戲。日文收藏卡、動作和休閒篩選另驗。未使用實體手機。
 - SL03、SL03.1 依玩家「爬得越高。風雪要越大」「滑入冰塊時要有音效」由共用 [CMS 遊戲 753f763](https://github.com/mootech-asia/cms_system/tree/753f763/event/20261230_summit_limit) 實作。上線路徑沿用，不另製作分叉。由 [CMS Pages](https://github.com/mootech-asia/cms_system/actions/runs/52679523904) 發版。保留語系、提示音開關、兩站入口與原先玩法。驗收時手指橫滑過五個發光格，不要點選，聽一次一格，點一下才會攀登。依站穩高度檢查山風、斜向飄雪、降動態和重玩重設。
 
+## SL05、SL06 · 天氣改變實際落點後的入口驗收
+
+玩家要求「遊戲中心也要有」「暴風雪分左右。都是隨機事件。要在遊戲說明標注」。首頁和收藏使用同一支 CMS 活動。共用版本會把雪豹吹到左或右一格，雪崩會從已站穩的位置退一層。不可再假定探路後點第一個可點格一定能收取。中央交總監指定③工程的入口測試分支更新 `tools/qa/summit-limit.py`，⑬以首頁和收藏的跨站試玩獨立複核，⑭沿原分支交接，Codex 分段承辦。現有 GC-13.2 縮圖和主圖不動。沒有新增公開開關。
+
+本次驗收依 skill-library eef3211、收件庫 G02 與 M56 的公開首頁三語實玩方式，已查 game-engineering、game-qa、central-release。採 scene-review、threejs-qa-release 的實際輸入、截圖、紀錄和遊玩檢查，使用既有 Playwright 跑 2D 跨站活動。沒有變更引擎或美術。以 390、1440、360、820 四種寬度核對三語字標、縮圖、主按鈕、收藏和連結。從 390 三語與 1440 繁中開啟遊戲，經說明、探路、隨機事件及第一次收取，確認 120 金幣。雪崩留在營地時檢查餘額和探路，再重新出發。
+
+[CMS f0583ffe](https://github.com/mootech-asia/cms_system/commit/f0583ffe77156df8b8227ac89c3def02f503cd26) 已隨 408b4652 推往 main。本機三語 × 四種寬度共 12 組入口驗證通過，主按鈕三語及桌面收藏繁中各跑到收取，未見頁面或網路錯誤。`python3 tools/check_assets.py` 與 `node tools/gate/department-skills.mjs --check` 通過。遊戲中心正式站沿用原本的上架頁，發布後須再跑公開入口。未使用實體手機。
+
 ## 貼到新對話
 
-請接手《巔峰極限》SL03／AR-SL02。先讀 littlebow11549/games 的 claude/fervent-ride-4h0vjm 分支 docs/handoffs/2026-12-30-summit-limit.md，再查 mootech-asia/cms_system 的 main 分支 event/20261230_summit_limit。遊戲中心 c9712906 已驗入口，遊戲本體含 753f763 的七層風雪與滑入音效。保留全 2D 直式、兔比式全身攀登動畫、圓體、成年嚮導和移除分享鍵的決定。先核對玩家回饋與實機，玩家明說 OK 後再做新作私有備份。
+請以中央整合與驗收角色接手《巔峰極限》SL05、SL06／AR-SL02。先讀 littlebow11549/games 的 claude/fervent-ride-4h0vjm 分支 docs/handoffs/2026-12-30-summit-limit.md，再查 mootech-asia/cms_system 的 main 分支 event/20261230_summit_limit。遊戲中心與 CMS Events 共用直式 2D 版本。保留左右隨機吹偏一格、雪崩退回一層、日光飛鳥及置中提示。以雙站實際入口重驗，不改其他遊戲。實機手感及配音待玩家確認。新活動整包備份等玩家明確 OK。

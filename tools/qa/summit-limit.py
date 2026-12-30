@@ -48,6 +48,8 @@ with sync_playwright() as pw:
     page.locator('[data-filter=all]').click()
     page.evaluate('window.scrollTo(0,0)')
    if w==390 or (w==1440 and suf=='zh'):
+    # Cover both the featured play button and the collection link.
+    if w==1440:area=page.locator('[data-game-id=summit-limit] a')
     with page.expect_popup() as other:
      area.click()
     game=other.value
@@ -55,14 +57,38 @@ with sync_playwright() as pw:
     assert game.title()==title,(game.title(),title)
     assert game.locator('#btnShare').count()==0
     game.wait_for_selector('#stage.equipped')
+    game.locator('#help').click()
+    assert game.locator('.event-rule').count()==2
+    game.locator('.forecast summary').click()
+    assert game.locator('.forecast tbody tr').count()==7
+    assert game.locator('.forecast tbody tr').last.locator('td').all_inner_texts()==['20%','12%','12%','56%']
+    game.locator('#close').click()
+    coins=lambda:int(game.locator('#coins').inner_text().replace(',',''))
+    before=coins()
     game.locator('#action').click()
     game.wait_for_selector('.current .ice:enabled')
+    assert coins()==before-100
     game.locator('#secondary').click()
-    game.locator('.current .ice:enabled').first.click()
+    # On Easy the single trap is visible after scouting. Pick a distant edge
+    # so both it and its inward neighbor are safe. A slide can still cancel
+    # this attempt. Keep the real draw and check that it never charges twice.
+    trap=game.locator('.current .trap:disabled').evaluate('el=>el.cellIndex')
+    origin=0 if trap>1 else 4
+    for _ in range(12):
+        game.locator('.current .ice').nth(origin).click()
+        game.locator('.current .ice:enabled').first.wait_for()
+        if game.locator('#action.collect:enabled').count():
+            break
+        assert coins()==before-100
+        assert game.locator('#gauge b').inner_text()=='0 / 7'
+        assert game.locator('.current .trap:disabled').evaluate('el=>el.cellIndex')==trap
+    assert game.locator('#gauge b').inner_text()=='1 / 7'
+    assert abs(game.locator('.visited').evaluate('el=>el.cellIndex')-origin)<=1
     game.locator('#action.collect').wait_for()
     game.locator('#action').click()
     game.wait_for_selector('dialog[open] .big')
     assert game.locator('dialog[open] .big').inner_text().strip()=='120'
+    assert coins()==before+20
     game.close()
    print(suf,w,title,'PASS',flush=True)
   page.locator('#rail button').nth(1).click()
