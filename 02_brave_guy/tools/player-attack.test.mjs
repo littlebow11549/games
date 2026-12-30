@@ -54,6 +54,7 @@ for(const role of roles) {
 // Measure posed edge length relative to bind length, not motion of the root.
 // These previously pulled the cuff out of the hip or the hair out of the arm.
 for(const [role,state,limit,npc] of [
+  ['incubus_final','attack2',.03],['nightmare','talk',.035],
   ['incubus','wave',.03],['hell','skill3',.045],['qian_manager','officeSummon',.042],
   ['lan_school','skill1',.05],['lan_manager','officeWhistle',.06],
   ['kabanKing','kabanSlam',.045],['kaban','attack',.07],

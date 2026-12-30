@@ -201,18 +201,20 @@ PR74合併aa88dfa07799834b750c546b0aae94b175672355；全站後續部署519167139
 <a id="bg-06"></a>
 ## BG-06 五套走路與攻擊、逐角拉伸檢查（2026-12-30）
 
-中央、總監、game-character 承辦 Codex，game-qa 由 review 獨立複核。玩家指定五角色各自設計走路、攻擊，走跑自然轉招，逐模型查拉扯，直接更新正式並給全關入口。分支 codex/brave-attack-live，基準 5b38e16，遊戲 02_brave_guy，版本 20261230attack2。依 PLAN 及 LIB-01 調用 E30 步態與 E47 中斷混合，已同步[共用方法 bbf79e8](https://github.com/littlebow11549/skill-library/blob/bbf79e81eb6ece4edc3a6a6f1bf331ddd94e342b/notes/games/handoffs/2026-12-26-interrupted-animation-blends.md)與逐作紀錄。沿用既有角色 GLB、貼圖與音效，無新增原件或媒體缺件。
+中央、總監、game-character 承辦 Codex，game-qa 由 review 獨立複核。玩家指定五角色各自設計走路、攻擊，走跑自然轉招，逐模型查拉扯，直接更新正式並給全關入口。分支 codex/brave-attack-live，基準 5b38e16，遊戲 02_brave_guy，版本 20261230attack3。依 PLAN 及 LIB-01 調用 E30 步態與 E47 中斷混合，已同步[共用方法 bbf79e8](https://github.com/littlebow11549/skill-library/blob/bbf79e81eb6ece4edc3a6a6f1bf331ddd94e342b/notes/games/handoffs/2026-12-26-interrupted-animation-blends.md)與逐作紀錄。沿用既有角色 GLB、貼圖與音效，無新增原件或媒體缺件。
 
 - js/player-stride.js、player-attack.js、protagonist-punch.js、punch-arm-path.js、motion-transition.js、visuals.js。學生小快步直拳、上班族穩步轉肩勾拳、勇氣闊步沉身重拳、惡夢低身交替速拳、小天使輕步雙手施法。出招時保留離場步相，手比腳提早完成銜接。保留移速、攻擊判定、戰鬥時鐘與關卡規則。index、play、motion-review 及 js/main.js、motion-review.js 同步刷新入口。
 - js/player-skin.js、skin-seams.js。袖口、手腕、衣襬、髮尾、英靈翼根、龍爪及部分敵人衣物在幾何副本上修正。假森及假忙森拆開手套與褲側並補內面，沿用原圖色塊。1-4 惡夢首領沿用原攻擊軌並獨立套用手套修正。近看補面邊緣仍可能有小折角，換 GLB 須重驗權重、分界與貼圖。
 - [逐角彙總](2026-12-30-BG-06-roles.csv) · [逐動作數值](2026-12-30-BG-06-details.csv)。遊戲目錄執行 `node tools/check-motion-mesh.mjs`，另以 `NPC=1 node tools/check-motion-mesh.mjs nightmare` 測共模首領。31 種角色 308 段，各取 25 相，另 1-4 首領 15 段。最大額外邊長相對身高 30.066% 降到 9.442%（幹譙龍 skill3），超過一成 30 段降到 0。這是極端拉伸篩查，未涵蓋所有視角與相鄰取樣間的短暫穿模。
-- game-qa 獨立量測 2,089 次切換及全 308 段。覆核同鏡走跑、出拳與手套補面。檢視器強制在小天使 skill2 中途切 hit 時手部移動仍快，正常戰鬥不會強制切換。新增 tools/player-attack.test.mjs，遊戲全套 450/450 通過。gate 03～12 自動通過，01、02、13、14 無自動檢查，依本工單、同鏡比較、獨立 QA 和部署回讀分別核實。
-- [全 16 關](https://littlebow11549.github.io/games/02_brave_guy/?dev=all&previewStage=all&v=20261230attack2) · [動作逐格檢視](https://littlebow11549.github.io/games/02_brave_guy/motion-review.html?role=nightmare&action=attack2&view=side&v=20261230attack2)。本機手機視窗已驗全關、五套步態轉攻擊、一般存檔隔離。
+- game-qa 獨立量測 2,089 次切換及全 308 段。覆核同鏡走跑、出拳與手套補面。檢視器強制在小天使 skill2 中途切 hit 時手部移動仍快，正常戰鬥不會強制切換。新增 tools/player-attack.test.mjs，遊戲全套 452/452 通過。gate 03～12 自動通過，01、02、13、14 無自動檢查，依本工單、同鏡比較、獨立 QA 和部署回讀分別核實。
+- [全 16 關](https://littlebow11549.github.io/games/02_brave_guy/?dev=all&previewStage=all&v=20261230attack3) · [動作逐格檢視](https://littlebow11549.github.io/games/02_brave_guy/motion-review.html?role=nightmare&action=attack2&view=side&v=20261230attack3)。本機手機視窗已驗全關、五套步態轉攻擊、一般存檔隔離。
 
 追加正面複查。首批 8ec39bb 已由 3447d0e 與道具更新合併，保留其動作無關修改。對 31 角各取拉伸最高的姿勢，再以正面慢放複核抬手、跑步及技能。夢魘超人手指、地獄超人褲側、錢經理裙側與文件、加班鬼及王的手套、藍教頭及藍經理衣袖有連片拉扯。按連通區清除跨肢權重，補足手套與服裝共用的內面。工具加記超過身高 2% 的邊數，複測未超過 10% 的連片變形。game-qa 再驗 NPC，局部動作有小幅增長，已重新調校並複看。加班鬼王普攻峰值 4.46%，極近看袖底與文件仍有小折角。新增 7 項回歸測試。已同步[共用庫 d8d0b82](https://github.com/littlebow11549/skill-library/commit/d8d0b829ef6c9a5df4fbb5b0176a91283d3e706f)。
+
+側面檢查 31 角各自連片變形較多的姿勢。bfb5a71 之後另修最終型態夢魘超人出拳時手套、披風受腿部牽拉，披風下兩片改由圍巾骨帶動，並補惡夢超人對話與受擊時的手套。兩角再驗 34 段，峰值分別降至 2.341% 與 3.429%。同一版新增兩項回歸測試，保留 4-1 直接打王。
 
 BG-06 ████████░░ 80%（8/10），待部署回讀及實體手機複驗。
 
 ### 貼到新對話
 
-請接手《勇氣超人》BG-06 角色動作 QA，先讀預設分支 AGENTS.md、game-library/README.md、最新交接與 BG-06。工作分支 codex/brave-attack-live，20261230attack2 已實裝，續驗正式站和實體手機。
+請接手《勇氣超人》BG-06 角色動作 QA，先讀預設分支 AGENTS.md、game-library/README.md、最新交接與 BG-06。工作分支 codex/brave-attack-live，20261230attack3 已實裝，續驗正式站和實體手機。

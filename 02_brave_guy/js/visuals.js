@@ -1,11 +1,11 @@
-import {offensiveMove, strikeWindow, carryStep, finishStrike} from './player-attack.js?v=20261230attack2';
+import {offensiveMove, strikeWindow, carryStep, finishStrike} from './player-attack.js?v=20261230attack3';
 import {companionClip} from './companion-motion.js?v=20261226assist1';
-import {PoseTransition,useNewMotion} from './motion-transition.js?v=20261230attack2';
+import {PoseTransition,useNewMotion} from './motion-transition.js?v=20261230attack3';
 import {polishActorClip,motionTransitionSeconds} from './motion-polish.js?v=20261226motion2';
 const MOTION_V2=typeof location!=='undefined'&&useNewMotion(location.search);
 import {createEnemyFooting} from './enemy-footing.js?v=20261226duo';
-import {buildPlayerStride} from './player-stride.js?v=20261230attack2';
-import {prepareStrideSkin,fitCostume} from './player-skin.js?v=20261230attack2';
+import {buildPlayerStride} from './player-stride.js?v=20261230attack3';
+import {prepareStrideSkin,fitCostume} from './player-skin.js?v=20261230attack3';
 // Keep the original comparison URL working for reviewers of the approved build.
 export function usePlayerStride(search = '') {
   return useNewMotion(search) && !['old','current'].includes(new URLSearchParams(search).get('gait'));
@@ -15,7 +15,7 @@ import {buildPlayerGait} from './player-gait.js?v=20261226duo';
 import {performances,performanceClip} from './actor-performance.js?v=20261226duo';
 import {ActorInk} from './actor-ink.js?v=20261226duo';
 import {combatClip,hasAttackVariant} from './combat-motion.js?v=20261226duo';
-import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261230attack2';
+import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261230attack3';
 import { buildJiamangPan } from './jiasen-motion.js?v=20261226duo';
 import { buildFolaidiBed } from './folaidi-motion.js?v=20261226duo';
 import {applyBraveToon} from './stage-art/brave-toon.js';
@@ -926,7 +926,8 @@ export class GltfVisual extends ImpactVisual {
     else if (this.current && this.current !== next && state==='spawn')this.current.stop();
     else if (this.current && this.current !== next) next.crossFadeFrom(this.current, this.kind==='brave' && ['dodge','skill1','skill2','skill3','ult','hit','transformArrival','burst'].includes(state) ? Math.min(0.05,dur*0.2) : 0.1, false);
     next.play();
-    this.transitionSkin(strike ? 1 : 0);
+    const gesture=this.strikeStyle && this.kind==='nightmare' && (state==='talk' || state==='hit');
+    this.transitionSkin(strike || gesture ? 1 : 0);
     this.current = next;
   }
 

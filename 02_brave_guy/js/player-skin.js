@@ -1,4 +1,4 @@
-import {relaxBand,freeGloves} from './skin-seams.js?v=20261230attack2';
+import {relaxBand,freeGloves} from './skin-seams.js?v=20261230attack3';
 // On these four bind poses the hands rest against clothing. Some vertices have
 // weights from both surfaces. Separate the two sleeves below the elbows before
 // normalizing their weights. Never edit the GLB or the geometry used by an NPC.
@@ -322,13 +322,22 @@ export function prepareStrideSkin(T, model, kind, box) {
 // A distributed stretch across dozens of small faces can evade a peak-edge
 // test. Remove thigh influences from physically separate gloves (and vice
 // versa) even for characters whose animation does not exceed the threshold.
-const cuffs={incubus:.60,hell:.59,
+const cuffs={incubus_final:.59,incubus:.60,hell:.59,
   lan_manager:.58,lan_school:.52,qian_manager:.53};
 function cleanCuffs(T,mesh,copy,box,kind) {
-  const {large,side}=regions(T,{geometry:copy,skeleton:mesh.skeleton,matrixWorld:mesh.matrixWorld},box,cuffs[kind],.28);
+  const {large,side}=regions(T,{geometry:copy,skeleton:mesh.skeleton,matrixWorld:mesh.matrixWorld},box,cuffs[kind],kind==='incubus_final'?.05:.28);
   const {skinIndex:j,skinWeight:w}=copy.attributes;
   const hips=mesh.skeleton.bones.findIndex(b=>b.name==='Hips');
+  const scarf=kind==='incubus_final' ? mesh.skeleton.bones.findIndex(b=>b.name==='Scarf') : -1;
+  const point=new T.Vector3();
   for(const group of large){
+    // Two loose tails sit behind the armour and run almost to the boots.
+    // Keep their full length on the scarf joint instead of the moving thigh.
+    if(scarf>=0 && group.vertices.every(i=>
+      point.fromBufferAttribute(copy.attributes.position,i).applyMatrix4(mesh.matrixWorld).z<0)){
+      for(const i of group.vertices){j.setXYZW(i,scarf,0,0,0);w.setXYZW(i,1,0,0,0);}
+      continue;
+    }
     const ratio=group.weight/group.vertices.length;
     const arm=Math.abs(ratio)>.45?Math.sign(ratio):0;
     const fallback=arm?mesh.skeleton.bones.findIndex((b,k)=>side[k]===arm && /Hand$/.test(b.name)):hips;
@@ -345,7 +354,7 @@ function cleanCuffs(T,mesh,copy,box,kind) {
   }
 }
 const bands={
-  qian_manager:[.32,.65,6],incubus:[.35,.68,6],
+  incubus_final:[.32,.69,13],qian_manager:[.32,.65,6],incubus:[.35,.68,6],
   jiasen:[.30,.67,12], jiamang:[.30,.67,12], kaban:[.29,.64,6], kabanKing:[.29,.64,12],
   folaidi:[.29,.63,9], angel:[.30,.90,9],
   student_spirit:[.35,.87,5], brave_spirit:[.35,.87,5],
