@@ -7,6 +7,7 @@ import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stag
 import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261226duo';
 import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226duo';
 import {traceOutline} from './outline.js?v=20261226duo';
+import {leafyTree,sprigTexture} from './leafy-tree.js?v=20261230tree1';
 import {canopy,rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
 import {toneOf,shared,resetShared,setMood,setLamps,setDusk,setRoom,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261229view2';
 import {backing,buildRoom,surfaceTexture} from './eye-room.js?v=20261229view2';
@@ -21,6 +22,7 @@ import {loadSceneArt,selectPropArt} from './scene-art-v2.js?v=20261229view2';
 import {dressSceneAtmosphere} from './scene-atmosphere-v2.js?v=20261229view2';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
+const TREE_TRIAL=new URLSearchParams(location.search).get('tree')==='new';
 const PI=Math.PI,DAIS=.24;
 import {loadTreasury,dressTreasury,mirrorFloor,haloMaterial,calmBrass,brassTrim,buildCounter,buildStrongbox,BUILT_COUNTER,BUILT_STRONGBOX} from './treasury.js?v=20261229view2';
 import {litFloor,sunShafts,backWash,beamCone,lampCells} from './room-light.js?v=20261229view2';
@@ -490,5 +492,11 @@ function dressYard({sceneArt,detailArt,root,arenas,start,ponds,add,keep,own,rect
   for(const g of[ct.trunk,ct.top,gt.trunk,gt.top])keep(g);
   // An ancient tree is a model of trunk and branches; its crown is made of the same leaves as the wood around it.
   const old=props.filter(p=>p.crown);if(old.length)put('Ancient crown',keep(canopy(21,'leaf',[[0,7.0,0,1.5],[1.7,6.3,.5,1.15],[-1.6,6.4,-.5,1.15],[.4,6.2,-1.7,1.1],[-.5,6.1,1.7,1.1]],11,1.05)),leaf,old.map(p=>[p.x,p.z,p.yaw||0,p.h/7,DAIS]));
+  // ?tree=new swaps the greens nearest the start for the trial tree; without it nothing changes.
+  if(TREE_TRIAL&&greens.length){
+    const near=greens.reduce((m,g,i)=>{const d=Math.hypot(g[0]-(start?.x||0),g[1]-(start?.z||0));return d<m[1]?[i,d]:m;},[0,1e9])[0],one=greens.splice(near,1),lt=leafyTree(low?520:1000);
+    const art=keep(sprigTexture());keep(lt.trunk);keep(lt.top);
+    put('Trial trunk',lt.trunk,bark,one);put('Trial leaves',lt.top,keep(propMaterial(art,{card:true,tone:theme.atmo?.leaf})),one);
+  }
   put('Cherry trunks',ct.trunk,bark,cherries);put('Cherry blossom',ct.top,leaf,cherries);put('Tree trunks',gt.trunk,bark,greens);put('Tree leaves',gt.top,leaf,greens);
 }
