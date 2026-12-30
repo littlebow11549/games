@@ -48,18 +48,19 @@ export function openStudio(renderer,room,id,settings,fitted=false){
   const focus=new T.Vector3(),center=new T.Vector3(),dir=new T.Vector3();
   const screenX=new T.Vector3(),screenY=new T.Vector3(),v=new T.Vector3();
   const box=new T.Box3(), hull=[];
-  let portion=1,elapsed=0;
+  let portion=1,elapsed=0,frameWidth=1,frameHeight=1;
   const selector=room.querySelector('#motion');
   scene.add(sky,new T.HemisphereLight(0xd3e4ff,0xffd3ab,1.49),key,rim,actor.root);
   renderer.shadowMap.enabled=false;
   function resize(){
-    const w=innerWidth,h=innerHeight,rect=zone.getBoundingClientRect();
+    const {width:w,height:h,top}=renderer.domElement.getBoundingClientRect(),rect=zone.getBoundingClientRect();
+    frameWidth=w;frameHeight=h;
     if(!w||!h||rect.height<1)return;
     const pixelRatio=Math.min(devicePixelRatio,2,Math.sqrt(1620000/(w*h)));
     renderer.setDrawingBufferSize(w,h,pixelRatio);
     cam.aspect=w/h;
     portion=Math.min(.86,rect.height/h);
-    cam.setViewOffset(w,h,0,(h-rect.bottom-rect.top)*.5,w,h);
+    cam.setViewOffset(w,h,0,(h+2*top-rect.bottom-rect.top)*.5,w,h);
     sky.material.uniforms.aspect.value=w/h;
     instant=fit=true;pan=null;
     request();
@@ -161,7 +162,7 @@ export function openStudio(renderer,room,id,settings,fitted=false){
   },{signal});
   zone.addEventListener('pointermove',e=>{
     if(e.pointerId!==pan?.id)return;
-    orbit((e.clientX-pan.x)*5.45/Math.min(innerWidth,innerHeight*1.21),(e.clientY-pan.y)*2/innerHeight);
+    orbit((e.clientX-pan.x)*5.45/Math.min(frameWidth,frameHeight*1.21),(e.clientY-pan.y)*2/frameHeight);
     pan.x=e.clientX;pan.y=e.clientY;
   },{signal});
   zone.addEventListener('lostpointercapture',e=>{if(pan?.id===e.pointerId)pan=null;},{signal});

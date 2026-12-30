@@ -111,8 +111,9 @@ export class Hud{
   }
   resize(){
     // Transparent streaks need no supersampled full-size canvas on a tablet.
-    const scale=Math.min(1,1280/innerWidth,Math.sqrt(620000/(innerWidth*innerHeight)));
-    const canvas=this.ui.pressure,w=Math.round(innerWidth*scale),h=Math.round(innerHeight*scale);
+    const {width,height}=this.root.parentElement.getBoundingClientRect();
+    const scale=Math.min(1,1280/width,Math.sqrt(620000/(width*height)));
+    const canvas=this.ui.pressure,w=Math.round(width*scale),h=Math.round(height*scale);
     if(canvas.width!==w)canvas.width=w;
     if(canvas.height!==h)canvas.height=h;
   }

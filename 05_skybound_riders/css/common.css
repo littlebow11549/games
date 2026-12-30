@@ -4,12 +4,12 @@
 :root{
  --deep:#08111c;--white:#f8fbff;--soft:#c6d7e7;--edge:#a6c7ea38;--panel:#102133ed;
  --amber:#ffb265;--flare:#ff662c;--gold:#ffd494;--orange:#ff8b45;--blue:#58daef;--red:#ff6462;
- --pad:max(clamp(18px,4.75vw,116px),env(safe-area-inset-left),env(safe-area-inset-right));
- --top:max(3.6svh,env(safe-area-inset-top));--bottom:max(4.3svh,env(safe-area-inset-bottom));
+ --pad:max(clamp(18px,4.75cqw,116px),env(safe-area-inset-left),env(safe-area-inset-right));
+ --top:max(3.6cqh,env(safe-area-inset-top));--bottom:max(4.3cqh,env(safe-area-inset-bottom));
  --nums:Rajdhani,'Arial Narrow',Arial,sans-serif;--speed:Barlow,'Arial Narrow',Impact,sans-serif;
  --body:'PingFang TC','Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei',sans-serif;
- --f:clamp(14px,min(1.42vw,2.33svh),27px);
- --go:clamp(48px,7.45svh,96px);
+ --f:clamp(14px,min(1.42cqw,2.33cqh),27px);
+ --go:clamp(48px,7.45cqh,96px);
  --line:1px solid #c0dcf633;
  --slice:polygon(.87em 0,100% 0,calc(100% - .87em) 100%,0 100%);
  font:600 var(--f)/1.4 var(--body);color:var(--white);background:var(--deep);color-scheme:dark;
@@ -19,7 +19,22 @@
 :lang(en){--body:Rajdhani,'Arial Narrow',Arial,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body,#game{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
-#game{position:relative;isolation:isolate;height:100dvh;background:#08111e}
+/* The switch to landscape requires a device turn. All panels, the flight
+   instruments and the projection share the same size even on desktop. */
+html{height:100dvh;background:#050e18}
+body{container:frame / size}
+html[data-framed]::before{
+ content:"";position:fixed;inset:-22px;pointer-events:none;
+ background:linear-gradient(180deg,#051a30a6,#0612206e 43%,#050f1bdb 85%,#050e18),
+   url('../assets/runtime/pic/world/skybound_riders_environment05_horizon.webp') center 65%/cover;
+ filter:blur(11px) saturate(.76)
+}
+html[data-framed] body{
+ position:relative;left:50%;width:var(--frame-width);height:var(--frame-height);
+ transform-origin:center top;transform:translateX(-50%) scale(var(--frame-scale));
+ box-shadow:0 0 0 1px #a9e5ff33,0 0 75px #010915ad
+}
+#game{position:relative;isolation:isolate;font:600 var(--f)/1.4 var(--body);background:#08111e}
 h1,h2,h3,p{margin:0}
 [hidden]{display:none!important}
 img,svg{display:block;pointer-events:none;-webkit-user-drag:none}
@@ -61,7 +76,7 @@ button:active{scale:.975}
 :lang(en) .button{letter-spacing:.02em;font-weight:700}
 :lang(en) .button.gold{text-transform:uppercase;letter-spacing:.055em}
 :lang(ja) .button{letter-spacing:.03em}
-.actions{display:grid;gap:clamp(6px,1.3svh,18px);width:100%}
+.actions{display:grid;gap:clamp(6px,1.3cqh,18px);width:100%}
 .actions .button{width:100%}
 .tools,.hub-link,.tool,.pair,.studio-open{display:flex;align-items:center;gap:.56em}
 .tool,.hub-link,.studio-open{
@@ -78,20 +93,20 @@ button:active{scale:.975}
  .tool:hover,.hub-link:hover,.studio-open:hover,.tabs button:hover{color:var(--amber);background-color:#162939dd}
  .button:hover .edge{transform:translateX(.12em)}
 }
-@media(orientation:portrait){
- :root{
- --pad:max(5.25vw,env(safe-area-inset-left),env(safe-area-inset-right));
- --top:max(clamp(12px,2.8svh,38px),env(safe-area-inset-top));--bottom:max(3.3svh,env(safe-area-inset-bottom));
- --f:clamp(14px,min(4.07vw,2.1svh),25px);--go:clamp(48px,7svh,82px)
+@container frame (orientation:portrait){
+ #game{
+ --pad:max(5.25cqw,env(safe-area-inset-left),env(safe-area-inset-right));
+ --top:max(clamp(12px,2.8cqh,38px),env(safe-area-inset-top));--bottom:max(3.3cqh,env(safe-area-inset-bottom));
+ --f:clamp(14px,min(4.07cqw,2.1cqh),25px);--go:clamp(48px,7cqh,82px)
  }
  .backdrop:after{background:linear-gradient(#0513255e,transparent 16%,transparent 46%,#040d1d4a 56%,#03101fd9 83%,#040e1bf2)}
- .tools{gap:clamp(2px,1.06vw,9px)}
+ .tools{gap:clamp(2px,1.06cqw,9px)}
 }
-@media(orientation:landscape) and (max-height:550px){
- :root{--pad:max(3.7vw,env(safe-area-inset-left),env(safe-area-inset-right));--top:max(2.65svh,env(safe-area-inset-top));--bottom:max(3.1svh,env(safe-area-inset-bottom));--f:clamp(12px,3.54svh,16px);--go:clamp(44px,11svh,57px)}
+@container frame (orientation:landscape) and (max-height:550px){
+ #game{--pad:max(3.7cqw,env(safe-area-inset-left),env(safe-area-inset-right));--top:max(2.65cqh,env(safe-area-inset-top));--bottom:max(3.1cqh,env(safe-area-inset-bottom));--f:clamp(12px,3.54cqh,16px);--go:clamp(44px,11cqh,57px)}
  .tools{gap:4px}.tool .ico,.hub-link .ico{width:1.4em;height:1.4em}
 }
-@media(orientation:portrait) and (max-width:350px){.tools{gap:2px}.hub-link{padding-inline:.75em}}
+@container frame (orientation:portrait) and (max-width:350px){.tools{gap:2px}.hub-link{padding-inline:.75em}}
 html.reduced *,html.reduced *:before,html.reduced *:after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){.button.gold:after{animation:none!important}}
 
@@ -99,4 +114,4 @@ html.reduced *,html.reduced *:before,html.reduced *:after{animation:none!importa
 #map-credit{position:absolute;z-index:8;bottom:max(2px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
   white-space:nowrap;font:11px/1.5 system-ui,sans-serif;color:#eef6ff;background:rgba(2,14,32,.76);padding:1px 6px;border-radius:4px}
 #map-credit a{color:inherit}
-@media(max-width:660px),(max-height:430px){#map-credit{font-size:10px}}
+@container frame (max-width:660px) or (max-height:430px){#map-credit{font-size:10px}}

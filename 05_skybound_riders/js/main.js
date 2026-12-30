@@ -1,19 +1,19 @@
+import {watchViewport} from './viewport.js?v=r52-upright';
 import {FramePacer} from './pacing.js?v=r52-ar122';
 import {sealsKey} from './feats.js?v=r52-ar122';
 import {screen} from './views.js?v=r52-ar122';
 import {translate,preferences} from './i18n.js?v=r52-ar122';
 import {PREFS_KEY,nextView,RIDERS,VIEWS} from './config.js?v=r52-ar122';
 import {createStore,saveFlight,records} from './goals.js?v=r52-ar122';
-import {Controller} from './controls.js?v=r52-ar122';
+import {Controller} from './controls.js?v=r52-upright';
 import {neutral} from './flight.js?v=r52-ar122';
-import {Hud} from './hud.js?v=r52-ar122';
+import {Hud} from './hud.js?v=r52-upright';
 import {AudioBus} from './audio.js?v=r52-ar122';
 
 const app=document.querySelector('#game');
 const menu=document.querySelector('#menu');
 const flight=document.querySelector('#flight');
 const canvas=document.querySelector('#view');
-const portrait=matchMedia('(orientation: portrait)');
 const params=new URLSearchParams(location.search);
 const dev=params.get('dev')==='all';
 // The delivered SKUs are the production default. Keep a developer-only
@@ -50,7 +50,7 @@ async function inspectRider(room){
   // A quick Back while the modules or atlases are downloading must not
   // resurrect the old rider, or gain ownership of a live flight.
   try{
-    const [{createRenderer},{openStudio}]=await Promise.all([import('./engine.js?v=r52-ar122'),import('./studio.js?v=r52-ar122')]);
+    const [{createRenderer},{openStudio}]=await Promise.all([import('./engine.js?v=r52-upright'),import('./studio.js?v=r52-upright')]);
     if(!room.isConnected)return;
     renderer??=createRenderer(canvas);
     studio=openStudio(renderer,room,pick.id,settings,fitted);
@@ -218,7 +218,7 @@ function emit(event,key){
 }
 function resize(){
   if(!state.session)return;
-  state.session.resize(innerWidth,innerHeight,pacer.scale);
+  state.session.resize(undefined,undefined,pacer.scale);
   hud?.resize();
   if(!playing()||frozen)draw(0,0);
 }
@@ -227,12 +227,13 @@ function scheduleResize(){
   else resize();
 }
 // A turn of the device changes the projection and controls, never the active flight.
-portrait.addEventListener('change',()=>{
-  controller.clear();pacer.reset();
-  if(state.session)state.session.chase.reset=true;
+watchViewport(turned=>{
+  if(turned){
+    controller.clear();pacer.reset();
+    if(state.session)state.session.chase.reset=true;
+  }
   scheduleResize();
 });
-window.addEventListener('resize',scheduleResize);
 function pause(){
   if(!playing())return;
   cancelAnimationFrame(frame);controller.clear();sound.stop();
@@ -285,7 +286,7 @@ async function launch(){
   const options={...pick,fitted,streets:pick.map==='taipei',view:settings.view,quality:settings.quality,reduced:settings.reduced,
     seed:dev?45291:crypto.getRandomValues(new Uint32Array(1))[0]};
   try{
-    const js=import('./engine.js?v=r52-ar122');
+    const js=import('./engine.js?v=r52-upright');
     await nextFrame();await nextFrame();
     const {createRenderer,createSession}=await js;
     if(id!==epoch)return;

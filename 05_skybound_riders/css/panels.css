@@ -16,7 +16,7 @@
 .veil{background:#030e1a8a;padding:var(--top) var(--pad) var(--bottom);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .panel{
  --px:clamp(18px,1.81em,46px);
- width:min(92vw,27.5em);max-width:calc(100vw - 2 * var(--pad));max-height:calc(100dvh - var(--top) - var(--bottom));overflow:auto;
+ width:min(92cqw,27.5em);max-width:calc(100cqw - 2 * var(--pad));max-height:calc(100cqh - var(--top) - var(--bottom));overflow:auto;
  background:linear-gradient(143deg,#1b3348f5,#0c192afc 52%,#071421fa);border:1px solid #b8e4ff36;
  border-radius:.9em;padding:1.18em var(--px) 1.45em;scrollbar-width:thin;scrollbar-color:#badaf766 transparent;
  box-shadow:0 1em 3em #00071352;display:flex;flex-direction:column;gap:1.08em;position:relative
@@ -45,7 +45,7 @@
 @media(hover:hover){.field select:hover{background:#c2e0ff17}}
 .load-screen{display:flex;align-items:center;background:#071220;overflow:hidden}
 .load-screen img{position:absolute;right:0;top:0;width:67%;height:100%;object-fit:cover;object-position:50% 32%;mask:linear-gradient(90deg,transparent,#000 58%)}
-.load-text{position:relative;z-index:1;width:40vw;margin-left:8vw}
+.load-text{position:relative;z-index:1;width:40cqw;margin-left:8cqw}
 .load-text h2{font-size:2.9em;margin:.34em 0}
 .load-text p{color:var(--soft);font-size:1em;line-height:1.7}
 .load-back{position:absolute;z-index:2;left:var(--pad);top:var(--top)}
@@ -55,7 +55,7 @@
 .load-text progress::-moz-progress-bar{background:linear-gradient(90deg,var(--flare),#ffc981)}
 .load-text .kicker,.load-text small{color:var(--amber)}
 /* Flight record ledger. */
-.board{gap:2.9svh}
+.board{gap:2.9cqh}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.38em;border-bottom:var(--line)}
 .tabs button{white-space:nowrap;position:relative;text-align:center;min-height:max(44px,3.36em);color:var(--soft);padding:.25em .38em}
 .tabs button.active{color:var(--amber);background:linear-gradient(transparent,#ffb86511)}
@@ -74,8 +74,8 @@
 .no-scores{gap:1.75em;width:100%;max-width:25em;height:80%;margin:auto;line-height:1.65;text-align:center;color:#e2eefa}
 .no-scores .ico{width:4.85em;height:4.85em;color:#c7e5fb7d;stroke-width:1.1}
 /* The result returns to the selected rider and course, without changing mode. */
-.results{gap:3.9svh}
-.summary{flex:1;min-height:0;display:grid;align-items:center;grid-template-columns:28fr 46fr 26fr;gap:4vw}
+.results{gap:3.9cqh}
+.summary{flex:1;min-height:0;display:grid;align-items:center;grid-template-columns:28fr 46fr 26fr;gap:4cqw}
 .stamp{position:relative;height:100%;min-height:0;overflow:hidden;border-radius:.6em}
 .stamp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;mask:linear-gradient(#000 45%,#0003 100%)}
 .stamp strong{display:block;position:absolute;inset:auto 0 0;padding:2.15em .86em .94em;text-align:left;font-size:1.4em;line-height:1.22;background:linear-gradient(transparent,#07111fc9)}
@@ -93,27 +93,27 @@
 .badge strong{position:absolute;top:calc(100% + .65em);color:var(--amber)}
 .choices-row{align-items:center;gap:1.24em}.choices-row .button{flex:1}
 .choices-row .gold{flex:1.4}
-@media(orientation:portrait){
- .panel{width:min(100%,30em);padding:1em min(4.8vw,2em) 1.34em}
+@container frame (orientation:portrait){
+ .panel{width:min(100%,30em);padding:1em min(4.8cqw,2em) 1.34em}
  .panel .pair>.button{font-size:.84em}
  .settings{gap:.48em}
  .load-screen{align-items:flex-end}
  .load-screen img{width:100%;height:82%;mask:linear-gradient(#000 37%,transparent 98%)}
- .load-text{margin:0 var(--pad) calc(var(--bottom) + 4svh);width:100%}
+ .load-text{margin:0 var(--pad) calc(var(--bottom) + 4cqh);width:100%}
  .load-text h2{font-size:2.28em}
  .tabs{gap:.12em}
  .tabs button{font-size:.86em;padding:.15em .15em}
  .tabs button:lang(en){font-size:.99em}
  .ranks{font-size:.82em}
  .ranks td,.ranks th{padding:.92em .22em}
- .results{gap:2svh}
+ .results{gap:2cqh}
  .results>header{gap:.5em}
  .results h1{margin-top:.19em}
  .results .kicker{font-size:.72em;letter-spacing:.12em}
  .outcome{font-size:.91em;text-align:right}
- .summary{grid-template-columns:56fr 44fr;grid-template-rows:minmax(0,1fr) auto;gap:2.14svh 2vw}
+ .summary{grid-template-columns:56fr 44fr;grid-template-rows:minmax(0,1fr) auto;gap:2.14cqh 2cqw}
  .stamp strong{font-size:1.21em}
- .badge b{font-size:min(25vw,14svh)}.badge{gap:1svh}
+ .badge b{font-size:min(25cqw,14cqh)}.badge{gap:1cqh}
  .readout{grid-column:1/-1;grid-row:2}
  .readout h3{margin-bottom:.56em;font-size:1.09em}
  .result-row{padding:.44em 0;font-size:.9em}
@@ -124,7 +124,7 @@
  .choices-row .button:not(.gold){font-size:.85em;padding:.3em}
  .choices-row .button:not(.gold):lang(en){font-size:.97em}
 }
-@media(orientation:portrait) and (max-height:696px){
+@container frame (orientation:portrait) and (max-height:696px){
  .panel{padding:.62em 1.05em .84em;gap:.62em}
  .panel>header{padding-bottom:.34em}
  .settings{gap:.13em}
@@ -132,13 +132,13 @@
  .guide{gap:.56em;line-height:1.4}
  .tabs button:lang(ja){font-size:.79em}
  .ranks{font-size:.76em}
- .summary{row-gap:1.6svh}
+ .summary{row-gap:1.6cqh}
  .stamp strong{font-size:1em}
  .result-row{padding:.25em 0}
- .badge{align-self:start}.badge b{font-size:11.5svh}.badge strong{font-size:.87em}
+ .badge{align-self:start}.badge b{font-size:11.5cqh}.badge strong{font-size:.87em}
 }
-@media(orientation:landscape) and (max-height:608px){
- .panel{width:min(86vw,57em);padding:.48em 1.33em .7em;gap:.48em}
+@container frame (orientation:landscape) and (max-height:608px){
+ .panel{width:min(86cqw,57em);padding:.48em 1.33em .7em;gap:.48em}
  .panel h2{font-size:1.38em}
  .panel>header{padding-bottom:.24em}
  .panel>.button{width:44%;margin-left:auto}
@@ -151,19 +151,19 @@
  .veil[data-dialog=paused] .panel .actions{grid-column:2;grid-row:2/5;gap:.24em}
  .brief{align-self:center;display:grid;gap:.24em}
  .panel .pair>.button{font-size:.84em}
- .results{gap:1.65svh}
+ .results{gap:1.65cqh}
  .readout h3{margin-bottom:.48em}.result-row{padding:.38em 0;font-size:.87em}
- .badge b{font-size:min(18vw,28svh)}
+ .badge b{font-size:min(18cqw,28cqh)}
  .choices-row{gap:.63em}.choices-row .button:not(.gold){font-size:.9em}
 }
-@media(orientation:landscape) and (max-height:355px){
+@container frame (orientation:landscape) and (max-height:355px){
  .settings{gap:0 1.4em}
  .panel{width:100%;padding:.15em 1em .35em;gap:.16em}
  .panel>header{padding-bottom:.08em}
  .guide{line-height:1.3;gap:.45em .9em}
  .panel .field select{font-size:.91em}
  .panel .pair>.button{font-size:.84em}
- .summary{grid-template-columns:26fr 48fr 26fr;gap:2.34vw}
+ .summary{grid-template-columns:26fr 48fr 26fr;gap:2.34cqw}
  .result-row{padding:.29em 0}.readout h3{font-size:1.08em}
  .badge strong{font-size:.88em}
 }
@@ -179,28 +179,28 @@
 .orbit-space:active{cursor:grabbing}
 .orbit-space:focus{outline:none}
 .studio-wait{padding:1em 1.3em;color:var(--soft)}
-.studio footer{display:grid;justify-items:center;gap:1.65svh}
+.studio footer{display:grid;justify-items:center;gap:1.65cqh}
 .studio footer span{display:flex;align-items:center;gap:.5em;font-size:.86em;color:#dbe9f3;text-shadow:0 1px 5px #010b19}
 .studio footer span .ico{width:1.57em;height:1.57em}
 .poses{display:flex;align-items:center;gap:.33em;max-width:100%}
-.poses button{display:flex;align-items:center;justify-content:center;border-radius:.42em;width:clamp(79px,min(27vw,8.84em),12em);height:max(44px,3em);background:#9ec4ee1f}
+.poses button{display:flex;align-items:center;justify-content:center;border-radius:.42em;width:clamp(79px,min(27cqw,8.84em),12em);height:max(44px,3em);background:#9ec4ee1f}
 .poses button[aria-pressed=true]{background:linear-gradient(118deg,#ff8038,#f64f20);color:#fff}
 .studio:not([data-loaded=yes]) :is(.poses,.inspect){opacity:.38;pointer-events:none}
-@media(orientation:landscape) and (max-height:595px){
+@container frame (orientation:landscape) and (max-height:595px){
  .studio footer{display:flex;gap:1.2em;margin-inline:var(--pad);justify-content:space-between}
- .poses button{width:clamp(72px,12vw,123px)}
+ .poses button{width:clamp(72px,12cqw,123px)}
  .studio footer span{font-size:.98em}
 }
 
 
 /* Keep return and reading order stable through a narrow 320px portrait. */
-@media(orientation:portrait) and (max-width:430px){
+@container frame (orientation:portrait) and (max-width:430px){
  .page>header .tools [data-do=full]{display:none}
  .page h1:lang(en){font-size:1.39em}
  .tabs:lang(ja){grid-template-columns:.81fr 1.26fr .96fr 1fr}
- .tabs button:lang(ja){font-size:clamp(11px,3.1vw,14px);padding-inline:0}
+ .tabs button:lang(ja){font-size:clamp(11px,3.1cqw,14px);padding-inline:0}
 }
-@media(orientation:portrait) and (max-width:350px){
+@container frame (orientation:portrait) and (max-width:350px){
  .page>header{gap:.46em}
  .page h1:lang(en){font-size:1.26em}
  .departure-prefs .field select{font-size:.86em;padding-left:.52em}
@@ -214,17 +214,17 @@
 
 /* A native menu keeps all eight moving poses reachable by touch and keyboard. */
 .poses .motions{display:flex;position:relative;align-items:center;align-self:stretch;border-radius:.42em;background:#2b4057ed;color:#fff;min-width:0}
-.poses .motions select{height:100%;min-height:44px;width:clamp(101px,32vw,9.6em);appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;color:inherit;border:0;background:transparent;padding:0 1.67em 0 .5em;font:inherit;cursor:pointer;border-radius:.42em}
+.poses .motions select{height:100%;min-height:44px;width:clamp(101px,32cqw,9.6em);appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;color:inherit;border:0;background:transparent;padding:0 1.67em 0 .5em;font:inherit;cursor:pointer;border-radius:.42em}
 .poses .motions option{color:white;background:#162a40}
 .poses .motions .ico{position:absolute;right:.51em;pointer-events:none;width:1.04em;height:1.04em}
 .poses .motions.active{background:linear-gradient(118deg,#ff8038,#f64f20)}
-@media (max-width:370px){.poses button{width:23vw}.poses .motions select{font-size:.95em}}
-@media (orientation:landscape) and (max-height:520px){.poses .motions select{width:9em}.studio footer{gap:.5em}}
+@container frame (max-width:370px){.poses button{width:23cqw}.poses .motions select{font-size:.95em}}
+@container frame (orientation:landscape) and (max-height:520px){.poses .motions select{width:9em}.studio footer{gap:.5em}}
 .flight-timing{display:block;font:600 1em var(--nums);text-align:center;color:#a3e3ff;font-variant-numeric:tabular-nums;margin:.38em 0}
 
 /* Fit the full localized name between the two touch targets. Allow the
    name to wrap on older engines or when a user enlarges the system font. */
-@media (orientation:portrait) and (max-width:540px){
+@container frame (orientation:portrait) and (max-width:540px){
  .studio .rule{display:none}
  .studio .heading{flex:1;min-width:0;container-type:inline-size}
  .studio h1:lang(ja){font-size:min(1.45em,9.45cqi)}

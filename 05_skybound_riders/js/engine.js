@@ -78,7 +78,11 @@ export async function createSession(renderer,options,emit=()=>{},{signal,progres
   let disposed=false;
   let ratio=1;
   renderer.shadowMap.enabled=quality!=='low';
-  function resize(width=innerWidth,height=innerHeight,scale=1){
+  function resize(width,height,scale=1){
+    if(!width||!height){
+      const frame=renderer.domElement.getBoundingClientRect();
+      width=frame.width||innerWidth;height=frame.height||innerHeight;
+    }
     ratio=Math.min(devicePixelRatio,quality==='high'?1.75:1.32,
       Math.sqrt(({low:540000,medium:1250000,high:2400000})[quality]/(width*height)))*scale;
     renderer.setDrawingBufferSize(width,height,ratio);

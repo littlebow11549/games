@@ -19,7 +19,7 @@ const assert=require('node:assert/strict');
       await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))));
       if(process.env.SR_ALL||['pc','phone','portrait'].includes(kind)||['title','roles','places'].includes(name))await snap(kind+'-'+name);
       const clipping=await p.evaluate(()=>[...document.querySelectorAll('#menu button,#menu select,#menu small,#menu .name b')].filter(el=>{
-        const r=el.getBoundingClientRect();if(!r.width||el.closest('.card .name')&&innerWidth<=innerHeight)return false;
+        const r=el.getBoundingClientRect();if(!r.width||el.closest('.card .name')&&document.documentElement.dataset.orientation==='portrait')return false;
         return r.top<-.5||r.bottom>innerHeight+.5||r.left<-.5||r.right>innerWidth+.5||el.scrollWidth>el.clientWidth+3;
       }).map(el=>[el.tagName,el.textContent.trim().slice(0,36),el.scrollWidth-el.clientWidth]));
       assert.deepEqual(clipping,[],kind+' '+name+' '+JSON.stringify(clipping));

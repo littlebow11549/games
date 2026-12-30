@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[天際行者 SR-12.2／SR-15｜直式優先與四城七區地圖](handoffs/2026-12-30-skybound-portrait-atlas.md)
+
 [天際行者 R5.2｜AR-122 五人及三語檢視器 f523a85 已上線，M69～71 與正式站複驗](handoffs/2026-12-30-skybound-tripo-live.md)
 
 [遊戲中心 GC-13.2｜三款原創無字縮圖、長短交錯滿版收藏](handoffs/2026-12-30-game-center-gc13-v2.md)

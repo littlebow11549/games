@@ -201,3 +201,18 @@ VIS02 規格採低畫質 390×844 及 844×390、遊戲預設 FOV、90 Hz 固定
 f9f6c3a 官網 156 份檔案、手機尺寸觸控與桌機視窗兩路試飛已驗。SR-14.10a 後續標題修訂 15 種尺寸、三語、五人、兩種按鈕狀態，在 Chromium 與 WebKit 分別 450／450 通過，獨立複核 release_review 無阻擋。首頁與樣式快取版 r52-ar122b。M70 個別試飛原件已封存，正式站詳情見上述交接。
 
 SR-14.10a 已由 f523a85 正式發布。兩次 HTTPS 回讀各 156 份與提交一致，手機模擬及桌機重新通過，三個易換行名稱在正式站單行顯示。M71 保留逐檔證據、試飛合輯與同位對照。實體手機效能與主觀驗收另列。
+
+### 2026-12-30　SR-12.2 直式優先／SR-15 逐場景地圖
+
+熊隊長再次要求「我不是說要直式遊玩為主嗎」「每個場景要有地圖設計」。以 f523a85 為基準，工作分支 codex/skybound-scenery-r52。重新查閱預設分支 AGENTS、game-library README／USAGE、最新交接、skill-library 9119247、VIS01／VIS02、E54～56、E59、E61、M65、M69～71、threejs-game-ui-designer、level-design、threejs-qa-release。保留既有 Three.js 航向和地圖座標，色彩以地勢、水系、交通線和地標對照實飛。圖資和遊戲世界區分，顯示署名。採同一個可見遊戲畫面和相機尺寸，僅觸控行動裝置橫持時橫式，完整桌面與嵌入預設直式。以同一航線、機位和按鍵複測。省略 Phaser、Godot 等不相干引擎與外部地圖 API。不新增扣點。
+
+|工單|部門／工作分支／承辦|交付、可改範圍與驗收|
+|---|---|---|
+|12.2|中央工程／portrait／中央|頁面、控制、鏡頭、HUD、選角與檢視器同尺寸，直拿、橫拿、回直、桌機寬窗與舊入口驗收|
+|15.1|game-scene／city-atlas／characters|由台北街廓與其他城市地形繪製四城底圖、焦點圖與座標索引，只改 tools/atlas/city*、js/atlas/cities.js、atlas01～08 圖檔|
+|15.2|game-scene／nature-atlas／desert|大世界總圖、七區地形分圖與索引，只改 tools/atlas/wild*、js/atlas/wild.js、atlas09～16 圖檔|
+|15.3|game-ui、game-engineering／chart／中央|三語選圖及地圖詳情、地標、起點、參考航線與飛行時循跡。地圖與遊戲真實座標互相驗證|
+|15.4|game-qa／independent／release_review、中央|全場景、直橫直、觸控、目標對位與載入成本，核對原圖與實畫|
+|15.5|central-release／中央|LIB-01、交接、發布與公開站回讀，保留其他部門變更|
+
+底圖為依地理數值原創製圖，不取用未授權街圖。每幅單獨歸檔 PNG 和同尺寸無損 WebP，地名、航線和玩家位置由程式標示。北為 −Z，東為 +X，公尺制正方形。工作室、實飛和選角沿用 AR-122。

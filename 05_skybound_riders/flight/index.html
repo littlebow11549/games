@@ -13,7 +13,8 @@
   <script type="module">
     // Previous game-center bookmarks now enter the complete game.
     const query=new URLSearchParams(location.search);
-    if(query.get('map')==='streets'&&!query.has('quick')&&query.get('dev')!=='all'){
+    if(!query.has('quick')&&query.get('dev')!=='all'){
+      query.set('map','streets');query.set('v','r52-upright');
       location.replace('../?'+query);
     }else import('../js/flight-study.js?v=r52-ar122');
   </script>

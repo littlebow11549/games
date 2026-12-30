@@ -1,5 +1,7 @@
 # 美術需求單（給 GPT）
 
+[AR-SR15 天際行者｜四城全圖、市區詳圖、大世界及七區飛行圖](2026-12-30_skybound-riders_atlas.md)
+
 [AR-SL02 巔峰極限｜無字圖示、直橫插畫與繁英日字標](2026-12-30_summit-limit.md)
 
 [AR-SH16 巨鯊狂襲｜遊戲中心入口與三語字標](2026-12-30_shark-rush_hub.md)

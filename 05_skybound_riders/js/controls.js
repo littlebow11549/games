@@ -37,7 +37,8 @@ export class Controller{
         this.stick={id,el,cx:r.x+r.width/2,cy:r.y+r.height/2,r:r.width*.36};
         this.aim(this.stick,e);
       } else if(el.hasAttribute('data-view')&&!this.drag){
-        this.drag={id,el,cx:e.clientX,cy:e.clientY,r:Math.min(innerWidth,innerHeight)*.14};
+        const area=root.getBoundingClientRect();
+        this.drag={id,el,cx:e.clientX,cy:e.clientY,r:Math.min(area.width,area.height)*.14};
         el.classList.add('grabbing');
       } else return;
       el.setPointerCapture(id);
