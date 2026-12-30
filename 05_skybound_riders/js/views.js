@@ -4,7 +4,7 @@ import {VERSION,VIEWS,RIDERS,MAPS,MODES,BIOMES,craft,items} from './config.js?v=
 import {sealsKey,region} from './feats.js?v=r54-world';
 import {abilities} from './abilities.js?v=r54-world';
 import {icon} from './icons.js?v=r54-world';
-import {translate,langs} from './i18n.js?v=r54-world';
+import {translate,langs} from './i18n.js?v=r54-impact';
 
 const logo=lang=>'../assets/runtime/pic/stage/skybound-riders_flight_logo_'+(lang==='zh-Hant'?'zh':lang)+'.webp';
 const portrait=id=>'assets/runtime/pic/menu/skybound_riders_charactor0'+(RIDERS.indexOf(id)+1)+'_'+id+'_portrait'+(id==='psy'?'_v3':'')+'.webp';
@@ -156,7 +156,8 @@ export function screen(state) {
     case 'error':return dialog('title',`<p>${t('failed')}</p><div class="actions">${button('launch',t('retry'),'retry',true)}${button('main',t('home'),'home')}</div>`,false);
     case 'settings':{
       const qtys=['low','medium','high'];
-      const toggle=(id,key,val)=>`<label>${t(key)}<button class="switch ${val?'on':''}" data-do="${id}" type="button" role="switch" aria-checked="${val}" aria-label="${t(key)}"><i></i>${t(val?'on':'off')}</button></label>`;
+      const switchButton=(id,key,val)=>`<button class="switch ${val?'on':''}" data-do="${id}" type="button" role="switch" aria-checked="${val}" aria-label="${t(key)}"><i></i>${t(val?'on':'off')}</button>`;
+      const toggle=(id,key,val)=>`<label>${t(key)}${switchButton(id,key,val)}</label>`;
       const locked=session?'disabled':'';
       return dialog('options',`<div class="settings">
         ${ctrl(t('language'),'lang',langs.map((k,i)=>option(k,dicts[i],lang)).join(''))}
@@ -164,6 +165,12 @@ export function screen(state) {
         ${ctrl(t('view'),'view',VIEWS.map(k=>option(k,t(k),settings.view)).join(''))}
         ${ctrl(t('fps'),'fps',[30,60].map(k=>option(k,k+' FPS',settings.fps)).join(''))}
         ${toggle('motion','motion',settings.reduced)}
+        ${state.canVibrate?`<div class="impact-pref">
+          <span>${t('vibration')}</span>
+          <button type="button" data-do="test-impact" ${settings.vibration?'':'disabled'}>${t('testImpact')}</button>
+          ${switchButton('vibration','vibration',settings.vibration)}
+          <span class="impact-note" role="status" hidden>${t('noImpact')}</span>
+        </div>`:''}
         ${toggle('sound','audio',settings.audio)}
         ${toggle('voice','pilotVoice',settings.voice)}
         <label>${t('volume')}<input aria-label="${t('volume')}" type="range" min="0" max="100" data-pref="volume" value="${Math.round(settings.volume*100)}"></label>

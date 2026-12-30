@@ -1,12 +1,13 @@
 import {createRenderer,createSession} from './engine.js?v=r54-world';
 import {Controller} from './controls.js?v=r54-world';
+import {impactFeedback} from './impact.js?v=r54-impact';
 import {AudioBus} from './audio.js?v=r54-world';
 import {neutral} from './flight.js?v=r54-world';
 import {depart,departures} from './soar.js?v=r54-world';
 import {icon} from './icons.js?v=r54-world';
-import {nextView,VIEWS,RIDERS} from './config.js?v=r54-world';
+import {nextView,VIEWS,RIDERS,PREFS_KEY} from './config.js?v=r54-world';
 import {createStore} from './goals.js?v=r54-world';
-import {preferences,translate} from './i18n.js?v=r54-world';
+import {preferences,translate} from './i18n.js?v=r54-impact';
 
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
 const streets=q.get('map')==='streets';
@@ -20,6 +21,7 @@ if(VIEWS.includes(q.get('view')))settings.view=q.get('view');
 if(dev&&['low','medium','high'].includes(q.get('quality')))settings.quality=q.get('quality');
 const {lang}=settings,t=key=>translate(lang,key), path='../?lang='+lang;
 const save=()=>storage.write('sbr.air.settings',{audio:settings.audio,reduced:settings.reduced,view:settings.view});
+const impact=impactFeedback(settings);
 const sound=new AudioBus(settings);
 const startLabels=['soarA','soarB','soarC'];
 let selected=Math.max(0,['high','dive','river'].indexOf(q.get('from')));
@@ -93,6 +95,7 @@ function drawPanel(){
       <p>${mobile?t('soarDrag'):t('soarTips')+(lang==='en'?'.':'。')}${lang==='en'?' ':''}${t('soarEase')}</p>
       <div role="group" aria-label="${t('soarUse')}" class="views">${views}</div>
       <div class="helpEnd"><button data-action="reduce" aria-pressed="${settings.reduced}">${icon(settings.reduced?'check':'options')} ${t('motion')}</button>
+      ${impact.supported?`<button data-action="vibration" aria-pressed="${settings.vibration}">${icon(settings.vibration?'check':'options')} ${t('vibration')}</button>`:''}
       <button data-action="help" class="done">${t('soarDone')}</button></div>
     </div>`;
     return;
@@ -137,6 +140,7 @@ function view(v){
   if(frozen||!playing())paint(0);
 }
 function emit(event,key){
+  if(event==='hit'&&playing())impact.pulse();
   if(event==='hit'){notify(t('soarHit'));hits++;}
   if(event==='edge')notify(t('edge'));
   sound.play(event,key);
@@ -163,6 +167,7 @@ function select(i,draw=true){
 }
 function pause(){
   if(!playing())return;
+  impact.stop();
   control.clear();sound.stop();
   cancelAnimationFrame(frame);
   restart=false;help=false;
@@ -236,6 +241,11 @@ $('shell').addEventListener('click',e=>{
     case 'mute':mute();break;
     case 'hide':instruments();break;
     case 'help':help=!help;drawPanel();break;
+    case 'vibration':
+      settings.vibration=!settings.vibration;
+      if(!settings.vibration)impact.stop();
+      storage.write(PREFS_KEY,{...storage.read(PREFS_KEY,{}),vibration:settings.vibration});
+      drawPanel();break;
     case 'reduce':
       settings.reduced=!settings.reduced;save();
       document.body.classList.toggle('reduced',settings.reduced);

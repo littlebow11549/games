@@ -4,13 +4,14 @@ import {openChart} from './atlas/chart.js?v=r54-world';
 import {discovery,tourFor,localKey} from './atlas/catalog.js?v=r54-world';
 import {FramePacer} from './pacing.js?v=r54-world';
 import {sealsKey} from './feats.js?v=r54-world';
-import {screen} from './views.js?v=r54-world';
-import {translate,preferences} from './i18n.js?v=r54-world';
+import {screen} from './views.js?v=r54-impact';
+import {translate,preferences} from './i18n.js?v=r54-impact';
 import {PREFS_KEY,nextView,RIDERS,VIEWS} from './config.js?v=r54-world';
 import {createStore,saveFlight,records} from './goals.js?v=r54-world';
 import {Controller} from './controls.js?v=r54-world';
 import {neutral} from './flight.js?v=r54-world';
 import {Hud} from './hud.js?v=r54-world';
+import {impactFeedback} from './impact.js?v=r54-impact';
 import {AudioBus} from './audio.js?v=r54-world';
 
 const app=document.querySelector('#game');
@@ -32,7 +33,8 @@ const pick={mode:'free',id:RIDERS.includes(savedRider)?savedRider:'blade',
 const credit=document.querySelector('#map-credit');
 const dataLink=document.querySelector('#map-data');
 credit.addEventListener('click',()=>{if(playing())pause();});
-const state={page:'intro',settings,storage,pick,session:null,dev,result:null,waypoint:'',plan:'',tab:'free'};
+const impact=impactFeedback(settings);
+const state={page:'intro',canVibrate:impact.supported,settings,storage,pick,session:null,dev,result:null,waypoint:'',plan:'',tab:'free'};
 const sound=new AudioBus(settings);
 const playing=()=>state.page==='flight'&&!!state.session;
 const controller=new Controller(flight,playing,pause);
@@ -117,6 +119,7 @@ function paint(){
   }
 }
 function show(page){
+  if(state.page==='settings'||state.page==='result')impact.stop();
   if(state.page==='result'&&page!=='result')sound.voice?.stop();
   state.page=page;
   paint();
@@ -196,6 +199,18 @@ app.addEventListener('click',e=>{
     case 'inspect':studio?.inspect();break;
     case 'settings':dialog('settings');break;
     case 'controls':dialog('help');break;
+    case 'vibration':{
+      settings.vibration=!settings.vibration;
+      if(!settings.vibration)impact.stop();
+      const top=menu.querySelector('.panel').scrollTop;
+      save();paint();
+      menu.querySelector('.panel').scrollTop=top;
+      menu.querySelector('[data-do=vibration]').focus({preventScroll:true});
+      break;
+    }
+    case 'test-impact':
+      menu.querySelector('.impact-note').hidden=impact.pulse();
+      break;
     case 'motion':settings.reduced=!settings.reduced;save();paint();break;
     case 'voice':settings.voice=!settings.voice;sound.refresh();save();paint();break;
     case 'sound':settings.audio=!settings.audio;sound.refresh();sound.play('ui');save();paint();break;
@@ -252,6 +267,7 @@ window.addEventListener('keydown',e=>{
   }
 });
 function emit(event,key){
+  if(event==='hit'&&playing())impact.pulse();
   if(event==='seal'){
     const saved=storage.read(sealsKey,{});
     storage.write(sealsKey,{...saved,[key]:true});
@@ -279,6 +295,7 @@ watchViewport(turned=>{
 });
 function pause(){
   if(!playing())return;
+  impact.stop();
   cancelAnimationFrame(frame);controller.clear();sound.stop();
   if(diagnostics&&totalFrames>2){
     const raw=Array.from(timings.subarray(0,Math.min(timings.length,totalFrames))).sort((a,b)=>a-b);
@@ -310,10 +327,12 @@ function finish(){
   const {f,goals}=state.session;
   state.result=goals.report(f);
   state.best=saveFlight(storage,state.result);
-  dispose();show('result');
+  dispose({keepImpact:true});show('result');
   if(goals.end&&!document.hidden)sound.voice?.say(goals.end==='success'?'success':'failed');
 }
-function dispose(){
+function dispose({keepImpact=false}={}){
+  // A final collision must also be felt if it ends a challenge.
+  if(!keepImpact)impact.stop();
   epoch++;
   pending?.abort();pending=null;
   cancelAnimationFrame(frame);controller.clear();sound.stop();history.length=0;

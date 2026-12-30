@@ -51,7 +51,7 @@ h1{font-size:clamp(40px,min(6.5vw,9svh),94px);line-height:1.2;letter-spacing:.11
 .views button,.helpEnd button{padding:10px 12px;min-height:44px;border-radius:9px;font-size:14px}
 .views button{background:#ffffff0c;flex:1 0 auto}
 .views button[aria-pressed=true],.helpEnd [aria-pressed=true]{color:var(--gold);background:#ffda991a}
-.helpEnd{border-top:1px solid #ffffff24;margin-top:20px;padding-top:16px}
+.helpEnd{flex-wrap:wrap;border-top:1px solid #ffffff24;margin-top:20px;padding-top:16px}
 .done{min-width:100px;height:40px;justify-content:center}
 #notice{position:absolute;top:20%;left:50%;transform:translateX(-50%);color:white;background:#07172fc7;padding:9px 18px;border-radius:32px;pointer-events:none;font-size:15px;white-space:nowrap}
 #fault{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:20px;background:#0b1726;padding:10vw;text-align:center}

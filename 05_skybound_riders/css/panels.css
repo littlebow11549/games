@@ -31,7 +31,12 @@
 .panel .pair>.button:lang(en){font-size:1em}
 .panel [data-do=finish]{background:none;color:var(--soft);font-size:.94em}
 .settings{display:grid;gap:.48em}
-.settings label:has(.switch){border-top:var(--line);padding-top:.19em}
+.impact-pref{display:grid;align-items:center;grid-template-columns:1fr auto auto;column-gap:.72em;color:#e0ebf4;font-size:.98em}
+.impact-pref [data-do=test-impact]{min-width:48px;min-height:44px;padding:0 .65em;background:#98dbff13;color:#adf0ff;border:1px solid #93dcff3b;border-radius:.58em;font-size:.91em;font-weight:700}
+.impact-pref [data-do=test-impact]:disabled{opacity:.38}
+.impact-pref .switch{min-width:5.25em}
+.impact-note{grid-column:1/-1;padding:.36em 0;color:var(--gold);font-size:.92em}
+.settings .impact-pref,.settings label:has(.switch){border-top:var(--line);padding-top:.19em}
 .brief{justify-content:space-between;font-size:.94em;color:#d3e8ff;gap:.8em}
 .brief b{white-space:nowrap;font:700 1.27em/1 var(--nums);color:var(--gold)}
 .guide{display:grid;gap:.86em;font-size:.88em;line-height:1.57;color:#e2ecf5;font-weight:500}
@@ -155,6 +160,13 @@
  .readout h3{margin-bottom:.48em}.result-row{padding:.38em 0;font-size:.87em}
  .badge b{font-size:min(18cqw,28cqh)}
  .choices-row{gap:.63em}.choices-row .button:not(.gold){font-size:.9em}
+}
+@container frame (orientation:landscape) and (max-height:380px){
+ .panel:has(>.settings){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.3em;padding-block:.14em}
+ .panel:has(>.settings)>header{grid-column:1/-1}
+ .panel>.settings{display:contents}
+ .panel>.settings+.button{grid-column:2;width:100%;margin-top:2px;height:44px}
+ .impact-pref{column-gap:.48em}
 }
 @container frame (orientation:landscape) and (max-height:355px){
  .settings{gap:0 1.4em}

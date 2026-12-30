@@ -75,6 +75,9 @@ first|第一人稱|First person|一人称
 skillHelp|按 F 或輕點右側技能鍵，倒數結束後可再次施放。|Press F or tap the skill on the right. Use it again when the countdown ends.|F キーまたは右のスキルボタンで発動。カウント終了後に再使用できます。
 viewHelp|點鏡頭或按 V 在第一人稱與第三人稱之間切換。可在設定選擇頭後近景。|Tap the camera or press V to switch between first and third person. Close chase is available in Settings.|カメラボタンか V で、一人称と三人称を切り替えます。近接追従は設定で選べます。
 motion|降低動態效果|Reduce motion|動きを抑える
+vibration|撞擊震動|Impact vibration|衝突時の振動
+testImpact|試震|Test|テスト
+noImpact|無法啟動震動，請檢查裝置或瀏覽器設定。|Vibration unavailable. Check your device or browser settings.|振動を開始できません。端末やブラウザの設定をご確認ください。
 audio|遊戲聲音|Game audio|ゲーム音声
 pilotVoice|導航語音|Flight callouts|ナビ音声
 volume|音量|Volume|音量
@@ -320,6 +323,7 @@ export function preferences(params,storage){
   return {lang,view:valid(saved?.view,VIEWS,'third'),quality:valid(saved?.quality,['high','medium','low'],touch?'low':'medium'),
     fps:valid(saved?.fps,[30,60],touch?30:60),
     reduced:valid(saved?.reduced,[false,true],matchMedia('(prefers-reduced-motion: reduce)').matches),
+    vibration:valid(saved?.vibration,[false,true],true),
     audio:valid(saved?.audio,[false,true],true),
     voice:valid(saved?.voice,[false,true],true),
     volume:Number.isFinite(saved?.volume)?Math.max(0,Math.min(1,saved.volume)):.58};
