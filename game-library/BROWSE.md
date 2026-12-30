@@ -87,6 +87,7 @@
 - [天際行者｜台北 3 公尺步道與巷道圖層](../game-library/records/skybound-map-paths/record.json) · 筆記
 - [天際行者｜台北街廓與道路衍生資料庫](../game-library/records/skybound-map-streets/record.json) · 筆記
 - [天際行者｜台北盆地 32 公尺高程網格](../game-library/records/skybound-map-terrain/record.json) · 筆記
+- [天際行者｜直式技能、全場景玩法與公開站驗收 R5.1](../game-library/records/skybound-mobile-r51/record.json) · 原件 · [下載](../game-library/records/skybound-mobile-r51/asset.zip)
 - [天際行者 04｜超能力者舊版，禁止回換](../game-library/records/skybound-psy-v1/record.json) · 原件 · [下載](../game-library/records/skybound-psy-v1/asset.png)
 - [天際行者 04｜美國超能青年角色卡](../game-library/records/skybound-psy-v3/record.json) · 原件 · [下載](../game-library/records/skybound-psy-v3/asset.png)
 - [天際行者｜R4.4 公開遊戲中心到台北街廓的實玩驗證](../game-library/records/skybound-qa-streets-live/record.json) · 原件 · [下載](../game-library/records/skybound-qa-streets-live/asset.zip)

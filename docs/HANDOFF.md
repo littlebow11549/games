@@ -2,6 +2,8 @@
 
 [勇氣超人 BG-07 評測與 BG-08 七幕新序章｜20261230story2 第六幕改五隻小幹譙，已修過場裁切，候選待驗收](handoffs/2026-12-30-brave-playtest-opening.md)
 
+[天際行者 R5.1｜SR-09～12 手機直式、五技能、四城七區與 13 枚徽章](handoffs/2026-12-30-skybound-mobile.md)
+
 [天際行者 R5｜SR-08.4 玩家已指定上架試玩，五人選角與台北三起點](handoffs/2026-12-30-skybound-r5.md)
 
 [BG-06 勇氣超人｜五套走路與攻擊、31 種角色網格檢查、1-4 首領共模修正，20261230attack3 正式版 401c27c，待實體手機](handoffs/2026-12-26-brave-guy-motion-v2.md#bg-06) · [31 角慢放檢查表](handoffs/2026-12-30-BG-06-review.md)
