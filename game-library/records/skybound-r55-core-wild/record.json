@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r55-core-wild",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.5｜沙海、緋林進場前後 45 幀繪製紀錄",
+  "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+  "use": "SR-19.5。沙丘 23 幀、花林 22 幀，對照低飛、轉向、加速與反射開銷。 未以實體手機測速。",
+  "tags": "天際行者 WebGL 預編譯 低空 離屏 三角形 CPU",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "995f9e891b3e4759e3589febc9a5af7d0001dfb5dab90839b1f7c014416364c4"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r55-sky",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.5｜天空、體積雲與逆光倒影實景",
+  "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+  "use": "SR-19.4。比對日落、仰角、漫射光和海面反射，使用共享的三維雲層。 未以實體手機測速。",
+  "tags": "天際行者 天空 雲層 夕陽 倒影 地平線 逆光",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "0daa6104503b1fdf7e9ba84dc53bd02e3519b4ddfd4c1e9b9c7ffdda73670ebc"
+}

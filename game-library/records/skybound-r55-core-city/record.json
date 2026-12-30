@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r55-core-city",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.5｜台北、淡水河進場前後 55 幀繪製紀錄",
+  "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+  "use": "SR-19.5。台北 29 幀、河面 26 幀，對照首次啟用特效的 WebGL 新連結與三角形。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 WebGL 預編譯 著色器 載入 成本 CPU",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "a8c82381a9b4863851b28a31fa1069caad33ee0d5cbcb5b0cd4b5ecd4e19a307"
+}

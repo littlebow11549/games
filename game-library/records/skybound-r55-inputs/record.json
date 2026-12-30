@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r55-inputs",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.5｜五人雙招介面、徽章及遊戲中心試飛",
+  "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+  "use": "SR-20.2／20.6。直橫版、三語、技能冷卻、13 枚徽章、暫停頁統計及正式遊戲中心回讀。含 272 檔指紋及一趟線上試玩。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 手機 雙招 技能 手勢列 地圖 檢查 榜單 正式站",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "4f504d8c8a9734241663f062372ffc49130ffef43c665a404f19170cf1cfa851"
+}

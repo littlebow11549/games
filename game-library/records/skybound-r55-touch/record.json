@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r55-touch",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.5｜直橫切換中四點觸控、衝刺及施放雙招",
+  "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+  "use": "SR-19.5／20.2。Chromium 逐一檢查五人同時四個觸點，WPE WebKit 用兩名角色和連續點按複核，含第一人稱和暫停復飛。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 觸控 WebKit 手機 直式 轉向 冷卻 視角",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "2a57b77dbe2c95c1892f17e4f3a9a82184cc5f1b8f9b3cb65e67561b0d8a890d"
+}

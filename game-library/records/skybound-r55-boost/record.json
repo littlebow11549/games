@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r55-boost",
+  "date": "2026-12-30",
+  "title": "天際行者 0.5.4.1｜長按開關衝刺、近距拾取與復飛",
+  "source": "https://github.com/littlebow11549/games/tree/46635163108063aed074eee8b8462efac4ef891c/05_skybound_riders",
+  "use": "SR-20.1／20.4。0.5.4.1 先行版。五秒長按、確認、防誤觸、取消、當局榜單隔離與飛越道具判定。245 檔線上回讀。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 無限 衝刺 25m 拾取 密技 長按 觸控 Safari",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "087b3773895dd54fba53e36af5e71a792035262795636bf4387735deed1b47e8"
+}

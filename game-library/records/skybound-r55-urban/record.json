@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r55-urban",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.5｜四城街道排序、車流與視野成本",
+  "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+  "use": "SR-19.3。街廓、立面及道路三檔測量。同鏡位核對 H5 與 H12 的繪製量及像素差異。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 街道 車流 樹木 深度 排序 台北 上海 洛杉磯 東京",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "db77f4d89a6cdf13c40aafc8413a02c16330a290a683d84543eebf4f03d4f0ee"
+}
