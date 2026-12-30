@@ -1,5 +1,5 @@
 import {COMPANION_SECONDS} from './companion-motion.js?v=20261226assist1';
-import {useNewMotion} from './motion-transition.js?v=20261230attack1';
+import {useNewMotion} from './motion-transition.js?v=20261230attack2';
 const NEW_ACTOR_MOTION=useNewMotion(location.search);
 import {useNewMaterials} from './new-view/material-mode.js';
 import {renderSkillCallout,placeSkillCallouts} from './skill-callout.js?v=20261227cast1';
@@ -61,8 +61,8 @@ import { disposeOwned } from './dispose-owned.js?v=20261226duo';
 import * as THREE from '../vendor/three/three.module.min.js';
 import { buildWorld, ARENA_RADIUS } from './world.js?v=20261226duo';
 import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261226duo';
-import { punchTiming } from './protagonist-punch.js?v=20261230attack1';
-import { createVisual, loadModel } from './visuals.js?v=20261230attack1';
+import { punchTiming } from './protagonist-punch.js?v=20261230attack2';
+import { createVisual, loadModel } from './visuals.js?v=20261230attack2';
 import { createActorShadows } from './actor-shadows.js?v=20261226duo';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261226duo';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261226duo';

@@ -1,11 +1,11 @@
-import {offensiveMove, strikeWindow, carryStep, finishStrike} from './player-attack.js?v=20261230attack1';
+import {offensiveMove, strikeWindow, carryStep, finishStrike} from './player-attack.js?v=20261230attack2';
 import {companionClip} from './companion-motion.js?v=20261226assist1';
-import {PoseTransition,useNewMotion} from './motion-transition.js?v=20261230attack1';
+import {PoseTransition,useNewMotion} from './motion-transition.js?v=20261230attack2';
 import {polishActorClip,motionTransitionSeconds} from './motion-polish.js?v=20261226motion2';
 const MOTION_V2=typeof location!=='undefined'&&useNewMotion(location.search);
 import {createEnemyFooting} from './enemy-footing.js?v=20261226duo';
-import {buildPlayerStride} from './player-stride.js?v=20261230attack1';
-import {prepareStrideSkin,fitCostume} from './player-skin.js?v=20261230attack1';
+import {buildPlayerStride} from './player-stride.js?v=20261230attack2';
+import {prepareStrideSkin,fitCostume} from './player-skin.js?v=20261230attack2';
 // Keep the original comparison URL working for reviewers of the approved build.
 export function usePlayerStride(search = '') {
   return useNewMotion(search) && !['old','current'].includes(new URLSearchParams(search).get('gait'));
@@ -15,7 +15,7 @@ import {buildPlayerGait} from './player-gait.js?v=20261226duo';
 import {performances,performanceClip} from './actor-performance.js?v=20261226duo';
 import {ActorInk} from './actor-ink.js?v=20261226duo';
 import {combatClip,hasAttackVariant} from './combat-motion.js?v=20261226duo';
-import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261230attack1';
+import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261230attack2';
 import { buildJiamangPan } from './jiasen-motion.js?v=20261226duo';
 import { buildFolaidiBed } from './folaidi-motion.js?v=20261226duo';
 import {applyBraveToon} from './stage-art/brave-toon.js';

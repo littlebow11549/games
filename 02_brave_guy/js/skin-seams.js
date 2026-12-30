@@ -78,11 +78,13 @@ export function relaxBand(T, mesh, copy, box, bottom, top, passes) {
   }
 }
 
-// The two mascot suits are a single closed surface from the wrist to the
-// trousers. Split the shared outline below the armpit, then close the two
+// These costumes are a single closed surface from the wrist to the
+// lower body. Split the shared outline below the armpit, then close the two
 // inner surfaces by joining the front and back edges from the cuff upward.
 export function freeGloves(T,mesh,copy,box,kind) {
   const {position,skinIndex,skinWeight}=copy.attributes, p=new T.Vector3();
+  const skirt=kind==='qian_manager', suit=kind==='kaban'||kind==='kabanKing';
+  const top=skirt ? .56 : suit ? .53 : .49;
   const count=position.count,h=box.max.y-box.min.y;
   const arms=mesh.skeleton.bones.map(b=>/Arm|Hand/i.test(b.name));
   const coords=[], weld=new Map(), at=[], limb=new Uint8Array(count);
@@ -98,7 +100,11 @@ export function freeGloves(T,mesh,copy,box,kind) {
     at[i]=weld.get(key);
     let w=0;
     for(let j=0;j<4;j++)if(arms[skinIndex.getComponent(i,j)])w+=skinWeight.getComponent(i,j);
-    limb[i]=Number(w>.5);
+    // Keep the entire sheaf of papers on the hand, including the tips
+    // below the palm that the source mesh binds to the skirt.
+    const v=coords[i];
+    const paper=skirt && v.y>.32 && v.y<.43 && v.x>.095;
+    limb[i]=Number(paper || w>(skirt ? .40 : suit ? .30 : .50));
   }
   for(let i=0;i<faces.length;i+=3){
     const side=Number(limb[faces[i]]+limb[faces[i+1]]+limb[faces[i+2]]>=2);
@@ -107,7 +113,7 @@ export function freeGloves(T,mesh,copy,box,kind) {
   }
   const source=[],sideOf=[],mapped=new Map(),indices=[],edges=new Map();
   function vertex(i,side){
-    const key=i*2+(coords[i].y<.49 ? side : 0);
+    const key=i*2+(coords[i].y<top ? side : 0);
     if(!mapped.has(key)){
       mapped.set(key,source.length);source.push(i);sideOf.push(side);
     }
@@ -119,7 +125,7 @@ export function freeGloves(T,mesh,copy,box,kind) {
       const a=faces[i+j],b=faces[i+(j+1)%3],v=vertex(a,side);
       indices.push(v);
       const x=at[a],y=at[b];
-      if(used[x]!==3 || used[y]!==3 || Math.min(coords[x].y,coords[y].y)>=.49)continue;
+      if(used[x]!==3 || used[y]!==3 || Math.min(coords[x].y,coords[y].y)>=top)continue;
       const key=Math.min(x,y)*count+Math.max(x,y);
       if(edges.has(key) && edges.get(key).side===side)edges.delete(key);
       else edges.set(key,{x,y,a,b,side});
@@ -180,17 +186,17 @@ export function freeGloves(T,mesh,copy,box,kind) {
       // Duplicate only the inside faces for their UV seam. Sample the same
       // solid jacket and glove swatches used by the outer surface.
       const jacket=kind==='jiamang';
-      const uv=sideOf[i] ? (jacket?[.47095,.71069]:[.14844,.36401])
+      const uv=suit ? (kind==='kaban'?[.24731,.87939]:[.93262,.30396]) : skirt ? (sideOf[i]?[.45776,.89575]:[.53589,.21338]) : sideOf[i] ? (jacket?[.47095,.71069]:[.14844,.36401])
                          : (jacket?[.82495,.17285]:[.14453,.11060]);
       copy.attributes.uv.setXY(i,...uv);
       copy.attributes.normal.setXYZ(i,(sideOf[i]?-1:1)*Math.sign(coords[v].x),0,0);
     }
-    if(y>=.49)continue;
-    const influence=T.MathUtils.smoothstep(y,.4,.49);
+    if(y>=top)continue;
+    const influence=T.MathUtils.smoothstep(y,skirt||suit ? .48 : .4,top);
     // Recess the inner edge of the shirt and keep the two UV islands distinct.
     if(used[at[v]]===3){
       p.fromBufferAttribute(position,v).applyMatrix4(mesh.matrixWorld);
-      p.x+=Math.sign(coords[v].x)*h*(sideOf[i] ? .005 : -.025)*(1-influence);
+      p.x+=Math.sign(coords[v].x)*h*(sideOf[i] ? .005 : skirt||suit ? -.005 : -.025)*(1-influence);
       p.applyMatrix4(inverse);pos.setXYZ(i,p.x,p.y,p.z);
     }
     let sum=0;

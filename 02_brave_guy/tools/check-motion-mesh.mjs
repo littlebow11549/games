@@ -34,16 +34,17 @@ function bind(mesh,h){
  function scan(t,rec){
    mesh.skeleton.update();
    for(let j=0;j<N;j++){mesh.getVertexPosition(j,point).applyMatrix4(mesh.matrixWorld).divideScalar(h);if(!Number.isFinite(point.x+point.y+point.z))throw Error('nonfinite vertex '+j+' phase '+t);point.toArray(posed,3*j)}
-   let best=0,at=-1,over=0,over10=0;
+   let best=0,at=-1,over2=0,over=0,over10=0;
    for(let n=0;n<a.length;n++){
      const i=a[n],k=b[n],dx=posed[i]-posed[k],dy=posed[i+1]-posed[k+1],dz=posed[i+2]-posed[k+2];
      const ext=Math.sqrt(dx*dx+dy*dy+dz*dz)-d[n];
      if(ext>best){best=ext;at=n}
+     if(ext>.02)over2++;
      if(ext>.05)over++;
      if(ext>.1)over10++;
    }
    if(at!==-1&&best*100>rec.ext)Object.assign(rec,{ext:r3(best*100),t:r3(t),rest:r3(100*d[at]),points:[pt(a[at]),pt(b[at])]});
-   rec.over5=Math.max(over,rec.over5);rec.over10=Math.max(over10,rec.over10);
+   rec.over2=Math.max(over2,rec.over2);rec.over5=Math.max(over,rec.over5);rec.over10=Math.max(over10,rec.over10);
  }
  return {scan,N,E:a.length}
 }
@@ -69,7 +70,7 @@ for(const role of keys){
   const clip=v.current.getClip();
   if(!clip.duration||clip.tracks.some(t=>!(t.values.every(Number.isFinite)&&t.times.every(Number.isFinite))))throw Error('invalid '+state);
   v.update(.18);
-  const rec={role,state,clip:clip.name,ext:0,over5:0,over10:0};
+  const rec={role,state,clip:clip.name,ext:0,over2:0,over5:0,over10:0};
   for(let n=0;n<=count;n++){
    const t=Math.min(.9999999,n/count);v.current.time=t*clip.duration;v.update(0);v.root.updateMatrixWorld(true);
    for(const m of meshes)m.scan(t,rec);
