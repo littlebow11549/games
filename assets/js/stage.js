@@ -205,24 +205,10 @@ function setPaused(value){
 function renderRail(){
  $('rail').replaceChildren(...games.map((g,i)=>{
   const b=el('button','pick',{type:'button'});b.setAttribute('aria-label',text(g.id));
-  if(g.id==='summit-limit'){
-    const thumb=el('span','art');
-    thumb.dataset.art=g.id;
-    const mark=el('span','pick-mark');
-    const logo=el('img','',{alt:'',src:logoSrc(g),decoding:'async'});
-    const [w,l,r,t,bottom]=LOGO_TRIM[g.id][language];
-    mark.style.width=Math.min(840/1024,(390/1024)*(w-l-r)/(1024-t-bottom))*100+'%';
-    fitLogo(logo,g);
-    mark.append(logo);
-    thumb.append(el('img','art-bg',{alt:'',src:g.icon,decoding:'async'}),mark);
-    b.append(thumb);
-  }else if(g.id==='shark-rush'||g.id==='skybound-riders'){
-    if(g.id==='shark-rush')b.classList.add('pick-shark');
+  if(['summit-limit','shark-rush','skybound-riders'].includes(g.id)){
     const thumb=el('span','art');
     thumb.dataset.art=g.id;
     thumb.append(el('img','art-bg',{alt:'',src:g.icon,decoding:'async'}));
-    const logo=el('img',g.id==='shark-rush'?'pick-shark-logo':'pick-sky-logo',{alt:'',src:logoSrc(g),decoding:'async'});
-    thumb.append(logo);
     b.append(thumb);
   }else b.append(art(g));
   b.addEventListener('click',()=>show(i,true));b.addEventListener('pointerenter',()=>layer(i));return b;
@@ -245,7 +231,7 @@ function renderGrid(){
  }));
  if(ar082)filterRow.scrollLeft=savedScroll;
  const list=matches(filter);
- $('grid').className='grid'+(filter==='all'?' mosaic':' few-'+Math.min(list.length,3));
+ $('grid').className=ar082?'grid'+(filter==='all'?' mosaic':' few-'+Math.min(list.length,3)):'grid grid-uniform';
  const emptyMessage=(list.length?'':text(filter==='favorites'?'emptyFavorites':'emptyCategory'))+(storageFailed?' '+text('storageUnavailable'):'');
  $('empty').textContent=emptyMessage;
  if(ar082&&filter==='favorites'&&!list.length)$('empty').prepend(el('img','empty-favorites-art',{src:guiArt+'empty_favorites.png',alt:'',width:720,height:480}));
@@ -254,7 +240,7 @@ function renderGrid(){
   const link=el('a','tile',{href:href(g),target:'_blank',rel:'noopener noreferrer'});link.setAttribute('aria-label',text('play')+' — '+text(g.id));
   const info=el('span','tile-info');info.append(el('strong','',{textContent:text(g.id)}),el('span','',{textContent:text(g.descriptionKey)}));
   const scene=art(g);
-  if(g.id==='summit-limit'){
+  if(ar082&&g.id==='summit-limit'){
     const image=scene.querySelector('.art-bg'),pic=el('picture');
     pic.append(el('source','',{media:'(min-width:1001px)',srcset:WORLD[g.id].bg}),image);
     scene.append(pic);

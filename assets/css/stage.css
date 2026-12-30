@@ -38,12 +38,11 @@ button,select{font:inherit;color:inherit}button{cursor:pointer;background:none;b
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 
 .rail{position:relative;display:flex;gap:10px;margin-top:34px;padding:8px var(--edge) 28px;overflow-x:auto;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
-.pick{position:relative;flex:1 0 116px;height:104px;border-radius:12px;overflow:hidden;opacity:.62;transition:opacity .2s,flex-grow .45s var(--out)}
-.pick:hover{opacity:1}.pick[aria-pressed=true]{opacity:1;flex-grow:1.7;box-shadow:0 0 0 3px #fff}
+.pick{position:relative;flex:0 0 104px;width:104px;height:104px;border-radius:12px;overflow:hidden;opacity:.62;transition:opacity .2s}
+.pick:hover{opacity:1}.pick[aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px #fff}
 .pick .art-blur{display:none}.pick .art-fg{height:112%;left:50%;top:2%;translate:-50%}
 .pick .art-bg{object-position:50% 22%}
 .pick .art[data-art=skybound-riders] .art-bg{object-position:50% 58%}
-.pick .pick-sky-logo{width:82%;left:9%;top:76%;transform:translateY(-51%);max-height:84%;object-fit:contain;filter:drop-shadow(0 2px 1px #001734)}
 
 .all{padding:clamp(56px,8vw,112px) var(--edge) 80px}
 .kinds{display:flex;flex-wrap:wrap;gap:4px clamp(18px,2.4vw,36px);margin:0 0 clamp(28px,3.5vw,48px)}
@@ -78,7 +77,7 @@ footer{padding:0 var(--edge) 40px;font-size:13px;color:var(--faint)}
  #world .art-bg{height:72%}#world .square .art-bg{left:50%;right:auto;height:auto;width:max(100%,72svh);translate:-50%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
  #world .art-fg,#world [data-art=endless-war] .art-fg{height:auto;width:108%;right:-14%;bottom:36%}
  .copy{--logo-w:min(270px,70vw,32svh);text-align:center}.copy h1{margin-inline:auto}.hero-kind{margin-top:12px;font-size:13px}.hero-text{margin:6px auto 16px;font-size:15px;line-height:1.6}.play{width:100%;min-height:54px}
- .rail{gap:8px;margin-top:16px;padding-bottom:18px;scroll-snap-type:x proximity}.pick{flex:0 0 92px;height:72px;border-radius:10px}.pick[aria-pressed=true]{box-shadow:0 0 0 2px #fff}
+ .rail{gap:8px;margin-top:16px;padding-bottom:18px;scroll-snap-type:x proximity}.pick{flex:0 0 80px;width:80px;height:80px;border-radius:10px;scroll-snap-align:center}.pick[aria-pressed=true]{box-shadow:0 0 0 2px #fff}
  .all{padding-top:44px}.kinds{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
  .grid{gap:10px;grid-auto-rows:58vw}.game-card{border-radius:14px}.tile-logo{left:12px;bottom:12px;width:76%;height:36%}.fav{top:2px;right:2px}
  .few-2 .game-card{grid-column:span 6}.few-3 .game-card:last-child:nth-child(odd){grid-column:span 12}
@@ -126,10 +125,7 @@ footer{padding:0 var(--edge) 40px;font-size:13px;color:var(--faint)}
 [data-gui=ar082] .fav{width:44px;height:44px;top:4px;right:4px}
 [data-gui=ar082] .tile-info{padding-inline:8px}}
 
-/* The shark and the localized mark are separate images. The square rail
-   keeps the eyes above the lower 38% of the picture on every device. */
-.pick.pick-shark{flex:0 0 auto;aspect-ratio:1}
-.pick-shark-logo{left:9%;bottom:5%;width:82%;height:38%;object-fit:contain;object-position:center bottom}
+/* Shark card and full-size art retain their own composition. */
 .tile [data-art=shark-rush] .art-bg{object-position:50% 8%}
 [data-game-id=shark-rush] .tile-logo{left:9%;bottom:5%;width:82%;height:38%;object-position:center bottom}
 @media(min-width:761px){
@@ -150,10 +146,7 @@ footer{padding:0 var(--edge) 40px;font-size:13px;color:var(--faint)}
  :root:not([data-gui=ar082]) [data-game-id=shark-rush] .tile:is(:hover,:focus-visible) .tile-logo{transform:translateY(-66px)}
 }
 
-/* Summit Limit has a square icon with a dark lower region reserved for the localized mark. */
-.pick:has([data-art=summit-limit]){flex:0 0 auto;aspect-ratio:1}
-.pick .pick-mark{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);display:flow-root}
-.pick .pick-mark img{position:static;max-width:none;height:auto}
+/* Legacy AR-082 and hero-specific Summit presentation. */
 .mosaic [data-game-id=summit-limit]{order:-5}
 @media(min-width:1001px){
  .mosaic [data-game-id=summit-limit]{grid-column:span 8}
@@ -161,3 +154,17 @@ footer{padding:0 var(--edge) 40px;font-size:13px;color:var(--faint)}
  .mosaic [data-game-id=summit-limit] .tile-logo{width:40%;height:43%}
 }
 .copy:has([data-game=summit-limit]) .hero-text{text-wrap:balance}
+
+/* GC-13: all collection cards share one responsive grid; the rail uses pure artwork. */
+#rail .art:is([data-art=summit-limit],[data-art=skybound-riders],[data-art=shark-rush]) .art-bg{object-position:center}
+.grid.grid-uniform{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;gap:16px}
+.grid-uniform .game-card{grid-column:auto;order:0;min-width:0;aspect-ratio:4/5}
+.grid-uniform .tile-logo{left:8%;bottom:7%;width:84%;height:32%;object-fit:contain;object-position:center bottom}
+.grid-uniform [data-game-id=shark-rush] .tile-logo{left:8%;bottom:7%;width:84%;height:32%}
+.grid-uniform [data-art=summit-limit] .art-bg{object-position:50% 18%}
+@media(max-width:1279px){.grid.grid-uniform{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ .grid.grid-uniform{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .grid-uniform .tile-logo{left:7%;width:86%;bottom:7%}
+ .grid-uniform [data-game-id=shark-rush] .tile-logo{left:7%;width:86%;bottom:7%}
+}
