@@ -208,7 +208,9 @@ function renderRail(){
   if(['summit-limit','shark-rush','skybound-riders'].includes(g.id)){
     const thumb=el('span','art');
     thumb.dataset.art=g.id;
-    thumb.append(el('img','art-bg',{alt:'',src:g.icon,decoding:'async'}));
+    const newIcon=g.id==='skybound-riders'&&!flightSample?g.icon:PIC+'stage/'+(
+      g.id==='skybound-riders'?'skybound-riders_flight_icon_v2.webp':g.id+'_icon_v2.webp');
+    thumb.append(el('img','art-bg',{alt:'',src:newIcon,decoding:'async'}));
     b.append(thumb);
   }else b.append(art(g));
   b.addEventListener('click',()=>show(i,true));b.addEventListener('pointerenter',()=>layer(i));return b;
@@ -221,6 +223,20 @@ function toggleFavorite(g){
  ($('grid').querySelector(`[data-favorite-id="${g.id}"]`)||document.querySelector('[data-filter=favorites]')).focus({preventScroll:true});
 }
 function matches(key){return games.filter(g=>key==='all'||(key==='favorites'?favorites.has(g.id):g.categories.includes(key)));}
+// GC-13.2: preserve reading order and allocate exactly one full row at a time.
+function collectionSpans(count,cols){
+ const pattern=cols===4?[3,3,4]:cols===3?[2,3,3]:[1,2,2];
+ const spans=[];let row=0,remaining=count;
+ while(remaining>0){
+  let n=Math.min(remaining,pattern[row%pattern.length]);
+  if(cols>2&&remaining-n===1)n=n<cols?n+1:n-1;
+  const line=Array(n).fill(1);
+  if(cols===4&&n===2){line[0]=2;line[1]=2;}
+  else line[row%2===0?0:n-1]+=cols-n;
+  spans.push(...line);remaining-=n;row++;
+ }
+ return spans;
+}
 function renderGrid(){
  const filterRow=$('filters'),savedScroll=filterRow.scrollLeft;
  filterRow.replaceChildren(...FILTERS.map(key=>{
@@ -231,16 +247,25 @@ function renderGrid(){
  }));
  if(ar082)filterRow.scrollLeft=savedScroll;
  const list=matches(filter);
- $('grid').className=ar082?'grid'+(filter==='all'?' mosaic':' few-'+Math.min(list.length,3)):'grid grid-uniform';
+ $('grid').className=ar082?'grid'+(filter==='all'?' mosaic':' few-'+Math.min(list.length,3)):'grid grid-packed';
  const emptyMessage=(list.length?'':text(filter==='favorites'?'emptyFavorites':'emptyCategory'))+(storageFailed?' '+text('storageUnavailable'):'');
  $('empty').textContent=emptyMessage;
  if(ar082&&filter==='favorites'&&!list.length)$('empty').prepend(el('img','empty-favorites-art',{src:guiArt+'empty_favorites.png',alt:'',width:720,height:480}));
- $('grid').replaceChildren(...list.map(g=>{
+ const desktopSpans=collectionSpans(list.length,4),tabletSpans=collectionSpans(list.length,3),mobileSpans=collectionSpans(list.length,2);
+ $('grid').replaceChildren(...list.map((g,i)=>{
   const card=el('article','game-card');card.dataset.gameId=g.id;
   const link=el('a','tile',{href:href(g),target:'_blank',rel:'noopener noreferrer'});link.setAttribute('aria-label',text('play')+' — '+text(g.id));
   const info=el('span','tile-info');info.append(el('strong','',{textContent:text(g.id)}),el('span','',{textContent:text(g.descriptionKey)}));
   const scene=art(g);
-  if(ar082&&g.id==='summit-limit'){
+  if(!ar082){
+    const layouts=[['desktop',desktopSpans[i],'(min-width:1280px)'],['tablet',tabletSpans[i],'(min-width:761px) and (max-width:1279px)'],['mobile',mobileSpans[i],'(max-width:760px)']];
+    const image=scene.querySelector('.art-bg'),pic=el('picture');
+    for(const [size,span,media] of layouts){
+      card.style.setProperty('--gc-'+size+'-span',String(span));
+      if(span>1){card.dataset['wide'+size[0].toUpperCase()+size.slice(1)]='true';pic.append(el('source','',{media,srcset:WORLD[g.id].bg}));}
+    }
+    if(pic.childElementCount){pic.append(image);scene.append(pic);}
+  }else if(g.id==='summit-limit'){
     const image=scene.querySelector('.art-bg'),pic=el('picture');
     pic.append(el('source','',{media:'(min-width:1001px)',srcset:WORLD[g.id].bg}),image);
     scene.append(pic);

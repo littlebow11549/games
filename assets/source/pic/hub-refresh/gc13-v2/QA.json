@@ -1,0 +1,50 @@
+[
+  {
+    "name": "shark-rush_icon_v2.png",
+    "native": [
+      1254,
+      1254
+    ],
+    "sha256": "542169989eecbbc21d3732b6a5683cbda2c210a466984c024f08ae00d835777f",
+    "runtime": "shark-rush_icon_v2.webp",
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "runtimeSha256": "2fbed1ed114b1701ebaa986f4a3f32b4fd88689adaa0b999e094c85236b5e9ce",
+    "losslessAfterDownsample": true,
+    "noLogoVisualCheck": true
+  },
+  {
+    "name": "skybound-riders_flight_icon_v2.png",
+    "native": [
+      1254,
+      1254
+    ],
+    "sha256": "805f25d3cf45277bd5176ea2206be010f4608c1a2d6ea5d5e1c8a816d3791830",
+    "runtime": "skybound-riders_flight_icon_v2.webp",
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "runtimeSha256": "1156bbdee037f77976bda046bb43043561e0e6522ab9c0243724b0cc677a40e4",
+    "losslessAfterDownsample": true,
+    "noLogoVisualCheck": true
+  },
+  {
+    "name": "summit-limit_icon_v2.png",
+    "native": [
+      1254,
+      1254
+    ],
+    "sha256": "edac668b42d3a0cf60118a3aa728e25cde0f8834a90e1c131eea07a889c4f394",
+    "runtime": "summit-limit_icon_v2.webp",
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "runtimeSha256": "9e312171e20d342820e6a31e0a65b2f1c30120313529fc129d2a929151a97d87",
+    "losslessAfterDownsample": true,
+    "noLogoVisualCheck": true
+  }
+]

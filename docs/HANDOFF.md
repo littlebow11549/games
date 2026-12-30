@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[遊戲中心 GC-13.2｜三款原創無字縮圖、長短交錯滿版收藏](handoffs/2026-12-30-game-center-gc13-v2.md)
+
 [遊戲中心 GC-13｜三款無 Logo 縮圖、13 款收藏等尺寸響應式排列](handoffs/2026-12-30-game-center-gc13.md)
 
 [天際行者 AR-122／SR-14｜原始高模 5/5，已扣 350 點，未綁骨、待主開發](handoffs/2026-12-30-skybound-tripo-raw-v1.md)
