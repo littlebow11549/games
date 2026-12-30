@@ -15,9 +15,9 @@
     // Previous game-center bookmarks now enter the complete game.
     const query=new URLSearchParams(location.search);
     if(!query.has('quick')&&query.get('dev')!=='all'){
-      query.set('map','streets');query.set('v','r55-flight');
+      query.set('map','streets');query.set('v',query.get('art')==='celestial'?'r56-art':'r55-flight');
       location.replace('../?'+query);
-    }else import('../js/flight-study.js?v=r55-flight');
+    }else import('../js/flight-study.js?v=r56-art');
   </script>
 </head>
 <body data-phase="load">

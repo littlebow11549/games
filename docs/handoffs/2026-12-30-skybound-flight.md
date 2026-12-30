@@ -6,9 +6,16 @@
 
 2026-12-30。中央統籌，整合分支 `codex/skybound-flight-r55`，以預設分支 `claude/fervent-ride-4h0vjm` 為發布目標。保留原本選角、封面、Logo、語音、插畫及 AR-122 五人三檔遊戲 GLB。沒有購買點數、生成高模或新錄聲音。公開入口仍為試玩。0.5.4.1 先行版 4663516 的 245 個檔案已由公開站核對，含 15 個 GLB 和 27 張航圖。
 
-- 本次 `0.5.5` 已通過當地整合及獨立 QA。遊戲中心 `assets/js/stage.js` 的主視覺和卡片同步使用 `r55-flight`，首頁換同一腳本快取，完整試玩維持 `map=streets`。舊版獨立 `quick=1` 操作研究頁不列入試玩。不是本次改動的依賴保留舊雜湊。發布、影片及歸檔以後續回讀記錄為準。
+- 本次 `0.5.5` 已通過當地整合及獨立 QA。遊戲中心 `assets/js/stage.js` 的主視覺和卡片同步使用 `r55-flight`，首頁換同一腳本快取，完整試玩維持 `map=streets`。舊版獨立 `quick=1` 操作研究頁不列入試玩。未改動的依賴保留舊雜湊。
 - 遊戲中心 → 開始遊戲 → 自由飛行 → 點任一角色的兩格招式說明 → 選地圖及起點 → 起飛。手機直向右側上鍵第二招，下鍵第一招，橫向並列。鍵盤 F／G、空白衝刺、V 切鏡、P 暫停。長按主頁標誌五秒並確認啟用無限衝刺，再長按五秒還原。密技不取消撞擊或冷卻，當局不進一般榜單。無密技時，拾取半徑亦為 25 m。
 - [美術索引](../../05_skybound_riders/assets/ASSETS.md)列出 AR-SR20.2-01～05、20.3-01～08 及 20.5-01～05 的程式原件及引用。HUD、技能、判定與音效分離，同一畫面可同時轉向、衝刺、施放兩招。飛行音效及三語導航沿用，新增五人第二招音效、挑戰開始和獲獎的短提示。
+
+### 發布回讀與共用庫
+
+- [df456da](https://github.com/littlebow11549/games/commit/df456da832236e079d731e21bd56a02f0ae7de60) 的 [Pages 部署](https://github.com/littlebow11549/games/actions/runs/52772944104) 成功。依提交逐一核對公開網站 272/272 個檔案的 SHA-256，含 15 個 GLB、27 張地圖、兩份圖集與三個語音檔。
+- Chromium 及 Linux WPE WebKit 各驗三語主視覺和收藏卡六條連結。由遊戲中心開台北、長按 5 秒、確認、起飛、按住衝刺、兩鍵冷卻、暫停關閉、恢復扣能、結算。WebKit 讀到每小時 1,107 公里與 ∞，關閉後 89%，結算保留「∞ 密技飛行」。這裡驗瀏覽器功能，實體 iPhone 另列於 SR-19.5。
+- 共用技能 [7aacde8](https://github.com/littlebow11549/skill-library/commit/7aacde852932ce0e723b1b759ea3224b10be94be)。LIB-01 [M98～108](https://github.com/littlebow11549/games/commit/90d481753dbafbd71c6618250c31238a2928b29c) 收驗證原件，[M109～117](https://github.com/littlebow11549/games/commit/5f1e6d1563d490a87256439802c5f69fa0f12ea2) 收影片及比對工具。遠端 40 份檔案與本地 Git 物件逐一核對。
+- [精華](../../game-library/records/skybound-r55-intro/asset.mp4) · [四城](../../game-library/records/skybound-r55-cities/asset.mp4) · [七區](../../game-library/records/skybound-r55-wild/asset.mp4) · [掠水](../../game-library/records/skybound-r55-water/asset.mp4) · [五人動作](../../game-library/records/skybound-r55-actors/asset.mp4) · [十招](../../game-library/records/skybound-r55-skills/asset.mp4) · [直式全片](../../game-library/records/skybound-r55-direct/asset.mp4) · [空中事件](../../game-library/records/skybound-r55-events/asset.mp4) · [47 段離線比對工具和驗證](../../game-library/records/skybound-r55-viewer/asset.zip)。署名及圖資同片尾。依引擎時間逐格取樣，原始控制與重複鏡頭見 M117。新版圖示與流星另見[SR-20.7／20.8](2026-12-30-skybound-emblems.md)。
 
 ## 各工單交付
 

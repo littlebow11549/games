@@ -47,6 +47,23 @@ R5.4 圖片清冊共 65 項，含原有 36 項（遊戲中心、插畫與五張�
 
 執行 `node tools/audit.cjs` 檢核 PNG／WebP 像素、雜湊、音訊、模型與授權。勿把 Geofabrik 大區 PBF、私有聲模、未剪配音或第三方參考片納入公開發行目錄。
 
+## R56　十招圖示、道具與金色流星
+
+[原稿與提示詞](records/flight-emblems-source.json) · [各格矩形、用途及 SHA-256](records/flight-emblems.json) · [圖集工具](../tools/icons/emblems.cjs) · [工單](../../docs/art-requests/2026-12-30_skybound-riders_speed.md)
+
+2026-12-30。使用者要求保留原插畫。四份新製透明 PNG 放在 `source/pic/icons/`，六份遊戲用無損 WebP 放在 `runtime/pic/icons/`，檔名前綴 `skybound_riders_`。僅 `art=celestial` 選用。沿用原本技能與道具的 key，各語言共用無字圖和分開的名稱、說明、冷卻文字。禁止用此組改動既有主畫面、選角插畫或角色檔。
+
+|編號|母稿與原生尺寸|發行檔與對位|
+|---|---|---|
+|AR-SR20.7A 01、02|`skill02_blade_angel.png` 1254×1254|依上下分出 `skill02_blade.webp` 和 `skill02_angel.webp`，每格 627²。左為原招，右為第二招。|
+|AR-SR20.7A 03、04|`skill03_pilot_psy.png` 1254×1254|`skill03_pilot.webp` 和 `skill03_psy.webp`，同規格。|
+|AR-SR20.7A 05|`skill04_armor.png` 1774×887|`skill04_armor.webp`，左右各 887²。|
+|AR-SR20.7B 01～05、20.8A 01|`item02_relics.png` 1536×1024|`item02_relics.webp` 每格 512²。上排由左至右加速、緩速、補充能量，下排護盾、磁鐵、追星提示。|
+
+- [icons.js](../js/icons.js) 和 [abilities.css](../css/abilities.css) 供選角、說明與飛行共用。主畫面不預載新圖。選人載當前一排，說明或起飛才載道具。網路未完成顯示線稿，解碼失敗回用 AR-SR16 和 AR-SR20.2。總檔案 6,283,268 bytes。`node tools/icons/emblems.cjs --check` 比較原稿與交件 6,291,434 像素的 RGBA，更新後再跑 `node tools/audit.cjs --write`、`node tools/audit.cjs`。
+- [飛行道具](../js/relics.js) 和 [實體投影](../js/pickups.js) 由五種網格、同一材質和共用光暈組成。幾何索引順序依 `items`。圖示只作提示，空間中使用真正可轉動的網格。
+- [追星模型](../js/meteor.js)、[著色器](../js/meteor-paint.js) 及 [事件繪製](../js/sky-event-fx.js) 產生三維晶核、尾焰及成功碎光。事件座標取自 [sky-events.js](../js/sky-events.js)。右下圖格只用於飛行挑戰提示。保留舊版星形給預設入口。
+
 ## R5.5 程式繪製的技能與事件
 
 AR-SR20.2 和 AR-SR20.3 都是原創即時繪製，用既有角色色和遊戲內素材，未產生新點數費用。65 張圖片、既有圖示集、三語入口圖與五位 AR-122 的母模、遊戲 GLB 和插畫均沿用。以下原件直接供引擎取用，毋須另下載圖檔。

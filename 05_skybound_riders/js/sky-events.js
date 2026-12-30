@@ -130,6 +130,8 @@ export class SkyEvents {
     this.world=world;this.emit=emit;
     this.next=8.2+this.rng()*4.4;
     this.active=null;this.pool=[];this.last='';this.count=0;
+    // Visual receipt only. Cancellation and expiration never write a hit.
+    this.cometHit={time:-Infinity,x:0,y:0,z:0,r:0};
   }
   start(f){
     const {pool,rng,world}=this;
@@ -178,6 +180,10 @@ export class SkyEvents {
     this.active=null;
     const rest=this.mode==='survive'?9:this.mode==='race'?8:6.5;
     this.next=f.time+rest+this.rng()*3.4+(this.count%3===0?3.5:0);
+    if(win&&e.kind==='comet'&&!warning&&!f.hit){
+      const p=e.targets[0],hit=this.cometHit;
+      hit.time=f.time;hit.x=p.x;hit.y=p.y;hit.z=p.z;hit.r=p.r;
+    }
     if(win){grant(f,win);this.emit('skyWin',win);}
     else this.emit('skySkip',e.label);
   }

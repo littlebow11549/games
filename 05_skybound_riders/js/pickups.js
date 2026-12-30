@@ -2,6 +2,8 @@
 // all active relics. No image, font, texture upload or per-item lighting pass.
 import * as T from '../vendor/three/three.module.js';
 import {items} from './config.js?v=r55-flight';
+import {artPreview} from './emblem-mode.js?v=r56-art';
+import {celestialRelic,relicMaterial} from './relics.js?v=r56-art';
 
 const capacity=8; // Encounters.placeItem
 const vertex=/* glsl */`
@@ -45,6 +47,14 @@ void main(){
   coord=uv*2.-1.;
   vec4 mvPosition=modelViewMatrix*instanceMatrix*vec4(position,1.);
   gl_Position=projectionMatrix*mvPosition;
+  #ifdef CELESTIAL_RELIC
+    // Put the glow behind the far shoulder of a tilted gem. Change depth
+    // alone so the screen centre, footprint and mirror clip stay aligned.
+    vec4 rear=mvPosition;
+    rear.z-=.87*length(instanceMatrix[0].xyz);
+    vec4 clipRear=projectionMatrix*rear;
+    gl_Position.z=clipRear.z*(gl_Position.w/clipRear.w);
+  #endif
   #include <clipping_planes_vertex>
 }`;
 const haloFragment=/* glsl */`
@@ -183,12 +193,13 @@ function relic(key){
 
 // One batch per silhouette plus a shared aura. Buffer and GPU resources
 // stay live through collection and respawn, and belong to the airspace root.
-export function makePickups(root){
+export function makePickups(root,preview=artPreview){
   const sweep={value:-2};
-  const material=new T.ShaderMaterial({vertexShader:vertex,fragmentShader:fragment,vertexColors:true,
+  const material=preview?relicMaterial(sweep):new T.ShaderMaterial({vertexShader:vertex,fragmentShader:fragment,vertexColors:true,
     uniforms:{sweep},clipping:true,toneMapped:false});
   const glowMaterial=new T.ShaderMaterial({vertexShader:haloVertex,fragmentShader:haloFragment,
     transparent:true,depthWrite:false,blending:T.AdditiveBlending,clipping:true,toneMapped:false});
+  if(preview)glowMaterial.defines.CELESTIAL_RELIC=1;
   function batch(key,geometry,m){
     const mesh=new T.InstancedMesh(geometry,m,capacity);
     mesh.name='pickup-'+key;
@@ -199,7 +210,7 @@ export function makePickups(root){
   }
   const groups={},colors={},batches=[];
   for(const key of Object.keys(items)){
-    groups[key]=batch(key,relic(key),material);
+    groups[key]=batch(key,preview?celestialRelic(key):relic(key),material);
     colors[key]=new T.Color(items[key].color);
     batches.push(groups[key]);
   }

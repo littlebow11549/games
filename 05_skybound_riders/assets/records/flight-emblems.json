@@ -1,0 +1,351 @@
+{
+  "ticket": "AR-SR20.7A/B",
+  "review": "art=celestial",
+  "generator": "tools/icons/emblems.cjs",
+  "language": [
+    "zh-Hant",
+    "en",
+    "ja"
+  ],
+  "origin": "top-left",
+  "units": "px",
+  "pixels": "straight RGBA8, lossless",
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "bounds": "[x,y,w,h] in the delivery sheet. Safe insets in L,T,R,B order at alpha >= 33. All pixels are retained.",
+  "states": "ready, pressed, active, cooldown, disabled via CSS and SVG ring",
+  "sheets": [
+    {
+      "id": "blade",
+      "source": "source/pic/icons/skybound_riders_skill02_blade_angel.png",
+      "sourceSHA256": "4a76b8c4c652873f7021e33e8b89477de43e80c20924c7e713ff20108b9f8675",
+      "sourceRow": 0,
+      "file": "runtime/pic/icons/skybound_riders_skill02_blade.webp",
+      "sha256": "691fae571f73b38ae79641a55fc9aa19cca7c19bcd61621bf8e47ba1d281e88d",
+      "bytes": 843608,
+      "width": 1254,
+      "height": 627,
+      "columns": 2,
+      "rows": 1,
+      "frames": {
+        "bladeSkill": {
+          "rect": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "safe": [
+            5,
+            6,
+            8,
+            9
+          ],
+          "maxOuterAlpha": 3
+        },
+        "bladeAlt": {
+          "rect": [
+            627,
+            0,
+            627,
+            627
+          ],
+          "safe": [
+            4,
+            6,
+            7,
+            9
+          ],
+          "maxOuterAlpha": 3
+        }
+      }
+    },
+    {
+      "id": "angel",
+      "source": "source/pic/icons/skybound_riders_skill02_blade_angel.png",
+      "sourceSHA256": "4a76b8c4c652873f7021e33e8b89477de43e80c20924c7e713ff20108b9f8675",
+      "sourceRow": 1,
+      "file": "runtime/pic/icons/skybound_riders_skill02_angel.webp",
+      "sha256": "cb7237aa55b511c9edd9432f00b27697d3574aed4874481b86f27192eedfb48b",
+      "bytes": 901798,
+      "width": 1254,
+      "height": 627,
+      "columns": 2,
+      "rows": 1,
+      "frames": {
+        "angelSkill": {
+          "rect": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "safe": [
+            5,
+            6,
+            8,
+            9
+          ],
+          "maxOuterAlpha": 4
+        },
+        "angelAlt": {
+          "rect": [
+            627,
+            0,
+            627,
+            627
+          ],
+          "safe": [
+            4,
+            6,
+            7,
+            9
+          ],
+          "maxOuterAlpha": 4
+        }
+      }
+    },
+    {
+      "id": "pilot",
+      "source": "source/pic/icons/skybound_riders_skill03_pilot_psy.png",
+      "sourceSHA256": "624daa3a8b83b5eb308d27336c2ac03af0a3fc94c448729d6ccf84d93051abad",
+      "sourceRow": 0,
+      "file": "runtime/pic/icons/skybound_riders_skill03_pilot.webp",
+      "sha256": "a3a572198e630cb802397ffe9e2211f4168b306cfb34cb59ceab9af2f17529d3",
+      "bytes": 854660,
+      "width": 1254,
+      "height": 627,
+      "columns": 2,
+      "rows": 1,
+      "frames": {
+        "pilotSkill": {
+          "rect": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "safe": [
+            4,
+            4,
+            11,
+            13
+          ],
+          "maxOuterAlpha": 4
+        },
+        "pilotAlt": {
+          "rect": [
+            627,
+            0,
+            627,
+            627
+          ],
+          "safe": [
+            4,
+            4,
+            10,
+            13
+          ],
+          "maxOuterAlpha": 3
+        }
+      }
+    },
+    {
+      "id": "psy",
+      "source": "source/pic/icons/skybound_riders_skill03_pilot_psy.png",
+      "sourceSHA256": "624daa3a8b83b5eb308d27336c2ac03af0a3fc94c448729d6ccf84d93051abad",
+      "sourceRow": 1,
+      "file": "runtime/pic/icons/skybound_riders_skill03_psy.webp",
+      "sha256": "ce620cbe6bbe55eb93dcc73c89f8b5a02719b46f9a2e2f7aac4a75c123d9be43",
+      "bytes": 833902,
+      "width": 1254,
+      "height": 627,
+      "columns": 2,
+      "rows": 1,
+      "frames": {
+        "psySkill": {
+          "rect": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "safe": [
+            4,
+            4,
+            11,
+            12
+          ],
+          "maxOuterAlpha": 3
+        },
+        "psyAlt": {
+          "rect": [
+            627,
+            0,
+            627,
+            627
+          ],
+          "safe": [
+            4,
+            4,
+            11,
+            12
+          ],
+          "maxOuterAlpha": 2
+        }
+      }
+    },
+    {
+      "id": "armor",
+      "source": "source/pic/icons/skybound_riders_skill04_armor.png",
+      "sourceSHA256": "a3bec75735c977465798a5ba014806ad0243b93c53d01eadbfe53374de6a900f",
+      "sourceRow": 0,
+      "file": "runtime/pic/icons/skybound_riders_skill04_armor.webp",
+      "sha256": "1c59d3f042dbd3498ffb1f81dd4af0a19ba9446ce89e701d6c0216c12fd7c8f2",
+      "bytes": 1468104,
+      "width": 1774,
+      "height": 887,
+      "columns": 2,
+      "rows": 1,
+      "frames": {
+        "armorSkill": {
+          "rect": [
+            0,
+            0,
+            887,
+            887
+          ],
+          "safe": [
+            22,
+            12,
+            28,
+            31
+          ],
+          "maxOuterAlpha": 0
+        },
+        "armorAlt": {
+          "rect": [
+            887,
+            0,
+            887,
+            887
+          ],
+          "safe": [
+            22,
+            12,
+            28,
+            31
+          ],
+          "maxOuterAlpha": 0
+        }
+      }
+    },
+    {
+      "id": "relics",
+      "source": "source/pic/icons/skybound_riders_item02_relics.png",
+      "sourceSHA256": "7096a2319ebc8a044aa7649515bb14b9ba4ef13993586e4d07444be506075e0e",
+      "sourceRow": 0,
+      "file": "runtime/pic/icons/skybound_riders_item02_relics.webp",
+      "sha256": "927cc71ed2b1b1181ce235bee08aa5c3c7631bcf6ba4a89f0746bbda2177d097",
+      "bytes": 1381196,
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 2,
+      "frames": {
+        "turbo": {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "safe": [
+            55,
+            53,
+            25,
+            64
+          ],
+          "maxOuterAlpha": 1
+        },
+        "slow": {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "safe": [
+            55,
+            44,
+            54,
+            22
+          ],
+          "maxOuterAlpha": 1
+        },
+        "energy": {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "safe": [
+            89,
+            16,
+            71,
+            22
+          ],
+          "maxOuterAlpha": 0
+        },
+        "shield": {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "safe": [
+            81,
+            22,
+            51,
+            30
+          ],
+          "maxOuterAlpha": 1
+        },
+        "magnet": {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "safe": [
+            35,
+            50,
+            43,
+            39
+          ],
+          "maxOuterAlpha": 1
+        },
+        "skyComet": {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "safe": [
+            8,
+            44,
+            18,
+            44
+          ],
+          "maxOuterAlpha": 0
+        }
+      }
+    }
+  ]
+}

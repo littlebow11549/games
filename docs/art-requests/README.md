@@ -2,7 +2,7 @@
 
 [AR-SR17／18／20 天際行者｜四城七區、雙招、空中挑戰、衝刺與手機精修](2026-12-30_skybound-riders_world.md)
 
-[AR-SR16 天際行者｜技能徽記、道具及加速速度線](2026-12-30_skybound-riders_speed.md)
+[AR-SR16、20.7／20.8 天際行者｜十招、五道具、金色流星與加速效果](2026-12-30_skybound-riders_speed.md)
 
 [AR-SR15 天際行者｜四城全圖、市區詳圖、大世界及七區飛行圖](2026-12-30_skybound-riders_atlas.md)
 

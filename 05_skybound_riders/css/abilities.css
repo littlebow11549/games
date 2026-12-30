@@ -1,4 +1,20 @@
 /* A pair of equal touch targets. Both names and cooldowns survive a tab switch. */
+.ico.insignia.celestial{
+ background-image:var(--sheet);background-size:200% 100%;
+ background-position:calc(100% * var(--col)) 50%;border-radius:50%
+}
+.ico.insignia.celestial.item{
+ background-size:300% 200%;background-position:calc(50% * var(--col)) calc(100% * var(--row));border-radius:0
+}
+.celestial>.emblem-mark{
+ display:block;box-sizing:border-box;width:100%;height:100%;padding:11%;border-radius:50%;
+ color:var(--c,#dbf9ff);background:#0a243b;box-shadow:inset 0 0 0 1px #95dfff8a
+}
+#flight .skill-key .ico.celestial{inset:0;width:100%;height:100%}
+.sky-mission .comet-cue::before{
+ content:"";display:inline-block;width:1.38em;height:1.38em;margin-right:.24em;vertical-align:-.31em;
+ background:var(--comet-sheet,none) 100% 100%/300% 200% no-repeat
+}
 .riders .skill-brief.duo{padding-left:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4em .54em;align-items:stretch}
 .duo button{
  display:grid;grid-template: auto auto / auto 1fr;column-gap:.52em;align-items:center;

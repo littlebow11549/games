@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "release": "SR-R5.4",
+  "release": "SR-R5.5 + R56 opt-in",
   "ticket": "AR-SR01",
   "generator": "OpenAI ImageGen",
   "paths": "repository relative",

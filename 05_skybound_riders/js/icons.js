@@ -1,4 +1,5 @@
 import {altSymbol} from './alt-symbols.js?v=r55-flight';
+import {artPreview} from './emblem-mode.js?v=r56-art';
 // 24-unit emblems, also used on the in-flight controls. All labels are live text.
 const paths={
  orbit:'M12 2 5 6v8l7 4 7-4V6L12 2Zm0 16v-8l7-4M5 6l7 4M3 12c-4 4 0 9 8 9m3 0c7 0 11-5 7-9M8 19l3 2-3 2',
@@ -51,7 +52,71 @@ const paths={
 paths.energy=paths.boost;
 paths.shield=paths.survive.split('M12 7')[0];
 const symbols=['bladeSkill','angelSkill','pilotSkill','psySkill','armorSkill','turbo','slow','energy','shield','magnet'];
+// Distinct from inventory keys and score data. The same two-cell file is
+// reused in selection, flight, pause and help. No art requests on the old path.
+const sheets={blade:'skill02_blade',angel:'skill02_angel',pilot:'skill03_pilot',
+  psy:'skill03_psy',armor:'skill04_armor',relics:'item02_relics'};
+const loading=new Map();
+const missing=new Set();
+const pending=new Set();
+// No second download on slow connections. Reuse the line icons until the
+// selected sheet is visible, with separate silhouettes for the other cast.
+const secondaryMarks={
+  bladeAlt:'M12 21V3l-2 4m2-4 2 4M8 21 3 8l4 3M3 8v5m13 8 5-13-4 3m4-3v5',
+  angelAlt:'M12 21V3l-4 5m4-5 4 5M8 17 4 13l3 1-5-5 5 1m9 7 4-4-3 1 5-5-5 1',
+  pilotAlt:'M6 21V10a6 6 0 0 1 12 0v6m-4-4 4 4 4-4M3 18l3 3 3-3',
+  psyAlt:'M8 3C2 4 2 19 8 21m8 0c6-2 6-17 0-18M2 12h14m-4-4 4 4-4 4',
+  armorAlt:'M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6ZM13 7l-4 5h6l-4 5'
+};
+function waitingMark(key){
+  return `<svg class="emblem-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="${secondaryMarks[key]||paths[key]}"/></svg>`;
+}
+function sheet(id){
+  if(!loading.has(id)){
+    const url=new URL('../assets/runtime/pic/icons/skybound_riders_'+sheets[id]+'.webp',import.meta.url).href;
+    loading.set(id,url);
+    if(typeof Image!=='undefined'){
+      const image=new Image();
+      image.decoding='async';
+      pending.add(id);
+      image.onload=()=>{
+        pending.delete(id);
+        for(const mark of document.querySelectorAll('[data-sheet="'+id+'"]>.emblem-mark'))mark.remove();
+      };
+      image.onerror=()=>{
+        pending.delete(id);
+        missing.add(id);
+        // A missing atlas should never leave a pair of blank buttons.
+        for(const el of document.querySelectorAll('[data-sheet="'+id+'"]')){
+          el.outerHTML=standardIcon(el.dataset.emblem,el.dataset.extra);
+        }
+        if(id==='relics')document.documentElement.style.removeProperty('--comet-sheet');
+      };
+      image.src=url;
+      image.decode?.().catch(()=>{});
+    }
+  }
+  return loading.get(id);
+}
+export function prepareEmblems(id){
+  if(!artPreview)return;
+  if(Object.hasOwn(sheets,id))sheet(id);
+  if(!missing.has('relics'))document.documentElement.style.setProperty('--comet-sheet','url("'+sheet('relics')+'")');
+}
 export function icon(key,cls=''){
+  if(artPreview){
+    const cell=symbols.indexOf(key),alt=key.endsWith('Alt');
+    const id=cell>=5?'relics':alt?key.slice(0,-3):cell>=0?key.slice(0,-5):'';
+    if(Object.hasOwn(sheets,id)&&!missing.has(id)){
+      const type=cell>=5?'item':alt?'ability secondary':'ability';
+      const frame=cell>=5?cell-5:Number(alt);
+      const url=sheet(id);
+      return `<i aria-hidden="true" class="ico insignia celestial ${type} ${cls}" data-sheet="${id}" data-emblem="${key}" data-extra="${cls}" style="--col:${frame%3};--row:${Math.floor(frame/3)};--sheet:url('${url}')">${pending.has(id)?waitingMark(key):''}</i>`;
+    }
+  }
+  return standardIcon(key,cls);
+}
+function standardIcon(key,cls){
   if(key.endsWith('Alt'))return altSymbol(key,cls);
   const cell=symbols.indexOf(key);
   if(cell>=0)return '<i aria-hidden="true" class="ico insignia '+(cell<5?'ability':'item')+' '+cls+'" style="--cell:'+cell%5+'"></i>';

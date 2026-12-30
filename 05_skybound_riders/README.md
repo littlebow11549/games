@@ -7,6 +7,14 @@
 - 手機可隨時直橫切換。左手搖桿轉彎及升降，右手控制油門、煞車、爬升、俯衝與衝刺，右上角有視角和暫停。設定能改語系、畫質、30／60 FPS、音效、視角與降低動態。
 - `?lang=zh-Hant`、`?lang=en`、`?lang=ja` 選語言。`?dev=all` 使用相同遊戲和完整選單，固定種子、隔離存檔，提供 `srReview` 及飛行時的 `review3D`。測試控制只在這個入口開放。
 
+## 同一遊戲內試玩 R56 美術
+
+[遊戲中心試玩入口](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant&v=r56-art&art=celestial) · [直接進台北](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=game-center&v=r56-art&art=celestial&lang=zh-Hant) · [原版入口](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant&v=r55-flight)
+
+主畫面下方顯示 `v0.5.5 · R56` 時，可以看到十招圖示、五件立體道具和新金色流星。選任一角色，點兩招看說明。操作指南列出五種道具。自由飛行中有機會遇到追星挑戰。從沒有 `art=celestial` 的普通入口進入，沿用原預設。兩個入口都支援長按標誌五秒開啟無限衝刺。插畫、模型、技能判定、進度和排行規則相同。
+
+[素材規格](assets/ASSETS.md) · [影片與測試](../docs/handoffs/2026-12-30-skybound-emblems.md)。執行 `node tools/icons/emblems.cjs --check` 及 `node tools/audit.cjs` 查原始像素。`node tests/emblems.cjs` 核對三語與直橫版面，`node tests/emblem-network.cjs` 測延遲和壞圖。`node tests/relics.mjs`、`node tests/meteor.mjs` 測幾何與狀態。實際渲染用 `tests/relics.cjs`、`tests/relic-flight.cjs`、`tests/meteor-play.cjs` 及 `tests/meteor-mask.cjs`。瀏覽器腳本依賴 Playwright，使用 `SR_OUT` 指定輸出資料夾。
+
 ## R5.5 飛行與雙招
 
 預設直式。起飛後右側下鍵為原招，上鍵為第二招，橫式並排。可同時轉向、衝刺和放招。兩招各自計時，選角畫面點技能看說明。以下秒數為持續時間／冷卻時間，從發動起算。

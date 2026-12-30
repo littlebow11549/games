@@ -1,18 +1,20 @@
 import {watchViewport} from './viewport.js?v=r55-flight';
+import {artPreview} from './emblem-mode.js?v=r56-art';
+import {prepareEmblems} from './icons.js?v=r56-art';
 import {bindBoostSecret} from './boost-secret.js?v=r54-infinity';
 import {prefetchStart} from './atlas/surface.js?v=r54-world';
-import {openChart} from './atlas/chart.js?v=r55-flight';
+import {openChart} from './atlas/chart.js?v=r56-art';
 import {discovery,tourFor,localKey} from './atlas/catalog.js?v=r54-world';
 import {FramePacer} from './pacing.js?v=r54-infinity';
 import {FlightMeter} from './flight-meter.js?v=r55-flight';
 import {sealsKey} from './feats.js?v=r54-world';
-import {screen} from './views.js?v=r55-flight';
+import {screen} from './views.js?v=r56-art';
 import {translate,preferences} from './i18n.js?v=r55-flight';
 import {PREFS_KEY,nextView,RIDERS,VIEWS} from './config.js?v=r55-flight';
 import {createStore,saveFlight,records} from './goals.js?v=r55-flight';
 import {Controller} from './controls.js?v=r55-flight';
 import {neutral} from './flight.js?v=r55-flight';
-import {Hud} from './hud.js?v=r55-flight';
+import {Hud} from './hud.js?v=r56-art';
 import {impactFeedback} from './impact.js?v=r54-impact';
 import {AudioBus} from './audio.js?v=r55-flight';
 
@@ -72,7 +74,7 @@ async function inspectRider(room){
   // A quick Back while the modules or atlases are downloading must not
   // resurrect the old rider, or gain ownership of a live flight.
   try{
-    const [{createRenderer},{openStudio}]=await Promise.all([import('./engine.js?v=r55-flight'),import('./studio.js?v=r55-flight')]);
+    const [{createRenderer},{openStudio}]=await Promise.all([import('./engine.js?v=r56-art'),import('./studio.js?v=r55-flight')]);
     if(!room.isConnected)return;
     renderer??=createRenderer(canvas);
     studio=openStudio(renderer,room,pick.id,settings,fitted);
@@ -224,7 +226,7 @@ app.addEventListener('click',e=>{
     }
     case 'back':back();break;
     case 'skip':case 'main':dispose();show('main');break;
-    case 'exit':location.assign('../?game=skybound-riders');break;
+    case 'exit':location.assign('../?game=skybound-riders'+(artPreview?'&art=celestial&lang='+settings.lang:''));break;
     case 'riders':case 'modes':case 'maps':show(act);break;
     case 'studio':dialog('studio');break;
     case 'chart':viewChart();break;
@@ -399,8 +401,9 @@ async function launch(){
   const options={...pick,fitted,mapped:pick.map!=='wild',streets:pick.map==='taipei',view:settings.view,quality:settings.quality,reduced:settings.reduced,
     seed:dev?45291:crypto.getRandomValues(new Uint32Array(1))[0]};
   try{
-    const js=import('./engine.js?v=r55-flight');
+    const js=import('./engine.js?v=r56-art');
     prefetchStart(options);
+    prepareEmblems(pick.id);
     await nextFrame();await nextFrame();
     const {createRenderer,createSession}=await js;
     if(id!==epoch)return;

@@ -88,6 +88,32 @@ async function run(){
     assert.equal(runtime.seconds,s.deliverySeconds??(s.path.includes('_wind')?8.7:3.2));
     catalog.sounds.push({source,runtime,consumer:s.consumer});
   }
+  // The review sheets are native PNG rows, not resized stand-alone images.
+  // Keep their activation and source rectangles distinct from current art.
+  const review=json(asset+'records/flight-emblems.json');
+  const originals=json(asset+'records/flight-emblems-source.json');
+  const registered=new Set(),masters=new Set();
+  for(const sheet of review.sheets){
+    const id=sheet.id;
+    assert(!registered.has(id));registered.add(id);
+    const source=await image(asset+sheet.source),runtime=await image(asset+sheet.file);
+    assert.equal(source.sha256,sheet.sourceSHA256);assert.equal(runtime.sha256,sheet.sha256);
+    assert.equal(runtime.bytes,sheet.bytes);
+    assert.ok(source.hasAlpha&&runtime.hasAlpha);
+    const {width,height}=sheet,y=sheet.sourceRow*height;
+    assert.equal(source.width,width);assert.equal(runtime.width,width);assert.equal(runtime.height,height);
+    assert.ok(y>=0&&y+height<=source.height);
+    assert.ok(originals.inputs.some(p=>originals.path.replace('{id}',p.id)===sheet.source));
+    masters.add(sheet.source);
+    const [a,b]=await Promise.all([source,runtime].map(im=>sharp(im.path).ensureAlpha().raw().toBuffer()));
+    assert.ok(a.subarray(4*y*width,4*(y+height)*width).equals(b),id+' all channels');
+    const consumer=['js/icons.js','js/hud.js','js/views.js','css/abilities.css'].map(n=>game+n);
+    for(const path of consumer)assert(fs.existsSync(path));
+    catalog.images.push({id:'emblems_'+id,review:review.review,source,sourceFrame:[0,y,width,height],
+      runtime,consumer:consumer.join(' / '),difference:{visiblePixels:0,fullyTransparentRGB:0}});
+  }
+  assert.equal(registered.size,6);
+  assert.equal(masters.size,4);
   const fonts=asset+'runtime/fonts/';
   for(const key of ['barlow-condensed','rajdhani']){
     const files=fs.readdirSync(fonts).filter(n=>n.startsWith(key));
@@ -138,7 +164,7 @@ async function run(){
     }
   }
   catalog.credits=[file(models+'CREDITS.txt'),...['geodata.json','landmarks-taiwan.md','landmarks.md',
-    'navigation-voice.json','flight-icons.json'].map(n=>file(asset+'records/'+n))];
+    'navigation-voice.json','flight-icons.json','flight-emblems.json','flight-emblems-source.json'].map(n=>file(asset+'records/'+n))];
   const tracked=new Set([...catalog.images,...catalog.sounds].flatMap(x=>[x.source,x.spec,x.runtime])
     .filter(Boolean).map(x=>x.path));
   for(const dir of ['source','runtime']){
@@ -149,7 +175,7 @@ async function run(){
   const out=asset+'manifest.json';
   if(process.argv.includes('--write'))fs.writeFileSync(out,JSON.stringify(catalog,null,2)+'\n');
   else assert.deepEqual(json(out),catalog);
-  console.log(catalog.images.length,'originals,',catalog.images.filter(x=>x.runtime).length,
+  console.log(new Set(catalog.images.map(x=>x.source.path)).size,'originals,',catalog.images.filter(x=>x.runtime).length,
     'lossless deliveries,',catalog.sounds.length,'sounds (effects and cue banks),',catalog.licenses.length,'licenses');
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,4 +1,6 @@
 import * as T from '../vendor/three/three.module.js';
+import {artPreview} from './emblem-mode.js?v=r56-art';
+import {makeMeteor} from './meteor.js?v=r56-art';
 import {TAU,clamp,smooth,disposeTree} from './math.js?v=r54-world';
 
 // In-world enamel signs. Each outline, bevel, inlaid glyph and highlight is
@@ -117,11 +119,16 @@ function sign(kind,low){
   return g;
 }
 
-export function makeEventFx(scene,events,quality){
+export function makeEventFx(scene,events,quality,celestial=artPreview){
   const root=new T.Group(),marks={};
+  const meteor=celestial?makeMeteor(quality):null;
   root.name='Sky opportunities';root.visible=false;
   scene.add(root);
   for(const name of ['wind','comet','shield','magnet','boost','kite','lantern','skim']){
+    if(name==='comet'&&meteor){
+      root.add(meteor.mesh);
+      continue;
+    }
     const material=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,
       toneMapped:false,transparent:true,depthWrite:false,forceSinglePass:true});
     const m=new T.Mesh(sign(name,quality==='low'),material);
@@ -129,6 +136,14 @@ export function makeEventFx(scene,events,quality){
   }
   function update(f,camera,reduced,danger){
     const e=events.active;
+    if(meteor&&(e?.kind==='comet'||!e)){
+      root.visible=meteor.update(e,events.cometHit,f,camera,reduced,danger);
+      if(root.visible)for(let i=0;i<root.children.length;i++){
+        const child=root.children[i];
+        if(child!==meteor.mesh)child.visible=false;
+      }
+      return;
+    }
     root.visible=!!e&&!danger&&!f.edgeWarning&&!f.hit;
     if(!root.visible)return;
     const age=e.duration-e.left;

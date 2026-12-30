@@ -1,8 +1,9 @@
 import {Radar} from './atlas/radar.js?v=r55-flight';
+import {artPreview} from './emblem-mode.js?v=r56-art';
 import {abilities,alternates} from './abilities.js?v=r55-flight';
-import {icon} from './icons.js?v=r55-flight';
+import {icon} from './icons.js?v=r56-art';
 import {translate} from './i18n.js?v=r55-flight';
-import {duration} from './views.js?v=r55-flight';
+import {duration} from './views.js?v=r56-art';
 import {items,nextView} from './config.js?v=r55-flight';
 import {clamp} from './math.js?v=r54-world';
 import {bearing} from './goals.js?v=r55-flight';
@@ -200,6 +201,10 @@ export class Hud{
     const available=!!goal&&!danger&&!f.edgeWarning&&!f.hit;
     hide(ui.skyMission,!available);
     if(available){
+      if(artPreview&&this.skyKind!==goal.kind){
+        this.skyKind=goal.kind;
+        ui.skyTask.classList.toggle('comet-cue',goal.kind==='comet');
+      }
       put(ui.skyTask,t(goal.label));put(ui.skyPrize,t(goal.reward));
       put(ui.skyLeft,(Math.ceil(goal.left*10)*.1).toFixed(1)+'s');
       const progress=Math.round(200*(goal.targets.length?goal.left/goal.duration:goal.progress));

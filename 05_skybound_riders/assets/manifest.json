@@ -1,6 +1,6 @@
 {
   "ticket": "AR-SR01",
-  "build": "SR-R5.4",
+  "build": "SR-R5.5 + R56 opt-in",
   "relativeTo": "littlebow11549/games",
   "images": [
     {
@@ -1654,6 +1654,204 @@
         "visiblePixels": 0,
         "fullyTransparentRGB": 0
       }
+    },
+    {
+      "id": "emblems_blade",
+      "review": "art=celestial",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/icons/skybound_riders_skill02_blade_angel.png",
+        "bytes": 2345358,
+        "sha256": "4a76b8c4c652873f7021e33e8b89477de43e80c20924c7e713ff20108b9f8675",
+        "width": 1254,
+        "height": 1254,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "sourceFrame": [
+        0,
+        0,
+        1254,
+        627
+      ],
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/icons/skybound_riders_skill02_blade.webp",
+        "bytes": 843608,
+        "sha256": "691fae571f73b38ae79641a55fc9aa19cca7c19bcd61621bf8e47ba1d281e88d",
+        "width": 1254,
+        "height": 627,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "consumer": "05_skybound_riders/js/icons.js / 05_skybound_riders/js/hud.js / 05_skybound_riders/js/views.js / 05_skybound_riders/css/abilities.css",
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "emblems_angel",
+      "review": "art=celestial",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/icons/skybound_riders_skill02_blade_angel.png",
+        "bytes": 2345358,
+        "sha256": "4a76b8c4c652873f7021e33e8b89477de43e80c20924c7e713ff20108b9f8675",
+        "width": 1254,
+        "height": 1254,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "sourceFrame": [
+        0,
+        627,
+        1254,
+        627
+      ],
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/icons/skybound_riders_skill02_angel.webp",
+        "bytes": 901798,
+        "sha256": "cb7237aa55b511c9edd9432f00b27697d3574aed4874481b86f27192eedfb48b",
+        "width": 1254,
+        "height": 627,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "consumer": "05_skybound_riders/js/icons.js / 05_skybound_riders/js/hud.js / 05_skybound_riders/js/views.js / 05_skybound_riders/css/abilities.css",
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "emblems_pilot",
+      "review": "art=celestial",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/icons/skybound_riders_skill03_pilot_psy.png",
+        "bytes": 2238588,
+        "sha256": "624daa3a8b83b5eb308d27336c2ac03af0a3fc94c448729d6ccf84d93051abad",
+        "width": 1254,
+        "height": 1254,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "sourceFrame": [
+        0,
+        0,
+        1254,
+        627
+      ],
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/icons/skybound_riders_skill03_pilot.webp",
+        "bytes": 854660,
+        "sha256": "a3a572198e630cb802397ffe9e2211f4168b306cfb34cb59ceab9af2f17529d3",
+        "width": 1254,
+        "height": 627,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "consumer": "05_skybound_riders/js/icons.js / 05_skybound_riders/js/hud.js / 05_skybound_riders/js/views.js / 05_skybound_riders/css/abilities.css",
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "emblems_psy",
+      "review": "art=celestial",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/icons/skybound_riders_skill03_pilot_psy.png",
+        "bytes": 2238588,
+        "sha256": "624daa3a8b83b5eb308d27336c2ac03af0a3fc94c448729d6ccf84d93051abad",
+        "width": 1254,
+        "height": 1254,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "sourceFrame": [
+        0,
+        627,
+        1254,
+        627
+      ],
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/icons/skybound_riders_skill03_psy.webp",
+        "bytes": 833902,
+        "sha256": "ce620cbe6bbe55eb93dcc73c89f8b5a02719b46f9a2e2f7aac4a75c123d9be43",
+        "width": 1254,
+        "height": 627,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "consumer": "05_skybound_riders/js/icons.js / 05_skybound_riders/js/hud.js / 05_skybound_riders/js/views.js / 05_skybound_riders/css/abilities.css",
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "emblems_armor",
+      "review": "art=celestial",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/icons/skybound_riders_skill04_armor.png",
+        "bytes": 1987259,
+        "sha256": "a3bec75735c977465798a5ba014806ad0243b93c53d01eadbfe53374de6a900f",
+        "width": 1774,
+        "height": 887,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "sourceFrame": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/icons/skybound_riders_skill04_armor.webp",
+        "bytes": 1468104,
+        "sha256": "1c59d3f042dbd3498ffb1f81dd4af0a19ba9446ce89e701d6c0216c12fd7c8f2",
+        "width": 1774,
+        "height": 887,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "consumer": "05_skybound_riders/js/icons.js / 05_skybound_riders/js/hud.js / 05_skybound_riders/js/views.js / 05_skybound_riders/css/abilities.css",
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
+    },
+    {
+      "id": "emblems_relics",
+      "review": "art=celestial",
+      "source": {
+        "path": "05_skybound_riders/assets/source/pic/icons/skybound_riders_item02_relics.png",
+        "bytes": 2014253,
+        "sha256": "7096a2319ebc8a044aa7649515bb14b9ba4ef13993586e4d07444be506075e0e",
+        "width": 1536,
+        "height": 1024,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "sourceFrame": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "runtime": {
+        "path": "05_skybound_riders/assets/runtime/pic/icons/skybound_riders_item02_relics.webp",
+        "bytes": 1381196,
+        "sha256": "927cc71ed2b1b1181ce235bee08aa5c3c7631bcf6ba4a89f0746bbda2177d097",
+        "width": 1536,
+        "height": 1024,
+        "space": "srgb",
+        "hasAlpha": true
+      },
+      "consumer": "05_skybound_riders/js/icons.js / 05_skybound_riders/js/hud.js / 05_skybound_riders/js/views.js / 05_skybound_riders/css/abilities.css",
+      "difference": {
+        "visiblePixels": 0,
+        "fullyTransparentRGB": 0
+      }
     }
   ],
   "sounds": [
@@ -2715,6 +2913,16 @@
       "path": "05_skybound_riders/assets/records/flight-icons.json",
       "bytes": 1733,
       "sha256": "67ada05d12a744ce8a911e7ab7e27832596306e311785ea851836d28fa641a52"
+    },
+    {
+      "path": "05_skybound_riders/assets/records/flight-emblems.json",
+      "bytes": 7549,
+      "sha256": "dbebf94e0d8a2ca6d594b6b950d5aad06bcbf36091196a9a183e4c2138c8f9eb"
+    },
+    {
+      "path": "05_skybound_riders/assets/records/flight-emblems-source.json",
+      "bytes": 9451,
+      "sha256": "b864c571823672b3b307ec92abf107610fa79b5982c877e30ffad036b557f461"
     }
   ]
 }

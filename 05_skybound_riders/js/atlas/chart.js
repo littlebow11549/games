@@ -1,4 +1,4 @@
-import {icon} from '../icons.js?v=r55-flight';
+import {icon} from '../icons.js?v=r56-art';
 import {translate} from '../i18n.js?v=r55-flight';
 import {clamp} from '../math.js?v=r54-world';
 import {launchNames,atlas,detailFor,departuresFor,discovery,portals,tourFor,localKey,

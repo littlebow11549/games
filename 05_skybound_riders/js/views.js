@@ -3,7 +3,8 @@ import {clips} from './riders/motions.js?v=r54-world';
 import {VERSION,VIEWS,RIDERS,MAPS,MODES,BIOMES,craft,items} from './config.js?v=r55-flight';
 import {sealsKey,region} from './feats.js?v=r54-world';
 import {abilities,alternates} from './abilities.js?v=r55-flight';
-import {icon} from './icons.js?v=r55-flight';
+import {icon} from './icons.js?v=r56-art';
+import {artPreview} from './emblem-mode.js?v=r56-art';
 import {translate,langs} from './i18n.js?v=r55-flight';
 
 const logo=lang=>'../assets/runtime/pic/stage/skybound-riders_flight_logo_'+(lang==='zh-Hant'?'zh':lang)+'.webp';
@@ -72,7 +73,7 @@ export function screen(state) {
     case 'main':return `
       <section class="intro-page">
        <div class="home-top">
-         <a class="hub-link" href="../?game=skybound-riders&amp;lang=${lang}">${icon('back')}${t('center')}</a>
+         <a class="hub-link" href="../?game=skybound-riders&amp;lang=${lang}${artPreview?'&amp;art=celestial':''}">${icon('back')}${t('center')}</a>
          <div class="tools">${tools}</div>
        </div>
        <section class="title-stack">
@@ -86,7 +87,7 @@ export function screen(state) {
            </div>
          </div>
        </section>
-       <div class="version">${state.unlimited?'∞ '+t('unlimited')+'　':''}v${VERSION}${dev?' &nbsp; · &nbsp; '+t('training'):''}</div>
+       <div class="version">${state.unlimited?'∞ '+t('unlimited')+'　':''}v${VERSION}${artPreview?' · R56':''}${dev?' &nbsp; · &nbsp; '+t('training'):''}</div>
       </section>`;
     case 'modes':return `
       <section class="page modes">${row('modeTitle','01')}
@@ -202,7 +203,7 @@ export function screen(state) {
     }
     case 'help':return dialog('controls',`
       <div class="guide"><p class="keymap">${t('keys')}</p><p>${icon("course")}${t('drag')} · ${t('pad')}</p>
-      <p>${icon('psySkill')}${t('skillHelp')}</p><p>${icon('course')}${t('skyHelp')}</p><p>${icon('rank')}${t('sealHelp')}</p><p>${icon('camera')}${t('viewHelp')}</p><p>${icon('pin')}${t('tips')}</p><p>${icon('boost')}${t('loadingHelp')}</p>
+      <p>${icon(artPreview?pick.id+'Skill':'psySkill')}${t('skillHelp')}</p><p>${icon('course')}${t('skyHelp')}</p><p>${icon('rank')}${t('sealHelp')}</p><p>${icon('camera')}${t('viewHelp')}</p><p>${icon('pin')}${t('tips')}</p><p>${icon('boost')}${t('loadingHelp')}</p>
       <div class="perks">${Object.keys(items).map(k=>`<span style="--c:${items[k].color}">${icon(k)}${t(k)} &nbsp;${items[k].duration}s</span>`).join('')}</div>
       </div>${button('back',t('apply'),'check',true)}`);
     case 'performance':return dialog('performance',flightReport(state.perf,t));
