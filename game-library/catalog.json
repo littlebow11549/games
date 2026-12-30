@@ -952,6 +952,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/ew-detail-r38/record.json",
+      "git": "bb8be5d164aae66b18834eaf861bdb0d8ff70344",
+      "id": "ew-detail-r38",
+      "date": "2026-12-30",
+      "title": "無盡之戰｜臉手分區與五獸遠模同鏡位比較",
+      "source": "自有遊戲、原始設定圖與瀏覽器實錄，03_endless_war/review/ew-audit/r38/ 下的 game.mp4 和 close.mp4 及 32 組同鏡位截圖",
+      "use": "六隊員、三 NPC 與五遠模。依原骨架及母模驗證細分、UV 接縫和材質，另錄六段同輸入戰鬥。技術經驗併 E53。",
+      "tags": "3D,臉部,手部,LOD,遠景,UV,動作,驗收",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/ew-tripo4-highpoly-qa/record.json",
       "git": "9ce0c228333e53f07d1c0186a69fa3ed52a08b9c",
       "asset": "game-library/records/ew-tripo4-highpoly-qa/asset.jpg",

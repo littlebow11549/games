@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>無盡之戰｜臉部、雙手與巨獸遠景</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#2f4052;--soft:#adc3d8;--sea:#7bf4dc}
+body{margin:0;background:#09121e;color:#f4f8fc;font:16px/1.65 system-ui,"Noto Sans TC",sans-serif}
+main{max-width:1110px;margin:auto;padding:32px 18px 90px}
+a{color:var(--sea);text-underline-offset:5px}h1{font-size:clamp(26px,4vw,40px);line-height:1.24;margin:12px 0}h2{margin:0;font-size:21px}p{margin:4px 0 12px;color:var(--soft)}
+.row,nav,header,.labels{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.labels{justify-content:space-between}header{margin:0 0 15px}small{font-weight:700;letter-spacing:.1em;color:#ffc670}
+button,select,textarea,.link{font:inherit;color:inherit;background:#132434;border:1px solid var(--line);border-radius:7px;padding:8px 15px;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible,.link:hover{border-color:var(--sea)}
+[aria-pressed=true],.link{color:#071822;background:var(--sea);font-weight:700;text-decoration:none}
+nav{padding:12px 0;border-block:1px solid var(--line);margin:20px 0 16px;gap:6px}
+#list{gap:7px;margin:0 0 12px}
+#list button{font-size:15px;padding:6px 14px}
+.labels{font-size:14px;color:var(--soft);padding:6px 10px;margin:10px 0 0;background:#101d2b;border-top:2px solid var(--line)}
+.labels span:last-child{color:var(--sea)}
+#pair{display:block;background:#101d2b;position:relative}
+img{display:block;width:100%;height:auto}
+#pair:after{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #081322}
+figure{margin:8px auto 14px;max-width:100%}
+figure.field{width:780px}figure.field img{max-height:77vh;width:auto;max-width:100%;margin:auto}
+#note{width:100%;height:78px;cursor:text;padding:10px 14px;resize:vertical;margin-top:12px}
+#votes button{font-size:15px}#progress{margin-left:auto;color:#ffc670}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
+video{display:block;margin:14px auto;width:100%;max-height:75vh;background:#060c14}
+[hidden]{display:none!important}
+@media(max-width:640px){main{padding:20px 12px 56px}body{font-size:14px}button,select,.link{padding:8px 11px}#list button{padding:6px 10px}#progress{margin:0}nav{gap:4px}nav button{flex:1 0 auto;padding:8px 4px;font-size:13px;white-space:nowrap}#votes{gap:7px}.labels{padding:5px}}
+</style>
+<main>
+<header><small>無盡之戰　 /　 R38　 ·　 美術檢視</small><a href="../detail/">R37 模型清單</a></header>
+<h1>臉部、雙手與巨獸遠景</h1>
+<p>左邊是 R37，右邊是 R38。點圖看原尺寸，或開啟 Git 裡的設定原稿。近照來自遊戲模型檢視器，關卡實錄保留原視角和操作介面。</p>
+<div class="row"><a class="link" href="game.mp4">關卡實錄 ↗</a><a class="link" href="close.mp4">六人近拍 ↗</a><a href="../../../?dev=all&amp;stage=1-1&amp;lang=zh-Hant&amp;look=film&amp;battle=1" target="_blank" rel="noopener">精細試玩 ↗</a></div>
+<nav id="tabs"></nav>
+<div class="row" id="list"></div>
+<div class="row" id="views"></div>
+<section id="still">
+<figure>
+<header><h2 id="title"></h2><a id="ref" target="_blank" rel="noopener">查看原稿 ↗</a></header>
+<p id="info"></p>
+<div class="labels"><span>R37　調整前</span><span>R38　調整後</span></div>
+<a id="pair" target="_blank" rel="noopener"><img id="image" alt=""></a>
+</figure>
+<div class="row" id="votes"></div>
+<textarea id="note" placeholder="記下要修的部位或動作…" aria-label="本張備註"></textarea>
+<div class="row"><button id="prev">← 上一張</button><button id="next">下一張 →</button><span id="progress"></span><button id="save">匯出紀錄</button></div>
+<p id="status">評定與備註會保存在這個瀏覽器。匯出 JSON 後可交給製作團隊。</p>
+</section>
+<section id="movies" hidden>
+<h2>關卡實錄</h2><p>兩版使用相同輸入，遊戲每秒更新 60 次，每 3 次錄一格，按原速播放。軟體渲染的逐格擷取不代表手機幀率。</p>
+<video controls playsinline preload="none" src="game.mp4"></video>
+<h2>六人骨架近拍</h2><p>遊戲動作檢視器，待機、跑步、接普攻。每秒取 30 格，以 24 格播放，速度為原來的 80%。</p>
+<video controls playsinline preload="none" src="close.mp4"></video>
+</section>
+<footer><div class="row">下載總覽圖　<a href="face-sheet.webp">臉部</a><a href="left-sheet.webp">左手</a><a href="right-sheet.webp">右手</a><a href="play-sheet.webp">關卡</a></div><p>本輪沿用原始 GLB 和角色原色，遠景另烘原模型的色圖。原模型沒有分開的指縫仍保留。未修改插畫、戰鬥判定及預設入口。</p></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const host='https://github.com/littlebow11549/games/blob/70aa6664ac5f530e31f46a936bc1cff9d439c939/03_endless_war/assets/source/';
+const roster=['weiyan','shenting','baizhi','yueli','hailan','shipo'];
+const names=['衛焰','沈霆','白芷','月璃','海瀾','石破'];
+const entries=[];
+const heroRef=i=>'pic/sheet/endless_war_sheet0'+(i+1)+'_'+roster[i]+(i===5?'_v4_adult':'_v3_textless')+'.png';
+const groups=['六名隊員','其他人物','巨獸遠景','關卡畫面','影片'];
+roster.forEach((key,i)=>['face','left','right'].forEach((angle,j)=>entries.push({
+ group:0,name:names[i],key:key+'-'+angle,ref:heroRef(i),view:['臉部','左手','右手'][j],
+ info:(i===5?'沿用成年版石破。':'')+(j?'查看握拳、指節與手套邊緣。依原骨架分區，未重塑手型。':'查看眼周、下顎與髮際。減弱衣料紋理和反光對膚色的影響。')
+})));
+['miner','yanlie','guard'].forEach((id,i)=>entries.push({group:1,name:['礦工','嚴烈','核心衛兵'][i],key:'npc-'+id,ref:'model/ar112/'+['npc_miner01','model10','enemy10'][i]+'/input/front.png',info:'上排看頭部，下排看手部。保留原來的服裝和護具。礦工和衛兵的指尖仍有稜角。'}));
+['mini','kui','pao','di','zhulong'].forEach((id,i)=>entries.push({group:2,name:['小型巨獸','夔','狍鴞','帝江','燭龍'][i],key:id+'-pair',ref:i===4?'model/ar112/beast05/input/front.png':'model/beasts/ew-tripo4-v1/body/'+['01-miniboss01','02-kui','03-paoxiao','04-dijiang'][i]+'/01-front.png',info:'同鏡位檢查遠景模型。原色圖 1024 → '+(i===4?'2048，燭龍改用近模曲面取樣。':'1536，依原高模取樣，配件沿用獨立貼圖。')}));
+for(const [stage,i] of [['1-1',0],['1-2',4],['3-2',1],['4-2',5],['5-2',3],['6-1',2]])entries.push({group:3,name:stage+'　'+names[i],key:'play-'+stage,ref:heroRef(i),info:'瀏覽器遊戲實錄截圖，390 × 844。切換到「六名隊員」可放大查看同一角色。'});
+let idx=Math.max(0,entries.findIndex(e=>e.key===location.hash.slice(1)));
+const cache='ew-review-r38';
+let historyData={};
+try{historyData=JSON.parse(localStorage.getItem(cache))||{}}catch{}
+function menu(box,actions,selected,run){
+ $(box).replaceChildren(...actions.map((label,i)=>{
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',i===selected);b.onclick=()=>run(i);return b;
+ }));
+}
+function record(field,value){
+ const key=entries[idx].key;
+ historyData[key]={...historyData[key],[field]:value};
+ try{localStorage.setItem(cache,JSON.stringify(historyData))}catch{$('status').textContent='此瀏覽器不能保存，請在離開前匯出。'}
+ if(field==='vote')votes();
+}
+function votes(){
+ const choices=['待檢視','通過','需要調整'];
+ menu('votes',choices,Math.max(0,choices.indexOf(historyData[entries[idx].key]?.vote)),n=>record('vote',choices[n]));
+ $('progress').textContent=entries.filter(e=>choices.indexOf(historyData[e.key]?.vote)>0).length+' / '+entries.length+' 已評定';
+}
+function show(i){
+ const movie=i===-1;
+ if(!movie)idx=(i+entries.length)%entries.length;
+ const e=entries[idx],g=movie?4:e.group;
+ menu('tabs',groups,g,k=>show(entries.findIndex(t=>t.group===k)));
+ for(const id of ['list','views','still'])$(id).hidden=movie;
+ $('movies').hidden=!movie;
+ if(movie)return;
+ document.querySelectorAll('video').forEach(v=>v.pause());
+ history.replaceState(null,'','#'+e.key);
+ const set=[...new Set(entries.filter(t=>t.group===g).map(t=>t.name))];
+ menu('list',set,set.indexOf(e.name),k=>show(entries.findIndex(t=>t.group===g&&t.name===set[k]&&t.view===e.view)));
+ const views=entries.filter(t=>t.group===g&&t.name===e.name);
+ $('views').hidden=g!==0;
+ menu('views',views.map(t=>t.view||''),views.indexOf(e),k=>show(entries.indexOf(views[k])));
+ $('title').textContent=e.name+(e.view?'　/　'+e.view:'');
+ $('info').textContent=e.info;
+ $('ref').href=host+e.ref;
+ $('image').alt=e.name+' '+(e.view||'')+' 左 R37，右 R38';
+ $('image').src=$('pair').href=e.key+'.webp';
+ document.querySelector('figure').className=g===3?'field':'';
+ $('note').value=historyData[e.key]?.note||'';votes();
+}
+$('note').oninput=ev=>record('note',ev.target.value);
+$('next').onclick=()=>show(idx+1);$('prev').onclick=()=>show(idx-1);
+$('save').onclick=()=>{
+ const link=document.createElement('a');link.download='EW-R38-review.json';
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({version:'20261230r38',items:entries.map(({key,name,view})=>({key,name,view,...historyData[key]}))},null,2)],{type:'application/json'}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+};
+show(idx);
+</script>
+</html>

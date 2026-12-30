@@ -1,5 +1,6 @@
 // Keep compressed media on disk. Decode only the visible scene and its immediate neighbours.
 import { ar112Cast, ar112File, relicOn, fourMode, fourKeys, shipoOn, artOn, studioOn, terrainFile } from './config.js';
+import { useBattleFoe } from '../world/rig-policy.js';
 let paths = [], priority = [], active = false, suffix = '', controlled = false;
 const queued = new Set(), done = new Set(), retry = new Set();
 const retained = new Map();
@@ -26,7 +27,12 @@ export function prioritize(sources) {
 
 // Match the selected district before the rest of the catalogue, including review shortcuts.
 export function selectedBeast(path,mode=fourMode()){
-  if(!path.includes('/models/tripo4/'))return true;
+  // The optional far colour atlas follows its own GLB, never a near rig.
+  if(path.endsWith('-far-color.webp')){
+    if(!useBattleFoe())return false;
+    path=path.replace(/-far-color\.webp$/, '-far.glb');
+  }
+  if(!path.includes('/models/tripo4/'))return ar112File(path);
   if(mode==='tripo')return !path.endsWith('-far.glb');
   return mode==='tripo-far' && path.endsWith('-far.glb');
 }
@@ -129,7 +135,7 @@ export function initPreload(version) {
     if (!globalThis.EW_ASSETS) return;
     // Warm compressed GLBs. Decode the current opponent during stage preparation.
     const mode=fourMode();
-    paths = Object.keys(globalThis.EW_ASSETS).filter(p => selectedBeast(p,mode) && ar112File(p) &&
+    paths = Object.keys(globalThis.EW_ASSETS).filter(p => selectedBeast(p,mode) &&
       (shipoOn() || !p.includes('/model06')) &&
       (artOn() || !p.includes('/terrain-v2/') || (relicOn() && p.endsWith('/ew5_sky.webp'))) && (relicOn() || !p.includes('/pic/ar111/')) && terrainFile(p) && !p.includes('/terrain-ar107-v2/'));
     if (controlled) {

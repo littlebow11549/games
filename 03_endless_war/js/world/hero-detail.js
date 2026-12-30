@@ -8,10 +8,60 @@ const fabrics={
   shield:[.96,.57,.13,4]
 };
 
+// Model01–06 share the 65-joint bind layout. Classify from the repaired
+// weights, not a world-space box (04/05 are Z-up, 06 has extended arms).
+// Only span an existing edge. Never bridge neighbouring digits, hair or lips.
+function portraitEdges(idx,shared,data,h,axis,base,bones) {
+  // The guard has a shield mount ahead of the neck, and Yanlie two
+  // additional joints. Use named regions when the full rig is available.
+  const jointRegion=bones?.map(({name})=>/Head(?:Top_End)?$/i.test(name)?1:
+    /LeftHand/i.test(name)?2:/RightHand/i.test(name)?3:0);
+  const {position:p,skinIndex:j,skinWeight:w}=data;
+  const count=shared.length,regions=new Uint8Array(count),edges=new Map();
+  for(let i=0;i<count;i++) {
+    if(shared[i]!==i)continue;
+    let head=0,left=0,right=0;
+    for(let c=i*4;c<i*4+4;c++) {
+      const bone=j[c],region=jointRegion?jointRegion[bone]:
+        bone===39||bone===40?1:bone>=17&&bone<=37?2:bone>=44&&bone<=64?3:0;
+      if(region===1)head+=w[c];
+      else if(region===2)left+=w[c];
+      else if(region===3)right+=w[c];
+    }
+    if(head>.36&&p[i*3+axis]>base+h*.79)regions[i]=1;
+    else if(left>.24)regions[i]=2;
+    else if(right>.24)regions[i]=3;
+  }
+  const a=new T.Vector3(),d=new T.Vector3(),cross=new T.Vector3();
+  function key(i,k){return i<k?i*count+k:k*count+i;}
+  function visit(u,v,t) {
+    if(!regions[u]||regions[u]!==regions[v])return;
+    a.fromArray(p,u*3);
+    d.fromArray(p,v*3).sub(a);
+    const len=d.length();
+    if(len<h*(regions[u]===1 ? .0045 : .003))return;
+    // Bound the curved displacement by BOTH adjacent triangles' altitude.
+    // In particular do not inflate slivers around glove creases or lashes.
+    const altitude=cross.fromArray(p,t*3).sub(a).cross(d).length()/len;
+    const id=key(u,v),e=edges.get(id);
+    if(!e)edges.set(id,{first:t,second:-1,limit:altitude*.17});
+    else {
+      e.limit=Math.min(e.limit,altitude*.17);
+      if(e.second===-1)e.second=t;
+      else e.second=-2; // non-manifold, linear weights only
+    }
+  }
+  for(let i=0;i<idx.length;i+=3) {
+    const u=shared[idx[i]],v=shared[idx[i+1]],t=shared[idx[i+2]];
+    visit(u,v,t);visit(v,t,u);visit(t,u,v);
+  }
+  return (i,k)=>edges.get(key(shared[i],shared[k]));
+}
+
 // Build a single midpoint per long edge, using a cubic tangent projection.
 // UV seams use the same boundary curve. Keep hard corners, spikes and very
 // thin surfaces straight. Split only one ring, independent of view distance.
-export function tailoredGeometry(src,id,relief) {
+export function tailoredGeometry(src,id,relief,bones,role) {
   if(enhanced.has(src))return enhanced.get(src);
   const {position:p,normal:n,uv,skinIndex:j,skinWeight:w}=src.attributes;
   if(!src.index||!n||!uv||src.morphAttributes.position)return src;
@@ -38,8 +88,11 @@ export function tailoredGeometry(src,id,relief) {
     if(!positions.has(key))positions.set(key,i);
     shared[i]=positions.get(key);
   }
+  const npc=id==='beast'&&bones&&!relief&&['guard','miner','yanlie'].includes(role);
+  const portrait=j&&w&&(npc||fabrics[id]&&id!=='shield')
+    ?portraitEdges(idx,shared,data,h,zUp?2:1,size.min[axis],bones):null;
   const joints=new Uint16Array(8),weights=new Float32Array(8);
-  function skin(u,v,k) {
+  function skin(u,v,k,patch) {
     let count=0;
     for(let i=0;i<8;i++){
       const ix=4*(i<4?u:v)+i%4;
@@ -49,6 +102,17 @@ export function tailoredGeometry(src,id,relief) {
       while(slot<count&&joints[slot]!==bone)slot++;
       if(slot===count){count++;joints[slot]=bone;weights[slot]=0;}
       weights[slot]+=f;
+    }
+    // A restrained Loop stencil for new joint samples. Blend only
+    // influences present at its endpoints, so stray fingers cannot drive a palm.
+    // Canonical ordering makes ties identical on the two sides of a UV cut.
+    if(patch?.second>=0&&count>1){
+      for(let i=0;i<8;i++){
+        const ix=4*(i<4?patch.first:patch.second)+i%4;
+        if(!data.skinWeight[ix])continue;
+        for(let slot=0;slot<count;slot++)if(joints[slot]===data.skinIndex[ix])
+          weights[slot]+=data.skinWeight[ix]*.14;
+      }
     }
     let sum=0;
     for(let i=0;i<Math.min(4,count);i++){
@@ -69,8 +133,8 @@ export function tailoredGeometry(src,id,relief) {
     const lift=relief?.[edgeNumber++];
     a.fromBufferAttribute(p,u);b.fromBufferAttribute(p,v);
     d.subVectors(b,a);
-    const len=d.length();
-    if(relief ? !lift : len<minLen){cache.set(key,-1);return -1;}
+    const len=d.length(),patch=portrait?.(u,v);
+    if(relief ? !lift : !patch&&len<minLen){cache.set(key,-1);return -1;}
     const k=count++;
     point.lerpVectors(a,b,.5);
     na.fromBufferAttribute(n,shared[u]);nb.fromBufferAttribute(n,shared[v]);
@@ -78,14 +142,26 @@ export function tailoredGeometry(src,id,relief) {
     else if(na.dot(nb)>.36&&Math.abs(d.dot(na))<len*.68&&Math.abs(d.dot(nb))<len*.68){
       const bias=Math.min(.125,.002*h/len);
       point.addScaledVector(na,-bias*d.dot(na)).addScaledVector(nb,bias*d.dot(nb));
+      if(patch) {
+        const middle=nb.lerpVectors(a,b,.5);
+        point.sub(middle).clampLength(0,patch.limit).add(middle);
+      }
     }
     point.toArray(data.position,k*3);
     na.fromBufferAttribute(n,u);nb.fromBufferAttribute(n,v);
-    if(na.dot(nb)>-.99)na.add(nb).normalize();
+    const alignment=na.dot(nb);
+    if(alignment>-.99) {
+      na.add(nb);
+      // Normal at the middle of a quadratic PN edge. Respect hard seams.
+      if(patch&&alignment>.36&&Math.abs(na.dot(d))<len)
+        na.addScaledVector(d,-na.dot(d)/(len*len));
+      na.normalize();
+    }
     na.toArray(data.normal,k*3);
     data.uv[k*2]=(uv.getX(u)+uv.getX(v))*.5;
     data.uv[k*2+1]=(uv.getY(u)+uv.getY(v))*.5;
-    if(j&&w)skin(u,v,k);
+    if(patch)skin(Math.min(shared[u],shared[v]),Math.max(shared[u],shared[v]),k,patch);
+    else if(j&&w)skin(u,v,k);
     cache.set(key,k);return k;
   }
   const one=(a,b,c,x)=>faces.push(a,x,c,x,b,c);
@@ -134,7 +210,7 @@ function foldDetail(geo,shared,cache,count,h) {
 export function tailorActor(model,id) {
   if(!fabrics[id])return;
   model.traverse(o=>{
-    if(o.isSkinnedMesh)o.geometry=tailoredGeometry(o.geometry,id);
+    if(o.isSkinnedMesh)o.geometry=tailoredGeometry(o.geometry,id,null,o.skeleton.bones);
     if(o.isMesh&&o.name==='Shipo_Shield'){
       o.geometry=tailoredGeometry(o.geometry,'shield');
       o.material=o.material.clone();

@@ -1,4 +1,4 @@
-import { carveBeast } from './beast-detail.js';
+import { carveBeast, farModel } from './beast-detail.js';
 import { finishCast } from './cinematic.js';
 import { useFittedRig, useBattleFoe } from './rig-policy.js';
 import { localWeights } from './tripo4-weights.js';
@@ -21,7 +21,7 @@ export async function prepare(key,far) {
   const url = new URL('../../assets/runtime/models/tripo4/'+key+suffix+'.glb', import.meta.url);
   url.searchParams.set('v',globalThis.EW.VERSION);
   const [asset,sculpt] = await Promise.all([
-    loader.loadAsync(url.href),
+    farModel(loader.loadAsync(url.href),'tripo4/'+key+suffix+'.glb'),
     useBattleFoe()&&!far ? import('./beast-relief.js').catch(()=>null) : null,
   ]);
   asset.relief=sculpt?.relief[key];
@@ -142,7 +142,7 @@ export function make(key,fallback,candidate=releasedMotion) {
   root.traverse(obj=>{if(obj.isSkinnedMesh)obj.frustumCulled=false});
   if(candidate)softenBeastSkin(root,key);
   if(useBattleFoe()){
-    if(!asset.far)carveBeast(root,key,asset.relief);
+    carveBeast(root,key,asset.relief);
     finishCast(root,key);
   }
   const mixer=new T.AnimationMixer(root);

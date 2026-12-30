@@ -3,9 +3,9 @@
 // 全部使用同一個版本鍵；各模組之間的 import 一律寫不帶 ?v= 的相對路徑，由 import map 補上。
 // 新增或刪除 js 檔時必須同步更新 MODULES；tools/tests/version.test.mjs 會比對磁碟上的檔案。
 (function (g) {
-  const VERSION = '20261230r37';
+  const VERSION = '20261230r38';
   const MODULES = [
-    'world/prop-detail.js', 'world/scene-carving.js', 'world/hero-detail.js', 'world/beast-detail.js', 'world/beast-relief.js',
+    'world/prop-detail.js', 'world/scene-carving.js', 'world/hero-detail.js', 'world/beast-detail.js', 'world/beast-relief.js', 'world/far-relief.js',
     'world/cinematic.js', 'world/rig-policy.js', 'world/hero-bind4.js', 'world/tripo4-weights.js', 'world/rig4-weights.js', 'world/hero-pose.js', 'world/pose-transition.js', 'combat/tidal-surge.js', 'kaiju/duel-review.js', 'ui/art-audit.js', 'world/scene-audit.js', 'world/scene-trim.js', 'world/ar107-atmosphere.js', 'world/ar107-materials-v2.js', 'world/tripo4.js', 'world/ar112.js', 'world/relic-art.js', 'world/ar112-gait.js', 'world/four.js', 'world/four-mini.js', 'world/four-paoxiao.js', 'world/four-kui.js', 'world/four-dijiang.js',
     'main.js', 'ui/hex.js',
     'combat/review-fx.js', 'combat/target-lock.js', 'ui/minimap.js', 'ui/quick-pass.js', 'ui/review.js', 'ui/guide.js', 'ui/mirror.js', 'ui/mirror-film.js', 'ui/ending.js', 'ui/ultimate.js',

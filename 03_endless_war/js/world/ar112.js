@@ -1,4 +1,4 @@
-import { carveBeast } from './beast-detail.js';
+import { carveBeast, farModel } from './beast-detail.js';
 import { finishCast } from './cinematic.js';
 import { refineSkin, rig4 } from './rig4-weights.js';
 import { finishTrim } from './scene-trim.js';
@@ -44,7 +44,7 @@ export async function prepare(id) {
   await Promise.all(want.filter(key => !assets.has(key)).map(async key => {
     const url = new URL(`../../assets/runtime/models/ar112/${key}${mode === 'far' && key === 'zhulong' ? '-far' : ''}.glb`, import.meta.url);
     url.searchParams.set('v', globalThis.EW.VERSION);
-    try { const asset = await new GLTFLoader().loadAsync(url.href); refineSkin(asset.scene,'ar112/'+key); asset.scene.userData.role = key; relight(asset.scene); if(key==='guard') await finishTrim(asset.scene); teach(key, asset); assets.set(key, asset); } catch (e) { console.warn('AR-112', key, e); }
+    try { const asset = await farModel(new GLTFLoader().loadAsync(url.href), 'ar112/'+url.pathname.split('/').pop()); refineSkin(asset.scene,'ar112/'+key); asset.scene.userData.role = key; relight(asset.scene); if(key==='guard') await finishTrim(asset.scene); teach(key, asset); assets.set(key, asset); } catch (e) { console.warn('AR-112', key, e); }
   }));
 }
 

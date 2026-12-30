@@ -1,4 +1,4 @@
-import { carveBeast } from '../world/beast-detail.js';
+import { carveBeast, farModel } from '../world/beast-detail.js';
 import { finishCast } from '../world/cinematic.js';
 import { softenBeastSkin } from '../world/tripo4.js';
 import { refineSkin, rig4 } from '../world/rig4-weights.js';
@@ -108,7 +108,7 @@ export class BeastForm {
     const v = '?v=' + (globalThis.EW?.VERSION ?? '0'), m = guardianModel(id), body = { root: new THREE.Group(), kind: m ? 'model' : 'spirit', ready: false };
     this.bodies.set(id, body); body.root.visible = false; this.g.scene.add(body.root);
     const fail = (e) => { console.warn('Beast form art fallback: ' + id, e); };
-    if (m) this.loadModel('assets/runtime/models/' + m.file + v).then((data) => {
+    if (m) farModel(this.loadModel('assets/runtime/models/' + m.file + v),m.file).then((data) => {
       refineSkin(data.scene,m.file);
       if (rig4 && m.file === MODELS.shenting.file) softenBeastSkin(data.scene,'kui');
       const model = data.scene; model.updateMatrixWorld(true); model.rotation.y = m.yaw;

@@ -963,3 +963,7 @@ User authorized default for three target rooms only. 20261227ar107v2; rollback s
 ### EW-AUDIT.3.9　模型與貼圖盤點及精細試玩　2026-12-30
 
 沿用雙開關。由 ew_cast11 負責六人、盾槍，ew_scene10 處理十一關支座與材質，ew_beasts10 做敵獸與原高模投射，中央負責 AR-061 原件、道具、人物、變身整合、比對及檢視台。E53、VIS-01、AR-061、LIB-01 收件 M73。世界碎片依熊隊長最新指示移除自訂星盤，改回 dd8d923c 原薄鏡片網格，倒影試樣待確認。[工作記錄](../docs/handoffs/ew-audit-r11/README.md)
+
+### EW-AUDIT.3.10　九名人物臉手及五獸遠模　2026-12-30
+
+沿用原圖，石破對成年 v4。中央統籌，anatomy38 負責頭手分區和接縫，surface38 負責著色，far38 處理遠景模型與原色烘焙。以 R37 同鏡位、六關操作、兩支影片驗收。保留預設入口和所有插畫。[交接](../docs/handoffs/ew-audit-r12/README.md)

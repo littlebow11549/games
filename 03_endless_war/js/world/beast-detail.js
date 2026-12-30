@@ -3,7 +3,7 @@ import * as T from 'three';
 import { tailoredGeometry } from './hero-detail.js';
 import { useBattleFoe } from './rig-policy.js';
 
-const tiles=new Map(), etched=new WeakSet(), offsets=new Map();
+const tiles=new Map(), etched=new WeakSet(), offsets=new WeakMap(), farCuts=new WeakMap();
 const style={
   enemy01:'plate', enemy02:'scales', enemy03:'fur', enemy04:'rock', enemy05:'plume',
   enemy06:'rock', enemy07:'plate', enemy09:'plate', beast01:'fur', zhuyan:'fur',
@@ -93,21 +93,63 @@ function materialDetail(m,kind,bend) {
   m.needsUpdate=true;
 }
 
-export function carveBeast(model,key,projection){
+// Existing far rigs are shared by stage enemies and the two guardian forms.
+// Begin UV and shape reads alongside the mesh. Leave the GLB usable on a
+// slow/offline cache miss and never request the near GLB to display an LOD.
+export function farModel(request,file){
+  if(!useBattleFoe() || !file.endsWith('-far.glb'))return request;
+  const key=file.split('/').pop().slice(0,-8);
+  const url=new URL('../../assets/runtime/models/'+file.replace(/\.glb$/,'-color.webp'),import.meta.url);
+  url.searchParams.set('v',globalThis.EW?.VERSION??'0');
+  return Promise.all([
+    request,
+    import('./far-relief.js').catch(()=>null),
+    new T.TextureLoader().loadAsync(url.href).catch(()=>null)
+  ]).then(([asset,shapes,map])=>{
+    const cut=shapes?.relief[key];
+    if(!cut)return asset;
+    const materials=new Set();
+    let old;
+    asset.scene.traverse(o=>{
+      if(!o.isMesh)return;
+      for(const m of [].concat(o.material))materials.add(m);
+      if(o.geometry.attributes.position.count===cut[0] && o.geometry.index?.count===cut[1]*3)
+        old=o.material.map;
+    });
+    if(!old)return asset;
+    if(map){
+      map.colorSpace=old.colorSpace;map.flipY=old.flipY;
+      map.wrapS=old.wrapS;map.wrapT=old.wrapT;map.anisotropy=4;
+      map.name=key+'-far-color';
+    }
+    // Accessory UVs (bells, pennant, broken ring, crystals) stay independent.
+    for(const m of materials)if(m.map===old){
+      farCuts.set(m,cut);
+      if(map){
+        m.map=map;
+        if(m.emissiveMap===old)m.emissiveMap=map;
+      }
+    }
+    return asset;
+  });
+}
+
+export function carveBeast(model,key,source){
   if(!useBattleFoe() || !style[key])return;
   model.traverse(o=>{
     if(!o.isMesh)return;
     const g=o.geometry;
     if(o.isSkinnedMesh && !g.userData.beastCut && g.attributes.position.count>=120 && !g.groups.length){
+      const projection=source??farCuts.get(o.material);
       let steps;
       if(projection && g.attributes.position.count===projection[0] && g.index?.count===projection[1]*3){
-        if(!offsets.has(key)){
+        if(!offsets.has(projection)){
           const bytes=atob(projection[2]);
-          offsets.set(key,Int8Array.from(bytes,c=>c.charCodeAt(0)));
+          offsets.set(projection,Int8Array.from(bytes,c=>c.charCodeAt(0)));
         }
-        steps=offsets.get(key);
+        steps=offsets.get(projection);
       }
-      o.geometry=tailoredGeometry(g,'beast',steps);
+      o.geometry=tailoredGeometry(g,'beast',steps,o.skeleton?.bones,key);
       if(g!==o.geometry)o.geometry.userData.beastCut={base:g.index.count/3,projected:!!steps};
     }
     if(g.attributes.uv)for(const m of [].concat(o.material))materialDetail(m,style[key],!!o.geometry.attributes.ewBend);

@@ -7,13 +7,14 @@ def normals(p,f):
  fn=np.cross(b-a,c-a);fn/=np.maximum(np.linalg.norm(fn,axis=1)[:,None],1e-10)
  for i in range(3):np.add.at(n,f[:,i],fn)
  return n/np.maximum(np.linalg.norm(n,axis=1)[:,None],1e-10)
-def bake(k):
+def bake(k,far_color=None):
  t=time.time()
  root='data/'+k
  a=np.load(root+'.npz');p=a['p'];f=a['f']
  atlas=np.load(root+'_uv.npz');I,F,U=map(atlas.get,['I','F','U'])
  size=2048 if k in ['kui','mini','pao','di'] else 256 if k=='shard' else 512
  if __import__("os").getcwd().endswith("/far"):size=max(128,size//2)
+ if far_color:size=1536
  hp,hn,hu,hf=read(k)
  pix=np.zeros((size,size,8),np.float32)
  v,n=p[I],normals(p,f)[I];ptr=lambda x:C.c_void_p(x.ctypes.data)
@@ -51,6 +52,10 @@ def bake(k):
  iy,ix=distance_transform_edt(~good,return_distances=False,return_indices=True)
  for name,colors in [('color',rgb),('orm',orm),('normal',normal*.5+.5)]:
   image=np.empty((size,size,3),np.uint8);image[good]=np.clip(colors*255+.5,0,255).astype('u1')
+  if far_color:
+   # Reproject the original 4K model directly into the released far UVs.
+   Image.fromarray(image[iy,ix]).save(far_color,'WEBP',quality=87,method=6)
+   break
   Image.fromarray(image[iy,ix]).save(root+'_'+name+'.jpg',quality=93 if name=='color' else 87,subsampling=0)
  print(k,size,round(good.mean(),3),round(time.time()-t,2),flush=True)
 if __name__=='__main__':

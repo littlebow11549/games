@@ -1,5 +1,6 @@
 // EW-AUDIT.3.6 | actor-only, linear light before Three's output conversion.
 // The source UVs, skin weights, shadow casters and authored animation stay intact.
+import { useBattleFoe } from './rig-policy.js';
 import { embroider } from './hero-detail.js';
 import * as T from 'three';
 export const filmOn=typeof location!=='undefined' && new URLSearchParams(location.search).get('look')==='film';
@@ -79,7 +80,107 @@ function outline(body){
   lined.add(body);
 }
 
-const paint=`
+// EW-AUDIT.3.10. Two bytes per vertex. Use the existing weights rather than
+// height bands: hands cross a coat, the face and the floor during attacks.
+// The packed map is shared by each instance of the same tailored body.
+function portraitMask(body) {
+  const g=body.geometry, {skinIndex:j,skinWeight:w}=g.attributes;
+  if(!body.isSkinnedMesh || !j || !w || !body.skeleton)return false;
+  if(g.attributes.ewPortrait)return true;
+  const regions=body.skeleton.bones.map(({name})=>
+    /Head(?:Top_End)?$/i.test(name)?1:/Hand/i.test(name)?2:0);
+  if(!regions.includes(1)||!regions.includes(2))return false;
+  const data=new Uint8Array(j.count*2);
+  for(let i=0;i<j.count;i++){
+    let head=0,hand=0;
+    for(let k=0;k<4;k++){
+      const region=regions[j.getComponent(i,k)];
+      if(region===1)head+=w.getComponent(i,k);
+      if(region===2)hand+=w.getComponent(i,k);
+    }
+    data[i*2]=Math.round(Math.min(1,head)*255);
+    data[i*2+1]=Math.round(Math.min(1,hand)*255);
+  }
+  g.setAttribute('ewPortrait',new T.BufferAttribute(data,2,true));
+  return true;
+}
+
+// Preserve the GLB's painted lines, including the dark irises, lashes,
+// knuckles and glove seams. The two radii come from the actor's own atlas.
+// Reconstruct local contrast in luminance only. Clamp both sides so a bright
+// edge cannot bleach its neighbour or tint a neutral glove. Fade at distance.
+const portraitMap=`
+  vec2 zones=smoothstep(vec2(.05),vec2(.84),ewZones);
+  float subject=max(zones.x,zones.y);
+  float contact=smoothstep(.02,.32,ewFold);
+  vec3 luma=vec3(.27,.58,.15);
+  float original=dot(baseSample.rgb,luma);
+  float grain=dot(broad,luma);
+  vec2 footprint=fwidth(vMapUv)*vec2(textureSize(map,0));
+  float closeUp=1.-smoothstep(3.,15.,max(footprint.x,footprint.y));
+  float roundness=smoothstep(.01,.15,baseSample.r-baseSample.g)
+    *smoothstep(-.03,.06,baseSample.g-baseSample.b)
+    *smoothstep(.07,.31,baseSample.b);
+  float skinZone=subject*roundness;
+  // Texture LOD 1 is a real neighbourhood even at extreme magnification.
+  float middle=dot(textureLod(map,vMapUv,1.).rgb,luma);
+  float contrast=clamp((original-grain)*.58+(original-middle)*.34*closeUp,
+                       -.29*original,.17*original);
+  vec3 linework=baseSample.rgb*(1.+contrast/max(.015,original));
+  linework*=1.-contact*mix(.31,.13,roundness);
+  baseDye=mix(baseDye,linework,subject);
+  diffuseColor*=vec4(baseDye,baseSample.a);
+`;
+
+// Keep skin and leather out of the gold and embroidery responses. A broad
+// penumbra wraps around fingers and cheeks without moving art landmarks.
+const portraitLight=`
+  float softKey=smoothstep(-.25,.61,slope);
+  vec3 warmFill=mix(vec3(.52,.43,.53),vec3(1.12,1.06,1.025),softKey);
+  vec3 porcelain=pigment*warmFill+.075*totalDiffuse+.055*totalSpecular;
+  porcelain+=vec3(.035,.021,.012)*smoothstep(.84,.995,glint);
+  porcelain+=rim*light*.13;
+  // Only skin gets the soft response. Retain dark linework in backlight.
+  float dark=subject*(1.-smoothstep(.012,.13,original));
+  canvas=mix(canvas,porcelain,skinZone*.91);
+  canvas=mix(canvas,canvas*.60+pigment*.40,dark);
+`;
+
+// AR-112 uses the hide shader rather than embroidery. Keep the GLB dye and
+// crew tints, suppressing canvas/plate etching on the head and the hands.
+const npcMap=`
+  vec2 zones=smoothstep(vec2(.05),vec2(.84),ewZones);
+  float subject=max(zones.x,zones.y);
+  vec3 luma=vec3(.27,.58,.15);
+  float original=dot(diffuseColor.rgb,luma);
+  float skinZone=subject*smoothstep(.012,.11,diffuseColor.r-diffuseColor.g)
+    *smoothstep(-.047,.042,diffuseColor.g-diffuseColor.b)
+    *smoothstep(.048,.23,diffuseColor.b);
+  float middle=dot(textureLod(map,vMapUv,1.).rgb*diffuse,luma);
+  vec2 footprint=fwidth(vMapUv)*vec2(textureSize(map,0));
+  float closeUp=1.-smoothstep(3.,15.,max(footprint.x,footprint.y));
+  float detail=clamp((original-middle)*.74*closeUp,-.22*original,.16*original);
+  diffuseColor.rgb*=1.+subject*detail/max(.015,original);
+  hideField*=1.-subject;
+`;
+
+function portraitFinish(s,npc){
+  s.vertexShader='attribute vec2 ewPortrait; varying vec2 ewZones;\n'+s.vertexShader
+    .replace('#include <begin_vertex>','#include <begin_vertex>\newZones=ewPortrait;');
+  s.fragmentShader='varying vec2 ewZones;\n'+s.fragmentShader;
+  if(npc){
+    s.fragmentShader=s.fragmentShader
+      .replace('vec3 hideSource=',npcMap+'vec3 hideSource=')
+      .replace('float groove=smoothstep','float groove=(1.-.57*skinZone)*smoothstep')
+      .replace('float hideDepth=hideField.r+dot','float hideDepth=hideField.r+(1.-subject)*dot');
+    return;
+  }
+  s.fragmentShader=s.fragmentShader
+    .replace('diffuseColor*=vec4(baseDye,baseSample.a);',portraitMap)
+    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\ncloth*=1.-subject;');
+}
+
+const paint=portrait=>`
   // Read broad planes for shadow grouping, fine detail only in highlights.
   vec3 N=normalize(mix(nonPerturbedNormal,normal,.19));
   vec3 V=normalize(vViewPosition);
@@ -108,6 +209,7 @@ const paint=`
   float rim=(1.-smoothstep(.20,.54,facing))*smoothstep(-.26,.55,N.y);
   vec3 light=mix(vec3(1.,.54,.18),vec3(.19,.64,1.),smoothstep(-.18,.23,N.x));
   canvas+=rim*light*(.35+.58*accent);
+  ${portrait?portraitLight:''}
   float ink=1.-smoothstep(.045,.206,facing);
   canvas=mix(canvas,vec3(.008,.005,.019),ink*.84);
   canvas+=ewTint*max(0.,ewCue-.24)*smoothstep(.42,.86,1.-facing);
@@ -116,13 +218,14 @@ const paint=`
   float high=max(0.,peak-.61);
   canvas*=(peak-high+.39*high/(.39+high))/max(.0001,peak);
   // Keep pearl and ivory luminous as they approach paper white.
-  canvas=mix(canvas,sqrt(max(canvas,vec3(0.))),smoothstep(.42,.91,value)*.68);
+  canvas=mix(canvas,sqrt(max(canvas,vec3(0.))),smoothstep(.42,.91,value)*${portrait?'mix(.68,.06,skinZone)':'.68'});
   outgoingLight=canvas+totalEmissiveRadiance*ewStyle.y;
   #include <opaque_fragment>`;
 
 export function finishCast(root,role,edge,tint) {
   if(!filmOn)return;
   const lift=/^(enemy|mini|beast|pao|kui|di|zhuyan|guard)/.test(role)?1.26:.94;
+  const people=/^(guard|miner|yanlie)$/.test(role)&&useBattleFoe();
   const bodies=[];
   root.traverse(o=>{
     if(!o.isMesh||!o.geometry.attributes.normal||!o.geometry.index)return;
@@ -134,7 +237,9 @@ export function finishCast(root,role,edge,tint) {
       coated.add(m);
       const old=m.onBeforeCompile,cache=m.customProgramCacheKey();
       const tailoring=o.geometry.userData.ewTailoring;
-      m.customProgramCacheKey=()=>cache+'|ew-film-1'+(tailoring?'|tailored':'');
+      const npc=people&&o.geometry.userData.beastCut;
+      const portrait=(tailoring||npc)&&portraitMask(o);
+      m.customProgramCacheKey=()=>cache+'|ew-film-1'+(tailoring?'|tailored':'')+(portrait?'|portrait':'');
       m.onBeforeCompile=function(s,renderer){
         old.call(this,s,renderer);
         s.uniforms.ewStyle={value:new T.Vector2(lift,this.emissiveMap===this.map && role.endsWith('.glb') ? .4 : 1)};
@@ -143,8 +248,9 @@ export function finishCast(root,role,edge,tint) {
         s.vertexShader='attribute vec3 ewNormal;\n'+s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nobjectNormal=ewNormal;');
         s.fragmentShader='uniform vec2 ewStyle; uniform vec3 ewTint; uniform float ewCue;\n'+s.fragmentShader
           .replace('#include <map_fragment>','diffuseColor*=texture2D(map,vMapUv,-.5);')
-          .replace('#include <opaque_fragment>',paint);
+          .replace('#include <opaque_fragment>',paint(portrait));
         if(tailoring)embroider(s,tailoring);
+        if(portrait)portraitFinish(s,npc);
       };
       m.needsUpdate=true;
     }
