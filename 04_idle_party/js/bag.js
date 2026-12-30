@@ -1,8 +1,8 @@
 import {canEquipItem} from './equipment-catalog.js?v=20261221-13b';
 import {heroDuty} from './roster-expansion.js?v=20261221-17b';
 // Shared bag: rarity-based auto-sell and role-aware auto-equip.
-import {WEAPON_LIST} from './arsenal.js?v=20261225-glow1';
-import {GEAR, GEAR_SLOTS} from './equipment.js?v=20261225-glow1';
+import {WEAPON_LIST} from './arsenal.js?v=20261230-R6.7';
+import {GEAR, GEAR_SLOTS} from './equipment.js?v=20261230-R6.7';
 
 export const BAG_MAX = 1000; // Free capacity, including pre-expansion saves.
 export const BAG_STEP = 100;

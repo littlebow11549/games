@@ -1,5 +1,5 @@
 // 戰場發光特效：只讀戰鬥事件與站位，不改任何數值。全部以加色疊加畫在同一張畫布上。
-import * as art from './glow-art.js?v=20261225-glow1';
+import * as art from './glow-art.js?v=20261230-R6.7';
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
 const TAU = Math.PI * 2, R = (a, b) => a + Math.random() * (b - a), clamp = t => Math.max(0, Math.min(1, t)), out = t => 1 - (1 - t) ** 3;
 export const glowOn = () => { try { return new URLSearchParams(location.search).get('fx') !== 'old'; } catch { return true; } };

@@ -1,11 +1,11 @@
-import {dungeonImpact} from './dungeon-impact.js?v=20261225-glow1';
+import {dungeonImpact} from './dungeon-impact.js?v=20261230-R6.7';
 import {createMonsterArt} from './monster-art.js?v=20261221-art10';
 import {createLandscape} from './expedition-landscape.js?v=20261221-25e';
 import {heroDuty} from './roster-expansion.js?v=20261221-17b';
-import { createGlowFX, glowOn } from './glow-fx.js?v=20261225-glow1';
+import { createGlowFX, glowOn } from './glow-fx.js?v=20261230-R6.7';
 import { createAftercastFX } from './aftercast-fx.js?v=20261215-art09-party1';
 import { art09Ability, readyArt09, art09Direction, art09Frame, createArt09Warmup } from './combat-art09.js?v=20261215-art09-party1';
-import { currentMainNode } from './main-route.js?v=20261225-glow1';
+import { currentMainNode } from './main-route.js?v=20261230-R6.7';
 import { getWorldDungeon } from './dungeons.js?v=20261215-R3.3';
 import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261215-R3.3';
 // A moving strip of world-space terrain, projected onto a canvas. Characters

@@ -20,19 +20,23 @@
 
 ## 29g-1
 
-2026-12-30 候選。沿用 R6 首十組的登記名次。進入遠征後在非操作區按住 5 秒，確認「補充星石」才加 500,000，重新長按可再次補充。第 11 組起、評測、唯讀與舊裝置無法使用。標題的舊評測手勢保留。無重置、無正式派石、未公開發行。
+2026-12-30 R6.7。沿用 R6 首十組的登記名次。進入遠征後在非操作區按住 5 秒，確認「補充星石」才加 500,000，重新長按可再次補充。第 11 組起、評測、唯讀與舊裝置無法使用。標題的舊評測手勢保留。無重置，未代玩家領取。
 
 - stones_director 指派並審核。中央承辦工程部與介面部，stones_qa 獨立複核。分支 codex/star-journey-29g1，前端 2640e129。共用技能庫 15a9971，採 T07、T08、T12，重用既有[勇氣超人長按](../../02_brave_guy/js/secret-toggle.js)、[交易確認](../../04_idle_party/js/transaction-confirm.js)、[雲存檔](../../04_idle_party/js/cloud-save.js)及[手勢入口](../../04_idle_party/js/pioneer-hold.js)。本次無新增外部原件。
-- 帳號服務獨立工作樹 sj-refill-worker，codex/test-stone-refill 172f5bb，基於 cca13ae。私有備份在工作區 outputs/29g-1-worker.bundle。下版須先核對現行服務、合入並發行此服務變更，再發布遊戲。保留現有資料庫及版本。沿用 PUT /me/save 送 pioneer_refill 動作，服務從儲存的名次、目前寫入權與存檔版本判斷，從雲存檔加固定額。通用存檔仍沿用原設計，未改為整個錢包逐筆由伺服器核帳。
+- 帳號服務獨立工作樹 sj-refill-worker，codex/test-stone-refill 172f5bb，基於 cca13ae。私有備份在工作區 outputs/29g-1-worker.bundle。已核對服務基準並發布 V14。保留現有資料庫及版本。沿用 PUT /me/save 送 pioneer_refill 動作，服務從儲存的名次、目前寫入權與存檔版本判斷，從雲存檔加固定額。通用存檔仍沿用原設計，未改為整個錢包逐筆由伺服器核帳。
 - 服務測試 25/25，前端 Node 10/10。[隔離 Chromium 與 SQLite 驗收](../../04_idle_party/tools/pioneer-refill-test.py)用 python3 04_idle_party/tools/pioneer-refill-test.py ../sj-refill-worker。測完長按、誤觸、觸控、取消、確認、拒寫、收據中斷、重新登入與第 11 組。r4-account-e2e.py --takeover 驗換機及第三台登入。320×568、390×844、1280×800 畫面檢查，已修首次按住失焦與星石單位折行。尚未在實體手機或正式帳號試領。
 
 ### 29g-1a　長按防放大與候選版核對
 
 總監 stones_director，介面部及工程部由中央承辦，stones_qa 獨立驗收。沿用 T07、T12、mobile-viewport。前端 0ca256fa 更新 [portrait-lock.css](../../04_idle_party/css/portrait-lock.css) 和 [viewport-lock.js](../../04_idle_party/js/viewport-lock.js)，僅遠征畫布限制觸控平移。保留表單、遊玩編號、配對碼選取。原單修正，仍為 1／10。
 
-- 正式入口核對為 20261226-R6.6.2-gui7p1，入口載入 app.js?v=20261225-glow1，當時沒有掛載補石密技。尚未上版。
+- 正式入口核對為 20261226-R6.6.2-gui7p1，入口載入 app.js?v=20261225-glow1，當時沒有掛載補石密技。此為發行前基準。
 - [瀏覽器檢查](../../04_idle_party/tools/hold-lock-test.py) 執行 python3 04_idle_party/tools/hold-lock-test.py ../sj-refill-worker，可加 --webkit。在 WebKit 26.5 及 Chromium 的 iPhone 13 模擬環境確認選字規則、滑鼠長按、遊玩編號選取及開啟立繪。WebKit 另驗標題長按仍為評測，進遠征長按後確認只加一次。Chromium 的 pioneer-refill-test.py 另跑觸控序列。實體 iPhone 的 Safari 原生放大鏡及系統剪貼簿尚待實機驗證。
+
+### R6.7 提前發布
+
+玩家指定直接發行。帳號服務 V14 已發布 172f5bb，沿用原資料庫和既有登記名次。前端由 2b821306 更新入口及模組快取到 [20261230-R6.7](https://littlebow11549.github.io/games/04_idle_party/?v=20261230-R6.7)。遊戲只在進入遠征後啟用補充手勢，標題保留評測。確認後每次補 500,000 星石，僅限有寫入權的首十組帳號。下一批 0／10。
 
 **貼到新對話**
 
-> 接手《星之旅途》29g-1／1a，讀預設分支 AGENTS、game-library/README、最新交接，再看 codex/star-journey-29g1 的 docs/handoffs/2026-12-21-star-journey-r6.md。延用 T07、T08、T12 及先前驗收。下版累積 1／10，尚未發布。先核對帳號服務 172f5bb 與前端 2640e129、0ca256fa，保留玩家進度。
+> 接手《星之旅途》R6.7，先讀 littlebow11549/games 預設分支 AGENTS、game-library/README、docs/HANDOFF 及 docs/handoffs/2026-12-21-star-journey-r6.md。延用 T07、T08、T12，核對 29g-1／1a 的 V14 與 R6.7，保留玩家進度。手機 WebKit 模擬已驗，實體 iPhone 尚待確認。下一批從 0／10 起算。

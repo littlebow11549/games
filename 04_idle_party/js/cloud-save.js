@@ -1,7 +1,7 @@
 // The browser holds an account-scoped cache. D1's version and writer epoch arbitrate devices.
-import {r4Request} from './r4-account-api.js?v=20261225-glow1';
+import {r4Request} from './r4-account-api.js?v=20261230-R6.7';
 
-import {ACCOUNT_SEASON, validOpeningReward, PIONEER_REFILL} from './season.js?v=20261230-29g1';
+import {ACCOUNT_SEASON, validOpeningReward, PIONEER_REFILL} from './season.js?v=20261230-R6.7';
 
 let flushForPairing;
 export function setPairingFlush(flush) { flushForPairing=flush; }
