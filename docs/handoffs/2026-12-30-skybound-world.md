@@ -1,8 +1,8 @@
 # 天際行者 R5.4｜SR-15～18 右上小地圖、四城七區、衝刺、角色、掠水及撞擊震動
 
-[遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant&v=r54-grove) · [直接進入](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=game-center&v=r54-grove&lang=zh-Hant) · [製作清單](../../05_skybound_riders/PLAN.md) · [素材索引](../../05_skybound_riders/assets/ASSETS.md) · [SR-12.2、15](2026-12-30-skybound-portrait-atlas.md) · [AR-122 模型](2026-12-30-skybound-tripo-live.md)
+[遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant&v=r54-contact) · [直接進入](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=game-center&v=r54-contact&lang=zh-Hant) · [製作清單](../../05_skybound_riders/PLAN.md) · [素材索引](../../05_skybound_riders/assets/ASSETS.md) · [SR-12.2、15](2026-12-30-skybound-portrait-atlas.md) · [AR-122 模型](2026-12-30-skybound-tripo-live.md)
 
-2026-12-30。遊戲內版號 **0.5.4**，腳本版號 `r54-world`，直式與地圖樣式版號 `r54-world2`，震動相關腳本與設定樣式 `r54-impact`，花林、引擎與入口 `r54-grove`。整合分支 `codex/skybound-scenery-r52`，目標 `littlebow11549/games` 預設分支 `claude/fervent-ride-4h0vjm`。從 4c66737 整合，保留 GC-14 收藏排列。實際首張與卡片同走 `assets/js/stage.js`，入口仍列試玩，首頁只換該腳本的快取版本。
+2026-12-30。遊戲內版號 **0.5.4**，腳本版號 `r54-world`，直式與地圖樣式版號 `r54-world2`，震動相關腳本與設定樣式 `r54-impact`，花林 `r54-grove`，引擎與入口 `r54-contact`。整合分支 `codex/skybound-scenery-r52`，目標 `littlebow11549/games` 預設分支 `claude/fervent-ride-4h0vjm`。從 4c66737 整合，保留 GC-14 收藏排列。實際首張與卡片同走 `assets/js/stage.js`，入口仍列試玩，首頁只換該腳本的快取版本。
 
 ## 發布與玩家路徑
 
@@ -26,6 +26,7 @@
 | SR-18.3 | release_review 與中央 [測試及錄製](../../05_skybound_riders/tests/) | 直橫安全區、選角、三語、航圖、姿態、音效和水陸交界。實機對照採瀏覽器內的遊戲程式與真實模型，沒有以生成圖片代替。實體手機流暢度、熱降頻及實機 GPU 還未驗到。 |
 | SR-18.4 | 中央 [碰撞回饋](../../05_skybound_riders/js/impact.js) · [需求](../art-requests/2026-12-30_skybound-riders_world.md) | 觸控裝置獨立開關、試震、碰撞事件、三語及暫停中斷。|
 | SR-18.5 | 中央與 game-qa [自然區](../../05_skybound_riders/js/wild/forest.js) · [複核](../../05_skybound_riders/tests/canopy-mirror.mjs) | 保留相同植栽畫面、觸碰及倒影，壓低換區負荷。 |
+| SR-18.6 | 中央與 game-qa [碰撞警示](../../05_skybound_riders/js/encounters.js) · [計時](../../05_skybound_riders/tests/physics.mjs) | 撞擊或格擋當步清除警告，保護期滿即恢復。 |
 
 ## 版本保護與限制
 
@@ -121,12 +122,21 @@ WebKit 先測出 703 × 1520 和 768 × 1024 的導航框重疊小地圖。game-
 - [同鏡位檢查](../../05_skybound_riders/tests/bloom.cjs) 以 597b8c5 對照。直式 390 × 844 的低檔 11 張與中檔 11 張、橫式 844 × 390 的高檔 6 張逐像素一致。各檔合計送交繪製的三角形數分別減少 0%、40.53%、37.06%。涵蓋花田、御劍、回望山坡、海岸、上游、瀑布和降低動態。三種畫質各 64 次花田換區，近花根部無異常增減。
 - 以相同地形、飛行輸入和鏡頭在 Node 交錯執行前後版本，先暖機再做四趟，每檔每版 1,404 筆。植被更新的第 95 百分位耗時依低、中、高檔分別為 5.11 → 4.13、5.97 → 4.14、7.50 → 5.77 ms。中高檔增加視錐檢查，兩者每幀中位數也由 0.026、0.028 ms 增至 0.081、0.134 ms。僅計 CPU 植被更新，不含 GPU、全幀、實機記憶體或熱降頻。
 
+- [SR-18.5 000fe8c](https://github.com/littlebow11549/games/commit/000fe8c72b60d8faa985f9ddd637436a7c9e960b) 經 [Pages 52739290866](https://github.com/littlebow11549/games/actions/runs/52739290866) 發布。六個遊戲中心連結和 240 個線上檔案核對完成。公開站另以中檔御劍飛過緋花森林，直式追尾、第一人稱、橫式、回直式追尾，暫停再續飛。主角、引擎與四個花林模組實際載入，四組地圖與上方控制列相隔 27、27、10、27 CSS 像素。台北主圖與卡片路徑另以手機和桌機視窗試玩。Chromium 觸控模擬無例外。整站部署仍有包體及 Node 版本提醒。
+- 共用方法已更新 [skill-library 02277f1](https://github.com/littlebow11549/skill-library/commit/02277f1fae6deb1a1b2e9f3e53dd1f270e8dda17)。E54 逐幀事件、E55 小地圖淨距、E57 震動與防誤觸、E61 反射視錐。指標檢查 0 錯誤，已核對遠端 main。
+
+## SR-18.6　撞擊與接近提示同步
+
+- 逐格檢查發現，同一步碰撞後有時仍會短暫顯示「正前方 11 m」。原因是接近檢查每隔約 85 毫秒更新，碰撞發生在兩次取樣之間。先以 [物理回歸](../../05_skybound_riders/tests/physics.mjs) 重現 10.92 m 的舊值。現在由 [Encounters.update](../../05_skybound_riders/js/encounters.js) 在地表、牆面、機群及道具結算後處理受擊保護，該步清空警示，保護結束第一步重新偵測。沒有改動音檔、插畫、地圖、受擊保護長度或震動節奏。
+- 實測普通撞擊、道具護盾及天使守護三種情形。兩個遊戲入口各撞上一次建物，警告已清空，各發送一次三段訊號。另通過五人技能、飛行物、拾取、四城七區共 22 趟駕駛員競速及任務、三語與觸控設定測試。
+- 重現影片用固定種子 45291，第三人稱凌霄劍仙、同一個速度及姿態接近台北 101。第二趟起拍前用遊戲的拾取函式給護盾。使用實際街廓的碰撞及飛行步進，沒有呼叫強制受撞。記錄器只測瀏覽器呼叫，戰鬥判定由遊戲產生。影片的原速段各 3.2 秒，6.4 秒後為無聲半速對照。遊戲聲軌由原始事件重放，未混入震動擬音。
+
 ## 線上驗證
 
 - 由遊戲中心主圖進入，390 × 844 繁中觸控模擬。五人可選，天使九動作，台北高空滑翔，右上小地圖開圖再返回、曦光守護、第一人稱、844 × 390 橫式、第三人稱、恢復直式、暫停續飛。小地圖外框與按鍵列的距離為 27、10、27 CSS 像素。另以桌機 960 × 540 由下方卡片進入，預設直式，飛行器從橋下掠水出發並使用雙渦超頻。
 - 兩入口都驗證繁中、英文、日文網址，飛行流程使用繁中。兩次都確認未啟用開發模式，並檢查版本、載入圖資、模型、腳本與回應錯誤。公開站 `239/239` 檔案 SHA-256 與提交一致，包含中心及遊戲入口、腳本、樣式、圖資、15 GLB、27 航圖、2 功能圖集與 3 語音檔。
 - 其後 SL07 更新中心內另一款活動網址，保留 [b3cf13a](https://github.com/littlebow11549/games/commit/b3cf13affbdac81b4e307e57e92f3c31b6cf8923)。[第二次部署](https://github.com/littlebow11549/games/actions/runs/52723595045) 後複查中心首頁、入口程式、遊戲首頁、設定模組四個檔案指紋及六條入口，版本仍為 0.5.4。
-- [手機幀時入口](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=dive&v=r54-grove&lang=zh-Hant&timings=1) 在遊戲暫停頁額外顯示最近最多 240 格的平均 FPS、P95 幀距與畫面緩衝大小。沿用現行正式程式，沒有遠端蒐集。實體 iPhone、Android 及長時間熱降頻尚未驗證。
+- [手機幀時入口](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=dive&v=r54-contact&lang=zh-Hant&timings=1) 在遊戲暫停頁額外顯示最近最多 240 格的平均 FPS、P95 幀距與畫面緩衝大小。沿用現行正式程式，沒有遠端蒐集。實體 iPhone、Android 及長時間熱降頻尚未驗證。
 
 ## 測試紀錄
 
@@ -136,4 +146,4 @@ WebKit 先測出 703 × 1520 和 768 × 1024 的導航框重疊小地圖。game-
 
 ## 貼到新對話
 
-請接手《天際行者》主開發 SR-15～18。先 fetch littlebow11549/games 預設分支 claude/fervent-ride-4h0vjm，不強推。依 LIB-01 讀 AGENTS.md、game-library/README.md、docs/HANDOFF.md 及 [交接與驗收](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/docs/handoffs/2026-12-30-skybound-world.md)，對照 [05_skybound_riders 工單](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/05_skybound_riders/PLAN.md)。整合分支 codex/skybound-scenery-r52。沿用 E54、55、57、61 和 0.5.4 插畫、直式優先、右上小地圖。SR-18.4 已上線，先查 [震動](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/05_skybound_riders/js/impact.js) 與 SR-18.5 的倒影和效能，補 Android 實際碰撞震感、iPhone 相容性及長時幀率。
+請接手《天際行者》主開發 SR-15～18。先 fetch littlebow11549/games 預設分支 claude/fervent-ride-4h0vjm，不強推。依 LIB-01 讀 AGENTS.md、game-library/README.md、docs/HANDOFF.md 及 [交接與驗收](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/docs/handoffs/2026-12-30-skybound-world.md)，對照 [05_skybound_riders 工單](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/05_skybound_riders/PLAN.md)。整合分支 codex/skybound-scenery-r52。沿用 E54、55、57、61 和 0.5.4 插畫、直式優先、右上小地圖。SR-18.4～18.5 已上線。先查 SR-18.6 預警消除和 [震動](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/05_skybound_riders/js/impact.js) 與 SR-18.5 的倒影和效能，補 Android 實際碰撞震感、iPhone 相容性及長時幀率。

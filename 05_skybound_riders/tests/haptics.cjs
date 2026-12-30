@@ -80,7 +80,7 @@ async function collision(b,legacy=false){
     const probe=world.probe.bind(world);
     world.probe=(...args)=>{const wall=probe(...args);if(wall)path.push(wall.kind);return wall;};
     for(let i=0;i<198&&!f.hits;i++)r.step(1/90,{},false);
-    const hit={hits:f.hits,x:f.x,y:f.y,z:f.z,wall:path[0],speed:f.speed,pulses:pulses.slice()};
+    const hit={hits:f.hits,x:f.x,y:f.y,z:f.z,wall:path[0],speed:f.speed,warning:r.session.encounters.warning,pulses:pulses.slice()};
     r.step(.08,{},false);
     if(legacy)srAir.pause();else document.querySelector('[data-do=pause]').click();
     return {hit,cancel:pulses.slice()};
@@ -88,6 +88,7 @@ async function collision(b,legacy=false){
   console.log(legacy?'quick':'game',contact);
   assert.equal(contact.hit.hits,1);
   assert.equal(contact.hit.wall,'building');
+  assert.equal(contact.hit.warning,null);
   assert.deepEqual(contact.hit.pulses,[pattern]);
   assert.deepEqual(contact.cancel,[pattern,0]);
   record[legacy?'quick':'center']=contact;

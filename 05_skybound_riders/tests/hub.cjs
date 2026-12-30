@@ -19,7 +19,7 @@ const trial=!process.argv.includes('--classic');
       });
       await snap('hub-'+device+'-'+lang);
       const item=p.locator('[data-game-id="skybound-riders"] .tile');
-      const url=origin+'05_skybound_riders/'+(trial?'?map=streets&from=game-center&v=r54-grove&lang=':'?from=game-center&lang=')+lang;
+      const url=origin+'05_skybound_riders/'+(trial?'?map=streets&from=game-center&v=r54-contact&lang=':'?from=game-center&lang=')+lang;
       const bg=await p.locator('#world .art.on img').evaluate(im=>im.currentSrc);
       assert(bg.endsWith('skybound-riders_'+(trial?'flight_':'')+device+'.webp'));
       const logo=await p.locator('#hero-logo').evaluate(im=>im.currentSrc);

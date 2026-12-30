@@ -242,6 +242,13 @@ export class Encounters{
       }
       h.closest=Math.min(h.closest,d);
     }
+    // Contact can fall between scans. Clear the old distance on this tick,
+    // including shield blocks. Recheck on the first vulnerable tick.
+    if(f.invincible>0){
+      this.warning=null;
+      this.nextScan=f.time;
+      return;
+    }
     // Re-evaluate stale approach warnings immediately on cast and expiry.
     const field=shock?'armor':pull?'psy':null;
     if(f.time>=this.nextScan||this.field!==field){

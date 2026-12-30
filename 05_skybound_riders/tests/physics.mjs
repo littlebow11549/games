@@ -67,6 +67,29 @@ for(const [key,{duration}] of Object.entries(items)){
  assert.equal(f.collected,2);assert(f.effects[key]>duration-.2);
  run(duration+.01);assert.equal(f.effects[key],undefined);
 }
+// A contact can land between two 85 ms approach scans. Never keep a stale
+// distance on top of either impact message. Resume warnings when vulnerable.
+for(const guard of ['bare','shield','angel']){
+ const {f,run,traffic,log}=sim('free',guard==='angel'?'angel':'blade');
+ run(3);
+ traffic.nextTraffic=traffic.nextItem=Infinity;
+ traffic.world={...testWorld,probe:()=>({kind:'building'})};
+ run(dt,{},true);
+ assert.equal(traffic.warning?.kind,'building');
+ assert(traffic.nextScan>f.time+dt);
+ if(guard==='angel')assert(f.castSkill());
+ if(guard==='shield')f.collect('shield');
+ f.collide('building');
+ run(dt,{},true);
+ assert.equal(traffic.warning,null,'stale contact distance: '+guard);
+ assert.equal(f.hits,guard==='bare'?1:0);
+ run(1.6,{},true);
+ assert.equal(traffic.warning,null);
+ assert.equal(log.filter(([e])=>e==='warning').length,1);
+ while(f.invincible>0)run(dt,{},true);
+ assert.equal(traffic.warning?.kind,'building');
+ assert.equal(log.filter(([e])=>e==='warning').length,2);
+}
 for(const kind of ['plane','flock','crows']){
  const {f,run,traffic,log}=sim('survive');
  run(12);

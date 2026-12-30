@@ -14,9 +14,9 @@
     // Previous game-center bookmarks now enter the complete game.
     const query=new URLSearchParams(location.search);
     if(!query.has('quick')&&query.get('dev')!=='all'){
-      query.set('map','streets');query.set('v','r54-grove');
+      query.set('map','streets');query.set('v','r54-contact');
       location.replace('../?'+query);
-    }else import('../js/flight-study.js?v=r54-grove');
+    }else import('../js/flight-study.js?v=r54-contact');
   </script>
 </head>
 <body data-phase="load">
