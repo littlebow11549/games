@@ -2,8 +2,8 @@
 // bevelled parts, ink outlines, printed labels, and painted light (matcaps) that reads in any stage.
 import * as THREE from '../vendor/three/three.module.min.js';
 import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
-import { themedModels } from './item-models-themed.js?v=20261230fit1';
-import { ownModels } from './item-models-own.js?v=20261229stage1';
+import { themedModels } from './item-models-themed.js?v=20261230all1';
+import { ownModels } from './item-models-own.js?v=20261230all1';
 import { loadPrints, sheet, tongue, word as say, printShop, LETTERS } from './item-prints.js?v=20261229stage1';
 
 const PI = Math.PI, INK = '#1d1426', FONT = '"BG Black","Noto Sans TC",sans-serif';
@@ -14,7 +14,7 @@ const paint = (w, h, draw) => texture(canvas(w, h, draw));
 // ---- finishes: a lit ball painted per pixel, looked up by the surface normal
 const FINISH = {
   plastic: { base: .76, light: .34, spec: .85, tight: 42, rim: .20 }, rubber: { base: .77, light: .33, spec: .20, tight: 9, rim: .12 },
-  paper: { base: .90, light: .15, spec: 0, tight: 1, rim: .04 }, metal: { base: .48, light: .42, spec: .95, tight: 60, rim: .42, bands: .34 },
+  paper: { base: .87, light: .13, spec: 0, tight: 1, rim: .04 }, metal: { base: .48, light: .42, spec: .95, tight: 60, rim: .42, bands: .34 },
 };
 const matcaps = new Map();
 function matcap(kind) {
@@ -118,11 +118,11 @@ function clock(b) {
     g.lineWidth = 9; g.strokeStyle = '#1b8f8a'; g.beginPath(); g.moveTo(160, 172); g.lineTo(146, 66); g.stroke(); g.lineWidth = 12; g.beginPath(); g.moveTo(160, 172); g.lineTo(112, 104); g.stroke(); g.fillStyle = '#ffc21f'; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.arc(160, 172, 12, 0, 7); g.fill(); g.stroke();
     g.strokeStyle = '#ffffffc0'; g.lineWidth = 11; g.beginPath(); g.arc(160, 160, 128, PI * 1.08, PI * 1.34); g.stroke();
   });
-  const T = '#19b3aa';
+  const T = '#06a79c';
   b.add(lathe([[0, -.19], [.30, -.19], [.385, -.155], [.43, -.08], [.44, 0], [.43, .08], [.40, .13]], 40), { c: T, r: [PI / 2, 0, 0], o: .026 })
     .add(new THREE.TorusGeometry(.385, .042, 12, 44), { k: 'metal', c: '#fff3cf', at: [0, 0, .13], o: 0 }).add(new THREE.CircleGeometry(.375, 44), { k: 'paper', map: face, at: [0, 0, .135], o: 0 });
   for (const s of [-1, 1]) {
-    b.add(lathe([[0, -.022], [.165, -.022], [.178, -.01], [.17, .03], [.135, .095], [.07, .14], [0, .15]], 28), { k: 'metal', c: '#ffc52e', at: [.265 * s, .44, 0], r: [0, 0, -.52 * s], o: .022 }).add(new THREE.SphereGeometry(.034, 12, 8), { k: 'metal', c: '#fff0c0', at: [.345 * s, .585, 0], o: .014 }).add(new THREE.CylinderGeometry(.03, .03, .1, 10), { k: 'metal', c: '#c8d2dc', at: [.235 * s, .385, 0], r: [0, 0, -.52 * s], o: 0 })
+    b.add(lathe([[0, -.022], [.165, -.022], [.178, -.01], [.17, .03], [.135, .095], [.07, .14], [0, .15]], 28), { k: 'plastic', c: '#ffb810', at: [.265 * s, .44, 0], r: [0, 0, -.52 * s], o: .022 }).add(new THREE.SphereGeometry(.034, 12, 8), { k: 'metal', c: '#fff0c0', at: [.345 * s, .585, 0], o: .014 }).add(new THREE.CylinderGeometry(.03, .03, .1, 10), { k: 'metal', c: '#c8d2dc', at: [.235 * s, .385, 0], r: [0, 0, -.52 * s], o: 0 })
       .add(new THREE.CapsuleGeometry(.048, .12, 6, 12), { c: '#127f7a', at: [.25 * s, -.43, 0], r: [0, 0, .55 * s], o: .02 });
   }
   b.add(new THREE.CapsuleGeometry(.036, .06, 6, 12), { k: 'metal', c: '#e7edf4', at: [0, .56, 0], r: [0, 0, PI / 2], o: .018 }).add(new THREE.CylinderGeometry(.016, .016, .14, 8), { k: 'metal', c: '#c8d2dc', at: [0, .49, 0], o: .01 });
@@ -134,7 +134,7 @@ function basketball(b) {
     const im = g.createImageData(W, H), pits = (u, v) => { const a = u * 150, c = v * 75, i = Math.floor(a), row = Math.floor(c) % 2 ? .5 : 0, x = (a + row) % 1 - .5, y = c % 1 - .5; return Math.max(0, 1 - Math.hypot(x, y) * 2.3) * (i >= 0 ? 1 : 0); };
     for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
       const th = (j + .5) / H * PI, ph = (i + .5) / W * 2 * PI, x = Math.sin(th) * Math.cos(ph), y = Math.cos(th), z = Math.sin(th) * Math.sin(ph), k = (j * W + i) * 4;
-      const seam = Math.min(Math.abs(x), Math.abs(y), Math.abs(Math.abs(z) - .60) * 1.15), line = Math.max(0, Math.min(1, (.034 - seam) / .012)), pit = pits((i + .5) / W, (j + .5) / H) * Math.sin(th), hue = .95 + .05 * Math.sin(ph * 3 + y * 4), c = [238 * hue + 16 * pit, 122 * hue + 24 * pit, 40 + 18 * pit], d = [40, 24, 34];
+      const seam = Math.min(Math.abs(x), Math.abs(y), Math.abs(Math.abs(z) - .60) * 1.15), line = Math.max(0, Math.min(1, (.034 - seam) / .012)), pit = pits((i + .5) / W, (j + .5) / H) * Math.sin(th), hue = .95 + .05 * Math.sin(ph * 3 + y * 4), c = [250 * hue + 5 * pit, 108 * hue + 24 * pit, 14 + 18 * pit], d = [40, 24, 34];
       for (let n = 0; n < 3; n++) im.data[k + n] = c[n] * (1 - line) + d[n] * line; im.data[k + 3] = 255; const e = 255 * Math.max(0, .55 + pit * .45 - line * .55); bi.data[k] = bi.data[k + 1] = bi.data[k + 2] = e; bi.data[k + 3] = 255;
     }
     g.putImageData(im, 0, 0); for (const x of [0, 256, 512]) text(g, 'BRAVE', x, 92, 25, '#2a1a26');
@@ -176,7 +176,7 @@ const MODELS = {
 };
 const TOSSED = [(b) => pencil(b), (b) => eraser(b), notebook, (b) => pencil(b, [0, 0, 0], [0, 0, 0], '#ff4d72'), (b) => ruler(b)];
 const KINDS = Object.keys(MODELS), FOODS = ['riceball', 'chicken', 'bento', 'bun', 'cocoa'];
-const SETS = { campus: { ...MODELS, tossed: TOSSED, pour: true, puddle: { inner: '#d6fbffd8', mid: '#78d8f2c8', outer: '#3f9fe0d8', shore: '#f2ffffee', deep: '#2f86c890' } }, ...themedModels({ lathe, tube, plane, slab, paint, text, decoy, within, flow, drop }) }; const own = ownModels({ lathe, tube, plane, slab, paint, text, standee: (who) => standees.get(who) }); Object.assign(SETS, { angel: own.angel, nightmare: own.nightmare });
+const SETS = { campus: { ...MODELS, tossed: TOSSED, pour: true, puddle: { inner: '#d6fbffd8', mid: '#78d8f2c8', outer: '#3f9fe0d8', shore: '#f2ffffee', deep: '#2f86c890' } }, ...themedModels({ lathe, tube, plane, slab, paint, text, decoy, within, flow, drop }) }; const own = ownModels({ lathe, tube, plane, slab, paint, text, standee: (who) => standees.get(who), within, flow, drop }); Object.assign(SETS, { angel: own.angel, nightmare: own.nightmare });
 const built = new Map();
 const model = (key, build) => { if (!built.has(key)) { const b = bench(); build(b); built.set(key, b.done()); } return built.get(key).clone(); };
 export const itemModel = (kind, set = 'campus') => own.food[kind] ? model('food' + kind + tongue(), own.food[kind]) : model(set + kind + tongue(), SETS[set][kind]);
