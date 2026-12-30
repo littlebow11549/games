@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r55-viewer",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.5｜八支影片的章節、比較頁與飛行樣本",
+  "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+  "use": "SR-19.6。離線互動比對頁、各段控制輸入、製作腳本、取樣及核對紀錄。影片另存，章節可逐一跳轉。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 實錄 複測 直式 播放器 互動 版本",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "0a6463943ad37aebc0d1f99ec9960ed036e8c8de8f8e87de37cfda9474260488"
+}

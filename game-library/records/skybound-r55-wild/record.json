@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r55-wild",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.5｜七區地形實飛對照（32.1 秒）",
+  "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+  "use": "SR-19.6。七個自然區各留一段真實引擎畫面。固定路徑起步，比對低飛、朝向、遮蔽、山稜及海岸。 左 R5.4，右 R5.5。 每秒 30 格逐幀錄製，按新版遊戲事件重播遊戲音效。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 地形 飛行 海岸 貼地 自然 山谷",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "10bbeab3074663e25a3dfd9afc6378c55d3f31ac65ebe5a7fb817c44693cecc4"
+}

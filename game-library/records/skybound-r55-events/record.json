@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r55-events",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.5｜七種空中挑戰直式實錄（22.73 秒）",
+  "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+  "use": "SR-19.6。雙門由台北自然觸發，其餘六種固定候選與起點。飛行操作完成事件，沒有直接發給獎勵。 每秒 30 格逐幀錄製，按新版遊戲事件重播遊戲音效。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 隨機 事件 高度 控制 獎勵 空中 任務",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "55dc264c9529616d929342930b5d9f023532b6c1af33ff6336c7a2ab3cc93024"
+}

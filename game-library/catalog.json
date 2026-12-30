@@ -2321,6 +2321,20 @@
       "sha256": "5fbe2225673ef80a95d08145cda6d61c58635be4a775b0fb48c6512a7b1f7212"
     },
     {
+      "path": "game-library/records/skybound-r55-actors/record.json",
+      "git": "d1a410ec7f9691c6ee7a467932c325823637f844",
+      "asset": "game-library/records/skybound-r55-actors/asset.mp4",
+      "id": "skybound-r55-actors",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.5｜五人長推衝刺與復位動作對照（24 秒）",
+      "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+      "use": "SR-19.6。相同模型、光線和飛行資料，分別套用兩版解算器。模型檢視鏡頭 60 格每秒，無音軌。 左 R5.4，右 R5.5。 未以實體手機測速。",
+      "tags": "天際行者 模型 骨架 衝刺 速度 姿勢 長按",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "64a910bfa8013b8d06eefd3dbe22f80491f4dc0443fa4e9130ffc23b3b779d06"
+    },
+    {
       "path": "game-library/records/skybound-r55-boost/record.json",
       "git": "61efd7d17aefffa60968e600a55e348b8d2e67a8",
       "asset": "game-library/records/skybound-r55-boost/asset.zip",
@@ -2333,6 +2347,20 @@
       "status": "原件",
       "file": "asset.zip",
       "sha256": "087b3773895dd54fba53e36af5e71a792035262795636bf4387735deed1b47e8"
+    },
+    {
+      "path": "game-library/records/skybound-r55-cities/record.json",
+      "git": "85581d2d3613e005b0c72d9d6a3c317222f879ff",
+      "asset": "game-library/records/skybound-r55-cities/asset.mp4",
+      "id": "skybound-r55-cities",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.5｜四城飛行實錄對照（22.5 秒）",
+      "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+      "use": "SR-19.6。四組同起點同輸入，信義俯衝、南浦大橋、東京都心和洛杉磯轉彎。 左 R5.4，右 R5.5。 每秒 30 格逐幀錄製，按新版遊戲事件重播遊戲音效。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 台北 東京 洛杉磯 上海 街廓",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "ddc84069fa1eebb547ba969084be167a72dc0cb4eb291ed5161027eaf579e529"
     },
     {
       "path": "game-library/records/skybound-r55-core-city/record.json",
@@ -2363,6 +2391,34 @@
       "sha256": "995f9e891b3e4759e3589febc9a5af7d0001dfb5dab90839b1f7c014416364c4"
     },
     {
+      "path": "game-library/records/skybound-r55-direct/record.json",
+      "git": "b42074a9a5b21db9907f2f5467b0ac5e246bcd68",
+      "asset": "game-library/records/skybound-r55-direct/asset.mp4",
+      "id": "skybound-r55-direct",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.5｜四城七區直式全片（73.1 秒）",
+      "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+      "use": "SR-19.6。14 段未裁切的 390×844 直式實錄。四座城市與七區，另含台北加速、河上穿橋、海面轉向。 每秒 30 格逐幀錄製，按新版遊戲事件重播遊戲音效。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 飛行 城市 七區 直式 手機 全片",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "45dc5518974aea656ddfe381feb61b873c4a8c2b610d6969735dc341f6839f98"
+    },
+    {
+      "path": "game-library/records/skybound-r55-events/record.json",
+      "git": "4499033060e6863739dff96875c3cf354d523464",
+      "asset": "game-library/records/skybound-r55-events/asset.mp4",
+      "id": "skybound-r55-events",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.5｜七種空中挑戰直式實錄（22.73 秒）",
+      "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+      "use": "SR-19.6。雙門由台北自然觸發，其餘六種固定候選與起點。飛行操作完成事件，沒有直接發給獎勵。 每秒 30 格逐幀錄製，按新版遊戲事件重播遊戲音效。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 隨機 事件 高度 控制 獎勵 空中 任務",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "55dc264c9529616d929342930b5d9f023532b6c1af33ff6336c7a2ab3cc93024"
+    },
+    {
       "path": "game-library/records/skybound-r55-hands/record.json",
       "git": "35ba8685f07b586988800dbe60624748af073233",
       "asset": "game-library/records/skybound-r55-hands/asset.zip",
@@ -2391,6 +2447,20 @@
       "sha256": "4f504d8c8a9734241663f062372ffc49130ffef43c665a404f19170cf1cfa851"
     },
     {
+      "path": "game-library/records/skybound-r55-intro/record.json",
+      "git": "a2e36641b36b388a9ff4717e55808d79da09d3db",
+      "asset": "game-library/records/skybound-r55-intro/asset.mp4",
+      "id": "skybound-r55-intro",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.5｜精華對照　台北衝刺、穿拱、花林低飛（16.6 秒）",
+      "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+      "use": "SR-19.6。同一起點及輸入。由第三人稱切到第一人稱，核對逆光、雲層、砂塵與壓草。 左 R5.4，右 R5.5。 每秒 30 格逐幀錄製，按新版遊戲事件重播遊戲音效。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 台北 飛行 衝刺 穿拱 低空",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "701992d8651812d7cc1f73c150307ecf2532594c8a035fc95716158c594a8bcd"
+    },
+    {
       "path": "game-library/records/skybound-r55-powers/record.json",
       "git": "bc3dd07a8ba704259562a217c007a3d53aa05395",
       "asset": "game-library/records/skybound-r55-powers/asset.zip",
@@ -2417,6 +2487,20 @@
       "status": "原件",
       "file": "asset.zip",
       "sha256": "81e025d5cf76b0dc76a8bea0d8888cafb39e6e5d8a81351f37c483e046086e34"
+    },
+    {
+      "path": "game-library/records/skybound-r55-skills/record.json",
+      "git": "44e2292f102e0280516af9d236342bac7963a7cd",
+      "asset": "game-library/records/skybound-r55-skills/asset.mp4",
+      "id": "skybound-r55-skills",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.5｜五人同時施放兩招直式實錄（21.33 秒）",
+      "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+      "use": "SR-19.6。由台北起點在衝刺中依序按下兩招。每位角色皆可同時維持兩個效果，各自計算冷卻。 每秒 30 格逐幀錄製，按新版遊戲事件重播遊戲音效。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 招式 共存 連技 雙招 冷卻 手機",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "d926c76d1259f0f47f8a72243a73959f751cc122a89659f50604d710b783ae30"
     },
     {
       "path": "game-library/records/skybound-r55-sky/record.json",
@@ -2473,6 +2557,48 @@
       "status": "原件",
       "file": "asset.zip",
       "sha256": "db77f4d89a6cdf13c40aafc8413a02c16330a290a683d84543eebf4f03d4f0ee"
+    },
+    {
+      "path": "game-library/records/skybound-r55-viewer/record.json",
+      "git": "bb44348c45f568a4a281676e0f34b061f8d78ec3",
+      "asset": "game-library/records/skybound-r55-viewer/asset.zip",
+      "id": "skybound-r55-viewer",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.5｜八支影片的章節、比較頁與飛行樣本",
+      "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+      "use": "SR-19.6。離線互動比對頁、各段控制輸入、製作腳本、取樣及核對紀錄。影片另存，章節可逐一跳轉。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 實錄 複測 直式 播放器 互動 版本",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "0a6463943ad37aebc0d1f99ec9960ed036e8c8de8f8e87de37cfda9474260488"
+    },
+    {
+      "path": "game-library/records/skybound-r55-water/record.json",
+      "git": "41b69b5134f7b91c5a81cebc75217743ef28e51a",
+      "asset": "game-library/records/skybound-r55-water/asset.mp4",
+      "id": "skybound-r55-water",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.5｜群島掠水與淡水河過橋實飛對照（12 秒）",
+      "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+      "use": "SR-19.6。群島海水上轉彎及淡水河橋下飛行。核對飛行器和水面接觸、水花、逆光及第一人稱。 左 R5.4，右 R5.5。 每秒 30 格逐幀錄製，按新版遊戲事件重播遊戲音效。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 水花 物理 倒影 轉彎 河流",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "5d62378f807718fa51342d7607fbab816430c809497f9afda1957842414ddbdc"
+    },
+    {
+      "path": "game-library/records/skybound-r55-wild/record.json",
+      "git": "1a516d61f96fc6e5a6358295fae42f6176ea493b",
+      "asset": "game-library/records/skybound-r55-wild/asset.mp4",
+      "id": "skybound-r55-wild",
+      "date": "2026-12-30",
+      "title": "天際行者 R5.5｜七區地形實飛對照（32.1 秒）",
+      "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+      "use": "SR-19.6。七個自然區各留一段真實引擎畫面。固定路徑起步，比對低飛、朝向、遮蔽、山稜及海岸。 左 R5.4，右 R5.5。 每秒 30 格逐幀錄製，按新版遊戲事件重播遊戲音效。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+      "tags": "天際行者 地形 飛行 海岸 貼地 自然 山谷",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "10bbeab3074663e25a3dfd9afc6378c55d3f31ac65ebe5a7fb817c44693cecc4"
     },
     {
       "path": "game-library/records/skybound-sword-draft-retired/record.json",

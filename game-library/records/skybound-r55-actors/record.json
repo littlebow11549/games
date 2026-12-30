@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r55-actors",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.5｜五人長推衝刺與復位動作對照（24 秒）",
+  "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+  "use": "SR-19.6。相同模型、光線和飛行資料，分別套用兩版解算器。模型檢視鏡頭 60 格每秒，無音軌。 左 R5.4，右 R5.5。 未以實體手機測速。",
+  "tags": "天際行者 模型 骨架 衝刺 速度 姿勢 長按",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "64a910bfa8013b8d06eefd3dbe22f80491f4dc0443fa4e9130ffc23b3b779d06"
+}

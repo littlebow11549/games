@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r55-water",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.5｜群島掠水與淡水河過橋實飛對照（12 秒）",
+  "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+  "use": "SR-19.6。群島海水上轉彎及淡水河橋下飛行。核對飛行器和水面接觸、水花、逆光及第一人稱。 左 R5.4，右 R5.5。 每秒 30 格逐幀錄製，按新版遊戲事件重播遊戲音效。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 水花 物理 倒影 轉彎 河流",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "5d62378f807718fa51342d7607fbab816430c809497f9afda1957842414ddbdc"
+}

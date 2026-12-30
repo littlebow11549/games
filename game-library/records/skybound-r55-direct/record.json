@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r55-direct",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.5｜四城七區直式全片（73.1 秒）",
+  "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+  "use": "SR-19.6。14 段未裁切的 390×844 直式實錄。四座城市與七區，另含台北加速、河上穿橋、海面轉向。 每秒 30 格逐幀錄製，按新版遊戲事件重播遊戲音效。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 飛行 城市 七區 直式 手機 全片",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "45dc5518974aea656ddfe381feb61b873c4a8c2b610d6969735dc341f6839f98"
+}

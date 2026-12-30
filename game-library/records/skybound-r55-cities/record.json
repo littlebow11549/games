@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r55-cities",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.5｜四城飛行實錄對照（22.5 秒）",
+  "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+  "use": "SR-19.6。四組同起點同輸入，信義俯衝、南浦大橋、東京都心和洛杉磯轉彎。 左 R5.4，右 R5.5。 每秒 30 格逐幀錄製，按新版遊戲事件重播遊戲音效。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 台北 東京 洛杉磯 上海 街廓",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "ddc84069fa1eebb547ba969084be167a72dc0cb4eb291ed5161027eaf579e529"
+}

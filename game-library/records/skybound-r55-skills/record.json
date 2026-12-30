@@ -1,0 +1,11 @@
+{
+  "id": "skybound-r55-skills",
+  "date": "2026-12-30",
+  "title": "天際行者 R5.5｜五人同時施放兩招直式實錄（21.33 秒）",
+  "source": "https://github.com/littlebow11549/games/tree/df456da832236e079d731e21bd56a02f0ae7de60/05_skybound_riders",
+  "use": "SR-19.6。由台北起點在衝刺中依序按下兩招。每位角色皆可同時維持兩個效果，各自計算冷卻。 每秒 30 格逐幀錄製，按新版遊戲事件重播遊戲音效。 未以實體手機測速。© OpenStreetMap contributors 經 Geofabrik，ODbL 1.0。高程 Mapzen Terrain Tiles／Skadi。",
+  "tags": "天際行者 招式 共存 連技 雙招 冷卻 手機",
+  "status": "原件",
+  "file": "asset.mp4",
+  "sha256": "d926c76d1259f0f47f8a72243a73959f751cc122a89659f50604d710b783ae30"
+}
