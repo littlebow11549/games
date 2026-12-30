@@ -1,10 +1,10 @@
 # 專案交接入口
 
+[勇氣超人 BG-07.1 評測修正與 BG-08 七幕新序章｜20261230tree3 已上線，16 關全開已驗證，20261230qa2 補三語結算標題](handoffs/2026-12-30-brave-playtest-opening.md)
+
 [天際行者 AR-122／SR-14｜玩家自行 Tripo 建模，五套三視原稿、15 張分檔與交接文字](handoffs/2026-12-29-skybound-kevin.md)
 
 [巨鯊狂襲 UI-16／AR-SH16｜遊戲中心三語與六項圖片，c020d5a 部署成功，待真機驗收](handoffs/2026-12-30-shark-rush-hub.md)
-
-[勇氣超人 BG-07.1 評測修正與 BG-08 七幕新序章｜20261230qa1 待正式站複驗](handoffs/2026-12-30-brave-playtest-opening.md)
 
 [天際行者 R5.1｜SR-09～12 手機直式、五技能、四城七區與 13 枚徽章](handoffs/2026-12-30-skybound-mobile.md)
 

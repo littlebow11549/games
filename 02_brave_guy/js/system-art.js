@@ -9,7 +9,7 @@ const groups = {
  labels: ['連擊','第','波','還行。','目標切換','鎖定解除'],
 };
 const clean = s => String(s).replace(/\s/g, '');
-export function artSprite(group, index, label = '') {
+export function artSprite(group, index, label = '', resultTitle = false) {
  const el = document.createElement('span'); el.className = 'word-art';
  const locale = lang === 'zh-Hant' ? 'zh' : lang;
  // The first warning has its own v2 lettering; the other atlas cells remain untouched.
@@ -18,7 +18,18 @@ export function artSprite(group, index, label = '') {
  const rows = group === 'labels' && locale === 'zh' ? [0,370,735,1024] : [0,341,683,1024];
  const row = Math.floor(index / 2), x = index % 2 * 768, y = rows[row], h = rows[row+1]-y;
  el.style.aspectRatio = `768 / ${h}`;
- el.style.backgroundImage = `url("${assetPath(`assets/runtime/pic/titles/system_${group}_${locale}.webp`)}")`;
+ const src = assetPath(`assets/runtime/pic/titles/system_${group}_${locale}.webp`);
+ el.style.backgroundImage = `url("${src}")`;
+ if (resultTitle) {
+  // A new locale's atlas may not be cached. Keep the translated title on
+  // the ribbon until it is ready. An older request only owns its own span.
+  const image = new Image();
+  image.src = src;
+  if (!image.complete || !image.naturalWidth) {
+   el.classList.add('pending-title');
+   image.onload = () => el.classList.remove('pending-title');
+  }
+ }
  el.style.backgroundSize = `200% ${1024/h*100}%`;
  el.style.backgroundPosition = `${x ? 100 : 0}% ${y/(1024-h)*100}%`;
  el.setAttribute('role','img'); el.setAttribute('aria-label', label || t(groups[group][index]));
@@ -33,7 +44,7 @@ export function setSystemArt(el, text) {
 
  for (const [group, keys] of Object.entries(groups)) {
   const index = keys.findIndex(k => clean(k) === value || clean(t(k)) === value);
-  if(index >= 0) { el.replaceChildren(artSprite(group,index,t(text))); el.classList.add('has-word-art'); return; }
+  if(index >= 0) { el.replaceChildren(artSprite(group,index,t(text),el.id==='ov-title')); el.classList.add('has-word-art'); return; }
  }
  const wave = String(text).match(/^(?:第\s*(\d+)\s*波|WAVE\s*(\d+))$/i);
  if(wave) {

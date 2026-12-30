@@ -5,7 +5,7 @@
 | 工單 | 交件與驗收 | 公開狀態 |
 |---|---|---|
 | BG-07 ██████████ 100%（5/5） | 評測範圍、實玩、複現、交叉檢查、下方報告完成 | 僅評測。未改戰鬥 |
-| BG-07.1 ████████░░ 80%（8/10） | 五項評測修正、兩項延伸問題與獨立複驗 | 20261230qa1 待上線驗證 |
+| BG-07.1 █████████░ 90%（9/10） | 五項評測修正、兩項延伸問題與獨立複驗 | 20261230tree3 已驗證，20261230qa2 待公開站複驗 |
 | BG-08 ██████████ 100%（10/10） | AR-028a 新圖、三語、分鏡、裁切修正、操作與實畫複驗。M64 已獲玩家核准 | 20261230story3 已發布，兩個測試入口通過 |
 
 ## BG-07 實玩與優先順序
@@ -59,8 +59,26 @@
 
 在 repo 根目錄用 HTTP 提供遊戲，以 GAME_URL 指向 02_brave_guy/ 執行 node 02_brave_guy/tools/qa/playtest-regressions.cjs。另以 CHROME_PATH 指向 Chromium 執行上述兩支路線測試，第一參數為 repo HTTP 根網址。程式測試用 node --test --test-concurrency=3 02_brave_guy/tools/*.test.mjs。瀏覽器使用獨立儲存空間，未測實體手機。
 
-已合併 5b5a620。保留 1-2 的 tree=new 試看開關，未開啟時沿用原場景。驗收以 20261230qa1 為準。457/457 項測試通過，閘門 03 至 12 自動檢查通過，01、02、13、14 為人工項。玩家已授權，原評測代理複驗通過。
+### BG-07.1 版本與驗收
+
+- 修正提交 [f0d38bd](https://github.com/littlebow11549/games/commit/f0d38bd8cf9181f22ed8308a389561f5d462a272)，包含 8aacfc7、7c16b76，工作分支及正式分支皆已收到。第一輪 [52672691943](https://github.com/littlebow11549/games/actions/runs/52672691943) 由較新的推送取代，狀態 cancelled。
+- [3f63cee](https://github.com/littlebow11549/games/commit/3f63cee12218879260d8698511e993d102ac3d49) 包含 f0d38bd 與另一位協作者的 [1-1、1-2 樹冠更新](2026-12-30-brave-trial-tree.md)。遊戲入口與主程式使用 20261230tree3，地圖模組用 20261230tree2，評測修正相關模組與樣式用 20261230qa1。原先 5b5a620 的 tree=new 試看設定已由遠端版本取代，目前用 tree=old 做舊版對照。
+- 本機自動檢查共 457/457，合入樹冠更新後重新跑過。閘門 03 至 12 自動檢查通過，01、02、13、14 由人員查驗。玩家授權已有，沿用原造型與介面方向。原評測代理確認追加的兩項問題均修正。桌機另驗鍵盤方向切換、J、Q、暫停後繼續和切分頁。以 fc-query 確認新文案繁中、日文字元均已包含在現役字型。
+- 目前驗收環境是獨立 Chromium 瀏覽器，含觸控模擬。未測實體裝置的幀率、瀏海與觸控手感。
+
+### 公開站驗證
+
+- [Deploy site 52673094809](https://github.com/littlebow11549/games/actions/runs/52673094809) 成功。公開站 35 個網址與 3f63cee 的檔案逐位元一致，含入口、內頁、主程式、評測修正、地圖模組、字型、序章與戰鬥過場。後續 af21274 未修改勇氣超人。
+- [全開直接選關](https://littlebow11549.github.io/games/02_brave_guy/?dev=all&previewStage=all&v=20261230tree3) · [先看序章再選關](https://littlebow11549.github.io/games/02_brave_guy/?dev=all&opening=story&previewStage=all&v=20261230tree3) · [一般遊戲](https://littlebow11549.github.io/games/02_brave_guy/?v=20261230tree3)。
+- tools/tests/game02-opening-sharp.cjs 驗證三尺寸、已讀、重播、兩個全開入口均能選擇 16 關，首玩一般模式只開 1-0。獨立瀏覽器另外保留既有一般進度，經兩種方式進入評測，braveguy.save.v1 內容不變，評測使用 braveguy.save.dev。
+- 390×844 觸控模擬點完新版七幕，第六幕五隻小幹譙，第七幕全畫寬。選 4-1、選角、略過台詞與開戰過場後，場上只有 incubus，待生 0。320×568 由公開全開入口選 1-1，於首波暫停，設定已登場、待生與死亡退場組合，三語各六組驗證剩敵標籤。剩 5 及 1 切換，6 及 0 顯示總擊倒，收合文字均未溢出。
+
+### 20261230qa2 結算標題補強
+
+- 在正式站連續切換結算語言，首次讀日文與繁中圖集各等了 311 與 485 毫秒。system-art.js 與 system-art.css 在緞帶原位保留本語文字，等圖片可用再換回原本的美術字。切換後慢回來的請求只能更新舊節點。未改戰鬥及關卡配置。
+- 本機 457/457 通過。playtest-regressions.cjs 補上內框初載及三語圖集解碼檢查，八組回歸通過。320×568 在 1-2 依序延遲日文、阻斷繁中、切回英文、放行日文再試繁中，五次均為 230×84，字樣對應目前語言。獨立評測在 4-1 重驗延遲、失敗、復原與英文切換通過。
+- M66 的延伸驗法已同步至 [E60 33f9dea](https://github.com/littlebow11549/skill-library/commit/33f9dead2eb849fe603d005d596d1e38055320af)。未產生新素材。
 
 ### 貼到新對話
 
-請接手《勇氣超人》BG-07.1，先讀預設分支 AGENTS.md、game-library/README.md 與最新交接。codex/brave-bg07-fixes 已修正評測項目，20261230qa1 待正式站複驗。
+請接手《勇氣超人》BG-07.1，先讀預設分支 AGENTS.md、game-library/README.md 與最新交接。codex/brave-bg07-fixes 已完成評測修正，20261230qa2 待正式站複驗。

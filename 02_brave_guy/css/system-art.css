@@ -10,6 +10,10 @@
 .game-art #pause-menu .card h1.has-word-art,.game-art #overlay.result .card #ov-title.has-word-art{display:flex;align-items:center;justify-content:center;height:100px;padding:0!important}
 .game-art #pause-menu h1 .word-art,.game-art #ov-title .word-art{width:min(100%,310px)}
 .game-art .dmg.has-word-art{width:170px;max-width:48vw;background:none!important;padding:0!important}
+/* Preserve the atlas slot during a language switch, including failed loads. */
+.game-art #ov-title .word-art.pending-title{display:grid;place-items:center;background-size:0 0!important}
+.game-art #ov-title .pending-title::before{content:attr(aria-label);white-space:nowrap;font:italic 900 clamp(20px,6.2vw,30px)/1 var(--font-display);color:#321629;text-shadow:0 1px #fff7ba}
+.game-art #ov-title .pending-title:lang(en)::before{font-size:clamp(14px,4.6vw,22px)}
 /* Match the approved ultimate title art: thick ink runs down with a slight rightward lean. */
 .game-art{--comic-ink-extrusion:0 1px #111,1px 2px #111,1px 3px #111,2px 4px #111,2px 5px #111,3px 6px #111,3px 7px #111}
 /* Approved atlas title, independent of the icon style, damage DOM and dialogue. */

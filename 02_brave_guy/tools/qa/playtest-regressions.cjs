@@ -11,7 +11,7 @@ async function enter(page, params) {
   for(const [k,v] of Object.entries(params)) url.searchParams.set(k,v);
   await page.goto(url.href,{waitUntil:'domcontentloaded'});
   const frame = await (await page.waitForSelector('#game-frame')).contentFrame();
-  await frame.waitForFunction(()=>window.__booted || !document.querySelector('#boot-retry').hidden);
+  await frame.waitForFunction(()=>window.__booted || document.querySelector('#boot-retry')?.hidden === false);
   assert(await frame.evaluate(()=>!!window.__booted),'boot unexpectedly offered a retry');
   return frame;
 }
@@ -143,6 +143,15 @@ async function battleChecks(browser) {
       await tap('#overlay [data-lang="'+lang+'"]');
       assert.match(await f.locator('#ov-load').innerText(),pattern);
       assert(await f.locator('#ov-btn').evaluate(e=>e.scrollWidth<=e.clientWidth && e.getBoundingClientRect().bottom<=innerHeight));
+      // The atlas for a newly selected language may still be downloading.
+      const asset = await f.locator('#ov-title .word-art').evaluate(async el=>{
+        const img = new Image();
+        img.src = getComputedStyle(el).backgroundImage.slice(5,-2);
+        await img.decode();
+        return [img.naturalWidth, new URL(img.src).pathname];
+      });
+      assert.equal(asset[0],1536);
+      assert(asset[1].endsWith('_'+(lang==='zh-Hant'?'zh':lang)+'.webp'));
       await shot('boss-defeat-'+lang);
     }
     await tap('#ov-btn');
