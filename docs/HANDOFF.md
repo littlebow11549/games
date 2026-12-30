@@ -2,7 +2,7 @@
 
 [天際行者 AR-122／SR-14｜原始高模 5/5，已扣 350 點，未綁骨、待主開發](handoffs/2026-12-30-skybound-tripo-raw-v1.md)
 
-[巔峰極限 SL02.2／AR-SL02｜遊戲中心三語入口與六組圖，連到 CMS 直式 2D 攀冰](handoffs/2026-12-30-summit-limit.md)
+[巔峰極限 SL03／AR-SL02｜c9712906 正式首頁三語入口驗證，CMS 753f763 增加逐層風雪與冰格音效](handoffs/2026-12-30-summit-limit.md)
 
 [勇氣超人 BG-07.1 評測修正與 BG-08 七幕新序章｜20261230qa2 已上線，16 關路線、三語結算、戰鬥與字型載入通過](handoffs/2026-12-30-brave-playtest-opening.md)
 
