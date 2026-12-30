@@ -7,7 +7,7 @@ import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stag
 import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261226duo';
 import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261226duo';
 import {traceOutline} from './outline.js?v=20261226duo';
-import {leafyTree,sprigTexture} from './leafy-tree.js?v=20261230tree1';
+import {dressNear,NEAR_TREES} from './leafy-tree.js?v=20261230tree2';
 import {canopy,rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
 import {toneOf,shared,resetShared,setMood,setLamps,setDusk,setRoom,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261229view2';
 import {backing,buildRoom,surfaceTexture} from './eye-room.js?v=20261229view2';
@@ -22,7 +22,6 @@ import {loadSceneArt,selectPropArt} from './scene-art-v2.js?v=20261229view2';
 import {dressSceneAtmosphere} from './scene-atmosphere-v2.js?v=20261229view2';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
-const TREE_TRIAL=new URLSearchParams(location.search).get('tree')==='new';
 const PI=Math.PI,DAIS=.24;
 import {loadTreasury,dressTreasury,mirrorFloor,haloMaterial,calmBrass,brassTrim,buildCounter,buildStrongbox,BUILT_COUNTER,BUILT_STRONGBOX} from './treasury.js?v=20261229view2';
 import {litFloor,sunShafts,backWash,beamCone,lampCells} from './room-light.js?v=20261229view2';
@@ -281,7 +280,7 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   let sides=[],dome=null;
   const arenas=[];for(let k=0;k<Math.max(1,game.framing.waveCount||1);k++){const a=game.encounter.objective(k);if(a)arenas.push(a);}
   let start=null;{const {rows,cell}=game.meta,mid=Math.floor(rows.length/2);rows.forEach((row,j)=>{const i=row.indexOf('S');if(i>=0)start={x:(i-mid)*cell,z:(j-mid)*cell};});}
-  const env={sceneArt,detailArt,root,arenas,start,ponds,add,keep,own,rect,rings,outer,holes,solid,taken,props,theme,kits,foliage,leafMat,turf,rng,low,DAIS};
+  const env={id,sceneArt,detailArt,root,arenas,start,ponds,add,keep,own,rect,rings,outer,holes,solid,taken,props,theme,kits,foliage,leafMat,turf,rng,low,DAIS};
   if(theme.room){
     const baseRoom=wallMap?{...theme.room,maps:{wall:wallMap.image,brass:brassMap.image,wallGain:tex.wallGain,brassGain:tex.brassGain},...tex.room,vaultX:placed.find(p=>p.glb===BUILT_VAULT)?.x}:{...theme.room};
     if(look?.sconce)baseRoom.halo=true;
@@ -417,7 +416,7 @@ function markFloor(material,theme,encounter,framing,rect){
 }
 
 // Lawns, planting, trees, boundary walls and distant buildings of the open-air stages.
-function dressYard({sceneArt,detailArt,root,arenas,start,ponds,add,keep,own,rect,rings,holes,solid,taken,props,theme,kits,foliage,leafMat,turf,low}){
+function dressYard({id,sceneArt,detailArt,root,arenas,start,ponds,add,keep,own,rect,rings,holes,solid,taken,props,theme,kits,foliage,leafMat,turf,low}){
   const pivot=new T.Object3D(),r=rng(theme.seed||41);
   const put=(name,geometry,material,list)=>{
     if(!list.length)return;const m=new T.InstancedMesh(geometry,material,list.length);m.name=name;
@@ -492,11 +491,9 @@ function dressYard({sceneArt,detailArt,root,arenas,start,ponds,add,keep,own,rect
   for(const g of[ct.trunk,ct.top,gt.trunk,gt.top])keep(g);
   // An ancient tree is a model of trunk and branches; its crown is made of the same leaves as the wood around it.
   const old=props.filter(p=>p.crown);if(old.length)put('Ancient crown',keep(canopy(21,'leaf',[[0,7.0,0,1.5],[1.7,6.3,.5,1.15],[-1.6,6.4,-.5,1.15],[.4,6.2,-1.7,1.1],[-.5,6.1,1.7,1.1]],11,1.05)),leaf,old.map(p=>[p.x,p.z,p.yaw||0,p.h/7,DAIS]));
-  // ?tree=new swaps the greens nearest the start for the trial tree; without it nothing changes.
-  if(TREE_TRIAL&&greens.length){
-    const near=greens.reduce((m,g,i)=>{const d=Math.hypot(g[0]-(start?.x||0),g[1]-(start?.z||0));return d<m[1]?[i,d]:m;},[0,1e9])[0],one=greens.splice(near,1),lt=leafyTree(low?520:1000);
-    const art=keep(sprigTexture());keep(lt.trunk);keep(lt.top);
-    put('Trial trunk',lt.trunk,bark,one);put('Trial leaves',lt.top,keep(propMaterial(art,{card:true,tone:theme.atmo?.leaf})),one);
+  if(NEAR_TREES&&id==='1-2'){
+    const edge=(x,z)=>{let best=1e9;for(const ring of rings)ring.points.forEach((a,i)=>{const b=ring.points[(i+1)%ring.points.length],dx=b.x-a.x,dy=b.y-a.y,t=T.MathUtils.clamp(((x-a.x)*dx+(z-a.y)*dy)/(dx*dx+dy*dy||1),0,1);best=Math.min(best,Math.hypot(a.x+dx*t-x,a.y+dy*t-z));});return best;};
+    dressNear({greens,edge,low,keep,put,bark,tone:theme.atmo?.leaf});
   }
   put('Cherry trunks',ct.trunk,bark,cherries);put('Cherry blossom',ct.top,leaf,cherries);put('Tree trunks',gt.trunk,bark,greens);put('Tree leaves',gt.top,leaf,greens);
 }

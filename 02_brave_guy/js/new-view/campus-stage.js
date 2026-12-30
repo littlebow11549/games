@@ -6,6 +6,7 @@ import {GLTFLoader} from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from '../../vendor/three/addons/utils/BufferGeometryUtils.js';
 import {campusLayout,mapPoint,routeRings,bellBase} from '../stage-art/campus-route-layout.js?v=20261226duo';
 import {makeCampusEncounters} from '../stage-art/route-data.js?v=20261229view2';
+import {dressNear,NEAR_TREES} from './leafy-tree.js?v=20261230tree2';
 import {rng,inRing,normals,strip,dark,shapeOf,cards,barkTexture,bush,cherryTree,greenTree} from './stage-kit.js?v=20261226duo';
 import {dressFx,fxSamples} from './campus-fx.js?v=20261227rush1';
 import {YARD_LOOKS} from './yard-looks.js?v=20261229view2';
@@ -159,6 +160,7 @@ function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,
   const r=rng(41),turn=l=>l.map(([x,z,s])=>[x,z,r()*6.28,s,.05]);
   const ct=turn(CHERRIES),gt=turn(GREENS);
   const cherry=cherryTree(),green_=greenTree();
+  if(NEAR_TREES)dressNear({greens:gt,edge:edgeDistance,low:quality?.shadows===false,keep,put,bark:barkMat});
   put('Cherry trunks',keep(cherry.trunk),barkMat,ct);put('Cherry blossom',keep(cherry.top),leafMat,ct);
   put('Tree trunks',keep(green_.trunk),barkMat,gt);put('Tree leaves',keep(green_.top),leafMat,gt);
   const beds={white:[],pink:[],leaf:[]},tufts=[];
