@@ -1,7 +1,7 @@
 import * as T from '../../vendor/three/three.module.js';
 import { RADIUS, heightAt, wildSpawns, wildSpawn } from './land.js?v=r54-world';
 import { buildSurface } from './tiles.js?v=r54-world';
-import { loadFoliage,makeForest } from './forest.js?v=r54-world';
+import { loadFoliage,makeForest } from './forest.js?v=r54-grove';
 import { woodland } from './woodland.js?v=r54-world';
 import { Stands } from './stands.js?v=r54-world';
 import { waterField } from './spring.js?v=r54-world';

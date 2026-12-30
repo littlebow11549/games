@@ -55,7 +55,7 @@ async function inspectRider(room){
   // A quick Back while the modules or atlases are downloading must not
   // resurrect the old rider, or gain ownership of a live flight.
   try{
-    const [{createRenderer},{openStudio}]=await Promise.all([import('./engine.js?v=r54-world'),import('./studio.js?v=r54-world')]);
+    const [{createRenderer},{openStudio}]=await Promise.all([import('./engine.js?v=r54-grove'),import('./studio.js?v=r54-world')]);
     if(!room.isConnected)return;
     renderer??=createRenderer(canvas);
     studio=openStudio(renderer,room,pick.id,settings,fitted);
@@ -350,7 +350,7 @@ async function launch(){
   const options={...pick,fitted,mapped:pick.map!=='wild',streets:pick.map==='taipei',view:settings.view,quality:settings.quality,reduced:settings.reduced,
     seed:dev?45291:crypto.getRandomValues(new Uint32Array(1))[0]};
   try{
-    const js=import('./engine.js?v=r54-world');
+    const js=import('./engine.js?v=r54-grove');
     prefetchStart(options);
     await nextFrame();await nextFrame();
     const {createRenderer,createSession}=await js;

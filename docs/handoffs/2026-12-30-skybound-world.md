@@ -1,8 +1,8 @@
 # 天際行者 R5.4｜SR-15～18 右上小地圖、四城七區、衝刺、角色、掠水及撞擊震動
 
-[遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant&v=r54-impact) · [直接進入](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=game-center&v=r54-impact&lang=zh-Hant) · [製作清單](../../05_skybound_riders/PLAN.md) · [素材索引](../../05_skybound_riders/assets/ASSETS.md) · [SR-12.2、15](2026-12-30-skybound-portrait-atlas.md) · [AR-122 模型](2026-12-30-skybound-tripo-live.md)
+[遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant&v=r54-grove) · [直接進入](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=game-center&v=r54-grove&lang=zh-Hant) · [製作清單](../../05_skybound_riders/PLAN.md) · [素材索引](../../05_skybound_riders/assets/ASSETS.md) · [SR-12.2、15](2026-12-30-skybound-portrait-atlas.md) · [AR-122 模型](2026-12-30-skybound-tripo-live.md)
 
-2026-12-30。遊戲內版號 **0.5.4**，腳本版號 `r54-world`，直式與地圖樣式版號 `r54-world2`，震動相關腳本、設定樣式及入口 `r54-impact`。整合分支 `codex/skybound-scenery-r52`，目標 `littlebow11549/games` 預設分支 `claude/fervent-ride-4h0vjm`。從 4c66737 整合，保留 GC-14 收藏排列。實際首張與卡片同走 `assets/js/stage.js`，入口仍列試玩，首頁只換該腳本的快取版本。
+2026-12-30。遊戲內版號 **0.5.4**，腳本版號 `r54-world`，直式與地圖樣式版號 `r54-world2`，震動相關腳本與設定樣式 `r54-impact`，花林、引擎與入口 `r54-grove`。整合分支 `codex/skybound-scenery-r52`，目標 `littlebow11549/games` 預設分支 `claude/fervent-ride-4h0vjm`。從 4c66737 整合，保留 GC-14 收藏排列。實際首張與卡片同走 `assets/js/stage.js`，入口仍列試玩，首頁只換該腳本的快取版本。
 
 ## 發布與玩家路徑
 
@@ -25,6 +25,7 @@
 | SR-18.2、2b | characters 與中央 [動作](../../05_skybound_riders/js/riders/inertia.js) · [顯示取樣](../../05_skybound_riders/js/presentation.js) | 用骨架解算前的姿態過渡處理施技、收招、受擊及轉向，避免腳底和握把漂移。實際畫面在兩個已完成的固定步之間取樣，最多多一個 90 Hz 物理步約 11 毫秒。計分、碰撞和輸入仍用模擬狀態。 |
 | SR-18.3 | release_review 與中央 [測試及錄製](../../05_skybound_riders/tests/) | 直橫安全區、選角、三語、航圖、姿態、音效和水陸交界。實機對照採瀏覽器內的遊戲程式與真實模型，沒有以生成圖片代替。實體手機流暢度、熱降頻及實機 GPU 還未驗到。 |
 | SR-18.4 | 中央 [碰撞回饋](../../05_skybound_riders/js/impact.js) · [需求](../art-requests/2026-12-30_skybound-riders_world.md) | 觸控裝置獨立開關、試震、碰撞事件、三語及暫停中斷。|
+| SR-18.5 | 中央與 game-qa [自然區](../../05_skybound_riders/js/wild/forest.js) · [複核](../../05_skybound_riders/tests/canopy-mirror.mjs) | 保留相同植栽畫面、觸碰及倒影，壓低換區負荷。 |
 
 ## 版本保護與限制
 
@@ -80,6 +81,23 @@ node tests/sand.mjs
 - [M84 掠水、撞水與河岸](../../game-library/records/skybound-r54-water/record.json) · [M85 四城試飛](../../game-library/records/skybound-r54-cities-film/record.json) · [M86 貼地飛行](../../game-library/records/skybound-r54-close/record.json)。
 - [M87 右上地圖、導航及實際入口](../../game-library/records/skybound-r54-radar/record.json) 封存 HUD 修正前後、兩引擎的量測表、疊加特效、三語、選單和上線檢查。
 
+## 七支遊戲實錄與撞擊驗收
+
+| 收件 | 原檔 | 觀看重點 |
+|---|---|---|
+| [M80 台北雙衝刺](../../game-library/records/skybound-r54-boost/record.json) | [MP4](../../game-library/records/skybound-r54-boost/asset.mp4) | 6.5 秒。左為早期細線，右為取樣背景的疊加光束。3.17 秒轉第一人稱。 |
+| [M84 掠水與撞水](../../game-library/records/skybound-r54-water/record.json) | [MP4](../../game-library/records/skybound-r54-water/asset.mp4) | 16 秒。6.8 秒撞水，10 秒轉台北河岸，河面出發由 10.85 m 降至 5.64 m。 |
+| [M85 四城試飛](../../game-library/records/skybound-r54-cities-film/record.json) | [MP4](../../game-library/records/skybound-r54-cities-film/asset.mp4) | 21.5 秒。台北、上海、東京、洛杉磯分別於 0、6、11、16 秒開始。 |
+| [M89 七區探索](../../game-library/records/skybound-r54-nature-film/record.json) | [MP4](../../game-library/records/skybound-r54-nature-film/asset.mp4) | 30 秒。沙丘、緋林、瀑布、雪域、峽谷、群島、海岸。 |
+| [M88 直式航線](../../game-library/records/skybound-r54-solo/record.json) | [MP4](../../game-library/records/skybound-r54-solo/asset.mp4) | 31 秒。單畫面新版。0、6、13、18、25 秒依序南浦橋、彩虹橋、晴空塔、聖塔莫尼卡碼頭和洛杉磯市區。 |
+| [M81 五人動作](../../game-library/records/skybound-r54-riders/record.json) | [MP4](../../game-library/records/skybound-r54-riders/asset.mp4) | 32.5 秒。五人同模型的動作驗收，60 格，無聲。 |
+| [M86 貼地飛行](../../game-library/records/skybound-r54-close/record.json) | [MP4](../../game-library/records/skybound-r54-close/asset.mp4) | 10.1 秒。翻沙後於 5.3 秒轉花田，7.73 秒轉第一人稱。 |
+
+- [M90 互動比對與逐幀資料](../../game-library/records/skybound-r54-reel-qa/record.json) 的 [ZIP](../../game-library/records/skybound-r54-reel-qa/asset.zip) 含離線比對頁，27 段、86 個取樣時間點、157 張遊戲圖。可拖曳、切換全畫面或載入下載的同組影片。Chromium 和 WebKit 均已驗收。七個下載網址逐一讀回，SHA-256 全部符合，H.264 解碼共 5,403 幀、147.6 秒。
+- 遊戲畫面由 Chromium WebGL 逐幀運行，直式每側 480 × 960，影片每秒 30 格。五人檢視另用每秒 60 格。音效依實際遊戲事件和遊戲時鐘重播。參見 [實錄腳本](../../05_skybound_riders/tests/reel-r54.cjs)、[動作](../../05_skybound_riders/tests/reel-actors.cjs)、[聲音](../../05_skybound_riders/tests/reel-sound.cjs)。這些數字只描述輸出檔。
+- 除 M80、M88 外，左側為 9df67c9，右側為 1458273。沿用各版起點與相同操作，定點掠水和貼地鏡位另固定起始姿態。後續右上間距、震動和樹林優化採獨立檢測，七支歷史影片維持原樣。
+- [M91 碰撞震動及取消](../../game-library/records/skybound-r54-impact/record.json) 的 [ZIP](../../game-library/records/skybound-r54-impact/asset.zip) 內有 `impact/contact/touch-impact.json`、連續三張台北出發、接近、受撞截圖及公開站實際觸控腳本。[收件提交 0375e1a](https://github.com/littlebow11549/games/commit/0375e1ae6e6a7385c23b10d62212d7821a3ba532)。
+
 ## SR-15.5d　導航框和右上小地圖的間距
 
 WebKit 先測出 703 × 1520 和 768 × 1024 的導航框重疊小地圖。game-ui 固定按鈕寬高相等，統一使用飛行介面的字級計算右上按鍵高度，保留紅框位置、署名與插畫。game-qa 以 15 種尺寸、三語、第一人稱／第三人稱／頭後三種視角重跑，Chromium 135 組與 WebKit 135 組全過。核對小地圖及畫布均為正圓，直式導航框與含圖示的地圖至少相距 4.56 CSS 像素，原兩組分別為 9.48 和 8.02。測試使用瀏覽器尺寸模擬。
@@ -93,14 +111,22 @@ WebKit 先測出 703 × 1520 和 768 × 1024 的導航框重疊小地圖。game-
 - 在主選單或暫停頁開「設定選項 → 撞擊震動 → 試震」。裝置須有觸控或粗指標並提供 Vibration API。支援時預設開啟，設定隨 `skybound-riders.options.v1` 儲存，與音量、降低動態效果各自獨立。舊 `flight/?quick` 試飛入口的操作面板共用此開關。
 - [觸覺模組](../../05_skybound_riders/js/impact.js) 只由主遊戲與試飛入口處理正在飛行的 `hit`，另支援主設定頁主動試震。接 [Flight.collide](../../05_skybound_riders/js/flight.js)，依序震 240、155、80 毫秒，中間停 45、55 毫秒，總計 575 毫秒。原本 1.65 秒保護期照常生效。護盾格擋、天使防護、低空掠水、普通加速、近失與導航提示均不觸發。俯衝撞水或撞地照實判定。切到背景、地圖、暫停、離開或關閉會取消尚未結束的震動。生存挑戰最後一次受撞保留震感。
 - 實際強度由作業系統與馬達決定。瀏覽器可能因未互動、權限、省電或裝置設定忽略呼叫。iPhone Safari 未提供此網頁 API。不支援時不出現控制項，原有鏡頭、聲音、命中提示和速度損失保留。瀏覽器回傳拒絕時試震顯示提示，回傳成功也不等同量到馬達。
-- 驗證用 Playwright 攔截震動請求，記錄 WebGL 兩個入口在街廓版台北 101（X 4017，Z 1144）高度 231 公尺由正南接近。兩者各判定一撞且送一次正確節奏，按暫停各送一次 `0`。另測護盾、關閉後撞擊、橫直切換、地圖中斷、最後一次生命撞擊、三語保存和無支援 WebKit。未測實體手機震幅。發版後從線上遊戲中心重查兩入口和版本檔案。
+- 驗證用 Playwright 攔截震動請求，記錄 WebGL 兩個入口在街廓版台北 101（X 4017，Z 1144）高度 231 公尺由正南接近。兩者各判定一撞且送一次正確節奏，按暫停各送一次 `0`。另測護盾、關閉後撞擊、橫直切換、地圖中斷、最後一次生命撞擊、三語保存和無支援 WebKit。未測實體手機震幅。
+- [SR-18.4 597b8c5](https://github.com/littlebow11549/games/commit/597b8c5ac0442ee48e43093486fb4f3237f1f1d1) 經 [Pages 52734445847](https://github.com/littlebow11549/games/actions/runs/52734445847) 發布。主圖和卡片三語共六條入口及 240 個線上檔案全部核對。由中心公開頁以 390 × 844 Chromium 觸控模式按俯衝，不開開發旗標、不指定玩家座標。台北高空滑翔在 0.63 km、離地 248 m 記錄 358 km/h。至 0.90 km、離地 19 m 顯示「碰撞減速」及 142 km/h。當下偵測一次震動請求，傳遞原生方法回傳 true，無載入錯誤。截圖異步完成時角色已回彈。此處沒有測量手機馬達。
+
+## SR-18.5　花林與水面倒影
+
+- [植被提交](../../05_skybound_riders/js/wild/canopy-view.js) 在有平面倒影的畫質中，同時保留玩家和水面反射視錐所需的植物。依序合併相鄰的可見樹木，草花沿用 12 m 地塊的矩陣和顏色。保留原本的植栽上限、碰撞、陰影、遠近分級和排序。低畫質仍按單株檢查。轉向、前進和變焦均預留邊界，旋轉螢幕後重算。
+- [測試](../../05_skybound_riders/tests/canopy-mirror.mjs) 涵蓋 320 對鏡頭、985,280 次判定、47,575 次只在倒影出現的物件，未漏交可見物件。10,000 組植栽矩陣與 Three.js 逐一比對一致。另測靜止鏡位切地塊、空清單及容量截斷。獨立複核以真實種植資料重跑三檔各 32 個姿態，中高檔分別有 3,789 及 5,997 次僅出現在倒影內的植株中心，全數保留。
+- [同鏡位檢查](../../05_skybound_riders/tests/bloom.cjs) 以 597b8c5 對照。直式 390 × 844 的低檔 11 張與中檔 11 張、橫式 844 × 390 的高檔 6 張逐像素一致。各檔合計送交繪製的三角形數分別減少 0%、40.53%、37.06%。涵蓋花田、御劍、回望山坡、海岸、上游、瀑布和降低動態。三種畫質各 64 次花田換區，近花根部無異常增減。
+- 以相同地形、飛行輸入和鏡頭在 Node 交錯執行前後版本，先暖機再做四趟，每檔每版 1,404 筆。植被更新的第 95 百分位耗時依低、中、高檔分別為 5.11 → 4.13、5.97 → 4.14、7.50 → 5.77 ms。中高檔增加視錐檢查，兩者每幀中位數也由 0.026、0.028 ms 增至 0.081、0.134 ms。僅計 CPU 植被更新，不含 GPU、全幀、實機記憶體或熱降頻。
 
 ## 線上驗證
 
 - 由遊戲中心主圖進入，390 × 844 繁中觸控模擬。五人可選，天使九動作，台北高空滑翔，右上小地圖開圖再返回、曦光守護、第一人稱、844 × 390 橫式、第三人稱、恢復直式、暫停續飛。小地圖外框與按鍵列的距離為 27、10、27 CSS 像素。另以桌機 960 × 540 由下方卡片進入，預設直式，飛行器從橋下掠水出發並使用雙渦超頻。
 - 兩入口都驗證繁中、英文、日文網址，飛行流程使用繁中。兩次都確認未啟用開發模式，並檢查版本、載入圖資、模型、腳本與回應錯誤。公開站 `239/239` 檔案 SHA-256 與提交一致，包含中心及遊戲入口、腳本、樣式、圖資、15 GLB、27 航圖、2 功能圖集與 3 語音檔。
 - 其後 SL07 更新中心內另一款活動網址，保留 [b3cf13a](https://github.com/littlebow11549/games/commit/b3cf13affbdac81b4e307e57e92f3c31b6cf8923)。[第二次部署](https://github.com/littlebow11549/games/actions/runs/52723595045) 後複查中心首頁、入口程式、遊戲首頁、設定模組四個檔案指紋及六條入口，版本仍為 0.5.4。
-- [手機幀時入口](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=dive&v=r54-impact&lang=zh-Hant&timings=1) 在遊戲暫停頁額外顯示最近最多 240 格的平均 FPS、P95 幀距與畫面緩衝大小。沿用現行正式程式，沒有遠端蒐集。實體 iPhone、Android 及長時間熱降頻尚未驗證。
+- [手機幀時入口](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=dive&v=r54-grove&lang=zh-Hant&timings=1) 在遊戲暫停頁額外顯示最近最多 240 格的平均 FPS、P95 幀距與畫面緩衝大小。沿用現行正式程式，沒有遠端蒐集。實體 iPhone、Android 及長時間熱降頻尚未驗證。
 
 ## 測試紀錄
 
@@ -110,4 +136,4 @@ WebKit 先測出 703 × 1520 和 768 × 1024 的導航框重疊小地圖。game-
 
 ## 貼到新對話
 
-請接手 littlebow11549/games 的《天際行者》SR-15～18，先 fetch 預設分支 claude/fervent-ride-4h0vjm，不強推。依 LIB-01 讀 AGENTS.md、game-library/README.md、docs/HANDOFF.md 和 [R5.4 交接](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/docs/handoffs/2026-12-30-skybound-world.md)。整合分支 codex/skybound-scenery-r52。遊戲中心 0.5.4 已驗證，保留插畫、右上小地圖與直式優先，補丁 f1a3c45 已發布，M84～87 已驗證，接續查驗 SR-18.4 撞擊震動、七區及直式航線比對和實體手機測速。
+請接手《天際行者》主開發 SR-15～18。先 fetch littlebow11549/games 預設分支 claude/fervent-ride-4h0vjm，不強推。依 LIB-01 讀 AGENTS.md、game-library/README.md、docs/HANDOFF.md 及 [交接與驗收](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/docs/handoffs/2026-12-30-skybound-world.md)，對照 [05_skybound_riders 工單](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/05_skybound_riders/PLAN.md)。整合分支 codex/skybound-scenery-r52。沿用 E54、55、57、61 和 0.5.4 插畫、直式優先、右上小地圖。SR-18.4 已上線，先查 [震動](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/05_skybound_riders/js/impact.js) 與 SR-18.5 的倒影和效能，補 Android 實際碰撞震感、iPhone 相容性及長時幀率。

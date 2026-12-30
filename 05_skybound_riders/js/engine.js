@@ -38,7 +38,7 @@ export async function createSession(renderer,options,emit=()=>{},{signal,progres
   const terrain=options.streets||options.mapped?import('./cities/geo-city.js?v=r54-world').then(m=>{
     signal?.throwIfAborted?.();return m.mappedCity(map,quality,seed,undefined,signal);
   }):
-    map==='wild'?Promise.all([import('./wild/index.js?v=r54-world'),skyTask]).then(([m,sky])=>{signal?.throwIfAborted?.();return m.createWild(quality,sky,zone)}):
+    map==='wild'?Promise.all([import('./wild/index.js?v=r54-grove'),skyTask]).then(([m,sky])=>{signal?.throwIfAborted?.();return m.createWild(quality,sky,zone)}):
     import('./cities/index.js?v=r54-world').then(m=>{
       signal?.throwIfAborted?.();return m.createCity(map,quality,seed,options.soar);
     });

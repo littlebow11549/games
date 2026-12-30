@@ -1,8 +1,8 @@
 import * as T from '../../vendor/three/three.module.js';
 import {lotSize} from './stands.js?v=r54-world';
 import {poppies} from './poppies.js?v=r54-world';
-import {canopyView} from './canopy-view.js?v=r54-world';
-import {meadowStream,sprays,fieldStrip,grassTuft,riverGrass} from './meadow.js?v=r54-world';
+import {canopyView} from './canopy-view.js?v=r54-grove';
+import {placePlant,meadowStream,sprays,fieldStrip,grassTuft,riverGrass} from './meadow.js?v=r54-grove';
 import {flowerWind,disturbance,flowerBank} from './meadow-bloom.js?v=r54-world';
 import {driftingPetals} from './wind-bloom.js?v=r54-world';
 import {clamp,randomSeed,TAU,disposeTree} from '../math.js?v=r54-world';
@@ -289,12 +289,10 @@ export function makeForest(surface,quality,[fir,autumn,meadow],stands,treeShade,
   let bent;
   const grass=mesh('meadow-grasses',plain.geometry,green,low?2200:high?15700:8400);
   const active=[...far,...close,trunk];
-  const dummy=new T.Object3D(),tint=new T.Color();
+  const tint=new T.Color();
   function place(obj,x,y,z,w,h,d,yaw,color){
     if(obj.count>=obj.instanceMatrix.count)return;
-    dummy.position.set(x,y,z);dummy.scale.set(w,h,d);dummy.rotation.y=yaw;
-    dummy.updateMatrix();
-    obj.setMatrixAt(obj.count,dummy.matrix);
+    placePlant(obj.instanceMatrix.array,obj.count*16,x,y,z,w,h,d,yaw);
     if(color)obj.setColorAt(obj.count,color);
     obj.count++;
   }
@@ -345,11 +343,11 @@ export function makeForest(surface,quality,[fir,autumn,meadow],stands,treeShade,
     }
     treeShade.upload();
     active.forEach(upload);
-    view?.record(active);
+    view.record(active);
   }
-  const view=low?canopyView():null;
-  const patches=[grass,petals,strips,cups];
-  const field=meadowStream(grass,petals,strips,quality,cups,floor);
+  const view=canopyView(!low),nearView=low?view:canopyView(true);
+  const patches=low?[grass,petals,strips,cups]:[cups];
+  const field=meadowStream(grass,petals,strips,quality,cups,floor,low?null:nearView);
   return {
     stands,
     update({x,y,z,time:t=0,reduced,camera}){
@@ -366,14 +364,16 @@ export function makeForest(surface,quality,[fir,autumn,meadow],stands,treeShade,
           green.map=style.texture;
         }
         populate(x,z);
-        if(field.update(x,y,z))view?.record(patches);
-        view?.submit(camera);
+        if(field.update(x,y,z))nearView.record(patches);
+        view.submit(camera);
+        if(!low)nearView.submit(camera);
       }
     },
     dispose(){
       const parked=grass.geometry===plain.geometry?bent:plain;
       parked?.geometry.dispose();parked?.texture.dispose();
-      view?.dispose();field.dispose();disposeTree(root);stands.lots.clear();
+      if(!low)nearView.dispose();
+      view.dispose();field.dispose();disposeTree(root);stands.lots.clear();
     }
   };
 }

@@ -1,22 +1,44 @@
 // The player moves over 12 m flower patches. Only new patches sample the underlying
 // terrain. Matrices in still-visible patches are reused across camera moves.
 import * as T from '../../vendor/three/three.module.js';
+import {plantBox} from './canopy-view.js?v=r54-grove';
 import {hash,noise,smooth,TAU,randomSeed} from '../math.js?v=r54-world';
 import {heightAt,falls} from './land.js?v=r54-world';
 import {colonies,flowerBank} from './meadow-bloom.js?v=r54-world';
 
-export function meadowStream(grass,petals,drifts,quality,cups,floor=heightAt){
+// No Object3D, Euler change callback or growing arrays per plant. Use the
+// same half-angle terms as Matrix4.compose for a pure yaw. On slopes only
+// the two horizontal axes shear. Poppies and conifers stay upright.
+export function placePlant(m,n,x,y,z,width,height,depth,yaw,rise=0,grade=0){
+  const s=Math.sin(yaw*.5),c=Math.cos(yaw*.5);
+  const xx=1-s*(s+s),zx=c*(s+s);
+  const a=xx*width,b=-zx*width,d=zx*depth,e=xx*depth;
+  m[n]=a;m[n+1]=rise||grade?rise*a+grade*b:0;m[n+2]=b;m[n+3]=0;
+  m[n+4]=0;m[n+5]=height;m[n+6]=0;m[n+7]=0;
+  m[n+8]=d;m[n+9]=rise||grade?rise*d+grade*e:0;m[n+10]=e;m[n+11]=0;
+  m[n+12]=x;m[n+13]=y;m[n+14]=z;m[n+15]=1;
+}
+
+export function meadowStream(grass,petals,drifts,quality,cups,floor=heightAt,view=null){
   const low=quality==='low',high=quality==='high';
   const cells=low?3:high?6:5;
   const density=low?7:high?11:9;
   const width=12,step=width/density;
-  const cache=new Map(),dummy=new T.Object3D();
+  const cache=new Map();
+  const grassList=view?.tiles(grass),petalList=view?.tiles(petals),stripList=view?.tiles(drifts);
+  const box=(m,n)=>view&&n?plantBox(new Float64Array(7),0,m,0,n*16):null;
+  const limit=density*density;
+  const stalks=new Float32Array(limit*16),hues=new Float32Array(limit*3);
+  const flowers=new Float32Array(limit*16),colours=new Float32Array(limit*3);
+  const matrices=new Float32Array(64),tints=new Float32Array(12);
+  const empty=new Float32Array(0);
+  const take=(a,n)=>n?a.slice(0,n):empty;
   const key=(x,z)=>x*65536+z;
   let previousX,previousZ;
   const reach=low?9:high?14:12;
   const swaths=new Map();
   function tuft(ix,iz){
-    const data={matrices:[],tints:[]};
+    let count=0;
     for(let i=0;i<2;i++)for(let j=0;j<2;j++){
       const u=ix*2+i,v=iz*2+j;
       const x=(u+hash(u+3,v)) * 6,z=(v+hash(v+33,u))*6;
@@ -32,22 +54,15 @@ export function meadowStream(grass,petals,drifts,quality,cups,floor=heightAt){
       if(valley)cluster+=valley*.83*(colonies(x,z)-cluster);
       const size=hash(u+443,v);
       const amount=smooth(.20,.64,cluster);
-      dummy.rotation.set(0,hash(v,u)*Math.PI,0);
       const w=5.2+size*2.85;
-      dummy.scale.set(w*(1+valley*.35),.86+cluster*.53+size*.31,w);
-      dummy.position.set(x,y-.27,z);
-      dummy.updateMatrix();
-      // Shear the roots along the local grade while keeping stems upright.
-      const m=dummy.matrix.elements;
-      m[1]=pitch*m[0]+roll*m[2];m[9]=pitch*m[8]+roll*m[10];
-      data.matrices.push(...dummy.matrix.elements);
-      data.tints.push(.66+amount*.47,.72+size*.67,amount);
+      placePlant(matrices,count*16,x,y-.27,z,w*(1+valley*.35),.86+cluster*.53+size*.31,w,hash(v,u)*Math.PI,pitch,roll);
+      tints[3*count]=.66+amount*.47;tints[3*count+1]=.72+size*.67;tints[3*count+2]=amount;
+      count++;
     }
-    data.matrices=new Float32Array(data.matrices);data.tints=new Float32Array(data.tints);
-    return data;
+    return {bounds:box(matrices,count),matrices:take(matrices,count*16),tints:take(tints,count*3)};
   }
   function fill(ix,iz){
-    const plants={stalks:[],flowers:[],hues:[],colours:[]};
+    let stems=0,buds=0;
     for(let i=0;i<density;i++)for(let j=0;j<density;j++){
       const a=ix*density+i,b=iz*density+j,seed=hash(a-146,b);
       const x=(a+seed)*step,z=(b+hash(b+212,a))*step;
@@ -64,14 +79,10 @@ export function meadowStream(grass,petals,drifts,quality,cups,floor=heightAt){
       if(bank)cluster+=bank*.77*(colonies(x,z)-cluster);
       const tint=.5+.63*noise(x*.091,z*.105)+size*.22;
       const tall=.62+.73*size+.44*cluster;
-      dummy.rotation.set(0,seed*TAU,0);
       const width=step*(1.3+bank*.27);
-      dummy.scale.set(width,tall*(shore?.79:1),width);
-      dummy.position.set(x,h-.126,z);dummy.updateMatrix();
-      const m=dummy.matrix.elements;
-      m[1]=rise*m[0]+grade*m[2];m[9]=rise*m[8]+grade*m[10];
-      plants.stalks.push(...m);
-      plants.hues.push(tint*(.85+cluster*.33),tint*(.65+.51*seed),tint*.77);
+      placePlant(stalks,stems*16,x,h-.126,z,width,tall*(shore?.79:1),width,seed*TAU,rise,grade);
+      hues[3*stems]=tint*(.85+cluster*.33);hues[3*stems+1]=tint*(.65+.51*seed);hues[3*stems+2]=tint*.77;
+      stems++;
       // A few taller stragglers still flower in the grassy gaps between
       // banks. Their heads remain clear of bent blades in the slipstream.
       const scatter=bank*.156*(1.-cluster);
@@ -80,15 +91,14 @@ export function meadowStream(grass,petals,drifts,quality,cups,floor=heightAt){
       const red=smooth(.18,.5,variation);
       const gold=smooth(.18,.03,variation);
       const sun=.8+.56*size;
-      plants.colours.push(sun*(.78+red*.59),sun*(.72+gold*.32),.62+.38*red);
+      colours[3*buds]=sun*(.78+red*.59);colours[3*buds+1]=sun*(.72+gold*.32);colours[3*buds+2]=.62+.38*red;
       const scale=(.56+hash(a+412,b+73)*.71)*(.77+.78*cluster);
-      dummy.scale.set(scale*1.61,scale+bank*(.215-.196*cluster),scale*1.61);
-      dummy.rotation.y=hash(a+63,b-7)*Math.PI;
-      dummy.updateMatrix();
-      plants.flowers.push(...dummy.matrix.elements);
+      placePlant(flowers,buds*16,x,h-.126,z,scale*1.61,scale+bank*(.215-.196*cluster),scale*1.61,hash(a+63,b-7)*Math.PI);
+      buds++;
     }
-    for(const name in plants)plants[name]=new Float32Array(plants[name]);
-    return plants;
+    return {grassBox:box(stalks,stems),flowerBox:box(flowers,buds),
+      stalks:take(stalks,stems*16),hues:take(hues,stems*3),
+      flowers:take(flowers,buds*16),colours:take(colours,buds*3)};
   }
   function append(mesh,matrix,color){
     if(!matrix.length)return;
@@ -135,7 +145,8 @@ export function meadowStream(grass,petals,drifts,quality,cups,floor=heightAt){
       if(a===previousX&&b===previousZ)return;
       previousX=a;previousZ=b;
       if(cups)cups.count=0;
-      petals.count=grass.count=drifts.count=0;
+      if(view){grassList.clear();petalList.clear();stripList.clear();}
+      else petals.count=grass.count=drifts.count=0;
       for(const id of swaths.keys()){
         const col=Math.round(id/65536);
         if(Math.abs(a-col)>reach+1||Math.abs(b-id+col*65536)>reach+1)swaths.delete(id);
@@ -145,7 +156,8 @@ export function meadowStream(grass,petals,drifts,quality,cups,floor=heightAt){
         const id=key(i+a,j+b);
         let tuftSet=swaths.get(id);
         if(!tuftSet){tuftSet=tuft(i+a,j+b);swaths.set(id,tuftSet);}
-        append(drifts,tuftSet.matrices,tuftSet.tints);
+        if(view)stripList.push(tuftSet.matrices,tuftSet.tints,tuftSet.bounds);
+        else append(drifts,tuftSet.matrices,tuftSet.tints);
       }
       for(const id of cache.keys()){
         const col=Math.round(id/65536);
@@ -160,15 +172,20 @@ export function meadowStream(grass,petals,drifts,quality,cups,floor=heightAt){
           const id=key(i+a,j+b);
           let tile=cache.get(id);
           if(!tile){tile=fill(i+a,j+b);cache.set(id,tile);}
-          append(grass,tile.stalks,tile.hues);
-          append(petals,tile.flowers,tile.colours);
+          if(view){
+            grassList.push(tile.stalks,tile.hues,tile.grassBox);
+            petalList.push(tile.flowers,tile.colours,tile.flowerBox);
+          }else{
+            append(grass,tile.stalks,tile.hues);
+            append(petals,tile.flowers,tile.colours);
+          }
           if(cups&&r<=2){
             if(core)appendNear(tile,centerX,centerZ);
             else append(cups,tile.flowers,tile.colours);
           }
         }
       }
-      for(const mesh of batches){
+      if(!view)for(const mesh of batches){
         mesh.instanceMatrix.needsUpdate=true;
         mesh.instanceColor.needsUpdate=true;
       }
