@@ -14,7 +14,7 @@
 
 [天際行者 AR-122／SR-14｜玩家自行 Tripo 建模，五套三視原稿、15 張分檔與交接文字](handoffs/2026-12-29-skybound-kevin.md)
 
-[巨鯊狂襲 UI-16／AR-SH16｜遊戲中心三語與六項圖片，c020d5a 部署成功，待真機驗收](handoffs/2026-12-30-shark-rush-hub.md)
+[巨鯊狂襲 PERF-22／23、REPLAY-24｜遊戲圖預載、環島回放，待真機量測](handoffs/2026-12-30-shark-rush-hub.md)
 
 [天際行者 R5.1｜SR-09～12 手機直式、五技能、四城七區與 13 枚徽章](handoffs/2026-12-30-skybound-mobile.md)
 

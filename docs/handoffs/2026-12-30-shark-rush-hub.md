@@ -35,6 +35,27 @@
 - 工作機啟動失敗，未在本機執行 Node CLI、Playwright、WebGL 著色器編譯、真機、截錄與效能量測。待驗 iOS/Android 自動旋轉、按鍵、切換分頁與載入。繁中保留 17 段船長聲，另 26 句候選錄音未取得可供部署的檔案，需先核聽和切點。無新模型委託或額外聲線。
 - 首次玩家只開追逐，成功閃躲加 10 幣。回選單應可進入獎金，金幣不足時要回到追逐。桌機和平板固定直向，手機橫放才使用寬版。
 
+## PERF-22／23 · 首次載入與 REPLAY-24 · 環島回看
+
+玩家要求「目前讀取過慢，所有應該出現的圖要在一開始進遊戲的 loading 就完成」。沿用 UI-16 和 AR-SH16。中央統籌，總監依既有部門分工。CMS ③ 負責載入和回看，②④⑤ 協作，⑥ 驗收。Codex 在 event/shark-rush-archipelago 承辦。遊戲中心本次僅更新交接和索引，遊戲程式由 mootech 的 cms_system/event/20261229_shark_attack/ 提供。採用技能庫 829966b 的活動流程、H5 與 game-3d-scene-qa，詳見 [CMS 工單與驗證紀錄](https://github.com/mootech-asia/cms_system/blob/main/event/20261229_shark_attack/docs/DESIGN_TASKS.md)。
+
+| 工單 | CMS 正式 | 遊戲中心遊戲來源 | 每站部署紀錄核對的執行檔數 |
+|---|---|---|---:|
+| PERF-22 | [166a75b](https://github.com/mootech-asia/cms_system/commit/166a75bc1e2ab3c518b05216eb14c2f32e62a67a) · [部署 52684542837](https://github.com/mootech-asia/cms_system/actions/runs/52684542837) | [4d1ef2f](https://github.com/littlebow11549/mootech/commit/4d1ef2f828be8796900cdbe91e887703cf3e94bd) · [部署 52685373500](https://github.com/littlebow11549/mootech/actions/runs/52685373500) | 18 |
+| PERF-23 | [1968e64](https://github.com/mootech-asia/cms_system/commit/1968e641e0070e099fc5c9d291d382acd9b37640) · [部署 52686039738](https://github.com/mootech-asia/cms_system/actions/runs/52686039738) | [215782e](https://github.com/littlebow11549/mootech/commit/215782e4b4be105c195f0a9d6412fb115f10faa1) · [部署 52686616456](https://github.com/littlebow11549/mootech/actions/runs/52686616456) | 33 |
+| REPLAY-24 | [989ba60](https://github.com/mootech-asia/cms_system/commit/989ba603886638601b5864c096c527bcbe054318) · [部署 52687309000](https://github.com/mootech-asia/cms_system/actions/runs/52687309000) | [78dba16](https://github.com/littlebow11549/mootech/commit/78dba16586cfef288a183013c1d57d5447a2bf69) · [部署 52687912580](https://github.com/littlebow11549/mootech/actions/runs/52687912580) | 11 |
+
+- 以遊戲中心 f9f6c3a 的 GC-13.2 複核，巨鯊現為第 3 個輪播項。保留既有三語連結和六張上架圖。兩站的活動目錄共有 405 筆檔案及目錄項，Git 樹一致，另核對四個共用程式檔。
+- 一般入口先載入並解碼 10 張遊戲圖，包含當前語系字標、港灣、主視覺、海底、兩張模式讀取圖、追逐、暗礁、事件和救援。繁中 3,725,460 bytes。加 art=1 的地景預覽另含 30 幅地區圖。啟動失敗時保留已解碼的項目，只重試缺圖。分享圖、圖鑑大圖及其他語系字標不在當前遊戲清單內。
+- 影像測試採 V8 模擬。五語兩種頁面各輪流讓一張圖片解碼失敗，共 250 次，均能攔住進場並只重試缺項。另驗 90 次網路停滯。圖檔全部可用後才開啟選單，模型平行備妥。支援解壓的裝置下載海岸資料 3,107,707 bytes，原檔為 7,223,564 bytes，還原逐位元組比對一致。模型載入或 WebGL 編譯較慢時，切換模式仍會等待第一幀。
+- [原速一圈](https://mootech-asia.github.io/cms_system/event/20261229_shark_attack/replay.html?lang=zh&pace=full) 與 [獎金巡覽](https://mootech-asia.github.io/cms_system/event/20261229_shark_attack/replay.html?mode=bonus&lang=zh) 各自讀取示範資料，不扣金幣。一般遊戲不下載回看時間軸與錄影程式。沿用 V2 模型。30 區精修版維持 [獨立預覽](https://mootech-asia.github.io/cms_system/event/20261229_shark_attack/play.html?lang=zh&art=1&standalone=1)。
+
+### 真機複驗
+
+1. iOS Safari 和 Android Chrome 各以新工作階段進 CMS 和遊戲中心，分別測首次與快取重開。在遊戲文件中讀取 performance.getEntriesByName("shark:art-ready")[0].startTime，記錄從該文件導航到解碼就緒的毫秒數。另記選單可操作及首幀時間，勿相互替代。
+2. 確認先進追逐賺 10 枚幣。再回選單開獎金，檢查兩張讀取圖、海底、救援及結算。關閉開發工具的停用快取選項後核對是否再次傳輸，分辨瀏覽器快取與網路回應。
+3. 驗證第 30 區回到陽光島、錄製一圈及儲存影片。環境未能啟動瀏覽器，沒有實機秒數、GPU 實畫或影片檔。新 26 句船長錄音尚待取回、核聽與接入。未改配樂、金幣或帳戶。
+
 ## 貼到新對話
 
-接手巨鯊狂襲 UI-16／AR-SH16 品質驗收。先讀 littlebow11549/games 的 claude/fervent-ride-4h0vjm 分支 docs/handoffs/2026-12-30-shark-rush-hub.md，依 AR-063／064 對照 mootech-asia/cms_system 的 main 分支 event/20261229_shark_attack，保留三語字標和追逐解鎖，優先實測手機旋轉、WebGL 與 26 句船長錄音。
+接手巨鯊狂襲 PERF-22／23、REPLAY-24 真機驗收。先讀 [遊戲中心交接](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/docs/handoffs/2026-12-30-shark-rush-hub.md) 和 [CMS 工單](https://github.com/mootech-asia/cms_system/blob/main/event/20261229_shark_attack/docs/DESIGN_TASKS.md)。沿用 H5、3D 場景 QA 與追逐解鎖規則，先測 iOS、Android 首次及重開載入、切模式與整圈錄影，回報實測值。
