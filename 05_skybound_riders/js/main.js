@@ -1,11 +1,12 @@
-import {screen} from './views.js?v=r5';
-import {translate,preferences} from './i18n.js';
-import {PREFS_KEY,nextView,RIDERS,VIEWS} from './config.js';
-import {createStore,saveFlight,records} from './goals.js?v=r5';
-import {Controller} from './controls.js?v=r4.3';
-import {neutral} from './flight.js?v=r5';
-import {Hud} from './hud.js';
-import {AudioBus} from './audio.js?v=r5';
+import {sealsKey} from './feats.js';
+import {screen} from './views.js?v=r51';
+import {translate,preferences} from './i18n.js?v=r51';
+import {PREFS_KEY,nextView,RIDERS,VIEWS} from './config.js?v=r51';
+import {createStore,saveFlight,records} from './goals.js?v=r51';
+import {Controller} from './controls.js?v=r51';
+import {neutral} from './flight.js?v=r51';
+import {Hud} from './hud.js?v=r51';
+import {AudioBus} from './audio.js?v=r51';
 
 const app=document.querySelector('#game');
 const menu=document.querySelector('#menu');
@@ -30,7 +31,7 @@ const playing=()=>state.page==='flight'&&!!state.session;
 const controller=new Controller(flight,playing,pause);
 const tick=1/90;
 let renderer,hud;
-let frame=0,last=0,buffer=0,scale=1,painted=0,windowStart=0;
+let due=0,frame=0,last=0,buffer=0,scale=1,painted=0,windowStart=0;
 let frozen=false,epoch=0;
 let resizePending=false;
 const history=[];
@@ -80,8 +81,8 @@ function updateUi(e){
   const k=el.dataset.pref;
   if(!k)return;
   const value=el.value;
-  if(k==='departure'){pick.departure=Number(value);return;}
-  if(k==='zone'){pick.zone=value;return;}
+  if(k==='departure'){pick.departure=Number(value);paint();return;}
+  if(k==='zone'){pick.zone=value;paint();return;}
   if(k==='waypoint'){
     state.waypoint=value;state.session.goals.navigate(value);
     return;
@@ -96,13 +97,22 @@ function updateUi(e){
 }
 app.addEventListener('change',updateUi);
 app.addEventListener('input',e=>{if(e.target.dataset.pref==='volume')updateUi(e);});
+// The second finger on the skill button need not generate a click while
+// the first finger is still steering. Keep click for keyboard and mouse.
+flight.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'&&playing()&&e.target.closest('[data-do=skill]:enabled')){
+    e.preventDefault();
+    state.session.f.castSkill();
+  }
+});
 app.addEventListener('click',e=>{
   const el=e.target.closest('[data-do]');
   if(!el)return;
   const {do:act,id}=el.dataset;
   if(act!=='sound'&&act!=='pause')sound.activate();
-  if(act!=='pause' && act!=='finish')sound.play('ui');
+  if(act!=='skill' && act!=='pause' && act!=='finish')sound.play('ui');
   switch(act){
+    case 'skill':if(playing())state.session.f.castSkill();break;
     case 'back':back();break;
     case 'skip':case 'main':dispose();show('main');break;
     case 'exit':location.assign('../?game=skybound-riders');break;
@@ -135,6 +145,7 @@ app.addEventListener('click',e=>{
 document.addEventListener('fullscreenchange',()=>{if(!playing())paint();});
 window.addEventListener('keydown',e=>{
   if(e.defaultPrevented || e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(playing()&&e.code==='KeyF'){e.preventDefault();state.session.f.castSkill();return;}
   if(playing()&&e.code==='KeyV'){e.preventDefault();switchCamera();return;}
   if(state.page==='intro'&&(e.code==='Space'||e.code==='Enter')){
     e.preventDefault();sound.activate();show('main');return;
@@ -155,6 +166,10 @@ window.addEventListener('keydown',e=>{
   }
 });
 function emit(event,key){
+  if(event==='seal'){
+    const saved=storage.read(sealsKey,{});
+    storage.write(sealsKey,{...saved,[key]:true});
+  }
   sound.play(event,key);
   if(event==='arrival')state.waypoint='';
   if(hud&&state.session)hud.cue(event,key,state.session.f);
@@ -220,7 +235,7 @@ async function launch(){
   const options={...pick,streets:pick.map==='taipei',view:settings.view,quality:settings.quality,reduced:settings.reduced,
     seed:dev?45291:crypto.getRandomValues(new Uint32Array(1))[0]};
   try{
-    const js=import('./engine.js?v=r5');
+    const js=import('./engine.js?v=r51');
     await nextFrame();await nextFrame();
     const {createRenderer,createSession}=await js;
     if(!renderer)renderer=createRenderer(canvas);
@@ -263,7 +278,9 @@ function loop(now){
   if(!playing()||frozen)return;
   const delta=last?now-last:1000/settings.fps;
   const interval=1000/settings.fps;
-  if(delta<interval-.78){frame=requestAnimationFrame(loop);return;}
+  if(last&&now+.65<due){frame=requestAnimationFrame(loop);return;}
+  // Keep phase on high refresh screens. A late frame never queues extra draws.
+  due=(!last||now-due>=interval?now:due)+interval;
   last=now;
   const dt=Math.min(.135,delta*.001);
   try{

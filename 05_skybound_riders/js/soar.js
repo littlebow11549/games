@@ -108,8 +108,8 @@ export function airMix(f){
     rate:clamp(.57+.71*pace+.17*rush+low*.104+gust,.55,1.7),
     air:clamp((.12+.74*pace+.11*rush+.137*low+turn*.1)*(1+gust),.04,1.1),
     pitch:650+4950*pace+2200*rush+1600*low+920*turn+660*altitude,
-    bass:.026+pace*(.08+.52*low+.27*a.pass+.3*Math.abs(a.pull)+.12*f.boost),
-    hiss:pace*(.052+.34*low+.31*rush+.19*turn+.15*Math.abs(a.acceleration)),
+    bass:.026+pace*(.08+.52*low+.27*a.pass+.3*Math.abs(a.pull)+.12*f.boost+.135*rush),
+    hiss:pace*(.052+.34*low+.31*rush+.22*turn+.15*Math.abs(a.acceleration)+.12*a.pass),
     pan:clamp((a.right-a.left)*.49+a.lean*.3+gust*.49,-.75,.75),
     whoosh:clamp(a.pass*.42+a.ceiling*.29+rush*.10+turn*.12),
     focus:mix(110,390,pace)

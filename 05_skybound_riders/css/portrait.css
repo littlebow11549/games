@@ -200,3 +200,8 @@
  .settings{gap:.51em}
  .settings input[type=range],.settings select,.settings .switch{min-height:38px}
 }
+.skill-brief{display:grid;grid-template-columns:1fr auto;gap:.2em .4em;font-size:clamp(12px,3.52vw,21px)}
+.skill-brief small{grid-column:2;grid-row:1}
+.skill-brief span{grid-column:1/-1}
+/* Dominant hand just above the dial, clear of the horizon and the wing tips. */
+#flight.touch .skill-key{top:min(56%,calc(100% - var(--hb) - var(--controls) - 19svh - 44px));right:calc(var(--gutter) + 1vw)}

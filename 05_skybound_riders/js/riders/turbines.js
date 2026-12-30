@@ -1,10 +1,10 @@
 // Windrider. Two exposed thrust-vectoring nacelles on a triangulated frame.
 // The surrounding fairings, cockpit and grip positions share one body frame.
-import { paint, sides, TAU, clamp } from './rig.js';
-import { ink, steel } from './anatomy.js';
+import { paint, sides, TAU, clamp } from './rig.js?v=r51';
+import { ink, steel } from './anatomy.js?v=r51';
 
 const { sin,cos,PI } = Math;
-export const yellow = paint(0xff9904,.29,.41,.035);
+export const yellow = paint(0xffae0d,.235,.45,.035);
 export const graphite = paint(0x2c3443,.32,.64);
 export const cyan = paint(0x00ccff,.24,.48,1.36);
 const glass = paint(0x163350,.115,.74);
@@ -263,7 +263,7 @@ function motor(r,body,s) {
       v(-.88,.322,-1.523),v(.87,.322,-1.432),v(.83,.335,-.66),
       v(.374,.332,-.277),v(-.85,.327,-.413)
     ],[cos(a)*.028,sin(a)*.028,0]);
-    r.panel(engine,i===2 || i===3 ? yellow:steel,[
+    r.panel(engine,Math.abs(a-PI*.5)<.57 ? yellow : (i%2 ? graphite : steel),[
       v(-.93,.328,.675),v(.93,.328,.675),v(.731,.29,1.172),
       v(-.336,.278,1.23),v(-.695,.292,1.083)
     ],[cos(a)*.039,sin(a)*.039,.009]);
@@ -293,12 +293,13 @@ function motor(r,body,s) {
   shell(graphite,[[.945,.283],[1.197,.274],[1.247,.248],[1.232,.211]]);
   shell(ion,[[1.232,.212],[1.241,.223],[1.229,.235]]);
   shell(blue,[[1.235,.219],[1.171,.171],[1.135,.086]]);
-  shell(core,[[1.148,.118],[1.163,.095],[1.198,.061],[1.219,.035],[1.228,0]]);
+  shell(core,[[1.148,.118],[1.163,.095],[1.198,.061,.061,0,0,1.35],
+    [1.219,.035,.035,0,0,1.8],[1.228,0,0,0,0,2]]);
   shell(ion,[[1.171,.138],[1.163,.113],[1.191,.074]]);
   for (let i=0;i<n;i++) {
     const a=i/n*TAU;
-    r.stroke(engine,cyan,[[.199*cos(a),.199*sin(a),1.227,.004],
-      [.131*cos(a+.148),.131*sin(a+.148),1.181,.006]],[0,0,1],4);
+    r.stroke(engine,cyan,[[.199*cos(a),.199*sin(a),1.227,.009],
+      [.131*cos(a+.148),.131*sin(a+.148),1.181,.004]],[0,0,1],4);
   }
   r.socket(engine,0,0,1.23,s<0?'L.Thrust':'R.Thrust');
   return {s,engine,fan,wing:vane(r,body,s)};
@@ -310,17 +311,17 @@ export function bike(r) {
   const drives = sides.map(s=>motor(r,body,s));
   return {
     body,
-    animate(time,turn,pitch,speed,boost,impact,fly,reduced) {
+    animate(time,turn,pitch,speed,boost,impact,fly,reduced,power) {
       const wave = reduced ? 0 : sin(time*4.8)*.005;
       const jet = clamp(speed/185);
       body.rotation.set(.087*(1-fly)-boost*.045+wave+impact*.11,
         turn*.046,-turn*(.04+.061*jet)+impact*.137);
       body.position.y = (reduced?0:.032*sin(time*3.42)*(1-fly)) - impact*.052;
       for (const {s,engine,fan,wing} of drives) {
-        wing.rotation.z = s*(.087*(1-fly)+boost*.07+wave*.8)-turn*.159;
-        wing.rotation.x = .12*(1-fly)+.027+.08*boost-.061*pitch;
+        wing.rotation.z = s*(.087*(1-fly)+boost*.07+wave*.8+.34*power)-turn*.159;
+        wing.rotation.x = .12*(1-fly)+.027+.08*boost-.061*pitch-.13*power;
         engine.rotation.x = -.167*(1-fly)-.068*pitch+s*.054*turn+.019*boost;
-        engine.rotation.y = -.062*turn+s*.018*(1-boost);
+        engine.rotation.y = -.062*turn+s*(.018*(1-boost)+.056*power);
         fan.rotation.z = s*time*(reduced?3:21);
       }
     }

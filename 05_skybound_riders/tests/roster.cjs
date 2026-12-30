@@ -22,6 +22,7 @@ const assert=require('node:assert/strict');
    await act('modes');await p.locator('[data-id=free]').click();
    assert.equal(await p.locator('.choices button').count(),5);
    await p.locator('button[data-id='+id+']').click();
+   assert(await p.locator('.skill-brief').isVisible());
    await act('maps');assert.equal(await p.locator('.choices button').count(),5);
    await p.selectOption('#departure',String(point));await act('launch');
    await p.locator('#game:is([data-page=flight],[data-page=error])').waitFor();
@@ -35,11 +36,40 @@ const assert=require('node:assert/strict');
    assert.deepEqual(state,[id,point,104827,'third',0]);
    assert(await p.locator('#map-credit').isVisible());
    await snap('taipei-'+id);
+   const skill=p.locator('[data-do=skill]');
+   assert(await skill.isEnabled());
+   assert(await skill.evaluate(el=>{
+     const a=el.getBoundingClientRect();
+     return [...document.querySelectorAll('.camera-key,.hold,.touch-key,.dial')].every(b=>{
+       const r=b.getBoundingClientRect();
+       return r.right<=a.left||r.left>=a.right||r.top>=a.bottom||r.bottom<=a.top;
+     });
+   }));
+   if(w===390){
+     const cdp=await p.context().newCDPSession(p);
+     const finger=async(el,id,offset=0)=>{
+       const r=await el.boundingBox();
+       return {id,x:r.x+r.width*(.5+offset),y:r.y+r.height*.5};
+     };
+     const stick=await finger(p.locator('[data-stick]'),1,.22);
+     const touch=(type,...touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
+     await touch('touchStart',stick);
+     await touch('touchStart',stick,await finger(skill,2));
+     assert(await p.evaluate(()=>srReview.controller.read().turn>0&&srReview.session.f.skillTime>0));
+     await touch('touchEnd');
+     await cdp.detach();
+   }else if(h===390)await skill.tap();else await p.keyboard.press('f');
+   assert(await p.evaluate(()=>{srReview.step(.17);return srReview.session.f.skillTime>0;}));
+   assert(await skill.isDisabled());
+   await snap('skill-'+id);
    await act('view');
    assert.equal(await p.evaluate(()=>{srReview.step(.41,{turn:1});return srReview.session.chase.view;}),'first');
    await snap('first-'+id);
    await act('pause');await p.locator('[data-do=resume]').waitFor();
+   const cooldown=await p.evaluate(()=>srReview.session.f.skillCooldown);
+   await p.keyboard.press('f');
    await act('resume');await act('view');
+   assert.equal(await p.evaluate(()=>srReview.session.f.skillCooldown),cooldown);
    assert(await p.evaluate(()=>{srReview.draw();return srReview.session.rider.root.visible;}));
    await act('pause');await act('finish');
    assert(await p.locator('#map-credit').isHidden());

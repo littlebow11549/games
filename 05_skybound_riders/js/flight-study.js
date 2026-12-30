@@ -1,12 +1,12 @@
-import {createRenderer,createSession} from './engine.js?v=r5';
-import {Controller} from './controls.js?v=r4.3';
-import {AudioBus} from './audio.js?v=r5';
-import {neutral} from './flight.js?v=r5';
-import {depart,departures} from './soar.js?v=r5';
-import {icon} from './icons.js';
-import {nextView,VIEWS,RIDERS} from './config.js';
-import {createStore} from './goals.js';
-import {preferences,translate} from './i18n.js';
+import {createRenderer,createSession} from './engine.js?v=r51';
+import {Controller} from './controls.js?v=r51';
+import {AudioBus} from './audio.js?v=r51';
+import {neutral} from './flight.js?v=r51';
+import {depart,departures} from './soar.js?v=r51';
+import {icon} from './icons.js?v=r51';
+import {nextView,VIEWS,RIDERS} from './config.js?v=r51';
+import {createStore} from './goals.js?v=r51';
+import {preferences,translate} from './i18n.js?v=r51';
 
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
 const streets=q.get('map')==='streets';

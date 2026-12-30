@@ -130,15 +130,19 @@ export function createFx(scene,rider,id,quality,world,weather){
         halo.scale.set(size*(11+boost*6),size*.83,1);
         halo.material.opacity=.64+.22*power;
       }
-      const pulse=f.boom;
+      // Reuse the existing wave mesh for an expanding armor pulse and an
+      // inward psychic current. No extra translucent pass in first person.
+      const active=f.skillTime>0&&view==='third';
+      const cycle=active&&(id==='armor'||id==='psy')?f.skillTime%1:0;
+      const pulse=Math.max(f.boom,cycle);
       ring.visible=pulse>0&&!reduced;
       if(ring.visible){
         ring.position.copy(rider.root.position);
         ring.quaternion.copy(rider.root.quaternion);
-        ring.scale.setScalar(1.2+7*(1-pulse));
-        ring.material.opacity=pulse*.67;
+        ring.scale.setScalar(1.2+(cycle?(id==='psy'?cycle:1-cycle)*4:7*(1-pulse)));
+        ring.material.opacity=cycle?.46*Math.sin(cycle*Math.PI):pulse*.67;
       }
-      shield.visible=!!(f.effects.shield || f.shieldHit);
+      shield.visible=!!((id==='angel' && f.skillTime>0) || f.effects.shield || f.shieldHit);
       if(shield.visible){
         shield.position.copy(rider.root.position);
         shield.scale.setScalar((id==='pilot'?3:id==='angel'?3.3:id==='blade'?2.4:1.62)*(1+.23*f.shieldHit));

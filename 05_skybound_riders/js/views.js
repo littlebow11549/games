@@ -1,6 +1,8 @@
-import {VERSION,VIEWS,RIDERS,MAPS,MODES,BIOMES,craft,items} from './config.js?v=r5';
-import {icon} from './icons.js';
-import {translate,langs} from './i18n.js';
+import {VERSION,VIEWS,RIDERS,MAPS,MODES,BIOMES,craft,items} from './config.js?v=r51';
+import {sealsKey,region} from './feats.js';
+import {abilities} from './abilities.js';
+import {icon} from './icons.js?v=r51';
+import {translate,langs} from './i18n.js?v=r51';
 
 const logo=lang=>'../assets/runtime/pic/stage/skybound-riders_logo_'+(lang==='zh-Hant'?'zh':lang)+'.webp';
 const portrait=id=>'assets/runtime/pic/menu/skybound_riders_charactor0'+(RIDERS.indexOf(id)+1)+'_'+id+'_portrait'+(id==='psy'?'_v3':'')+'.webp';
@@ -61,7 +63,7 @@ export function screen(state) {
            ${button('exit',t('exit'),'exit')}
          </div>
        </section>
-       <div class="version">R5 &nbsp; &nbsp; v${VERSION}${dev?' &nbsp; · &nbsp; '+t('training'):''}</div>
+       <div class="version">R5.1 &nbsp; &nbsp; v${VERSION}${dev?' &nbsp; · &nbsp; '+t('training'):''}</div>
       </section>`;
     case 'modes':return `
       <section class="page modes">${row('modeTitle','01')}
@@ -79,6 +81,7 @@ export function screen(state) {
       const person=page==='riders',choice=person?pick.id:pick.map;
       const choices=person?RIDERS:MAPS;
       const spec=craft[pick.id];
+      const free=!person&&pick.mode==='free',area=region(pick);
       return `<section class="page ${page}">
         ${row(person?'riderTitle':'mapTitle',person?'02':'03')}
         <aside class="feature" aria-hidden="true" data-id="${choice}">
@@ -97,6 +100,16 @@ export function screen(state) {
             ${choice===id?'<em>'+icon('check')+'</em>':''}
           </button>`).join('')}
         </section>
+        ${person?`<div class="skill-brief">
+          <b>${icon(choice+'Skill')}${t(choice+'Skill')}</b>
+          <span>${t(choice+'Tip')}</span>
+          <small>${abilities[choice].duration}s · ${t('cooldown')} ${abilities[choice].cooldown}s</small>
+        </div>`:''}
+        ${!person?`<div class="skill-brief zone-brief">
+          <b>${icon(pick.mode)}${free?t('optional'):t(area+'Run')}</b>
+          <span>${free?t(area+'Feat'):t(pick.mode+'Desc')}</span>
+          ${free&&storage.read(sealsKey,{})[area]?`<small>✓ ${t('sealWon')}</small>`:''}
+        </div>`:''}
         <footer class="picker-foot">
           ${person?`<div class="stats">${range(t('velocity'),spec.max/465)}${range(t('handling'),spec.yaw/1.89)}${range(t('stamina'),12/spec.cost)}</div>`:
             pick.map==='taipei'&&pick.mode==='free'?ctrl(t('choosePoint'),'departure',['soarA','soarB','soarC'].map((k,i)=>option(i,t(k),pick.departure)).join('')):
@@ -129,11 +142,12 @@ export function screen(state) {
     }
     case 'help':return dialog('controls',`
       <div class="guide"><p>${t('keys')}</p><p>${t('drag')} · ${t('pad')}</p>
-      <p>${t('viewHelp')}</p><p>${t('tips')}</p><p>${t('loadingHelp')}</p>
+      <p>${t('skillHelp')}</p><p>${t('sealHelp')}</p><p>${t('viewHelp')}</p><p>${t('tips')}</p><p>${t('loadingHelp')}</p>
       <div class="perks">${Object.keys(items).map(k=>`<span style="--c:${items[k].color}">${icon(k)}${t(k)} &nbsp;${items[k].duration}s</span>`).join('')}</div>
       </div>${button('back',t('apply'),'check',true)}`);
     case 'pause':return dialog('paused',`
       <div class="brief"><span>${t(pick.id)} &nbsp; / &nbsp; ${t(pick.map)}</span><b>${(session.f.distance/1000).toFixed(2)} km</b></div>
+      ${session.goals.feat?`<div class="brief"><span>${t(session.goals.feat.key+'Feat')}</span><b>${session.goals.feat.won?'✓':Math.floor(session.goals.feat.time)+' / '+session.goals.feat.duration+'s'}</b></div>`:''}
       ${pick.mode==='free'?ctrl(t('waypoint'),'waypoint',option('',t('none'),state.waypoint)+session.world.places.map(p=>option(p.key,t(p.key),state.waypoint)).join('')):''}
       <div class="actions">
         ${button('resume',t('continue'),'play',true)}
@@ -142,7 +156,7 @@ export function screen(state) {
       </div>`);
     case 'result':return `<section class="page results">
       <header><div class="heading"><span class="kicker">SKYBOUND RIDERS &nbsp; / &nbsp; ${t(pick.mode)}</span><h1>${t('summary')}</h1></div>
-      <div class="rule"></div><span class="outcome">${t(result.end)}</span></header>
+      <div class="rule"></div><span class="outcome">${result.seal?'✓ '+t('sealWon'):t(result.end)}</span></header>
       <div class="summary">
         <button type="button" class="stamp" data-do="riders"><img alt="" src="${portrait(pick.id)}">
           <strong>${t(pick.id)}<small>${t('riderTitle')} ›</small></strong></button>

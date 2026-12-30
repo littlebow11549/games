@@ -1,5 +1,6 @@
+import {formation} from './formations.js?v=r51';
 import {items} from './config.js';
-import {bearing} from './goals.js';
+import {bearing} from './goals.js?v=r51';
 import {clamp,randomSeed,segmentDistanceSquared} from './math.js';
 
 const colors=Object.keys(items);
@@ -65,6 +66,9 @@ export class Encounters{
     this.nextTraffic=this.mode==='survive'?2.95:5.42;
     this.kindIndex=Math.floor(this.random()*threats.length);
     this.items=0;this.bag=[];
+    this.pattern=formation(options);
+    this.wave=0;
+    if(this.mode==='survive')this.kindIndex=0;
   }
   clearance(point,rise,radius){
     const {world}=this;
@@ -74,86 +78,162 @@ export class Encounters{
     for(let j=0;j<4;j++){
       const hit=world.probe(x,point.y,z,radius);
       if(!hit)return point.y<5770;
-      point.y=hit.top+rise;
+      point.y=hit.top+Math.max(rise,radius+.25);
     }
     return false;
+  }
+  // Test an approach as well as the pickup itself. Lift the approach over
+  // obstacles if the remaining climb fits in a normal forward flight.
+  approach(from,p){
+    const dx=p.x-from.x,dz=p.z-from.z;
+    const span=Math.hypot(dx,dz),n=Math.ceil(span/18);
+    const requested=p.y,cap=Math.min(5769,from.y+.76*span);
+    // Keep pickups out of the automatic turn at the map boundary.
+    const margin=Math.min(1450,this.world.radius*.15);
+    if(Math.hypot(p.x,p.z)>this.world.radius-margin)return false;
+    for(let i=1;i<=n;i++){
+      const a=i/n;
+      const q={x:from.x+a*dx,z:from.z+a*dz,y:from.y+a*(p.y-from.y)};
+      if(!this.clearance(q,i===n?7:3,i===n?5:2.1))return false;
+      p.y=Math.max(p.y,from.y+(q.y-from.y)/a);
+      if(p.y>cap)return false;
+    }
+    // A lift applied near the far end could put the earlier portion
+    // through a bridge deck which originally passed overhead.
+    if(p.y>requested+.001)for(let i=1;i<n;i++){
+      const a=i/n;
+      if(this.world.probe(from.x+a*dx,from.y+a*(p.y-from.y),from.z+a*dz,2.1))return false;
+    }
+    return true;
   }
   placeItem(f){
     const rand=this.random;
     const dx=Math.sin(f.track),dz=-Math.cos(f.track);
-    const mission=this.mode==='mission';
-    const first=!this.items;
-    const span=first?245:Math.max(150,Math.min(1070,f.speed*(2.25+rand()*.72)));
-    const count=first?1:mission?3:2;
-    let last='';
-    for(let i=0;i<count;i++){
-      const width=clamp(span*.085,23,50);
-      const shift=i===0?first?0:(rand()-.48)*(mission?13:29):(i===1?1:-1)*(width+rand()*13);
-      const range=span+i*21;
-      const p={id:++this.serial,x:f.x+dx*range-dz*shift,z:f.z+dz*range+dx*shift,
-        y:clamp(f.y+clamp(Math.tan(f.pitch),-.59,.63)*range+(i?rand()*28-9:0),4,5740),
-        until:f.time+13,phase:rand()*6.28};
-      if(!this.clearance(p,6.8,5))continue;
-      if(this.cargo.some(o=>len2(p.x-o.x,p.y-o.y,p.z-o.z)<sq(25)))continue;
+    const mission=this.mode==='mission',first=!this.items;
+    const span=first?245:clamp(f.speed*(2.25+rand()*.72),150,1070);
+    const beat=clamp(f.speed*1.18,108,400);
+    const count=mission?3:first?1:2;
+    const {path,follow=0}=this.pattern;
+    const mirror=this.wave%2?-1:1;
+    const skill=clamp(.78+f.time/105,.78,1.24);
+    const slope=clamp(Math.tan(f.pitch),-.59,.63);
+    const ground=Math.max(0,this.world.heightAt(f.x,f.z));
+    const initial=this.cargo.length;
+    let last='',prev=f,lead=f;
+    for(let i=0;i<count&&this.cargo.length<8;i++){
+      let range=span,shift=0,lift=0;
+      if(mission&&i){
+        const [forward,side,up]=path[i-1];
+        range+=beat*forward;
+        shift=side*beat*skill*mirror;
+        lift=up*beat*skill;
+      }else if(!mission){
+        range+=i*21;
+        shift=i?clamp(span*.085,23,50)+rand()*13:first?0:(rand()-.48)*29;
+        lift=i?rand()*28-9:0;
+      }
+      // Tokyo offers a choice of two lanes from the same leading crystal.
+      const from=i===2&&path[1][0]===path[0][0]?lead:prev;
+      let p;
+      for(const offset of mission?[0,.3,-.3]:[0]){
+        const lane=shift+offset*beat*mirror;
+        const x=f.x+dx*range-dz*lane,z=f.z+dz*range+dx*lane;
+        const relief=mission&&i?clamp(Math.max(0,this.world.heightAt(x,z))-ground,-beat*.38,beat*.38)*follow:0;
+        const q={x,z,y:clamp(f.y+slope*range+lift+relief,4,5740)};
+        const reachable=mission?this.approach(from,q):this.clearance(q,6.8,5);
+        if(!reachable)continue;
+        if(this.cargo.some(o=>len2(q.x-o.x,q.y-o.y,q.z-o.z)<sq(25)))continue;
+        p=q;break;
+      }
+      if(!p)continue;
       if(!this.bag.length)this.bag=[...colors];
       let k=Math.floor(rand()*this.bag.length);
       if((last===this.bag[k]||first&&this.bag[k]==='slow')&&this.bag.length>1)k=(k+1)%this.bag.length;
       last=p.key=this.bag.splice(k,1)[0];
+      p.id=++this.serial;p.until=f.time+13;p.phase=rand()*6.28;
       this.cargo.push(p);this.items++;
+      if(!i)lead=p;
+      prev=p;
     }
-    const every=mission?3.4:this.mode==='race'?7.7:5.35;
-    this.nextItem=f.time+every+rand()*1.25;
+    const placed=this.cargo.length>initial;
+    if(placed)this.wave++;
+    const every=mission?4.26:this.mode==='race'?7.7:5.35;
+    this.nextItem=f.time+(placed?every+rand()*1.25:.85);
+  }
+  crossing(f,kind,heading,t,v,span,miss,lift){
+    const plane=kind==='plane';
+    const sin=Math.sin(heading),cos=Math.cos(heading);
+    const vx=sin*v,vz=-cos*v;
+    const dx=Math.sin(f.track),dz=-Math.cos(f.track);
+    const aim={x:f.x+dx*span-dz*miss,z:f.z+dz*span+dx*miss,
+      y:clamp(f.y+span*clamp(Math.tan(f.pitch),-.48,.54)+lift,plane?32:7,5720)};
+    const limit=plane?12:kind==='flock'?5:8;
+    const radius=plane?32:kind==='flock'?26:17;
+    const n=Math.ceil(v*t/18)+1;
+    // Check both ends of the crossing and allow room for the wings.
+    let y=aim.y;
+    for(let i=-n;i<=n;i++){
+      const q={x:aim.x+vx*i*t/n,z:aim.z+vz*i*t/n,y};
+      if(!this.clearance(q,limit,radius))return false;
+      y=q.y;
+    }
+    if(y>aim.y)for(let i=-n;i<=n;i++){
+      if(this.world.probe(aim.x+vx*i*t/n,y,aim.z+vz*i*t/n,radius))return false;
+    }
+    const h={x:aim.x-vx*t,y,z:aim.z-vz*t,kind,id:++this.serial,cos,sin,heading,vx,vz,until:f.time+t*2,
+      birds:plane?null:wings(kind,this.random),before:{cos,sin},closest:1e9};
+    this.traffic.push(h);
+    return true;
   }
   placeTraffic(f){
     const rand=this.random;
-    const kind=threats[this.kindIndex++%threats.length],plane=kind==='plane';
     const survive=this.mode==='survive';
-    const side=rand()<.5?1:-1;
-    const t=plane?5.42:4.65;
-    const span=clamp(f.speed,52,455)*t;
-    const heading=f.track+side*(1.32+rand()*.7);
-    const v=plane?82+rand()*34:kind==='flock'?18:14;
-    const sin=Math.sin(heading),cos=Math.cos(heading);
-    const vx=sin*v,vz=-cos*v;
+    const {waves,wing}=this.pattern;
+    const index=this.kindIndex++;
+    const [kind,angle]=survive?waves[index%waves.length]:[threats[index%threats.length],0];
+    const plane=kind==='plane';
+    const pressure=survive?clamp((f.time-12)/90):0;
+    const heading=f.track+(survive?angle*Math.PI/180:(rand()<.5?1:-1)*(1.32+rand()*.7));
+    const t=(plane?5.42:4.65)-.55*pressure;
+    const span=clamp(f.speed*Math.cos(f.pitch),52,455)*t;
+    const v=(plane?82+rand()*34:kind==='flock'?18:14)*(1+.21*pressure);
     const miss=survive?0:(rand()-.5)*(plane?15:9);
-    const dx=Math.sin(f.track),dz=-Math.cos(f.track);
-    const aim={x:f.x+dx*span-dz*miss,z:f.z+dz*span+dx*miss,
-      y:clamp(f.y+span*clamp(Math.tan(f.pitch),-.48,.54),plane?32:6,5720)};
-    const p={...aim};
-    const limit=plane?11:5;
-    const n=plane?22:7;
-    let safe=true;
-    // Avoid trajectories that take a plane through a tower or mountain.
-    for(let i=-n;i<=n;i++){
-      const q={x:aim.x+vx*i*t/n,z:aim.z+vz*i*t/n,y:p.y};
-      if(!this.clearance(q,limit,plane?28:7)){safe=false;break;}
-      p.y=q.y;
+    const placed=this.crossing(f,kind,heading,t,v,span,miss,0);
+    // Add a staggered flank after the opening. Leave the other side open
+    // and follow each cluster with a recovery beat. Existing warnings and
+    // abilities see every member independently, just like solo crossings.
+    if(placed&&survive&&f.time>=20&&this.traffic.length<5&&index%(f.time<60?3:2)===1){
+      const width=plane?118:74;
+      this.crossing(f,kind,heading,t,v,span+width,wing[0]*width*.84,wing[1]*width);
     }
-    if(safe){
-      const h={...p,kind,id:++this.serial,cos,sin,heading,vx,vz,until:f.time+t*2,
-        birds:plane?null:wings(kind,rand),before:{cos,sin},closest:1e9};
-      h.x-=vx*t;h.z-=vz*t;
-      this.traffic.push(h);
-    }
-    this.nextTraffic=f.time+(survive?Math.max(2.67,6.18-f.time*.026):
-      this.mode==='race'?14:9.5)+rand()*(survive?.9:4.1);
+    const every=survive?6.18-3.38*pressure:this.mode==='race'?14:9.5;
+    this.nextTraffic=f.time+(placed?every+rand()*(survive?.9:4.1):1.2);
   }
   update(dt,f,prev){
+    const pull=f.id==='psy'&&f.skillTime>0;
+    const shock=f.id==='armor'&&f.skillTime>0;
+    const motion=pull?dt*.25:dt;
     if(f.time>=this.nextItem&&this.cargo.length<8)this.placeItem(f);
     if(f.time>=this.nextTraffic&&this.traffic.length<5)this.placeTraffic(f);
     for(let i=this.cargo.length-1;i>=0;i--){
       const c=this.cargo[i];
       const d=segmentDistanceSquared(prev,f,c);
-      if(d<sq(f.effects.magnet?72:15)){
+      if(pull?d<=sq(200):d<sq(f.effects.magnet?72:15)){
         f.collect(c.key);this.cargo.splice(i,1);
       }else if(f.time>c.until||d>sq(3700))this.cargo.splice(i,1);
     }
     for(let i=this.traffic.length-1;i>=0;i--){
       const h=this.traffic[i];
+      // Keep the original path length and resume normal speed after the pull.
+      if(pull)h.until+=dt-motion;
       if(h.until<f.time){this.traffic.splice(i,1);continue;}
       h.before.x=h.x;h.before.y=h.y;h.before.z=h.z;
-      h.x+=h.vx*dt;h.z+=h.vz*dt;
+      h.x+=h.vx*motion;h.z+=h.vz*motion;
       const d=len2(h.x-f.x,h.y-f.y,h.z-f.z);
+      if(shock&&d<=sq(160)){
+        this.traffic.splice(i,1);
+        continue;
+      }
       if(!h.touched&&d<sq(54)&&contact(h,prev,f)){
         h.touched=true;f.collide(h.kind);
       }
@@ -162,7 +242,10 @@ export class Encounters{
       }
       h.closest=Math.min(h.closest,d);
     }
-    if(f.time>=this.nextScan){
+    // Re-evaluate stale approach warnings immediately on cast and expiry.
+    const field=shock?'armor':pull?'psy':null;
+    if(f.time>=this.nextScan||this.field!==field){
+      this.field=field;
       this.scan(f);
       this.nextScan=f.time+.085;
     }
@@ -173,13 +256,15 @@ export class Encounters{
       const pace=Math.cos(f.pitch)*f.speed;
       const vx=Math.sin(f.track)*pace,vz=-Math.cos(f.track)*pace;
       const vy=f.vertical;
+      const slow=f.id==='psy'&&f.skillTime>0?.25:1;
+      const cover=f.id==='armor'?f.skillTime:0;
       for(const h of this.traffic){
         if(h.touched||h.passed)continue;
         const x=h.x-f.x,z=h.z-f.z,y=h.y-f.y;
-        const dx=h.vx-vx,dz=h.vz-vz;
+        const dx=h.vx*slow-vx,dz=h.vz*slow-vz;
         const eta=-(x*dx+z*dz-y*vy)/(dx*dx+dz*dz+vy*vy||1);
         const separation=len2(x+dx*eta,y-vy*eta,z+dz*eta);
-        if(eta<0||eta>3.82||separation>sq(h.kind==='plane'?51:34)||eta>=(best?.eta??Infinity))continue;
+        if(eta<0||(cover>0&&eta<=cover)||eta>3.82||separation>sq(h.kind==='plane'?51:34)||eta>=(best?.eta??Infinity))continue;
         best={kind:h.kind,eta,...bearing(f,h)};
       }
       // Terrain cushion masks shallow undulations. A dive, cliff or physical object still warns.

@@ -13,13 +13,27 @@ export function paint(hex, roughness = .5, metal = 0, glow = 0) {
   return [r, g, b, roughness, metal, glow];
 }
 
-function surface() {
+const accents = {
+  blade: 0x48ffe3, angel: 0xffbf86, pilot: 0x64dbff, psy: 0xbf73ff, armor: 0x5fabff
+};
+
+function surface(charge) {
   const material = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide });
   material.name = 'rider • woven, lacquer and metal';
   material.onBeforeCompile = shader => {
+    shader.uniforms.riderCharge = charge;
+    // Atelier.vertex binds at most two joints. Reuse the normal's skin
+    // matrix for position, halving the number of bone texture fetches.
     shader.vertexShader = 'attribute vec3 finish; varying vec3 vFinish;\n' + shader.vertexShader
+      .replace('#include <skinbase_vertex>', `
+        mat4 riderSkin = bindMatrixInverse * (
+          skinWeight.x * getBoneMatrix(skinIndex.x) +
+          skinWeight.y * getBoneMatrix(skinIndex.y)) * bindMatrix;
+      `)
+      .replace('#include <skinnormal_vertex>', 'objectNormal = mat3(riderSkin) * objectNormal;')
+      .replace('#include <skinning_vertex>', 'transformed = (riderSkin * vec4(transformed, 1.)).xyz;')
       .replace('#include <color_vertex>', '#include <color_vertex>\n vFinish = finish;');
-    shader.fragmentShader = 'varying vec3 vFinish;\n' + shader.fragmentShader
+    shader.fragmentShader = 'uniform vec4 riderCharge; varying vec3 vFinish;\n' + shader.fragmentShader
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vFinish.x;')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vFinish.y;')
       .replace('#include <emissivemap_fragment>', `
@@ -29,10 +43,19 @@ function surface() {
         vec3 reflected = inverseTransformDirection(reflect(-eye, normal), viewMatrix);
         float horizon = 1.0 - smoothstep(.0,.25 + roughnessFactor * .6,abs(reflected.y - .1));
         vec3 sky = mix(vec3(.18,.115,.083),vec3(.34,.52,.84),smoothstep(-.07,.4,reflected.y));
+        // A tight warm glint inside the broad horizon separates polished
+        // trim from satin, even when the rider is in the sun's shadow.
+        float polish = 1.0 - roughnessFactor;
+        float glint = horizon * horizon * polish * polish;
+        sky += vec3(1.6, 1.25, .86) * glint * glint;
         sky += horizon * vec3(1.13,1.04,.92) * (1.05 - roughnessFactor);
         float grazing = pow(1.0 - clamp(dot(normal,eye), 0.0, 1.0), 3.);
         vec3 coat = mix(vec3(.04),diffuseColor.rgb,metalnessFactor);
-        totalEmissiveRadiance += diffuseColor.rgb * vFinish.z;
+        vec3 accent = riderCharge.rgb * riderCharge.w;
+        diffuseColor.rgb *= mix(vec3(.94), vec3(.76,.83,.93), grazing * roughnessFactor);
+        totalEmissiveRadiance += diffuseColor.rgb * vFinish.z * (1.0 + .89 * riderCharge.w);
+        totalEmissiveRadiance += accent * (.24 * min(vFinish.z,1.) + .82 * grazing);
+        totalEmissiveRadiance += grazing * vec3(.09,.14,.21) * roughnessFactor;
         totalEmissiveRadiance += (coat + grazing * (.095 + .15 * metalnessFactor))
           * sky * (1.0 - .79 * roughnessFactor);
       `);
@@ -98,7 +121,7 @@ export class Atelier {
     this.color = new Float32Array(this.size * 3);
     this.finish = new Float32Array(this.size * 3);
     this.weights = new Float32Array(this.size * 4);
-    this.joints = new Uint16Array(this.size * 4);
+    this.joints = new Uint8Array(this.size * 4);
     this.faces = new Uint16Array(this.size * 6);
   }
   bone(parent, name, x = 0, y = 0, z = 0) {
@@ -106,6 +129,7 @@ export class Atelier {
     node.name = name;
     node.position.set(x, y, z);
     node.bindPoint = node.position.clone();
+    if (this.bones.length >= 256) throw new RangeError('Rider exceeds 8-bit joint budget');
     node.boneIndex = this.bones.length;
     this.bones.push(node);
     if (parent) {
@@ -273,9 +297,11 @@ export class Atelier {
     // the atelier alive. Only the packed GPU buffers are needed in flight.
     this.faces = this.coords = this.color = this.finish = this.joints = this.weights = null;
     this.sections.clear();
-    const materials = [surface()];
+    const tint = new T.Color(accents[this.root.name] ?? 0xffffff);
+    const charge = { value: new T.Vector4(tint.r,tint.g,tint.b,0) };
+    const materials = [surface(charge)];
     if (split >= 0) {
-      const veil = surface();
+      const veil = surface(charge);
       veil.name = 'chiffon';
       veil.transparent = true;
       veil.opacity = .42;
@@ -299,7 +325,8 @@ export class Atelier {
     return {
       root, sockets: socketList,
       update(input) {
-        animate(input);
+        charge.value.w = clamp(input.skill ?? 0);
+        animate(input, charge.value.w * (input.reduced ? .3 : 1));
       },
       dispose() {
         root.removeFromParent();

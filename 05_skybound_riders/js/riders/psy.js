@@ -1,9 +1,9 @@
 // Psyonic Master. Cropped varsity jacket, silver curls, loose cargo pants,
 // high-tops and a grounded, athletic stance that opens into levitation.
-import { paint, sides, TAU, smooth, clamp } from './rig.js';
-import { human, ink, silver } from './anatomy.js';
-import { hairSilver, flowChain, smoothPath } from './hair.js';
-import { ribbon, waveChain } from './regalia.js';
+import { paint, sides, TAU, smooth, clamp } from './rig.js?v=r51';
+import { human, ink, silver } from './anatomy.js?v=r51';
+import { hairSilver, flowChain, smoothPath } from './hair.js?v=r51';
+import { ribbon, waveChain } from './regalia.js?v=r51';
 
 const { sin,cos,PI,abs,sqrt }=Math;
 const roots=paint(0x211925,.61);
@@ -11,14 +11,14 @@ const platinum=[
   paint(0x5a5366,.61,.12,.121),paint(0x9b98a8,.57,.09,.17),
   paint(0x7a7787,.58,.05,.17),paint(0xb6b3bd,.53,.12,.22)
 ];
-const wool=paint(0x201f2b,.85,.03,.11);
+const wool=paint(0x28233e,.74,.06,.11);
 const rib=paint(0x15131d,.78,.01);
 const seam=paint(0x413e4d,.63,.08);
 const leather=paint(0xf5efdf,.48,.07,.148);
 const ivory=paint(0xfff9ef,.71,.01,.211);
 const shadow=paint(0xc9c1c5,.58,.04);
 const purple=paint(0x6818c1,.72,.02,.156);
-const lilac=paint(0x9d61ff,.58,.06,.223);
+const lilac=paint(0xb98eff,.42,.14,.42);
 const plum=paint(0x3a1579,.65,.04,.27);
 const denim=paint(0x242331,.83,.02,.112);
 const pocket=paint(0x33323e,.76,.03,.086);
@@ -366,7 +366,7 @@ function waistLoop(r,hips) {
 }
 
 function insignia(r,chest,rows,front) {
-  const size=front?.057:.145;
+  const size=front?.057:.159;
   const cx=front?-.149:0, cy=front?.257:.097;
   function point(x,y,lift=.005) {
     x=cx+x*size; y=cy+y*size;
@@ -377,11 +377,11 @@ function insignia(r,chest,rows,front) {
     const z=(front?-1:1)*(sqrt(Math.max(0,1-(x/width)**2))*depth+lift);
     return [x,y,z];
   }
-  for(const [mat,radius,spread,lift] of [[purple,1.023,.137,.006],[lilac,.961,.109,.008],
-    [flare,.686,.064,.01],[ivory,.523,.044,.012]]) {
+  for(const [mat,radius,spread,lift] of [[purple,1.023,.218,.006],[lilac,.961,.157,.008],
+    [flare,.723,.098,.01],[ivory,.574,.057,.012]]) {
     r.patch(chest,mat,16,5,(u,t,i)=>{
       const a=u*TAU;
-      const d=(i%2?spread:radius)*t;
+      const d=(i%2?spread:radius*(i%4?.79:1))*t;
       return point(d*sin(a),d*cos(a),lift);
     },front);
   }
@@ -408,8 +408,8 @@ function aura(r,{s,id,hand}) {
     const n=r.low?8:14;
     for(let j=0;j<=n;j++) {
       const t=j/n,a=TAU*(t*.613+i/3);
-      const radius=.023+.038*t;
-      const w=.003*Math.max(.026,sin(PI*t));
+      const radius=.023+.054*t;
+      const w=.0043*Math.max(.026,sin(PI*t));
       path.push([.011*(t-.5),radius*sin(a),radius*cos(a),w,w*.7]);
     }
     r.stroke(core,i===0?flare:glow,path,[1,0,0],4);
@@ -432,7 +432,7 @@ export function createPsy(r) {
     highTops(r,limb);
     hands.push(aura(r,limb));
   }
-  return r.build(({time,speed,turn,pitch,hit,boost,takeoff,reduced})=>{
+  return r.build(({time,speed,turn,pitch,hit,boost,takeoff,reduced},power)=>{
     const fly=smooth(takeoff);
     const energy=clamp(speed/261);
     const wind=clamp(fly*.586+energy*.371+boost*.17);
@@ -455,11 +455,11 @@ export function createPsy(r) {
       // His right hand leads the lift, while his left arm trails behind.
       arm.rotation.set(.071-.741*wind+reach*(.29+1.131*fly+.491*wake)
         -.211*boost+.242*impact,-.144*s-turn*.199,
-        s*(.311+(.192+.251*reach)*fly+.231*wake+.199*turn*s+sideLift),'YXZ');
-      fore.rotation.set(.302+reach*(.379+.149*fly)+.089*wave+impact*.19,-.321*s,s*.178);
+        s*(.311+(.192+.251*reach)*fly+.231*wake+.199*turn*s+sideLift+.46*power),'YXZ');
+      fore.rotation.set(.302+reach*(.379+.149*fly-.32*power)+.089*wave+impact*.19,-.321*s,s*.178);
       hand.rotation.set(-.159+.125*wave+.177*pitch,-s*(.693+.137*wave+.147*reach),.184*s);
       hands[i].rotation.x=s*time*4.11*motion;
-      hands[i].scale.setScalar(.831+.209*fly+.148*boost+sideLift);
+      hands[i].scale.setScalar(.831+.209*fly+.148*boost+sideLift+power*(.56+.23*reach));
       thigh.rotation.set(.135+s*(.167+.319*fly)+reach*.294*fly+wave*.063*s+.269*wake,
         -.091*s,s*(.074+.067*wind)+turn*.097);
       shin.rotation.set(-.177-reach*(.27+.308*fly)-.267*wake-impact*.31+sideLift,0,0);

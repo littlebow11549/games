@@ -35,8 +35,15 @@ function sculpt(seed,quality){
   g.setAttribute('position',new T.Float32BufferAttribute(p,3));
   g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
   g.setIndex(idx);
-  let shape=g.toNonIndexed();g.dispose();
+  // Share lighting across the low-poly outline. Retain a fraction of the
+  // plane normal for the ledges so each shelf catches a distinct highlight.
+  g.computeVertexNormals();
+  const shape=g.toNonIndexed();g.dispose();
+  const smooth=shape.attributes.normal.array.slice();
   shape.computeVertexNormals();
+  const flat=shape.attributes.normal.array;
+  for(let i=0;i<flat.length;i++)flat[i]=.28*flat[i]+.72*smooth[i];
+  shape.normalizeNormals();
   return shape;
 }
 
@@ -53,14 +60,17 @@ function sandstone(map){
     float m=texture2D(pattern,uvRock).g;
     float crust=texture2D(pattern,vec2(vRock.x*vRock.y*.0000011,vRock.z*.00051)).b;
     float grit=texture2D(pattern,uvRock*4.).r;
-    float fold=sin(vRock.y*.78+m*2.41+crust*1.5);
+    float stratum=vRock.y*.37+vRock.z*.009+m*3.15+crust*1.7;
+    float fold=sin(stratum)*(1.-smoothstep(.32,2.4,fwidth(stratum)));
+    float beds=smoothstep(.36,.68,m*.74+crust*.26+.19*sin(stratum*.22));
+    diffuseColor.rgb*=mix(vec3(.52,.36,.43),vec3(1.13,1.08,.91),beds);
     float sunHaze=pow(max(dot(normalize(vRock-cameraPosition),normalize(vec3(-.35,.14,-.92))),0.),6.);
     float sandFog=1.-exp(-length(vRock-cameraPosition)*(.00052+sunHaze*.00031));
     float facing=normalize(cross(dFdx(vRock),dFdy(vRock))).y;
     diffuseColor.rgb*=.72+.36*m+.20*crust+grit*.08+.09*fold-.28*smoothstep(.83,.97,fold);
     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.89,.46,.22),smoothstep(.36,.99,facing)*.65);
     `).replace('#include <opaque_fragment>',`
-      outgoingLight=mix(outgoingLight,vec3(.44,.238,.147)+vec3(.52,.38,.27)*sunHaze,sandFog*.73);
+      outgoingLight=mix(outgoingLight,vec3(.44,.238,.147)+vec3(.52,.38,.27)*sunHaze,sandFog*.62);
       #include <opaque_fragment>
     `);
   };

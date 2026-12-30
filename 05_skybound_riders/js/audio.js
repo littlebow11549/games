@@ -1,4 +1,4 @@
-import {airMix} from './soar.js?v=r5';
+import {airMix} from './soar.js?v=r51';
 import {slipstream} from './slipstream.js';
 import {clamp} from './math.js';
 
@@ -137,12 +137,13 @@ export class AudioBus{
     const s=this.sweep.bind(this);
     switch(event){
       case 'ui':s(860,389,.085,.045);break;
+      case 'skill':s(pitch*.32,pitch*1.65,.39,.09,0,colors[this.id][2]);break;
       case 'launch':s(pitch*.26,pitch*.91,.93,.062,0,colors[this.id][2]);break;
       case 'boost':s(pitch*.32,pitch*1.24,.48,.084,0,colors[this.id][2]);break;
       case 'hit':s(135,25,.35,.24,0,'triangle');s(680,32,.15,.074,0,'sawtooth');break;
       case 'blocked':s(1424,315,.28,.125,0,'triangle');break;
       case 'warning':s(952,729,.17,.129);s(961,787,.12,.107,.15);break;
-      case 'gate':case 'arrival':s(329,1160,.32,.17,0,'triangle');break;
+      case 'seal':case 'gate':case 'arrival':s(329,1160,.32,.17,0,'triangle');break;
       case 'collect':s(key==='slow'?1310:640,key==='slow'?300:1610,.28,.151,0,'triangle');break;
       case 'sonic':{
         if(!this.samples.boom){s(124,19,.54,.27,0,'triangle');return;}

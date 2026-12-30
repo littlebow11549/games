@@ -1,13 +1,13 @@
 import { Vector3 } from '../../vendor/three/three.module.js';
-import { paint, sides, smooth, clamp, TAU } from './rig.js';
-import { human } from './anatomy.js';
-import { hairGold, flowChain, smoothPath } from './hair.js';
-import { longHair, ribbon, waveChain } from './regalia.js';
-import { wings } from './feathers.js';
+import { paint, sides, smooth, clamp, TAU } from './rig.js?v=r51';
+import { human } from './anatomy.js?v=r51';
+import { hairGold, flowChain, smoothPath } from './hair.js?v=r51';
+import { longHair, ribbon, waveChain } from './regalia.js?v=r51';
+import { wings } from './feathers.js?v=r51';
 
 const {sin,cos,PI,abs}=Math;
 const blush=paint(0xffdcce,.71,0,.23);
-const silk=paint(0xffeee0,.65,0,.26);
+const silk=paint(0xffe3d6,.56,0,.21);
 const satin=paint(0xfff8ec,.53,0,.32);
 const pearl=paint(0xfff8e9,.28,.17,.31);
 const gold=paint(0xe6af65,.35,.41,.23);
@@ -142,11 +142,11 @@ function skirts(r,hips) {
     const ry=(.114+.169*spread+.07*t*t+offset)*gathering;
     const fold=t*(1+.036*cos(angle)+.017*wave);
     const [x,y,z,,,shade,b,w,first]=control(length*fold,rx*sin(angle),ry*cos(angle),
-      0,0,.856+.089*wave+.021*sin(41*angle));
+      0,0,.8+.142*wave+.035*sin(41*angle));
     return [x,y,z,shade,b,w,first];
   }
   r.patch(a,silk,cols,rows,(u,t)=>pleat(u,t),true);
-  r.patch(a,gold,cols,1,(u,t)=>pleat(u,.979+.006*t,.0033),true);
+  r.patch(a,gold,cols,1,(u,t)=>pleat(u,.973+.012*t,.0033),true);
   for(const s of sides) {
     // Each overlapping layer has its own hemline and embroidered border.
     const panel=(u,t,offset=0)=>{
@@ -156,7 +156,7 @@ function skirts(r,hips) {
         offset+.006+.022*t+.023*t*sin(12*v+3*t));
     };
     r.patch(a,satin,cols/2,rows,(u,t)=>panel(u,t),s>0);
-    r.patch(a,gold,cols/2,1,(u,t)=>panel(u,.976+t*.011,.003),s>0);
+    r.patch(a,gold,cols/2,1,(u,t)=>panel(u,.972+t*.015,.003),s>0);
     r.patch(a,gold,1,rows,(u,t)=>panel(.116+u*.007+.017*sin(12*t),t,.004),s>0);
     if (!r.low) {
       for(let i=0;i<6;i++) {
@@ -212,7 +212,7 @@ export function createAngel(r) {
   const flap=wings(r,h);
   const veils=drapes(r,h,skirt);
   const anchor=new Vector3();
-  return r.build(({time,speed,turn,pitch,hit,boost,takeoff,reduced})=>{
+  return r.build(({time,speed,turn,pitch,hit,boost,takeoff,reduced},power)=>{
     const fly=smooth(takeoff);
     const wind=clamp(fly*.57+clamp(speed/244)*.346+boost*.18);
     const open=smooth(clamp(takeoff*1.21));
@@ -221,19 +221,19 @@ export function createAngel(r) {
     const motion=reduced?.17:1;
     const breath=.034*sin(time*1.94)*motion;
     const step=sin(time*2.13)*motion;
-    const tilt=-.018-.302*fly-.263*boost-.084*dive+.131*impact;
+    const tilt=-.018-.302*fly-.263*boost+.21*power-.084*dive+.131*impact;
     hips.position.set(.027*turn,-.037+breath+.059*fly-.041*impact,0);
     hips.rotation.set(tilt,-turn*.114,-turn*.117+impact*.094,'YXZ');
     chest.rotation.set(-.079*wind+.041*pitch-.12*impact+breath*.56,-turn*.113,
       -.079*turn+.051*impact);
     head.rotation.set(-tilt*.751+.018+.06*pitch-.15*impact,
       -turn*.237+.048*sin(time*1.21),turn*.134+.073*cos(time*.936),'YXZ');
-    flap(time,turn,pitch,boost,wind,open,impact,reduced);
+    flap(time,turn,pitch,boost,wind,open,impact,reduced,power);
     for(let i=0;i<limbs.length;i++) {
       const {s,arm,fore,hand,thigh,shin,foot}=limbs[i];
       const glide=open*(1-boost*.49-dive*.29);
       arm.rotation.set(-.111-.359*wind-.116*boost+impact*.311,
-        -.074*s-turn*.227,s*(.417+.562*glide+.057*step)+turn*.187,'YXZ');
+        -.074*s-turn*.227,s*(.417+.562*glide+.057*step+.46*power)+turn*.187,'YXZ');
       fore.rotation.set(.183+.101*glide+.171*impact,.333*s,s*.091);
       hand.rotation.set(-.146-.111*glide+.101*step,-s*.184,s*.137+turn*.122);
       thigh.rotation.set(.089-.16*wind-s*(.079+.068*fly)+step*.042*s,

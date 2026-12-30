@@ -1,29 +1,64 @@
 import * as T from '../../vendor/three/three.module.js';
 import {globals,finish} from './materials.js';
+import {noise} from './profiles.js';
 
-// A single moving mesh uses 32, 64, 128, 256 and 512 metre nested grids. At
+// A single moving mesh uses nested grids at 32 to 1,024 metre spacing. At
 // transitions the odd edge samples are constrained to the coarser segment.
 const vertex=`
 #include <fog_pars_vertex>
 #include <clipping_planes_pars_vertex>
 uniform sampler2D relief;
 uniform vec2 snapped;
+uniform vec3 sun;
 attribute vec2 joint;
 varying vec3 vPos,grad;
+varying vec4 veil;
 float sampleH(vec2 p){
   return texture2D(relief,(p*(1./32.)+512.5)/1025.).r;
 }
 void main(){
-  vec2 p=snapped+position.xz;
-  float h=(sampleH(p+joint)+sampleH(p-joint))*.5;
-  vPos=vec3(p.x,h,p.y);
-  grad=normalize(vec3(sampleH(p-vec2(32,0))-sampleH(p+vec2(32,0)),64.,sampleH(p-vec2(0,32))-sampleH(p+vec2(0,32))));
+  // Extra silhouettes represent ridges beyond the playable valley. A small
+  // parallax keeps all three layers inside the far clip even at map edges.
+  bool backdrop=joint.x<0.;
+  if(backdrop){
+    vPos=position+vec3(cameraPosition.x*.8,0.,cameraPosition.z*.8);
+    grad=vec3(0.,1.,0.);
+  }else{
+    vec2 p=snapped+position.xz;
+    float h=(sampleH(p+joint)+sampleH(p-joint))*.5;
+    vPos=vec3(p.x,h,p.y);
+    grad=normalize(vec3(sampleH(p-vec2(32,0))-sampleH(p+vec2(32,0)),64.,sampleH(p-vec2(0,32))-sampleH(p+vec2(0,32))));
+  }
+  // Colour the air column per vertex. Longer paths through the basin catch
+  // amber backlight, while the opposite slopes stay in violet skylight.
+  vec2 ray=vPos.xz-cameraPosition.xz;
+  float range=length(ray);
+  float takeOver=smoothstep(4100.,9300.,range);
+  veil=vec4(0.);
+  if(takeOver>0.){
+    float az=dot(ray/range,sun.xz);
+    float glow=smoothstep(.31,1.,az);
+    float core=smoothstep(.89,1.,az);
+    float depth=smoothstep(5400.,24700.,range);
+    float basin=1.-smoothstep(90.,850.,vPos.y);
+    float air=.36*depth+.147*basin+.13*smoothstep(4100.,16800.,range);
+    if(backdrop)air=.36+.224*(-joint.x-1.)+.15*basin;
+    vec3 cool=mix(vec3(.070,.071,.146),vec3(.39,.265,.40),air);
+    vec3 rose=mix(vec3(.117,.070,.119),vec3(.93,.32,.217),air);
+    vec3 gold=vec3(.79,.458,.134)*(.08+.92*air*air);
+    veil.rgb=mix(cool,rose,glow)+gold*core;
+    veil.a=backdrop?2.:takeOver*(.62+.35*depth+.12*basin);
+  }
   vec4 mvPosition=viewMatrix*vec4(vPos,1.);
   gl_Position=projectionMatrix*mvPosition;
+  // Keep the sea plane from winning equal depth at the far estuary.
+  // At a 0.22 m near plane the last few metres of relief can round to
+  // the same 24-bit value as water. River fragments still discard below.
+  gl_Position.z-=gl_Position.w*3.58e-7*smoothstep(10500.,14500.,range);
   #include <clipping_planes_vertex>
   #include <fog_vertex>
   #ifdef USE_FOG
-    vFogDepth*=mix(1.13,.77,smoothstep(110.,830.,vPos.y));
+    vFogDepth*=mix(1.13,.77,smoothstep(110.,830.,vPos.y))*(1.-takeOver);
   #endif
 }`;
 const fragment=`
@@ -31,10 +66,10 @@ const fragment=`
 #include <clipping_planes_pars_fragment>
 uniform sampler2D cover,skyline,streetDetail;
 varying vec3 vPos,grad;
+varying vec4 veil;
 ${globals}
 float grain(vec2 v){return texture2D(panes,v).a;}
-void main(){
-  #include <clipping_planes_fragment>
+vec3 landColor(){
   vec2 p=vPos.xz;
   float dist=length(cameraPosition-vPos);
   vec2 map=texture2D(cover,p/24576.+.5).rg;
@@ -101,26 +136,60 @@ void main(){
   float mist=smoothstep(790.,9300.,dist)*.22*(1.-smoothstep(400.,990.,vPos.y));
   c=mix(c,vec3(.221,.203,.239),mist);
   if(map.r<.126)c=vec3(.068,.131,.169);
-  gl_FragColor=vec4(c,1.);
+  return mix(c,veil.rgb,min(1.,veil.a));
+}
+void main(){
+  #include <clipping_planes_fragment>
+  vec3 terrain=veil.rgb;
+  if(veil.a<1.5)terrain=landColor();
+  gl_FragColor=vec4(terrain,1.);
   ${finish}
 }`;
 
+// Three overlapping contours beyond the survey. Keep a low opening in the
+// northwest at the Tamsui estuary. The close, traversable ridges still use
+// the original height field. No new textures, draw calls or collision data.
+function distantRanges(positions,joints,indices){
+  const sides=768;
+  for(let layer=0;layer<3;layer++){
+    const start=positions.length/3;
+    const radius=16700+layer*3250;
+    for(let i=0;i<sides;i++){
+      const angle=i*2*Math.PI/sides,x=Math.sin(angle),z=-Math.cos(angle);
+      const ripple=(f,k)=>noise(x*f,z*f,73*layer+k)-.5;
+      const inlet=Math.max(0,-x*.65-z*.76);
+      const hills=.63*ripple(5,1)+.32*ripple(14,2)+.18*ripple(38,3)+.092*ripple(98,4)+.041*ripple(240,5);
+      const h=(880+layer*405)*(1-.52*inlet**6+hills);
+      positions.push(x*radius,-360,z*radius,x*radius,Math.max(105,h),z*radius);
+      joints.push(-1-layer,0,-1-layer,0);
+      const a=start+2*i,b=start+2*((i+1)%sides);
+      indices.push(a,b,a+1,a+1,b,b+1);
+    }
+  }
+}
+
 export function mappedTerrain(ctx){
   const {root,field,mat,quality}=ctx;
-  const n=quality==='low'?48:64,offset=n/2;
+  const low=quality==='low';
   const positions=[],indices=[],joints=[];
-  for(let level=0;level<(quality==='low'?6:5);level++){
+  let inner=0;
+  for(let level=0;level<(low?6:5);level++){
+    // Keep the basin rim on the finer grid instead of interpolating across
+    // kilometre-wide triangles. Match the previous ring at the inner seam.
+    const n=low?(level===4?64:48):(level===4?80:64),offset=n/2;
     const base=positions.length/3;
     const step=field.pitch<<level;
     for(let z=-offset;z<=offset;z++)for(let x=-offset;x<=offset;x++){
       positions.push(x*step,0,z*step);
       joints.push(Math.abs(z)===offset&&x%2?step:0,Math.abs(x)===offset&&z%2?step:0);
       if(z===offset||x===offset)continue;
-      if(level>0&&Math.abs(x+.5)<offset/2&&Math.abs(z+.5)<offset/2)continue;
+      if(Math.abs(x+.5)<inner&&Math.abs(z+.5)<inner)continue;
       const a=base+(z+offset)*(n+1)+x+offset;
       indices.push(a,a+n+1,a+n+2,a,a+n+2,a+1);
     }
+    inner=offset/2;
   }
+  distantRanges(positions,joints,indices);
   const relief=new T.DataTexture(field.heights,field.side,field.side,T.RedFormat,T.FloatType);
   relief.needsUpdate=true;
   const streetDetail=new T.DataTexture(field.walks,4096,4096,T.RedFormat);
@@ -133,7 +202,8 @@ export function mappedTerrain(ctx){
   g.setAttribute('joint',new T.Float32BufferAttribute(joints,2));
   g.setIndex(indices);
   const mesh=new T.Mesh(g,material);
-  mesh.name='Taipei basin · continuous terrain';mesh.frustumCulled=false;
+  // Shade terrain only after foreground structures have populated depth.
+  mesh.renderOrder=40;mesh.name='Taipei basin · continuous terrain';mesh.frustumCulled=false;
   root.add(mesh);
   return {
     update(x,z){snapped.set(Math.round(x/128)*128,Math.round(z/128)*128);},

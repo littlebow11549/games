@@ -1,8 +1,8 @@
 import * as T from '../../vendor/three/three.module.js';
-import { paint, sides, smooth, clamp } from './rig.js';
-import { human, reach, lockRotation, ink, carbon, steel, silver, gold } from './anatomy.js';
-import { hairDark, sweptHair } from './hair.js';
-import { bike, cyan, yellow, graphite, grips } from './turbines.js';
+import { paint, sides, smooth, clamp } from './rig.js?v=r51';
+import { human, reach, lockRotation, ink, carbon, steel, silver, gold } from './anatomy.js?v=r51';
+import { hairDark, sweptHair } from './hair.js?v=r51';
+import { bike, cyan, yellow, graphite, grips } from './turbines.js?v=r51';
 
 const { cos,sin } = Math;
 const leather = paint(0x272631,.61,.07);
@@ -198,7 +198,7 @@ export function createPilot(r) {
   const handGoals = sides.map(s => new T.Quaternion().setFromRotationMatrix(
     new T.Matrix4().set(0,0,s,0, s,0,0,0, 0,1,0,0, 0,0,0,1)
   ));
-  return r.build(({time,turn,pitch,speed,boost,hit,takeoff,reduced}) => {
+  return r.build(({time,turn,pitch,speed,boost,hit,takeoff,reduced},power) => {
     const fly=smooth(takeoff);
     const impact=hit*(reduced?.33:1);
     const energy=clamp(speed/220);
@@ -207,8 +207,8 @@ export function createPilot(r) {
     // rider braces forward on impact at low speed, then recoils in cruise.
     const brace=.134*Math.abs(turn)+.108*impact;
     const lean=.49+.37*fly+energy*.16+boost*.155-pitch*.102*fly+breath
-      +brace*(1-fly)-impact*.052*fly;
-    vehicle.animate(time,turn,pitch,speed,boost,impact,fly,reduced);
+      +brace*(1-fly)-impact*.052*fly+.098*power;
+    vehicle.animate(time,turn,pitch,speed,boost,impact,fly,reduced,power);
     hips.position.set(0,.211+.013*boost+.012*impact,.318+.022*impact);
     chest.rotation.set(-lean,-turn*.14,-turn*.28+impact*.11,'YXZ');
     head.rotation.set(lean*.89-.15+pitch*.16-impact*.22,

@@ -117,7 +117,7 @@ let current=0,filter='all';
 // 只有讀得懂 lang 的站內遊戲才帶參數
 const READS_LANG=['05_skybound_riders','01_memory_crash/crew','02_brave_guy','03_endless_war','04_idle_party'];
 function href(g){
- if(flightSample&&g.id==='skybound-riders')return g.folder+'/?map=streets&from=game-center&lang='+language;
+ if(flightSample&&g.id==='skybound-riders')return g.folder+'/?map=streets&from=game-center&v=r51&lang='+language;
  return g.url?g.url+'?from=game-center&lang='+(language==='zh-Hant'?'zh':'en')+'&hub_lang='+language:g.folder+'/'+(READS_LANG.includes(g.folder)?'?from=game-center&lang='+language:'');}
 function logoSrc(g){
  if(flightSample && g.id==='skybound-riders')return trialPic+'logo_'+SUFFIX[language]+'.webp';

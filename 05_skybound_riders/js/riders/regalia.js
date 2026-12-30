@@ -1,14 +1,14 @@
 // Garments are articulated in continuous, weighted panels. A short chain
 // carries each hem and its trim together, avoiding frame-to-frame lag.
-import { paint, sides, TAU } from './rig.js';
-import { gold } from './anatomy.js';
-import { flowChain, hairline, hairDark, hairGold, smoothPath } from './hair.js';
+import { paint, sides, TAU } from './rig.js?v=r51';
+import { gold } from './anatomy.js?v=r51';
+import { flowChain, hairline, hairDark, hairGold, smoothPath } from './hair.js?v=r51';
 
 const { sin,cos,PI } = Math;
 export const snow = paint(0xf2f7ff,.6,0,.235);
 export const ocean = paint(0x0c2b5a,.48,.13,.115);
 export const midnight = paint(0x0f162d,.56,.05);
-export const silk = paint(0x315983,.49,.19,.118);
+export const silk = paint(0x276899,.39,.17,.118);
 export const jade = paint(0x10dccf,.23,.25,.73);
 export const brass = paint(0xc08237,.32,.68);
 
@@ -23,7 +23,7 @@ export function ribbon(r,chain,{material,trim,shape,folds=3,wave=.017,design=tru
     const rise = wave*sin(p) * (.45+t*.63);
     const z = len * length;
     const [px,py,pz,,,tone,second,w,first] = control(z,x+q*width,
-      y+rise+q*drop+yOffset,0,0,.87+.18*cos(p+.39));
+      y+rise+q*drop+yOffset,0,0,.8+.28*cos(p+.39)+.07*t);
     return [px,py,pz,tone,second,w,first];
   }
   r.patch(a,material,cols,rows,panelPoint,true);

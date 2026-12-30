@@ -1,9 +1,9 @@
-import { Atelier } from './rig.js';
-import { createBlade } from './blade.js';
-import { createAngel } from './angel.js';
-import { createPilot } from './pilot.js';
-import { createPsy } from './psy.js';
-import { createArmor } from './armor.js';
+import { Atelier } from './rig.js?v=r51';
+import { createBlade } from './blade.js?v=r51';
+import { createAngel } from './angel.js?v=r51';
+import { createPilot } from './pilot.js?v=r51';
+import { createPsy } from './psy.js?v=r51';
+import { createArmor } from './armor.js?v=r51';
 
 const sculptors = {
   blade: createBlade, angel: createAngel, pilot: createPilot, psy: createPsy, armor: createArmor

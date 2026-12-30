@@ -10,6 +10,17 @@ function define(lines){
   }
 }
 define(`
+bladeSkill|御劍破空|Sky Splitter|破空の剣
+angelSkill|曦光守護|Dawn Guard|暁の守り
+pilotSkill|雙渦超頻|Twin Burn|ツインブースト
+psySkill|念力引潮|Gravity Tide|念動の渦
+armorSkill|極光震盪|Aurora Pulse|極光波
+bladeTip|瞬間加速，轉向加倍|Surge forward with double agility|瞬時に加速し旋回力が倍増
+angelTip|恢復 40 能量，抵擋一次撞擊|Restore 40 energy and block one hit|エネルギー40回復、衝突を1回防ぐ
+pilotTip|自動衝刺不耗能，煞車可取消|Free boost until you brake or time runs out|消費なしで加速、ブレーキで解除
+psyTip|吸引 200 m 內道具，減緩空中威脅|Attract items within 200 m and slow hazards|200 m 内のアイテムを吸引、飛来物を減速
+armorTip|清除 160 m 內空中威脅|Clear airborne threats within 160 m|160 m 内の飛来物を一掃
+cooldown|冷卻|Cooldown|再使用
 title|天際行者|SKYBOUND RIDERS|スカイバウンド ライダーズ
 center|遊戲中心|Game Center|ゲームセンター
 play|開始遊戲|Start flight|ゲーム開始
@@ -43,6 +54,7 @@ viewKey|切換視角|Switch view|視点切替
 third|第三人稱|Third person|三人称
 head|頭後近景|Close chase|近接追従
 first|第一人稱|First person|一人称
+skillHelp|按 F 或輕點右側技能鍵，倒數結束後可再次施放。|Press F or tap the skill on the right. Use it again when the countdown ends.|F キーまたは右のスキルボタンで発動。カウント終了後に再使用できます。
 viewHelp|點鏡頭或按 V 在第一人稱與第三人稱之間切換。可在設定選擇頭後近景。|Tap the camera or press V to switch between first and third person. Close chase is available in Settings.|カメラボタンか V で、一人称と三人称を切り替えます。近接追従は設定で選べます。
 motion|降低動態效果|Reduce motion|動きを抑える
 audio|音效|Sound effects|効果音
@@ -60,6 +72,34 @@ race|競速挑戰|Time trial|タイムアタック
 mission|任務模式|Mission|ミッション
 survive|生存模式|Survival|サバイバル
 rank|排行榜|Leaderboard|ランキング
+seal|飛行徽章|Flight seal|飛行バッジ
+sealWon|獲得徽章|Seal earned|バッジ獲得
+taipeiRun|信義天際線|Xinyi Skyline|信義スカイライン
+shanghaiRun|黃浦江大迴旋|Huangpu Bend|黄浦江の大カーブ
+tokyoRun|雙塔穿雲|Twin Towers|双塔の雲路
+hollywoodRun|山城落日|Sunset Ridge|夕暮れの尾根
+dunesRun|越沙脊|Dune Run|砂丘越え
+groveRun|緋林遊弋|Canopy Run|紅葉の森
+cascadeRun|雲瀑飛躍|Falls Ascent|滝登り
+frostRun|冰河速降|Glacier Drop|氷河滑降
+canyonRun|赤岩髮夾彎|Red Hairpin|赤岩の急カーブ
+islesRun|跳島飛航|Island Hop|島巡り
+shoreRun|海岬追風|Cape Chase|岬の風
+optional|自由挑戰|Optional|自由課題
+basinFeat|離地 500 m 以上飛行 6 秒|Fly 500 m above ground for 6 s|対地高度 500 m 以上で 6 秒飛行
+xinyiFeat|以每秒 42 m 以上俯衝 2 秒|Dive faster than 42 m/s for 2 s|秒速 42 m を超えて 2 秒急降下
+tamsuiFeat|在 18 m 以下掠水 3 秒|Skim below 18 m for 3 s|水上 18 m 未満で 3 秒飛行
+shanghaiFeat|維持時速 720 km 以上 3 秒|Hold 720 km/h for 3 s|時速 720 km 以上を 3 秒維持
+tokyoFeat|以每秒 30 m 以上爬升 4 秒|Climb at 30 m/s for 4 s|秒速 30 m 以上で 4 秒上昇
+hollywoodFeat|保持大幅傾身轉彎 3 秒|Hold a steep bank for 3 s|大きく傾けて 3 秒旋回
+dunesFeat|離地 40 m 內，以時速 360 km 飛 3 秒|Stay below 40 m at 360 km/h for 3 s|高度 40 m 未満、時速 360 km 以上で 3 秒
+groveFeat|不衝刺，離地 55 m 內滑翔 4 秒|Glide below 55 m for 4 s without boost|加速せず高度 55 m 未満で 4 秒滑空
+cascadeFeat|以每秒 50 m 以上躍升 2 秒|Rise at 50 m/s for 2 s|秒速 50 m 以上で 2 秒上昇
+frostFeat|離地 650 m 以上飛行 5 秒|Stay 650 m above ground for 5 s|対地高度 650 m 以上を 5 秒維持
+canyonFeat|離地 220 m 內持續轉彎 3 秒|Turn steadily below 220 m for 3 s|高度 220 m 未満で 3 秒旋回
+islesFeat|低於海拔 35 m 飛行 4 秒|Fly below 35 m above sea level for 4 s|海抜 35 m 未満で 4 秒飛行
+shoreFeat|離地 140 m 內衝刺 3 秒|Boost below 140 m for 3 s|高度 140 m 未満で 3 秒ブースト
+sealHelp|自由挑戰需以時速 108 km 以上連續飛行，碰撞會重算。|Fly at 108 km/h or faster for a seal. Hits reset progress.|バッジには時速 108 km 以上が必要です。衝突で進捗がリセットされます。
 freeDesc|穿梭城市與山海，自由探索。|Chart your own course through cities and wilderness.|街や山、海を自由に飛び回ろう。
 raceDesc|依序穿越 8 座光環，挑戰最快紀錄。|Pass through 8 gates in order. Beat your best time.|8 つのリングを順番にくぐり、最速記録に挑戦。
 missionDesc|90 秒內收集 5 個道具並突破音障。|Collect 5 items and break Mach 1 within 90 seconds.|90 秒以内にアイテムを 5 個集め、音速を突破。

@@ -151,6 +151,18 @@ void main(){
  col+=shine*glint*reach*(1.-shadow)*2.2;
  #endif
  col=mix(col,sky,1.-exp(-dist*dist*haze*haze*.82));
+ #ifdef TAMSUI
+ // Let the river mouth meet the same rose haze as the distant basin.
+ if(dist>4100.){
+   float az=dot(normalize(d.xz),sun.xz);
+   float air=.147+.36*smoothstep(5400.,24700.,dist)+.13*smoothstep(4100.,16800.,dist);
+   vec3 cool=mix(vec3(.070,.071,.146),vec3(.39,.265,.40),air);
+   vec3 rose=mix(vec3(.117,.070,.119),vec3(.93,.32,.217),air);
+   vec3 gold=vec3(.79,.458,.134)*(.08+.92*air*air);
+   vec3 veil=mix(cool,rose,smoothstep(.31,1.,az))+gold*smoothstep(.89,1.,az);
+   col=mix(col,veil,smoothstep(4100.,10200.,dist));
+ }
+ #endif
  gl_FragColor=vec4(col,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
@@ -181,6 +193,7 @@ export function makeOcean(scene,map,sky,quality,world){
   }));
   plane.rotation.x=-Math.PI/2;
   plane.name='water';
+  if(mapped)plane.renderOrder=50;
   plane.frustumCulled=false;
   scene.add(plane);
   const mirror=new T.PerspectiveCamera();

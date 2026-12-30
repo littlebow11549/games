@@ -2,7 +2,7 @@
 // individually along the wrist. Folded quills lie down the back; the spread
 // sweeps from leading edge to tips on launch and reverses in a dive.
 import { Vector3 } from '../../vendor/three/three.module.js';
-import { paint, sides, clamp, smooth } from './rig.js';
+import { paint, sides, clamp, smooth } from './rig.js?v=r51';
 
 const { sin,cos,PI }=Math;
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -11,7 +11,7 @@ const ivory=paint(0xfff9eb,.69,.03,.38);
 const pearl=paint(0xfffcef,.63,.01,.31);
 const linen=paint(0xfff9ee,.58,.03,.42);
 const down=paint(0xf5ede6,.66,.02,.31);
-const primaries=paint(0xe9e5ea,.64,.02,.264);
+const primaries=paint(0xe0deef,.64,.02,.19);
 const highlight=paint(0xfff4cc,.49,.16,.51);
 const trim=paint(0xffecc2,.48,.06,.16);
 
@@ -26,12 +26,15 @@ function plume(r,bone,s,i,mat,x0,y0,z0,length,width,curve,center,detail) {
     const tip = Math.max(0,1-t*t)**(detail ? .74 : .46);
     const bulge = (.28+.91*sin(PI*(.065+.685*t)**.86))*tip;
     const split=r.low||t<.5 ? 0 : .073*width*bulge*q*sin(17*t+i*.74);
-    const thickness=.157*width*(1-t*t);
-    const arch=sin(a)*width*.21;
+    const thickness=.203*width*(1-t*t);
+    const arch=sin(a)*width*.27;
     const x=x0+curve*t*t+(q*.96-.08)*width*bulge+split;
     const y=y0+arch-(q*q+.18*q)*thickness-.036*t*t-.035*t*t*t*width;
     const z=z0+t*length-.079*width*Math.abs(q)*sin(a);
-    const value=(.62+.43*t+.08*cos(i*2.17))*(1-.36*q*q);
+    // Layered occlusion at the roots and a soft ridge along the shaft
+    // survive the mobile mesh even where individual barbs are subpixel.
+    const ridge=1-Math.abs(q);
+    const value=(.45+.53*t+.09*cos(i*2.17))*(1-.5*q*q+.21*ridge**4);
     return [x*s,y,z,value];
   }
   r.patch(bone,mat,cols,n,point,s>0);
@@ -58,8 +61,8 @@ function plume(r,bone,s,i,mat,x0,y0,z0,length,width,curve,center,detail) {
 
 function feathers(r,bone,s,i,p) {
   const outer = p>.69;
-  const curl = .011 + .172*p*p;
-  const size = .923+.571*p-.064*sin(PI*p)+.049*sin(i*3.4);
+  const curl = .011 + .218*p*p;
+  const size = .923+.621*p-.083*sin(PI*p)+.075*sin(i*3.4);
   const width = (.179+.095*p)*(r.low?1.29:1);
   let height= .015*sin(i*2.34);
   // Primary and secondary flight feathers.
@@ -126,10 +129,10 @@ function wing(r,base,s) {
 export function wings(r,h) {
   const wings=sides.map(s=>wing(r,r.base,s));
   const pivot=new Vector3();
-  return (time,turn,pitch,boost,wind,open,impact,reduced)=>{
+  return (time,turn,pitch,boost,wind,open,impact,reduced,power)=>{
     const wave = reduced ? .14 : 1;
     const dive=clamp(-pitch)*wind;
-    const fold=clamp(1-open+dive*.51+boost*.18);
+    const fold=clamp(1-open+(dive*.51+boost*.18)*(1-power));
     const stroke=sin(time*2.34)*(1-.76*wind)*wave+.056*sin(time*1.89)*wave;
     for(const {s,root,bones} of wings) {
       pivot.set(s*.137,.301,.073)
@@ -143,12 +146,12 @@ export function wings(r,h) {
         const p=i/(bones.length-1), bone=bones[i];
         const lift=smooth(clamp((open-.23*p)/.77));
         const sweep=mix(1,fold,lift);
-        const spread=.139+1.647*p;
+        const spread=.139+(1.647+.21*power)*p;
         const bank=turn*s;
         const dip=wave*.028*sin(time*5.29-p*2.7);
         bone.position.set(
           s*mix(spread,.112+.249*p,sweep),
-          mix(.051+.497*sin(2.4*p)+.074*p*p+.111*stroke*p,
+          mix(.051+.497*sin(2.4*p)+.074*p*p+.111*stroke*p+.37*power*p*p,
             .023+.346*sin(2.34*p),sweep)+dip*p,
           mix(.014-.252*sin(3.31*p)+p*.083,.096+.16*p,sweep)+p*bank*.066
         );

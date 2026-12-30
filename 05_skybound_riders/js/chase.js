@@ -22,7 +22,13 @@ export class Chase {
     const slow=reduced?.25:1;
     const level=smooth(0,1,f.takeoff);
     const speed=smooth(35,390,f.speed);
-    const widen=(f.boost*.65+speed*.35)*slow;
+    // Optical flow is strongest close to surfaces. Ease into the dive and
+    // let the horizon slowly settle as the rider clears a roof or a bridge.
+    const dive=smooth(12,94,-f.vertical);
+    const skim=(1-smooth(9,135,f.alt))*smooth(32,155,f.speed);
+    const wind=reduced?0:clamp(.54*dive+.37*skim+.23*(f.flow?.pass||0));
+    this.wind=this.reset?wind:damp(this.wind,wind,wind>this.wind?4:2.1,dt);
+    const widen=(f.boost*.65+speed*.35)*slow+this.wind*.61;
     const narrow=smooth(1.24,.54,camera.aspect);
     const spread=1+narrow*(.17+.25*clamp((.74-camera.aspect)*3.1));
     // Pull back from the rider as the skyline opens up. Leave head cameras
@@ -32,7 +38,7 @@ export class Chase {
     this.range=this.reset?zoom:damp(this.range,zoom,4.6,dt);
     this.heading+=angleDiff(f.yaw,this.heading)*(1-Math.exp(-dt*(reduced?12:6)));
     this.pitch=damp(this.pitch,f.pitch*(reduced?.66:.79),5.6,dt);
-    this.bank=damp(this.bank,f.roll*.135*slow,4.6,dt);
+    this.bank=damp(this.bank,f.roll*(.135+this.wind*.068)*slow,4.6,dt);
     const yaw=this.heading-(1-level)*.95*slow+(look||0);
     // In a steep Xinyi dive, keep the spire in the chase frame while the
     // pilot looks down. Release this offset as the rider levels out.

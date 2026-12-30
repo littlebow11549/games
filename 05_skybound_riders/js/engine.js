@@ -1,13 +1,13 @@
 import * as T from '../vendor/three/three.module.js';
-import { makeSky } from './sky.js';
-import { makeOcean } from './ocean.js?v=r5';
-import { Chase } from './chase.js?v=r5';
-import { createFx } from './fx.js';
-import { Goals } from './goals.js?v=r5';
-import { Encounters } from './encounters.js';
+import { makeSky } from './sky.js?v=r51';
+import { makeOcean } from './ocean.js?v=r51';
+import { Chase } from './chase.js?v=r51';
+import { createFx } from './fx.js?v=r51';
+import { Goals } from './goals.js?v=r51';
+import { Encounters } from './encounters.js?v=r51';
 import { makeAirspace } from './airspace.js';
-import { Flight } from './flight.js?v=r5';
-import { createRider } from './riders/index.js';
+import { Flight } from './flight.js?v=r51';
+import { createRider } from './riders/index.js?v=r51';
 
 export function createRenderer(canvas){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
@@ -23,21 +23,21 @@ export async function createSession(renderer,options,emit=()=>{}){
   const camera=new T.PerspectiveCamera(60,1,.22,26700);
   const scene=new T.Scene();
   const sky=await makeSky(scene,map,quality);
-  const world=options.streets?await (await import('./cities/geo-city.js?v=r5')).mappedTaipei(quality,seed):
-    map==='wild' ? (await import('./wild/index.js')).createWild(quality,sky,zone) :
-    await (await import('./cities/index.js')).createCity(map,quality,seed,options.soar);
+  const world=options.streets?await (await import('./cities/geo-city.js?v=r51')).mappedTaipei(quality,seed):
+    map==='wild' ? (await import('./wild/index.js?v=r51')).createWild(quality,sky,zone) :
+    await (await import('./cities/index.js?v=r51')).createCity(map,quality,seed,options.soar);
   if(world.ready)await world.ready;
   const ocean=makeOcean(scene,map,sky,quality,world);
   const rider=createRider(id,quality);
   scene.add(world.root,rider.root);
   const immersive=options.soar||options.streets;
-  const arms=immersive?(await import('./riders/view-arms.js?v=r5')).makeViewArms(quality,id):null;
+  const arms=immersive?(await import('./riders/view-arms.js?v=r51')).makeViewArms(quality,id):null;
   if(arms)scene.add(arms.root);
   const fx=createFx(scene,rider,id,quality,world,sky.weather);
   const f=new Flight(id,world,world.spawn,emit);
   const chase=new Chase(camera,f,world);
   if(options.streets&&!options.soar&&options.mode==='free'){
-    const {depart}=await import('./soar.js?v=r5');
+    const {depart}=await import('./soar.js?v=r51');
     depart({f,chase,options,world},options.departure);
   }
   const goals=new Goals(f,world,options,emit);
@@ -50,8 +50,7 @@ export async function createSession(renderer,options,emit=()=>{}){
   function resize(width=innerWidth,height=innerHeight,scale=1){
     ratio=Math.min(devicePixelRatio,quality==='high'?1.75:1.32,
       Math.sqrt(({low:540000,medium:1250000,high:2400000})[quality]/(width*height)))*scale;
-    renderer.setPixelRatio(ratio);
-    renderer.setSize(width,height,false);
+    renderer.setDrawingBufferSize(width,height,ratio);
     camera.aspect=width/height;
     camera.updateProjectionMatrix();
   }
@@ -61,7 +60,7 @@ export async function createSession(renderer,options,emit=()=>{}){
     if(disposed)return;
     renderer.info.reset();
     rider.update({time:f.time,dt,speed:f.speed,turn:f.turn,pitch:f.pitch,boost:f.boost,hit:f.hit,
-      takeoff:f.takeoff,idle:f.takeoff===0,reduced});
+      skill:f.skillTime>0?1:0,takeoff:f.takeoff,idle:f.takeoff===0,reduced});
     chase.update(f,rider.root,dt,reduced,look,options.view);
     world.update({time:f.time,x:f.x,y:f.y,z:f.z,camera,quality,reduced,dt});
     const time=reduced?f.time*.33:f.time;

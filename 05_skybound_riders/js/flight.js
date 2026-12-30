@@ -1,8 +1,12 @@
-import {glide,senseAir,handling} from './soar.js?v=r5';
+import {abilities} from './abilities.js';
+import {glide,senseAir,handling} from './soar.js?v=r51';
 import {craft, items, SONIC} from './config.js';
 import {angleDiff, clamp, damp, mix, smooth} from './math.js';
 
 export const neutral = () => ({turn:0, pitch:0, throttle:0, brake:false, burst:false});
+
+// Keep exact 90 Hz boundaries despite floating-point subtraction.
+const remaining=(time,dt)=>time>dt+1e-9?time-dt:0;
 
 export class Flight {
   constructor(id,world,spawn,emit){
@@ -19,12 +23,26 @@ export class Flight {
       throttle:86, vertical:0, energy:100, dry:false, burn:false, boost:0, boom:0,
       distance:0, peak:0, time:0, takeoff:0, alt:0, hit:0, shieldHit:0, invincible:0,
       collected:0, hits:0, nearMiss:0, effects:{}, recall:0, rebound:0, sonic:false,
+      skillTime:0, skillCooldown:0,
       edge:0, edgeWarning:false, slideSide:0, slideTime:0
     });
     this.alt=this.y-this.ground();
   }
   ground(x=this.x,z=this.z){
     return Math.max(0,this.world.heightAt(x,z));
+  }
+  castSkill(){
+    if(this.takeoff<1||this.skillCooldown>0)return false;
+    const skill=abilities[this.id];
+    this.skillTime=skill.duration;
+    this.skillCooldown=skill.cooldown;
+    if(this.id==='blade')this.speed=Math.max(this.speed,220);
+    if(this.id==='angel'){
+      this.energy=Math.min(100,this.energy+40);
+      this.dry=false;
+    }
+    this.emit('skill',this.id);
+    return true;
   }
   collect(key) {
     this.collected++;
@@ -37,8 +55,10 @@ export class Flight {
   collide(kind){
     if(this.invincible>0 || this.takeoff<1) return;
     this.invincible=1.65;
-    if(this.effects.shield){
-      delete this.effects.shield;
+    const guarded=this.id==='angel'&&this.skillTime>0;
+    if(guarded||this.effects.shield){
+      if(guarded)this.skillTime=0;
+      else delete this.effects.shield;
       this.shieldHit=1;
       this.emit('blocked',kind);
       return;
@@ -69,6 +89,8 @@ export class Flight {
     const parts=Math.max(1,Math.ceil(Math.max(this.speed,Math.abs(this.vertical))*dt/2.25));
     for(let i=0;i<parts;i++)if(this.move(dt/parts)===false)break;
     if(this.flow)senseAir(this,dt);
+    this.skillTime=remaining(this.skillTime,dt);
+    this.skillCooldown=remaining(this.skillCooldown,dt);
     this.peak=Math.max(this.peak,this.speed);
     if(!this.sonic && this.speed>=SONIC) {
       this.sonic=true; this.boom=1;
@@ -78,12 +100,14 @@ export class Flight {
   advanceSpeed(dt,input,st){
     const launch=smooth(.05,.95,this.takeoff);
     if(this.dry && this.energy>20) this.dry=false;
-    const burn=input.burst && !this.dry && this.takeoff>.65 && this.hit<.72;
+    const overdrive=this.id==='pilot'&&this.skillTime>0;
+    if(overdrive&&input.brake)this.skillTime=0;
+    const burn=overdrive?!input.brake:input.burst && !this.dry && this.takeoff>.65 && this.hit<.72;
     if(burn!==this.burn){this.burn=burn;if(burn)this.emit('boost');}
-    if(burn) {
+    if(burn&&!overdrive) {
       this.energy=Math.max(0,this.energy-st.cost*dt);
       if(this.energy===0)this.dry=true;
-    } else this.energy=clamp(this.energy+(this.effects.energy?19:7)*dt,0,100);
+    } else if(!burn)this.energy=clamp(this.energy+(this.effects.energy?19:7)*dt,0,100);
     this.boost=damp(this.boost,(burn || this.effects.turbo)?1:0,burn?5:3.8,dt);
     if(this.flow){glide(this,input,dt);return;}
     if(input.brake) this.throttle=Math.max(0,this.throttle-st.accel*2.25*dt);
@@ -110,7 +134,8 @@ export class Flight {
     const steer=mix(input.turn*enabled+assist,clamp(home*2.5,-1,1),this.edge);
     const response=this.flow && handling[this.id];
     this.turn=damp(this.turn,steer,response?.bank??(this.id==='pilot'?5.6:8.2),dt);
-    this.yaw+=this.turn*st.yaw*speedTurn*(input.brake?1.47:1)*dt;
+    const agility=this.id==='blade'&&this.skillTime>0?2:1;
+    this.yaw+=this.turn*st.yaw*agility*speedTurn*(input.brake?1.47:1)*dt;
     this.track+=angleDiff(this.yaw,this.track)*(1-Math.exp(-dt*(response?.track??(this.id==='pilot'?5:8))));
     this.roll=damp(this.roll,-this.turn*mix(.48,1.12,smooth(0,200,this.speed)),5,dt);
     this.rebound=Math.max(0,this.rebound-dt);

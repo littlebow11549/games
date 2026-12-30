@@ -4,6 +4,7 @@ import {globals,finish} from './materials.js';
 
 // Windows follow the local street bearing. The same rotated footprints are
 // registered with the collision system, independently of render distance.
+const fogScale=1.03;
 const vertex=`
 #include <fog_pars_vertex>
 attribute vec4 site,span;
@@ -27,9 +28,23 @@ void main(){
   gl_Position=projectionMatrix*mvPosition;
   #include <fog_vertex>
   #ifdef USE_FOG
-    vFogDepth=length(mvPosition.xyz)*1.03;
+    vFogDepth=length(mvPosition.xyz)*${fogScale};
   #endif
 }`;
+// Use the same air column in both distance bands. The mirrored water
+// camera supplies its own eye, so the sun path stays aligned in reflections.
+const sunset=`
+float sunLobe(float alignment){
+  float h=max(0.,alignment);
+  h*=h; h*=h;
+  return h*h;
+}
+vec3 basinAir(vec3 radiance,float metres,float forwardSun){
+  float scatter=smoothstep(380.,4050.,metres);
+  vec3 air=mix(vec3(.158,.108,.179),vec3(.84,.344,.128),forwardSun);
+  return mix(radiance,air,scatter*(.24+.23*forwardSun));
+}
+`;
 const fragment=`
 #include <fog_pars_fragment>
 varying vec3 world,vNormal;
@@ -37,6 +52,7 @@ varying vec4 spec;
 varying vec2 panel,spanMetres,side;
 uniform sampler2D occlusion;
 ${globals}
+${sunset}
 // Antialiased folded metal, mullions and expansion joints in local metres.
 float seam(float distanceM,float spacing,float thickness){
   float footprint=max(fwidth(distanceM),.01);
@@ -45,10 +61,14 @@ float seam(float distanceM,float spacing,float thickness){
 }
 void main(){
   float kind=abs(spec.x),seed=spec.y,top=(1.-spec.z)*spec.w;
-  vec3 toEye=cameraPosition-world;
-  float d=length(toEye);
-  vec3 n=normalize(vNormal);
-  vec3 reflection=reflect(-normalize(toEye),n);
+  // Box normals are unit length and constant across each rotated face.
+  vec3 n=vNormal;
+  vec3 ray=world-cameraPosition;
+  float d=length(ray);
+  ray/=max(.001,d);
+  float forwardSun=sunLobe(dot(ray,sun));
+  vec3 reflection=reflect(ray,n);
+  float glint=sunLobe(dot(reflection,sun));
   float shadowHeight=texture2D(occlusion,(world.xz+n.xz*5.)/24576.+.5).r*510.;
   float light=1.-smoothstep(world.y+2.,world.y+17.,shadowHeight);
   float blush=max(0.,dot(n,sun))*light;
@@ -85,7 +105,7 @@ void main(){
     float grit=texture2D(panes,world.xz*.0021).a;
     // Weathered sheet metal covers some residential additions. Offices retain
     // pale gravel, concrete, or a darker bitumen waterproofing membrane.
-    vec3 finishRoof=mix(vec3(.124,.15,.181),vec3(.45,.435,.394),seed);
+    vec3 finishRoof=mix(vec3(.078,.126,.178),vec3(.48,.382,.291),seed);
     if(kind>1.5&&seed<.38){
       finishRoof=seed>.20?vec3(.078,.204,.27):vec3(.35,.135,.076);
       finishRoof*=1.-.44*seam(panel.x,.79,.062);
@@ -99,11 +119,14 @@ void main(){
       vec2 box=abs(uv-vec2(.5+(seed-.5)*.44,.5))-vec2(.14+.09*seed,.18);
       sunlit*=smoothstep(.0,4.,length(max(box,0.)*spanMetres));
     }
-    col=finishRoof*(vec3(.181,.216,.294)+keyLight*.36*sunlit);
-    col*=.67+.42*patches+.25*grit;
+    // Low sun catches the metal ridge caps, broken by the existing
+    // weather mask. Roof equipment still cuts its own contact shadow.
+    col=finishRoof*(vec3(.134,.178,.281)+vec3(.52,.235,.083)*sunlit);
+    col+=vec3(1.,.498,.165)*glint*sunlit*(.026+.21*seed*seed);
+    col*=.59+.54*patches+.29*grit;
     col*=.71+.29*smoothstep(.21,2.,margin);
     float lip=1.-smoothstep(.23,.45+fwidth(margin),margin);
-    col+=vec3(.13,.108,.089)*lip*(.43+.7*light);
+    col+=vec3(.27,.139,.065)*lip*(.23+sunlit*(.8+glint));
   }else{
     // Taipei cladding varies by parcel: terracotta or cream tile, anodised
     // bronze, petrol glass, or the pale stone ribs of office towers. The
@@ -114,28 +137,28 @@ void main(){
     vec2 grid=panel+floor(seed*vec2(43.,79.));
     vec4 office=texture2D(panes,grid*(1./32.));
     float direction=dot(n,vec3(.72,0.,.68));
-    float azimuth=reflection.x*.82-reflection.z*.46;
-    float warm=pow(max(0.,dot(reflection,sun)),9.);
     float skyView=smoothstep(.0,.78,spec.z);
     float reflectedCloud=texture2D(panes,reflection.xy*.009+reflection.zy*.011).a;
     float horizonLine=smoothstep(-.35,.064,reflection.y+.27*skyView-.17*reflectedCloud);
-    float sheen=1.-abs(dot(n,normalize(toEye)));
-    vec3 glassTint=mix(vec3(.037,.11,.127),vec3(.078,.088,.15),glazingType);
-    if(glazingType>.72)glassTint=vec3(.18,.103,.074);
-    if(seed<.2)glassTint=vec3(.089,.152,.207);
+    float sheen=1.-abs(dot(n,ray));
+    vec3 glassTint=mix(vec3(.015,.108,.139),vec3(.054,.073,.186),glazingType);
+    if(glazingType>.72)glassTint=vec3(.218,.081,.046);
+    if(seed<.2)glassTint=vec3(.054,.162,.246);
     vec3 skylineColor=mix(glassTint*.19,glassTint*(.48+.83*reflectedCloud),horizonLine);
-    skylineColor+=keyLight*(warm*(.13+.59*light)+.13*blush);
-    skylineColor+=vec3(.23,.076,.042)*horizonLine*max(.0,.54-abs(azimuth));
+    // Amber grazing reflections and a tighter solar glint. The pane
+    // atlas below supplies blinds and shutters without extra samples.
+    skylineColor+=vec3(1.,.404,.109)*(glint*(.16+light*(.65+1.56*glint))+.19*blush);
+    skylineColor+=vec3(.244,.087,.052)*horizonLine*forwardSun*sheen;
     vec3 glass=skylineColor*(.86+sheen*sheen*.69)*(.21+.86*office.b);
     float facing=.88+.19*direction;
-    vec3 stone=mix(vec3(.284,.201,.162),vec3(.721,.637,.511),glazingType);
-    if(seed<.24)stone=vec3(.647,.709,.73);
-    if(seed>.82)stone=vec3(.29,.094,.061);
-    vec3 facade=stone*(vec3(.119,.136,.182)+keyLight*(.036+.68*blush)) * facing;
-    vec3 lamp=mix(vec3(1.,.483,.149),vec3(1.,.798,.563),glazingType);
-    vec3 glow=office.r*lamp+office.g*vec3(.44,.72,1.);
+    vec3 stone=mix(vec3(.326,.176,.125),vec3(.759,.597,.428),glazingType);
+    if(seed<.24)stone=vec3(.498,.63,.762);
+    if(seed>.82)stone=vec3(.381,.093,.049);
+    vec3 facade=stone*(vec3(.106,.124,.205)+vec3(1.,.469,.172)*(.025+.94*blush))*facing;
+    vec3 lamp=mix(vec3(1.,.324,.066),vec3(1.,.642,.276),glazingType);
+    vec3 glow=office.r*lamp+office.g*vec3(.254,.657,1.);
     float led=fract(seed*21.47);
-    float brightness=.17+1.29*led;
+    float brightness=.21+2.21*led*led;
     vec2 halfCell=abs(fract(grid)-.5);
     vec2 aa=min(vec2(.44),max(vec2(.012),fwidth(grid)*.48));
     float slab=seam(grid.y,1.,.12);
@@ -166,7 +189,7 @@ void main(){
       col=mix(col,facade*1.54,slab*balcony);
       col=mix(col,facade*.51,edge);
     }
-    col*=mix(vec3(.52,.57,.72),vec3(1.),light*.56+.44*skyView);
+    col*=mix(vec3(.42,.52,.76),vec3(1.),light*.56+.44*skyView);
     col*=.73+.27*smoothstep(0.,10.,height);
     vec3 accent=led<.25?vec3(.104,.673,.79):led<.48?vec3(.914,.241,.129):
                  led<.8?vec3(1.,.574,.215):vec3(.648,.772,.989);
@@ -177,11 +200,11 @@ void main(){
     col+=accent*awning*(.26+.59*glazingType)*(1.-blade);
     float border=1.-smoothstep(.66,1.24+fwidth(top)*.19,top);
     float high=smoothstep(29.,89.,spec.w);
-    col+=accent*border*(.14+high*.94+1.23*crown);
+    col+=accent*border*(.076+high*.87+1.19*crown);
+    col+=vec3(1.,.395,.086)*border*light*(.09+.56*forwardSun)*skyView;
     col+=accent*edge*high*step(.42,led)*.53;
   }
-  col=mix(col,vec3(.193,.167,.187),smoothstep(510.,6090.,d)*.31);
-  gl_FragColor=vec4(col,1.);
+  gl_FragColor=vec4(basinAir(col,d,forwardSun),1.);
   ${finish}
 }`;
 
@@ -193,25 +216,36 @@ varying vec3 world,vNormal;
 varying vec4 spec;
 varying vec2 panel;
 ${globals}
+${sunset}
 void main(){
   float seed=spec.y;
   float hue=fract(seed*13.289);
   float led=fract(seed*21.47);
-  vec3 n=normalize(vNormal);
+  vec3 n=vNormal;
+  vec3 ray=world-cameraPosition;
+  // At this distance the interpolated radial fog depth is sufficient.
+  // Reuse it instead of taking a second length per fragment.
+  #ifdef USE_FOG
+    float d=vFogDepth*(1./${fogScale});
+  #else
+    float d=length(ray);
+  #endif
+  float forwardSun=sunLobe(dot(ray,sun)/max(.001,d));
   float sunward=max(0.,dot(sun,n));
   float glass=1.-step(1.5,abs(spec.x));
-  vec3 tint=mix(vec3(.074,.047,.042),vec3(.158,.15,.147),hue);
-  tint=mix(tint,vec3(.042,.062,.084),glass);
-  vec3 color=tint*(.54+.47*spec.z+.22*n.y)+sunward*keyLight*.22;
+  vec3 tint=mix(vec3(.082,.036,.028),vec3(.147,.124,.137),hue);
+  tint=mix(tint,vec3(.023,.058,.107),glass);
+  vec3 color=tint*(.32+.63*spec.z+.14*n.y);
+  color+=vec3(1.,.428,.153)*(sunward*(.065+.239*spec.z)+n.y*(.04+.29*forwardSun*seed));
   if(n.y<.5){
     vec4 office=texture2D(panes,(panel+floor(seed*vec2(43.,79.)))/32.);
-    vec3 glow=office.r*vec3(1.,.656,.29)+office.g*vec3(.57,.756,1.);
-    color+=glow*(.29+1.03*led);
+    vec3 glow=office.r*vec3(1.,.449,.136)+office.g*vec3(.286,.647,1.);
+    color+=glow*(.19+1.6*led*led);
     float top=(1.-spec.z)*spec.w;
     float rim=(1.-smoothstep(.79,2.76,top))*smoothstep(28.,83.,spec.w);
     color+=mix(vec3(.91,.344,.103),vec3(.21,.617,.942),step(.67,led))*rim;
   }
-  gl_FragColor=vec4(color,1.);
+  gl_FragColor=vec4(basinAir(color,d,forwardSun),1.);
   ${finish}
 }`;
 
@@ -339,42 +373,121 @@ export async function mappedBlocks(ctx){
       counts.push(offset/10);
     }
     delete tile.groups;
+    // Bounds include every rotated footprint, even those crossing a tile edge.
+    let rx=0,rz=0;
+    for(let i=0;i<packed.length;i+=10){
+      const c=Math.abs(packed[i+6]),s=Math.abs(packed[i+7]);
+      rx=Math.max(rx,Math.abs(packed[i]-tile.x)+.5*(c*packed[i+4]+s*packed[i+5]));
+      rz=Math.max(rz,Math.abs(packed[i+2]-tile.z)+.5*(s*packed[i+4]+c*packed[i+5]));
+    }
+    active.push({...tile,packed,counts,rx,rz,y:(tile.min+tile.max)*.5,ry:(tile.max-tile.min)*.5});
+  }
+  tiles.clear();
+
+  // Keep the original per-tile LOD and material decisions. Stream only the
+  // visible records to one reusable draw per shader, never one draw per tile.
+  function batch(shader){
+    const mesh=new T.Mesh(new T.InstancedBufferGeometry(),shader);
+    mesh.matrixAutoUpdate=false;mesh.visible=false;mesh.name='City · street block';
+    mesh.frustumCulled=false;
+    root.add(mesh);
+    return {mesh,capacity:0,tiles:[],size:0};
+  }
+  const near=batch(material),far=batch(distanceMaterial),batches=[near,far];
+  function reserve(b){
+    if(b.capacity>=b.size)return;
+    b.capacity=2**Math.ceil(Math.log2(Math.max(1024,b.size)));
     const g=new T.InstancedBufferGeometry();
     g.setIndex(geometry.index);
     for(const name of ['position','normal','uv'])g.setAttribute(name,geometry.getAttribute(name));
-    const buffer=new T.InstancedInterleavedBuffer(packed,10);
+    const buffer=new T.InstancedInterleavedBuffer(new Float32Array(10*b.capacity),10);
+    buffer.setUsage(T.DynamicDrawUsage);
     g.setAttribute('site',new T.InterleavedBufferAttribute(buffer,4,0));
     g.setAttribute('span',new T.InterleavedBufferAttribute(buffer,4,4));
     g.setAttribute('style',new T.InterleavedBufferAttribute(buffer,2,8));
-    g.boundingSphere=new T.Sphere(new T.Vector3(tile.x,(tile.min+tile.max)*.5,tile.z),
-      Math.hypot(tileEdge*.708+115,.52*(tile.max-tile.min)));
-    const mesh=new T.Mesh(g,material);
-    mesh.matrixAutoUpdate=false;mesh.visible=false;mesh.name='City · street block';
-    root.add(mesh);
-    active.push({...tile,mesh,counts});
+    b.mesh.geometry.dispose();
+    b.mesh.geometry=g;
+    b.buffer=buffer;
   }
-  let lastX=Infinity,lastZ=Infinity;
-  return {num,update(x,z){
-    if((x-lastX)**2+(z-lastZ)**2<70**2)return;
-    lastX=x;lastZ=z;
-    for(const tile of active){
-      const {mesh,counts}=tile;
-      const d=(Math.hypot(x-tile.x,z-tile.z)-tileEdge*.707)/factor;
-      let level=ranges.length-1;
-      while(level>=0 && d>=ranges[level])level--;
-      const visible=level>=0?counts[level]:0;
-      mesh.material=d>(low?1010:1460)?distanceMaterial:material;
-      mesh.visible=visible>0;
-      mesh.geometry.instanceCount=visible;
+  const frustum=new T.Frustum(),vp=new T.Matrix4(),previous=new T.Matrix4();
+  // The water camera reflects the eye, aim and up about y=0. Keeping the
+  // more generous half-space per plane admits the entire reflected view too.
+  function planeDistance(p,x,y,z){
+    const n=p.normal,dy=n.y*y;
+    return n.x*x+n.z*z+(low?dy:Math.abs(dy))+p.constant;
+  }
+  function compact(b,cull){
+    reserve(b);
+    let end=0;
+    const dest=b.buffer?.array;
+    const planes=frustum.planes;
+    tilesLoop:for(const t of b.tiles){
+      let mask=0;
+      if(cull)for(let j=0;j<6;j++){
+        const p=planes[j],n=p.normal;
+        const d=planeDistance(p,t.x,t.y,t.z);
+        const extent=Math.abs(n.x)*t.rx+Math.abs(n.z)*t.rz+Math.abs(n.y)*t.ry+1;
+        if(d < -extent)continue tilesLoop;
+        if(d < extent)mask|=1<<j;
+      }
+      if(!mask){
+        dest.set(t.records,end);end+=t.records.length;
+        continue;
+      }
+      // Only boundary tiles need individual oriented-box/plane tests.
+      const a=t.records;
+      records:for(let i=0;i<a.length;i+=10){
+        const c=a[i+6],s=a[i+7];
+        for(let j=0;j<6;j++)if(mask&(1<<j)){
+          const p=planes[j],n=p.normal;
+          const d=planeDistance(p,a[i],a[i+1],a[i+2]);
+          const extent=Math.abs(n.x*c+n.z*s)*a[i+4]+Math.abs(n.z*c-n.x*s)*a[i+5]+Math.abs(n.y)*a[i+3];
+          if(d < -.5*extent-1)continue records;
+        }
+        for(let k=0;k<10;k++)dest[end++]=a[i+k];
+      }
     }
+    b.mesh.visible=end>0;
+    b.mesh.geometry.instanceCount=end/10;
+    if(end){
+      b.buffer.clearUpdateRanges();
+      b.buffer.addUpdateRange(0,end);
+      b.buffer.needsUpdate=true;
+    }
+  }
+  let lastX=Infinity,lastZ=Infinity,hadCamera=false;
+  return {num,update(x,z,camera){
+    const moved=(x-lastX)**2+(z-lastZ)**2>=70**2;
+    if(moved){
+      lastX=x;lastZ=z;
+      for(const b of batches){b.tiles.length=0;b.size=0;}
+      for(const t of active){
+        const d=(Math.hypot(x-t.x,z-t.z)-tileEdge*.707)/factor;
+        let level=ranges.length-1;
+        while(level>=0 && d>=ranges[level])level--;
+        const count=level>=0?t.counts[level]:0;
+        if(!count)continue;
+        const b=d>(low?1010:1460)?far:near;
+        if(t.records?.length!==count*10)t.records=t.packed.subarray(0,count*10);
+        b.tiles.push(t);b.size+=count;
+      }
+    }
+    if(camera){
+      camera.updateMatrixWorld();
+      vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+      if(!moved&&hadCamera&&previous.equals(vp))return;
+      previous.copy(vp);
+      frustum.setFromProjectionMatrix(vp);
+    }else if(!moved&&!hadCamera)return;
+    hadCamera=!!camera;
+    for(const b of batches)compact(b,hadCamera);
   },dispose(){
-    // A material not currently selected on any tile would otherwise escape
-    // the city's final traversal. Detach these tiles and release both once.
-    for(const tile of active){
-      tile.mesh.removeFromParent();
-      tile.mesh.geometry.dispose();
+    for(const b of batches){
+      b.mesh.removeFromParent();
+      b.mesh.geometry.dispose();
+      b.tiles.length=0;
     }
     geometry.dispose();material.dispose();distanceMaterial.dispose();
-    active.length=0;tiles.clear();
+    active.length=0;
   }};
 }

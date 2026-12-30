@@ -360,11 +360,39 @@ export function trees(ctx) {
     const record=seedTree(x,z,h,kind);
     if(record)hero.push(record);
   });
+  function blockSites(i,j,px,pz) {
+    const sites=[];
+    function plant(x,z,h,kind) {
+      const site=seedTree(x,z,h,kind);
+      if(site)sites.push(site);
+    }
+    const y=field.heightAt(px,pz);
+    if(y<1 || y>1460)return sites;
+    const hilly=y>5.2;
+    const groups=ctx.mapped?(field.land(px,pz)<110?66:hilly?30:11):hilly?8:6;
+    for(let k=0;k<groups;k++) {
+      const row=i*(ctx.mapped?74:8)+k;
+      const u=hash(row,j,seed+7),v=hash(row,j,seed+13);
+      if(u<.19&&!ctx.mapped)continue;
+      const offset=15+v*(block-30);
+      const s=u>.56?12:-12;
+      const h=ctx.mapped?6+9*hash(row,j,seed+47):8+10*u;
+      const woody=id==='hollywood'&& !hilly ? 'palm' : id==='tokyo'&&k<3?'blossom':'oak';
+      if(hilly||ctx.mapped)plant(px+u*block,pz+v*block,h,id==='hollywood'?'brush':'oak');
+      else if(k%2)plant(px+offset,pz+s,h,woody);
+      else plant(px+s,pz+offset,h,woody);
+    }
+    return sites;
+  }
+  // The authored collision and ground are static. Retain only the previous
+  // neighbourhood, keyed by road object or integer cell, never the full city.
+  let previous=new Map(),active=new Map();
+  const rows=[],palms=[],far=[];
   let ox=-Infinity,oz=-Infinity;
   function update(x,z) {
     if((x-ox)**2+(z-oz)**2<128**2)return;
     ox=x;oz=z;
-    const rows=[],palms=[],far=[];
+    rows.length=palms.length=far.length=0;
     function assign(p) {
       if(!p)return;
       const distance=(p.x-x)**2+(p.z-z)**2;
@@ -374,17 +402,30 @@ export function trees(ctx) {
       else if(distance<440*440)rows.push(p);
       else far.push(p);
     }
-    const plant=(x,z,h,kind)=>assign(seedTree(x,z,h,kind));
     for(const p of hero)assign(p);
     if(ctx.mapped){
       const i0=floor(x/512),j0=floor(z/512);
       for(let i=i0-2;i<=i0+2;i++)for(let j=j0-2;j<=j0+2;j++){
-        for(const r of avenues.get(i+j*64)||[]){
+        const segments=avenues.get(i+j*64);
+        if(!segments)continue;
+        for(const r of segments){
           if((r.x+.5*r.len*r.u-x)**2+(r.z+.5*r.len*r.v-z)**2>1050**2)continue;
-          for(let t=12;t<r.len-10;t+=14)for(const side of [-1,1]){
+          const sites=previous.get(r)||[];
+          active.set(r,sites);
+          // Preserve both per-site clipping and insertion order for tied distances.
+          // undefined means outside the radius so far, null a failed clearance.
+          let slot=-1;
+          for(let t=12;t<r.len-10;t+=14)for(let side=-1;side<=1;side+=2){
+            const site=sites[++slot];
+            if(site===null)continue;
+            if(site!==undefined){
+              if((site.x-x)**2+(site.z-z)**2<=810**2)assign(site);
+              continue;
+            }
             const xx=r.x+t*r.u+side*r.v*r.width,zz=r.z+t*r.v-side*r.u*r.width;
             if((xx-x)**2+(zz-z)**2>810**2)continue;
-            plant(xx,zz,8+4*hash(floor(xx),floor(zz),seed),'oak');
+            sites[slot]=seedTree(xx,zz,8+4*hash(floor(xx),floor(zz),seed),'oak');
+            assign(sites[slot]);
           }
         }
       }
@@ -394,34 +435,31 @@ export function trees(ctx) {
     for(let j=b-n;j<=b+n;j++){
       for(let i=a-n;i<=a+n;i++){
         const px=i*block,pz=j*block;
-        const y=field.heightAt(px,pz);
-        if(y<1 || y>1460 || (px-x)**2+(pz-z)**2>range**2)continue;
-        const hilly=y>5.2;
-        const groups=ctx.mapped?(field.land(px,pz)<110?66:hilly?30:11):hilly?8:6;
-        for(let k=0;k<groups;k++) {
-          const row=i*(ctx.mapped?74:8)+k;
-          const u=hash(row,j,seed+7),v=hash(row,j,seed+13);
-          if(u<.19&&!ctx.mapped)continue;
-          const offset=15+v*(block-30);
-          const s=u>.56?12:-12;
-          const h=ctx.mapped?6+9*hash(row,j,seed+47):8+10*u;
-          const woody=id==='hollywood'&& !hilly ? 'palm' : id==='tokyo'&&k<3?'blossom':'oak';
-          if(hilly||ctx.mapped)plant(px+u*block,pz+v*block,h,id==='hollywood'?'brush':'oak');
-          else if(k%2)plant(px+offset,pz+s,h,woody);
-          else plant(px+s,pz+offset,h,woody);
-        }
+        if((px-x)**2+(pz-z)**2>range**2)continue;
+        const key=i+j*1024;
+        const sites=previous.get(key)||blockSites(i,j,px,pz);
+        active.set(key,sites);
+        for(const site of sites)assign(site);
       }
     }
+    previous.clear();
+    const spare=previous;previous=active;active=spare;
     hit.clear();
     if(rows.length>detailLimit) {
       rows.sort(byDistance);
-      far.push(...rows.splice(detailLimit));
+      for(let i=detailLimit;i<rows.length;i++)far.push(rows[i]);
+      rows.length=detailLimit;
     }
     broad(rows,hit);
     distant(far,hit);
     if(palm)palm(palms,hit);
   }
-  return {update,probe:hit.probe,dispose:hit.clear};
+  function dispose(){
+    previous.clear();
+    rows.length=palms.length=far.length=0;
+    hit.clear();
+  }
+  return {update,probe:hit.probe,dispose};
 }
 
 function fallingBlossom({root,mat,quality}) {

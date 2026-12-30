@@ -1,9 +1,9 @@
-import {icon} from './icons.js';
-import {translate} from './i18n.js';
-import {duration} from './views.js';
-import {items,nextView} from './config.js';
+import {icon} from './icons.js?v=r51';
+import {translate} from './i18n.js?v=r51';
+import {duration} from './views.js?v=r51';
+import {items,nextView} from './config.js?v=r51';
 import {clamp,randomSeed,TAU} from './math.js';
-import {bearing} from './goals.js';
+import {bearing} from './goals.js?v=r51';
 
 function gauge(){
   const pt=(deg,r)=>{
@@ -47,6 +47,9 @@ function body(t,touch,mode){
     </div>
     <button class="tool hold" aria-label="${t('pause')}" data-do="pause">${icon('pause')}</button>
     <button type="button" class="tool camera-key" data-do="view" data-ref="camera"></button>
+    <button type="button" data-do="skill" data-ref="skill" class="skill-key">
+      <span data-ref="glyph"></span><b data-ref="wait"></b>${touch?'':'<kbd>F</kbd>'}
+    </button>
     <div class="aim" aria-hidden="true">${icon('sight')}</div>
     <div class="signals">
       <div class="warning" data-ref="warning" hidden>${icon('caution')}<b>${t('warn')}</b><span data-ref="threat"></span><strong data-ref="near"></strong></div>
@@ -85,7 +88,10 @@ export class Hud{
     this.flash=0;this.until=0;this.lastBuffs='';
     this.speed=-1;
     const rand=randomSeed(152);
-    this.lines=Array.from({length:62},()=>[rand()*TAU,rand(),rand()*.5+.55,rand()]);
+    this.lines=Array.from({length:62},()=>{
+      const a=rand()*TAU;
+      return [Math.cos(a),Math.sin(a),rand(),rand()*.5+.55,rand()];
+    });
     this.setView(settings.view||'third');
     this.resize();
   }
@@ -103,18 +109,19 @@ export class Hud{
     if(announce)document.getElementById('announce').textContent=viewName.textContent;
   }
   resize(){
-    this.ui.pressure.width=Math.min(innerWidth,1280);
-    this.ui.pressure.height=Math.round(this.ui.pressure.width*innerHeight/innerWidth);
+    const canvas=this.ui.pressure,w=Math.min(innerWidth,1280),h=Math.round(w*innerHeight/innerWidth);
+    if(canvas.width!==w)canvas.width=w;
+    if(canvas.height!==h)canvas.height=h;
   }
   cue(event,key,f){
-    if(!['collect','arrival','gate','hit','blocked','edge','sonic'].includes(event))return;
+    if(!['seal','skill','collect','arrival','gate','hit','blocked','edge','sonic'].includes(event))return;
     const {ui,t}=this;
     this.until=f.time+(event==='edge'?3:event==='gate'?.7:1.32);
     const color=event==='hit'?'#ff6961':items[key]?.color||'#ffdf80';
-    const msg=event==='arrival'?t(key)+' · '+t(event):event==='collect'?t(key):event==='gate'?t('gate')+' ✓':t(event);
+    const msg=event==='seal'?t('sealWon')+' · '+t(key):event==='skill'?t(key+'Skill'):event==='arrival'?t(key)+' · '+t(event):event==='collect'?t(key):event==='gate'?t('gate')+' ✓':t(event);
     ui.event.textContent=msg;
     ui.event.style.color=color;
-    if(event==='collect'){
+    if(event==='collect'||event==='skill'){
       this.flash=f.time+.42;
       ui.pulse.style.setProperty('--flash',color);
     }
@@ -124,6 +131,18 @@ export class Hud{
     const {f,goals,encounters}=session;
     const {ui,t}=this;
     if(this.viewUntil&&performance.now()>=this.viewUntil){ui.viewName.hidden=true;this.viewUntil=0;}
+    if(this.skillId!==f.id){
+      this.skillId=f.id;
+      const label=t(f.id+'Skill');
+      ui.glyph.innerHTML=icon(f.id+'Skill');
+      ui.skill.setAttribute('aria-label',label);
+      ui.skill.title=label+' · '+t(f.id+'Tip')+(this.touch?'':' (F)');
+      ui.skill.style.setProperty('--tint','#'+f.stats.color.toString(16).padStart(6,'0'));
+    }
+    const locked=f.takeoff<1||f.skillCooldown>0;
+    if(ui.skill.disabled!==locked)ui.skill.disabled=locked;
+    ui.skill.classList.toggle('live',f.skillTime>0);
+    put(ui.wait,f.skillCooldown>0?Math.ceil(f.skillCooldown)+'s':'');
     const speed=Math.round(f.speed*3.6);
     if(this.speed!==speed){
       put(ui.speed,String(speed));
@@ -151,6 +170,14 @@ export class Hud{
       put(ui.threat,t(danger.kind)+' · '+t(danger.direction));
       put(ui.near,meters(danger.distance));
     }
+    if(goals.feat){
+      const m=goals.feat;
+      ui.task.parentElement.hidden=m.won||!m.time;
+      if(m.time&&!m.won){
+        put(ui.task,t('seal'));
+        put(ui.timer,m.time.toFixed(1)+' / '+m.duration+'s');
+      }
+    }
     if(goals.mode!=='free'){
       const task=goals.mode==='mission'?t('pickup')+' '+Math.min(5,f.collected)+'/5 · '+(goals.sonic?'✓ ':'')+t('sonic'):
         goals.mode==='race'?t('gate')+' '+goals.index+'/8':t('lives')+' '+Math.max(0,3-f.hits)+'/3';
@@ -166,25 +193,25 @@ export class Hud{
       put(ui.navText,t(target.key)+(target.key==='gate'?' '+(goals.index+1):'')+' · '+t(dir));
       put(ui.navMeter,meters(distance));
     }
-    this.rush(f);
+    this.rush(f,session.chase.wind);
   }
-  rush(f){
+  rush(f,wind=0){
     const {ui,drag:c}=this;
     const reduced=this.settings.reduced;
     const glow=clamp((this.flash-f.time)*2.45);
     if(!glow)ui.pulse.style.setProperty('--flash',f.hit?'#ff4e2e':'#9cdfff');
     ui.pulse.style.opacity=(reduced?.095:.48)*Math.max(glow,f.hit,f.boom);
-    const force=reduced?0:clamp(f.boost*.82+(f.speed-93)*.0017);
+    const force=reduced?0:clamp(f.boost*.77+(f.speed-93)*.0022+.56*wind);
     if(!force&&!this.active)return;
     this.active=!!force;
     const {width:w,height:h}=c.canvas;
     c.clearRect(0,0,w,h);
     if(!force)return;
     c.save();c.translate(w*(.5+f.turn*.045),h*(.49-f.pitch*.06));
-    for(const [a,o,s,l] of this.lines){
+    for(const [x,y,o,s,l] of this.lines){
       const r=.32+.43*((o+f.time*s*2.6)%1);
       const end=r+(.04+l*.21)*force;
-      const dx=Math.cos(a)*w,dy=Math.sin(a)*h;
+      const dx=x*w,dy=y*h;
       c.beginPath();c.moveTo(dx*r,dy*r);c.lineTo(dx*end,dy*end);
       c.strokeStyle='rgba(205,233,255,'+(.47*force*(1-s*.3)*(r-.21))+')';
       c.lineWidth=(.76+l*.86)*h/620;c.stroke();

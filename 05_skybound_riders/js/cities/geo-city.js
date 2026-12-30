@@ -2,8 +2,8 @@ import * as THREE from '../../vendor/three/three.module.js';
 import {sunsetHorizon} from './geo-sun.js?v=r5';
 import {geoField} from './geo-field.js?v=r5';
 import {riverDetails} from './geo-river.js?v=r5';
-import {mappedTerrain} from './geo-terrain.js?v=r5';
-import {mappedBlocks} from './geo-blocks.js?v=r5';
+import {mappedTerrain} from './geo-terrain.js?v=r51';
+import {mappedBlocks} from './geo-blocks.js?v=r51';
 import {roadways} from './geo-roads.js?v=r5';
 import {profiles} from './profiles.js';
 import {tower,stadium} from './taipei.js?v=r5';
@@ -11,7 +11,7 @@ import {cityMaterials} from './materials.js?v=r5';
 import {colliders} from './colliders.js';
 import {beacons} from './architecture.js';
 import {express,traffic} from './viaducts.js?v=r4.4';
-import {trees} from './trees.js?v=r5';
+import {trees} from './trees.js?v=r51';
 
 export const mappedStarts=[
   {x:4320,y:604,z:2350,yaw:-.656,pitch:-.128,speed:75},
@@ -62,10 +62,10 @@ export async function mappedTaipei(quality='medium',seed=45291,read){
   const grove=trees(ctx);
   const spawn=mappedStarts[0];
   const places=[{key:'101',x:4017,y:551,z:1144},{key:'tamsui',x:-2493,y:91,z:-910}];
-  function update({time=0,x,z,reduced=false}){
+  function update({time=0,x,z,camera,reduced=false}){
     mat.clock.value=reduced?0:time;
     floor.update(x,z);
-    blocks.update(x,z);roads.update(x,z);
+    blocks.update(x,z,camera);roads.update(x,z);
     grove.update(x,z);
   }
   function probe(x,y,z,r=1){

@@ -93,11 +93,13 @@ void main(){
     float vapor=texture2D(weather,p*vec2(.011,.103)+time*.001).g;
     col=mix(col,vec3(1.,.84,.74),(.13*pow(vapor,2.))*smoothstep(0.,.27,v)*(1.-night));
     col=mix(col,field,depth*.24*twilight);
+    if(night>0.||desert>0.){
     vec2 galaxy=vec2(atan(d.x,d.z),asin(d.y));
     float star=texture2D(weather,galaxy*1.9).r;
     float ribbon=exp(-abs(v-.23-d.x*.38)*11.);
     col+=vec3(.18,.06,.33)*ribbon*night*smoothstep(.0,.26,v)*(n.g*.6+pow(star,12.)*2.9);
     col+=vec3(.76,.87,1.)*smoothstep(.962,1.,star)*smoothstep(.025,.38,v)*(night+desert*.21);
+    }
     if(desert>.01) {
       // A silvery satellite and a fine debris band above the plateau.
       vec3 moon=normalize(vec3(.515,.259,-1.));
@@ -120,7 +122,12 @@ void main(){
   }
   col=mix(col,vec3(.57,.344,.226)+solar*pow(toward,9.)*.62,desert*(.33+.40*exp(-v*10.)));
   float glow=(.016/(s+.006)+1.95*exp(-s*16.))*(1.-night*.92)*(1.-dusk*.54);
-  col+=solar*glow+solar*(1.-smoothstep(.018,.021,s))*7.;
+  // Sunset aureole and warm grazed cloud wisps. Keep the sun tied to
+  // the directional light so this also lines up in the water reflection.
+  float halo=dusk*exp(-s*5.8);
+  col+=vec3(1.,.46,.155)*halo*(.28+.46*l);
+  col+=solar*glow+solar*(1.-smoothstep(.015,.021,s))*7.;
+  col+=solar*(.21*halo*exp(-abs(d.y-sun.y)*110.));
   gl_FragColor=vec4(col,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>

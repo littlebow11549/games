@@ -246,3 +246,12 @@ button.stamp{padding:0;text-align:left;background:#07152a}
 .stamp strong{left:0;text-shadow:0 2px 5px #000}
 .stamp strong small{display:block;margin-top:.35em;font-size:.68em;color:white}
 .stamp:hover strong small,.stamp:focus-visible strong small{color:var(--gold)}
+.skill-brief{display:flex;align-items:center;gap:1em;flex:none;color:#e1f2ff;font-size:clamp(12px,1.13vw,23px);line-height:1.25}
+.skill-brief b{display:flex;align-items:center;gap:.45em;color:var(--gold);white-space:nowrap}
+.skill-brief .ico{width:1.5em;height:1.5em}
+.skill-brief small{margin-left:auto;color:#b9d7ef;white-space:nowrap;font-size:.92em}
+@media(max-height:440px) and (orientation:landscape){
+ [data-dialog=controls] .panel{width:min(680px,91vw)}
+ [data-dialog=controls] .guide p{line-height:1.42;margin-bottom:.44em}
+}
+[data-dialog=controls] .guide{min-height:0;flex-shrink:1;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}

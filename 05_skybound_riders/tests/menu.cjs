@@ -16,6 +16,7 @@ const assert=require('node:assert/strict');
     await p.evaluate(()=>document.fonts.ready);
     assert.equal(await p.locator('html').getAttribute('lang'),lang);
     const verify=async name=>{
+      await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))));
       if(process.env.SR_ALL||['pc','phone','portrait'].includes(kind)||['title','roles','places'].includes(name))await snap(kind+'-'+name);
       const clipping=await p.evaluate(()=>[...document.querySelectorAll('#menu button,#menu select,#menu small,#menu .name b')].filter(el=>{
         const r=el.getBoundingClientRect();if(!r.width||el.closest('.card .name')&&innerWidth<=innerHeight)return false;

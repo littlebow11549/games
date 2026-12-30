@@ -42,14 +42,16 @@ export function buildSurface(quality,noiseMap,sun) {
     float shelf=smoothstep(.11,.52,1.-upness+(weather.g-.5)*.37);
     vec3 shale=texture2D(windMap,vec2(tc.x*.0027+tc.y*.0031,vLand.y*.009)+weather.bg*.13).rgb;
     vec3 slate=mix(vec3(.052,.047,.059),vec3(.34,.274,.208),shale.g*.63+weather.g*.49);
-    vec3 rust=mix(vec3(.187,.062,.03),vec3(.47,.214,.088),shale.g);
+    float beds=sin(vLand.y*.078+shale.g*2.4+weather.g*4.);
+    vec3 rust=mix(vec3(.079,.021,.029),vec3(.51,.193,.068),
+      smoothstep(.22,.77,shale.g+.17*beds+.08*(ground.g-.5)));
     float outcrop=clamp(shelf*1.44+.6*smoothstep(.24,.93,shale.g)*shelf,0.,1.);
     float alpine=smoothstep(1190.,1970.,vLand.y+weather.g*320.);
     diffuseColor.rgb=mix(diffuseColor.rgb,mix(slate,rust,dune),outcrop*(1.-alpine*.45));
     float grass=(1.-dune)*smoothstep(2.,10.,vLand.y)*(1.-smoothstep(680.,1190.,vLand.y))*(1.-shelf);
     vec3 meadow=mix(vec3(.29,.42,.23),vec3(1.38,1.22,.64),clamp(.58*ground.g+.34*weather.g+grain.g*.18,0.,1.));
     diffuseColor.rgb*=mix(vec3(1.),meadow,grass);
-    diffuseColor.rgb*=1.+detail+.23*(weather.r-.5)+.36*(weather.g-.5)-seam*.16+(shale.b-.5)*.35*shelf;
+    diffuseColor.rgb*=1.+detail+.23*(weather.r-.5)+.36*(weather.g-.5)-seam*.26+(shale.b-.5)*.35*shelf;
     float toSun=max(0.,dot(normalize(vLand-cameraPosition),sunDir));
     diffuseColor.rgb+=vec3(.142,.071,.023)*pow(toSun,6.)*smoothstep(15.,500.,eyeDistance);
     `);

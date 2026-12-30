@@ -2,8 +2,8 @@
 // wrist, and five articulated digits per side, in one skinned draw.
 // The main camera and sun light the mesh. It never draws in the HUD.
 import {Vector3,Quaternion,Euler} from '../../vendor/three/three.module.js';
-import {Atelier,paint,sides} from './rig.js';
-import {UPPER_ARM,FOREARM,reach,lockRotation,gold,steel,carbon,ink} from './anatomy.js';
+import {Atelier,paint,sides} from './rig.js?v=r51';
+import {UPPER_ARM,FOREARM,reach,lockRotation,gold,steel,carbon,ink} from './anatomy.js?v=r51';
 import {clamp,mix,smooth} from '../math.js';
 
 // Match the third-person outfits without loading a second full character rig.
