@@ -1,6 +1,6 @@
 # 美術需求單（給 GPT）
 
-[AR-028a 勇氣超人｜BG-08 序章重製，候選待驗收](2026-12-04_brave-guy_route-cinematics.md)
+[AR-028a 勇氣超人｜BG-08 序章重製，M64 已核准](2026-12-04_brave-guy_route-cinematics.md)
 
 [AR-122 天際行者｜Kevin 五位飛行者建模、綁骨、動作（待製作）](2026-12-29_skybound-riders_characters.md) · [交接文本](../handoffs/2026-12-29-skybound-kevin.md)
 

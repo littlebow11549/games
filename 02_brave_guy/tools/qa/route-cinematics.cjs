@@ -91,14 +91,15 @@ async function check(origin,selected){
       first.on('pageerror',e=>errors.push(e.message));
       await first.goto(origin,{waitUntil:'domcontentloaded'});
       const normal=await (await first.waitForSelector('#game-frame')).contentFrame();
-      await normal.waitForSelector('#opening:not([hidden])',{timeout:120000});
+      await normal.waitForSelector('#opening.reel:not([hidden])',{timeout:120000});
       await normal.locator('.opening-next').click();
       const scenes=['noise','sleep','door','fall','angel','fear','resolve'];
       for(const [i,scene] of scenes.entries()){
         assert.equal(await normal.locator('#opening').getAttribute('data-scene'),scene);
-        await normal.locator('.opening-student').evaluate(im=>im.decode());
-        await normal.locator('.opening-angel').evaluate(im=>im.decode());
-        assert.equal(await normal.locator('.route-prologue').count(),0);
+        const source=await normal.locator('.reel-close img').evaluate(async im=>{await im.decode();return im.currentSrc;});
+        assert.ok(!source.includes('prologue_dream_route-3'), 'retired enemy illustration');
+        if(scene==='fear') await normal.locator('.reel-mobs img').evaluateAll(images=>Promise.all(images.map(im=>im.decode())));
+        if(scene==='resolve') assert.match(source,/cinematic58_prologue_resolve/);
         const locale=['zh-Hant','en','ja'][i%3];
         await normal.locator('#opening select').selectOption(locale);
         assert.ok((await normal.locator('#opening article p').innerText()).length>10);

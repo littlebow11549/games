@@ -1,4 +1,4 @@
-// Run against the normal game URL. Only the seven-shot candidate uses this layout.
+// Run against the normal game URL. Check the production prologue, including the cover and all seven scenes.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 async function check(origin) {
@@ -9,8 +9,6 @@ async function check(origin) {
     const errors = [];
     page.on('pageerror',error=>errors.push(error.message));
     const url = new URL(origin);
-    url.searchParams.set('opening','story');
-    url.searchParams.set('dev','all');
     await page.goto(url.href,{waitUntil:'domcontentloaded'});
     const frame = await (await page.waitForSelector('#game-frame')).contentFrame();
     await frame.waitForSelector('#opening.reel:not([hidden])',{timeout:90000});

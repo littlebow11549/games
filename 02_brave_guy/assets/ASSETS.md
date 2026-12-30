@@ -442,7 +442,7 @@ minimap_sheet外框、敵人三種與主角箭頭已經js/minimap-art.js接入�
 
 ## AR-028a
 
-2026-12-30 BG-08 候選，game-cinematic / Codex。以本作 54-2 作為角色與場景參考，由 ImageGen 產出無字雙人圖，原檔 exec-43352db5-0190-44eb-9995-642bacabeac3.png。第一輪暫名 57_prologue_resolve，為避免與既有 57_tf_room 衝突，改為 58。1024×1536 RGB，WebP 無損編碼後像素差異為 0。引用於 js/story-opening.js 封面及第七幕，公開站尚未採用。
+2026-12-30 BG-08 已核准，game-cinematic / Codex。以本作 54-2 作為角色與場景參考，由 ImageGen 產出無字雙人圖，原檔 exec-43352db5-0190-44eb-9995-642bacabeac3.png。第一輪暫名 57_prologue_resolve，為避免與既有 57_tf_room 衝突，改為 58。1024×1536 RGB，WebP 無損編碼後像素差異為 0。引用於 js/story-opening.js 封面及第七幕，隨 20261230story3 升為預設。
 
 - [PNG 母檔](source/pic/cinematics/brave_guy_cinematic58_prologue_resolve.png) SHA256 ba047471af9c09b81c018446806dff29c2877cc2f66b3f186830d5ea5878b627
 - [WebP](runtime/pic/cinematics/brave_guy_cinematic58_prologue_resolve.webp) SHA256 da258c4af0593eee57412616b478b0213fdc54053efbada000f0c250fd5aa30a

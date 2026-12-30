@@ -1,4 +1,4 @@
-import { panelBounds, pictureArea } from './cinema-panels.js?v=20261230story2';
+import { panelBounds, pictureArea } from './cinema-panels.js?v=20261230story3';
 import {assetPath} from './asset-paths.js';
 // First-edition dedicated stills and three-row storyboards.
 export const BOSS_INTRO_TIMING=Object.freeze({cuts:Object.freeze([4,8]),duration:12});

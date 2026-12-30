@@ -77,10 +77,9 @@ import { Fx } from './fx.js?v=20261227rush1';
 import { revealMobHealth } from './battle-readability.js?v=20261226duo';
 import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261226duo';
 import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261228uiart3';
-import { createCinematics } from './cinematics.js?v=20261230story2';
+import { createCinematics } from './cinematics.js?v=20261230story3';
 import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261226duo';
-import { createStoryOpening } from './story-opening.js?v=20261230story2';
-import { createOpening } from './opening.js?v=20261229lang1';
+import { createStoryOpening } from './story-opening.js?v=20261230story3';
 import { createMenuMotion } from './menu-motion.js?v=20261226duo';
 import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261226duo';
 import { Input, lockViewport } from './input.js?v=20261226duo';
@@ -362,8 +361,8 @@ const input = new Input(battleKeysActive);
 let audio = new GameAudio(null);
 const cinematics = createCinematics(renderer, () => audio, () => orientationGate.blocked, renderLocation);
 const menuMotion = createMenuMotion();
-const previewOpening = new URLSearchParams(location.search).get('opening') === 'story';
-const opening = (previewOpening ? createStoryOpening : createOpening)(() => audio, () => orientationGate.blocked, refreshLang);
+const replayOnLoad = new URLSearchParams(location.search).get('opening') === 'story';
+const opening = createStoryOpening(() => audio, () => orientationGate.blocked, refreshLang);
 progress(76, '讀取設定');
 
 function resize() {
@@ -3840,7 +3839,7 @@ async function boot() {
   window.__booted = true; // 讓 index.html 的載入逾時提示知道已經開好了
   progress(100, '完成');
   document.getElementById('boot-scene').hidden=true;
-  if (previewOpening || !save.seenOpening) playOpening();
+  if (replayOnLoad || !save.seenOpening) playOpening();
 }
 
 // ---------- 選關 ----------
@@ -3961,9 +3960,14 @@ function playOpening() {
   audio.stopLoops(); cinematics.cancel(); transformArt.hide(); input.takeActions();
   $('overlay').hidden = true; $('hud').hidden = true; $('dialog').hidden = true;
   game.phase = 'opening';
-  opening.play(() => { input.takeActions();
-    if (!previewOpening) { save.seenOpening = true; writeSave(); }
-    menuView = 'title'; showMenu(); });
+  opening.play(() => {
+    input.takeActions();
+    if (!save.seenOpening) {
+      save.seenOpening = true;
+      writeSave();
+    }
+    showMenu();
+  });
 }
 $('ov-run').addEventListener('click',()=>{audio.unlock();runs.reset();startStage(0);});
 $('ov-opening').addEventListener('click', playOpening);
@@ -4180,7 +4184,12 @@ boot().then(()=>{
   // A mobile preview opens a real stage in the separate evaluation save.
   const params=new URLSearchParams(location.search),id=params.get('previewStage');
   if(DEV_ALL&&useNewMaterials(location.search)&&id){
-    if(id==='all'){menuView='stages';showMenu();return;}
+    if (id === 'all') {
+      // A requested replay returns to the unlocked stage list on finish or skip.
+      menuView = 'stages';
+      if (!opening.active) showMenu();
+      return;
+    }
     const index=STAGES.findIndex(s=>s.id===id);
     const requested=params.get('previewCharacter');
     if(index>=0)startStage(index,['angel','nightmare'].includes(requested)?requested:'brave');

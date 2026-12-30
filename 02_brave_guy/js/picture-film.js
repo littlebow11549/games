@@ -1,6 +1,6 @@
 import {routeShots} from './route-cinema-art.js';
 import { assetPath } from './asset-paths.js';
-import { panelBounds, pictureArea } from './cinema-panels.js?v=20261230story2';
+import { panelBounds, pictureArea } from './cinema-panels.js?v=20261230story3';
 
 // Native-size, lossless illustration playback. No WebGL or character models.
 export function createPictureFilm(root,className='picture-film'){
