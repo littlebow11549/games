@@ -1,12 +1,12 @@
 # 天際行者 R5.4｜SR-15～18 右上小地圖、四城七區、衝刺、角色及掠水
 
-[遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant&v=r54-world) · [直接進入](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=game-center&v=r54-world&lang=zh-Hant) · [製作清單](../../05_skybound_riders/PLAN.md) · [素材索引](../../05_skybound_riders/assets/ASSETS.md) · [SR-12.2、15](2026-12-30-skybound-portrait-atlas.md) · [AR-122 模型](2026-12-30-skybound-tripo-live.md)
+[遊戲中心](https://littlebow11549.github.io/games/?game=skybound-riders&lang=zh-Hant&v=r54-1458273) · [直接進入](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=game-center&v=r54-world&lang=zh-Hant) · [製作清單](../../05_skybound_riders/PLAN.md) · [素材索引](../../05_skybound_riders/assets/ASSETS.md) · [SR-12.2、15](2026-12-30-skybound-portrait-atlas.md) · [AR-122 模型](2026-12-30-skybound-tripo-live.md)
 
 2026-12-30。遊戲內版號 **0.5.4**，資源版號 `r54-world`。整合分支 `codex/skybound-scenery-r52`，目標 `littlebow11549/games` 預設分支 `claude/fervent-ride-4h0vjm`。從 4c66737 整合，保留 GC-14 收藏排列。實際首張與卡片同走 `assets/js/stage.js`，入口仍列試玩，首頁只換該腳本的快取版本。
 
 ## 發布與玩家路徑
 
-- 本次提交為遊戲中心試玩更新，發布後需在此補上 Actions 執行結果、回讀與影片。其他遊戲、CMS 系統與已定案的主圖均未重製。沿用玩家指示「直接更新到遊戲中心」及「插畫不要動」。
+- [遊戲提交 1458273](https://github.com/littlebow11549/games/commit/145827377af46af1d7c2c1de60aba532003cd163) 已在遊戲中心發布為試玩。[Pages 52718891916](https://github.com/littlebow11549/games/actions/runs/52718891916) 成功。其他遊戲、CMS 系統與已定案的主圖均未重製。沿用玩家指示「直接更新到遊戲中心」及「插畫不要動」。
 - 開始遊戲 → 自由飛行 → 選角色 → 場景。台北可選「高空滑翔」「信義俯衝」「橋下掠水」。上海可選「南浦橋下」，東京可選「彩虹橋下」，洛杉磯可由「海岸碼頭」飛向碼頭。大世界七個出發區域連成同一塊地形。
 - 場景頁可先開地圖選導航，起飛後按右上視角和暫停下方的小地圖或 M，飛行與倒數一起暫停。可自由選點、跟著建議航線，或清除導航。畫面中央沒有自動操舵。相機按鈕或 V 在第一人稱與第三人稱間切換，選項另可選頭後。桌機預設直式，手機隨實際方向轉換。
 - 每區有自由探索、8 門競速、90 秒內收集 5 件並突破音障的任務、累計 3 次受擊結束的生存。另有 13 枚自由飛行徽章。遊戲偏好及紀錄延續原儲存位置。預設觸控低檔目標 30 幀，設定可選畫質與 30 或 60 幀，實際值依裝置而異。沿用降低動態時會關閉衝刺鏡頭和速度線。
@@ -71,12 +71,21 @@ node tests/sand.mjs
 
 - [M81 五人動作](../../game-library/records/skybound-r54-riders/record.json) 32.5 秒，60 格／秒。M80、M81 已核對 H.264 解碼、逐章時間及總幀數。兩支均為實際程式輸出。
 
-## 候選測試
+- [M82 六種畫幅的 144 組航圖](../../game-library/records/skybound-r54-atlas/record.json) · [M83 遊戲中心主圖與卡片](../../game-library/records/skybound-r54-live/record.json)。原始量測與截圖見各紀錄的 `asset.zip`。
 
-- Node 實際生產模組完成三檔地標及整城碰撞、四城七區 88 道門、20 出發位置、94 次到站與三語 117 筆標籤。競速與任務全角色 110 次模擬在前一輪通過，發版時再次驗證中。13 組自由飛行徽章均通過。空中高速動作測試和水面檢查涵蓋五人。
+## 線上驗證
+
+- 由遊戲中心主圖進入，390 × 844 繁中觸控模擬。五人可選，天使九動作，台北高空滑翔，右上小地圖開圖再返回、曦光守護、第一人稱、844 × 390 橫式、第三人稱、恢復直式、暫停續飛。小地圖外框與按鍵列的距離為 27、10、27 CSS 像素。另以桌機 960 × 540 由下方卡片進入，預設直式，飛行器從橋下掠水出發並使用雙渦超頻。
+- 兩入口都驗證繁中、英文、日文網址，飛行流程使用繁中。兩次都確認未啟用開發模式，並檢查版本、載入圖資、模型、腳本與回應錯誤。公開站 `239/239` 檔案 SHA-256 與提交一致，包含中心及遊戲入口、腳本、樣式、圖資、15 GLB、27 航圖、2 功能圖集與 3 語音檔。
+- 其後 SL07 更新中心內另一款活動網址，保留 [b3cf13a](https://github.com/littlebow11549/games/commit/b3cf13affbdac81b4e307e57e92f3c31b6cf8923)。[第二次部署](https://github.com/littlebow11549/games/actions/runs/52723595045) 後複查中心首頁、入口程式、遊戲首頁、設定模組四個檔案指紋及六條入口，版本仍為 0.5.4。
+- [手機幀時入口](https://littlebow11549.github.io/games/05_skybound_riders/?map=streets&from=dive&v=r54-world&lang=zh-Hant&timings=1) 在遊戲暫停頁額外顯示最近最多 240 格的平均 FPS、P95 幀距與畫面緩衝大小。沿用現行正式程式，沒有遠端蒐集。實體 iPhone、Android 及長時間熱降頻尚未驗證。
+
+## 測試紀錄
+
+- Node 實際生產模組完成三檔地標及整城碰撞、四城七區 88 道門、20 出發位置、94 次到站與三語 117 筆標籤。發版時重新跑過四城七區全部五人，55 次競速、55 次任務均成功，另有素材在內共 24 組自動檢查通過。13 組自由飛行徽章均通過。空中高速動作測試和水面檢查涵蓋五人。
 - 直式、橫式及三語操作 276 組，另含手勢列與署名的 117 組。航圖 144 組、連續兩次 503 恢復、暫停再返回。三語導航共 55 句，Chromium、WebKit 分別啟用、靜音與切換。原圖及模型指紋、音訊與整庫素材結構檢查通過。
 - 低檔施技單幀最大跳動依角色減少約 81～84%，收招約 86～89%。五人 30、60、90、120 Hz 飛行狀態及顯示取樣測試通過。飛沫以重力 9.81 m/s² 更新，河岸測 12,826 次可見飛沫樣本，16,896 點水位快取與精確取樣相符。緋林 630 公尺跨格檢查 64 次，低中高三檔無近花根位突變。量測值限各測試情境，不外推為實機幀率。
 
 ## 貼到新對話
 
-請以主開發接手 littlebow11549/games 的 05_skybound_riders，SR-15～18。先 fetch 預設分支 claude/fervent-ride-4h0vjm，不強推。依 LIB-01 讀 AGENTS.md、game-library/README.md、docs/HANDOFF.md 與 [R5.4 交接](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/docs/handoffs/2026-12-30-skybound-world.md)，對照 [PLAN](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/05_skybound_riders/PLAN.md) 及 E54、55、57～59、61。整合分支 codex/skybound-scenery-r52。保留插畫、直式優先、右上兩鍵下方的地圖及疊加光效。核對遊戲中心 0.5.4 實際入口和回讀，優先補實體手機幀時與熱降頻。
+請接手 littlebow11549/games 的《天際行者》SR-15～18，先 fetch 預設分支 claude/fervent-ride-4h0vjm，不強推。依 LIB-01 讀 AGENTS.md、game-library/README.md、docs/HANDOFF.md 和 [R5.4 交接](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/docs/handoffs/2026-12-30-skybound-world.md)。整合分支 codex/skybound-scenery-r52。遊戲中心 0.5.4 已驗證，保留插畫、右上小地圖與直式優先，接續比對片和實體手機測速。
