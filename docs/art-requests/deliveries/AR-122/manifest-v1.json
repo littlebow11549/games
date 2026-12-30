@@ -1,0 +1,300 @@
+{
+  "date": "2026-12-30",
+  "request": "AR-122 / SR-14",
+  "approved_credit_cap": 350,
+  "credits_spent": 350,
+  "balance_before": 2200,
+  "balance_after": 1850,
+  "model": "Tripo H3.5 ultra, 4K PBR, De-light, private",
+  "source_zip_sha256": "81e5dea848fabd47243e3c0420721433ac5abe60c59fa70b00c0702e7bbca57b",
+  "source_archive": "game-library/records/skybound-tripo-turnarounds/asset.zip",
+  "delivered": 5,
+  "total": 5,
+  "jobs": [
+    {
+      "id": "blade",
+      "role": "凌霄劍仙",
+      "task_url": "https://studio.tripo3d.ai/zh/workspace/generate/5aeded0e-abd5-4699-bd24-62b2e90de563",
+      "points": 70,
+      "balance_after": 2130,
+      "input_sha256": {
+        "1_front.png": "d15b8e81b89c418cc53ab258f2d720d55d4c858838a9b9c051ca9adcd7daca1e",
+        "2_side-facing-right.png": "91cb9bb35c895a67adfeb3b662c0ed1dd7e5d453de9c3ffd9ba4b0d0475a1e04",
+        "3_back.png": "3476ab32e9348319782f3325cbaeffe3201a900813dfdd5e7282950d0193bdbe"
+      },
+      "state": "downloaded verified",
+      "file": "docs/art-requests/deliveries/AR-122/blade/skybound_riders_charactor01_blade_v1.glb",
+      "sha256": "c9304e0bbd74af6ee3ac6598647e75ec4092b34a726b9b167420febc6648271e",
+      "bytes": 53318272,
+      "triangles": 1202319,
+      "vertices": 650624,
+      "images": [
+        {
+          "size": [
+            4096,
+            4096
+          ],
+          "format": "JPEG",
+          "mode": "RGB"
+        },
+        {
+          "size": [
+            4096,
+            4096
+          ],
+          "format": "JPEG",
+          "mode": "RGB"
+        },
+        {
+          "size": [
+            4096,
+            4096
+          ],
+          "format": "PNG",
+          "mode": "RGB"
+        }
+      ],
+      "bounds_min": [
+        -0.4843239188194275,
+        0.0,
+        -0.13433636724948883
+      ],
+      "bounds_max": [
+        0.4843239188194275,
+        1.0,
+        0.13433636724948883
+      ],
+      "skins": 0,
+      "animations": 0
+    },
+    {
+      "id": "angel",
+      "role": "曦光聖翼",
+      "task_url": "https://studio.tripo3d.ai/zh/workspace/generate/8be75485-3999-4588-aa53-980e2afb17f6",
+      "points": 70,
+      "balance_after": 2060,
+      "input_sha256": {
+        "1_front.png": "79b03061de669851674db9bab81127a9db4a41307d55dae64eca0f10c010bc86",
+        "2_side-facing-right.png": "2f5dd3e79e8c370f8fa342818e401b5d24bb76ae77c785c380e50b6535e9d07b",
+        "3_back.png": "831825a4fd3ab6e16df2fbd2063e32790f4d0281322aadb82efd7dc42a6cf56f"
+      },
+      "archive_member": "skybound_riders_charactor02_angel_v1.glb",
+      "archive_sha256": "e28e17e40d964d831652a750f963c6cdfd52b6a12c6488e59acba60849fbf66b",
+      "archive_bytes": 64142468,
+      "state": "downloaded verified",
+      "file": "docs/art-requests/deliveries/AR-122/angel/skybound_riders_charactor02_angel_v1-original.zip",
+      "sha256": "38836e2d26528cffc276e356a0537db84aa656e318d64dd2d5a2f1bd7b9a34ed",
+      "bytes": 106271956,
+      "triangles": 3034510,
+      "vertices": 1641147,
+      "images": [
+        {
+          "size": [
+            4096,
+            4096
+          ],
+          "format": "JPEG",
+          "mode": "RGB"
+        },
+        {
+          "size": [
+            4096,
+            4096
+          ],
+          "format": "JPEG",
+          "mode": "RGB"
+        },
+        {
+          "size": [
+            4096,
+            4096
+          ],
+          "format": "PNG",
+          "mode": "RGB"
+        }
+      ],
+      "bounds_min": [
+        -0.49135836958885193,
+        0.0,
+        -0.158749058842659
+      ],
+      "bounds_max": [
+        0.49135836958885193,
+        1.0,
+        0.158749058842659
+      ],
+      "skins": 0,
+      "animations": 0
+    },
+    {
+      "id": "pilot",
+      "role": "逐風駕駛",
+      "task_url": "https://studio.tripo3d.ai/zh/workspace/generate/f332fdfa-2863-41ef-9c29-abbec49455f4",
+      "points": 70,
+      "balance_after": 1990,
+      "input_sha256": {
+        "1_front.png": "8c00b8f7cf5cf2796315b16ee230e11e4d242462e41f8b8c6448abf210bee0f1",
+        "2_side-facing-right.png": "c4c2555a49662c581ad68c8dff1abb88cba9a21b7aa08cfd9357e71973949264",
+        "3_back.png": "23b0e98ab605d0f071854f17b4f6931fb772961cb9a9ca14261dfbfeac1c58bc"
+      },
+      "state": "downloaded verified",
+      "file": "docs/art-requests/deliveries/AR-122/pilot/skybound_riders_charactor03_pilot_v1.glb",
+      "sha256": "9142c0b0d93120d07eecf991acc5d1e11a270c046f0e7fc9a11cfa221306d764",
+      "bytes": 46025188,
+      "triangles": 881862,
+      "vertices": 473432,
+      "images": [
+        {
+          "size": [
+            4096,
+            4096
+          ],
+          "format": "JPEG",
+          "mode": "RGB"
+        },
+        {
+          "size": [
+            4096,
+            4096
+          ],
+          "format": "JPEG",
+          "mode": "RGB"
+        },
+        {
+          "size": [
+            4096,
+            4096
+          ],
+          "format": "PNG",
+          "mode": "RGB"
+        }
+      ],
+      "bounds_min": [
+        -0.5,
+        0.0,
+        -0.08876700699329376
+      ],
+      "bounds_max": [
+        0.5,
+        0.9438310861587524,
+        0.08876700699329376
+      ],
+      "skins": 0,
+      "animations": 0
+    },
+    {
+      "id": "psy",
+      "role": "超能力者",
+      "task_url": "https://studio.tripo3d.ai/zh/workspace/generate/ab97a685-6276-40d8-aaf9-d0c496f26939",
+      "points": 70,
+      "balance_after": 1920,
+      "input_sha256": {
+        "1_front.png": "52030c2d6581ca4a7d845bfae0ff9eed5b9298cfedb08c6fbfc34e4bef21b294",
+        "2_side-facing-right.png": "576f8cf80da4601d4f68c5e637428b3299be0749ea8a4a1b100357901c5d0bdd",
+        "3_back.png": "669cb00582cea5ef423ce4fef8da39ada2efe398bf8edaef869306e65e4921c1"
+      },
+      "state": "downloaded verified",
+      "file": "docs/art-requests/deliveries/AR-122/psy/skybound_riders_charactor04_psy_v1.glb",
+      "sha256": "6c617af6b870ecd25ebcd5cf297c0810d6015e69b729be090e28f84bfe590141",
+      "bytes": 33174432,
+      "triangles": 585028,
+      "vertices": 316210,
+      "images": [
+        {
+          "size": [
+            4096,
+            4096
+          ],
+          "format": "JPEG",
+          "mode": "RGB"
+        },
+        {
+          "size": [
+            4096,
+            4096
+          ],
+          "format": "JPEG",
+          "mode": "RGB"
+        },
+        {
+          "size": [
+            4096,
+            4096
+          ],
+          "format": "PNG",
+          "mode": "RGB"
+        }
+      ],
+      "bounds_min": [
+        -0.5,
+        0.0,
+        -0.10940320789813995
+      ],
+      "bounds_max": [
+        0.5,
+        0.9792509078979492,
+        0.10940320789813995
+      ],
+      "skins": 0,
+      "animations": 0
+    },
+    {
+      "id": "armor",
+      "role": "極光戰神",
+      "task_url": "https://studio.tripo3d.ai/zh/workspace/generate/34ff408c-3062-4ca5-8f53-8c1e8c142d8d",
+      "points": 70,
+      "balance_after": 1850,
+      "input_sha256": {
+        "1_front.png": "67930d9a7558c293be466c47b6dcebdf5827a2e8c99b7a3ecc992186b3dbd5fe",
+        "2_side-facing-right.png": "267e27ab228a6a317183a2b61ab7f8863fd380a52c690e44b55e4cca1655cf97",
+        "3_back.png": "073f23599a1996c19c8082a1b4902747565dbdd31022ab8ab1ce490505b7655b"
+      },
+      "state": "downloaded verified",
+      "file": "docs/art-requests/deliveries/AR-122/armor/skybound_riders_charactor05_armor_v1.glb",
+      "sha256": "992a774854cc4fb920e39854edc7e46b4bf57701f3e104542a567ed246aab32c",
+      "bytes": 42210660,
+      "triangles": 729652,
+      "vertices": 387711,
+      "images": [
+        {
+          "size": [
+            4096,
+            4096
+          ],
+          "format": "JPEG",
+          "mode": "RGB"
+        },
+        {
+          "size": [
+            4096,
+            4096
+          ],
+          "format": "JPEG",
+          "mode": "RGB"
+        },
+        {
+          "size": [
+            4096,
+            4096
+          ],
+          "format": "PNG",
+          "mode": "RGB"
+        }
+      ],
+      "bounds_min": [
+        -0.5,
+        0.0,
+        -0.10140058398246765
+      ],
+      "bounds_max": [
+        0.5,
+        0.9500466585159302,
+        0.10140058398246765
+      ],
+      "skins": 0,
+      "animations": 0
+    }
+  ],
+  "runtime_modified": false,
+  "props": "Flying sword and vehicle separate; not in 350 point scope. No paid rig or prop generation."
+}

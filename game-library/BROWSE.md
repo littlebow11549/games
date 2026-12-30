@@ -104,6 +104,7 @@
 - [天際行者｜御劍飛越台北橫幅](../game-library/records/skybound-taipei-wide/record.json) · 原件 · [下載](../game-library/records/skybound-taipei-wide/asset.png)
 - [天際行者｜天際行者銀藍字劍指定原稿](../game-library/records/skybound-title-master/record.json) · 原件 · [下載](../game-library/records/skybound-title-master/asset.png)
 - [天際行者｜高速追尾與沙丘視差 REF-01](../game-library/records/skybound-trail-20261229/record.json) · 筆記
+- [天際行者｜AR-122 Tripo 原始高模 V1 收件索引](../game-library/records/skybound-tripo-highpoly-v1/record.json) · 筆記
 - [天際行者｜AR-122 五人 T 字三視原圖與 Tripo 分檔](../game-library/records/skybound-tripo-turnarounds/record.json) · 原件 · [下載](../game-library/records/skybound-tripo-turnarounds/asset.zip)
 - [天際行者｜雙視角飛行錄影](../game-library/records/skybound-view-switch/record.json) · 原件 · [下載](../game-library/records/skybound-view-switch/asset.mp4)
 - [天際行者｜逆光花坡、河谷與林地 REF-02](../game-library/records/skybound-wild-20261229/record.json) · 筆記

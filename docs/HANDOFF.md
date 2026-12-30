@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[天際行者 AR-122／SR-14｜原始高模 5/5，已扣 350 點，未綁骨、待主開發](handoffs/2026-12-30-skybound-tripo-raw-v1.md)
+
 [勇氣超人 BG-07.1 評測修正與 BG-08 七幕新序章｜20261230tree3 已上線，16 關全開已驗證，20261230qa2 補三語結算標題](handoffs/2026-12-30-brave-playtest-opening.md)
 
 [天際行者 AR-122／SR-14｜玩家自行 Tripo 建模，五套三視原稿、15 張分檔與交接文字](handoffs/2026-12-29-skybound-kevin.md)

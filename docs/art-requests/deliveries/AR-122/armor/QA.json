@@ -1,0 +1,78 @@
+{
+  "file": "skybound_05_armor_tripo_raw_v1.glb",
+  "bytes": 42210660,
+  "sha256": "992a774854cc4fb920e39854edc7e46b4bf57701f3e104542a567ed246aab32c",
+  "triangles": 729652,
+  "vertices": 387711,
+  "nodes": 1,
+  "meshes": 1,
+  "primitives": 1,
+  "skins": 0,
+  "animations": 0,
+  "bounds_min": [
+    -0.5,
+    0.0,
+    -0.10140058398246765
+  ],
+  "bounds_max": [
+    0.5,
+    0.9500466585159302,
+    0.10140058398246765
+  ],
+  "images": [
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "format": "JPEG",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "format": "JPEG",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "format": "PNG",
+      "mode": "RGB"
+    }
+  ],
+  "material": {
+    "name": "tripo_material_57129bcd-ce63-4e3a-b971-0fbce8eea2c7",
+    "pbrMetallicRoughness": {
+      "baseColorTexture": {
+        "index": 0
+      },
+      "metallicRoughnessTexture": {
+        "index": 1
+      }
+    },
+    "normalTexture": {
+      "index": 2
+    }
+  },
+  "role": "極光戰神",
+  "id": "armor",
+  "tripo_task_url": "https://studio.tripo3d.ai/zh/workspace/generate/34ff408c-3062-4ca5-8f53-8c1e8c142d8d",
+  "delivery_file_name": "skybound_riders_charactor05_armor_v1.glb",
+  "input_sha256": {
+    "1_front.png": "67930d9a7558c293be466c47b6dcebdf5827a2e8c99b7a3ecc992186b3dbd5fe",
+    "2_side-facing-right.png": "267e27ab228a6a317183a2b61ab7f8863fd380a52c690e44b55e4cca1655cf97",
+    "3_back.png": "073f23599a1996c19c8082a1b4902747565dbdd31022ab8ab1ce490505b7655b"
+  },
+  "points": 70,
+  "forward_axis_raw": "+Z",
+  "up_axis_raw": "+Y",
+  "raw_scale": "normalized largest dimension to 1; exact bounds above",
+  "rig_status": "unrigged, no animation",
+  "visual_note": "銀髮、藍黑銀甲、背部雙藍色結構清楚；掌心、足底噴口需放大／底視確認，尾焰不烘焙。",
+  "visual_evidence": "CPU triangle raster, embedded baseColor and soft diffuse; not game screenshot and not full PBR."
+}

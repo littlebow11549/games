@@ -4,7 +4,7 @@
 
 [AR-028a 勇氣超人｜BG-08 序章重製，M64 已核准](2026-12-04_brave-guy_route-cinematics.md)
 
-[AR-122 天際行者｜五人三視圖已歸檔，玩家自行建模（待回傳）](2026-12-29_skybound-riders_characters.md) · [交接文本](../handoffs/2026-12-29-skybound-kevin.md)
+[AR-122 天際行者｜原始高模 5/5 已交，350 點，未綁骨](2026-12-29_skybound-riders_characters.md) · [收件](../handoffs/2026-12-30-skybound-tripo-raw-v1.md)
 
 [AR-SR01 天際行者｜入口與飛行美術](2026-12-29_skybound-riders.md)
 
@@ -187,7 +187,7 @@
 | AR-116 | 勇氣超人 | 道具介面：道具鍵三態、空袋圖示、說明卡框、掉落名牌共 6 張 | **6/6 正式接入；I04 V3 立體漫畫道具袋，保留 V1/V2，配合危機襲來V3** | [需求單](2026-12-28_brave-guy-item-ui.md) | `02_brave_guy/assets/source/pic/gui_v2/components/ar116-item/` |
 | AR-120 | 勇氣超人 | 小天使、惡夢超人專屬道具與共用補血道具：主圖 15 張、模型貼圖 9 張 | **已接入正式版（0 點）** | [需求單](2026-12-29_brave-guy-own-items.md) | `02_brave_guy/assets/source/pic/items/own-items/` |
 | AR-121 | 勇氣超人 | 校園、夜景、辦公室三組道具，對齊 AR-120 風格：主圖 15 張、模型貼圖 10 張 | **25/25 已接入正式版（0 點）** | [需求單](2026-12-29_brave-guy-stage-items.md) | `02_brave_guy/assets/source/pic/items/stage-items/` |
-| AR-122 | 天際行者 | 01～05 五位飛行者、隨身裝備、骨架、動作與三視角預覽 | **待製作，Kevin，付費額度 0 點** | [需求單](2026-12-29_skybound-riders_characters.md) · [原稿](refs/skybound-riders/) · [交接](../handoffs/2026-12-29-skybound-kevin.md) | `docs/art-requests/deliveries/AR-122/` |
+| AR-122 | 天際行者 | 01～05 五位飛行者、隨身裝備、骨架、動作與三視角預覽 | **原始高模 5/5，350 點已扣；主開發接手，未綁骨** | [需求單](2026-12-29_skybound-riders_characters.md) · [原稿](refs/skybound-riders/) · [交接](../handoffs/2026-12-29-skybound-kevin.md) | `docs/art-requests/deliveries/AR-122/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。

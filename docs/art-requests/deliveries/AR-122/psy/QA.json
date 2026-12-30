@@ -1,0 +1,78 @@
+{
+  "file": "skybound_04_psy_tripo_raw_v1.glb",
+  "bytes": 33174432,
+  "sha256": "6c617af6b870ecd25ebcd5cf297c0810d6015e69b729be090e28f84bfe590141",
+  "triangles": 585028,
+  "vertices": 316210,
+  "nodes": 1,
+  "meshes": 1,
+  "primitives": 1,
+  "skins": 0,
+  "animations": 0,
+  "bounds_min": [
+    -0.5,
+    0.0,
+    -0.10940320789813995
+  ],
+  "bounds_max": [
+    0.5,
+    0.9792509078979492,
+    0.10940320789813995
+  ],
+  "images": [
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "format": "JPEG",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "format": "JPEG",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "format": "PNG",
+      "mode": "RGB"
+    }
+  ],
+  "material": {
+    "name": "tripo_material_0d6da971-a244-419f-bf0a-94d886ce40cd",
+    "pbrMetallicRoughness": {
+      "baseColorTexture": {
+        "index": 0
+      },
+      "metallicRoughnessTexture": {
+        "index": 1
+      }
+    },
+    "normalTexture": {
+      "index": 2
+    }
+  },
+  "role": "超能力者",
+  "id": "psy",
+  "tripo_task_url": "https://studio.tripo3d.ai/zh/workspace/generate/ab97a685-6276-40d8-aaf9-d0c496f26939",
+  "delivery_file_name": "skybound_riders_charactor04_psy_v1.glb",
+  "input_sha256": {
+    "1_front.png": "52030c2d6581ca4a7d845bfae0ff9eed5b9298cfedb08c6fbfc34e4bef21b294",
+    "2_side-facing-right.png": "576f8cf80da4601d4f68c5e637428b3299be0749ea8a4a1b100357901c5d0bdd",
+    "3_back.png": "669cb00582cea5ef423ce4fef8da39ada2efe398bf8edaef869306e65e4921c1"
+  },
+  "points": 70,
+  "forward_axis_raw": "+Z",
+  "up_axis_raw": "+Y",
+  "raw_scale": "normalized largest dimension to 1; exact bounds above",
+  "rig_status": "unrigged, no animation",
+  "visual_note": "銀捲髮、紫帽衫、棒球外套、工裝褲與背部星芒清楚；鞋側紋樣似商標，正式採用前請主開發確認。",
+  "visual_evidence": "CPU triangle raster, embedded baseColor and soft diffuse; not game screenshot and not full PBR."
+}

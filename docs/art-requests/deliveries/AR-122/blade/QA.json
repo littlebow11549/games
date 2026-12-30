@@ -1,0 +1,78 @@
+{
+  "file": "skybound_01_blade_tripo_raw_v1.glb",
+  "bytes": 53318272,
+  "sha256": "c9304e0bbd74af6ee3ac6598647e75ec4092b34a726b9b167420febc6648271e",
+  "triangles": 1202319,
+  "vertices": 650624,
+  "nodes": 1,
+  "meshes": 1,
+  "primitives": 1,
+  "skins": 0,
+  "animations": 0,
+  "bounds_min": [
+    -0.4843239188194275,
+    0.0,
+    -0.13433636724948883
+  ],
+  "bounds_max": [
+    0.4843239188194275,
+    1.0,
+    0.13433636724948883
+  ],
+  "images": [
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "format": "JPEG",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "format": "JPEG",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "format": "PNG",
+      "mode": "RGB"
+    }
+  ],
+  "material": {
+    "name": "tripo_material_7ef7c1c9-f214-4b97-9d2d-0c6a0372b7fd",
+    "pbrMetallicRoughness": {
+      "baseColorTexture": {
+        "index": 0
+      },
+      "metallicRoughnessTexture": {
+        "index": 1
+      }
+    },
+    "normalTexture": {
+      "index": 2
+    }
+  },
+  "role": "凌霄劍仙",
+  "id": "blade",
+  "tripo_task_url": "https://studio.tripo3d.ai/zh/workspace/generate/5aeded0e-abd5-4699-bd24-62b2e90de563",
+  "delivery_file_name": "skybound_riders_charactor01_blade_v1.glb",
+  "input_sha256": {
+    "1_front.png": "d15b8e81b89c418cc53ab258f2d720d55d4c858838a9b9c051ca9adcd7daca1e",
+    "2_side-facing-right.png": "91cb9bb35c895a67adfeb3b662c0ed1dd7e5d453de9c3ffd9ba4b0d0475a1e04",
+    "3_back.png": "3476ab32e9348319782f3325cbaeffe3201a900813dfdd5e7282950d0193bdbe"
+  },
+  "points": 70,
+  "forward_axis_raw": "+Z",
+  "up_axis_raw": "+Y",
+  "raw_scale": "normalized largest dimension to 1; exact bounds above",
+  "rig_status": "unrigged, no animation",
+  "visual_note": "黑長髮、髮冠、白藍金分層衣襬；飛劍未併入。",
+  "visual_evidence": "CPU triangle raster, embedded baseColor and soft diffuse; not game screenshot and not full PBR."
+}

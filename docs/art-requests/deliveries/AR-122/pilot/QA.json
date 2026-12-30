@@ -1,0 +1,78 @@
+{
+  "file": "skybound_03_pilot_tripo_raw_v1.glb",
+  "bytes": 46025188,
+  "sha256": "9142c0b0d93120d07eecf991acc5d1e11a270c046f0e7fc9a11cfa221306d764",
+  "triangles": 881862,
+  "vertices": 473432,
+  "nodes": 1,
+  "meshes": 1,
+  "primitives": 1,
+  "skins": 0,
+  "animations": 0,
+  "bounds_min": [
+    -0.5,
+    0.0,
+    -0.08876700699329376
+  ],
+  "bounds_max": [
+    0.5,
+    0.9438310861587524,
+    0.08876700699329376
+  ],
+  "images": [
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "format": "JPEG",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "format": "JPEG",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "format": "PNG",
+      "mode": "RGB"
+    }
+  ],
+  "material": {
+    "name": "tripo_material_31519276-6b67-4d29-a6fd-f93c44d1178f",
+    "pbrMetallicRoughness": {
+      "baseColorTexture": {
+        "index": 0
+      },
+      "metallicRoughnessTexture": {
+        "index": 1
+      }
+    },
+    "normalTexture": {
+      "index": 2
+    }
+  },
+  "role": "逐風駕駛",
+  "id": "pilot",
+  "tripo_task_url": "https://studio.tripo3d.ai/zh/workspace/generate/f332fdfa-2863-41ef-9c29-abbec49455f4",
+  "delivery_file_name": "skybound_riders_charactor03_pilot_v1.glb",
+  "input_sha256": {
+    "1_front.png": "8c00b8f7cf5cf2796315b16ee230e11e4d242462e41f8b8c6448abf210bee0f1",
+    "2_side-facing-right.png": "c4c2555a49662c581ad68c8dff1abb88cba9a21b7aa08cfd9357e71973949264",
+    "3_back.png": "23b0e98ab605d0f071854f17b4f6931fb772961cb9a9ca14261dfbfeac1c58bc"
+  },
+  "points": 70,
+  "forward_axis_raw": "+Z",
+  "up_axis_raw": "+Y",
+  "raw_scale": "normalized largest dimension to 1; exact bounds above",
+  "rig_status": "unrigged, no animation",
+  "visual_note": "琥珀護目鏡、黑黃服及背面輪廓清楚；雙渦輪飛行器未併入。",
+  "visual_evidence": "CPU triangle raster, embedded baseColor and soft diffuse; not game screenshot and not full PBR."
+}

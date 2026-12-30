@@ -1,0 +1,82 @@
+{
+  "file": "skybound_02_angel_tripo_raw_v1.glb",
+  "bytes": 106271956,
+  "sha256": "38836e2d26528cffc276e356a0537db84aa656e318d64dd2d5a2f1bd7b9a34ed",
+  "triangles": 3034510,
+  "vertices": 1641147,
+  "nodes": 1,
+  "meshes": 1,
+  "primitives": 1,
+  "skins": 0,
+  "animations": 0,
+  "bounds_min": [
+    -0.49135836958885193,
+    0.0,
+    -0.158749058842659
+  ],
+  "bounds_max": [
+    0.49135836958885193,
+    1.0,
+    0.158749058842659
+  ],
+  "images": [
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "format": "JPEG",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "format": "JPEG",
+      "mode": "RGB"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "format": "PNG",
+      "mode": "RGB"
+    }
+  ],
+  "material": {
+    "name": "tripo_material_77d2e922-d3c4-4bef-82a3-e4d3ac581bf6",
+    "pbrMetallicRoughness": {
+      "baseColorTexture": {
+        "index": 0
+      },
+      "metallicRoughnessTexture": {
+        "index": 1
+      }
+    },
+    "normalTexture": {
+      "index": 2
+    }
+  },
+  "archive_file_name": "skybound_riders_charactor02_angel_v1-original.zip",
+  "archive_sha256": "e28e17e40d964d831652a750f963c6cdfd52b6a12c6488e59acba60849fbf66b",
+  "archive_member": "skybound_riders_charactor02_angel_v1.glb",
+  "archive_bytes": 64142468,
+  "role": "曦光聖翼",
+  "id": "angel",
+  "tripo_task_url": "https://studio.tripo3d.ai/zh/workspace/generate/8be75485-3999-4588-aa53-980e2afb17f6",
+  "delivery_file_name": "skybound_riders_charactor02_angel_v1.glb",
+  "input_sha256": {
+    "1_front.png": "79b03061de669851674db9bab81127a9db4a41307d55dae64eca0f10c010bc86",
+    "2_side-facing-right.png": "2f5dd3e79e8c370f8fa342818e401b5d24bb76ae77c785c380e50b6535e9d07b",
+    "3_back.png": "831825a4fd3ab6e16df2fbd2063e32790f4d0281322aadb82efd7dc42a6cf56f"
+  },
+  "points": 70,
+  "forward_axis_raw": "+Z",
+  "up_axis_raw": "+Y",
+  "raw_scale": "normalized largest dimension to 1; exact bounds above",
+  "rig_status": "unrigged, no animation",
+  "visual_note": "金髮、光環、花飾、象牙裙襬、背部兩側多層白羽與赤足完整可見；原模單 mesh、無透明材質，翼根及薄紗需主開發分離、綁骨及材質校正。",
+  "visual_evidence": "CPU triangle raster, embedded baseColor and soft diffuse; not game screenshot and not full PBR."
+}
