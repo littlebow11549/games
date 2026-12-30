@@ -197,5 +197,5 @@
 | M61 | 五人選角介面、飛行軌跡與測試紀錄 | - | skybound-r5-roster | 研究 | 適用 | 適用 | 適用 | 評測 | 研究 | SR-05.4、08.3。三語入口及直橫兩種構圖測試，對照角色、儀表和 240 幀輸入。[交接](../docs/handoffs/2026-12-30-skybound-r5.md) |
 | M62 | R5 公開站選角與台北自由飛行 | - | skybound-r5-live | 適用 | 適用 | 適用 | 適用 | 評測 | 研究 | SR-08.4 首頁三語、手機與桌機公開實玩及下載檔案逐位元驗證。[交接](../docs/handoffs/2026-12-30-skybound-r5.md) |
 | M63 | 舊分鏡的敵人核對反例 | - | brave-opening-rejected | 研究 | 研究 | 研究 | 研究 | 研究 | 研究 | 各作先核對關卡名單及已用造型，勿沿用錯誤敵圖。由 M64 取代。[交接](../docs/handoffs/2026-12-30-brave-playtest-opening.md) |
-| M64 | 七幕序章與五隻小幹譙 | - | brave-opening-ganqiao | 適用 | 評測 | 適用 | 適用 | 適用 | 研究 | 勇氣超人 BG-08 以三語檢查分格、手部與頭像樣式隔離。其他作品供直幅過場驗收參考，庭院試玩未有相同劇情流程。[交接](../docs/handoffs/2026-12-30-brave-playtest-opening.md) |
+| M64 | 七幕序章與五隻小幹譙 | - | brave-opening-ganqiao | 適用 | 實作 | 適用 | 適用 | 適用 | 研究 | 勇氣超人 BG-08 於 20261230story3 正式採用。已驗三語分格、手部與頭像樣式隔離，實測兩種全開入口。其他作品供直幅過場驗收參考，庭院試玩未有相同劇情流程。[交接](../docs/handoffs/2026-12-30-brave-playtest-opening.md) |
 | M65 | 天際行者 R5.1 手機直式、五角色與全景玩法 | - | skybound-mobile-r51 | 適用 | 適用 | 適用 | 適用 | 評測 | 研究 | SR-09～12。借用 E59、VIS02 與兩支原片的動態參照，驗證鏡像、雙指技能、旋轉及 11 地航線，實體 GPU 待驗。[交接](../docs/handoffs/2026-12-30-skybound-mobile.md) |
