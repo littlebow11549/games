@@ -1,5 +1,9 @@
 # game_center 素材索引
 
+## 巨鯊狂襲
+
+[AR-SH16 檔案、尺寸與 SHA-256](game_center_record05_shark_rush.json) · [直橫主圖、縮圖與字標用途](../../docs/art-requests/2026-12-30_shark-rush_hub.md)。原稿與網頁檔獨立保存，與 CMS 共用核定的繁英圖案，增加遊戲中心日文版。
+
 原始圖像、音訊與影片內容未修改。角色採用使用者指定的 `charactor` 拼法；同角色共用編號，視角、表情、版本以用途後綴區別。
 
 ## 《星之旅途》精選預覽

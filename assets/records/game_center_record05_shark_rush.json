@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-30",
+  "release": "UI-16.6",
+  "ticket": "AR-SH16",
+  "preview": "?game=shark-rush&lang=zh-Hant",
+  "reference": "docs/art-requests/2026-12-30_shark-rush_hub.md",
+  "sourceRepo": "mootech-asia/cms_system",
+  "sourceEvent": "event/20261229_shark_attack/",
+  "title": {
+    "zh-Hant": "巨鯊狂襲",
+    "en": "Shark Rush",
+    "ja": "シャークラッシュ"
+  },
+  "author": "Codex · ④ 美術、⑩ 介面",
+  "layout": {
+    "hero": "desktop 1536×1024 and mobile 1024×1536, independently composed",
+    "icon": "1024×1024. Use a separate mark in x92–932, y583–973. 140px proof.",
+    "logo": "Original transparent zh/en marks are reused. JA PNG original 1774×887 plus 1536×1024 fitted export and 840×420 page version."
+  },
+  "generator": "OpenAI ImageGen · SH16-I, SH16-D, SH16-M, SH16-JA",
+  "originals": [
+    {
+      "path": "assets/source/pic/hub-refresh/game_center_event07_shark-rush_logo_ja_original.png",
+      "sha256": "e5567876f6f1cd26d0d660af910143de99f0caf714a1e349fe83eea682f3b9a9",
+      "bytes": 1485652,
+      "width": 1774,
+      "height": 887,
+      "kind": "SH16-JA",
+      "role": "original"
+    },
+    {
+      "path": "assets/source/pic/hub-refresh/game_center_event07_shark-rush_logo_ja.png",
+      "sha256": "35b9e2454e28913df0c08e2cd1ef6f597709cca4cbcc5b966989d1552a372825",
+      "bytes": 1153774,
+      "width": 1536,
+      "height": 1024,
+      "kind": "SH16-JA",
+      "role": "delivery"
+    },
+    {
+      "path": "assets/source/pic/hub-stage/game_center_stage_shark-rush_desktop.png",
+      "sha256": "1d4b5cde96719bed4e8a8a6de0af2fa9e07dfacee36767043e1f4683cfb586b2",
+      "bytes": 2862218,
+      "width": 1536,
+      "height": 1024,
+      "kind": "SH16-D",
+      "role": "original"
+    },
+    {
+      "path": "assets/source/pic/hub-stage/game_center_stage_shark-rush_mobile.png",
+      "sha256": "565f0efd2e6329f590d23dc70fa9cbc19ac6a6c35c6218147e459ea1b1287a3b",
+      "bytes": 2625224,
+      "width": 1024,
+      "height": 1536,
+      "kind": "SH16-M",
+      "role": "original"
+    },
+    {
+      "path": "assets/source/pic/hub-refresh/game_center_event07_shark-rush_icon_original.png",
+      "sha256": "7f907ae754e9eff1d0322c15bde424dbe95e1f3189dc780057ce47122a6baab7",
+      "bytes": 2221095,
+      "width": 1254,
+      "height": 1254,
+      "kind": "SH16-I",
+      "role": "original"
+    },
+    {
+      "path": "assets/source/pic/hub-refresh/game_center_event07_shark-rush_icon.png",
+      "sha256": "e1547980aa8e50250891b726870853babe07177ca6ec0df8be095139700e5ad9",
+      "bytes": 1383553,
+      "width": 1024,
+      "height": 1024,
+      "kind": "SH16-I",
+      "role": "delivery"
+    }
+  ],
+  "runtime": [
+    {
+      "path": "assets/runtime/pic/stage/shark-rush_logo_ja.png",
+      "sha256": "5f08c26e6c64fa2bc125dd7b5e21cfffd199fb1c016600034dc935fea902e009",
+      "bytes": 416797,
+      "width": 840,
+      "height": 420,
+      "kind": "SH16-JA",
+      "role": "runtime"
+    },
+    {
+      "path": "assets/runtime/pic/stage/shark-rush_desktop.jpg",
+      "sha256": "077c7793c0113fd400c101d974416379c48df6ee2c9b678d3709ed04116be264",
+      "bytes": 615814,
+      "width": 1536,
+      "height": 1024,
+      "kind": "SH16-D",
+      "role": "runtime"
+    },
+    {
+      "path": "assets/runtime/pic/stage/shark-rush_mobile.jpg",
+      "sha256": "35a5d70d9a2f697c7aca914e3a7814e906e4f3e6d8999c0b5ca4d485189e0813",
+      "bytes": 524277,
+      "width": 1024,
+      "height": 1536,
+      "kind": "SH16-M",
+      "role": "runtime"
+    },
+    {
+      "path": "assets/runtime/pic/stage/shark-rush_icon.jpg",
+      "sha256": "2d76ed39f182f0537c6e4310ddfd92ce2d61d92f20a137ab424308744485236b",
+      "bytes": 103447,
+      "width": 480,
+      "height": 480,
+      "kind": "SH16-I",
+      "role": "runtime"
+    },
+    {
+      "path": "assets/runtime/pic/stage/shark-rush_logo_zh.webp",
+      "sha256": "8ada6bf228a325a5f7a6326b411aa8ed6f8c773875af94d120f76d277c589a2f",
+      "bytes": 179974,
+      "width": 960,
+      "height": 480,
+      "kind": "SH16-ZH",
+      "role": "runtime",
+      "source": "event/20261229_shark_attack/assets/images/shark_attack_IMG001_crest.webp"
+    },
+    {
+      "path": "assets/runtime/pic/stage/shark-rush_logo_en.webp",
+      "sha256": "86787759a76105bd186fe3eb624395c4c9f420293692b1e58be8ce1f543383a2",
+      "bytes": 127010,
+      "width": 1024,
+      "height": 512,
+      "kind": "SH16-EN",
+      "role": "runtime",
+      "source": "event/20261229_shark_attack/assets/images/title/shark_attack_IMG008_crest-en.webp"
+    }
+  ],
+  "usedBy": [
+    "index.html",
+    "assets/js/stage.js",
+    "assets/css/stage.css"
+  ],
+  "roles": "Logo overlay, hero picture sources, action and casual card, favorite and pick.",
+  "scope": "Listing assets only. No 3D model or in-game music changes in games."
+}
