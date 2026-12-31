@@ -1,0 +1,2482 @@
+[
+  {
+    "id": "mist-pass-c",
+    "district": "mist-pass",
+    "name": "露棘刺蝟",
+    "airborne": false,
+    "brief": "dewdrop thorn hedgehog with fern quills and amber dew pearls",
+    "source": "mist-pass_atlas.png",
+    "grid": [
+      1,
+      1
+    ],
+    "size": [
+      374,
+      335
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      370,
+      331
+    ],
+    "source_bounds": [
+      40,
+      75,
+      399,
+      396
+    ],
+    "bytes": 176304,
+    "sha256": "1b3883a0c73532cc5e9931339ad1c9d352232cf38a754a5e52cdefaaa7099711",
+    "lossless_verified": true
+  },
+  {
+    "id": "mist-pass-d",
+    "district": "mist-pass",
+    "name": "蕨角野豬",
+    "airborne": false,
+    "brief": "fern-horn boar with curled fern tusks and dark moss hide",
+    "source": "mist-pass_atlas.png",
+    "grid": [
+      1,
+      2
+    ],
+    "size": [
+      393,
+      363
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      389,
+      359
+    ],
+    "source_bounds": [
+      471,
+      55,
+      849,
+      403
+    ],
+    "bytes": 199472,
+    "sha256": "aa3a826b00aa0af53ba1efad9061eec838a81a79321472e36fdedd04a21a76bb",
+    "lossless_verified": true
+  },
+  {
+    "id": "mist-pass-e",
+    "district": "mist-pass",
+    "name": "銅葉螳螂",
+    "airborne": false,
+    "brief": "grounded copper-leaf mantis with amber leaf forearms and six planted legs",
+    "source": "mist-pass_atlas.png",
+    "grid": [
+      1,
+      3
+    ],
+    "size": [
+      414,
+      360
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      410,
+      356
+    ],
+    "source_bounds": [
+      909,
+      58,
+      1308,
+      403
+    ],
+    "bytes": 169300,
+    "sha256": "bfc6f9f04f10df4ef372ffd947783ff1ae7280b75cac38b5ca8536cb18d74a88",
+    "lossless_verified": true
+  },
+  {
+    "id": "mist-pass-f",
+    "district": "mist-pass",
+    "name": "苔甲岩龜",
+    "airborne": false,
+    "brief": "moss-plated rock tortoise with rough grey plates and tiny ferns",
+    "source": "mist-pass_atlas.png",
+    "grid": [
+      1,
+      4
+    ],
+    "size": [
+      413,
+      348
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      409,
+      344
+    ],
+    "source_bounds": [
+      1355,
+      61,
+      1753,
+      393
+    ],
+    "bytes": 199290,
+    "sha256": "0891774abbb26b7f16582a26efec17e2ba385ead447e94701f85a769f9622b8a",
+    "lossless_verified": true
+  },
+  {
+    "id": "mist-pass-g",
+    "district": "mist-pass",
+    "name": "松苔鹿",
+    "airborne": false,
+    "brief": "pine-moss deer with twig antlers",
+    "source": "mist-pass_atlas.png",
+    "grid": [
+      2,
+      1
+    ],
+    "size": [
+      356,
+      419
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      352,
+      415
+    ],
+    "source_bounds": [
+      58,
+      454,
+      399,
+      857
+    ],
+    "bytes": 175666,
+    "sha256": "0ab6b5c6efbae51c3f4afe281429dff1be18c4ad1ad840e2ecd19a9a1f0caf9f",
+    "lossless_verified": true
+  },
+  {
+    "id": "mist-pass-h",
+    "district": "mist-pass",
+    "name": "菌冠蟾",
+    "airborne": false,
+    "brief": "mushroom-crown brown toad with red fungi",
+    "source": "mist-pass_atlas.png",
+    "grid": [
+      2,
+      2
+    ],
+    "size": [
+      394,
+      361
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      390,
+      357
+    ],
+    "source_bounds": [
+      469,
+      489,
+      849,
+      834
+    ],
+    "bytes": 205602,
+    "sha256": "0662ff1765a6fc140d24bd9125a4ac4a9ff88c0ebffdfbfe37d389c1c30ffb58",
+    "lossless_verified": true
+  },
+  {
+    "id": "mist-pass-i",
+    "district": "mist-pass",
+    "name": "藤爪山貓",
+    "airborne": false,
+    "brief": "vine-claw spotted mountain wildcat with ivy paws and tail",
+    "source": "mist-pass_atlas.png",
+    "grid": [
+      2,
+      3
+    ],
+    "size": [
+      422,
+      386
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      418,
+      382
+    ],
+    "source_bounds": [
+      903,
+      471,
+      1312,
+      843
+    ],
+    "bytes": 204462,
+    "sha256": "e54160a41a76787a1a3a9ebd7423af01a56ecf82863ba6fe5f885b8ab8dc10ee",
+    "lossless_verified": true
+  },
+  {
+    "id": "mist-pass-j",
+    "district": "mist-pass",
+    "name": "露翎雀",
+    "airborne": true,
+    "brief": "dew-feather small golden-teal finch in flight",
+    "source": "mist-pass_atlas.png",
+    "grid": [
+      2,
+      4
+    ],
+    "size": [
+      362,
+      385
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      358,
+      381
+    ],
+    "source_bounds": [
+      1394,
+      466,
+      1742,
+      835
+    ],
+    "bytes": 175440,
+    "sha256": "aa6f59ce10ad31c404d0ab88dfe540d672e441412d4e86deb181819e24f75a35",
+    "lossless_verified": true
+  },
+  {
+    "id": "broken-ferry-c",
+    "district": "broken-ferry",
+    "name": "浪殼招潮蟹",
+    "airborne": false,
+    "brief": "wave-shell fiddler crab with one large chipped seashell claw",
+    "source": "broken-ferry_atlas.png",
+    "grid": [
+      1,
+      1
+    ],
+    "size": [
+      418,
+      300
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      414,
+      296
+    ],
+    "source_bounds": [
+      18,
+      99,
+      420,
+      386
+    ],
+    "bytes": 177948,
+    "sha256": "e35815bda3d5cd7d1ac669eb64cd6a304c9e6b773f67d1af9f8bbee6dc70a354",
+    "lossless_verified": true
+  },
+  {
+    "id": "broken-ferry-d",
+    "district": "broken-ferry",
+    "name": "潮木水獺",
+    "airborne": false,
+    "brief": "tidewood river otter with driftwood armor",
+    "source": "broken-ferry_atlas.png",
+    "grid": [
+      1,
+      2
+    ],
+    "size": [
+      433,
+      335
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      429,
+      331
+    ],
+    "source_bounds": [
+      451,
+      73,
+      868,
+      393
+    ],
+    "bytes": 166516,
+    "sha256": "d2414b4eedcc7b7849d79e94cfcfe9510ffb49b1fbca108ccc16aa7b4419f807",
+    "lossless_verified": true
+  },
+  {
+    "id": "broken-ferry-e",
+    "district": "broken-ferry",
+    "name": "浪鬚河狸",
+    "airborne": false,
+    "brief": "wave-whisker beaver with braided seaweed tail",
+    "source": "broken-ferry_atlas.png",
+    "grid": [
+      1,
+      3
+    ],
+    "size": [
+      439,
+      327
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      435,
+      323
+    ],
+    "source_bounds": [
+      893,
+      90,
+      1316,
+      402
+    ],
+    "bytes": 186696,
+    "sha256": "977c7480abcc66944210e332f630b1dc16572c6ff8aad22f9e1985dc2f6da18a",
+    "lossless_verified": true
+  },
+  {
+    "id": "broken-ferry-f",
+    "district": "broken-ferry",
+    "name": "帆鰭飛魚",
+    "airborne": true,
+    "brief": "sailfin flying fish with cream sail-like fins extended in the air",
+    "source": "broken-ferry_atlas.png",
+    "grid": [
+      1,
+      4
+    ],
+    "size": [
+      401,
+      406
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      397,
+      402
+    ],
+    "source_bounds": [
+      1378,
+      18,
+      1763,
+      409
+    ],
+    "bytes": 158740,
+    "sha256": "d12d6b4ec80ccc092b17c805b037a161989db382e37fdd87fc32368258cc9e00",
+    "lossless_verified": true
+  },
+  {
+    "id": "broken-ferry-g",
+    "district": "broken-ferry",
+    "name": "錨殼寄居蟹",
+    "airborne": false,
+    "brief": "anchor-shell hermit crab with weathered iron anchor shell",
+    "source": "broken-ferry_atlas.png",
+    "grid": [
+      2,
+      1
+    ],
+    "size": [
+      421,
+      404
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      417,
+      400
+    ],
+    "source_bounds": [
+      17,
+      471,
+      422,
+      859
+    ],
+    "bytes": 224408,
+    "sha256": "7adc9ebaf65c36ed5fd1ddeb833adb5743058c65c8a784770303ae2fda01a19f",
+    "lossless_verified": true
+  },
+  {
+    "id": "broken-ferry-h",
+    "district": "broken-ferry",
+    "name": "泡沫海兔",
+    "airborne": false,
+    "brief": "sea-foam sea hare with pale aqua translucent ear fins resting on ground",
+    "source": "broken-ferry_atlas.png",
+    "grid": [
+      2,
+      2
+    ],
+    "size": [
+      415,
+      300
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      411,
+      296
+    ],
+    "source_bounds": [
+      469,
+      541,
+      869,
+      825
+    ],
+    "bytes": 173190,
+    "sha256": "d23d7601c3b0894f2a082a6f5da12130d2fac03608796985a3302f25c8622c68",
+    "lossless_verified": true
+  },
+  {
+    "id": "broken-ferry-i",
+    "district": "broken-ferry",
+    "name": "礁晶水蜥",
+    "airborne": false,
+    "brief": "reef-crystal water lizard with turquoise crystal scales",
+    "source": "broken-ferry_atlas.png",
+    "grid": [
+      2,
+      3
+    ],
+    "size": [
+      426,
+      349
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      422,
+      345
+    ],
+    "source_bounds": [
+      908,
+      512,
+      1318,
+      846
+    ],
+    "bytes": 201496,
+    "sha256": "8fef9bcfcf7f3baa1c1822ea4c28b8a5bde63217894ede8b5c14638a745f6e9d",
+    "lossless_verified": true
+  },
+  {
+    "id": "broken-ferry-j",
+    "district": "broken-ferry",
+    "name": "碎貝鴨",
+    "airborne": false,
+    "brief": "broken-shell wild duck with pearl-shell breast feathers and webbed feet standing",
+    "source": "broken-ferry_atlas.png",
+    "grid": [
+      2,
+      4
+    ],
+    "size": [
+      396,
+      410
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      392,
+      406
+    ],
+    "source_bounds": [
+      1376,
+      471,
+      1756,
+      865
+    ],
+    "bytes": 193518,
+    "sha256": "c1ce7bf46d14f4ca15d07b18356e6a443f77dcad604c6f6f5aaa5f7dd1813916",
+    "lossless_verified": true
+  },
+  {
+    "id": "copper-mine-c",
+    "district": "copper-mine",
+    "name": "赤礦穿山甲",
+    "airborne": false,
+    "brief": "red ore pangolin with mineral scales",
+    "source": "copper-mine_atlas.png",
+    "grid": [
+      1,
+      1
+    ],
+    "size": [
+      419,
+      363
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      415,
+      359
+    ],
+    "source_bounds": [
+      31,
+      55,
+      434,
+      402
+    ],
+    "bytes": 200032,
+    "sha256": "ce95a05af0ba6ca106c8ad101f528e7d5ed63a96a4c32481fdd474ac88fa390d",
+    "lossless_verified": true
+  },
+  {
+    "id": "copper-mine-d",
+    "district": "copper-mine",
+    "name": "焊鉚壁虎",
+    "airborne": false,
+    "brief": "riveted gecko wearing antique copper plating",
+    "source": "copper-mine_atlas.png",
+    "grid": [
+      1,
+      2
+    ],
+    "size": [
+      404,
+      372
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      400,
+      368
+    ],
+    "source_bounds": [
+      473,
+      49,
+      861,
+      406
+    ],
+    "bytes": 176564,
+    "sha256": "bacf8bd8901c76aeca4818cd010c6e062dbcc73458e27c684b6d84648e9194a1",
+    "lossless_verified": true
+  },
+  {
+    "id": "copper-mine-e",
+    "district": "copper-mine",
+    "name": "赤晶鼴鼠",
+    "airborne": false,
+    "brief": "red-crystal mole with broad shovel paws",
+    "source": "copper-mine_atlas.png",
+    "grid": [
+      1,
+      3
+    ],
+    "size": [
+      425,
+      367
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      421,
+      363
+    ],
+    "source_bounds": [
+      897,
+      55,
+      1306,
+      406
+    ],
+    "bytes": 195232,
+    "sha256": "a501e2aabb9db63ae8bc01fe18e788de29f79cbefd984d00cb31879e293f5554",
+    "lossless_verified": true
+  },
+  {
+    "id": "copper-mine-f",
+    "district": "copper-mine",
+    "name": "礦錘犀甲蟲",
+    "airborne": false,
+    "brief": "mine hammer rhinoceros beetle with dark blue metal horn",
+    "source": "copper-mine_atlas.png",
+    "grid": [
+      1,
+      4
+    ],
+    "size": [
+      431,
+      340
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      427,
+      336
+    ],
+    "source_bounds": [
+      1344,
+      82,
+      1759,
+      406
+    ],
+    "bytes": 172920,
+    "sha256": "a0c201878118de9f7815d99d934298c6871f461e0bf615bf6f9c4ef93a8a8529",
+    "lossless_verified": true
+  },
+  {
+    "id": "copper-mine-g",
+    "district": "copper-mine",
+    "name": "礦輪蜈蚣",
+    "airborne": false,
+    "brief": "mine-wheel centipede with segmented copper armor",
+    "source": "copper-mine_atlas.png",
+    "grid": [
+      2,
+      1
+    ],
+    "size": [
+      438,
+      387
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      434,
+      383
+    ],
+    "source_bounds": [
+      12,
+      478,
+      434,
+      849
+    ],
+    "bytes": 192306,
+    "sha256": "2ae756da9bfcbdd162eb261d23c185820cbaab451750938e8debd0c2c755aad8",
+    "lossless_verified": true
+  },
+  {
+    "id": "copper-mine-h",
+    "district": "copper-mine",
+    "name": "赤銅螺",
+    "airborne": false,
+    "brief": "red copper snail with spiral brass ore shell",
+    "source": "copper-mine_atlas.png",
+    "grid": [
+      2,
+      2
+    ],
+    "size": [
+      408,
+      355
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      404,
+      351
+    ],
+    "source_bounds": [
+      471,
+      483,
+      863,
+      823
+    ],
+    "bytes": 188642,
+    "sha256": "e84f24a10e31a2a3adb2b0bd6d1d9cecec0b08255f9668989937bc438263a346",
+    "lossless_verified": true
+  },
+  {
+    "id": "copper-mine-i",
+    "district": "copper-mine",
+    "name": "碎礦石傀",
+    "airborne": false,
+    "brief": "shattered ore stone golem with sturdy legs",
+    "source": "copper-mine_atlas.png",
+    "grid": [
+      2,
+      3
+    ],
+    "size": [
+      433,
+      411
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      429,
+      407
+    ],
+    "source_bounds": [
+      897,
+      465,
+      1314,
+      860
+    ],
+    "bytes": 232142,
+    "sha256": "5a08e69e0c4f72fa4ad0a3cc3009991ec2cfeb171efa05f641b75e471c6e1913",
+    "lossless_verified": true
+  },
+  {
+    "id": "copper-mine-j",
+    "district": "copper-mine",
+    "name": "晶簇礦蛛",
+    "airborne": false,
+    "brief": "cluster-crystal mine spider with amethyst and copper crystals",
+    "source": "copper-mine_atlas.png",
+    "grid": [
+      2,
+      4
+    ],
+    "size": [
+      432,
+      391
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      428,
+      387
+    ],
+    "source_bounds": [
+      1343,
+      479,
+      1759,
+      855
+    ],
+    "bytes": 192632,
+    "sha256": "6c2f7497d6fb439219a58f5d06c11df302b126524c9409ab5823d30c61f98f62",
+    "lossless_verified": true
+  },
+  {
+    "id": "echo-well-c",
+    "district": "echo-well",
+    "name": "弦音蝙蝠",
+    "airborne": true,
+    "brief": "string-tone bat in flight with violet membranous wings",
+    "source": "echo-well_atlas.png",
+    "grid": [
+      1,
+      1
+    ],
+    "size": [
+      432,
+      339
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      428,
+      335
+    ],
+    "source_bounds": [
+      15,
+      67,
+      431,
+      391
+    ],
+    "bytes": 152356,
+    "sha256": "3b970cd63cf5b8ba5955405a453f391d4621a86e70d2fe31cba4884735e37343",
+    "lossless_verified": true
+  },
+  {
+    "id": "echo-well-d",
+    "district": "echo-well",
+    "name": "鳴光蟋蟀",
+    "airborne": false,
+    "brief": "glowing cricket on the ground with luminous antennae",
+    "source": "echo-well_atlas.png",
+    "grid": [
+      1,
+      2
+    ],
+    "size": [
+      413,
+      306
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      409,
+      302
+    ],
+    "source_bounds": [
+      465,
+      103,
+      862,
+      394
+    ],
+    "bytes": 127246,
+    "sha256": "1703de2597557546200d539ce511e1497e2ca92cb5634ee61e32ffc855fd330c",
+    "lossless_verified": true
+  },
+  {
+    "id": "echo-well-e",
+    "district": "echo-well",
+    "name": "星瓷蝸牛",
+    "airborne": false,
+    "brief": "star porcelain snail with old blue glazed spiral shell",
+    "source": "echo-well_atlas.png",
+    "grid": [
+      1,
+      3
+    ],
+    "size": [
+      399,
+      314
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      395,
+      310
+    ],
+    "source_bounds": [
+      915,
+      90,
+      1298,
+      388
+    ],
+    "bytes": 177844,
+    "sha256": "2b68ecfc4eeeef1fde1a835275fc888fdeff4c5d1b03ee0e0c0a0cab6e873760",
+    "lossless_verified": true
+  },
+  {
+    "id": "echo-well-f",
+    "district": "echo-well",
+    "name": "幽井螯蛛",
+    "airborne": false,
+    "brief": "dark well claw spider with pearl and violet shell",
+    "source": "echo-well_atlas.png",
+    "grid": [
+      1,
+      4
+    ],
+    "size": [
+      407,
+      333
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      403,
+      329
+    ],
+    "source_bounds": [
+      1354,
+      84,
+      1745,
+      401
+    ],
+    "bytes": 155810,
+    "sha256": "3a83d2db5d6dbe8302d3282a8072ba9a01dfaa991d2a1ebdd6ddd52fcdec8e51",
+    "lossless_verified": true
+  },
+  {
+    "id": "echo-well-g",
+    "district": "echo-well",
+    "name": "鳴晶蜥",
+    "airborne": false,
+    "brief": "singing crystal lizard",
+    "source": "echo-well_atlas.png",
+    "grid": [
+      2,
+      1
+    ],
+    "size": [
+      414,
+      349
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      410,
+      345
+    ],
+    "source_bounds": [
+      27,
+      503,
+      425,
+      837
+    ],
+    "bytes": 168558,
+    "sha256": "e748ffa0a0e138cd4899b8f6b96b33a856a8617ae35035a648225ef9296bb4e1",
+    "lossless_verified": true
+  },
+  {
+    "id": "echo-well-h",
+    "district": "echo-well",
+    "name": "沉音芋菌",
+    "airborne": false,
+    "brief": "deep-tone mushroom creature with bell-like purple cap and sturdy root feet",
+    "source": "echo-well_atlas.png",
+    "grid": [
+      2,
+      2
+    ],
+    "size": [
+      398,
+      373
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      394,
+      369
+    ],
+    "source_bounds": [
+      475,
+      474,
+      857,
+      831
+    ],
+    "bytes": 212652,
+    "sha256": "2818f74269eb06cc100404e1c2de3a8ebd5dc1db3760c11ea6c4d4b54e0c18be",
+    "lossless_verified": true
+  },
+  {
+    "id": "echo-well-i",
+    "district": "echo-well",
+    "name": "鈴脈穴狐",
+    "airborne": false,
+    "brief": "bell-vein cave fox with softly glowing silver whiskers",
+    "source": "echo-well_atlas.png",
+    "grid": [
+      2,
+      3
+    ],
+    "size": [
+      447,
+      362
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      443,
+      358
+    ],
+    "source_bounds": [
+      888,
+      487,
+      1319,
+      834
+    ],
+    "bytes": 204578,
+    "sha256": "a6d983ce759d4f903705a6f6bd86b2dd9d5196aad7a557b7c1dccc1e9a752d43",
+    "lossless_verified": true
+  },
+  {
+    "id": "echo-well-j",
+    "district": "echo-well",
+    "name": "晶翼微光蝶",
+    "airborne": true,
+    "brief": "crystal-wing small moth in flight",
+    "source": "echo-well_atlas.png",
+    "grid": [
+      2,
+      4
+    ],
+    "size": [
+      425,
+      303
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      421,
+      299
+    ],
+    "source_bounds": [
+      1347,
+      499,
+      1756,
+      786
+    ],
+    "bytes": 141178,
+    "sha256": "95adc18c3f5918490b2998627d658439ce00562d6d1f1a3edaf91ea083198557",
+    "lossless_verified": true
+  },
+  {
+    "id": "star-observatory-c",
+    "district": "star-observatory",
+    "name": "金晷甲龜",
+    "airborne": false,
+    "brief": "gold sundial turtle with antique brass instrument shell",
+    "source": "star-observatory_atlas.png",
+    "grid": [
+      1,
+      1
+    ],
+    "size": [
+      414,
+      387
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      410,
+      383
+    ],
+    "source_bounds": [
+      28,
+      36,
+      426,
+      407
+    ],
+    "bytes": 175170,
+    "sha256": "f1d479fd2ec438d1ba1db1eba011a71690ac63f7feb2bbf6d02cd28c48e272e2",
+    "lossless_verified": true
+  },
+  {
+    "id": "star-observatory-d",
+    "district": "star-observatory",
+    "name": "銀環星狐",
+    "airborne": false,
+    "brief": "silver ring star fox with celestial silver accents",
+    "source": "star-observatory_atlas.png",
+    "grid": [
+      1,
+      2
+    ],
+    "size": [
+      407,
+      387
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      403,
+      383
+    ],
+    "source_bounds": [
+      477,
+      44,
+      868,
+      415
+    ],
+    "bytes": 182926,
+    "sha256": "0cc7edc78e66393a5882e5954cf509e2190abbbe78e9a738cdb1edfe3133dcc5",
+    "lossless_verified": true
+  },
+  {
+    "id": "star-observatory-e",
+    "district": "star-observatory",
+    "name": "月儀飛蛾",
+    "airborne": true,
+    "brief": "lunar instrument moth with dramatic silver pale wings in flight",
+    "source": "star-observatory_atlas.png",
+    "grid": [
+      1,
+      3
+    ],
+    "size": [
+      454,
+      368
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      450,
+      364
+    ],
+    "source_bounds": [
+      891,
+      53,
+      1330,
+      405
+    ],
+    "bytes": 182746,
+    "sha256": "5ff622052e5cde06c6c281613edc5c4779136cbc402f423cd0f6e40d0c724304",
+    "lossless_verified": true
+  },
+  {
+    "id": "star-observatory-f",
+    "district": "star-observatory",
+    "name": "星簧螳",
+    "airborne": false,
+    "brief": "star spring mantis with brass and blue stellar armor",
+    "source": "star-observatory_atlas.png",
+    "grid": [
+      1,
+      4
+    ],
+    "size": [
+      414,
+      394
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      410,
+      390
+    ],
+    "source_bounds": [
+      1360,
+      43,
+      1758,
+      422
+    ],
+    "bytes": 171728,
+    "sha256": "d4e44929455a6c1c50fab300c8a18e005eaa998453001f14d5bdc116182fbc9e",
+    "lossless_verified": true
+  },
+  {
+    "id": "star-observatory-g",
+    "district": "star-observatory",
+    "name": "鏡軸甲猿",
+    "airborne": false,
+    "brief": "mirror-axis armored ape",
+    "source": "star-observatory_atlas.png",
+    "grid": [
+      2,
+      1
+    ],
+    "size": [
+      412,
+      423
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      408,
+      419
+    ],
+    "source_bounds": [
+      29,
+      454,
+      425,
+      862
+    ],
+    "bytes": 226316,
+    "sha256": "a7d01723d5a81d0db9457f860f4d2b1efbb55e5b2bedd0cabc6e6453e377c0c4",
+    "lossless_verified": true
+  },
+  {
+    "id": "star-observatory-h",
+    "district": "star-observatory",
+    "name": "辰石巨蝸",
+    "airborne": false,
+    "brief": "constellation stone giant snail with deep indigo spiral shell",
+    "source": "star-observatory_atlas.png",
+    "grid": [
+      2,
+      2
+    ],
+    "size": [
+      413,
+      398
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      409,
+      394
+    ],
+    "source_bounds": [
+      470,
+      464,
+      868,
+      846
+    ],
+    "bytes": 219718,
+    "sha256": "bd28ee9b661322a312d782c098ef4e78e2bb46ab3fa0dca1cdba1c3e1818464f",
+    "lossless_verified": true
+  },
+  {
+    "id": "star-observatory-i",
+    "district": "star-observatory",
+    "name": "弧星鶴",
+    "airborne": false,
+    "brief": "arc-star crane standing on two legs with luminous delicate constellation plumage",
+    "source": "star-observatory_atlas.png",
+    "grid": [
+      2,
+      3
+    ],
+    "size": [
+      413,
+      409
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      409,
+      405
+    ],
+    "source_bounds": [
+      906,
+      465,
+      1305,
+      860
+    ],
+    "bytes": 185010,
+    "sha256": "ed00b2a5aab08f91419dc9b4c2a0f4f9a8219674a04f11fc22cda87ae561795b",
+    "lossless_verified": true
+  },
+  {
+    "id": "star-observatory-j",
+    "district": "star-observatory",
+    "name": "天儀巡偶",
+    "airborne": false,
+    "brief": "celestial observatory patrol automaton small brass and stone humanoid with clearly planted feet",
+    "source": "star-observatory_atlas.png",
+    "grid": [
+      2,
+      4
+    ],
+    "size": [
+      339,
+      400
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      335,
+      396
+    ],
+    "source_bounds": [
+      1383,
+      473,
+      1706,
+      858
+    ],
+    "bytes": 193250,
+    "sha256": "dde594691b4baee939ba209381714b1cc9e5c9a8f7e4af78584c9cba834cfb2c",
+    "lossless_verified": true
+  },
+  {
+    "id": "glass-marsh-c",
+    "district": "glass-marsh",
+    "name": "鏡背水龜",
+    "airborne": false,
+    "brief": "mirror-backed water turtle with translucent blue-glass shell and green moss",
+    "source": "glass-marsh_atlas.png",
+    "grid": [
+      1,
+      1
+    ],
+    "size": [
+      415,
+      357
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      411,
+      353
+    ],
+    "source_bounds": [
+      19,
+      61,
+      418,
+      405
+    ],
+    "bytes": 195096,
+    "sha256": "e631a56bc2f8ef764e6a44696120b2e5ece8c0f73ce3dded62da8e575c931aa2",
+    "lossless_verified": true
+  },
+  {
+    "id": "glass-marsh-d",
+    "district": "glass-marsh",
+    "name": "蘆葉蟹",
+    "airborne": false,
+    "brief": "reed-leaf crab with wide green blade claws",
+    "source": "glass-marsh_atlas.png",
+    "grid": [
+      1,
+      2
+    ],
+    "size": [
+      413,
+      372
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      409,
+      368
+    ],
+    "source_bounds": [
+      464,
+      44,
+      861,
+      400
+    ],
+    "bytes": 205272,
+    "sha256": "bac313c6fd4ddda274d22a05766700783ffb6407b9de38140db92941fae414d0",
+    "lossless_verified": true
+  },
+  {
+    "id": "glass-marsh-e",
+    "district": "glass-marsh",
+    "name": "浮萍水狸",
+    "airborne": false,
+    "brief": "duckweed water raccoon with lush floating-leaf fur motifs",
+    "source": "glass-marsh_atlas.png",
+    "grid": [
+      1,
+      3
+    ],
+    "size": [
+      405,
+      363
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      401,
+      359
+    ],
+    "source_bounds": [
+      914,
+      53,
+      1303,
+      401
+    ],
+    "bytes": 186678,
+    "sha256": "b96420865c9d5dbf5e3c518c483819c3d069be4672130bbc6a6dad19df0ac463",
+    "lossless_verified": true
+  },
+  {
+    "id": "glass-marsh-f",
+    "district": "glass-marsh",
+    "name": "沼花蜻蜓",
+    "airborne": true,
+    "brief": "marsh flower dragonfly in flight with translucent mint wings",
+    "source": "glass-marsh_atlas.png",
+    "grid": [
+      1,
+      4
+    ],
+    "size": [
+      419,
+      318
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      415,
+      314
+    ],
+    "source_bounds": [
+      1352,
+      53,
+      1755,
+      356
+    ],
+    "bytes": 166674,
+    "sha256": "44b55dc5dd70f5a0ade5281fb31a61daa2f36cbbda9c903de518e2aaf96c2960",
+    "lossless_verified": true
+  },
+  {
+    "id": "glass-marsh-g",
+    "district": "glass-marsh",
+    "name": "晶盞蝸牛",
+    "airborne": false,
+    "brief": "crystal chalice snail with blue glass spiral shell",
+    "source": "glass-marsh_atlas.png",
+    "grid": [
+      2,
+      1
+    ],
+    "size": [
+      395,
+      373
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      391,
+      369
+    ],
+    "source_bounds": [
+      39,
+      475,
+      419,
+      832
+    ],
+    "bytes": 201266,
+    "sha256": "de19dad7a7ee8d15141abf749321f40efee824aeeeb179e2c963956af25478df",
+    "lossless_verified": true
+  },
+  {
+    "id": "glass-marsh-h",
+    "district": "glass-marsh",
+    "name": "苔水獾",
+    "airborne": false,
+    "brief": "moss-water badger with mossy wet fur and reed decorations",
+    "source": "glass-marsh_atlas.png",
+    "grid": [
+      2,
+      2
+    ],
+    "size": [
+      414,
+      399
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      410,
+      395
+    ],
+    "source_bounds": [
+      469,
+      474,
+      867,
+      858
+    ],
+    "bytes": 226494,
+    "sha256": "b9f4971cbebdb33bce9deda7032f84849d95e5bc7fd1110558dcc36201bdea5b",
+    "lossless_verified": true
+  },
+  {
+    "id": "glass-marsh-i",
+    "district": "glass-marsh",
+    "name": "銀蘆雁",
+    "airborne": false,
+    "brief": "silver reed goose standing, silver-white feathers and reed crest",
+    "source": "glass-marsh_atlas.png",
+    "grid": [
+      2,
+      3
+    ],
+    "size": [
+      374,
+      407
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      370,
+      403
+    ],
+    "source_bounds": [
+      932,
+      467,
+      1291,
+      860
+    ],
+    "bytes": 194838,
+    "sha256": "21b33523959115bc2de4cac5508e0f3af4d6aeb13dc192ef889896a09f0489bf",
+    "lossless_verified": true
+  },
+  {
+    "id": "glass-marsh-j",
+    "district": "glass-marsh",
+    "name": "葉甲棘鰍",
+    "airborne": false,
+    "brief": "leaf-armored spiny loach creature crawling firmly on two tiny fin-like legs",
+    "source": "glass-marsh_atlas.png",
+    "grid": [
+      2,
+      4
+    ],
+    "size": [
+      431,
+      331
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      427,
+      327
+    ],
+    "source_bounds": [
+      1338,
+      499,
+      1754,
+      814
+    ],
+    "bytes": 152654,
+    "sha256": "64dca59f7f04db3184771cb88bc2d280269fab5d14b495fa40b888b5d466e19e",
+    "lossless_verified": true
+  },
+  {
+    "id": "ember-kiln-c",
+    "district": "ember-kiln",
+    "name": "炭甲岩蜥",
+    "airborne": false,
+    "brief": "charcoal-armored rock lizard with warm cracked ember scales",
+    "source": "ember-kiln_atlas.png",
+    "grid": [
+      1,
+      1
+    ],
+    "size": [
+      431,
+      373
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      427,
+      369
+    ],
+    "source_bounds": [
+      19,
+      54,
+      435,
+      413
+    ],
+    "bytes": 203714,
+    "sha256": "5dcab16dccea1dab7572cd45c4a011bd64ae2a91d11eef2ee1d97998689accd3",
+    "lossless_verified": true
+  },
+  {
+    "id": "ember-kiln-d",
+    "district": "ember-kiln",
+    "name": "琉火角牛",
+    "airborne": false,
+    "brief": "glazed fire-horn bull with reddish pottery horn and grounded hooves",
+    "source": "ember-kiln_atlas.png",
+    "grid": [
+      1,
+      2
+    ],
+    "size": [
+      433,
+      392
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      429,
+      388
+    ],
+    "source_bounds": [
+      455,
+      37,
+      872,
+      413
+    ],
+    "bytes": 241720,
+    "sha256": "f28fad825dc006605339ad24de7d7ad70696bff80d9a2235e009f409dc1a2254",
+    "lossless_verified": true
+  },
+  {
+    "id": "ember-kiln-e",
+    "district": "ember-kiln",
+    "name": "灰窯鼴",
+    "airborne": false,
+    "brief": "ash-kiln mole with smokey grey fur and ash-colored mineral paws",
+    "source": "ember-kiln_atlas.png",
+    "grid": [
+      1,
+      3
+    ],
+    "size": [
+      436,
+      374
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      432,
+      370
+    ],
+    "source_bounds": [
+      895,
+      41,
+      1315,
+      401
+    ],
+    "bytes": 211302,
+    "sha256": "74f5ef19722841622529c17c87addac8695582ad673facb3a7e64a4f5d091c42",
+    "lossless_verified": true
+  },
+  {
+    "id": "ember-kiln-f",
+    "district": "ember-kiln",
+    "name": "釉面蠍",
+    "airborne": false,
+    "brief": "glazed pottery scorpion with terracotta and bronze carapace",
+    "source": "ember-kiln_atlas.png",
+    "grid": [
+      1,
+      4
+    ],
+    "size": [
+      428,
+      401
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      424,
+      397
+    ],
+    "source_bounds": [
+      1346,
+      31,
+      1759,
+      417
+    ],
+    "bytes": 197536,
+    "sha256": "57a0920b26beccc444e7c0ac5e91a4165080291f97c336abc9e42f91d80ff003",
+    "lossless_verified": true
+  },
+  {
+    "id": "ember-kiln-g",
+    "district": "ember-kiln",
+    "name": "熔砂蝸",
+    "airborne": false,
+    "brief": "molten sand snail with ochre and red glass shell",
+    "source": "ember-kiln_atlas.png",
+    "grid": [
+      2,
+      1
+    ],
+    "size": [
+      424,
+      368
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      420,
+      364
+    ],
+    "source_bounds": [
+      24,
+      485,
+      433,
+      839
+    ],
+    "bytes": 229668,
+    "sha256": "13676045bc96dae484587e60260d6c57eeaf6f2c67dbaf6abead742ca03109b4",
+    "lossless_verified": true
+  },
+  {
+    "id": "ember-kiln-h",
+    "district": "ember-kiln",
+    "name": "窯炭蜂",
+    "airborne": true,
+    "brief": "kiln charcoal bee in flight with dark gold honeyed wings",
+    "source": "ember-kiln_atlas.png",
+    "grid": [
+      2,
+      2
+    ],
+    "size": [
+      423,
+      367
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      419,
+      363
+    ],
+    "source_bounds": [
+      454,
+      470,
+      862,
+      822
+    ],
+    "bytes": 181508,
+    "sha256": "8730312658610e93128986f5cbf44e61db5d1368afc6504a03a1403cd5b5a33e",
+    "lossless_verified": true
+  },
+  {
+    "id": "ember-kiln-i",
+    "district": "ember-kiln",
+    "name": "裂陶石偶",
+    "airborne": false,
+    "brief": "cracked ceramic stone automaton with short stout planted legs",
+    "source": "ember-kiln_atlas.png",
+    "grid": [
+      2,
+      3
+    ],
+    "size": [
+      443,
+      395
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      439,
+      391
+    ],
+    "source_bounds": [
+      895,
+      469,
+      1322,
+      848
+    ],
+    "bytes": 243760,
+    "sha256": "b3d51f7c07ae005f9751f695d51f06297fbfb938d93dcfbb20f1ce94cd018dd9",
+    "lossless_verified": true
+  },
+  {
+    "id": "ember-kiln-j",
+    "district": "ember-kiln",
+    "name": "赤釉蜷豬",
+    "airborne": false,
+    "brief": "red glaze curled boar with ceramic plate curls and tusks",
+    "source": "ember-kiln_atlas.png",
+    "grid": [
+      2,
+      4
+    ],
+    "size": [
+      440,
+      397
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      436,
+      393
+    ],
+    "source_bounds": [
+      1338,
+      469,
+      1762,
+      850
+    ],
+    "bytes": 252806,
+    "sha256": "6da82675af29f77e62b8060163ab72503f884ea0846472320cd38a25620f94a6",
+    "lossless_verified": true
+  },
+  {
+    "id": "wind-viaduct-c",
+    "district": "wind-viaduct",
+    "name": "繩脊山貓",
+    "airborne": false,
+    "brief": "rope-spined mountain lynx with braided hemp along ridge",
+    "source": "wind-viaduct_atlas.png",
+    "grid": [
+      1,
+      1
+    ],
+    "size": [
+      403,
+      380
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      399,
+      376
+    ],
+    "source_bounds": [
+      34,
+      54,
+      421,
+      419
+    ],
+    "bytes": 203912,
+    "sha256": "f2517fdc0a454cb36cdf225a61450028aca084540ef0bc98674527309bf59295",
+    "lossless_verified": true
+  },
+  {
+    "id": "wind-viaduct-d",
+    "district": "wind-viaduct",
+    "name": "雲鬃岩狐",
+    "airborne": false,
+    "brief": "cloud-mane rock fox with creamy bluegrey mane and antique bronze charms",
+    "source": "wind-viaduct_atlas.png",
+    "grid": [
+      1,
+      2
+    ],
+    "size": [
+      376,
+      383
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      372,
+      379
+    ],
+    "source_bounds": [
+      498,
+      45,
+      858,
+      412
+    ],
+    "bytes": 193046,
+    "sha256": "7698c97c0ef1051ff730f4a097402146e882439f5a088cbc3a6382daf1b3ffa0",
+    "lossless_verified": true
+  },
+  {
+    "id": "wind-viaduct-e",
+    "district": "wind-viaduct",
+    "name": "懸橋岩兔",
+    "airborne": false,
+    "brief": "suspension-bridge rock rabbit with tiny cloth scarf and long ears",
+    "source": "wind-viaduct_atlas.png",
+    "grid": [
+      1,
+      3
+    ],
+    "size": [
+      361,
+      364
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      357,
+      360
+    ],
+    "source_bounds": [
+      938,
+      63,
+      1283,
+      411
+    ],
+    "bytes": 177634,
+    "sha256": "13353a6a83b00d068692452d7a174361f1cff9a11ef8456ed557d1224e459939",
+    "lossless_verified": true
+  },
+  {
+    "id": "wind-viaduct-f",
+    "district": "wind-viaduct",
+    "name": "纜絨雪貂",
+    "airborne": false,
+    "brief": "cable-fur snow ferret with braided cable pattern",
+    "source": "wind-viaduct_atlas.png",
+    "grid": [
+      1,
+      4
+    ],
+    "size": [
+      410,
+      380
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      406,
+      376
+    ],
+    "source_bounds": [
+      1356,
+      48,
+      1750,
+      412
+    ],
+    "bytes": 166318,
+    "sha256": "d73887209d2c345dee014a8b8d11f90fc625ce588645df266e001c484a0dc27b",
+    "lossless_verified": true
+  },
+  {
+    "id": "wind-viaduct-g",
+    "district": "wind-viaduct",
+    "name": "風帆山蝶",
+    "airborne": true,
+    "brief": "wind-sail mountain butterfly in flight with wind-blue cream wings",
+    "source": "wind-viaduct_atlas.png",
+    "grid": [
+      2,
+      1
+    ],
+    "size": [
+      390,
+      399
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      386,
+      395
+    ],
+    "source_bounds": [
+      37,
+      473,
+      411,
+      856
+    ],
+    "bytes": 163660,
+    "sha256": "6b8e2aef0c006c18ac077ca320031d3175b3c2141225efd1a04dac65da4959e7",
+    "lossless_verified": true
+  },
+  {
+    "id": "wind-viaduct-h",
+    "district": "wind-viaduct",
+    "name": "石環雲蛛",
+    "airborne": false,
+    "brief": "stone-ring cloud spider with eight grounded legs and brass ring body",
+    "source": "wind-viaduct_atlas.png",
+    "grid": [
+      2,
+      2
+    ],
+    "size": [
+      398,
+      382
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      394,
+      378
+    ],
+    "source_bounds": [
+      471,
+      480,
+      853,
+      846
+    ],
+    "bytes": 204042,
+    "sha256": "2e88e2bb6a20a372ed894fabdc60dd3e9ea9424fcedc78ebf6300ee4e42b8b7b",
+    "lossless_verified": true
+  },
+  {
+    "id": "wind-viaduct-i",
+    "district": "wind-viaduct",
+    "name": "翼紋岩蜥",
+    "airborne": false,
+    "brief": "wing-pattern rock skink with engraved cream-blue markings",
+    "source": "wind-viaduct_atlas.png",
+    "grid": [
+      2,
+      3
+    ],
+    "size": [
+      405,
+      314
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      401,
+      310
+    ],
+    "source_bounds": [
+      915,
+      527,
+      1304,
+      826
+    ],
+    "bytes": 149860,
+    "sha256": "da2e63bad003760c83f997cb6b5e362e551eb799b54cb669c4223022826a4b85",
+    "lossless_verified": true
+  },
+  {
+    "id": "wind-viaduct-j",
+    "district": "wind-viaduct",
+    "name": "旋羽雲燕",
+    "airborne": true,
+    "brief": "spiral-feather cloud swallow in flight with elongated teal and ivory wings",
+    "source": "wind-viaduct_atlas.png",
+    "grid": [
+      2,
+      4
+    ],
+    "size": [
+      392,
+      405
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      388,
+      401
+    ],
+    "source_bounds": [
+      1368,
+      466,
+      1744,
+      855
+    ],
+    "bytes": 157802,
+    "sha256": "cadc9c3ee27f7091f98d62b13b041e44d4945ac1b089d3eefb242c27f9f72433",
+    "lossless_verified": true
+  },
+  {
+    "id": "moon-belfry-c",
+    "district": "moon-belfry",
+    "name": "月紋石龜",
+    "airborne": false,
+    "brief": "moon-pattern stone turtle with cool grey silver shell",
+    "source": "moon-belfry_atlas.png",
+    "grid": [
+      1,
+      1
+    ],
+    "size": [
+      439,
+      382
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      435,
+      378
+    ],
+    "source_bounds": [
+      14,
+      39,
+      438,
+      405
+    ],
+    "bytes": 211026,
+    "sha256": "85107639a1e7066a0536cad12cc09e25ffc007081ce092d9193809f3719af005",
+    "lossless_verified": true
+  },
+  {
+    "id": "moon-belfry-d",
+    "district": "moon-belfry",
+    "name": "銀鈴穴狐",
+    "airborne": false,
+    "brief": "silver-bell cave fox with engraved bells and charcoal fur",
+    "source": "moon-belfry_atlas.png",
+    "grid": [
+      1,
+      2
+    ],
+    "size": [
+      418,
+      388
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      414,
+      384
+    ],
+    "source_bounds": [
+      482,
+      31,
+      884,
+      404
+    ],
+    "bytes": 171012,
+    "sha256": "1406cc30c5d25bd8f65982e02759c019c000d360eaed03fb287a668763e68580",
+    "lossless_verified": true
+  },
+  {
+    "id": "moon-belfry-e",
+    "district": "moon-belfry",
+    "name": "鐘舌石獾",
+    "airborne": false,
+    "brief": "bell-tongue stone badger with antique brass and bluegrey fur",
+    "source": "moon-belfry_atlas.png",
+    "grid": [
+      1,
+      3
+    ],
+    "size": [
+      424,
+      415
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      420,
+      411
+    ],
+    "source_bounds": [
+      904,
+      13,
+      1313,
+      412
+    ],
+    "bytes": 215240,
+    "sha256": "1ec97dd76598f34e6f175e4371beca388c89f837843f11720ae4b94ca80e6980",
+    "lossless_verified": true
+  },
+  {
+    "id": "moon-belfry-f",
+    "district": "moon-belfry",
+    "name": "月弦蜘蛛",
+    "airborne": false,
+    "brief": "moon-string spider with fine silver crescent markings",
+    "source": "moon-belfry_atlas.png",
+    "grid": [
+      1,
+      4
+    ],
+    "size": [
+      417,
+      368
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      413,
+      364
+    ],
+    "source_bounds": [
+      1357,
+      62,
+      1758,
+      415
+    ],
+    "bytes": 191958,
+    "sha256": "fe681f77ce6e5aebd7f672139bdc2c83a1606040e3897c0a1d29f111d52a2b01",
+    "lossless_verified": true
+  },
+  {
+    "id": "moon-belfry-g",
+    "district": "moon-belfry",
+    "name": "灰月響蛾",
+    "airborne": true,
+    "brief": "grey moon echo moth flying with luminous moonlike wings",
+    "source": "moon-belfry_atlas.png",
+    "grid": [
+      2,
+      1
+    ],
+    "size": [
+      437,
+      392
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      433,
+      388
+    ],
+    "source_bounds": [
+      14,
+      468,
+      436,
+      844
+    ],
+    "bytes": 173810,
+    "sha256": "899bef5be69fb3d0aeeb273b4ff55b14515c97c840ce67969961fe2718a940ce",
+    "lossless_verified": true
+  },
+  {
+    "id": "moon-belfry-h",
+    "district": "moon-belfry",
+    "name": "階鐘蟋蟀",
+    "airborne": false,
+    "brief": "stair-bell cricket standing on grounded legs, pewter metallic accents",
+    "source": "moon-belfry_atlas.png",
+    "grid": [
+      2,
+      2
+    ],
+    "size": [
+      442,
+      339
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      438,
+      335
+    ],
+    "source_bounds": [
+      453,
+      515,
+      879,
+      839
+    ],
+    "bytes": 151634,
+    "sha256": "f8b7cd358762345319a53a9fd456df17d0a9a5fb945face2b3fd849c82e161a6",
+    "lossless_verified": true
+  },
+  {
+    "id": "moon-belfry-i",
+    "district": "moon-belfry",
+    "name": "靜夜鐘偶",
+    "airborne": false,
+    "brief": "quiet-night bell automaton standing with sturdy feet and muted silver bells",
+    "source": "moon-belfry_atlas.png",
+    "grid": [
+      2,
+      3
+    ],
+    "size": [
+      383,
+      422
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      379,
+      418
+    ],
+    "source_bounds": [
+      919,
+      449,
+      1286,
+      857
+    ],
+    "bytes": 203334,
+    "sha256": "3062b6cd0ca4868211394c8874351b8027388907fc846294ac0c73cc00cab924",
+    "lossless_verified": true
+  },
+  {
+    "id": "moon-belfry-j",
+    "district": "moon-belfry",
+    "name": "月盞石鹿",
+    "airborne": false,
+    "brief": "moon-vessel stone deer with elegant crescent antlers and soft silver blue coat",
+    "source": "moon-belfry_atlas.png",
+    "grid": [
+      2,
+      4
+    ],
+    "size": [
+      348,
+      439
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      344,
+      435
+    ],
+    "source_bounds": [
+      1390,
+      445,
+      1722,
+      868
+    ],
+    "bytes": 172324,
+    "sha256": "d246259e008e6694cda32137a244dc64a3b39f1df95385706d2cf3f842b99d65",
+    "lossless_verified": true
+  },
+  {
+    "id": "dawn-gate-c",
+    "district": "dawn-gate",
+    "name": "曙光金鹿",
+    "airborne": false,
+    "brief": "dawn golden deer with sunray antlers",
+    "source": "dawn-gate_atlas.png",
+    "grid": [
+      1,
+      1
+    ],
+    "size": [
+      392,
+      403
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      388,
+      399
+    ],
+    "source_bounds": [
+      18,
+      17,
+      396,
+      406
+    ],
+    "bytes": 169636,
+    "sha256": "96f31a3de09179f37d285193547ffc62a7baf6263e04f97af18d29d07f674e94",
+    "lossless_verified": true
+  },
+  {
+    "id": "dawn-gate-d",
+    "district": "dawn-gate",
+    "name": "晨紋獒犬",
+    "airborne": false,
+    "brief": "morning-pattern mastiff with amber fur and ivory collar armor",
+    "source": "dawn-gate_atlas.png",
+    "grid": [
+      1,
+      2
+    ],
+    "size": [
+      420,
+      355
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      416,
+      351
+    ],
+    "source_bounds": [
+      458,
+      56,
+      862,
+      395
+    ],
+    "bytes": 192622,
+    "sha256": "413991c00784f296761679ea3d42d572c030276d594d2f51b28789122664a920",
+    "lossless_verified": true
+  },
+  {
+    "id": "dawn-gate-e",
+    "district": "dawn-gate",
+    "name": "金盤銅龜",
+    "airborne": false,
+    "brief": "gold-disk copper turtle with brass sun disk shell",
+    "source": "dawn-gate_atlas.png",
+    "grid": [
+      1,
+      3
+    ],
+    "size": [
+      434,
+      337
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      430,
+      333
+    ],
+    "source_bounds": [
+      903,
+      83,
+      1321,
+      405
+    ],
+    "bytes": 189974,
+    "sha256": "083a85a3689afc472b447ec2628d18587bf041c3beba141d4ff4d80af989998a",
+    "lossless_verified": true
+  },
+  {
+    "id": "dawn-gate-f",
+    "district": "dawn-gate",
+    "name": "霞翼晨蝶",
+    "airborne": true,
+    "brief": "sunrise-wing morning butterfly flying with warm rose gold and cream wings",
+    "source": "dawn-gate_atlas.png",
+    "grid": [
+      1,
+      4
+    ],
+    "size": [
+      389,
+      384
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      385,
+      380
+    ],
+    "source_bounds": [
+      1365,
+      25,
+      1739,
+      394
+    ],
+    "bytes": 164936,
+    "sha256": "66fa079a6de854cf739e08a490a62a185dc2cb315bed2044b86ed059a327d909",
+    "lossless_verified": true
+  },
+  {
+    "id": "dawn-gate-g",
+    "district": "dawn-gate",
+    "name": "日輝岩猿",
+    "airborne": false,
+    "brief": "solar rock ape with sunlit warm sandstone arms",
+    "source": "dawn-gate_atlas.png",
+    "grid": [
+      2,
+      1
+    ],
+    "size": [
+      433,
+      400
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      429,
+      396
+    ],
+    "source_bounds": [
+      16,
+      468,
+      433,
+      855
+    ],
+    "bytes": 230948,
+    "sha256": "ff5dabbd9967a371321a2f52c4ba7d6ddaffa70cc07e8475f5436eb384ec1b87",
+    "lossless_verified": true
+  },
+  {
+    "id": "dawn-gate-h",
+    "district": "dawn-gate",
+    "name": "曙紋甲蟲",
+    "airborne": false,
+    "brief": "dawn-pattern scarab beetle with golden amber metal shell",
+    "source": "dawn-gate_atlas.png",
+    "grid": [
+      2,
+      2
+    ],
+    "size": [
+      412,
+      312
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      408,
+      308
+    ],
+    "source_bounds": [
+      466,
+      526,
+      862,
+      823
+    ],
+    "bytes": 162052,
+    "sha256": "5848df16909d373534191cc89a20dd535ee11fef076fd87e7967b213bb791d6d",
+    "lossless_verified": true
+  },
+  {
+    "id": "dawn-gate-i",
+    "district": "dawn-gate",
+    "name": "晨砂獅蠍",
+    "airborne": false,
+    "brief": "morning sand lion-scorpion chimera walking on sandy claws",
+    "source": "dawn-gate_atlas.png",
+    "grid": [
+      2,
+      3
+    ],
+    "size": [
+      418,
+      425
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      414,
+      421
+    ],
+    "source_bounds": [
+      914,
+      455,
+      1318,
+      866
+    ],
+    "bytes": 201424,
+    "sha256": "b1c5db85d501ecf5a50e8981025ff995c4665782022f2e9e213fc22f424b61ff",
+    "lossless_verified": true
+  },
+  {
+    "id": "dawn-gate-j",
+    "district": "dawn-gate",
+    "name": "朝星金翼雀",
+    "airborne": true,
+    "brief": "morning star golden-wing finch flying with gold and red ivory feathers",
+    "source": "dawn-gate_atlas.png",
+    "grid": [
+      2,
+      4
+    ],
+    "size": [
+      414,
+      410
+    ],
+    "alpha_bbox": [
+      4,
+      4,
+      410,
+      406
+    ],
+    "source_bounds": [
+      1363,
+      455,
+      1762,
+      850
+    ],
+    "bytes": 184132,
+    "sha256": "20e9dc29d612b7f6b13fd2cf76ee0a87be51004bd69ec593e1d9a4e3a2c1df8b",
+    "lossless_verified": true
+  }
+]

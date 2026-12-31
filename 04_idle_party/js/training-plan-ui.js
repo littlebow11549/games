@@ -1,5 +1,5 @@
-import {trainingBlocked, getTrainingQuote, getTargetTrainingQuote, getTeamTrainingQuote, MAX_HERO_LEVEL} from './model.js?v=20261230-R6.8';
-import {confirmSpend} from './transaction-confirm.js?v=20261230-R6.8';
+import {trainingBlocked, getTrainingQuote, getTargetTrainingQuote, getTeamTrainingQuote, MAX_HERO_LEVEL} from './model.js?v=20261231-R6.8-monsters1';
+import {confirmSpend} from './transaction-confirm.js?v=20261231-R6.8-monsters1';
 import {cardPortrait} from './card-art.js?v=20261221-R5.1';
 
 const num = n => n.toLocaleString('zh-TW');

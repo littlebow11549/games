@@ -1,4 +1,4 @@
-import {addWeapon, assignOwnedCopy, getStockRows} from './arsenal.js?v=20261230-R6.8';
+import {addWeapon, assignOwnedCopy, getStockRows} from './arsenal.js?v=20261231-R6.8-monsters1';
 
 import {GEAR, GEAR_SLOTS} from './equipment-catalog.js?v=20261221-13b';
 export {GEAR, GEAR_SLOTS} from './equipment-catalog.js?v=20261221-13b';

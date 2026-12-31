@@ -1,5 +1,6 @@
-import {MAIN_DIFFICULTIES, DIFFICULTIES} from './combat-difficulty.js?v=20261230-R6.8';
+import {MAIN_DIFFICULTIES, DIFFICULTIES} from './combat-difficulty.js?v=20261231-R6.8-monsters1';
 import {DUNGEONS, restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
+import {roadMonsterName} from './road-monsters.js?v=20261231-monsters1';
 
 export const SUBLEVELS_PER_DISTRICT = 50;
 export const SUBLEVELS_PER_CIRCUIT = DUNGEONS.length * SUBLEVELS_PER_DISTRICT;
@@ -24,7 +25,7 @@ export function mainNode(index, pacing) {
   const legacyWorldStage = lap * legacyPerCircuit + region.index * 3 + sector + 1;
   const boss = sublevel === SUBLEVELS_PER_DISTRICT;
   const elitePatrol = ELITE_PATROL_LEVELS.includes(sublevel);
-  const name = boss ? region.bossName : region.mobs[sector < 2 ? sector : (sublevel - checkpointEnds[1] - 1) % region.mobs.length];
+  const name = roadMonsterName(region,sublevel);
   const legacyDistance = (legacyWorldStage - 1) * 100 + Math.floor((sublevel - start) * 100 / (end - start));
   const distance = pacing === 'fixed-district' ? legacyDistance : pacing === 'fixed-sublevel' ? index * 100 : undefined;
   if (distance === undefined) throw new RangeError('A distance policy must be selected');

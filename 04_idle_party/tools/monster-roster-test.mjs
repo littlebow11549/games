@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 const get=file=>import(new URL("../js/"+file,import.meta.url));
 const {encounter,createState}=await get('model.js');
 const {mainNode}=await get('main-route.js');
+const {ROAD_MONSTERS,roadMonsterNames}=await get('road-monsters.js');
 const {DUNGEONS,getWorldDungeon}=await get('dungeons.js');
 const {MAIN_DIFFICULTIES,DIFFICULTIES}=await get('combat-difficulty.js');
 const {sideCommand,tickSide}=await get('side-expeditions.js');
@@ -21,7 +22,7 @@ for (const {id:mode} of MAIN_DIFFICULTIES){
     assert.equal(state.enemy.difficulty,mode);assert.equal(state.enemy.mechanic,patrol?'patrolCharge':node.mechanic);
     mainSeen[mode][node.name]=(mainSeen[mode][node.name]??0)+1;
   }
-  assert.equal(Object.keys(mainSeen[mode]).length,30);
+  assert.equal(Object.keys(mainSeen[mode]).length,110);
 }
 const now=Date.UTC(2026,11,21,1);
 const seenFight=(fight,art)=>({name:fight.enemy.name,stage:fight.stage,scene:fight.sideSceneStage,field:getWorldDungeon(fight).id,mechanic:fight.enemy.mechanic,art:art+'.webp'});
@@ -50,21 +51,22 @@ for(const {id:difficulty} of DIFFICULTIES){
 const ids=new Set(Object.keys(mainSeen.normal));assert.ok([...side.flatMap(x=>x.report),...material].every(x=>ids.has(x.name)));
 const {monsterArt} = await get('monster-art.js');
 const {statSync}=await import('node:fs');
-const names=DUNGEONS.flatMap(d=>[...d.mobs,d.bossName]);
+const names=DUNGEONS.flatMap(d=>[...roadMonsterNames(d),d.bossName]);
+assert.equal(ROAD_MONSTERS.length,80);
 const cards=names.map(monsterArt);
-assert.equal(new Set(cards.map(c=>c.id)).size,30);
-assert.equal(new Set(cards.map(c=>c.url)).size,30);
+assert.equal(new Set(cards.map(c=>c.id)).size,110);
+assert.equal(new Set(cards.map(c=>c.url)).size,110);
 for(const [i,card] of cards.entries()){
   assert.ok(statSync(new URL(card.url)).size>1000);
-  assert.equal(card.boss,i%3===2);
-  for(const counts of Object.values(mainSeen))assert.equal(counts[card.name],[25,24,1][i%3]);
+  assert.equal(card.boss,i%11===10);
+  for(const counts of Object.values(mainSeen))assert.equal(counts[card.name],[6,6,5,5,5,5,5,4,4,4,1][i%11]);
 }
 for(const {id} of DIFFICULTIES){
   assert.deepEqual(side.filter(x=>x.difficulty===id).map(x=>x.report.map(f=>f.name)),
     [['銅角遺衛'],['銅鬚甲蟲','塵鉚礦偶'],['井底弦蛾','星膜幼繭'],['井底弦蛾','空鳴繭母']]);
   assert.deepEqual(material.filter(x=>x.difficulty===id).map(x=>x.name),['霧林巡獸','繫纜泥鰻','鉚甲礦蠍']);
 }
-console.log('PASS 30 monsters, 2000 main encounters and all 9 side/material rooms across 3 difficulties');
+console.log('PASS 110 monster identities, 2000 main encounters and unchanged side/material rooms');
 
 // Elite patrols keep checkpoint currency but use a better weapon drop table.
 const {act,simulate,normalizeTraining}=await get('model.js');

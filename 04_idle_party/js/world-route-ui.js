@@ -1,4 +1,4 @@
-import {currentMainNode,mainCampaignStatus,mainNode,ELITE_PATROL_LEVELS} from './main-route.js?v=20261230-R6.8';
+import {currentMainNode,mainCampaignStatus,mainNode,ELITE_PATROL_LEVELS} from './main-route.js?v=20261231-R6.8-monsters1';
 import {mountRealmAtlas} from './realm-atlas.js?v=20261221-R6';
 import {DUNGEONS,getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 

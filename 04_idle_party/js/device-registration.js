@@ -1,6 +1,6 @@
-import {createState} from './model.js?v=20261230-R6.8';
-import {r4Request} from './r4-account-api.js?v=20261230-R6.8';
-import {mountR4Station} from './r4-station.js?v=20261230-R6.8';
+import {createState} from './model.js?v=20261231-R6.8-monsters1';
+import {r4Request} from './r4-account-api.js?v=20261231-R6.8-monsters1';
+import {mountR4Station} from './r4-station.js?v=20261231-R6.8-monsters1';
 import {ACCOUNT_SEASON, PIONEER_REWARD, seasonKeys, validOpeningReward} from './season.js?v=20261221-R6';
 
 async function proofFor(deviceKey) {

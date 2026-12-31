@@ -1,4 +1,4 @@
-import {createScene} from './scene.js?v=20261230-R6.8';
+import {createScene} from './scene.js?v=20261231-R6.8-monsters1';
 
 // Battle time and rewards belong to the session. Only animate the visible room.
 const stages=new WeakMap();

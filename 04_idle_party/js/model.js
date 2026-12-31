@@ -4,17 +4,18 @@ import {drawStarterLineup} from './starter-lineup.js?v=20261221-R5-review';
 import {expansionProfiles, expansionKit, heroDuty} from './roster-expansion.js?v=20261221-weekly1';
 import {applyDeviceCredits} from './device-credits.js?v=20261215-R3.4';
 import {recommendFormation} from './formation.js?v=20261221-17b';
+import {roadEscortName} from './road-monsters.js?v=20261231-monsters1';
 import {getExtraSkill, getHeroSkills, isSkillAutoUnlocked, SKILL_MODES, skillModeFor, skillCooldown} from './hero-skills.js?v=20261221-17b';
 import {migrateRecruitCopies, recordRecruit, getBreakthrough, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
 import {capacityBlock, MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
 import {countRecruitRoll, ensureRecruitMileage} from './recruit-mileage.js?v=20261221-13b3';
-import {difficultyFor, enemyHitPower, heavyAttackBase} from './combat-difficulty.js?v=20261230-R6.8';
-import {currentMainNode, mainNodeStart, legacyCheckpointIndex, newMainCampaign, restoreMainCampaign, mainActiveDifficulty, recordMainClear, requestMainDifficulty, applyPendingMainDifficulty} from './main-route.js?v=20261230-R6.8';
+import {difficultyFor, enemyHitPower, heavyAttackBase} from './combat-difficulty.js?v=20261231-R6.8-monsters1';
+import {currentMainNode, mainNodeStart, legacyCheckpointIndex, newMainCampaign, restoreMainCampaign, mainActiveDifficulty, recordMainClear, requestMainDifficulty, applyPendingMainDifficulty} from './main-route.js?v=20261231-R6.8-monsters1';
 import {DUNGEONS, STAGES_PER_CIRCUIT, restoreWorldRoute, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
-import {STONES_PER_DRAW, COINS_PER_STONE, coinExchangeQuote, topUp} from './shop.js?v=20261230-R6.8';
-import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261230-R6.8';
-import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261230-R6.8';
-import {autoEquip, expandBag, sellSelected, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261230-R6.8';
+import {STONES_PER_DRAW, COINS_PER_STONE, coinExchangeQuote, topUp} from './shop.js?v=20261231-R6.8-monsters1';
+import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261231-R6.8-monsters1';
+import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261231-R6.8-monsters1';
+import {autoEquip, expandBag, sellSelected, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261231-R6.8-monsters1';
 
 const profiles = [
   ['pot', '陶阿圓', 'N', 'front', '補鍋匠', '撐住', 12, 112, 5, null],
@@ -362,7 +363,7 @@ export function encounter(state, forceElite = false, random = Math.random) {
   // Later laps are optional farming. Keep opponents within the final authored division's ceiling.
   const combatStage = node ? Math.min(STAGES_PER_CIRCUIT, state.stage) : state.stage;
   const leaderName = boss ? dungeon.bossName : node?.name ?? dungeon.mobs[dungeon.stageInDungeon - 1];
-  const escortName = patrol ? dungeon.mobs.find(name=>name!==leaderName) ?? leaderName : leaderName;
+  const escortName = patrol ? roadEscortName(dungeon,leaderName) : leaderName;
   function spawn(index) {
     const elite = boss || Boolean(patrol && !index);
     const skirmish = road && !elite;

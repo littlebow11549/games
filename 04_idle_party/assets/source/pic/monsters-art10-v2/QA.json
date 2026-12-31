@@ -1,0 +1,16 @@
+{
+  "count": 80,
+  "regions": 10,
+  "master_count": 10,
+  "transparent": 80,
+  "edge_padding_px": 4,
+  "lossless_verified": 80,
+  "runtime_total_bytes": 15108926,
+  "method": "ImageGen true alpha; eight isolated alpha islands per 4x2 atlas; original source retained, lossless cutout. No enlargement.",
+  "original_count": 20,
+  "boss_count": 10,
+  "notes": [
+    "mist-pass background removal repaired through ImageGen; qualified transparent master preserved",
+    "New art only; original a/b/boss assets not modified."
+  ]
+}
