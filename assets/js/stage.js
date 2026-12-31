@@ -111,8 +111,8 @@ if(flightSample){
  COPY.ja.skyboundDescription='5人のライダーから選び、台北をはじめとする5つの空を飛ぼう。';
 }
 const SUFFIX={'zh-Hant':'zh',en:'en',ja:'ja'};
-// Newest first, by the date each game was started. New games go at the front.
-const ORDER=['summit-limit','skybound-riders','shark-rush','memory-crash','meow-palm','porter','star-journey','endless-war','christmas-star','card-pack','survival-spin','lucky-wheel','brave-guy'];
+// Featured order: Skybound leads, followed by the remaining new games.
+const ORDER=['skybound-riders','summit-limit','shark-rush','memory-crash','meow-palm','porter','star-journey','endless-war','christmas-star','card-pack','survival-spin','lucky-wheel','brave-guy'];
 const FILTERS=['all','favorites','lucky','action','puzzle','memory','casual','idle'];
 // AR-082 is an evaluation-only skin. Existing URLs, ids and storage stay authoritative.
 const ar082=new URLSearchParams(location.search).get('gui')==='ar082';
