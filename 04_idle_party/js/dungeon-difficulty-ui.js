@@ -1,4 +1,4 @@
-import {DIFFICULTIES} from './combat-difficulty.js?v=20261231-R6.8-monsters1';
+import {DIFFICULTIES} from './combat-difficulty.js?v=20261231-R6.8-march1';
 
 export function dungeonDifficultyPicker(selected) {
   return '<label class="dungeon-difficulty">難度 <select data-dungeon-difficulty aria-label="副本難度">'+

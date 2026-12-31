@@ -1,12 +1,13 @@
-import {dungeonImpact} from './dungeon-impact.js?v=20261231-R6.8-monsters1';
+import {dungeonImpact} from './dungeon-impact.js?v=20261231-R6.8-march1';
 import {createMonsterArt} from './monster-art.js?v=20261231-monsters1';
 import {createLandscape} from './expedition-landscape.js?v=20261231-road1';
-import {roadHalfWidth,roadFormation,MAX_ROAD_HALF} from './road-layout.js?v=20261231-road1';
+import {roadHalfWidth,roadFormation,roadPreviewSize,roadEncounterDepth,roadEncounterRanks,MAX_ROAD_HALF} from './road-layout.js?v=20261231-march1';
 import {heroDuty} from './roster-expansion.js?v=20261221-17b';
-import { createGlowFX, glowOn } from './glow-fx.js?v=20261231-R6.8-monsters1';
+import { createGlowFX, glowOn } from './glow-fx.js?v=20261231-R6.8-march1';
 import { createAftercastFX } from './aftercast-fx.js?v=20261215-art09-party1';
 import { art09Ability, readyArt09, art09Direction, art09Frame, createArt09Warmup } from './combat-art09.js?v=20261215-art09-party1';
-import { currentMainNode } from './main-route.js?v=20261231-R6.8-monsters1';
+import { currentMainNode, mainActiveDifficulty } from './main-route.js?v=20261231-R6.8-march1';
+import { roadEscortName } from './road-monsters.js?v=20261231-monsters1';
 import { getWorldDungeon } from './dungeons.js?v=20261215-R3.3';
 import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261231-road1';
 // A moving strip of world-space terrain, projected onto a canvas. Characters
@@ -396,6 +397,9 @@ function packCameraX(w,h,travel,half,size){
     const span=Math.min(p[2]*(index===0?4.85:3.38)*scale,h*.235,w*.27);
     bound(p,span*.5,true);
   }
+  // The same camera also frames the nearer solo encounter, independent of phase.
+  const soloZ=travel+11.9, solo=project(rangeAt(soloZ,.1),terrainHeight(.1,soloZ),soloZ);
+  bound(solo,Math.min(solo[2]*4.85,h*.235,w*.27)*.5,true);
   for(let slot=0;slot<4;slot++){
     const front=slot<2,z=travel+(front?3.7:1.0),x=(slot%2===0?-1:1)*(front?1.14:.93);
     const p=project(pathX(z)+x,terrainHeight(x,z),z);
@@ -490,7 +494,7 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
   let destroyed=false;
   let reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const art09Warmup=createArt09Warmup(canvas,reducedMotion);
-  let previousFrame=-Infinity, previousPhase, previousSeq;
+  let previousFrame=-Infinity, previousPhase, previousSeq, previousNode, formationStart=-Infinity;
   function prop(type,variant){
     const key=type+variant;
     if(props.has(key))return props.get(key);
@@ -516,6 +520,7 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     const districtChanged=view.district!==dungeon.id;
     const resized=w!==view.w||h!==view.h||view.dpr!==dpr;
     if(!resized&&!districtChanged&&state.phase===previousPhase&&state.lastEvent?.seq===previousSeq&&now>=previousFrame&&now-previousFrame<(reducedMotion?.matches?1/15:glow?.busy()?1/60:1/30)-.004)return;
+    const priorPhase=previousPhase;
     const sinceFrame=now-previousFrame;previousPhase=state.phase;previousSeq=state.lastEvent?.seq;previousFrame=now;
     if(resized){
       Object.assign(view,{w,h,dpr});canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
@@ -528,10 +533,20 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     if(districtChanged){view.district=dungeon.id;landscapeTravel=NaN;events.effects.length=0;art09Active.clear();glow?.clear();}
     c.setTransform(dpr,0,0,dpr,0,0);
     const travel=(Number(state.distance)||0)*.28;
-    const cameraX=!stageArt&&state.phase==='battle'&&state.enemy?.pack
-      ? packCameraX(w,h,travel,roadHalfWidth(dungeon.id),state.enemy.pack.size) : pathX(travel)*.72;
-    const project=projectedCamera(w,h,travel,cameraX);
     const walking=state.phase==='march', fighting=state.phase==='battle';
+    const node=currentMainNode(state), mainRoad=!!node&&!stageArt;
+    const mode=mainRoad?mainActiveDifficulty(state):'normal';
+    const foe=state.enemy;
+    // Use a phase-independent framing envelope: never reframe or mirror
+    // the entire road just because an encounter opens or finishes.
+    const cameraX=mainRoad ? packCameraX(w,h,travel,roadHalfWidth(dungeon.id),4)
+      : !stageArt&&fighting&&foe?.pack
+        ? packCameraX(w,h,travel,roadHalfWidth(dungeon.id),foe.pack.size) : pathX(travel)*.72;
+    const project=projectedCamera(w,h,travel,cameraX);
+    if(fighting&&priorPhase==='march'&&previousNode===node?.index&&mainRoad&&mode==='hard'&&foe?.pack)
+      formationStart=now;
+    if(!fighting||previousNode!==node?.index)formationStart=-Infinity;
+    previousNode=node?.index;
     const lowMotion=reducedMotion?.matches;
     if(stageArt && (!impact || impactRoom!==state.sideSceneStage)){
       impact=dungeonImpact();
@@ -697,9 +712,9 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
         }
       }});
     });
-    const node=currentMainNode(state);
-    const foe=state.enemy, untilEncounter=Math.max(0,(node?.distance??(Number(state.stage)||1)*100)-(Number(state.distance)||0));
-    const foeZ=travel+11.9+(walking?Math.min(32,untilEncounter*.28):0);
+    const untilEncounter=Math.max(0,(node?.distance??(Number(state.stage)||1)*100)-(Number(state.distance)||0));
+    const foeZ=travel+(mainRoad ? roadEncounterDepth(mode,node.boss,walking?untilEncounter:0)
+      : 11.9+(walking?Math.min(32,untilEncounter*.28):0));
     // The same projection draws the deck, the rails, the feet and the targeting rings.
     const fieldPoint=(x,z)=>project(rangeAt(z,x),terrainHeight(x,z),z);
     const ep=stageArt
@@ -713,7 +728,7 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     }
     // New-region bosses occupy the clear outer lane. Approach it gradually so
     // the patrol remains on the same track when the encounter begins.
-    if (!stageArt && dungeon.index >= 5) {
+    if (!stageArt && !mainRoad && dungeon.index >= 5) {
       const approach = walking ? Math.max(0, 1 - untilEncounter / 75) : 1;
       // Limit the screen-space bias in world units so even the widest
       // guardian and its warning ring stay inside the rails on a bend.
@@ -722,15 +737,25 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     }
     // Use stable ranks at world-space offsets; never place ground creatures on a fixed screen row.
     const pack=fighting && foe?.pack;
+    // Hell/nightmare have a known four-member formation while approaching.
+    // Hard retains its original random battle count, moving its lead gently
+    // from the same preview anchor into the rolled formation.
+    const previewSize=mainRoad&&walking?roadPreviewSize(mode,node.boss):1;
+    const previewElite=!!node?.elitePatrol||mode==='nightmare';
+    const escortName=previewElite&&node ? roadEscortName(dungeon,node.name) : node?.name;
+    const previewPack=previewSize>1?{size:previewSize,others:Array.from({length:previewSize-1},(_,i)=>({lane:i+1,name:escortName,elite:false}))}:null;
+    const visualPack=pack||previewPack;
     const focus=pack ? foe.lane : 0;
-    const packScale=pack?.size===4 ? .9 : 1;
+    const packScale=visualPack?.size===4 ? .9 : 1;
     const lanes=[],laneDepths=[];
-    if(pack){
-      const slots=roadFormation(pack.size,roadHalfWidth(dungeon.id));
+    if(visualPack){
+      const blend=Number.isFinite(formationStart)?Math.min(1,Math.max(0,(now-formationStart)/.42)):1;
+      const slots=mainRoad ? roadEncounterRanks(visualPack.size,roadHalfWidth(dungeon.id),blend)
+        : roadFormation(visualPack.size,roadHalfWidth(dungeon.id));
       for(const {index,x,dz} of slots){
         const strike=events.effects.findLast(e=>e.foeIndex===index);
         const rush=strike&&!lowMotion ? Math.sin(Math.min(1,(now-strike.t)/.32)*Math.PI) : 0;
-        const z=foeZ+4.6+dz-rush*.42;
+        const z=foeZ+(mainRoad?0:4.6)+dz-rush*.42;
         laneDepths[index]=z;
         lanes[index]=fieldPoint(x,z);
       }
@@ -755,7 +780,7 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     }
     if((fighting&&foe)||walking){
       const boss=fighting ? foe.elite && foe.mechanic!=='patrolCharge' : (node?.boss??dungeon.stageInDungeon===3);
-      const elite=fighting ? !!foe.elite : boss || node?.elitePatrol;
+      const elite=fighting ? !!foe.elite : boss || !!node?.elitePatrol || (mainRoad&&mode==='nightmare');
       const name=(fighting&&foe.name) || node?.name ||
         (elite ? dungeon.bossName : dungeon.mobs[dungeon.stageInDungeon-1]);
       function drawFoe(ep,elite,focused,index,name){
@@ -822,9 +847,9 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
           c.fillStyle=foe.targetRow==='self'?'#decff3':'#ffd69e';c.fillText(label,ep[0],ly);c.restore();
         }
       }
-      if(pack){
+      if(visualPack){
         // Sort every foe with the party by its own world depth; rear ranks cannot paint over front ranks.
-        for(const other of pack.others){
+        for(const other of visualPack.others){
           const i=other.lane;
           if(lanes[i])objects.push({z:laneDepths[i],draw:()=>drawFoe(lanes[i],!!other.elite,false,i,other.name)});
         }

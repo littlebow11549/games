@@ -1,6 +1,6 @@
 // 29g-1. Match Brave Guy's intentional hold, leaving the title's review gesture alone.
-import {confirmSpend} from './transaction-confirm.js?v=20261231-R6.8-monsters1';
-import {PIONEER_REFILL} from './season.js?v=20261231-R6.8-monsters1';
+import {confirmSpend} from './transaction-confirm.js?v=20261231-R6.8-march1';
+import {PIONEER_REFILL} from './season.js?v=20261231-R6.8-march1';
 
 export function mountPioneerHold(session,inGame,notice) {
   let press, timer, busy=false;

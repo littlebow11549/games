@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[星之旅途 R6.8-march1｜連貫行軍與遇敵](handoffs/2026-12-31-star-journey-march1.md)
+
 [星之旅途 R6.8-monsters1｜十區一百種普怪與十首領](handoffs/2026-12-31-star-journey-monsters-v2.md)
 
 [星之旅途 R6.8-road1｜道路加寬與怪群隊形](handoffs/2026-12-31-star-journey-road1.md)

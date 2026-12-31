@@ -1,4 +1,4 @@
-import {MAIN_DIFFICULTIES, DIFFICULTIES} from './combat-difficulty.js?v=20261231-R6.8-monsters1';
+import {MAIN_DIFFICULTIES, DIFFICULTIES} from './combat-difficulty.js?v=20261231-R6.8-march1';
 import {DUNGEONS, restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
 import {roadMonsterName} from './road-monsters.js?v=20261231-monsters1';
 
