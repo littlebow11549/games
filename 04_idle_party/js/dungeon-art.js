@@ -1,3 +1,4 @@
+import {roadHalfWidth} from './road-layout.js?v=20261231-road1';
 // World-space walkways and upright illustrations for the nine outer districts.
 // The survey camera (provided by scene.js) projects road height, width and depth.
 const decks = {
@@ -119,7 +120,7 @@ export function drawDistrict(c,w,h,id,travel,point){
   }
   const unit=ferry?.9:mine?1.25:1.64, near=Math.floor((travel-7)/unit),far=Math.floor((travel+68)/unit);
   for(let n=far;n>=near;n--){
-    const z=n*unit, zz=z+unit,half=ferry?4.15:4.35;
+    const z=n*unit, zz=z+unit,half=roadHalfWidth(id);
     const a=point(-half,z),b=point(half,z),d=point(-half,zz),e=point(half,zz);
     if(Math.min(a[1],b[1],d[1],e[1])>h+10)continue;
     poly(c,[a,b,e,d],t.deck[Math.floor(noise(n,5)*3)],t.deck[n%3<0?0:n%3],.65);
@@ -131,14 +132,14 @@ export function drawDistrict(c,w,h,id,travel,point){
       for(let dir of [-1,1]){line(c,[point(dir*1.46,z),point(dir*1.46,zz)],'#4b4441',Math.max(.65,a[2]*.14));line(c,[point(dir*1.48,z),point(dir*1.48,zz)],'#bdae90',Math.max(.5,a[2]*.044));}
     }else{
       line(c,[point(n%2?.72:-.77,z),point(n%2?.72:-.77,zz)],t.edge,.7);
-      for(let dir of [-1,1])line(c,[point(dir*3.71,z),point(dir*3.71,zz)],well?'#9287a7':'#b29561',Math.max(.65,a[2]*.07));
+      for(let dir of [-1,1])line(c,[point(dir*(half-.55),z),point(dir*(half-.55),zz)],well?'#9287a7':'#b29561',Math.max(.65,a[2]*.07));
       if(!well&&n%5===0){const p=point(0,z+.6);oval(c,p[0],p[1],p[2]*.52,p[2]*.17,null,'#947f58',Math.max(.6,p[2]*.05));}
     }
     if(n%2===0){
       const xo=noise(n,10)*5.5-2.75;
       if(ferry){
         const k=point(xo,z+.58);oval(c,k[0],k[1],k[2]*.19,k[2]*.038,null,'#715a4970',Math.max(.45,k[2]*.022));
-        for(let d of [-1,1]){const pin=point(d*3.54,z+.2);oval(c,pin[0],pin[1],pin[2]*.045,pin[2]*.022,'#594c44');}
+        for(let d of [-1,1]){const pin=point(d*(half-.6),z+.2);oval(c,pin[0],pin[1],pin[2]*.045,pin[2]*.022,'#594c44');}
       }else if(mine){
         for(let d of [-1,1]){line(c,[point(d*1.54,z+.2),point(d*1.92,z+.2)],'#4e4039',Math.max(1,a[2]*.14));}
         line(c,[point(xo,z+.56),point(xo+.24,z+.54),point(xo+.38,z+.59)],'#c4956d',Math.max(.55,a[2]*.035));
@@ -148,7 +149,7 @@ export function drawDistrict(c,w,h,id,travel,point){
     }
     if(n%3===0)for(let side of [-1,1]){
       const ix=Math.abs(n)+(side<0?3:0);
-      let x=side*(ferry?(ix%5===0?7.4:4.37):5.5);const p=point(x,z);
+      let x=side*(ferry?(ix%5===0?half+2.8:half+.25):half+1.15);const p=point(x,z);
       if(p[0]>-p[2]*3&&p[0]<w+p[2]*3){
         prop(c,id,p[0],p[1],p[2],ix);
         if(mine&&ix%4===2){
@@ -361,7 +362,7 @@ function drawOuterDistrict(c,w,h,id,travel,point) {
   }
   const step=bridge?1.12:1.75,near=Math.floor((travel-7)/step),far=Math.floor((travel+67)/step);
   for(let n=far;n>=near;n--){
-    const z=n*step,zz=z+step,half=bridge?3.86:4.30;
+    const z=n*step,zz=z+step,half=roadHalfWidth(id);
     const a=point(-half,z),b=point(half,z),d=point(-half,zz),e=point(half,zz);
     if(Math.min(a[1],b[1],d[1],e[1])>h+8)continue;
     poly(c,[a,b,e,d],t.path[Math.abs(n)%2]);
@@ -376,13 +377,13 @@ function drawOuterDistrict(c,w,h,id,travel,point) {
     for(const side of [-1,1]){
       if(bridge){
         const height=(i)=>1.21-.32*Math.sin((i%4+4)%4*Math.PI/4);
-        const first=point(side*4.03,z),last=point(side*4.03,zz);
+        const first=point(side*(half+.15),z),last=point(side*(half+.15),zz);
         line(c,[[first[0],first[1]-first[2]*height(n)],[last[0],last[1]-last[2]*height(n+1)]],t.line,Math.max(1,first[2]*.075));
       }else if(id==='dawn-gate'||id==='moon-belfry'){
-        line(c,[point(side*3.71,z),point(side*3.71,zz)],id==='dawn-gate'?'#d6bb84':'#b9a9bc',Math.max(.65,a[2]*.065));
+        line(c,[point(side*(half-.55),z),point(side*(half-.55),zz)],id==='dawn-gate'?'#d6bb84':'#b9a9bc',Math.max(.65,a[2]*.065));
       }
       if(n%(bridge?4:3)!==0)continue;
-      const p=point(side*(bridge?4.05:5.2+noise(n,side)),z);
+      const p=point(side*(bridge?half+.17:half+.9+noise(n,side)),z);
       if(p[0]>-p[2]*2 && p[0]<w+p[2]*2)outerMarker(c,id,p[0],p[1],p[2],n,t);
     }
   }

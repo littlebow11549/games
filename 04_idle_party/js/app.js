@@ -31,7 +31,7 @@ import {STONES_PER_DRAW} from './shop.js?v=20261230-R6.8';
 import {renderShop, renderStoneDraw, mountCoinExchange} from './shop-ui.js?v=20261230-R6.8';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261230-R6.8';
 import {mountHeroGuide} from './archive-ui.js?v=20261230-R6.8';
-import {createScene} from './scene.js?v=20261230-R6.8';
+import {createScene} from './scene.js?v=20261231-R6.8-road1';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');

@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[星之旅途 R6.8-road1｜道路加寬與怪群隊形](handoffs/2026-12-31-star-journey-road1.md)
+
 [GC-15｜天際行者 Banner 第一位、收藏仍隨機](handoffs/2026-12-31-game-center-gc15-banner.md)
 
 [天際行者 SR-20.1／20.7／20.8｜57af462 無限衝刺及長按確認已上線，R56 美術試玩與 M118～126](handoffs/2026-12-30-skybound-emblems.md)

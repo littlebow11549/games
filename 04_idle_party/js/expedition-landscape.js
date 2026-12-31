@@ -1,16 +1,17 @@
+import {roadHalfWidth} from './road-layout.js?v=20261231-road1';
 // Background plates and painted, repeating materials share the existing world camera.
 // Deck width in world units, paving, masonry tint, inlay, emission, atmospheric haze.
 const regions = {
-  'mist-pass':       [4.15, 'stone', '#9b9757', '#dfcb83', '#ffdf85', '#efffcf', 'moss'],
-  'broken-ferry':    [4.05, 'wood',  '#a87045', '#dba465', '#ffefa8', '#c3f4fe', 'rope'],
-  'copper-mine':     [4.14, 'stone', '#985434', '#cd8347', '#ffae49', '#ffb377', 'rail'],
-  'echo-well':       [4.10, 'stone', '#5a4e91', '#afa0ef', '#8cfdff', '#bfc8ff', 'gem'],
-  'star-observatory':[4.14, 'stone', '#657788', '#f6be67', '#77f5ff', '#95dcef', 'star'],
-  'glass-marsh':     [4.04, 'stone', '#649982', '#d2bc86', '#9affcf', '#afeadf', 'marsh'],
-  'ember-kiln':      [4.16, 'stone', '#a34a30', '#e49247', '#ffad49', '#ff9d5c', 'kiln'],
-  'wind-viaduct':    [3.86, 'wood',  '#946347', '#f3c886', '#ffe9b1', '#dcf3ff', 'rope'],
-  'moon-belfry':     [4.12, 'stone', '#615984', '#c4aed7', '#e6deff', '#b6a6ff', 'star'],
-  'dawn-gate':       [4.18, 'stone', '#d6a783', '#ffca73', '#fff2ab', '#ffe3bd', 'sun']
+  'mist-pass':       [roadHalfWidth('mist-pass'), 'stone', '#9b9757', '#dfcb83', '#ffdf85', '#efffcf', 'moss'],
+  'broken-ferry':    [roadHalfWidth('broken-ferry'), 'wood',  '#a87045', '#dba465', '#ffefa8', '#c3f4fe', 'rope'],
+  'copper-mine':     [roadHalfWidth('copper-mine'), 'stone', '#985434', '#cd8347', '#ffae49', '#ffb377', 'rail'],
+  'echo-well':       [roadHalfWidth('echo-well'), 'stone', '#5a4e91', '#afa0ef', '#8cfdff', '#bfc8ff', 'gem'],
+  'star-observatory':[roadHalfWidth('star-observatory'), 'stone', '#657788', '#f6be67', '#77f5ff', '#95dcef', 'star'],
+  'glass-marsh':     [roadHalfWidth('glass-marsh'), 'stone', '#649982', '#d2bc86', '#9affcf', '#afeadf', 'marsh'],
+  'ember-kiln':      [roadHalfWidth('ember-kiln'), 'stone', '#a34a30', '#e49247', '#ffad49', '#ff9d5c', 'kiln'],
+  'wind-viaduct':    [roadHalfWidth('wind-viaduct'), 'wood',  '#946347', '#f3c886', '#ffe9b1', '#dcf3ff', 'rope'],
+  'moon-belfry':     [roadHalfWidth('moon-belfry'), 'stone', '#615984', '#c4aed7', '#e6deff', '#b6a6ff', 'star'],
+  'dawn-gate':       [roadHalfWidth('dawn-gate'), 'stone', '#d6a783', '#ffca73', '#fff2ab', '#ffe3bd', 'sun']
 };
 const roadside = {
   moss:'reeds', marsh:'reeds', sun:'sun-pillar', star:'sun-pillar',

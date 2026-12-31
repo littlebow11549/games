@@ -1,13 +1,14 @@
 import {dungeonImpact} from './dungeon-impact.js?v=20261230-R6.8';
 import {createMonsterArt} from './monster-art.js?v=20261221-art10';
-import {createLandscape} from './expedition-landscape.js?v=20261221-25e';
+import {createLandscape} from './expedition-landscape.js?v=20261231-road1';
+import {roadHalfWidth,roadFormation,MAX_ROAD_HALF} from './road-layout.js?v=20261231-road1';
 import {heroDuty} from './roster-expansion.js?v=20261221-17b';
 import { createGlowFX, glowOn } from './glow-fx.js?v=20261230-R6.8';
 import { createAftercastFX } from './aftercast-fx.js?v=20261215-art09-party1';
 import { art09Ability, readyArt09, art09Direction, art09Frame, createArt09Warmup } from './combat-art09.js?v=20261215-art09-party1';
 import { currentMainNode } from './main-route.js?v=20261230-R6.8';
 import { getWorldDungeon } from './dungeons.js?v=20261215-R3.3';
-import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261215-R3.3';
+import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261231-road1';
 // A moving strip of world-space terrain, projected onto a canvas. Characters
 // stay upright like painted standees; their feet and shadows share the terrain.
 const TAU = Math.PI * 2;
@@ -39,7 +40,7 @@ function drawMemberSheet(c, id, walking, acting, time) {
   c.drawImage(sheet,acting?256:0,0,256,256,-128*scale,-240*scale,256*scale,256*scale);
   return true;
 }
-const lanes = [-22,-13,-8,-5.4,-4.15,-3.8,-2.2,0,2.2,3.8,4.15,5.4,8,13,22];
+const lanes = [-22,-13,-9,-8,-6.6,-3.3,0,3.3,6.6,8,9,13,22];
 const turf = ['#405c4e','#425f51','#415d50','#496353','#4f6757'];
 const gravel = ['#a18e6a','#a4916c','#a79470','#a18c68','#aa9572'];
 const bank = ['#647454','#707b5b','#727c5d','#697859'];
@@ -360,14 +361,14 @@ function identity(member,slot){
   return ['guard','guard','banner','medic'][slot%4];
 }
 function terrainHeight(x,z){
-  const slope=Math.max(0,Math.abs(x)-4.35);
+  const slope=Math.max(0,Math.abs(x)-MAX_ROAD_HALF-.2);
   return pathY(z)+slope*(.07+.10*Math.sin(z*.2+x*.13))+Math.min(slope,4)*.12*Math.sin(z*.39+x*.51);
 }
 function rangeAt(z,x){
-  return pathX(z)+x+(Math.abs(x)>4.2?.3*Math.sin(z*.43+x):.08*Math.sin(z*.52+x));
+  return pathX(z)+x+(Math.abs(x)>MAX_ROAD_HALF?.3*Math.sin(z*.43+x):.08*Math.sin(z*.52+x));
 }
-function projectedCamera(w,h,travel){
-  const cameraZ=travel-7.2, cameraX=pathX(travel)*.72;
+function projectedCamera(w,h,travel,cameraX=pathX(travel)*.72){
+  const cameraZ=travel-7.2;
   const focal=Math.min(h*.90,w*.97), pitch=Math.atan(h*.24/focal), a=Math.sin(pitch), b=Math.cos(pitch);
   const eye=pathY(travel)+4.8;
   return (x,y,z)=>{
@@ -375,6 +376,32 @@ function projectedCamera(w,h,travel){
     const scale=focal/Math.max(1.15,depth);
     return [w*.50+(x-cameraX)*scale,h*.48-(dy*b+dz*a)*scale,scale];
   };
+}
+// Short portrait HUD occupies the upper-left corner. Nudge the whole world camera
+// (never the individual monsters) only as far as every party/foe sprite can fit.
+function packCameraX(w,h,travel,half,size){
+  const base=pathX(travel)*.72;
+  if(h>=400||w>=500)return base;
+  const project=projectedCamera(w,h,travel,base);
+  let low=-Infinity,high=Infinity,wanted=0;
+  function bound(p,r,hud=false){
+    const [x,,k]=p;
+    low=Math.max(low,(x+r-w*.98)/k);
+    high=Math.min(high,(x-r-w*.02)/k);
+    if(hud)wanted=Math.min(wanted,(x-r-w*.35)/k);
+  }
+  for(const {index,x,dz} of roadFormation(size,half)){
+    const z=travel+16.5+dz,p=project(rangeAt(z,x),terrainHeight(x,z),z);
+    const scale=size===4?.9:1;
+    const span=Math.min(p[2]*(index===0?4.85:3.38)*scale,h*.235,w*.27);
+    bound(p,span*.5,true);
+  }
+  for(let slot=0;slot<4;slot++){
+    const front=slot<2,z=travel+(front?3.7:1.0),x=(slot%2===0?-1:1)*(front?1.14:.93);
+    const p=project(pathX(z)+x,terrainHeight(x,z),z);
+    bound(p,Math.min(p[2]*.061,h*.004)*27);
+  }
+  return low<=high?base+Math.max(low,Math.min(high,wanted)):base;
 }
 function paintTrack(c,w,h,project,travel){
   const sz=2.15, rear=Math.floor((travel-8)/sz), far=rear+33;
@@ -390,12 +417,12 @@ function paintTrack(c,w,h,project,travel){
     for(let k=0;k<lanes.length-1;k++){
       if(Math.min(prev[k][0],prev[k+1][0],next[k][0],next[k+1][0])>w+2 || Math.max(prev[k][0],prev[k+1][0],next[k][0],next[k+1][0])<-2)continue;
       const side=Math.abs((lanes[k]+lanes[k+1])*.5);
-      const palette=side<3.8?gravel:side<5.4?bank:turf;
+      const palette=side<6.6?gravel:side<8?bank:turf;
       const change=rnd(n,k);
       // Slight overlap under the edges eliminates antialias seams in the moving mesh.
       const base=palette[Math.floor(change*palette.length)];
       polygon(c,[prev[k],prev[k+1],next[k+1],next[k]],base,base,.85);
-      if(side<3.8 && change>.58){
+      if(side<6.6 && change>.58){
         const x=(lanes[k]+lanes[k+1])*.5+.25*(rnd(k,n)-.5),z=(n+.4)*sz,y=terrainHeight(x,z);
         stroke(c,[project(rangeAt(z,x)-.21,y+.025,z),project(rangeAt(z,x)+.22,y+.025,z+.06)],'#736e525b',Math.min(3,next[k][2]*.069));
       }
@@ -417,7 +444,7 @@ function paintTrack(c,w,h,project,travel){
         let [sx,sy,k]=project(rangeAt(zz,x),terrainHeight(x,zz)+.025,zz);
         if(sx<0||sx>w||sy<0||sy>h)continue;
         let rr=(.025+.065*rnd(n,i+610))*k;
-        if(Math.abs(x)>3.7){
+        if(Math.abs(x)>6.6){
           stroke(c,[[sx-rr*1.1,sy],[sx,sy-rr*1.7],[sx+rr*.3,sy]],'#57674795',Math.max(.48,rr*.4));
         }else{
           ellipse(c,sx,sy,rr*1.32,rr*.46,'#726a5299');
@@ -443,7 +470,7 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
   const backdrop=stageArt ? null : document.createElement('canvas');
   const landscape=document.createElement('canvas');
   const terrain=landscape.getContext('2d',{alpha:false});
-  let landscapeTravel=NaN;
+  let landscapeTravel=NaN,landscapeCameraX=NaN;
   const painted=stageArt ? null : createLandscape(()=>{
     landscapeTravel=NaN;
     previousFrame=-Infinity;
@@ -500,7 +527,10 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     }
     if(districtChanged){view.district=dungeon.id;landscapeTravel=NaN;events.effects.length=0;art09Active.clear();glow?.clear();}
     c.setTransform(dpr,0,0,dpr,0,0);
-    const travel=(Number(state.distance)||0)*.28, project=projectedCamera(w,h,travel);
+    const travel=(Number(state.distance)||0)*.28;
+    const cameraX=!stageArt&&state.phase==='battle'&&state.enemy?.pack
+      ? packCameraX(w,h,travel,roadHalfWidth(dungeon.id),state.enemy.pack.size) : pathX(travel)*.72;
+    const project=projectedCamera(w,h,travel,cameraX);
     const walking=state.phase==='march', fighting=state.phase==='battle';
     const lowMotion=reducedMotion?.matches;
     if(stageArt && (!impact || impactRoom!==state.sideSceneStage)){
@@ -512,8 +542,8 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     const objects=[];
     // The camera stands still for every encounter. Keep terrain and scenery on
     // their own surface so combat frames cost only the handful of live figures.
-    if(!Number.isFinite(landscapeTravel)||Math.abs(travel-landscapeTravel)>.045){
-      landscapeTravel=travel;
+    if(!Number.isFinite(landscapeTravel)||Math.abs(travel-landscapeTravel)>.045||Math.abs(landscapeCameraX-cameraX)>.045){
+      landscapeTravel=travel;landscapeCameraX=cameraX;
       terrain.setTransform(dpr,0,0,dpr,0,0);
       if(stageImage && !stageReady){
         // Background requests must never block a live party or opponent.
@@ -548,9 +578,9 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
               }
               scenery('tree',side*(8.2+r*4),z,1.05+r*.6);
               scenery('tree',side*(13+rnd(seed,2)*4),z+1.7,1.4+r*.5);
-              if(n%5===0&&side===(n%2===0?-1:1))scenery('lamp',side*4.8,z,1.12);
-              else if(r<.36)scenery('rock',side*(4.65+r*2.4),z,.62+r*.9);
-              else scenery('grass',side*(4.45+r*2.1),z,.7+r*.6);
+              if(n%5===0&&side===(n%2===0?-1:1))scenery('lamp',side*7.1,z,1.12);
+              else if(r<.36)scenery('rock',side*(7.2+r*2.4),z,.62+r*.9);
+              else scenery('grass',side*(7+r*2.1),z,.7+r*.6);
             }
           }
           objects.sort((a,b)=>b.z-a.z).forEach(o=>o.draw());
@@ -670,9 +700,11 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     const node=currentMainNode(state);
     const foe=state.enemy, untilEncounter=Math.max(0,(node?.distance??(Number(state.stage)||1)*100)-(Number(state.distance)||0));
     const foeZ=travel+11.9+(walking?Math.min(32,untilEncounter*.28):0);
+    // The same projection draws the deck, the rails, the feet and the targeting rings.
+    const fieldPoint=(x,z)=>project(rangeAt(z,x),terrainHeight(x,z),z);
     const ep=stageArt
       ? [w*.72,h*.66,Math.min(h*.080,w*.067)]
-      : project(pathX(foeZ)+.1,terrainHeight(.1,foeZ),foeZ);
+      : fieldPoint(.1,foeZ);
     if(motion){
       const attack=events.effects.findLast(e=>e.type==='enemyAttack'||e.type==='heavy');
       const rush=attack && !lowMotion ? Math.sin(Math.min(1,(now-attack.t)/.38)*Math.PI) : 0;
@@ -688,28 +720,25 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
       const limit=ep[2]*1.75;
       ep[0]+=Math.max(-limit,Math.min(limit,w*.72-ep[0]))*approach;
     }
-    // Keep lanes stable as targets fall. The short-phone HUD is stacked on the left.
+    // Use stable ranks at world-space offsets; never place ground creatures on a fixed screen row.
     const pack=fighting && foe?.pack;
     const focus=pack ? foe.lane : 0;
-    const lanes=[];
+    const packScale=pack?.size===4 ? .9 : 1;
+    const lanes=[],laneDepths=[];
     if(pack){
-      const narrow=h<450;
-      const step=Math.min(w*(narrow?.16:.20),h*.21);
-      const center=w*(narrow?.65:.5);
-      const slots=pack.size===4?[.5,-.5,1.5,-1.5]:pack.size===3?[0,-1,1]:[.5,-.5];
-      for(const [index,x] of slots.entries()){
+      const slots=roadFormation(pack.size,roadHalfWidth(dungeon.id));
+      for(const {index,x,dz} of slots){
         const strike=events.effects.findLast(e=>e.foeIndex===index);
         const rush=strike&&!lowMotion ? Math.sin(Math.min(1,(now-strike.t)/.32)*Math.PI) : 0;
-        const large=index===focus && foe.elite;
-        const span=step*(large?1:.79);
-        const feet=h*(narrow?.425:.378)+step*(large?.06:0)+rush*step*.12;
-        lanes.push([center+x*step,feet,span/(large?4.85:3.38)]);
+        const z=foeZ+4.6+dz-rush*.42;
+        laneDepths[index]=z;
+        lanes[index]=fieldPoint(x,z);
       }
       ep.splice(0,3,...lanes[focus]);
     }
     if(shine){
       if(fighting&&foe){
-        const U=Math.min(ep[2]*(foe.elite?4.85:3.38),h*(stageArt?.43:.235),w*.27);
+        const U=Math.min(ep[2]*(foe.elite?4.85:3.38)*packScale,h*(stageArt?.43:.235),w*.27);
         shine.place({U,foe:{x:ep[0],y:ep[1]-U*.42,foot:ep[1]},party:party.flatMap(m=>{const p=pos[m.slot];return p&&m.hp>0?[{slot:m.slot,front:m.row?m.row==='front':m.slot<2,x:p[0],y:p[1]-p[2]*.85,foot:p[1],r:p[2],ward:m.ward}]:[];})});
       }
       for(const evt of glowCasts.splice(0)){
@@ -744,10 +773,11 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
         if(sprite){
           const {image,art}=sprite;
           const hover=art.airborne ? ep[2]*(.36+.065*Math.sin(t*3)) : 0;
-          const span=Math.min(ep[2]*(elite?4.85:3.38),h*(stageArt?.43:.235),w*.27);
+          const span=Math.min(ep[2]*(elite?4.85:3.38)*packScale,h*(stageArt?.43:.235),w*.27);
           const scale=span/Math.max(image.naturalWidth,image.naturalHeight,1);
           const width=image.naturalWidth*scale,height=image.naturalHeight*scale;
-          const feet=art.airborne?0:height*.035;
+          // ART10 cutouts have 0–0.9% transparent bottom margin.
+          const feet=art.airborne?0:height*(stageArt?.035:.008);
           tellY=ep[1]-height-hover-22;
           const radius=Math.max(width*.33,span*.2);
           ellipse(c,0,0,radius,span*.063,'#21142b55');
@@ -792,10 +822,14 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
           c.fillStyle=foe.targetRow==='self'?'#decff3':'#ffd69e';c.fillText(label,ep[0],ly);c.restore();
         }
       }
-      objects.push({z:foeZ,draw:()=>{
-        for(let i=lanes.length-1;i>focus;i--) drawFoe(lanes[i],false,false,i,pack.others[i-focus-1].name);
-        drawFoe(ep,elite,true,focus,name);
-      }});
+      if(pack){
+        // Sort every foe with the party by its own world depth; rear ranks cannot paint over front ranks.
+        for(const other of pack.others){
+          const i=other.lane;
+          if(lanes[i])objects.push({z:laneDepths[i],draw:()=>drawFoe(lanes[i],!!other.elite,false,i,other.name)});
+        }
+        objects.push({z:laneDepths[focus],draw:()=>drawFoe(ep,elite,true,focus,name)});
+      }else objects.push({z:foeZ,draw:()=>drawFoe(ep,elite,true,focus,name)});
     }
     if(fighting&&!lowMotion&&!shine) {
       aftercast.advance(state,now);
