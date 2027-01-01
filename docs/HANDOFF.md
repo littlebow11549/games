@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[特效工作台 vfx-bench｜直接跑遊戲引擎的特效預覽、配方與自動截圖](handoffs/2027-01-01-vfx-bench.md)
+
 [星之旅途 R6.8-march1｜連貫行軍與遇敵](handoffs/2026-12-31-star-journey-march1.md)
 
 [星之旅途 R6.8-monsters1｜十區一百種普怪與十首領](handoffs/2026-12-31-star-journey-monsters-v2.md)

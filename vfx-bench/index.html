@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#14161b"><title>特效工作台</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="bench.css">
+<script>
+// 兩款遊戲各用自己的 Three.js；要在任何模組載入前決定。
+var game = new URLSearchParams(location.search).get('game') === 'endless' ? 'endless' : 'brave', dir = { brave: '02_brave_guy', endless: '03_endless_war' }[game];
+document.write('<script type="importmap">' + JSON.stringify({ imports: { three: '../' + dir + '/vendor/three/three.module.min.js' } }) + '<\/script>');
+</script>
+<script type="module" src="bench.js"></script></head>
+<body>
+<header><h1>特效工作台</h1><nav id="games" aria-label="選擇遊戲"><a href="?game=brave" data-game="brave">勇氣超人</a><a href="?game=endless" data-game="endless">無盡之戰</a></nav><p id="note" role="status"></p></header>
+<main>
+<section id="view" aria-label="預覽"><canvas id="c"></canvas><p id="wait">載入遊戲特效中…</p>
+<div id="look"><span class="seg" id="views" role="group" aria-label="鏡頭"><button data-v="game">遊戲鏡頭</button><button data-v="side">側面</button><button data-v="free">自由轉動</button></span><span class="seg" id="grounds" role="group" aria-label="地面"><button data-v="dark">暗地面</button><button data-v="light">亮地面</button><button data-v="night">夜晚</button></span></div>
+<p id="load"></p></section>
+<section id="bar" aria-label="播放">
+<div class="row"><button id="play" class="main">暫停</button><button id="back" aria-label="退一格">退一格</button><button id="next" aria-label="進一格">進一格</button><span class="seg" id="rates" role="group" aria-label="速度"><button data-v="1">原速</button><button data-v="0.5">½</button><button data-v="0.25">¼</button><button data-v="0.1">⅒</button></span><output id="clock"></output></div>
+<div id="line" tabindex="0" role="slider" aria-label="時間軸"><div id="tracks"></div><i id="hit"></i><i id="head"></i></div></section>
+<nav id="tabs" role="tablist"><button data-tab="lib" role="tab">特效庫</button><button data-tab="edit" role="tab">調整</button><button data-tab="out" role="tab">帶走</button></nav>
+<section id="lib" class="pane"><h2>我的特效</h2><div id="mine"></div><h2>範例配方</h2><div id="samples"></div><h2>遊戲現有招式</h2><p class="hint">直接播放遊戲裡的程式，只能看不能改。</p><div id="moves"></div></section>
+<section id="edit" class="pane"></section>
+<section id="out" class="pane"><h2>帶走</h2><button id="ai" class="main">複製給 AI 的指令</button><button id="link">複製分享連結</button><button id="sheet">下載影格圖</button><button id="file">下載配方檔</button>
+<h2>配方內容</h2><textarea id="json" spellcheck="false" aria-label="配方內容"></textarea><button id="apply">套用上面的內容</button><p id="bad" role="alert"></p></section>
+</main></body></html>
